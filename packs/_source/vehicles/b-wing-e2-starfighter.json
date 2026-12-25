@@ -69,7 +69,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Proton Torpedoes).</p>"
+    "notes": "<p>Attack options: Fire-Link (Proton Torpedoes).</p>",
+    "maker": "Slayn & Korpil"
   },
   "prototypeToken": {
     "name": "B-Wing/E2 Starfighter",

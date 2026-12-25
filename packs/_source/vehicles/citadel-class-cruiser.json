@@ -78,7 +78,8 @@
     ],
     "notes": "",
     "escapePods": 3,
-    "emplacement": 3
+    "emplacement": 3,
+    "maker": "Koensayr"
   },
   "prototypeToken": {
     "name": "Citadel-Class Cruiser",

@@ -168,7 +168,8 @@
       }
     ],
     "notes": "<p>Attack options: Focused Fire (2x2 Squares).</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 50 here, 45 printed</li><li>Damage threshold: 250 here, 245 printed</li><li>Grapple: +72 here, +67 printed</li></ul>",
-    "escapePods": 905
+    "escapePods": 905,
+    "maker": "Rendili StarDrive"
   },
   "prototypeToken": {
     "name": "Victory I-Class Star Destroyer",

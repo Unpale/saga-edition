@@ -3,6 +3,7 @@ import { ScrollingSheet } from "./scrolling.mjs";
 import { SAGA } from "../config.mjs";
 import { browseCompendium } from "../browse.mjs";
 import * as Cargo from "../cargo.mjs";
+import { crewManeuvers, crewManeuverRoom } from "../vehicle.mjs";
 import { vehicleView, stationView, systemsOf, weaponView, crewAct, addStation, editStation, seat, isVehicle, editGroup, shipOrders, shipOrder } from "../vehicle.mjs";
 import { isUnit, isTroops, attrition } from "../battalion.mjs";
 import { isRefit, refitsOn, hostOf, hostsFor, askHost, moveRefit, countOf, systemCost } from "../refit.mjs";
@@ -48,7 +49,9 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
       setupStations: SagaVehicleSheet.#setupStations,
       toggleSystem: SagaVehicleSheet.#toggleSystem,
       openPort: SagaVehicleSheet.#openPort,
-      openLoan: SagaVehicleSheet.#openLoan
+      openLoan: SagaVehicleSheet.#openLoan,
+      pickBuilder: SagaVehicleSheet.#pickBuilder,
+      browseManeuvers: SagaVehicleSheet.#browseManeuvers
     }
   };
 
@@ -151,6 +154,13 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     context.orders = shipOrders(vehicle, view);
     context.effects = [...vehicle.effects].filter(e => e.active && e.flags?.["saga-edition"]).map(e => ({ id: e.id, name: e.name, tip: e.description, fixed: !!(e.flags["saga-edition"].tactic || e.flags["saga-edition"].tacticTurn) }));
     for ( const m of (vehicle.flags?.["saga-edition"]?.maneuvers ?? []) ) context.effects.push({ id: "", name: m.targetName && ["angle", "focus"].includes(m.does) ? `${m.name}: ${m.targetName}` : m.name, tip: "", fixed: true });
+    context.isGM = game.user.isGM;
+    // Optional rule: the maneuvers the GM has given the ship's generic crew, and how many it may have.
+    const cm = crewManeuvers(vehicle);
+    context.crewManeuvers = cm.open ? { ...cm, list: (vehicle.itemTypes.maneuver ?? []).map(i => ({ id: i.id, name: i.name, gunner: i.system.crew === "gunner" })), count: game.i18n.format("SAGA.Vehicle.crewManeuver.count", cm) } : null;
+    // A signature device's two traits: the one that works is the craft's own figures; the one that waits is named.
+    if ( flags.trait ) context.states.push(game.i18n.format("SAGA.Vehicle.traitNow", { trait: game.i18n.localize(`SAGA.Yard.trait.${flags.trait}`) }));
+    if ( flags.traitSpare ) context.states.push(game.i18n.format("SAGA.Vehicle.traitSpare", { trait: game.i18n.localize(`SAGA.Yard.trait.${flags.traitSpare}`) }));
     if ( flags.hiding > 0 ) context.states.push(game.i18n.format("SAGA.Bridge.sheet.hidingState", { total: flags.hiding }));
     // A station is the viewer's own when one of their characters sits in it.
     const own = game.actors.filter(a => a.isOwner).map(a => a.uuid);
@@ -277,6 +287,12 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     const { partOf, usePart } = await import("../shop.mjs"), part = await partOf(item, "vehicleSystem");
     if ( part ) { const made = await this.#fit(event, part); if ( made ) await usePart(item); return made; }
     if ( Cargo.STOWABLE.includes(item.type) ) return Cargo.stow(this.actor, item);
+    // Optional rule: a maneuver for the ship's generic crew, as many as its quality gives of that kind.
+    if ( item.type === "maneuver" ) {
+      const why = crewManeuverRoom(crewManeuvers(this.actor), item.system.crew || "pilot");
+      if ( why ) { ui.notifications.warn(V(`crewManeuver.${why}`)); if ( !game.user.isGM || (why === "off") ) return null; }
+      return super._onDropItem(event, item);
+    }
     if ( item.type !== "vehicleSystem" ) { ui.notifications.warn(V("onlySystems")); return null; }
     return this.#fit(event, item);
   }
@@ -414,6 +430,15 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
   static #addSpeed() { return this.actor.update({ "system.speeds": [...(this.actor.system.toObject().speeds ?? []), { mode: "walk", squares: 0 }] }); }
   static #removeSpeed(event, target) { const list = [...(this.actor.system.toObject().speeds ?? [])]; list.splice(Number(target.dataset.index), 1); return this.actor.update({ "system.speeds": list }); }
   static async #openPort() { return (await import("../upkeep-window.mjs")).openPort(this.actor); }
+  /** The GM says who built this craft, for one built before that was kept: picked by search; nobody, to clear it. */
+  static async #pickBuilder() {
+    if ( !game.user.isGM ) return;
+    const { pickFrom } = await import("../picker.mjs"), { builtChange } = await import("../yard.mjs"), V = key => game.i18n.localize(`SAGA.Vehicle.${key}`);
+    const list = [{ id: "", name: V("nobody"), img: "icons/svg/cancel.svg", words: "" }, ...game.actors.filter(a => ["character", "npc"].includes(a.type)).sort((a, b) => a.name.localeCompare(b.name)).map(a => ({ id: a.id, name: a.name, img: a.img, words: "" }))];
+    const got = await pickFrom(list, { title: V("pickBuilder") });
+    return got ? this.actor.update(builtChange(true, got.id ? game.actors.get(got.id) : null)) : null;
+  }
+  static #browseManeuvers() { return browseCompendium(this, "maneuver"); }
   static async #openLoan() { return (await import("../upkeep-window.mjs")).openLoan(this.actor); }
   static #removeMember(event, target) {
     const member = fromUuidSync(target.dataset.uuid);

@@ -33,3 +33,6 @@ t("astromech", [as.droidDegree, as.size, as.abilities.int, as.abilities.cha, as.
 const names = new Set(fs.readdirSync("packs/_source/droid-systems").map(f => JSON.parse(fs.readFileSync("packs/_source/droid-systems/" + f, "utf8")).name.toLowerCase()));
 const missing = []; for ( const f of fs.readdirSync("packs/_source/species") ) { const s = JSON.parse(fs.readFileSync("packs/_source/species/" + f, "utf8")).system; for ( const e of (s.droidSystems ?? []) ) { const n = e.replace(/\s*x\d+$/, "").toLowerCase(); if ( !names.has(n) ) missing.push(e); } }
 t("every chassis system exists", missing, []);
+// Running hours from the clock: overdue at 100, and the hour's Endurance check is 10, then 1 more each hour.
+t("running hours", [D.runningHours(null, 5000), D.runningHours(0, 3600 * 99.5), D.runningHours(0, 3600 * 100)], [null, { hours: 99, overdue: false }, { hours: 100, overdue: true }]);
+t("overdue dc", [D.overdueDc(99, 100, 10), D.overdueDc(100, 100, 10), D.overdueDc(103, 100, 10)], [null, 10, 13]);

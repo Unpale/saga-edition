@@ -82,7 +82,8 @@
             "type": "morale"
           }
         ],
-        "action": ""
+        "action": "",
+        "alongside": true
       }
     ],
     "bonusTrainedSkills": 0,

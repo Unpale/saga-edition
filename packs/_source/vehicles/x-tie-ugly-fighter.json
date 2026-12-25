@@ -76,7 +76,8 @@
         "cover": "cover"
       }
     ],
-    "notes": "<p>Built to the Unreliable vehicle template.</p><p>With its droid aboard: Mechanics +13, Use Computer +13.</p>"
+    "notes": "<p>Built to the Unreliable vehicle template.</p><p>With its droid aboard: Mechanics +13, Use Computer +13.</p>",
+    "maker": "Ugly"
   },
   "prototypeToken": {
     "name": "X-TIE Ugly Fighter",

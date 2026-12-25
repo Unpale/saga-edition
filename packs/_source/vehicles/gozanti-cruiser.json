@@ -112,7 +112,9 @@
       }
     ],
     "notes": "",
-    "escapePods": 3
+    "escapePods": 3,
+    "maker": "Corellian Engineering Corporation",
+    "emplacement": 5
   },
   "prototypeToken": {
     "name": "Gozanti Cruiser",

@@ -38,7 +38,10 @@
       "darkvision"
     ],
     "description": "<p>Bio-implant that replaces one or both eyes and gives the recipient darkvision.</p>",
-    "stackable": false
+    "stackable": false,
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

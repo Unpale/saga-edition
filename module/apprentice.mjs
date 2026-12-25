@@ -203,7 +203,10 @@ class ApprenticeWindow extends foundry.applications.api.ApplicationV2 {
 /** What an apprentice is called: Padawan, or apprentice. */
 export const titleOf = actor => A(actor.system.apprentice?.title || "padawan");
 
-export const takeApprentice = master => new ApprenticeWindow(master).render({ force: true });
+/** Training an apprentice by these rules is an optional rule (Jedi Academy Training Manual, p. 43): a world setting, off unless the GM turns it on. One already in training goes on either way. */
+export const apprenticesOn = () => !!SAGA.options?.apprentices;
+
+export const takeApprentice = master => apprenticesOn() ? new ApprenticeWindow(master).render({ force: true }) : null;
 
 /* -------------------------------------------- */
 /*  On the sheets                               */
@@ -316,6 +319,10 @@ const redraw = actor => { const uuid = actor?.system?.apprentice?.master; let ma
 
 /** Called once, at init. */
 export function registerApprentices() {
+  SAGA.options ??= {};
+  game.settings.register(ID, "apprentices", { name: "SAGA.Settings.apprentices.name", hint: "SAGA.Settings.apprentices.hint", scope: "world", config: true, type: Boolean, default: false,
+    onChange: value => { SAGA.options.apprentices = !!value; for ( const actor of game.actors ) if ( actor.sheet?.rendered ) actor.sheet.render(); } });
+  SAGA.options.apprentices = !!game.settings.get(ID, "apprentices");
   // Whatever experience the master gains, so does whoever they train; and each level the apprentice gains teaches the master.
   Hooks.on("preUpdateActor", (actor, changes, options) => {
     const xp = foundry.utils.getProperty(changes, "system.xp"), rows = foundry.utils.getProperty(changes, "system.progression");
@@ -340,6 +347,6 @@ export function registerApprentices() {
   // From the list of actors.
   Hooks.on("getActorContextOptions", (app, options) => {
     const heroOf = li => { const a = app.collection?.get?.(li.dataset.entryId); return (a?.type === "character") && !a.pack ? a : null; };
-    options.push({ label: A("menu"), icon: "fa-solid fa-user-graduate", visible: li => game.user.isGM && !!heroOf(li), onClick: (event, li) => takeApprentice(heroOf(li)) });
+    options.push({ label: A("menu"), icon: "fa-solid fa-user-graduate", visible: li => game.user.isGM && apprenticesOn() && !!heroOf(li), onClick: (event, li) => takeApprentice(heroOf(li)) });
   });
 }

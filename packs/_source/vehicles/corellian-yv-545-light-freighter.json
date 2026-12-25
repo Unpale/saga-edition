@@ -64,7 +64,8 @@
     ],
     "emplacement": 3,
     "notes": "",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Corellian Engineering Corporation"
   },
   "prototypeToken": {
     "name": "Corellian YV-545 Light Freighter",

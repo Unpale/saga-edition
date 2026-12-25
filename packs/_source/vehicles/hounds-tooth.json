@@ -56,7 +56,8 @@
       }
     ],
     "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Crew: 1 (Bossk).</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 10 here, 12 printed</li><li>Flat-footed: 10 here, 12 printed</li><li>Initiative: -5 here, -1 printed</li><li>Grapple: +40 here, +55 printed</li><li>Ion Cannon: +5 here, +12 printed</li><li>Laser Cannons, Quad: +5 here, +12 printed</li><li>Medium Concussion Missile: +5 here, +12 printed</li></ul>",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Corellian Engineering Corporation"
   },
   "prototypeToken": {
     "name": "Hound's Tooth",

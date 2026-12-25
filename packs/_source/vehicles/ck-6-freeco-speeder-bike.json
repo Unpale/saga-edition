@@ -58,7 +58,8 @@
     "notes": "<p>Special actions: Battlefield Effects.</p>",
     "kinds": [
       "speederBike"
-    ]
+    ],
+    "maker": "Bespin Motors"
   },
   "prototypeToken": {
     "name": "CK-6 Freeco Speeder Bike",

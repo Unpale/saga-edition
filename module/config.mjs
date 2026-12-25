@@ -928,7 +928,11 @@ SAGA.featBrings = new Map();
 SAGA.droidParts = ["appendage", "armor", "communications", "compartment", "sensors", "translator"];
 SAGA.droidSystemCategories = ["locomotion", "processor", "appendage", "accessory", "quirk"];
 /** A droid runs this many hours before it must recharge. */
-SAGA.droidMaintenance = { hours: 100, recharge: 1 };
+SAGA.droidMaintenance = { hours: 100, recharge: 1, dc: 10 };
+/** The parts of a body a cybernetic part goes in, as the rules name them (prostheses for arms, hands, legs, feet and organs; the advanced ones' eye, skeleton, senses, voice and hearing). */
+SAGA.bodyParts = ["brain", "eye", "senses", "voice", "arm", "hand", "leg", "foot", "skeleton", "organ"];
+/** Those of them a body has two of, a left and a right: a part there is on one side. */
+SAGA.bodyPairs = ["eye", "arm", "hand", "leg", "foot"];
 /** The hour "the next morning" is, for the GM's time window. */
 SAGA.morningHour = 6;
 /** The most a character's time bank holds (seconds): a skill use that takes longer goes to the GM as a note. */
@@ -1017,6 +1021,9 @@ SAGA.vehicleRangePenalties = [0, -2, -5, -10];
 SAGA.crewQuality = {
   untrained: { attack: -5, check: 0 }, normal: { attack: 0, check: 5 }, skilled: { attack: 2, check: 6, vehicularCombat: true }, expert: { attack: 5, check: 8, vehicularCombat: true }, ace: { attack: 10, check: 12, vehicularCombat: true }
 };
+/** Optional rule: the starship maneuvers a generic crew has, by its quality (as many again for its gunners). The owner's own rule: the feat every hero has for nothing. */
+SAGA.crewManeuvers = { skilled: 1, expert: 2, ace: 4 };
+SAGA.freeTacticsFeat = "Starship Tactics";
 SAGA.crewRoles = ["pilot", "copilot", "gunner", "commander", "systemOperator", "engineer", "passenger"];
 /** The encounter builder: what each reach of a hazard takes off its challenge level and how often it strikes; what cover adds; fights fought over. */
 SAGA.encounter = { heroes: 4, runs: 1000, cover: { cl: 1, reflex: 5 }, reach: { all: { cl: 0, acts: 1 }, part: { cl: -1, acts: 0.35 }, trigger: { cl: -2, acts: 0.15 } } };
@@ -1134,6 +1141,10 @@ SAGA.yard = {
   // Escape pods taken out of a Colossal or larger craft: a point for each such share of them, up to all of them.
   // A craft of these kinds comes with pods enough for its crew and passengers, so many to a pod.
   pods: { share: 10, max: 10, holds: 8, kinds: ["spaceTransport", "capitalShip", "spaceStation"] },
+  // The emplacement points a stock starship leaves unused: one, or what its maker's ships are known for, unless the craft says its own number.
+  // A Biotech Specialist's hand on a living craft: the use that says they are one, the rule that says the craft is, and the traits of theirs the yard gives.
+  biotech: { use: "mechanics-biotech-specialist", rule: "livingCraft", traits: ["dex", "speed"] },
+  spare: 1, makerSpare: { "Corellian Engineering Corporation": 5 }, spareKinds: ["starfighter", "spaceTransport", "capitalShip", "spaceStation"],
   // A stock frame made worse in one way by so much gives so much of its emplacement points again.
   worsen: { 25: 0.1, 50: 0.2 },
   workForce: { colossal: 5, colossalFrigate: 10, colossalCruiser: 20, colossalStation: 50 }, workForceMax: 10,
@@ -1163,6 +1174,8 @@ SAGA.forceDescriptors = ["darkSide", "lightSide", "mindAffecting", "telekinetic"
 /** Using a power of the dark side raises the user's Dark Side Score by this much. */
 SAGA.darkSidePowerCost = 1;
 /** Numbers of the vehicle rules that are not tied to a size. */
+/** A jump into or out of hyperspace, read by sensors in the same system: the DC, what each hour since adds to reading where it went, and the uses these are. */
+SAGA.jumpTrace = { dc: 25, perHour: 5, detect: "use-computer-detecting-hyperspace-travel", track: "use-computer-detecting-hyperspace-travel-track-destination" };
 SAGA.vehicleRules = {
   pilotWeaponBonus: 2, attackRun: { attack: 2, reflex: -2 }, capitalPenalty: -20, autofire: -5, battery: { perGun: 2, hitEvery: 3 },
   defensive: { attacks: { reflex: 2, trained: 5, gunners: -5 }, noAttacks: { reflex: 5, trained: 10, gunners: -10 } },
@@ -1199,6 +1212,7 @@ SAGA.crewActions = {
     { id: "shields", kind: "swift", icon: "fa-shield" }, { id: "rechargeShields", kind: "swift", times: 3, icon: "fa-battery-half" },
     { id: "useSensors", kind: "standard", icon: "fa-satellite-dish" }, { id: "searchShip", kind: "move", icon: "fa-magnifying-glass" },
     { id: "communications", kind: "swift", icon: "fa-tower-broadcast" }, { id: "intercept", kind: "standard", icon: "fa-ear-listen" },
+    { id: "detectJump", kind: "reaction", icon: "fa-star-of-life", only: "starship" }, { id: "trackJump", kind: "fullRound", icon: "fa-location-crosshairs", only: "starship" },
     { id: "aidAttackSensors", kind: "standard", icon: "fa-handshake-angle" }, { id: "astrogate", kind: "free", icon: "fa-route", only: "starship" }
   ],
   engineer: [{ id: "regulatePower", kind: "swift", times: 3, icon: "fa-bolt" }, { id: "repairHit", kind: "fullRound", icon: "fa-screwdriver-wrench", when: "hurtSystems" }],

@@ -56,7 +56,8 @@
       }
     ],
     "notes": "<p>Attack options: Fire-Link (Light Laser Cannons).</p>",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Republic Fleet Systems"
   },
   "prototypeToken": {
     "name": "Conductor-Class Short-Haul Landing Craft",

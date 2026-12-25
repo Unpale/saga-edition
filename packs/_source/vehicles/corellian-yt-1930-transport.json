@@ -64,7 +64,8 @@
     ],
     "notes": "",
     "escapePods": 1,
-    "emplacement": 10
+    "emplacement": 10,
+    "maker": "Corellian Engineering Corporation"
   },
   "prototypeToken": {
     "name": "Corellian YT-1930 Transport",

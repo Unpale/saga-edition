@@ -80,6 +80,8 @@
     "needsWorn": [
       "Gand Breathing Apparatus: suffocating"
     ],
+    "nativeWorld": "Gand",
+    "unsuitedDamage": "",
     "givesGear": [
       "Gand Breathing Apparatus"
     ]

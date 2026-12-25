@@ -58,7 +58,8 @@
     "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Cannon: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
     "kinds": [
       "speeder"
-    ]
+    ],
+    "maker": "Ubrikkian"
   },
   "prototypeToken": {
     "name": "UR-40M Patrol Speeder",

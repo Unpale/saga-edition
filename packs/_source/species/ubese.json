@@ -128,7 +128,9 @@
     ],
     "needsWorn": [
       "Ubese Environmental Suit: suffocating"
-    ]
+    ],
+    "nativeWorld": "Uba IV",
+    "unsuitedDamage": ""
   },
   "effects": [],
   "folder": null,

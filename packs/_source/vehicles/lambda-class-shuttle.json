@@ -91,7 +91,8 @@
       }
     ],
     "notes": "",
-    "escapePods": 4
+    "escapePods": 4,
+    "maker": "Sienar Fleet Systems"
   },
   "prototypeToken": {
     "name": "Lambda-Class Shuttle",

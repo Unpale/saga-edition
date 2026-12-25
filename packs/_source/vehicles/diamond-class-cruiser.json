@@ -98,7 +98,8 @@
       }
     ],
     "notes": "",
-    "escapePods": 25
+    "escapePods": 25,
+    "maker": "Commerce Guild"
   },
   "prototypeToken": {
     "name": "Diamond-Class Cruiser",

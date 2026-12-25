@@ -62,7 +62,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>It cannot move.</p><p>Sonic Cannon: range not given.</p>"
+    "notes": "<p>It cannot move.</p><p>Sonic Cannon: range not given.</p>",
+    "maker": "Gordarl"
   },
   "prototypeToken": {
     "name": "LR1K Sonic Cannon",

@@ -68,6 +68,7 @@
         "marksAs": "Protection"
       }
     ],
-    "inSight": true
+    "inSight": true,
+    "everyEnemy": true
   }
 }

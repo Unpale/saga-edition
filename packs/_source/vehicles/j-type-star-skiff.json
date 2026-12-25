@@ -71,7 +71,8 @@
     ],
     "notes": "",
     "escapePods": 1,
-    "emplacement": 2
+    "emplacement": 2,
+    "maker": "Theed Palace"
   },
   "prototypeToken": {
     "name": "J-Type Star Skiff",

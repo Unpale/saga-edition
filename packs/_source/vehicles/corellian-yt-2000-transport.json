@@ -78,7 +78,8 @@
     ],
     "notes": "",
     "escapePods": 2,
-    "emplacement": 10
+    "emplacement": 10,
+    "maker": "Corellian Engineering Corporation"
   },
   "prototypeToken": {
     "name": "Corellian YT-2000 Transport",

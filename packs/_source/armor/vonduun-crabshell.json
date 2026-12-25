@@ -43,7 +43,10 @@
     "modifiers": [],
     "effects": [],
     "rules": [],
-    "description": "<p>Standard armor with no special rules. It stays attached to the wearer until the wearer dies or chooses to remove it.</p>"
+    "description": "<p>Standard armor with no special rules. It stays attached to the wearer until the wearer dies or chooses to remove it.</p>",
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

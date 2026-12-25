@@ -105,7 +105,8 @@
       }
     ],
     "notes": "<p>Tractor Beam: fired by the pilot or copilot or gunner.</p><p>Attack options: Focused Fire (1 Square).</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +51 here, +47 printed</li><li>Tractor Beam: +7 here, +5 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
-    "escapePods": 137
+    "escapePods": 137,
+    "maker": "Kuat Drive Yards"
   },
   "prototypeToken": {
     "name": "MedStar-Class Frigate",

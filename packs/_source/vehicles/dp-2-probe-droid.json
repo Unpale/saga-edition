@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Cover not given (left at the default).</p><p>Claw: range not given.</p><p>Space-Beacon Launcher: range not given.</p><p>Melee: Claw +4 (See Below).</p><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Cannon: +4 here, +2 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Space-Beacon Launcher: +4 here, +2 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
+    "notes": "<p>Cover not given (left at the default).</p><p>Claw: range not given.</p><p>Space-Beacon Launcher: range not given.</p><p>Melee: Claw +4 (See Below).</p><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Cannon: +4 here, +2 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Space-Beacon Launcher: +4 here, +2 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
+    "maker": "Duwani Mechanical Products"
   },
   "prototypeToken": {
     "name": "DP-2 Probe Droid",

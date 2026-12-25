@@ -70,7 +70,8 @@
       }
     ],
     "notes": "<p>Concussion Projectiles: range not given.</p>",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Hoersch-Kessel Drive, Inc."
   },
   "prototypeToken": {
     "name": "Vaya-Class Scout Ship",

@@ -363,7 +363,7 @@ export async function atDeadDoor(wall) {
     buttons: [{ action: "force", label: D("force"), icon: "fa-solid fa-hand-fist" }] });
   if ( go !== "force" ) return;
   const { promptCheck } = await import("./rolls.mjs"), actor = token.actor;
-  return promptCheck(actor, { mod: actor.system.halfLevel + actor.system.abilities.str.mod + actor.system.conditionPenalty + (actor.system.modifiers.totals["ability.str"] ?? 0), flavor: D("force"), targets: ["ability.str"], use: { call: `danger:${wall.parent.id}:force:${wall.id}:${token.id}`, resolve: () => ({ dc: null, notes: [], outcome: null, gains: null }) } });
+  return promptCheck(actor, { mod: actor.system.abilities.str.mod + actor.system.conditionPenalty + (actor.system.modifiers.totals["ability.str"] ?? 0), flavor: D("force"), targets: ["ability.str"], use: { call: `danger:${wall.parent.id}:force:${wall.id}:${token.id}`, resolve: () => ({ dc: null, notes: [], outcome: null, gains: null }) } });
 }
 
 /* -------------------------------------------- */

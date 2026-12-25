@@ -17,6 +17,13 @@
     {{/each}}
   </ol>
   {{/if}}
+  {{#if droid}}{{#unless droid.shell}}
+  <p class="hint droid-traits">{{#if droid.running.counted}}<strong>{{droid.running.since}}</strong>{{else}}{{droid.running.text}}{{/if}}
+    <button type="button" class="add" data-action="rechargeDroid" data-tooltip="{{localize 'SAGA.Droid.rechargeTip'}}"><i class="fa-solid fa-battery-full" inert></i> {{localize "SAGA.Droid.recharge"}}</button>
+    <button type="button" class="add" data-action="maintainDroid"><i class="fa-solid fa-dice-d20" inert></i> {{localize "SAGA.Skill.endurance"}}</button>
+    {{#if droid.running.gm}}<button type="button" class="add" data-action="countRunning" data-tooltip="{{localize 'SAGA.Droid.countTip'}}"><i class="fa-solid fa-clock" inert></i> {{localize (ifThen droid.running.counted "SAGA.Droid.countOff" "SAGA.Droid.countOn")}}</button>{{/if}}</p>
+  {{#if droid.running.overdue}}<p class="hint droid-traits warn"><i class="fa-solid fa-triangle-exclamation" inert></i> {{droid.running.overdue}}</p>{{/if}}
+  {{/unless}}{{/if}}
   <div class="block-head"><h3>{{localize "SAGA.Gear.weapons"}}</h3>
     <button type="button" class="add" data-action="createItem" data-type="weapon" data-tooltip="{{localize 'SAGA.Gear.addWeapon'}}"><i class="fa-solid fa-plus" inert></i></button>
     <button type="button" class="add browse" data-action="browseItems" data-type="weapon" data-tooltip="{{localize 'SAGA.Browse.button'}}"><i class="fa-solid fa-magnifying-glass" inert></i></button></div>

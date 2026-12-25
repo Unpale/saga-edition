@@ -39,30 +39,10 @@
     "effects": [
       {
         "label": "",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "skill.pilot",
-            "value": 5,
-            "formula": "",
-            "type": "",
-            "condition": "",
-            "group": "",
-            "useSkill": "",
-            "onlyFor": [
-              "Dogfight"
-            ]
-          }
-        ],
-        "action": ""
+        "applies": "self",
+        "duration": "manual",
+        "grants": "use",
+        "grantUse": "pilot-wingman"
       }
     ],
     "grantedSkills": [],

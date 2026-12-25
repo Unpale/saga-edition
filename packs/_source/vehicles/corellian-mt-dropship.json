@@ -98,7 +98,9 @@
       }
     ],
     "notes": "",
-    "escapePods": 9
+    "escapePods": 9,
+    "maker": "Corellian Engineering Corporation",
+    "emplacement": 5
   },
   "prototypeToken": {
     "name": "Corellian MT Dropship",

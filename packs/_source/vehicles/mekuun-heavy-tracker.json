@@ -90,7 +90,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p>",
+    "maker": "Mekuun"
   },
   "prototypeToken": {
     "name": "Mekuun Heavy Tracker",

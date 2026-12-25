@@ -49,7 +49,10 @@
     "effects": [],
     "rules": [],
     "description": "<p>A bio-implant that neutralises toxins in the blood: +5 equipment bonus to Fortitude Defense against poison.</p>",
-    "stackable": false
+    "stackable": false,
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

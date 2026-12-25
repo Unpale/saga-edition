@@ -47,7 +47,8 @@
     "effects": [],
     "rules": [],
     "description": "<p>Cybernetic strengthening of the skeleton. The host gains a +2 equipment bonus to damage threshold.</p>",
-    "stackable": false
+    "stackable": false,
+    "bodyPart": "skeleton"
   },
   "effects": [],
   "folder": null,

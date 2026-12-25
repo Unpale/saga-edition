@@ -50,6 +50,8 @@
     "needsWorn": [
       "Ultraviolet Visor: blind"
     ],
+    "nativeWorld": "Af'El",
+    "unsuitedDamage": "",
     "givesGear": [
       "Ultraviolet Visor"
     ]

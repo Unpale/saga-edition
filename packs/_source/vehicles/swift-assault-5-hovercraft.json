@@ -79,7 +79,8 @@
     "notes": "<p>Also counts as a speeder.</p>",
     "kinds": [
       "speeder"
-    ]
+    ],
+    "maker": "Mekuun"
   },
   "prototypeToken": {
     "name": "Swift Assault 5 Hovercraft",

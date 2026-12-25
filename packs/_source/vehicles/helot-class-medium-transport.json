@@ -63,7 +63,8 @@
       }
     ],
     "notes": "<p>Attack options: Fire-Link (Medium Laser Cannons).</p><p><strong>Differences from the printed block</strong></p><ul><li>Medium Laser Cannons: +2 here, +6 printed</li></ul>",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Cygnus Spaceworks"
   },
   "prototypeToken": {
     "name": "Helot-Class Medium Transport",

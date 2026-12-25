@@ -3,6 +3,14 @@
   <div class="block-head"><h3>{{localize "SAGA.Vehicle.wholeShip"}}</h3></div>
   {{> saga.shipOrders this}}
   {{/if}}
+  {{#if crewManeuvers}}
+  <div class="block-head"><h3>{{localize "SAGA.Vehicle.crewManeuver.title"}}</h3><span class="hint">{{crewManeuvers.count}}</span>
+    {{#if isGM}}<button type="button" class="add browse" data-action="browseManeuvers"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>{{/if}}</div>
+  {{#if crewManeuvers.list.length}}<ol class="item-list vehicle-systems">{{#each crewManeuvers.list}}
+    <li class="item-row" data-item-id="{{id}}"><div class="item-line"><a class="item-name" data-action="editItem">{{name}}</a>{{#if gunner}}<span class="tag">{{localize "SAGA.Vehicle.roles.gunner"}}</span>{{/if}}
+      <span class="controls">{{#if @root.isGM}}<button type="button" class="icon" data-action="deleteItem" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}</span></div></li>
+  {{/each}}</ol>{{/if}}
+  {{/if}}
   <div class="block-head">
     <h3>{{localize "SAGA.Vehicle.stations"}}</h3>
     {{#if troops}}<span class="hint">{{localize "SAGA.Unit.stationsHint"}}</span>{{else}}

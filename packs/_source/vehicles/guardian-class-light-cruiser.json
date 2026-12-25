@@ -91,7 +91,8 @@
       }
     ],
     "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Initiative: -1 here, -2 printed</li></ul>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Sienar Fleet Systems"
   },
   "prototypeToken": {
     "name": "Guardian-Class Light Cruiser",

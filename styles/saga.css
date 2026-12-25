@@ -4022,9 +4022,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-gamble .rung strong { font: 400 13px var(--saga-display); }
 .saga-gamble .won { display: grid; justify-items: center; }
 .saga-gamble .won b { font: 400 20px var(--saga-display); color: var(--saga-cyan); }
-.saga-gamble :is(.won, .duel, .throw) span { font-weight: 600; }
-.saga-gamble .throw { display: grid; justify-items: center; gap: 4px; min-width: 180px; padding: 12px; background: var(--saga-well); border: 1px solid var(--saga-line); border-bottom: 3px solid var(--saga-alert); }
-.saga-gamble .throw.good { border-bottom-color: var(--saga-ok); }
+.saga-gamble :is(.won, .duel) span { font-weight: 600; }
 .saga-gamble .mine { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 26px; }
 .saga-gamble .mine > div { flex: 1 1 240px; }
 .saga-gamble .mine h4 { margin-bottom: 6px; }

@@ -105,7 +105,8 @@
       }
     ],
     "notes": "<p>Attack options: Fire-Link (Laser Cannons).</p>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Incom"
   },
   "prototypeToken": {
     "name": "X4 Gunship",

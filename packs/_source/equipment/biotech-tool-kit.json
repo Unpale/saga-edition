@@ -46,7 +46,10 @@
     "rules": [],
     "description": "<p>Required to modify Yuuzhan Vong biotech, install a bio-implant, or alter other biological devices and living vehicles. Unlike a tool kit, its tools cannot be used as improvised weapons.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

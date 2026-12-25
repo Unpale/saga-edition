@@ -84,7 +84,9 @@
       }
     ],
     "notes": "",
-    "escapePods": 7
+    "escapePods": 7,
+    "maker": "Corellian Engineering Corporation",
+    "emplacement": 5
   },
   "prototypeToken": {
     "name": "Corellian Crix-Class Assault Shuttle",

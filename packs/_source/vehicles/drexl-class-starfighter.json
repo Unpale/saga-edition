@@ -83,7 +83,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>With its droid aboard: Mechanics +13, Use Computer +13.</p>"
+    "notes": "<p>With its droid aboard: Mechanics +13, Use Computer +13.</p>",
+    "maker": "SoroSuub"
   },
   "prototypeToken": {
     "name": "Drexl-Class Starfighter",

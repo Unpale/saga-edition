@@ -41,7 +41,8 @@
     "immune": [
       "inhaledPoison"
     ],
-    "wear": "body"
+    "wear": "body",
+    "madeFor": "Kel Dor"
   },
   "effects": [],
   "folder": null,

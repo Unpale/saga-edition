@@ -26,7 +26,8 @@
     },
     "styles/galaxy.css",
     "styles/galaxy-chart.css",
-    "styles/backdrop.css"
+    "styles/backdrop.css",
+    "styles/npc-paste.css"
   ],
   "languages": [
     {

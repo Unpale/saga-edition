@@ -51,3 +51,6 @@
 .saga-card.saga-scan .saga-scan-next { margin: 0; padding: 0 10px 8px; font-size: 11px; color: var(--saga-dim); }
 .saga-card.saga-scan .sc-verdict small { white-space: nowrap; }
 .saga-card.saga-scan .sc-cell .sc-l { letter-spacing: 0.08em; }
+
+/* A droid's maker: room for a company's name. */
+.saga.sheet.sheet.sheet .tab[data-tab="droid"] .suite-bar input[name="system.droid.maker"] { width: 200px; min-width: 200px; flex: none; }

@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Light Laser Cannons).</p>"
+    "notes": "<p>Attack options: Fire-Link (Light Laser Cannons).</p>",
+    "maker": "Slayn & Korpil"
   },
   "prototypeToken": {
     "name": "Besh-Type Starfighter",

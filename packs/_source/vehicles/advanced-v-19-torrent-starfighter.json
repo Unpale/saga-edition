@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Built to the Advanced vehicle template.</p><p>Attack options: Fire-Link (Medium Concussion Missiles).</p>"
+    "notes": "<p>Built to the Advanced vehicle template.</p><p>Attack options: Fire-Link (Medium Concussion Missiles).</p>",
+    "maker": "Slayn & Korpil"
   },
   "prototypeToken": {
     "name": "Advanced V-19 Torrent Starfighter",

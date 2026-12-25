@@ -9,7 +9,8 @@
     "hasDroidSystems": true,
     "droid": {
       "degree": 2,
-      "runSince": null
+      "runSince": null,
+      "maker": "Cybot Galactica"
     },
     "size": "small",
     "abilities": {

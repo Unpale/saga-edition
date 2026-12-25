@@ -501,7 +501,7 @@ function tooLateFor(actor, use, aimed) {
  * @returns {Promise<ChatMessage|null|undefined>} undefined: the ability itself is to be rolled; null: called off
  */
 export async function rollStandIn(actor, key, { flavor = "", use = undefined } = {}) {
-  const s = actor.system, k = key.slice(8), own = s.halfLevel + s.abilities[k].mod + s.conditionPenalty + (s.modifiers.totals[key] ?? 0), { isSpent: spent, markUsed } = await import("./effects.mjs");
+  const s = actor.system, k = key.slice(8), own = s.abilities[k].mod + s.conditionPenalty + (s.modifiers.totals[key] ?? 0), { isSpent: spent, markUsed } = await import("./effects.mjs");
   const way = (s.useStandIns ?? []).filter(x => (x.skill === key) && s.skills[x.from] && !spent(actor, x) && (s.skills[x.from].total > own)).sort((a, b) => s.skills[b.from].total - s.skills[a.from].total)[0];
   if ( !way ) return undefined;
   const signed = n => `${n < 0 ? "\u2212" : "+"}${Math.abs(n)}`, skill = game.i18n.localize(`SAGA.Skill.${way.from}`), ability = game.i18n.localize(SAGA.abilities[k]);
@@ -641,7 +641,8 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   const answered = (use?.dcFrom === "attack") ? attackOn(actor, use) : null, ally = answered ? guardedBy(actor, answered) : null;
   if ( ally && !actor.system.rules?.has("shieldsAllies") ) { const { spendForcePoint } = await import("./forcepoints.mjs"); if ( !(await spendForcePoint(actor)) ) return; }
   // Work on a trait of something of one's own, or on a thing that is paid by its cost: which, before anything is rolled.
-  const work = use?.traitWork ? await (await import("./techtraits.mjs")).planTrait(actor, use) : null;
+  // (traitwork.mjs: a droid or vehicle as the signature device and a biotech trait besides what techtraits.mjs does; some of it rolls nothing.)
+  const work = use?.traitWork ? await (await import("./traitwork.mjs")).planWork(actor, use) : null;
   if ( use?.traitWork && !work ) return;
   let thing = null;
   if ( use?.worksOn?.length || use?.worksOn?.size ) {
@@ -989,6 +990,9 @@ function renderCall(message, html) {
 /* -------------------------------------------- */
 
 export function registerSkillUses() {
+  // What goes with it and lives in files of its own.
+  import("./traitwork.mjs").then(m => m.registerTraitWork());
+  import("./nativeair.mjs").then(m => m.registerNativeAir());
   Hooks.once("ready", loadUses);
   // A use changed in the compendium is read again.
   for ( const hook of ["createItem", "updateItem", "deleteItem"] ) Hooks.on(hook, item => { if ( (item.type === "skillUse") && (item.pack === PACK) ) loadUses(); });

@@ -144,6 +144,9 @@ export function squaresApart(a, b, grid) {
   return Math.round(Math.max(dx, dy) / grid) + 1;
 }
 
+/** Reading where a ship jumped to from the radiation it left: the DC, harder for each hour since. */
+export const jumpTraceDc = (hours, rule = SAGA.jumpTrace) => rule.dc + rule.perHour * Math.max(0, Math.floor(hours || 0));
+
 /** Astrogation: the DC, and what the plotting conditions add to the check. */
 export function astrogation({ data = "current", navicomputer = true, holonet = true, rushed = false } = {}) {
   const a = R().astrogation;
@@ -251,7 +254,7 @@ export function crewNumbers(vehicle, actor) {
     const quality = raised ? ranks[Math.min(ranks.length - 1, ranks.indexOf(s.quality) + 1)] : s.quality;
     const q = SAGA.crewQuality[quality] ?? SAGA.crewQuality.normal, penalty = occupantPenalty(s.condition);
     n = { actor: null, name: V(`qualities.${quality}`), generic: true, bab: q.attack, level: 0, condition: penalty, misc: 0,
-      trained: () => quality !== "untrained", skill: () => q.check + penalty, has: rule => !!q[rule] || lent.includes(rule), proficient: () => true, vehicleReflex: 0 };
+      trained: () => quality !== "untrained", skill: () => q.check + penalty, has: rule => (!!q[rule] && ((rule !== "vehicularCombat") || !!SAGA.options?.genericManeuvers)) || lent.includes(rule), proficient: () => true, vehicleReflex: 0 };
   }
   // Four craft fly as one: a hero in one of them does no better than the rest.
   if ( n.actor && (s.unit?.kind === "vehicles") ) {
@@ -498,7 +501,9 @@ export function stationView(vehicle, station, view = vehicleView(vehicle), { own
       ammo: w.counted ? `${item.system.ammoLeft} / ${item.system.ammoCapacity}` : "", battery: w.guns > 1 ? w.guns : 0, unskilled: !w.proficient,
       severalText: (w.several > 1) ? ((w.shots === null) ? V("several", { n: w.several }) : V("severalLeft", { left: w.shots, n: w.several })) : "" }; });
   // The starship maneuvers of whoever sits here. A pilot's are for craft that can dogfight; a gunner's for a starship or an airspeeder, from a gunner's, pilot's or copilot's seat.
-  const maneuvers = (crew.actor?.itemTypes?.maneuver ?? []).filter(item => {
+  // (With the maneuvers switched off for the game, nobody has any. A generic crew's, by the optional rule, are the ship's own: the GM picked them.)
+  const known = (SAGA.options?.starshipManeuvers === false) ? [] : crew.generic ? (crewManeuvers(vehicle).open ? (vehicle.itemTypes?.maneuver ?? []) : []) : (crew.actor?.itemTypes?.maneuver ?? []);
+  const maneuvers = known.filter(item => {
     const who = item.system.crew || "pilot";
     return (who === "gunner") ? (["gunner", "pilot", "copilot"].includes(station.role) && SAGA.craftIs(vehicle, "starship")) : ((station.role === "pilot") && SAGA.craftIs(vehicle, "dogfight"));
   }).map(item => { const m = item.system, d = [...(m.descriptors ?? [])];
@@ -516,6 +521,18 @@ export function stationView(vehicle, station, view = vehicleView(vehicle), { own
     actions, weapons, maneuvers, vehicle: vehicle.uuid, vehicleName: vehicle.name
   };
 }
+
+/**
+ * Optional rule: what a generic crew has of starship maneuvers. open: the rule is on and the crew is good enough; pilot, gunner: how many of each
+ * kind it may have, and how many the ship holds now.
+ */
+export function crewManeuvers(vehicle) {
+  const each = (SAGA.options?.genericManeuvers && (SAGA.options?.starshipManeuvers !== false)) ? (SAGA.crewManeuvers[vehicle?.system?.quality] ?? 0) : 0;
+  const own = vehicle?.itemTypes?.maneuver ?? [], gunner = own.filter(i => i.system.crew === "gunner").length;
+  return { open: each > 0, each, pilot: own.length - gunner, gunner };
+}
+/** Whether one more maneuver of a kind fits a generic crew: "" or why not ("off", "full"). */
+export const crewManeuverRoom = ({ open, each, pilot, gunner }, kind) => !open ? "off" : (((kind === "gunner") ? gunner : pilot) >= each) ? "full" : "";
 
 /** How many of its action one of the crew's doings takes: work on power and shields goes quicker for some. */
 function timesOf(vehicle, crew, def) {
@@ -707,7 +724,7 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
   const crew = crewNumbers(vehicle, isVehicle(actor) ? null : actor);
   const state = changes => vehicle.update(Object.fromEntries(Object.entries(changes).map(([key, value]) => [`system.state.${key}`, value])));
   if ( act === "fire" ) return fireWeapon(vehicle, vehicle.items.get(weapon), view, { from: station });
-  if ( act === "maneuver" ) return useManeuver(vehicle, crew, crew.actor?.items.get(item), station);
+  if ( act === "maneuver" ) return useManeuver(vehicle, crew, (crew.generic ? vehicle : crew.actor)?.items.get(item), station);
   const def = (SAGA.crewActions[station.role] ?? []).find(a => a.id === act);
   if ( !def ) return;
   const label = V(`act.${act}`);
@@ -876,6 +893,15 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
     case "useSensors": return crewCheck(vehicle, crew, { skill: byHand, role, extra: together, title: label, lines: [V("note.sensors")] });
     case "searchShip": return crewCheck(vehicle, crew, { skill: "useComputer", title: label, lines: [V("note.search")] });
     case "communications": return crewCheck(vehicle, crew, { skill: "useComputer", dc: 5, title: label, lines: [V("note.communications")] });
+    // A ship entering or leaving hyperspace in the same system: found by its burst of radiation (a reaction), and its likeliest destination read from what lingers (a full round; harder by the hour).
+    case "detectJump": { const u = SAGA.jumpTrace; const r = await crewCheck(vehicle, crew, { skill: "useComputer", role, dc: u.dc, title: label, use: u.detect }); return r ? say(vehicle, V(r.pass ? "did.jumpSeen" : "did.jumpMissed", { name: vehicle.name })) : null; }
+    case "trackJump": {
+      const u = SAGA.jumpTrace, hours = await foundry.applications.api.DialogV2.prompt({ window: { title: label, icon: "fa-solid fa-location-crosshairs" }, classes: ["saga", "saga-roll-window"], position: { width: 360 }, rejectClose: false,
+        content: `<div class="form-group"><label>${escape(V("jumpHours"))}</label><div class="form-fields"><input type="number" name="h" value="0" min="0" step="1" autofocus></div></div>`, ok: { label: V("jumpRoll"), callback: (ev, button) => Math.max(0, Math.floor(Number(button.form.elements.h.value) || 0)) } });
+      if ( (hours === null) || (hours === undefined) ) return null;
+      const dc = jumpTraceDc(hours), r = await crewCheck(vehicle, crew, { skill: "useComputer", role, dc, title: label, use: u.track });
+      return r ? say(vehicle, V(r.pass ? "did.jumpTracked" : "did.jumpLost", { name: vehicle.name })) : null;
+    }
     case "intercept": return crewCheck(vehicle, crew, { skill: "useComputer", dc: 20, title: label, lines: [V("note.intercept")] });
     case "astrogate": return astrogate(vehicle, crew, view, byHand);
   }
@@ -1004,6 +1030,14 @@ async function onVehicleDown(vehicle, result) {
 
 /** Called once, at init. */
 export function registerVehicle({ applyDamageTo }) {
+  // Set-up, in the game settings: craft and droids already in the world are given what their compendium entries have since gained (maker, unused emplacement points, escape pods).
+  // The maneuvers system is the GM's to allow; a generic crew's maneuvers are an optional rule of the book's; a free feat for every hero is this table's own rule.
+  for ( const [key, on] of [["starshipManeuvers", true], ["genericManeuvers", false], ["freeStarshipTactics", false]] ) {
+    game.settings.register(ID, key, { name: `SAGA.Settings.${key}.name`, hint: `SAGA.Settings.${key}.hint`, scope: "world", config: true, type: Boolean, default: on, requiresReload: true, onChange: value => { SAGA.options[key] = !!value; } });
+  }
+  Hooks.once("setup", () => { for ( const key of ["starshipManeuvers", "genericManeuvers", "freeStarshipTactics"] ) SAGA.options[key] = !!game.settings.get(ID, key); });
+  game.settings.registerMenu(ID, "craftFacts", { name: "SAGA.Yard.facts.title", label: "SAGA.Yard.facts.open", hint: "SAGA.Yard.facts.hint", icon: "fa-solid fa-industry", restricted: true,
+    type: class extends foundry.applications.api.ApplicationV2 { async render() { (await import("./yard.mjs")).bringUpWorld(); return this; } } });
   Hooks.on("updateCombat", (combat, changed) => { if ( game.users.activeGM?.isSelf && ("round" in changed) ) keepFalling(combat); });
   Hooks.on("preUpdateActor", (actor, changes, options) => { if ( isVehicle(actor) && ("condition" in (changes.system ?? {})) ) options.sagaWasCondition = actor.system.condition; });
   Hooks.on("updateActor", async (actor, changed, options) => {

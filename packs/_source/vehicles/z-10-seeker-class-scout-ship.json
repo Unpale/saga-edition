@@ -56,7 +56,8 @@
       }
     ],
     "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +6 here, +1 printed</li><li>Light Laser Cannon: +4 here, +2 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Starfeld Industries"
   },
   "prototypeToken": {
     "name": "Z-10 Seeker-Class Scout Ship",

@@ -123,6 +123,15 @@ export function configureEffects() {
     for ( const t of blind ) await t.update({ "sight.enabled": true });
     if ( users.length ) await them.update(Object.fromEntries(users.map(u => [`ownership.${u.id}`, O.OBSERVER])));
   });
+  // What a kept result was for is over (nobody carries the effect it was made with any longer): the result goes too.
+  Hooks.on("deleteActiveEffect", async (effect, options, userId) => {
+    const f = effect.flags?.[ID] ?? {}, giver = (!f.heldResult && effect.origin && f.fromActor && (userId === game.user.id)) ? safeActor(f.fromActor) : null;
+    const kept = giver?.isOwner ? giver.effects.filter(e => e.flags?.[ID]?.heldResult && (e.origin === effect.origin)) : [];
+    if ( !kept.length ) return;
+    const all = new Set([...game.actors, ...((tokenIn(giver)?.parent)?.tokens.map(t => t.actor) ?? [])]);
+    if ( [...all].some(a => a && a.effects.some(e => (e.id !== effect.id || a !== effect.parent) && e.active && !e.flags?.[ID]?.heldResult && (e.origin === effect.origin) && (e.flags?.[ID]?.fromActor === f.fromActor))) ) return;
+    await giver.deleteEmbeddedDocuments("ActiveEffect", kept.map(e => e.id).filter(id => giver.effects.has(id)));
+  });
   Hooks.on("deleteActiveEffect", async effect => {
     const given = effect.flags?.[ID]?.sightGiven, lit = effect.flags?.[ID]?.sightLit, them = effect.parent;
     if ( !(given?.length || lit?.length) || !game.users.activeGM?.isSelf || !(them instanceof foundry.documents.Actor) ) return;
@@ -704,6 +713,9 @@ export async function endCheckEffects(actor, skill, sources = null) {
 
 export async function useEffect(actor, item, index, { amount: preset = 0, free = false, tokens = null, waive = false, given = null, endsOn = "", asTarget = false, alsoSelf = false, vars = {}, trigger = false, weapon = "", note = "", attacker = null } = {}) {
   let def = item.system.effects?.[index];
+  // A check made once and kept (a haze): while its result is held the same press costs nothing and rolls nothing; it judges whoever is targeted now.
+  const held = (!free && !trigger && def?.keepsResult) ? heldResult(actor, item) : null;
+  if ( held ) return judgeByHeld(actor, item, held);
   // A zone marked on the map, or given up again.
   if ( !free && (def?.placesZone || def?.endsZone) ) return (await import("./zone.mjs")).useZone(actor, item, index);
   // Only in a state it names (light armor or none): a player is refused, the GM is told.
@@ -798,6 +810,16 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     if ( short && !game.user.isGM ) return false;
   }
   // Set off by one creature and going on another: the ally it was about, or one pointed at. Called off, nothing is used.
+  const aimedFirst = tokens;
+  // Pressed by hand and meant for one of a side: pointed at on the map, unless somebody was handed in. Called off, nothing is used.
+  if ( ["ally", "enemy"].includes(def.landsOn) && !trigger && !free && !tokens && !def.alongside && (def.applies === "target") ) {
+    // (The one creature of that side already targeted will do.)
+    const me = tokenIn(actor), fits = t => !!t.actor && (t.actor !== actor) && !!me && ((def.landsOn === "ally") === (t.document.disposition === me.disposition));
+    const had = [...game.user.targets].filter(fits), got = (had.length === 1) ? had[0] : await pickTarget(actor, def.label ? `${item.name}: ${def.label}` : item.name);
+    if ( !got ) return;
+    if ( me && ((def.landsOn === "ally") !== (got.document.disposition === me.disposition)) ) ui.notifications.warn(game.i18n.format((def.landsOn === "ally") ? "SAGA.Effect.notAlly" : "SAGA.Effect.notFoe", { name: got.name }));
+    tokens = [got];
+  }
   if ( def.landsOn && trigger ) {
     const about = (def.landsOn === "about") ? fromUuidSync(vars.about ?? "") : null, got = (def.landsOn === "about") ? null : await pickTarget(actor, def.label ? `${item.name}: ${def.label}` : item.name);
     const doc = tokenIn(about), me = tokenIn(actor);
@@ -1067,16 +1089,28 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   if ( amount && (def.applies === "self") ) await replace(data);
   // What the same item puts on its user at the same time (the price of what it gives someone else).
   for ( const [i, other] of (item.system.effects ?? []).entries() ) {
-    if ( (i === index) || !other.alongside || !["self", "target"].includes(other.applies) ) continue;
-    // (Or on the creature it was used against.)
+    if ( (i === index) || !goesAlong(other, def) ) continue;
+    // (Or on everybody of a side near its user.)
+    if ( ["allies", "enemies"].includes(other.applies) ) {
+      const near = (await import("./triggers.mjs")).nearTo(actor, other.within || 999, other.applies).filter(t => t.document);
+      if ( near.length ) await relay("applyEffects", { keep: true, tempHp: null, targets: near.map(t => ({ scene: t.document.parent.id, token: t.document.id, steps: other.steps ?? 0, data: effectData(item, other, actor, { amount, target: t.actor.uuid }) })) });
+      continue;
+    }
+    // (Or on the creature it was used against; or on one of a side, pointed at now.)
     if ( other.applies === "target" ) {
-      const onto = (tokens ?? [...game.user.targets]).filter(t => t.actor && (t.actor !== actor) && t.document);
+      const name = other.label ? `${item.name}: ${other.label}` : item.name, got = other.landsOn ? await pickTarget(actor, name) : null, me = tokenIn(actor);
+      if ( got && me && ["ally", "enemy"].includes(other.landsOn) && ((other.landsOn === "ally") !== (got.document.disposition === me.disposition)) ) ui.notifications.warn(game.i18n.format((other.landsOn === "ally") ? "SAGA.Effect.notAlly" : "SAGA.Effect.notFoe", { name: got.name }));
+      if ( other.landsOn && !got ) continue;
+      const onto = (got ? [got] : (aimedFirst ?? tokens ?? [...game.user.targets])).filter(t => t.actor && (t.actor !== actor) && t.document);
+      if ( (other.markLimit > 0) && onto.length ) await trimMarks(actor, item, other, onto);
       if ( onto.length ) await relay("applyEffects", { keep: true, tempHp: null, targets: onto.map(t => ({ scene: t.document.parent.id, token: t.document.id, steps: 0, data: effectData(item, other, actor, { amount, target: t.actor.uuid }) })) });
       continue;
     }
     const made = effectData(item, other, actor, { amount, target: aimedAt[0]?.actor.uuid ?? "" });
     if ( amount ) await replace(made);
     await applyTo(actor, made, other.steps, lingers(other), other.tempHp ? { formula: other.tempHp, data: sourceData(actor, item) } : null);
+    // (What it hands somebody besides: an action for an ally, a move.)
+    if ( other.givesAction || other.grants || other.regains ) await (await import("./triggers.mjs")).giveBesides(actor, item, other, { other: aimedAt[0]?.actor ?? null, vars });
   }
 
   // What other items of its user's bring to whoever this one is used on.
@@ -1209,6 +1243,29 @@ export function marksHeld(actor, mark) {
   }
   return out;
 }
+const safeActor = uuid => { try { return fromUuidSync(uuid); } catch { return null; } };
+/** The result of an item's own check that its user still holds (kept by `keepsResult` for as long as the effect lasts). */
+export const heldResult = (actor, item) => actor?.effects?.find(e => e.active && (e.flags?.[ID]?.heldResult?.item === item.id)) ?? null;
+/** How a held result stands against a defense: it must equal or beat it. */
+export const heldBeats = (total, defense) => Number.isFinite(total) && Number.isFinite(defense) && (total >= defense);
+
+/** Those targeted now are judged by the result held: what the use does on a success goes on those it beats. Nothing is paid, nothing rolled. */
+async function judgeByHeld(actor, item, held) {
+  const h = held.flags[ID].heldResult, use = h.use ? await fromUuid(h.use) : null, say = (key, data) => game.i18n.format(`SAGA.Effect.${key}`, data);
+  const them = [...game.user.targets].filter(t => t.actor && (t.actor !== actor) && !t.actor.effects.some(e => e.active && (e.origin === use?.uuid) && (e.flags?.[ID]?.fromActor === actor.uuid)));
+  if ( !use || !them.length ) return ui.notifications.warn(say("heldNobody", { name: item.name, n: h.total }));
+  const { applyByResult } = await import("./useresults.mjs"), key = use.system.defense || "will", lines = [];
+  for ( const t of them ) {
+    const defense = t.actor.system.defenses?.[key]?.total ?? 10, success = heldBeats(h.total, defense);
+    await applyByResult(actor, use, { total: h.total, success, by: Math.abs(h.total - defense), tokens: [t] });
+    lines.push(say(success ? "heldBeat" : "heldMissed", { name: t.name, n: h.total, defense, what: game.i18n.localize(`SAGA.Defense.${key}`) }));
+  }
+  return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p><strong>${foundry.utils.escapeHTML(item.name)}</strong></p>${lines.map(l => `<p>${foundry.utils.escapeHTML(l)}</p>`).join("")}` });
+}
+
+/** Whether an effect with no button of its own goes on with this one: any of its item's, or only the one it names (`alongsideOf`, by label). */
+export const goesAlong = (other, def) => !!other?.alongside && ["self", "target", "allies", "enemies"].includes(other.applies) && (!other.alongsideOf || (other.alongsideOf.trim().toLowerCase() === String(def?.label ?? "").trim().toLowerCase()));
+
 /** Whether a mark that goes on one creature at a time is taken: its bearer still stands, or it was just let go of. */
 export const markTaken = (actor, item, def) => { const mark = def.marksAs || item.name;
   return actor.effects.some(e => e.active && (e.flags?.[ID]?.noMark === mark)) || marksHeld(actor, mark).some(h => !["dead", "unconscious"].some(s => h.actor.statuses?.has(s)) && !h.actor.system.helpless); };

@@ -34,6 +34,7 @@
     "opposedUse": "initiative-saber-lock",
     "shownWhen": [
       "holdingLightsaber"
-    ]
+    ],
+    "onlyWithRule": "saberLock"
   }
 }

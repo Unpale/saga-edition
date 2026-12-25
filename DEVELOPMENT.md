@@ -1447,8 +1447,10 @@ map; on the right a forecast, and the book's rating with its XP. Several encount
   `relay("gamble", { do: "look" })`. The GM's window shows the NPCs' cards, never the players'. With the hidden part gone (another GM's browser) the hand can be called off, which gives the bets back.
 - **A quick game**: the roll is a Wisdom check, or trained Deception, through `promptCheck` with the tag `gambling` (a modifier with `onlyFor: ["gambling"]` counts by itself: the
   Gambler talent) and `use.private`, which whispers the card to the GM so nobody sees which of the two it was. `count()` reads the message;
-  `reckon()` settles, and settles the difference when the roll changes later. `GAMES` says which games are pure luck.
-- **The card table** has five games, listed in `TABLES` (`pub.game`): `spike` in `gambling.mjs`, and `classic`, `shift`, `kessel`, `duel` (pazaak) in `gambling-games.mjs`.
+  `reckon()` settles, and settles the difference when the roll changes later. The rule is the Gambling sidebar, Core Rulebook 47: two ladders, `RUNGS` for a Wisdom check
+  against the house and `LUCK` for a bare d20 in a game of pure chance (`GAMES`: the cubes, always against the house). A Wisdom check has no half level in it. Cheating is Scum and
+  Villainy's use of Deception; a cheat the house caught loses the stake unless the GM lets them keep it (`seat.spared`).
+- **The card table** is the system's own, not a Saga rule: the world setting `cardGames` (off by default) shows its games in the set-up and the rules window. A table already open goes on without it. It has five games, listed in `TABLES` (`pub.game`): `spike` in `gambling.mjs`, and `classic`, `shift`, `kessel`, `duel` (pazaak) in `gambling-games.mjs`.
   The first three have bets and share one engine (`deal`, `play`, `onward`, `end`), each with its own hooks; the comment at `TABLES` says which. Kessel Sabacc and pazaak are matches:
   the buy-in is the stake, they have a `deal`, `play`, `thrown` and `choose` of their own, and rest in the phase `reveal` between rounds or sets, which any player still in may end (deed `next`).
   Ask `going(pub)` whether a hand or match is under way and `active(pub)` whether somebody may act in it.
@@ -2305,9 +2307,19 @@ current data in a droid aboard or sent by another ship (0; `storedFor`), or none
 "Chart the route" (offered with no data, or into or out of the uncharted region): a DC 20 check first, 30 minutes of scanning, 1d4 hours on the flight (`GALAXY.mapping`), and on arrival a datacard of the ship's own making.
 The lanes' courses (`path` on each of `LANES`), the worlds' places (`SPOTS`), the grid's extent and the galaxy's middle were read off a map of the galaxy as numbers.
 
-**The drawn galaxy as a map of the galaxy.** The regions are shapes, not rings: `fitZones` (galaxy-grid.mjs) puts each zone's edge, direction by direction, between the outermost world of the inner regions and the
-innermost of the outer ones (`ZONES`, `edgeAt`, `zoneAt`; `zonesNow` in galaxy-chart.mjs fits them once to the known worlds), so the zones bulge where the worlds do; a few worlds that share a square with a world of another
-region stay outside their own. They are drawn as tinted zones with crisp edges, their names in spaced capitals along their curves (each letter set out from the name's middle by `--fit`, the plate's fitted width, so a name keeps its
+**The drawn galaxy as a map of the galaxy.** The regions are crescents about the Deep Core, open to the west, where everything is the Unknown Regions: `REGION_SHAPES` (galaxy-grid.mjs) holds, for a list of directions, how far
+out each region ends (`REGION_ORDER`, `shapeEdge` a smooth curve through them, `regionOf`), the Deep Core's disc (a little east of the middle the crescents turn about) and the width of Wild Space beyond the Outer Rim. The numbers were read
+off a map of the galaxy's territories that carries the standard grid (its grid lines gave the place of every point; nothing of the picture is kept). They are drawn as the map has them and are not bent toward the worlds: **the book wins**,
+a world keeps the region its rulebook gives it for every rule and in its record and tooltip, wherever it lies among the shapes (fifteen placed worlds lie in another zone than their book's region).
+**The disc** under the regions (`DISC`, `armAngle`, `armLine`, `discLight` in galaxy-grid.mjs; `LOOK`, `discCanvas`, `cloud` in galaxy-chart.mjs): a full, luminous disc set by measurement against a map of the galaxy. The map's star cloud
+alone was measured (labels, lines and dots taken out by a median over small blocks) and what the code draws was measured the same way, until the two agreed: brightness by distance, the core's place and size, where the edge falls off,
+the arm to gap ratio and the variation round the disc at six distances, the pitch of the three-arm (8 degrees) and four-arm (11 degrees) patterns, and patchiness at four sizes. `DISC` holds the shape (middle, bar, rim, light by
+distance, arm sets), `LOOK` how cloud is laid over it (ruffle, clumps, feathers drawn out along a steeper winding, three sizes of mottling, dust, tone). The arms are faint: about 1.2 to 1.5 times brighter than the gaps, as on the map.
+The picture is made once per client, the same every time. Change the values together and measure again; one alone breaks the agreement.
+**Territories** (galaxy-territories.mjs): `TERRITORIES`, each a name, the rule region it belongs to, where its name stands (`at`, the roomiest place inside) and its outline as grid points, measured off the territories map (each
+territory's extent found by its colour, its edge followed and thinned; neighbours share the very same points along a border; a territory in several regions is several entries of one name; one the map shows only as a cloud has no
+outline); `territoryAt`, `middleOf`. An optional layer of the chart with no effect in the rules: the "Territories" key beside the zoom keys (`groundView`, `ui.territories`, each viewer's own, off at first) draws the outlines as fine
+lines with the names inside (the `big` ones at the whole view, the rest from the middle view on), and a world's record names the territory it lies in (`territoryOf`, read-only). They are drawn as tinted zones with crisp edges, their names in spaced capitals along their curves (each letter set out from the name's middle by `--fit`, the plate's fitted width, so a name keeps its
 size at every view), the lanes bold with their names along them, on a creamy middle and a blue-white disc on black. HoloNet access is the world setting `holonetOpen`, which only the GM changes for one jump in the plot window.
 A route the party charted is sold only for the worth the GM gives its card (`nav.worth`; `chartedWorth` in selling.mjs).
 
@@ -2420,6 +2432,28 @@ whole sphere being one map; for those the shader adds detail where it is looked 
 the surface point for the ground's grain and the small bays of its coasts, and on the cloud shell for billows), at about half a
 millisecond a frame on the test machine. A known world picked on the Lone World look has its suns put in view (`presetOf(world, look)`).
 
+**How a coded planet's surface is made** (`worldBake`, `CLOUD_MAP`, `WORLD` in `backdrop-parts.mjs`). Geography comes in layers.
+First the great shapes: `continents()` bends a slow field by three others (`bend`), so a world has a handful of basins and uplands
+with ragged, coast-like outlines; kinds 1, 3 and 4 take their heights from it, the others use it for their regions (a rocky
+world's dark plains, a city's old seas with the brightest districts along their shores, a lava world's seas of fire). Then what
+is particular to the kind: a desert has dark basin floors below `sea` with pale shores, rust-stained regions, dune belts along
+the winds, canyons and scarps (`lines()`: thin wandering lines where a slow field crosses its middle; never thresholded ridges,
+which come out as blobs); worlds with seas have shelf seas paler than the deep, land coloured by rain, height and latitude, snow
+on the heights, rivers and lakes, towns gathered at the coasts and along roads; a rocky world has young craters with rays. Then
+grain. A desert's colours mean: `a` upland sand, `b` its palest ground, `c` basin floor, `d` the stain of whole regions.
+The heights map carries the height in red and open water in green; the display shader shades relief from it by the sun, adds a
+glint of the sun on water, and (large worlds only) embosses small shapes by the same light. Weather is one more map of the
+sphere, made once: systems, sheets drawn along the winds, broken cloud, and up to three storms that wind what is near them
+round an eye (`plan.cyclones`, the way round set by the hemisphere; a recipe's `cyclones` gives their number, a desert has
+none); the clouds throw a shadow, taken a little way towards the sun. Air: the ground pales into the air's colour towards the
+limb, the terminator reddens, a thin rim glows outside the disc on the lit side and very faintly on the dark side; none of it
+on airless worlds. Two suns together make a day no brighter than one (the light is brought back to one sun's worth).
+The baked maps take their noise from a small texture of chance (`VOLUME`, `volumeOf`: value noise by two lookups) instead of
+working out hashes in the shader: the first use of a kind's shader then costs about 0.4 to 1.9 s to prepare on the test
+machine where it took 4 to 14 s, and a later build of the same kind about 10 to 65 ms (the browser keeps prepared shaders).
+The display shader keeps its own worked-out noise. A scene saved before this keeps the air colour, sun colours and cloud
+switch it was saved with: pick its world again in the Backdrop tab to take the world's present recipe.
+
 **Known worlds** (`module/worlds-data.mjs`, `module/worlds.mjs`). `WORLDS` is plain data, one object per world, keyed by `slug`:
 the facts of its rulebook entry (region, climate and its words, gravity, moons, hours of day, days of year), its suns and its
 air, a fixed `seed`, `assumed` (which of gravity, day and year its entry does not give: those are taken as on Earth, normal
@@ -2433,7 +2467,11 @@ still adjustable, and the recipe's colours hold as long as the kind is still the
 chart, a world's record has "Known world", which fills name, region, gravity, atmosphere and climate and keeps `known` (the
 slug) on the record. No picture is shipped or looked up: a GM who wants their own picks it with the file picker as for any world.
 
-**Photographs for skies** (`module/backdrop-skies.mjs`, `assets/space/`). Nine telescope photographs (2048 pixels, WebP, 5.4 MB)
+**Photographs for skies** (`module/backdrop-skies.mjs`, `assets/space/`). The pictures are background plates, not photographs to be
+looked at: made from the originals by `plates.mjs` beside the asteroid renderer (a median filter takes out the pin-point stars and
+the sensor noise, a blur softens the rest), because a 2048-pixel picture over a 4000-pixel scene is seen magnified three or four
+times at the zoom people play at, where stars and noise turn to grain. The sharp things of the sky are the code-drawn stars over
+it, and `photoSky` adds faint wisps in the plate's own colour that come in only at close zoom. Seven telescope photographs (2048 pixels, WebP, 0.6 MB)
 and one sheet of asteroid shapes (0.6 MB) ship in `assets/space/`, each credited in `CREDITS.md` there and in the game under Game
 Settings, "Picture Credits" (`creditsHTML`; CC BY asks that the credit be visible to users). `SKIES` lists them with title, credit,
 licence, source and `suits`: the looks each can lie behind. Those looks (emission, reflection and dark nebula, supernova remnant,
@@ -2465,17 +2503,25 @@ the still picture is the moment nought. The colours are the two lists `DEEP` and
 It takes the scene's brightness itself (`gain: true`): its parts are lights added to one another, so the gain is one filter over the finished
 picture (`BRIGHT`, with `gained` of `backdrop-parts.mjs`); dimmed, its whites are cooled so that they do not stand grey against the blue.
 
-**The jump** (`module/jump.mjs`): GM Tools > Hyperspace Jump opens a small window with one choice, After the Jump (the looks that are
-registered, or "As It Is Now"), and the button Jump. What is most likely wanted is already chosen: from anywhere into the tunnel, out of the
-tunnel back to the look the scene had. `jump(scene, to)` tells every client by the system's socket (`op: "jump"`, with the scene and the
-moment it begins in the server's time); each client that looks at that scene plays `play` in `canvas.overlay`, which does not move with the
-map, so it runs over any backdrop and over an ordinary map. `moment(age)` is the whole timing (`TIMES`): the stars gather, are drawn out
-(`drawnOut`), the light swallows everything, and from `blind` to `hidden` nothing else is seen: that is when the GM's client changes the
-backdrop (`setBackdrop`). Whoever asks their system for less movement gets the map dimmed and shown again (`CALM`), no lines and no light.
-- Scene flag `backdropKept`: `{ <kind>: { seed, options, brightness } }`, how a look was set up when a jump replaced it; a jump back to that look brings
-  the same one. So a destination is set up in the scene's settings, the jump into the tunnel keeps it, and the jump out puts it back.
-- `looksOf(module)` finds the list of looks in the backdrops' module under any of a few likely names (a Map, an object, or a list, or a
-  function that gives one). If that module names its list otherwise, this is the one place to say so.
+**The jump** (`module/jump.mjs`) is a change of scene. GM Tools > Hyperspace Jump asks for the Destination (a scene, chosen by search),
+has the chip Bring Everyone (on) and the buttons Jump and, on a scene that is not in the tunnel, Into Hyperspace. Offered first (`suggest`): a
+scene on the world the star chart's course leads to (the scene's "On which world", `flags.world`; open space before a tunnel scene), else the
+scene the last jump here started from (`flags.jumpFrom`). Into Hyperspace goes to the world's tunnel scene (`tunnelOf`: the one made for
+it, `flags.jumpTunnel`, else any whose backdrop is the tunnel) and makes one, "In Hyperspace", the size of the scene left, global light on,
+where there is none. Tokens are never moved between scenes.
+- `jump(from, to, { everyone })` preloads the destination on every client (`game.scenes.preload`, broadcast), then tells them by the system's
+  socket (`op: "jump"`: from, to, everyone, and the moment it begins in the server's time). Who goes (`goes`): everybody when everyone is
+  brought, else whoever looks at `from`. With everyone the GM's client makes the destination the active scene at `TIMES.blind` (Foundry then
+  takes every user there; one that is active already: `pullUsers`), and a client that is not there `ALONE` ms later views it itself; without,
+  each client that goes views it itself at `blind`, by the clock, so a window that is not in front goes too.
+- The first half is common: `moment(age)` up to `blind`, when the light covers everything. Then it waits: `arrival` says when a client's
+  second half begins (its map of the destination is ready; never before `TIMES.hidden`; after `WAIT` whatever happens, so a slow or failed
+  load ends in the fade, not in a blank screen), and `moment(age, calm, arrived)` plays the lines falling back and the light fading from there.
+- The picture: stars and the opening light in `canvas.overlay`, made anew when a change of scene took the box away; the covering light is a
+  plain sheet (`#saga-jump-light`) put after the map's own element, under the interface, which no change of scene touches. Less movement
+  asked for: only that sheet, dark, down and up again (`CALM`).
+- The sound (the moment `jump`, see below) plays at the start on every client that goes.
+- A jump no longer changes a backdrop. The flag `backdropKept` it used to keep is dropped from every scene by the active GM's client at ready.
 
 **Centre the map on a ship** (`module/centre.mjs`): GM Tools > Centre the Map on a Ship takes the one ship that is selected, or the only
 ship on the scene, or asks with the search window. `shiftFor` gives the shift in whole squares that brings the ship's middle nearest the
@@ -2566,3 +2612,64 @@ of that kind (`schematicFor` of the chosen kind) from the same part-maker, the c
 **Ship weapons and point-blank range (fixer D, round 3).** A ship's weapon is fired with the bands of the craft's own `scale` (`vehicle.mjs` `weaponRanges`, `SAGA.vehicleRanges`); the distance is the gap between the two tokens' spaces, nearest edge to nearest edge, in squares of the map (`gunnery.mjs` `fireWeapon`). `pointBlank` / `beyondPointBlank` go into the gunner's own roll by the band fired at, so Point-Blank Shot counts inside the ship weapon's first band only. A target beyond long range: a player is refused, the GM is warned and the window opens on Long (`bandShown`), never on Point-blank. `triggerPointBlank` aboard a craft at starship scale reads the station's weapons alone (`aboardStarship`): with none, nothing is in range.
 
 **Far Shot, Great Shot and proficiency with a ship's weapon (fixer D, round 3).** `gunnery.mjs` `rangeCounted(band, { great, far })`: Great Shot moves the band one nearer for circumstances and penalty; Far Shot (the gunner's `weapon.closer` lines) takes the penalty of a nearer band and leaves the band, so Point-Blank Shot does not follow it; the two stack (Great Shot moves the band, Far Shot then takes the penalty of one band nearer still). A locked missile coming round again keeps its first bonus without the range part (`shot.ranged`) and pays range again without Far Shot. `vehicle.mjs` `weaponGroupOf`: a craft's weapon with no group of its own is of Heavy Weapons, for proficiency (`weaponView`) and for feats that ask for a group (`shotNumbers`, the gunner's roll).
+
+## Round 5
+
+**Makers, stock figures, tracing a jump.** A craft has `system.maker` (Details tab) and a droid `system.droid.maker`: a company name, plain data. `tools/fill-makers.mjs [--write] [--spare] [--list]`
+fills both in packs/_source from the owner index by name (the strict name, then the same words in another order or with a word more; never over a maker already there; only that field), and with
+`--spare` gives the stock starships of the makers in `SAGA.yard.makerSpare` their unused emplacement points where the file has no number of its own. `stockSpare` (yard.mjs) is that rule:
+the craft's own number, else its maker's for a starship, else `SAGA.yard.spare`. Craft and droids already in a world: the settings menu "Makers and Stock Figures" (`bringUpWorld`, `bringUp`)
+lists what each lacks of its compendium entry (maker; unused points where still the usual one; escape pods where none) and changes nothing until the GM says so. The system operator has
+`detectJump` (reaction, DC 25) and `trackJump` (full round, `jumpTraceDc`: 25 and 5 for each hour, asked for), figures in `SAGA.jumpTrace`. A hold's rows show the licence countdown
+(`dueText` in cargo.mjs's `cargoView`). Tests: tools/tests/mkr.mjs.
+
+**Cybernetics by body part, and a droid's running hours (implants.mjs, droid.mjs).** A cybernetic part has `bodyPart` (item data
+model, one of `SAGA.bodyParts`; blank: chosen in the install window, which an advanced cybernetic must have). A rejected advanced
+cybernetic adds its part to the actor flag `closedParts`; `partClosed` keeps further advanced ones out of that part (a player is refused,
+the GM warned), and a plain prosthesis installed in the same part takes the rejected one out and ends its persistent condition. The gear
+tab lists what is in the body part by part (`bodyContext` / `bodyRows`), where the GM may open a part again (`reopenPart`). The natural
+weapon a bio-implant grows has three forms, one for each damage type it may deal (`NATURAL_TYPES`). A droid's hours since its last
+recharge are worked out from the world clock and `system.droid.runSince` (`runningHours`): "Recharged" stamps it for a player's droid
+and for any other whose hours the GM has switched on (`countRunning`, the clock button on the droid tab); past 100 hours the tab tells
+the GM the hour's Endurance check (`overdueDc`: 10, and 1 more each hour), which `maintenanceCheck` rolls at that DC. Nothing is
+applied by itself. A recharge takes off the steps the failed checks cost. A part the body has two of (`SAGA.bodyPairs`) also has
+`bodySide`: its place is "eye:left" (`placeOf`), which is what a rejection closes, what a plain prosthesis replaces and what the GM
+reopens; `bodyPlaces` lists both sides. The NPC sheet's gear tab has the same hours line and buttons for a droid.
+
+**Signature machines, biotech traits and native air (fixer C).** `module/traitwork.mjs` (reached from skilluse.mjs `rollUse` through a use's `traitWork`, registered from `registerSkillUses`): `nameMachine` names a droid or vehicle the character's player owns the signature device (character flag `signatureMachine`, machine flag `signatureOf`; a carried signature thing or an earlier machine loses its idle trait), `fit` on such a machine fits a Tech Specialist trait through yard.mjs `giveTrait` (the second at DC 30, the earlier kept in the machine's flag `traitSpare`), `switchMachine` brings the other in for a swift action; the first and last roll nothing. `biotech` is the Biotech Specialist modification: thing and trait are picked, the traits being the upgrades marked `biotech` (data/item.mjs; the compendium's and the world's), priced by workshop.mjs `priceOf` (halved by `use.halfCost`) and fitted by upgrades.mjs `fitUpgrade` on success. `isSignatureOf(crafter, machine)` is there for the yard to allow taking 10. `module/nativeair.mjs`: species fields `nativeWorld` and `unsuitedDamage`; `settleAir(actor)` (GM client; on a missing-gear effect appearing, a token placed, a scene's world, seal or switch changed, a fight starting) switches the worngear.mjs effects off where `breathesFreely` says so (a scene on the home world that is not sealed, or the scene flag `nativeAir`, a checkbox beside the scene's world) and on elsewhere, whispering why, and gives the suffocating effect the species' dice as `turnDamage`, dealt by triggers.mjs at the start of its turns. Tests: tools/tests/round5c.mjs.
+
+**The audit of optional rules (sweeper).** Every rule a book presents as optional is a world setting named "Optional rule: ...", off by default, read through `SAGA.options.<key>`: `dailyForcePoints`, `darkSideTemptation`, `resistDarkSide`, `borrowDarkness`, `helpingHand`, `slowAtonement`, `backgrounds`, `limitedFreeActions`, `multipleSecondWinds`, `edgeOfExhaustion`, `maiming`, `sacrificialAppendage`, `droidQuirks`, `droidReactivation`, `droidSalvage`, `saberLock`, `simpleDroids`, `shipUpkeep`, `shipSystemDamage`, and now `heirloomItems` (Legacy Era Campaign Guide, p. 97, registered with the others in `registerRecovery`). While heirlooms are off `heirloomFields` gives nothing (so fulfilling a destiny offers no heirloom), the Destiny tab has no "leave an heirloom" button and an item's sheet has no heirloom field; an item that already is one keeps its benefit and its field, so it can be cleared. A skill use that belongs to an optional rule carries `onlyWithRule` (the setting's key): it is neither listed nor rolled while the rule is off; Saber Lock now has it. Left as they are, for the owner: "Destinies" is on by default though the Core Rulebook (p. 112) calls the system optional; `groupInitiative`, `proneTotalCover` and `vehicleInitiative` are not named optional rules. The table is in `tools/authoring/playtest/fixes/round5-S.jsonl`. Tests: tools/tests/sweep.mjs.
+
+**One press (fixer D).** Three things bring a two-press talent down to one. (1) `alongside` effects (effects.mjs, `goesAlong`) now also go on everybody of a side near the user (`applies` allies / enemies with `within`), or on one creature pointed at on the map (`landsOn` ally / enemy on the alongside effect itself), keep to a `markLimit`, and do what they hand somebody besides (`givesAction`, `grants`, `regains`); the new effect field `alongsideOf` ties one to the effect of that label, for an item whose buttons each have their own part. An alongside part of a triggered effect that itself lands on an ally still goes on the creature first aimed at. (2) `straightOn(item, def)` (triggers.mjs `settle`): what follows a success with the item's own skill use (`followsOwnUse`) and is no choice (not `asks`, no cost, no action but free, no check or amount of its own) is taken at once, with no card. (3) Data: a talent whose own button repeated what its skill use already does on a success now has that button open the check (`grants: "use"`, `grantUse`), so the effect comes of the roll and never without it.
+
+**NPC from a Statistics Block** (`module/npc-paste.mjs`, its window `module/npc-paste-window.mjs`, `styles/npc-paste.css`; GM Tools, GM only;
+tests `tools/tests/npcpaste.mjs`). The GM pastes the text of a statistics block (a character, a beast or a droid; a book's layout with
+"Init", "Defenses Ref .. (flat-footed ..), Fort .., Will ..", "hp ..; Threshold ..", or the labels spelled out with colons; lines cut by a
+page's width are joined) and gets an ordinary `npc` actor. `readBlock(text, { classes })` turns the text into the same fields
+`tools/authoring/fetch-npc-blocks.mjs` made (plus `read` and `unread`, the lines as understood and those that were not);
+`assemble(block, packs, picks)` is the logic of `gen-npcs.mjs` moved into the game: classes, species, feats, talents, Force powers and
+lore, droid systems, weapons, armor and equipment are copies of the compendium entries of those names (exact, then without the bracket,
+singular, alias), a creature's own attacks become natural weapons, what has no entry is a line of the actor's notes, and `matches`
+says what each name was matched to (`picks` holds the GM's own choice for a name, made with the search window). A droid's listed scores
+have its degree's and size's adjustments taken out, as a species' are. `compare(listed, worked)` sets the printed numbers beside what
+the system works out from the pieces (`workedOut` prepares the data as an unsaved actor); `settle` does it in two steps, the defenses
+first and then the Damage Threshold and the rest, and `holdPrinted` writes the adjustment the sheet has for a number that is to stay
+as printed: a defense's or a skill's `misc`, a beast's `naturalArmor`, the threshold's `misc`. Base attack, grapple and attack bonuses
+have no such adjustment: where they differ it is said in the notes. The block's own figures are kept in `flags.saga-edition.listed`,
+as on the ready-made NPCs. Nothing is made until the GM presses Create in the review.
+
+**The owner's answers to the audit, and ability checks (sweeper).** "Optional rule: destinies" keeps its default on (the Core Rulebook presents destinies as optional; the owner wants them in use). `apprentices` ("Optional rule: padawans and apprentices", Jedi Academy Training Manual p. 43, off): registered in `registerApprentices`; off, "Take on a Padawan" is not in the actors' list and `takeApprentice` does nothing; an apprentice already named keeps its bond, its place on the master's sheet and its parting. With backgrounds off, a background already on a character is listed on the Classes tab as not in use (`backgroundsIdle`) and can be removed; it still does nothing. Two settings are GM's-choice clauses of the Core Rulebook's combat chapter and are not named optional rules: `groupInitiative` (Initiative: to save time the GM can make a single check for all the opponents, with the lowest modifier among them, "at the GM's option") and `proneTotalCover` (the prone condition: being prone behind cover may give total cover, "subject to the GM's discretion"); both off by default. **An ability check is 1d20 + the ability's modifier** (Core Rulebook, Abilities, "Ability Checks"), with the condition penalty and whatever bears on `ability.<key>`: no level. Half the level had been added on the sheet's ability rolls, a skill challenge's ability keys (`keyOf`), resisting the dark side (temptation.mjs), forcing a dead door (dangers.mjs), a hazard's plain Strength check (hazards.mjs), the Constitution check to wake (recovery.mjs) and the Strength check against Force Thrust and Repulse (`strengthBonus`, contest.mjs: Strength, base attack bonus, size, footing). A skill check is half the level + the key ability + 5 if trained, trained or not (data/actor.mjs). Tests: tools/tests/sweep.mjs, contest.mjs.
+
+**Who built it, maneuvers as settings, and where three settings come from.** A craft has `system.builtBy` / `builtByName` and a droid `system.droid.builtBy` / `builtByName`: who built that one machine
+(`markBuilt`, `builderOf`, `builtChange` in yard.mjs), written when a build step finishes at the workstation and when a design is finished at the yard (the project's crafter, never a helper), shown on
+Details, and set by the GM by search (`pickBuilder`). The Signature Device list (`machinesFor` in traitwork.mjs) offers what the character built first, then what their player owns. At the yard a
+trait step may be taken at 10 by the machine's own signature maker, and a Biotech Specialist (`SAGA.yard.biotech`: the use that marks them, the rule `livingCraft` that marks the craft) may give a
+living craft its Dexterity or speed trait (`mayTrait`). World settings registered in vehicle.mjs: `starshipManeuvers` (on; off: no station has maneuvers), `genericManeuvers` (optional rule, off:
+`crewManeuvers`, `crewManeuverRoom`, `SAGA.crewManeuvers`; the maneuvers are items on the ship, picked on its Crew tab) and `freeStarshipTactics` (the table's own rule, off: data/actor.mjs adds
+`SAGA.freeTacticsFeat` to a hero's feats held by name). Sources: `vehicleInitiative` (on) is one of the two ways the Core Rulebook's vehicle combat rules give for initiative (each character rolls, or one
+check for each vehicle with its pilot's modifier, everyone aboard acting on it): neither is marked optional. Starship maneuvers: Starships of the Galaxy, the chapter's note that the GM allows or disallows the
+system; generic crews with maneuvers: the same book, p. 29 sidebar.
+
+**One way for one talent (fixer D).** A pressed effect that lands on one of a side (`landsOn` ally / enemy with `applies: "target"`) asks for that creature on the map unless the one creature of that side is already targeted (effects.mjs `useEffect`); a granted use that is made on every enemy in sight (`everyEnemy`) finds them itself, whoever the effect went on (triggers.mjs `giveBesides`). With these Protection and Force Haze are one press: the ally or the hidden are named, and the check on the enemies opens. Where a talent had both a button and a skill use for the same thing, the button now opens the check, or the wrong one of the two is gone (Suppress Force keeps only its offer on an enemy's Use the Force check).
+
+**A check made once and kept (fixer D).** Effect field `keepsResult`, on an effect that opens its item's own check (`grants: "use"`): the total rolled is kept on the user as an effect of its own (`flags.heldResult`: total, item, the use; same duration as the effect, same origin). While it is held, the same button costs and rolls nothing: whoever is targeted is judged by the kept total against the use's defense and gets what the use does on a success (effects.mjs `heldResult`, `heldBeats`, `judgeByHeld`; `giveBesides` stores it). It goes when its time is up or when nobody carries the effect it was made with any longer. Force Haze uses it.

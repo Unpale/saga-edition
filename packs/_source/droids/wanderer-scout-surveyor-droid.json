@@ -9,7 +9,8 @@
     "hasDroidSystems": true,
     "droid": {
       "degree": 5,
-      "runSince": null
+      "runSince": null,
+      "maker": "SoroSuub Corporation"
     },
     "size": "medium",
     "abilities": {

@@ -70,7 +70,8 @@
       }
     ],
     "notes": "<p>Attack options: Fire-Link (Medium Laser Cannons, Medium Concussion Missiles).</p>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Haor Chall"
   },
   "prototypeToken": {
     "name": "Penumbra-Class Attack Shuttle",

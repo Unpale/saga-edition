@@ -36,7 +36,10 @@
     "effects": [],
     "rules": [],
     "description": "<p>A grown replacement for a lost limb or organ. Once attached it works as well as the original, with no bonus and no penalty beyond those of any bio-implant.</p>",
-    "stackable": false
+    "stackable": false,
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -118,6 +118,66 @@ function customPrior(p, step, actor) {
   return n;
 }
 
+/**
+ * The emplacement points a stock starship leaves unused: its own number where it has one, else what its maker's stock ships have
+ * (one maker's have five), else one. Only starships have any to speak of by this rule.
+ */
+export function stockSpare({ own = null, maker = "", kind = "" }, rule = SAGA.yard) {
+  if ( Number.isFinite(own) ) return own;
+  return (rule.spareKinds.includes(kind) && rule.makerSpare[maker]) || rule.spare;
+}
+
+/**
+ * What a craft or droid of the world lacks of its compendium entry's facts. Only what was never set is filled: a maker where there is none,
+ * the unused emplacement points where the craft still has the usual one and its entry has more, escape pods where it has none and its entry has some.
+ * @returns {object}  { maker?, emplacement?, escapePods? }: the new values
+ */
+export function bringUp(mine, theirs, rule = SAGA.yard) {
+  const out = {};
+  if ( !mine.maker && theirs.maker ) out.maker = theirs.maker;
+  if ( (mine.emplacement === rule.spare) && (theirs.emplacement > rule.spare) ) out.emplacement = theirs.emplacement;
+  if ( !mine.escapePods && (theirs.escapePods > 0) ) out.escapePods = theirs.escapePods;
+  return out;
+}
+
+/** The world's craft and droids against their compendium entries (by where they came from, else by name): what would change, shown first; the GM then says yes. */
+export async function bringUpWorld() {
+  if ( !game.user.isGM ) return;
+  const esc = text => foundry.utils.escapeHTML(String(text ?? "")), rows = [];
+  for ( const [pack, mine, facts] of [["vehicles", a => isVehicle(a) && !a.system.unit?.kind, s => ({ maker: s.maker ?? "", emplacement: s.emplacement, escapePods: s.escapePods })], ["droids", a => isDroidActor(a) && !isVehicle(a), s => ({ maker: s.droid?.maker ?? "" })]] ) {
+    const pk = game.packs.get(`${ID}.${pack}`), index = pk ? await pk.getIndex() : [];
+    for ( const actor of game.actors.filter(mine) ) {
+      const from = actor._stats?.compendiumSource ?? "", entry = index.find(e => from.endsWith(`.${e._id}`)) ?? index.find(e => e.name === actor.name);
+      // (One with no entry of its own, a craft the GM made: what the rule gives its maker's stock ships.)
+      const source = entry ? await pk.getDocument(entry._id) : null, own = facts(actor.system);
+      const change = bringUp(own, source ? facts(source.system) : { maker: "", emplacement: (pack === "vehicles") ? stockSpare({ maker: own.maker, kind: actor.system.kind }) : 0, escapePods: 0 });
+      if ( Object.keys(change).length ) rows.push({ actor, change, droid: pack === "droids" });
+    }
+  }
+  if ( !rows.length ) return ui.notifications.info(Y("facts.none"));
+  const cell = (c, key) => (c[key] === undefined) ? "–" : esc(c[key]);
+  const go = await foundry.applications.api.DialogV2.confirm({ window: { title: Y("facts.title"), icon: "fa-solid fa-industry" }, classes: ["saga", "saga-roll-window"], position: { width: 560 }, rejectClose: false,
+    content: `<table class="saga-facts"><thead><tr><th>${esc(Y("facts.craft"))}</th><th>${esc(game.i18n.localize("SAGA.Vehicle.maker"))}</th><th>${esc(game.i18n.localize("SAGA.Vehicle.emplacement"))}</th><th>${esc(game.i18n.localize("SAGA.Vehicle.escapePods"))}</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.actor.name)}</td><td>${cell(r.change, "maker")}</td><td>${cell(r.change, "emplacement")}</td><td>${cell(r.change, "escapePods")}</td></tr>`).join("")}</tbody></table>`,
+    yes: { label: Y("facts.apply", { n: rows.length }) }, no: { label: game.i18n.localize("Cancel") } });
+  if ( !go ) return;
+  for ( const r of rows ) await r.actor.update(r.droid ? { "system.droid.maker": r.change.maker } : Object.fromEntries(Object.entries(r.change).map(([k, v]) => [`system.${k}`, v])));
+  return ui.notifications.info(Y("facts.done", { n: rows.length }));
+}
+
+/** Who built a droid or a craft: { uuid, name }. (Not its maker, the company whose design it is.) */
+export const builderOf = actor => { const s = isVehicle(actor) ? actor?.system : actor?.system?.droid; return { uuid: s?.builtBy ?? "", name: s?.builtByName ?? "" }; };
+/** The change that writes a droid's or craft's builder. */
+export const builtChange = (vehicle, who) => { const at = vehicle ? "system" : "system.droid"; return { [`${at}.builtBy`]: who?.uuid ?? "", [`${at}.builtByName`]: who?.name ?? "" }; };
+/** A droid or craft has been built: whoever led the work is its builder (helpers are not). */
+export const markBuilt = (actor, who) => (yardSubject(actor) && who) ? actor.update(builtChange(isVehicle(actor), who)) : null;
+/** Whether a crafter gives traits as a Biotech Specialist does, and whether a craft is biotech: a living one. */
+const biotechHand = who => (who?.items ?? []).some(i => [...(i.system?.grantsUses ?? [])].includes(SAGA.yard.biotech.use));
+const biotechCraft = actor => isVehicle(actor) && (!!actor.system?.rules?.has?.(SAGA.yard.biotech.rule) || (actor.itemTypes?.trait ?? []).some(i => i.system.rules?.has?.(SAGA.yard.biotech.rule)));
+/** Whether a crafter may give this machine a trait: a Tech Specialist any, a Biotech Specialist a living craft (its Dexterity or its speed). */
+export const mayTrait = (crafter, actor, trait = "") => has(crafter, "techSpecialist") || (biotechHand(crafter) && biotechCraft(actor) && (!trait || SAGA.yard.biotech.traits.includes(trait)));
+/** Whether a machine is this crafter's signature device: its Mechanics checks may then be taken at 10. */
+const signatureOf = (crafter, actor) => !!crafter && !!actor && (crafter.getFlag?.(ID, "signatureMachine") === actor.uuid) && (actor.getFlag?.(ID, "signatureOf") === crafter.uuid);
+
 /** A loose part on the workstation's shelf that would do for a step. */
 export function yardSpare(W, step) {
   const type = (step.kind === "vfit") ? "vehicleSystem" : (step.kind === "dfit") ? "droidSystem" : "";
@@ -164,7 +224,7 @@ export function yardPrice(W, p, step, actor, crafter) {
 /** Why a step cannot be tried by this crafter, in words; empty when it can. */
 export function yardRefusal(p, step, actor, crafter) {
   if ( !actor ) return Y("gone");
-  if ( (step.kind === "trait") && !has(crafter, "techSpecialist") ) return Y("needs", { rule: game.i18n.localize("SAGA.Rule.techSpecialist") });
+  if ( (step.kind === "trait") && !mayTrait(crafter, actor, step.trait) ) return Y("needs", { rule: game.i18n.localize("SAGA.Rule.techSpecialist") });
   if ( ["custom", "design"].includes(step.kind) && !has(crafter, "starshipDesigner") ) return Y("needs", { rule: game.i18n.localize("SAGA.Rule.starshipDesigner") });
   if ( (step.kind === "custom") && (customPrior(p, step, actor) >= SAGA.yard.custom.max) ) return Y("customMax", { max: SAGA.yard.custom.max });
   if ( (step.kind === "trait") && actor.getFlag(ID, "trait") ) return Y("traitHas");
@@ -211,7 +271,8 @@ export function yardNeed(p, step, actor, crafter) {
   if ( step.kind === "vremove" ) { const n = installNeed({ ep: step.ep + (step.more ?? 0), costMod: costMod(actor), workers: workForce(p, actor).n, free: step.ep + (step.more ?? 0) }); return { dc: 0, hours: Math.max(1, Math.round(n.days * day * R.install.remove)), noCheck: true, take10: false, shared: false }; }
   // Giving up cargo or pods is taking something out: half as long as fitting what it frees would take, with no check and no cost.
   if ( step.kind === "vgain" ) { const n = installNeed({ ep: step.n ?? 0, costMod: costMod(actor), workers: workForce(p, actor).n, free: step.n ?? 0 }); return { dc: 0, hours: Math.max(1, Math.round(n.days * day * R.install.remove)), noCheck: true, take10: false, shared: false }; }
-  if ( step.kind === "trait" ) { const n = traitNeed(worthOf(actor)); return { dc: n.dc, hours: n.days * day, take10: false, shared: true }; }
+  // (A signature device's maker may take 10 on the checks that modify it; a Biotech Specialist's trait never.)
+  if ( step.kind === "trait" ) { const n = traitNeed(worthOf(actor)); return { dc: n.dc, hours: n.days * day, take10: signatureOf(crafter, actor) && has(crafter, "techSpecialist"), shared: true }; }
   if ( step.kind === "custom" ) { const n = customNeed({ prior: customPrior(p, step, actor), costMod: costMod(actor), tries: step.tries ?? 0 }); return { dc: n.dc, hours: n.days * day, take10: true, shared: false }; }
   if ( step.kind === "design" ) {
     const cost = costOf(actor.system.cost) + p.steps.filter(s => s.kind === "vfit").reduce((sum, s) => sum + (s.base ?? 0), 0);
@@ -300,6 +361,8 @@ export async function yardSettle(W, p, step, actor, made, { total = 0, dc = 0, c
     if ( part ) await part.setFlag(ID, "custom", n + 1); else await actor.setFlag(ID, "custom", { ...(actor.getFlag(ID, "custom") ?? {}), [step.type]: n + 1 });
     return { state: "done", extra: {}, tail: "" };
   }
+  // (A design finished is a ship built: its designer built it.)
+  if ( made && (kind === "design") && crafter ) await markBuilt(actor, crafter);
   return { state: made ? "done" : "failed", extra: {}, tail: "" };
 }
 

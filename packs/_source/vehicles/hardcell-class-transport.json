@@ -98,7 +98,8 @@
       }
     ],
     "notes": "<p>Fighting space at character scale not given: that of its size is used.</p><p>With its droid aboard: Mechanics +6, Perception +6, Use Computer +6.</p>",
-    "escapePods": 151
+    "escapePods": 151,
+    "maker": "Techno Union"
   },
   "prototypeToken": {
     "name": "Hardcell-Class Transport",

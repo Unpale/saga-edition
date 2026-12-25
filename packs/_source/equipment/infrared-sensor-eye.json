@@ -40,7 +40,8 @@
       "darkvision"
     ],
     "description": "<p>A cybernetic replacement eye that sees heat as well as visible light, giving the host darkvision.</p>",
-    "stackable": false
+    "stackable": false,
+    "bodyPart": "eye"
   },
   "effects": [],
   "folder": null,

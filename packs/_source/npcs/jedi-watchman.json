@@ -1108,21 +1108,10 @@
         "effects": [
           {
             "label": "",
-            "applies": "target",
+            "applies": "self",
             "duration": "manual",
-            "steps": -1,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "",
-            "modifiers": [],
-            "action": "",
-            "bottomAttitude": "indifferent",
-            "strikeKinds": [
-              "mindAffecting"
-            ]
+            "grants": "use",
+            "grantUse": "persuasion-adept-negotiator"
           }
         ],
         "maxUses": 1,

@@ -76,7 +76,8 @@
         "cover": "cover"
       }
     ],
-    "notes": "<p>With its droid aboard: Initiative +9, Mechanics +13, Pilot +9, Use Computer +13.</p>"
+    "notes": "<p>With its droid aboard: Initiative +9, Mechanics +13, Pilot +9, Use Computer +13.</p>",
+    "maker": "Incom"
   },
   "prototypeToken": {
     "name": "T-65BR X-Wing Starfighter",

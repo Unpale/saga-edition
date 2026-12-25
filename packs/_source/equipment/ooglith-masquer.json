@@ -62,7 +62,10 @@
     "description": "<p>Gives a Yuuzhan Vong a +5 equipment bonus on Deception checks to pass as a Human. Putting it on or taking it off is a full-round action and moves the wearer -3 steps on the condition track; those steps recover normally.</p>",
     "stackable": false,
     "size": "fine",
-    "wear": "body"
+    "wear": "body",
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

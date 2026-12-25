@@ -77,7 +77,8 @@
       }
     ],
     "notes": "",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Ubrikkian Industries"
   },
   "prototypeToken": {
     "name": "Seltiss-2 Caravel",

@@ -41,18 +41,10 @@
     "effects": [
       {
         "label": "",
-        "applies": "target",
-        "duration": "thisTurn",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Flat-footed against attacks by {source} this turn.",
-        "modifiers": [],
-        "action": "",
-        "flatFooted": true
+        "applies": "self",
+        "duration": "manual",
+        "grants": "use",
+        "grantUse": "initiative-keep-them-reeling"
       }
     ],
     "grantedSkills": [],

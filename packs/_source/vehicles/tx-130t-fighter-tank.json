@@ -69,7 +69,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p>",
+    "maker": "Rothana Heavy Engineering"
   },
   "prototypeToken": {
     "name": "TX-130T Fighter Tank",

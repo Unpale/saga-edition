@@ -63,7 +63,8 @@
       }
     ],
     "notes": "",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Mon Calamari Shipyards"
   },
   "prototypeToken": {
     "name": "MC-24a Light Shuttle",

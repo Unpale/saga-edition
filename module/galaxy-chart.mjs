@@ -13,9 +13,9 @@
  * The arithmetic and the data are in galaxy-grid.mjs. Kept in the chart's setting: map.grid (a frame, for a picture lined
  * up), map.showGrid, map.lanes (true or false once the GM has switched them; by itself on over the drawn galaxy, off over a picture).
  */
-import { REGION_ORDER, REGION_SHAPES, fittedShapes, shapeEdge } from "./galaxy-grid.mjs";
+import { REGION_ORDER, REGION_SHAPES, shapeEdge, DISC, discLight } from "./galaxy-grid.mjs";
 import { TERRITORIES, territoryAt, middleOf } from "./galaxy-territories.mjs";
-import { SQUARES, LANES, LAYOUT, extent, frameOf, frameFrom, cleanFrame, toPicture, toGrid, crossingOf, letterOf, parseSquare, placeOfWorld, tierOf, lanePath, smoothPath, eased, midway, stars } from "./galaxy-grid.mjs";
+import { SQUARES, LANES, LAYOUT, extent, frameOf, frameFrom, cleanFrame, toPicture, toGrid, crossingOf, letterOf, parseSquare, placeOfWorld, tierOf, lanePath, smoothPath, eased, midway } from "./galaxy-grid.mjs";
 import { WORLDS } from "./worlds-data.mjs";
 
 const ID = "saga-edition";
@@ -59,25 +59,66 @@ export function spotFor(data, known, world) {
 /*  Drawing                                     */
 /* -------------------------------------------- */
 
-let fitted = null;
-/** The regions' shapes, their inner edges moved once to where the known worlds lie. */
-export const shapesNow = () => (fitted ??= fittedShapes(WORLDS.map(w => ({ region: w.region, ...(placeOfWorld(w) ?? {}) })).filter(w => Number.isFinite(w.x)), REGION_SHAPES));
+/** The regions' shapes, as the map has them. (A world keeps the region its book gives it, wherever it lies among them.) */
+export const shapesNow = () => REGION_SHAPES;
 
 let haze = null;
 /** The haze of stars as a picture, made once. */
-function hazeURL() {
-  if ( haze ) return haze;
-  const w = 1600, h = Math.round(w * (EXTENT.y1 - EXTENT.y0) / (EXTENT.x1 - EXTENT.x0)), c = document.createElement("canvas");
-  c.width = w; c.height = h;
-  const g = c.getContext("2d"), at = p => { const q = toPicture(DRAWN, { x: REGION_SHAPES.centre.x + p.x, y: REGION_SHAPES.centre.y + p.y }); return [q.x * w, q.y * h]; }, unit = DRAWN.sx * w;
-  const [cx, cy] = at({ x: 0, y: 0 }), glow = g.createRadialGradient(cx, cy, 0, cx, cy, unit * 11);
-  glow.addColorStop(0, "rgba(255, 246, 224, 0.95)"); glow.addColorStop(0.05, "rgba(255, 238, 205, 0.6)"); glow.addColorStop(0.16, "rgba(196, 214, 250, 0.22)"); glow.addColorStop(0.55, "rgba(120, 150, 215, 0.08)"); glow.addColorStop(1, "rgba(60, 80, 140, 0)");
-  g.fillStyle = glow; g.fillRect(0, 0, w, h);
-  const all = stars();
-  // The arms' glow first: every star once more, wide and very faint; then the stars themselves, warmer toward the middle.
-  for ( const s of all ) { const [x, y] = at(s); g.fillStyle = `rgba(150, 180, 245, ${(0.006 + (s.b * 0.016)).toFixed(3)})`; g.beginPath(); g.arc(x, y, unit * 0.42, 0, 6.3); g.fill(); }
-  for ( const s of all ) { const [x, y] = at(s), size = (s.b > 0.7) ? 2.2 : 1.4, warm = Math.max(0, 1 - (Math.hypot(s.x, s.y) / 4)); g.fillStyle = `rgba(${Math.round(205 + (warm * 50))}, ${Math.round(220 + (warm * 22))}, ${Math.round(255 - (warm * 40))}, ${Math.min(0.95, 0.2 + (s.b * 0.75)).toFixed(2)})`; g.fillRect(x, y, size, size); }
-  return (haze = c.toDataURL("image/png"));
+function hazeURL() { return (haze ??= discCanvas(1400).toDataURL("image/webp", 0.9)); }
+
+/** Cloud: the same at the same place every time, smooth, 0 to 1 (a few layers of it, each finer and fainter). */
+function cloud(x, y, layers = 4, seed = 7) {
+  const h = (i, j, k) => { let n = (Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(k + seed, 2147483647)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+  let sum = 0, amp = 0.5, total = 0;
+  for ( let k = 0; k < layers; k++ ) {
+    const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, sx = fx * fx * (3 - (2 * fx)), sy = fy * fy * (3 - (2 * fy));
+    const top = h(i, j, k) + ((h(i + 1, j, k) - h(i, j, k)) * sx), low = h(i, j + 1, k) + ((h(i + 1, j + 1, k) - h(i, j + 1, k)) * sx);
+    sum += (top + ((low - top) * sy)) * amp; total += amp; amp *= 0.5; x = (x * 2.03) + 11.7; y = (y * 2.03) + 5.3;
+  }
+  return sum / total;
+}
+
+/**
+ * How the cloud is laid over the disc's light: `turn` degrees and `push` squares the arms are ruffled by (over `turnScale`), `lift` + `clump` how strongly an
+ * arm shows along its length (in clumps of `clumpScale`), `edge` squares the rim wanders, `dust` how dark the lanes between arms get, `puff`, `mottle`,
+ * `fine` how much the cloud varies at three sizes (their scales beside them), `streak` how much it is drawn out into feathers along a steeper winding
+ * (`streakPitch` degrees, `streakRound` how many round the disc, `streakAcross` their change with distance, `streakSeed` which ones), `core` the bar's extra
+ * light, `gamma` and `gain` the tone, `stars` how many. The values were set by measuring what is drawn against a map's star cloud, measure for measure
+ * (arm to gap ratio round the disc at six distances, the arms' pitch, patchiness at four sizes, the core, the edge): change them together, not one alone.
+ */
+export const LOOK = { turn: 62, turnScale: 0.3, push: 1, lift: 0.3, clump: 1.9, clumpScale: 0.75, edge: 2.4, dust: 0.12, puff: 0.25, puffScale: 1.3, mottle: 0.26, mottleScale: 2.7, fine: 0.2, fineScale: 5, streak: 0.38, streakRound: 3.8, streakAcross: 0.9, streakPitch: 25, streakSeed: 43, core: 0.1, gamma: 1, gain: 1, stars: 26000 };
+
+/**
+ * The galaxy's disc as a picture (galaxy-grid.mjs DISC): a full, luminous disc of cloud, a creamy bar in its middle, broad arms that nearly touch with
+ * narrow darker lanes between, stars thickest where the light is. Always the same picture.
+ */
+export function discCanvas(w = 1400, look = LOOK, disc = DISC) {
+  const K = { ...LOOK, ...look };
+  const h = Math.round(w * (EXTENT.y1 - EXTENT.y0) / (EXTENT.x1 - EXTENT.x0)), c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d"), img = g.createImageData(w, h), d = img.data, gx0 = EXTENT.x0, gy0 = EXTENT.y0, per = (EXTENT.x1 - EXTENT.x0) / w, light = new Float32Array(w * h);
+  for ( let py = 0; py < h; py++ ) for ( let px = 0; px < w; px++ ) {
+    const x = gx0 + (px * per), y = gy0 + (py * per);
+    // The arms ruffled by slow cloud and broken into clumps along their length; then the cloud itself; and the dust, darker lanes midway between two arms.
+    const slow = cloud(x * K.turnScale, y * K.turnScale, 3, 3), clump = cloud((x * K.clumpScale) + 19, (y * K.clumpScale) + 3, 3, 29);
+    const { v, core, arm } = discLight({ x, y }, disc, { turn: (slow - 0.5) * K.turn, push: (cloud((x * 0.5) + 40, (y * 0.5) + 9, 3, 5) - 0.5) * K.push, lift: K.lift + (clump * K.clump), edge: (cloud((x * 0.8) + 3, (y * 0.8) + 77, 3, 41) - 0.5) * K.edge });
+    const puff = cloud(x * K.puffScale, y * K.puffScale, 5, 11), fine = cloud(x * K.fineScale, y * K.fineScale, 3, 17), mottle = cloud((x * K.mottleScale) + 13, (y * K.mottleScale) + 57, 4, 31);
+    // Streaks: cloud drawn out along the way the arms wind, so the arms come apart into shorter, narrower pieces.
+    const dx = x - disc.centre.x, dy = y - disc.centre.y, far = Math.max(0.2, Math.hypot(dx, dy)), wound = Math.atan2(dy, dx) - (Math.log(far) / Math.tan((K.streakPitch * Math.PI) / 180));
+    const streak = cloud((Math.cos(wound) * K.streakRound) + 50, (Math.sin(wound) * K.streakRound) + (far * K.streakAcross) + 50, 3, K.streakSeed), drawn = Math.max(0, Math.min(1, (far - 3) / 2));
+    const dust = 1 - (K.dust * (1 - core) * (Math.max(0, -arm) ** 1.5) * (0.35 + (1.3 * cloud((x * 1.7) + 70, (y * 1.7) + 31, 3, 23))));
+    const b = Math.max(0, Math.min(1, v * (1 + (K.puff * (puff - 0.5)) + (K.mottle * (mottle - 0.5)) + (K.fine * (fine - 0.5)) + (K.streak * drawn * (streak - 0.5))) * dust * (1 + (core * K.core))));
+    light[(py * w) + px] = b;
+    // Blue cloud, white where it is thickest, near black where there is none, cream in the bar.
+    const k = Math.min(1, (b ** K.gamma) * K.gain), warm = Math.min(1, core * 1.2), i = ((py * w) + px) * 4;
+    const r0 = 4 + (k * (30 + (k * k * 190))), g0 = 7 + (k * (96 + (k * k * 132))), b0 = 16 + (k * 236);
+    d[i] = r0 + ((255 - r0) * warm * k); d[i + 1] = g0 + ((244 - g0) * warm * k); d[i + 2] = Math.min(255, b0) + ((222 - Math.min(255, b0)) * warm * k); d[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  // The stars: the same ones every time, kept where the light is.
+  let s = 20770525; const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  for ( let n = 0; n < K.stars; n++ ) { const x = rnd() * w, y = rnd() * h, b = light[(Math.floor(y) * w) + Math.floor(x)], keep = rnd(), size = (rnd() > 0.93) ? 1.8 : 1.1, glint = 0.35 + (rnd() * 0.6);
+    if ( keep > (0.04 + (b * 1.1)) ) continue; g.fillStyle = `rgba(236, 242, 255, ${glint.toFixed(2)})`; g.fillRect(x, y, size, size); }
+  return c;
 }
 
 /** What lies under the worlds' marks on this chart: the drawn galaxy, or the grid and lanes over a picture lined up. Goes inside the plate. */
@@ -101,8 +142,9 @@ export function groundHTML(data, ui = {}) {
   if ( drawn ) {
     // The regions as they lie: crescents about the Deep Core, open to the west (galaxy-grid.mjs REGION_SHAPES, their inner edges moved to where the worlds are).
     const sh = shapesNow(), c = sh.centre, rad = d => (d * Math.PI) / 180, on = (r, d) => ({ x: c.x + (Math.cos(rad(d)) * r), y: c.y + (Math.sin(rad(d)) * r) }), rx = r => n1(r * f.sx * W), ry = r => n1(r * f.sy * H);
-    const line = pts => pts.map(p => P(p)).join(" L"), arc = (k, back = false) => { const pts = sh.angles.map((d, j) => on(sh.edges[k][j], d)); return back ? pts.reverse() : pts; };
-    const far = sh.angles.map((d, j) => on(sh.edges.at(-1)[j] + sh.fringe, d));
+    const line = pts => pts.map(p => P(p)).join(" L"), turns = []; for ( let d = sh.angles[0]; d < sh.angles.at(-1); d += 3 ) turns.push(d); turns.push(sh.angles.at(-1));
+    const arc = (k, back = false) => { const pts = turns.map(d => on(Math.max(shapeEdge(k, d, sh), k ? shapeEdge(k - 1, d, sh) : 0), d)); return back ? pts.reverse() : pts; };
+    const far = turns.map(d => on(shapeEdge(REGION_ORDER.length - 1, d, sh) + sh.fringe, d));
     bands += `<path class="zone wildSpace" d="M${line(far)}" />`;
     for ( let k = REGION_ORDER.length - 1; k >= 1; k-- ) bands += `<path class="zone ${REGION_ORDER[k]}" d="M${line(arc(k))} L${line(arc(k - 1, true))} Z" />`;
     // (The Core Worlds go round the back of the Deep Core as well.)

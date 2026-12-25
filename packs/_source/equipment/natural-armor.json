@@ -44,7 +44,10 @@
     "effects": [],
     "rules": [],
     "description": "<p>Bio-implant that grows a chitin layer on the skin. The recipient's natural armor bonus goes up by 1, or becomes +1 if it had none. A natural armor bonus stacks with an armor bonus.</p>",
-    "stackable": false
+    "stackable": false,
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

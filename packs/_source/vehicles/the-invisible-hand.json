@@ -154,7 +154,8 @@
       }
     ],
     "notes": "<p>Fighting space at character scale not given: that of its size is used.</p><p>Attack options: Focused Fire (2x2 Squares).</p>",
-    "escapePods": 15669
+    "escapePods": 15669,
+    "maker": "Free Dac Volunteers Engineering Corps"
   },
   "prototypeToken": {
     "name": "The Invisible Hand",

@@ -56,7 +56,8 @@
       }
     ],
     "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Laser Cannons, Double: +7 here, +5 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Hoersch-Kessel Drive, Inc"
   },
   "prototypeToken": {
     "name": "G-Type Light Shuttle",

@@ -56,7 +56,8 @@
       }
     ],
     "notes": "<p>Attack options: Fire-Link (Heavy Laser Cannons).</p>",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Galactic Power Engineering"
   },
   "prototypeToken": {
     "name": "GPE-7300 Space Transport",

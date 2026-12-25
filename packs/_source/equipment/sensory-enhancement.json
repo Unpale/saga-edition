@@ -47,7 +47,8 @@
     "effects": [],
     "rules": [],
     "description": "<p>Cybernetic augmentation of the sense organs. Penalties on the host's Perception checks to notice a target with concealment or total concealment are reduced by 2.</p>",
-    "stackable": false
+    "stackable": false,
+    "bodyPart": "senses"
   },
   "effects": [],
   "folder": null,

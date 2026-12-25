@@ -69,7 +69,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p>",
+    "maker": "Trast Heavy Transports"
   },
   "prototypeToken": {
     "name": "A-A5 Speeder Truck",

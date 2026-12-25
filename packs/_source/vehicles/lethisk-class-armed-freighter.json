@@ -71,7 +71,8 @@
     ],
     "emplacement": 3,
     "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Light Concussion Missiles: +7 here, +5 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Arakyd Industries"
   },
   "prototypeToken": {
     "name": "Lethisk-Class Armed Freighter",

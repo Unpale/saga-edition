@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 22 here, 17 printed</li><li>Flat-footed: 18 here, 13 printed</li><li>Damage threshold: 50 here, 80 printed</li><li>Initiative: +11 here, +6 printed</li><li>Grapple: +45 here, +50 printed</li></ul>"
+    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 22 here, 17 printed</li><li>Flat-footed: 18 here, 13 printed</li><li>Damage threshold: 50 here, 80 printed</li><li>Initiative: +11 here, +6 printed</li><li>Grapple: +45 here, +50 printed</li></ul>",
+    "maker": "SoroSuub Corporation"
   },
   "prototypeToken": {
     "name": "Fury-Class Starfighter",

@@ -122,17 +122,18 @@ function addWorld(stage, o, more = {}) {
 /* ---------- A photograph behind a look ---------- */
 
 /** The setting "Sky" of a look that has photographs: one of them, or drawn by code. */
-export function skyField(look) {
+export function skyField(look, first = null) {
   const mine = skiesFor(look);
-  return { key: "sky", type: "choice", label: T("field.sky"), initial: mine[0]?.key ?? "code", choices: { ...Object.fromEntries(mine.map(s => [s.key, T(`sky.${s.key}`)])), code: T("sky.code") } };
+  return { key: "sky", type: "choice", label: T("field.sky"), initial: first ?? mine[0]?.key ?? "code", choices: { ...Object.fromEntries(mine.map(s => [s.key, T(`sky.${s.key}`)])), code: T("sky.code") } };
 }
 
 /** Put the look's photograph on the stage as its farthest layer, with our own stars adding their light over it. Null: the look draws its sky itself. */
 function farSky(stage, look, starry = {}) {
   const sky = skyChoice(look, stage.options.sky, stage.photos);
   if ( !sky || sky.object ) return null;
-  stage.add(photoSky(stage, { src: `${SKY_FOLDER}/${sky.file}`, placement: skyPlacement(seedOf(stage.seed, "sky"), sky.w, sky.h, stage.width, stage.height), dim: skyDim(stage.gain) }));
-  stage.add(stars(stage, { over: true, density: sky.stars ?? 0.14, bright: 0.85, ...starry }));
+  stage.add(photoSky(stage, { src: `${SKY_FOLDER}/${sky.file}`, placement: skyPlacement(seedOf(stage.seed, "sky"), sky.w, sky.h, stage.width, stage.height), w: sky.w, h: sky.h, dim: Math.min(1, 0.5 * (sky.level ?? 1)) }));
+  // The plate has no stars of its own left: the sky's sharp things are ours, at every zoom.
+  stage.add(stars(stage, { over: true, density: sky.stars ?? 0.3, bright: 0.95, hero: 1.2, ...starry }));
   return sky;
 }
 
@@ -517,12 +518,12 @@ const LOOKS = {
     return stage.done();
   } },
 
-  darkNebula: { group: "cloud", fields: [skyField("darkNebula")], make(ctx) {
+  darkNebula: { group: "cloud", fields: [skyField("darkNebula", "code")], make(ctx) {
     const stage = new Stage(ctx), r = stage.rand("nd"), S = stage.short, A = [stage.width / S, stage.height / S], a = r.range(-0.6, 0.6);
     if ( farSky(stage, "darkNebula") ) return stage.done();
     // By code: a crowded sky with its faint glow, and dust before it that lets little through.
-    stage.add(stars(stage, { density: 0.62, bright: 1.1, band: { angle: a, at: 0, width: 0.5, amount: 0.4 } }));
-    stage.add(nebula(stage, { light: [A[0] * 0.5, A[1] * 0.5], scale: 1.4, flow: 1.6, fil: 0.2, bubble: 0.2, rim: 0.1, lo: 0.0, hi: 0.9, gain: 0.36, dust: 1.3, dustScale: 1.0, dustLo: 0.36, reflect: 0.05, lightR: 0.9, litMix: 0.2, veil: 0.1,
+    stage.add(stars(stage, { density: 0.9, bright: 1.7, hero: 1.3, band: { angle: a, at: 0, width: 0.6, amount: 0.5 } }));
+    stage.add(nebula(stage, { light: [A[0] * 0.5, A[1] * 0.5], scale: 1.4, flow: 1.6, fil: 0.15, bubble: 0.1, rim: 0.05, lo: -0.1, hi: 0.8, gain: 0.62, dust: 1.3, dustScale: 1.0, dustLo: 0.54, reflect: 0.05, lightR: 0.9, litMix: 0.2, veil: 0.1,
       emit: [0.55, 0.42, 0.34], emit2: [0.5, 0.45, 0.4], emit3: [0.4, 0.3, 0.3], dustTint: [0.5, 0.32, 0.2] }));
     return stage.done();
   } },

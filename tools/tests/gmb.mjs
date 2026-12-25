@@ -6,7 +6,8 @@ const near = (a, b, by = 1e-9) => assert(Math.abs(a - b) <= by, `${a} is not ${b
 let seed = 7; const rng = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 const cards = (...v) => { const used = {}; return v.map(x => { const s = used[x] = (used[x] ?? -1) + 1; return x ? (x * 10) + (Math.sign(x) * s) : s; }); }, name = (...v) => G.worth(cards(...v)).name;
 ok("the ladder", () => assert.deepEqual([4, 5, 9, 10, 14, 15, 19, 20, 24, 25, 40].map(t => G.payout("pazaak", 100, t)), [-100, -50, -50, 0, 0, 100, 100, 400, 400, 900, 900]));
-ok("the cubes are won or lost", () => assert.deepEqual([10, 11].map(t => G.payout("cubes", 100, t)), [-100, 100]));
+ok("the ladder of pure chance", () => assert.deepEqual([1, 15, 16, 17, 18, 19, 20].map(t => G.payout("cubes", 100, t)), [-100, -100, -50, 0, 100, 400, 900]));
+ok("only the cubes are pure chance", () => { assert.deepEqual(Object.keys(G.GAMES).filter(k => G.GAMES[k].luck), ["cubes"]); assert.equal(G.payout("wheel", 100, 15), 100); assert.deepEqual([["wheel", 14], ["wheel", 25], ["cubes", 14], ["cubes", 20]].map(x => G.rungOf(...x)), [2, 5, 0, 5]); });
 ok("against each other", () => {
   const r = G.versus([["a", 22], ["b", 19], ["c", 15], ["d", 12]].map(([id, total]) => ({ id, total, stake: 101 })));
   assert.deepEqual(r.map(x => x.net), [152, 0, -51, -101]);
@@ -14,7 +15,7 @@ ok("against each other", () => {
   assert.deepEqual(G.versus([{ id: "a", total: 30, stake: 50, out: true }, { id: "b", total: 5, stake: 50 }]).map(x => x.net), [-50, 50]);
   assert.deepEqual(G.versus([{ id: "a", total: 30, stake: 50, out: true }]).map(x => x.net), [0]);
 });
-ok("chances against the house", () => { const o = G.houseOdds("pazaak", 3); near(o.ahead, 0.45); near(o.even, 0.25); near(o.down, 0.3); const c = G.houseOdds("pazaak", 9, 15); near(c.caught, 0.3); near(c.ahead, 0.7); near(G.houseOdds("cubes", 0).ahead, 0.5); });
+ok("chances against the house", () => { const o = G.houseOdds("pazaak", 3); near(o.ahead, 0.45); near(o.even, 0.25); near(o.down, 0.3); const c = G.houseOdds("pazaak", 9, 15); near(c.caught, 0.3); near(c.ahead, 0.7); const p = G.houseOdds("cubes", 0); near(p.ahead, 0.15); near(p.even, 0.05); near(p.down, 0.8); });
 ok("chances against each other", () => { near(G.bestOdds(0, [0]), 0.5); near(G.bestOdds(3, [3, 3, 3]), 0.25); near(G.bestOdds(30, [0]), 1); near(G.bestOdds(0, [30]), 0); near(G.bestOdds(2, [0]) + G.bestOdds(0, [2]), 1); });
 ok("how well a hand is read", () => { assert.deepEqual([1, 2, 4, 5].map(G.readOf), [0, 1, 1, 2]); assert.deepEqual(G.vague(0.47, 0), { word: "even" }); assert.deepEqual(G.vague(0.47, 1), { word: "even", n: 2, of: 4 }); assert.deepEqual(G.vague(0.47, 2), { word: "even", n: 5, of: 10 }); });
 ok("the deck", () => { const d = G.newDeck(); assert.equal(new Set(d).size, 62); assert.equal(G.sumOf(d), 0); assert.equal(d.filter(c => !G.valueOf(c)).length, 2); assert.equal(G.valueOf(-72), -7); assert.equal(G.suitOf(-72), 2); });

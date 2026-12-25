@@ -51,6 +51,8 @@
       }
     ],
     "takes": "",
-    "takesUnit": ""
+    "takesUnit": "",
+    "everyEnemy": true,
+    "inSight": true
   }
 }

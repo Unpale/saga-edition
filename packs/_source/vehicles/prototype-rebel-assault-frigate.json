@@ -126,7 +126,8 @@
       }
     ],
     "notes": "<p>Built to the Prototype vehicle template.</p><p>Attack options: Focused Fire (2x2 Squares).</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 254 here, 244 printed</li><li>Grapple: +76 here, +66 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
-    "escapePods": 558
+    "escapePods": 558,
+    "maker": "Prototype"
   },
   "prototypeToken": {
     "name": "Prototype Rebel Assault Frigate",

@@ -76,7 +76,7 @@
       },
       "stealth": {
         "trained": true,
-        "misc": 0
+        "misc": -15
       },
       "useTheForce": {
         "trained": true

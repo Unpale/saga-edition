@@ -5,7 +5,7 @@ const src = file => readFileSync(new URL(`../../module/${file}`, import.meta.url
 // (The backdrops' own module is another's work and need not be here: these two are read without it.)
 const load = async (file, drop) => import(`data:text/javascript;base64,${Buffer.from(src(file).replace(drop, "").replace(/import \{ addTool \} from "\.\/toolbar\.mjs";/, "const addTool = () => {};").replace('import { hear } from "./sounds.mjs";', "const hear = () => {};").replace('import { GAIN } from "./backdrop-parts.mjs";', 'const GAIN = "";')).toString("base64")}`);
 const { shiftFor, shiftShape, shiftScene, shiftTurns, stillLast, strays, ORDER } = await import("../../module/centre.mjs");
-const { TIMES, CALM, moment, drawnOut, scatter, looksOf } = await load("jump.mjs", 'import * as backdrops from "./backdrop.mjs";');
+const { TIMES, CALM, WAIT, moment, arrival, drawnOut, scatter, goes, suggest, tunnelOf } = await load("jump.mjs", 'import * as backdrops from "./backdrop.mjs";');
 const { seeded, tube, weave, shade, streak, DEEP, THREADS } = await load("backdrop-hyperspace.mjs", 'import { registerBackdrop } from "./backdrop.mjs";');
 let pass = 0, fails = 0;
 const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); ok ? pass++ : fails++; console.log(ok ? "pass" : "FAIL", name, ok ? "" : `got ${JSON.stringify(got)}`); };
@@ -50,15 +50,24 @@ eq("no part jumps from one moment to the next", at.every((m, i) => !i || ["veil"
 eq("the stars only ever stretch further until the light has them", ages.every((a, i) => !i || (a >= TIMES.blind) || (at[i].stretch >= at[i - 1].stretch)), true);
 eq("the light hides everything while the scene is changed, and the lines are full then", [moment(TIMES.blind).light, moment(TIMES.hidden - 1).light, moment(TIMES.stretch).stretch, moment(TIMES.blind + 100).stars], [1, 1, 1, 0]);
 eq("arriving, the lines fall back after the light has gone", [moment(TIMES.clear).light, moment(TIMES.clear).settle > 0.1, moment(TIMES.settle).settle], [0, true, 0]);
+const held = [TIMES.blind, TIMES.hidden, TIMES.end, 9000, 60000].map(a => moment(a, false, null));
+eq("while the destination is not there the light stays over everything and the jump is not over", held.map(m => [m.light, m.settle, m.over, m.veil]), held.map(() => [1, 0, false, 0.82]));
+const lateBy = 5000, on = ages.map(a => moment(a + lateBy, false, TIMES.hidden + lateBy));
+eq("an arrival that had to wait is the same arrival, later", [on.slice(TIMES.hidden + 100).every((m, i) => JSON.stringify(m) === JSON.stringify(at[TIMES.hidden + 100 + i])), moment(TIMES.hidden + lateBy - 1, false, TIMES.hidden + lateBy).light, moment(TIMES.end + lateBy, false, TIMES.hidden + lateBy).over], [true, 1, true]);
+eq("the arrival begins when the map is there: not before the common moment, and after the longest wait whatever happens", [arrival(TIMES.hidden - 1, true), arrival(TIMES.hidden, true), arrival(TIMES.hidden + 700, false), arrival(TIMES.hidden + 700, true), arrival(TIMES.blind + WAIT - 1, false), arrival(TIMES.blind + WAIT, false), arrival(CALM.hidden, true, true)], [null, TIMES.hidden, null, TIMES.hidden + 700, null, TIMES.blind + WAIT, CALM.hidden]);
 const calm = ages.map(a => moment(a, true));
-eq("asked for less movement: the map dims and comes back, no lines, no light", [calm.every(m => !m.stars && !m.stretch && !m.light && !m.settle && (m.veil >= 0) && (m.veil <= 0.9)), moment(CALM.down, true).veil, moment(CALM.end, true).over], [true, 0.9, true]);
+eq("asked for less movement: the map goes dark and comes back, no lines, no light", [calm.every(m => !m.stars && !m.stretch && !m.light && !m.settle && (m.veil >= 0) && (m.veil <= 1)), moment(CALM.down, true).veil, moment(TIMES.blind, true).veil, moment(CALM.end, true).over, moment(30000, true, null).veil, moment(30000, true, null).over], [true, 1, 1, true, 1, false]);
 const star = { angle: 0, far: 0.5 }, still = drawnOut(star, 0, 1000), full = drawnOut(star, 1, 1000);
 eq("a star is a point where it stands, then a line away from the middle", [still, full.length > 500, full.x - (full.length / 2) >= 500, full.y], [{ x: 500, y: 0, length: 0 }, true, true, 0]);
 eq("the further out, the longer", drawnOut({ angle: 1, far: 0.9 }, 0.5, 1000).length > drawnOut({ angle: 1, far: 0.2 }, 0.5, 1000).length, true);
 const sky = scatter(400, seeded(3));
 eq("stars all over the screen, none outside it", [sky.length, sky.every(s => (s.far > 0) && (s.far <= 1) && (s.angle >= 0) && (s.angle < Math.PI * 2)), sky.filter(s => s.far < 0.5).length > 60], [400, true, true]);
-const want = [{ kind: "a", label: "L.a" }, { kind: "b", label: "L.b" }], defs = { a: { label: "L.a" }, b: { label: "L.b" } };
-eq("the list of looks, however it is kept", [looksOf({ registry: new Map(Object.entries(defs)) }), looksOf({ backdrops: () => defs }), looksOf({ listBackdrops: () => [{ kind: "a", label: "L.a" }, { key: "b", label: "L.b" }] }), looksOf({ BACKDROPS: defs }), looksOf({}), looksOf({ backdrops: () => ["a"] })], [want, want, want, want, [], [{ kind: "a", label: "a" }]]);
+eq("who goes: everyone when everyone is brought, else those who look at the scene it starts from", [goes({ from: "a", everyone: true }, "x"), goes({ from: "a", everyone: false }, "a"), goes({ from: "a", everyone: false }, "x"), goes({ from: "a", everyone: false }, ""), goes({}, "")], [true, true, false, false, false]);
+const world = [{ id: "dock", name: "Dock", world: "w1" }, { id: "orbit", name: "Orbit", world: "w2" }, { id: "city", name: "City", world: "w2" }, { id: "tun", name: "In Hyperspace", tunnel: true, made: true, jumpFrom: "dock" }, { id: "tun2", name: "A Tunnel", tunnel: true, world: "w2" }, { id: "bar", name: "Bar" }];
+eq("offered first: a scene on the world the course leads to, in open space before the tunnel; else the way back; else nothing", [suggest(world, "tun", "w2"), suggest(world, "dock", "w2"), suggest(world, "orbit", "w2"), suggest(world, "tun", ""), suggest(world, "tun", "w9"), suggest(world, "bar", ""), suggest([{ id: "a", name: "A", jumpFrom: "gone" }], "a", "")], ["city", "city", "", "dock", "dock", "", ""]);
+eq("into hyperspace: the scene made for it, else any with the tunnel, never the one we are on", [tunnelOf(world, "dock"), tunnelOf(world, "tun"), tunnelOf(world.filter(s => !s.tunnel), "dock"), tunnelOf(world.filter(s => !s.made), "dock")], ["tun", "tun2", "", "tun2"]);
+eq("the jump has a sound of its own to choose, and falls back on the one for a ship's jump", [/hyperspace: \{\}, jump: \{/.test(readFileSync(new URL("../../module/config.mjs", import.meta.url), "utf8")), /hear\(\["jump", "hyperspace"\]\)/.test(src("jump.mjs")), typeof JSON.parse(readFileSync(new URL("../../lang/en.json", import.meta.url), "utf8")).SAGA.Sound.moment.jump], [true, true, "string"]);
+eq("a jump changes no backdrop any more", [/setBackdrop/.test(src("jump.mjs")), /backdropKept`\]: new foundry\.data\.operators\.ForcedDeletion/.test(src("jump.mjs"))], [false, true]);
 
 /* The tunnel */
 const r1 = seeded(7), r2 = seeded(7), r3 = seeded("7"), r4 = seeded(8), run = r => Array.from({ length: 5 }, () => r());

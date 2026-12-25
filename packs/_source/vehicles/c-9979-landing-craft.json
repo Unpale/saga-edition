@@ -112,7 +112,8 @@
       }
     ],
     "notes": "<p>Attack options: Fire-Link (Blaster Cannons; Laser Cannons).</p>",
-    "escapePods": 23
+    "escapePods": 23,
+    "maker": "Haor Chall"
   },
   "prototypeToken": {
     "name": "C-9979 Landing Craft",

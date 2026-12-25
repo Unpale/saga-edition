@@ -56,7 +56,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Immobile.</p><p>Antivehicle Cannon: range not given.</p>"
+    "notes": "<p>Immobile.</p><p>Antivehicle Cannon: range not given.</p>",
+    "maker": "Atgar SpaceDefense"
   },
   "prototypeToken": {
     "name": "1.4 FD P-Tower",

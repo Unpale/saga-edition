@@ -283,6 +283,8 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   const due = wv.pilotWeapon ? s.state.shotDue : "";
   const quick = (extra > 0) && g.has("fastAttack") && wv.pilotWeapon && !view.size.capital && (s.size !== "colossal") && ruleReady(g.actor, "fastAttack");
   const cost = (again || strike?.free || (due === "free")) ? "" : (due === "swift") ? "swift" : ((extra > 0) && !quick) ? "fullRound" : "standard";
+  // (A maneuver's attack from a seat nobody sits in, by the optional rule: that seat's own action in the ship's turn.)
+  if ( !g.actor && strike && cost && from && !(await takeAction((await import("./maneuvers.mjs")).seatOf(vehicle, from), cost, { what: `${weapon.name} (${vehicle.name})` })) ) return null;
   if ( g.actor ) {
     for ( const key of Object.keys(settings) ) if ( !(await takeAction(g.actor, "swift", { what: V((key === "system.linkOff") ? "fire.link" : "fire.autofire") })) ) return null;
     if ( picked.locked && !(await takeAction(g.actor, "swift", { times: 2, what: V("fire.locked") })) ) return null;

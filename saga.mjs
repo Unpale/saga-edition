@@ -113,6 +113,7 @@ import { registerGalaxy } from "./module/galaxy.mjs";
 import { registerHyperspace } from "./module/backdrop-hyperspace.mjs";
 import { registerJump } from "./module/jump.mjs";
 import { registerCentre } from "./module/centre.mjs";
+import { registerNpcPaste } from "./module/npc-paste.mjs";
 import { applyDamageTo } from "./module/damage.mjs";
 import { VehicleData, VehicleSystemData } from "./module/data/vehicle.mjs";
 import { SagaVehicleSheet } from "./module/sheets/vehicle-sheet.mjs";
@@ -226,6 +227,7 @@ Hooks.once("init", () => {
   registerHyperspace();
   registerJump();
   registerCentre();
+  registerNpcPaste();
   registerRunning();
   registerDowntime();
   registerTime();

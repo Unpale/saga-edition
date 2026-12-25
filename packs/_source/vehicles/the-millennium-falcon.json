@@ -77,7 +77,8 @@
       }
     ],
     "notes": "<p>Docking Gun (Blaster Cannon): character scale only.</p><p>Attack options: Fire-Link (Medium Concussion Missiles).</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +46 here, +56 printed</li></ul>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Corellian Engineering Corporation"
   },
   "prototypeToken": {
     "name": "The Millennium Falcon",

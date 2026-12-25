@@ -2,7 +2,7 @@
   <div class="item-line">
     <img src="{{img}}" alt="">
     <a class="item-name" data-cargo-act="show">{{name}}{{#if count}} ×{{count}}{{/if}}</a>
-    {{#if unlicensed}}<span class="tag warn">{{localize "SAGA.Loot.unlicensed"}}</span>{{/if}}
+    {{#if unlicensed}}<span class="tag warn{{#if coming}} coming{{/if}}">{{#if due}}<i class="fa-solid fa-hourglass-half" inert></i> {{due}}{{else}}{{localize "SAGA.Loot.unlicensed"}}{{/if}}</span>{{else}}{{#if due}}<span class="tag warn{{#if coming}} coming{{/if}}"><i class="fa-solid fa-hourglass-half" inert></i> {{due}}</span>{{/if}}{{/if}}
     {{#if room}}<span class="tags">{{room}}</span>{{/if}}
     <span class="tags">{{mass}}</span>
     <span class="controls">

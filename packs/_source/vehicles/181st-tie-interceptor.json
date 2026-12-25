@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Laser Cannons with Rapid Shot: listed at +13, (7d10+9)x2.</p><p>Laser Cannons with Double Attack: listed at +10, (6d10+9)x2 and (6d10+9)x2.</p><p>Laser Cannons with Double Attack and Rapid Shot: listed at +8, (7d10+9)x2 and (7d10+9)x2.</p><p>Attack options: Devastating Attack, Dogfight Gunner, Double Attack, Penetrating Attack, Point-Blank Shot, Precise Shot, Rapid Shot.</p><p>Crew: 1 (181st Imperial Pilot).</p><p>Defenses: Vehicle Dodge (+2).</p><p>Special actions: Battle Analysis.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 18 here, 29 printed</li><li>Flat-footed: 11 here, 22 printed</li><li>Initiative: +10 here, +24 printed</li><li>Grapple: +24 here, +31 printed</li><li>Laser Cannons: +5 here, +15 printed</li></ul>"
+    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Laser Cannons with Rapid Shot: listed at +13, (7d10+9)x2.</p><p>Laser Cannons with Double Attack: listed at +10, (6d10+9)x2 and (6d10+9)x2.</p><p>Laser Cannons with Double Attack and Rapid Shot: listed at +8, (7d10+9)x2 and (7d10+9)x2.</p><p>Attack options: Devastating Attack, Dogfight Gunner, Double Attack, Penetrating Attack, Point-Blank Shot, Precise Shot, Rapid Shot.</p><p>Crew: 1 (181st Imperial Pilot).</p><p>Defenses: Vehicle Dodge (+2).</p><p>Special actions: Battle Analysis.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 18 here, 29 printed</li><li>Flat-footed: 11 here, 22 printed</li><li>Initiative: +10 here, +24 printed</li><li>Grapple: +24 here, +31 printed</li><li>Laser Cannons: +5 here, +15 printed</li></ul>",
+    "maker": "Sienar Fleet Systems"
   },
   "prototypeToken": {
     "name": "181st TIE Interceptor",

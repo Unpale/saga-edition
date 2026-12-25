@@ -57,7 +57,8 @@
     ],
     "notes": "",
     "escapePods": 1,
-    "emplacement": 3
+    "emplacement": 3,
+    "maker": "Kuat Systems Engineering"
   },
   "prototypeToken": {
     "name": "Firespray-31 Patrol Craft",

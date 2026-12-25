@@ -69,7 +69,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Built to the Unreliable vehicle template.</p>"
+    "notes": "<p>Built to the Unreliable vehicle template.</p>",
+    "maker": "Ugly"
   },
   "prototypeToken": {
     "name": "C-Wing Ugly Fighter",

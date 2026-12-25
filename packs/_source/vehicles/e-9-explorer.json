@@ -77,7 +77,8 @@
       }
     ],
     "notes": "<p>With its droid aboard: Perception +12, Use Computer +12.</p>",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Loronar Corporation"
   },
   "prototypeToken": {
     "name": "E-9 Explorer",

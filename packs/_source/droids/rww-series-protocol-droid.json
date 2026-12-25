@@ -9,7 +9,8 @@
     "hasDroidSystems": true,
     "droid": {
       "degree": 3,
-      "runSince": null
+      "runSince": null,
+      "maker": "Teagan Tech Consortium"
     },
     "size": "medium",
     "abilities": {

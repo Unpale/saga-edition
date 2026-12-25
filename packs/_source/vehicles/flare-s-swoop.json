@@ -66,7 +66,8 @@
     "kinds": [
       "speeder",
       "speederBike"
-    ]
+    ],
+    "maker": "Mobquet"
   },
   "prototypeToken": {
     "name": "Flare-S Swoop",

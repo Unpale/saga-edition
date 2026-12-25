@@ -39,7 +39,7 @@
         "label": "The ally you name",
         "applies": "target",
         "duration": "round",
-        "action": "free",
+        "action": "",
         "modifiers": [
           {
             "target": "ignore.dr",
@@ -58,12 +58,12 @@
             "markOf": "source"
           }
         ],
-        "trigger": "damage",
-        "triggerWhen": [
-          "ranged"
-        ],
-        "asks": true,
-        "landsOn": "ally"
+        "trigger": "",
+        "triggerWhen": [],
+        "asks": false,
+        "landsOn": "ally",
+        "alongside": true,
+        "triggerUnless": []
       }
     ],
     "grantedSkills": [],

@@ -70,7 +70,8 @@
       }
     ],
     "notes": "<p>Could not read: Damage of Medium Laser Cannons: (5d10x2+5)x2.</p><p>Could not read: Damage of Heavy Laser Cannons: (6d10x2+4)x2.</p><p>Could not read: Damage of Laser Cannons, Quad: (6d10x2+4)x2.</p><p>Not given in the statistics: crew quality (left at the default).</p><p>Attack options: Fire-Link (Medium Laser Cannons; Heavy Laser Cannons).</p><p>Crew: 3 (Cade Skywalker as Pilot, Jariah Syn as Copilot, Deliah Blue as Engineer).</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: -4 here, +2 printed</li><li>Grapple: +40 here, +47 printed</li><li>Medium Laser Cannons: +4 here, +9 printed</li><li>Heavy Laser Cannons: +2 here, +8 printed</li><li>Laser Cannons, Quad: +2 here, +8 printed</li></ul>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Cygnus Spaceworks"
   },
   "prototypeToken": {
     "name": "The Mynock",

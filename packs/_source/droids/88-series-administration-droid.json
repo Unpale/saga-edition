@@ -9,7 +9,8 @@
     "hasDroidSystems": true,
     "droid": {
       "degree": 1,
-      "runSince": null
+      "runSince": null,
+      "maker": "Uhr-Vah-Vo TechWorks"
     },
     "size": "medium",
     "abilities": {

@@ -84,7 +84,8 @@
       }
     ],
     "notes": "<p>Fighting space at character scale not given: that of its size is used.</p>",
-    "escapePods": 59
+    "escapePods": 59,
+    "maker": "Sadon Shipwrights"
   },
   "prototypeToken": {
     "name": "Heraklon-Class Transport",

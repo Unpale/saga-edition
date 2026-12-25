@@ -80,6 +80,9 @@
     <label>{{localize "SAGA.Vehicle.escapePods"}} <input type="number" name="system.escapePods" value="{{system.escapePods}}" min="0"></label>
     <label>{{localize "SAGA.Vehicle.cargo"}} <input type="text" name="system.cargo" value="{{system.cargo}}"></label>
     <label>{{localize "SAGA.Vehicle.consumables"}} <input type="text" name="system.consumables" value="{{system.consumables}}"></label>
+    <label>{{localize "SAGA.Vehicle.maker"}} <input type="text" name="system.maker" value="{{system.maker}}"></label>
+    <label>{{localize "SAGA.Vehicle.builtBy"}} <span class="unit">{{#if system.builtByName}}{{system.builtByName}}{{else}}–{{/if}}</span>
+      {{#if isGM}}<button type="button" class="icon" data-action="pickBuilder" data-tooltip="{{localize 'SAGA.Vehicle.pickBuilder'}}"><i class="fa-solid fa-magnifying-glass" inert></i></button>{{/if}}</label>
     <label>{{localize "SAGA.Vehicle.carriedCraft"}} <input type="text" name="system.carriedCraft" value="{{system.carriedCraft}}"></label>
     {{#if isStarship}}<label>{{localize "SAGA.Vehicle.hyperdrive"}} <input type="text" name="system.hyperdrive" value="{{system.hyperdrive}}"></label>
     <label data-tooltip="{{localize 'SAGA.Vehicle.hyperdriveFrom'}}">{{localize "SAGA.VehicleSystem.hyperdriveClass"}} <span class="unit">{{#if hyperdriveClass}}×{{hyperdriveClass}}{{else}}–{{/if}}</span></label>{{/if}}

@@ -85,7 +85,8 @@
     ],
     "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +56 here, +51 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
     "escapePods": 3,
-    "emplacement": 5
+    "emplacement": 5,
+    "maker": "Corellian Engineering Corporation"
   },
   "prototypeToken": {
     "name": "Consular-Class Cruiser",

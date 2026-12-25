@@ -65,7 +65,8 @@
     "notes": "<p>Special actions: Battlefield Effects.</p>",
     "kinds": [
       "speederBike"
-    ]
+    ],
+    "maker": "Mobquet"
   },
   "prototypeToken": {
     "name": "Zephyr-G Swoop Bike",

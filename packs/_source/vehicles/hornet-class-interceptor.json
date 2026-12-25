@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Heavy Laser Cannons, Advanced; Medium Laser Cannons).</p>"
+    "notes": "<p>Attack options: Fire-Link (Heavy Laser Cannons, Advanced; Medium Laser Cannons).</p>",
+    "maker": "Tenloss Syndicate"
   },
   "prototypeToken": {
     "name": "Hornet-Class Interceptor",

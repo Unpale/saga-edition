@@ -13,7 +13,7 @@ import { relay, onRelay } from "./relay.mjs";
 import { cargoTons } from "./yard.mjs";
 import { weightOf, fitsIn } from "./carry.mjs";
 import { unlicensed, sameLicence } from "./loot-rules.mjs";
-import { settleLicence } from "./licence.mjs";
+import { settleLicence, dueText, dueOf } from "./licence.mjs";
 
 const ID = "saga-edition", ADRIFT = "adrift";
 const G = (key, data) => data ? game.i18n.format(`SAGA.Cargo.${key}`, data) : game.i18n.localize(`SAGA.Cargo.${key}`);
@@ -74,7 +74,7 @@ export function mayUse(vehicle, user = game.user) {
 /** What the Cargo tab shows. */
 export function cargoView(vehicle) {
   const gm = game.user.isGM, holds = holdsOf(vehicle), all = cargoOf(vehicle), may = mayUse(vehicle);
-  const row = item => ({ id: item.id, name: item.name, img: item.img, count: (item.system.quantity ?? 1) > 1 ? item.system.quantity : 0, mass: massText(massOf([item])), box: !!item.system.isContainer, unlicensed: unlicensed(item),
+  const row = item => ({ id: item.id, name: item.name, img: item.img, count: (item.system.quantity ?? 1) > 1 ? item.system.quantity : 0, mass: massText(massOf([item])), box: !!item.system.isContainer, unlicensed: unlicensed(item), due: dueText(item), coming: dueOf(item)?.state === "coming",
     room: item.system.isContainer ? `${massText(massOf(all.filter(i => i.system.container === item.id)))}${item.system.capacity > 0 ? ` / ${massText(item.system.capacity)}` : ""}` : "",
     inside: item.system.isContainer ? all.filter(i => i.system.container === item.id).map(row) : [] });
   const block = (hold, list) => {

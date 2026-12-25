@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Cover not given (left at the default).</p><p>Immune: Droid Traits.</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 33 here, 43 printed</li><li>Blaster Cannons: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
+    "notes": "<p>Cover not given (left at the default).</p><p>Immune: Droid Traits.</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 33 here, 43 printed</li><li>Blaster Cannons: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
+    "maker": "Haor Chall"
   },
   "prototypeToken": {
     "name": "Scarab-Class Droid Starfighter",

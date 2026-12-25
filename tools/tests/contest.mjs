@@ -3,7 +3,7 @@ import fs from "node:fs"; import path from "node:path";
 const sys = process.argv[2]; let bad = 0; const t = (c, m) => { if (!c) { bad++; console.log("FAIL", m); } };
 const M = await import("data:text/javascript," + encodeURIComponent(fs.readFileSync(path.join(sys, "module/contest.mjs"), "utf8").replace(/^import .*$/gm, "")));
 const sizes = { fine: -20, small: -5, medium: 0, huge: 10 };
-t(M.strengthBonus({ halfLevel: 2, str: 3, bab: 4, size: "huge", steady: 5 }, sizes) === 24, "level, Strength, attack bonus, size, footing");
+t(M.strengthBonus({ halfLevel: 2, str: 3, bab: 4, size: "huge", steady: 5 }, sizes) === 22, "Strength, attack bonus, size, footing: no level");
 t(M.strengthBonus({ str: 3, bab: 4, size: "huge" }, sizes, { noSize: true }) === 7, "a size bonus left out");
 t(M.strengthBonus({ str: 3, size: "small" }, sizes, { noSize: true }) === -2, "a size penalty kept");
 t(M.strengthBonus({ str: 3, less: 5 }, sizes) === -2, "5 less for a Force Point");

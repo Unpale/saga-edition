@@ -38,7 +38,7 @@
 /* ---------- The drawn galaxy as a map of the galaxy: a bright middle on black, the regions as tinted zones with their names along their curves,
    the hyperlanes bold. The chart's own marks, the course and the party's place stay the clearest things on it. ---------- */
 .saga-galaxy .plate.drawn { background: #01030a; outline-color: color-mix(in srgb, var(--saga-cyan) 22%, transparent); }
-.saga-galaxy .plate.drawn .haze { opacity: calc(0.95 / (1 + ((var(--k) - 1) * 0.5))); }
+.saga-galaxy .plate.drawn .haze { opacity: calc(0.62 / (1 + ((var(--k) - 1) * 0.1))); }
 .saga-galaxy .plate.drawn .scan { background: radial-gradient(ellipse at center, transparent 62%, rgba(1, 3, 10, 0.55) 100%); box-shadow: none; }
 .saga-galaxy .plate.drawn .ground .sq { stroke: rgba(222, 232, 255, 0.1); }
 .saga-galaxy .ground .zone { --tint: #8fa0bf; fill: color-mix(in srgb, var(--tint) 13%, transparent); stroke: color-mix(in srgb, var(--tint) 62%, transparent); stroke-width: 1; }

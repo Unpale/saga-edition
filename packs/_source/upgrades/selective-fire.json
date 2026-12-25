@@ -35,6 +35,7 @@
     "selectiveFire": true,
     "once": false,
     "needsRule": "techSpecialist",
+    "biotech": true,
     "costShare": 10,
     "costMin": 1000,
     "fitDc": 20,

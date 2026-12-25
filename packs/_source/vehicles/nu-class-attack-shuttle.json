@@ -63,7 +63,8 @@
       }
     ],
     "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 18 here, 17 printed</li></ul>",
-    "escapePods": 4
+    "escapePods": 4,
+    "maker": "Cygnus Spaceworks"
   },
   "prototypeToken": {
     "name": "Nu-Class Attack Shuttle",

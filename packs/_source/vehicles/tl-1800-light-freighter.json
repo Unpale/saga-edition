@@ -70,7 +70,8 @@
       }
     ],
     "notes": "",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Kazellis Corporation"
   },
   "prototypeToken": {
     "name": "TL-1800 Light Freighter",

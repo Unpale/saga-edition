@@ -1002,6 +1002,10 @@ export const automation = () => ({
     reserveFor: new f.SetField(new f.StringField()),
     // No button of its own: it goes on the user (or on the creature aimed at) whenever another effect of the same item is used, with the same amount.
     alongside: new f.BooleanField(),
+    // Only with the effect of this label (blank: with any of the item's). For an item whose buttons each have a part that goes with them.
+    alongsideOf: new f.StringField({ required: true, blank: true }),
+    // The check it opens (grants a use) is made once: its result is kept while the effect lasts and judges whoever it is set against later.
+    keepsResult: new f.BooleanField(),
     // What its user gets, each of their followers on the scene gets too.
     followersToo: new f.BooleanField(),
     // It lends one of the user's own talents of these trees: which is asked when it is used.
@@ -1120,6 +1124,9 @@ export class SpeciesData extends BaseItemData {
       givesGear: new f.SetField(new f.StringField(), { label: "SAGA.Species.givesGear" }),
       // What it must wear among others, and what it is without: "Breath Mask: suffocating", "Goggles: blind" (worngear.mjs).
       needsWorn: new f.SetField(new f.StringField(), { label: "SAGA.Species.needsWorn" }),
+      // The world whose air it is made for: in a scene on it that gear is not needed. Dice it takes each turn while it cannot breathe for want of that gear (nativeair.mjs).
+      nativeWorld: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Species.nativeWorld" }),
+      unsuitedDamage: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Species.unsuitedDamage" }),
       // Parts of a droid its members may have though they are no droids.
       takesParts: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.droidParts.map(key => [key, `SAGA.Droid.part.${key}`])) }), { label: "SAGA.Species.takesParts" }),
       // Starting feats of a first class its members never get (Primitive).
@@ -1631,6 +1638,8 @@ export class UpgradeData extends BaseItemData {
       fittedTo: new f.StringField({ required: true, blank: true, initial: "" }),
       // Switched off by a removal that failed: still in its slot, doing nothing, until it is taken out.
       off: new f.BooleanField({ label: "SAGA.Upgrade.off" }),
+      // One of the traits a Biotech Specialist can give a thing as well (traitwork.mjs).
+      biotech: new f.BooleanField({ label: "SAGA.Upgrade.biotech" }),
       // A shield generator: the Shield Rating it gives the armor it is fitted to.
       shieldRating: int("SAGA.Item.ShieldRating", 0, { min: 0 }),
       ...automation(), rules: rules(), immune: immune(), ...super.defineSchema()
@@ -1921,7 +1930,7 @@ export class SkillUseData extends BaseItemData {
       // The work is done on something of one's own, of these types: picked before the roll (@cost is then its cost).
       worksOn: new f.SetField(new f.StringField({ choices: Object.fromEntries(["weapon", "armor", "equipment"].map(t => [t, `TYPES.Item.${t}`])) }), { label: "SAGA.SkillUse.worksOn" }),
       // What it does with a Tech Specialist trait (techtraits.mjs): puts another in its place for the encounter, or fits one to a signature device.
-      traitWork: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.traitWork", choices: { "": "SAGA.SkillUse.traitKind.none", swap: "SAGA.SkillUse.traitKind.swap", fit: "SAGA.SkillUse.traitKind.fit" } }),
+      traitWork: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.traitWork", choices: { "": "SAGA.SkillUse.traitKind.none", swap: "SAGA.SkillUse.traitKind.swap", fit: "SAGA.SkillUse.traitKind.fit", nameMachine: "SAGA.SkillUse.traitKind.nameMachine", switchMachine: "SAGA.SkillUse.traitKind.switchMachine", biotech: "SAGA.SkillUse.traitKind.biotech" } }),
       // The check itself takes a Force Point, whatever it comes to.
       costsForce: new f.BooleanField({ label: "SAGA.SkillUse.costsForce" }),
       // It takes a use of this Force power, too. Its user regains this share of all the damage it deals (0.5: half).
@@ -2352,6 +2361,9 @@ export class ArmorData extends BaseItemData {
       armorType: new f.StringField({ required: true, initial: "light", label: "SAGA.Item.ArmorType",
         choices: Object.fromEntries(SAGA.armorTypes.map(key => [key, `SAGA.ArmorType.${key}`])) }),
       ...physical(),
+      // Words of the table's own, as on a weapon: "biotech". The species it is made for: another wearing it is warned (nativeair.mjs).
+      tags: new f.SetField(new f.StringField(), { label: "SAGA.Item.WeaponTags" }),
+      madeFor: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.MadeFor" }),
       // It has a helmet: nothing else is worn on the head with it.
       helmet: new f.BooleanField({ label: "SAGA.Item.Helmet" }),
       reflex: int("SAGA.Item.ArmorReflex"),
@@ -2441,6 +2453,10 @@ export class EquipmentData extends BaseItemData {
       // A bio-implant that grows a natural weapon: its damage (the weapon is added with it, and goes with it).
       naturalWeapon: text("SAGA.Item.NaturalWeapon"),
       rejected: new f.BooleanField({ label: "SAGA.Item.Rejected" }),
+      // The body part a cybernetic part goes in (SAGA.bodyParts). Blank: chosen when it is installed.
+      // (And, for a part the body has two of, which side it is on.)
+      bodySide: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.BodySide", choices: { "": "SAGA.Implant.side.none", left: "SAGA.Implant.side.left", right: "SAGA.Implant.side.right" } }),
+      bodyPart: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.BodyPart", choices: Object.fromEntries([["", "SAGA.Implant.part.none"], ...SAGA.bodyParts.map(part => [part, `SAGA.Implant.part.${part}`])]) }),
       // A machine that grows synthetic lightsaber crystals.
       growsCrystals: new f.BooleanField({ label: "SAGA.Item.GrowsCrystals" }),
       // A holocron (holocron.mjs): whose lore it holds (blank: it is none), its Use the Force bonus, the powers it teaches and those it
@@ -2475,6 +2491,9 @@ export class EquipmentData extends BaseItemData {
       isScrap: new f.BooleanField({ label: "SAGA.Item.IsScrap" }),
       scrap: int("SAGA.Item.Scrap", SAGA.build.scavenge, { min: 0 }),
       ...physical(),
+      // Words of the table's own, as on a weapon: "biotech". The species it is made for: another wearing it is warned (nativeair.mjs).
+      tags: new f.SetField(new f.StringField(), { label: "SAGA.Item.WeaponTags" }),
+      madeFor: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.MadeFor" }),
       // Upgrade slots as it comes, and whether it was made a size larger for another.
       // What its owner calls it. Shown in place of its name, which may also be built from what is fitted to it.
       nickname: text("SAGA.Item.Nickname"),

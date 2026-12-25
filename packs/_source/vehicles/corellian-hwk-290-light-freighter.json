@@ -63,7 +63,9 @@
       }
     ],
     "notes": "<p>Fighting space at character scale not given: that of its size is used.</p><p>Blaster Cannons: fired by the pilot or gunner.</p>",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Corellian Engineering Corporation",
+    "emplacement": 5
   },
   "prototypeToken": {
     "name": "Corellian HWK-290 Light Freighter",

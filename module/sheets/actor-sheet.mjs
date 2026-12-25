@@ -27,7 +27,7 @@ import { practiceContext, openSaber, growCrystal, finishWork, abandonWork } from
 import { bladeView, switchBlade, attune, mayAttune, inherits, crystalIn } from "../blades.mjs";
 import { leaveHeirloom } from "../heirloom.mjs";
 import { openLedger, ledgerContext } from "../ledger.mjs";
-import { installPart } from "../implants.mjs";
+import { installPart, bodyContext, reopenPart } from "../implants.mjs";
 import { aboardContext, crewAct, shipOrder } from "../vehicle.mjs";
 import { upgradesContext, fitUpgrade, gainSlot } from "../upgrades.mjs";
 import { prestigeUnmet, prestigeWho } from "../prestige.mjs";
@@ -46,7 +46,7 @@ import { exampleView } from "../example.mjs";
 import { commanderOf } from "../leading.mjs";
 import { apprenticesContext, apprenticeAct } from "../apprentice.mjs";
 import { parseNeeds } from "../worngear.mjs";
-import { isDroid, partsOf, partCategories, droidMayUseUntrained, droidContext, repairDroid, toggleShutDown, rechargeDroid, fitDroidSystem, maintenanceCheck } from "../droid.mjs";
+import { isDroid, partsOf, partCategories, droidMayUseUntrained, droidContext, repairDroid, toggleShutDown, rechargeDroid, fitDroidSystem, maintenanceCheck, countRunning } from "../droid.mjs";
 import { destinyContext, grantDestinyBonus, applyDestinyPenalty, fulfilDestiny, spendDestinyPoint, mayTakeDestiny, nobleSacrifice, offerVengeance } from "../destiny.mjs";
 import { weaponHandling } from "../range.mjs";
 import { senseLabels } from "../senses.mjs";
@@ -155,6 +155,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       rechargeDroid: SagaActorSheet.#rechargeDroid,
       fitDroid: SagaActorSheet.#fitDroid,
       maintainDroid: SagaActorSheet.#maintainDroid,
+      pickDroidBuilder: SagaActorSheet.#pickDroidBuilder,
+      countRunning: SagaActorSheet.#countRunning,
+      reopenPart: SagaActorSheet.#reopenPart,
       crewAct: SagaActorSheet.#crewAct,
       shipOrder: SagaActorSheet.#shipOrder,
       performRegimen: SagaActorSheet.#performRegimen,
@@ -314,11 +317,14 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     context.tongues = { ...(system.tongues ?? { given: [], own: [], allowed: 0, chosen: 0 }), common: SAGA.commonLanguages, over: (system.tongues?.chosen ?? 0) > (system.tongues?.allowed ?? 0) };
     // The background, where that rule is in use: its relevant skills as a choice of so many.
     context.backgroundsOn = !!SAGA.options?.backgrounds;
+    // One taken while the rule was in use is still listed, doing nothing, so that it can be removed.
+    context.backgroundsIdle = context.backgroundsOn ? [] : (actor.itemTypes.background ?? []).map(item => ({ id: item.id, name: item.name }));
     context.backgrounds = !context.backgroundsOn ? [] : (actor.itemTypes.background ?? []).map(item => { const b = item.system, taken = [...b.chosen].filter(key => b.relevant.includes(key)).slice(0, b.picks);
       return { id: item.id, name: item.name, category: game.i18n.localize(`SAGA.Background.categories.${b.category}`), picks: b.picks, left: Math.max(0, b.picks - taken.length), language: b.language, untrainedBonus: b.untrainedBonus,
         skills: b.relevant.map(key => ({ key, label: game.i18n.localize(`SAGA.Skill.${key}`), on: taken.includes(key) })) }; });
     context.turn = turnContext(actor);
     context.droid = droidContext(actor);
+    context.body = bodyContext(actor);
     context.aboard = aboardContext(actor);
     context.droidFit = Object.fromEntries(Object.entries(SAGA.droidFit).map(([category, steps]) => [category, steps.map(s => ({ ...s, label: game.i18n.localize(`SAGA.Skill.${s.skill}`) }))]));
     context.droidInstall = Object.fromEntries(SAGA.droidSystemCategories.map(category => [category, game.i18n.localize(`SAGA.Droid.install.${category}`)]));
@@ -520,7 +526,11 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     for ( const row of context.force.rows ) row.tags = [...(row.tags ?? []), ...[...(row.item.system.descriptors ?? [])].map(key => game.i18n.localize(`SAGA.ForcePower.descriptor.${key}`)), row.item.system.form].filter(Boolean);
     context.starship = this.#suite(rows.maneuver, system.skills.pilot.total, "pilot");
     // Starship Tactics gives 1 + Wisdom modifier (at least 1) maneuvers each time it is taken.
-    const tactics = actor.items.filter(item => item.system.rules?.has?.("starshipTactics")).length;
+    // (The table's optional rule gives the feat once more, held by name; with the maneuvers switched off for the game, the tab says so.)
+    const freeTactics = (SAGA.options?.freeStarshipTactics && (system.featNames ?? []).slice((actor.itemTypes.feat ?? []).length).includes(SAGA.freeTacticsFeat)) ? 1 : 0;
+    context.starship.off = SAGA.options?.starshipManeuvers === false;
+    context.starship.free = freeTactics ? game.i18n.format("SAGA.Maneuver.freeFeat", { feat: SAGA.freeTacticsFeat }) : "";
+    const tactics = freeTactics + actor.items.filter(item => item.system.rules?.has?.("starshipTactics")).length;
     context.starship.allowed = tactics * Math.max(1, 1 + (system.abilities.wis?.mod ?? 0));
     context.starship.over = context.starship.total > context.starship.allowed;
     // What else the character has learned of the Force, each kind in its own list.
@@ -1233,7 +1243,8 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     const { rollStandIn, whereFacts } = await import("../skilluse.mjs"), stood = event.shiftKey ? undefined : await rollStandIn(this.actor, `ability.${key}`);
     if ( stood !== undefined ) return stood;
     const message = await promptCheck(this.actor, {
-      mod: system.halfLevel + system.abilities[key].mod + system.conditionPenalty
+      // An ability check is the die and the ability's modifier (Core Rulebook, Abilities: "Ability Checks"): no level in it.
+      mod: system.abilities[key].mod + system.conditionPenalty
         + (system.modifiers.totals[`ability.${key}`] ?? 0),
       flavor: game.i18n.format("SAGA.Roll.AbilityCheck", { ability: game.i18n.localize(SAGA.abilities[key]) }),
       targets: [`ability.${key}`],
@@ -1541,8 +1552,18 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   static #toggleShutDown() { return toggleShutDown(this.actor); }
 
   static #rechargeDroid() { return rechargeDroid(this.actor); }
+  static #countRunning() { return game.user.isGM ? countRunning(this.actor) : null; }
+  static #reopenPart(event, target) { return game.user.isGM ? reopenPart(this.actor, target.dataset.part) : null; }
   static #fitDroid(event, target) { return fitDroidSystem(this.actor, target.dataset.category, target.dataset.skill); }
   static #maintainDroid() { return maintenanceCheck(this.actor); }
+  /** The GM says who built this droid, for one built before that was kept: picked by search; nobody, to clear it. */
+  static async #pickDroidBuilder() {
+    if ( !game.user.isGM ) return;
+    const { pickFrom } = await import("../picker.mjs"), { builtChange } = await import("../yard.mjs"), V = key => game.i18n.localize(`SAGA.Vehicle.${key}`);
+    const list = [{ id: "", name: V("nobody"), img: "icons/svg/cancel.svg", words: "" }, ...game.actors.filter(a => ["character", "npc"].includes(a.type) && (a !== this.actor)).sort((a, b) => a.name.localeCompare(b.name)).map(a => ({ id: a.id, name: a.name, img: a.img, words: "" }))];
+    const got = await pickFrom(list, { title: V("pickBuilder") });
+    return got ? this.actor.update(builtChange(false, got.id ? game.actors.get(got.id) : null)) : null;
+  }
 
   /** Do something from the station this character holds aboard a vehicle. */
   static #crewAct(event, target) {

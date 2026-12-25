@@ -76,7 +76,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>It cannot move.</p>"
+    "notes": "<p>It cannot move.</p>",
+    "maker": "Golan Arms"
   },
   "prototypeToken": {
     "name": "FPC 6.7 Anti-Aircraft Battery",

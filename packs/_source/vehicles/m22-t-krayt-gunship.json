@@ -62,7 +62,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Medium Concussion Missiles: fired by the pilot or gunner.</p><p><strong>Differences from the printed block</strong></p><ul><li>Ion Cannons: +8 here, +7 printed</li></ul>"
+    "notes": "<p>Medium Concussion Missiles: fired by the pilot or gunner.</p><p><strong>Differences from the printed block</strong></p><ul><li>Ion Cannons: +8 here, +7 printed</li></ul>",
+    "maker": "MandalMotors"
   },
   "prototypeToken": {
     "name": "M22-T \"Krayt\" Gunship",

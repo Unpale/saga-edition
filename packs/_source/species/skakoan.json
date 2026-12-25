@@ -119,7 +119,9 @@
     ],
     "needsWorn": [
       "Light Pressure Suit: suffocating"
-    ]
+    ],
+    "nativeWorld": "Skako",
+    "unsuitedDamage": "1d6"
   },
   "effects": [],
   "folder": null,

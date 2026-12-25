@@ -78,7 +78,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       // A Force tradition the character belongs to: its talent tree is then offered at level-up.
       forceTradition: new f.StringField({ required: true, blank: true }),
       // runSince: when the droid last recharged (world time). Null: its running hours are not being counted.
-      droid: new f.SchemaField({ degree: int(1, { min: 1, max: 5 }), runSince: new f.NumberField({ required: true, nullable: true, initial: null }) }),
+      droid: new f.SchemaField({ degree: int(1, { min: 1, max: 5 }), maker: new f.StringField({ required: true, blank: true, initial: "" }), builtBy: new f.StringField({ required: true, blank: true, initial: "" }), builtByName: new f.StringField({ required: true, blank: true, initial: "" }), runSince: new f.NumberField({ required: true, nullable: true, initial: null }) }),
       // A follower: whom it follows, and the talent of theirs that brought it. Released: it follows nobody any more.
       follower: new f.SchemaField({ leader: new f.StringField({ required: true, blank: true, initial: "" }), talent: new f.StringField({ required: true, blank: true, initial: "" }), released: new f.BooleanField() }),
       // A simple droid, run as a piece of equipment (protocol.mjs): whose it is, who else may order it about, and its orders.
@@ -302,6 +302,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     for ( const item of [...kinds, ...backgrounds] ) {
       for ( const c of (item.system.conditionalFeats ?? []) ) if ( earned(c) ) featNames.push(c.feat);
     }
+    // The table's own optional rule: every hero has the feat that gives starship maneuvers, once, for nothing (not while the maneuvers are switched off).
+    if ( SAGA.options?.freeStarshipTactics && (SAGA.options?.starshipManeuvers !== false) && (this.parent?.type === "character") && !this.isFollower && (this.heroicLevel > 0) ) featNames.push(SAGA.freeTacticsFeat);
     this.featNames = featNames;
 
     // What each feat brings: its built-in rules and its choice (a weapon group, a skill, an armor type).

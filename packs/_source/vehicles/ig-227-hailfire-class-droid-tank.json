@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Missile Launchers).</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +6 here, +5 printed</li></ul>"
+    "notes": "<p>Attack options: Fire-Link (Missile Launchers).</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +6 here, +5 printed</li></ul>",
+    "maker": "Haor Chall"
   },
   "prototypeToken": {
     "name": "IG-227 Hailfire-Class Droid Tank",

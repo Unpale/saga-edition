@@ -98,7 +98,8 @@
       }
     ],
     "notes": "<p>Attack options: Focused Fire (1 Square).</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: -2 here, -3 printed</li><li>Grapple: +51 here, +46 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
-    "escapePods": 539
+    "escapePods": 539,
+    "maker": "Cygnus Spaceworks"
   },
   "prototypeToken": {
     "name": "Ton-Falk-Class Escort Carrier",

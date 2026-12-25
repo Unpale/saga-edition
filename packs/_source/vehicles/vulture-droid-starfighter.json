@@ -64,7 +64,8 @@
         "mode": "walk",
         "squares": 6
       }
-    ]
+    ],
+    "maker": "Baktoid Armor Workshop"
   },
   "prototypeToken": {
     "name": "\"Vulture\" Droid Starfighter",

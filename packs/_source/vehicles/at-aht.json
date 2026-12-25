@@ -83,7 +83,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p>",
+    "maker": "Kuat Drive Yards"
   },
   "prototypeToken": {
     "name": "AT-AHT",

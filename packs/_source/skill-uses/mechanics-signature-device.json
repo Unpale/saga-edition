@@ -21,7 +21,7 @@
     "dcs": [],
     "adjust": [],
     "take10": true,
-    "take20": true,
+    "take20": false,
     "retry": "",
     "success": "Your Signature Item holds two Tech Specialist traits, using one at a time and switching as a swift action.",
     "failure": "",

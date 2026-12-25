@@ -39,25 +39,10 @@
     "effects": [
       {
         "label": "",
-        "applies": "target",
-        "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Exposed by {source}: -2 Reflex Defense against {source} and allies who can hear {source}.",
-        "modifiers": [
-          {
-            "target": "defense.reflex",
-            "value": -2,
-            "condition": "against {source} and allies who can hear {source}",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": ""
+        "applies": "self",
+        "duration": "manual",
+        "grants": "use",
+        "grantUse": "use-the-force-adversary-lore"
       }
     ],
     "grantedSkills": [],

@@ -147,7 +147,8 @@
       }
     ],
     "notes": "<p>Mass Driver Missile Cannon: ignores shield rating.</p><p>Attack options: Focused Fire (2x2 Squares).</p><p>Also has: Shield Energy Drain.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +75 here, +65 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
-    "escapePods": 875
+    "escapePods": 875,
+    "maker": "Mandal Hypernautics"
   },
   "prototypeToken": {
     "name": "Keldabe-Class Battleship",

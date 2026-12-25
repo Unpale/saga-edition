@@ -48,7 +48,7 @@ async function offerResist(actor, was, n) {
 async function resist(actor, card) {
   const r = card.flags[ID].resist, s = actor.system, { promptCheck } = await import("./rolls.mjs");
   const use = { take10: false, take20: false, tags: [], resolve: () => ({ dc: r.dc, notes: [] }) }, stood = await (await import("./skilluse.mjs")).rollStandIn(actor, "ability.wis", { use });
-  const message = (stood !== undefined) ? stood : await promptCheck(actor, { mod: s.halfLevel + s.abilities.wis.mod + s.conditionPenalty + (s.modifiers.totals["ability.wis"] ?? 0), flavor: game.i18n.format("SAGA.Roll.AbilityCheck", { ability: game.i18n.localize(SAGA.abilities.wis) }),
+  const message = (stood !== undefined) ? stood : await promptCheck(actor, { mod: s.abilities.wis.mod + s.conditionPenalty + (s.modifiers.totals["ability.wis"] ?? 0), flavor: game.i18n.format("SAGA.Roll.AbilityCheck", { ability: game.i18n.localize(SAGA.abilities.wis) }),
     targets: ["ability.wis"], use });
   if ( !message ) return false;
   await message.update({ [`flags.${ID}.resists`]: { actor: actor.uuid, n: r.n, dc: r.dc } });

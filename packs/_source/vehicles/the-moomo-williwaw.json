@@ -78,7 +78,8 @@
     ],
     "emplacement": 1,
     "notes": "<p>Laser Cannons: fired by the pilot or copilot.</p><p>Light Laser Cannons: fired by the pilot or copilot.</p><p>Medium Blaster Cannon: fired by the pilot or copilot.</p><p>Medium Blaster Cannons, Double: fired by the pilot or copilot.</p><p>Light Blaster Cannon: fired by the pilot or copilot.</p><p>Proton Torpedoes: fired by the pilot or copilot.</p><p>Light Concussion Missiles: fired by the pilot or copilot.</p><p><strong>Differences from the printed block</strong></p><ul><li>Laser Cannons: +10 here, +8 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Light Laser Cannons: +10 here, +8 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Medium Blaster Cannon: +10 here, +8 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Medium Blaster Cannons, Double: +10 here, +8 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Light Blaster Cannon: +10 here, +8 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Proton Torpedoes: +10 here, +8 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Light Concussion Missiles: +10 here, +8 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Pelagian shipyards"
   },
   "prototypeToken": {
     "name": "The Moomo Williwaw",

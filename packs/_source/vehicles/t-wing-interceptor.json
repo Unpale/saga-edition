@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Proton Torpedoes).</p>"
+    "notes": "<p>Attack options: Fire-Link (Proton Torpedoes).</p>",
+    "maker": "Hoersch-Kessel Drive, Inc"
   },
   "prototypeToken": {
     "name": "T-Wing Interceptor",

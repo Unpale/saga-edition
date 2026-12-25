@@ -41,12 +41,15 @@
     "effects": [
       {
         "label": "The ally you protect",
-        "applies": "allies",
+        "applies": "target",
         "duration": "round",
-        "action": "free",
+        "action": "",
         "markLimit": 1,
         "marksAs": "Protection",
-        "text": "Under {source}'s protection."
+        "text": "Under {source}'s protection.",
+        "landsOn": "ally",
+        "grants": "use",
+        "grantUse": "persuasion-protection"
       }
     ],
     "grantedSkills": [],

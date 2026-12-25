@@ -69,7 +69,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p>",
+    "maker": "Ubrikkian Transports"
   },
   "prototypeToken": {
     "name": "WLO-5 Speeder Tank",

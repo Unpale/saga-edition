@@ -56,7 +56,8 @@
       }
     ],
     "notes": "",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Loronar Corporation"
   },
   "prototypeToken": {
     "name": "SkyBlind Recon Ship",

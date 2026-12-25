@@ -54,7 +54,9 @@
     "action": "",
     "actionTimes": 1,
     "grantsUses": [
-      "mechanics-signature-device"
+      "mechanics-signature-device",
+      "mechanics-signature-machine",
+      "mechanics-signature-switch"
     ]
   },
   "effects": [],

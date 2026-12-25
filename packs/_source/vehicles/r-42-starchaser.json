@@ -62,7 +62,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Ion Cannons: fired by the pilot or gunner.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +31 here, +29 printed</li><li>Laser Cannons: +8 here, +6 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Ion Cannons: +8 here, +6 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
+    "notes": "<p>Ion Cannons: fired by the pilot or gunner.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +31 here, +29 printed</li><li>Laser Cannons: +8 here, +6 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Ion Cannons: +8 here, +6 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
+    "maker": "Hoersch-Kessel Drive, Inc"
   },
   "prototypeToken": {
     "name": "R-42 Starchaser",

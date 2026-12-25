@@ -103,7 +103,8 @@
         "mode": "climb",
         "squares": 2
       }
-    ]
+    ],
+    "maker": "Kuat Drive Yards"
   },
   "prototypeToken": {
     "name": "UT-AT",

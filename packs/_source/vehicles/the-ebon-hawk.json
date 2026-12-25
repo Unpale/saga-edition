@@ -70,7 +70,8 @@
       }
     ],
     "notes": "<p>Docking Gun (Blaster Cannon): character scale only.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +39 here, +6 printed</li></ul>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Core Galaxy Systems"
   },
   "prototypeToken": {
     "name": "The Ebon Hawk",

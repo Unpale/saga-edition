@@ -87,8 +87,10 @@
         "text": "Hit by {source}.",
         "modifiers": [],
         "action": "free",
-        "trigger": "hit",
-        "asks": true
+        "trigger": "",
+        "asks": false,
+        "alongside": true,
+        "alongsideOf": "Paired Maul"
       }
     ],
     "grantedSkills": [],

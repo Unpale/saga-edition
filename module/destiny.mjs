@@ -92,7 +92,7 @@ export function destinyContext(actor) {
     };
   }
   return {
-    isGM, card,
+    isGM, card, heirlooms: !!card && !!SAGA.options?.heirloomItems,
     // Dying for a destiny matters to a character who has, or had, one.
     deathRow: isGM && (!!active || (fulfilled.length > 0)),
     points: s.destinyPoints?.value ?? 0, max: s.level ?? 0,

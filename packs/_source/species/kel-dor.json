@@ -96,7 +96,9 @@
     "needsWorn": [
       "Antiox Breath Mask: suffocating",
       "Protective Goggles: blind"
-    ]
+    ],
+    "nativeWorld": "Dorin",
+    "unsuitedDamage": ""
   },
   "effects": [],
   "folder": null,

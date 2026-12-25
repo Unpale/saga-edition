@@ -59,4 +59,17 @@
     {{else}}
     <p class="empty">{{localize "SAGA.Empty.equipment"}}</p>
     {{/if}}
+  {{#if body}}
+  <div class="block-head">
+      <h3>{{localize "SAGA.Implant.bodyTitle"}}</h3>
+      {{#if body.penalty}}<span class="hint">{{localize "SAGA.Implant.forceCost" penalty=body.penalty}}</span>{{/if}}
+    </div>
+    <ol class="item-list saga-body">
+      {{#each body.rows}}
+      <li class="item"><strong class="item-name">{{label}}</strong>
+        <span class="hint">{{#each parts}}<a data-action="editItem" data-item-id="{{id}}">{{name}}</a> <em>({{kind}}{{#if rejected}}, {{localize "SAGA.Implant.rejectedTag"}}{{/if}})</em>{{#unless @last}}; {{/unless}}{{/each}}{{#unless parts.length}}{{#unless closed}}–{{/unless}}{{/unless}}{{#if closed}}{{#if parts.length}} · {{/if}}{{localize "SAGA.Implant.closedHere"}}{{/if}}</span>
+        {{#if closed}}{{#if ../body.gm}}<button type="button" class="add" data-action="reopenPart" data-part="{{part}}">{{localize "SAGA.Implant.reopen"}}</button>{{/if}}{{/if}}</li>
+      {{/each}}
+    </ol>
+  {{/if}}
 </section>

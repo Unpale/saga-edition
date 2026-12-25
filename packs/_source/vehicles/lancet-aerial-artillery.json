@@ -72,7 +72,8 @@
     "notes": "<p>Also counts as a speeder.</p><p>Proton Beam Cannon: range not given.</p><p>Special actions: Battlefield Effects.</p>",
     "kinds": [
       "speeder"
-    ]
+    ],
+    "maker": "Sienar Fleet Systems"
   },
   "prototypeToken": {
     "name": "Lancet Aerial Artillery",

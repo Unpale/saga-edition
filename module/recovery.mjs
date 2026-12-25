@@ -131,7 +131,8 @@ export async function tryToWake(actor) {
       content: `<p>${escape(R(s.wakeTries ? "tooSoonHour" : "tooSoonMinute", { left: Math.ceil((due - now) / (s.wakeTries ? 60 : 6)) }))}</p>`, rejectClose: false });
     if ( !sure ) return;
   }
-  const mod = s.halfLevel + (s.noConstitution ? 0 : s.abilities.con.mod);
+  // A Constitution check: the die and the modifier, no level (Core Rulebook, Combat: falling to 0 hit points).
+  const mod = s.noConstitution ? 0 : s.abilities.con.mod;
   const roll = await new foundry.dice.Roll("1d20 + @mod", { mod }).evaluate();
   const natural = roll.dice[0].results[0].result;
   // Knocked out by stun damage, a creature that fails badly just stays unconscious.
@@ -225,7 +226,7 @@ async function avoidDeath(actor) {
 /** When a creature is no longer at the bottom of the track, it is no longer unconscious. Run by the GM's client. */
 export function registerRecovery() {
   SAGA.options ??= {};
-  for ( const key of ["multipleSecondWinds", "edgeOfExhaustion", "groupInitiative", "maiming", "proneTotalCover", "sacrificialAppendage", "droidQuirks", "saberLock", "droidReactivation", "droidSalvage"] ) {
+  for ( const key of ["multipleSecondWinds", "edgeOfExhaustion", "groupInitiative", "maiming", "proneTotalCover", "sacrificialAppendage", "droidQuirks", "saberLock", "droidReactivation", "droidSalvage", "heirloomItems"] ) {
     game.settings.register(ID, key, {
       name: `SAGA.Settings.${key}.name`, hint: `SAGA.Settings.${key}.hint`, scope: "world", config: true, type: Boolean, default: false,
       onChange: value => { SAGA.options[key] = !!value; for ( const actor of (game.actors ?? []) ) { actor.reset(); actor.sheet?.rendered && actor.sheet.render(); } }

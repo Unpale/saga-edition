@@ -93,7 +93,8 @@
     "notes": "<p>Also counts as a speeder.</p><p>Mass-Driver Cannon: range not given.</p><p>Composite Beam Cannon: penetration 10.</p><p>Payload: 24 Missiles.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +41 here, +38 printed</li><li>Mass-Driver Cannon: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Rocket Launcher: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
     "kinds": [
       "speeder"
-    ]
+    ],
+    "maker": "Rothana Heavy Engineering"
   },
   "prototypeToken": {
     "name": "LAAT/i Gunship",

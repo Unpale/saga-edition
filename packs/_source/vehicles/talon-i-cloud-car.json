@@ -65,7 +65,8 @@
     "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>",
     "kinds": [
       "speeder"
-    ]
+    ],
+    "maker": "Ubrikkian"
   },
   "prototypeToken": {
     "name": "Talon I Cloud Car",

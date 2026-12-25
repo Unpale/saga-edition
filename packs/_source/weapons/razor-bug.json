@@ -62,7 +62,10 @@
     "form": "",
     "stackable": true,
     "quantity": 1,
-    "plural": "Razor Bugs"
+    "plural": "Razor Bugs",
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

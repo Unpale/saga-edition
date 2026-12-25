@@ -72,38 +72,35 @@ t(e.x0 === 0 && e.y0 === 0 && e.x1 === 24 && e.y1 === 22, "the grid is A to X by
 for ( let i = 1; i < X.LAYOUT.bands.length; i++ ) t(X.LAYOUT.bands[i].r > X.LAYOUT.bands[i - 1].r, `band ${X.LAYOUT.bands[i].id} lies outside the one before`);
 const lang = JSON.parse(fs.readFileSync(path.join(sys, "lang/en.json"), "utf8")).SAGA.Galaxy;
 for ( const b of X.LAYOUT.bands ) t(typeof lang.region[b.id] === "string", `region ${b.id} has its name`);
-const s1 = X.stars(), s2 = X.stars();
-t(s1.length === s2.length && same(s1.slice(0, 50), s2.slice(0, 50)) && !same(X.stars(7).slice(0, 5), s1.slice(0, 5)) && s1.every(s => Math.hypot(s.x, s.y) < 13 && s.b >= 0 && s.b <= 1), "the same stars for the same seed");
+// The disc: full and luminous, brightest in the bar, brighter on an arm than between two, fading beyond the rim.
+const D = X.DISC, lit = p => X.discLight(p).v, onArm = (set, r, k = 0, off = 0) => { const a = ((X.armAngle(set, r) + ((k * 360) / set.count) + off) * Math.PI) / 180; return { x: D.centre.x + (Math.cos(a) * r), y: D.centre.y + (Math.sin(a) * r) }; };
+t(lit(D.centre) > 0.9 && X.discLight(D.centre).core > 0.99 && X.discLight({ x: D.centre.x + 6, y: D.centre.y }).core < 0.05, "the bar is the brightest of it");
+t(D.arms.every(set => [7.5, 9, 10.5].filter(r => r > set.from + 1.5 && r < (set.to ?? 99) - 0.5).every(r => [...Array(set.count).keys()].every(k => X.discLight(onArm(set, r, k), { ...D, arms: [set] }).v > X.discLight(onArm(set, r, k, 180 / set.count), { ...D, arms: [set] }).v))), "more light on an arm than midway to the next");
+t(Math.abs(X.armAngle(D.arms[0], D.arms[0].at) - D.arms[0].angle) < 1e-9 && X.armAngle(D.arms[0], 9) > X.armAngle(D.arms[0], 7) && X.armLine(D.arms[1]).length > 70 && X.armLine(D.arms[0]).length < 45 && Math.abs(Math.hypot(X.armLine(D.arms[1], 1)[0].x - D.centre.x, X.armLine(D.arms[1], 1)[0].y - D.centre.y) - D.arms[1].from) < 1e-9, "an arm winds outward clockwise from its start");
+let dark = 0, lookedAt = 0; for ( let x = 0.5; x < 24; x += 0.5 ) for ( let y = 0.5; y < 22; y += 0.5 ) { const z = X.regionOf({ x, y }); if ( ["unknown", "wildSpace", "beyond"].includes(z) ) continue; lookedAt++; if ( lit({ x, y }) < 0.12 ) dark++; }
+t(lookedAt > 700 && dark === 0, `no dark gap inside the Outer Rim's edge (${dark} of ${lookedAt} places)`);
+t(lit({ x: D.rim.x + D.rim.r + 2, y: D.rim.y }) < 0.03 && lit({ x: D.rim.x + D.rim.r - 0.5, y: D.rim.y }) > 0.15 && same(X.discLight({ x: 3, y: 4 }), X.discLight({ x: 3, y: 4 })), "it ends at the rim; the same every time");
 
-// The regions as shapes fitted to the worlds: a world lies inside the zone of its own region, wherever two worlds do not contradict each other.
-const pts = WORLDS.map(w => ({ name: w.name, region: w.region, ...(X.placeOfWorld(w) ?? {}) })).filter(w => Number.isFinite(w.x)), zones = X.fitZones(pts), inZones = pts.filter(p => X.ZONES.includes(p.region));
-const outside = inZones.filter(p => X.zoneAt(zones, p) !== p.region).map(p => p.name).sort();
-t(inZones.length >= 90 && outside.length <= 8, `all but a few of ${inZones.length} worlds lie in their own region's zone (outside: ${outside.join(", ")})`);
-// (Those few share a square, or lie side by side, with a world of another region: N-7 holds worlds of three regions.)
-for ( const name of outside ) { const p = pts.find(x => x.name === name); t(pts.some(o => (o.region !== p.region) && X.ZONES.includes(o.region) && (Math.hypot(o.x - p.x, o.y - p.y) < 1.6)), `${name} is outside only because a world of another region lies beside it`); }
-t(zones.edges.length === X.ZONES.length && zones.edges.every((row, k) => row.every((r, j) => (r > 0) && ((k === 0) || (r >= zones.edges[k - 1][j] + 0.29)))), "the zones lie one outside the other, never touching");
-t(same(X.fitZones(pts), zones) && Math.abs(X.edgeAt(zones, 3, 0) - zones.edges[3][0]) < 1e-9 && Math.abs(X.edgeAt(zones, 3, zones.step / 2) - ((zones.edges[3][0] + zones.edges[3][1]) / 2)) < 1e-9 && Math.abs(X.edgeAt(zones, 3, -zones.step) - zones.edges[3].at(-1)) < 1e-9, "the same shapes every time; between two directions in proportion");
-const east = Math.max(...zones.edges[5].slice(0, 10), ...zones.edges[5].slice(-9)), west = Math.min(...zones.edges[5].slice(27, 46));
-t(east > west + 1, "the Mid Rim bulges to the east");
-t(X.zoneAt(zones, X.LAYOUT.centre) === "deepCore" && X.zoneAt(zones, X.placeOfWorld("Coruscant")) === "core" && X.zoneAt(zones, X.placeOfWorld("Naboo")) === "midRim" && X.zoneAt(zones, X.placeOfWorld("Ryloth")) === "outerRim" && X.zoneAt(zones, X.placeOfWorld("Csilla")) === "unknown" && X.zoneAt(zones, { x: X.LAYOUT.centre.x + 11.2, y: X.LAYOUT.centre.y }) === "wildSpace", "a place's region by the shapes");
-for ( const z of [...X.ZONES.slice(1), "wildSpace", "unknown"] ) t(typeof lang.zone[z] === "string", `zone ${z} has its name`);
+const pts = WORLDS.map(w => ({ name: w.name, region: w.region, ...(X.placeOfWorld(w) ?? {}) })).filter(w => Number.isFinite(w.x));
+for ( const z of [...X.REGION_ORDER, "wildSpace", "unknown"] ) t(typeof lang.zone[z] === "string", `zone ${z} has its name`);
 
-// The regions as they lie: crescents open to the west, their inner edges moved to where the worlds are.
-const SH = X.fittedShapes(pts), ruled = pts.filter(p => ["deepCore", ...X.REGION_ORDER].includes(p.region)), off = ruled.filter(p => X.regionOf(p, SH) !== p.region).map(p => p.name).sort();
-t(ruled.length >= 90 && off.length <= 10, `all but a few of ${ruled.length} worlds lie in their own region (outside: ${off.join(", ")})`);
-for ( const name of off ) { const p = pts.find(x => x.name === name); t(pts.some(o => (o.region !== p.region) && (Math.hypot(o.x - p.x, o.y - p.y) < 1.6)), `${name} is outside only because a world of another region lies beside it`); }
-t(SH.edges.every((row, k) => row.every((r, j) => (k === 0) ? (r > 0.5) : (r >= SH.edges[k - 1][j] + 0.27))), "the crescents lie one outside the other");
+// The regions as they lie on the map: crescents open to the west. A world keeps its book's region wherever it lies among them.
+const SH = X.REGION_SHAPES, C0 = SH.centre;
+t(SH.edges.length === X.REGION_ORDER.length && SH.edges.every((row, k) => row.length === SH.angles.length && row.every((r, j) => (k === 0) ? (r > 1) : (r >= SH.edges[k - 1][j]))), "the crescents lie one outside the other");
 t(X.shapeEdge(0, 180) === null && X.shapeEdge(5, -126) === null && X.shapeEdge(5, 149) === null && X.shapeEdge(5, 0) > 9 && X.shapeEdge(5, -125) < X.shapeEdge(5, 0) / 2, "open to the west, widest to the east, tapering at their ends");
-const C0 = X.REGION_SHAPES.centre;
-t(X.regionOf(X.REGION_SHAPES.deep) === "deepCore" && SH.deep.r <= X.REGION_SHAPES.deep.r && X.regionOf({ x: C0.x - 1, y: C0.y }) === "core" && X.regionOf({ x: C0.x - 3, y: C0.y }) === "unknown" && X.regionOf(X.placeOfWorld("Csilla"), SH) === "unknown" && X.regionOf(X.placeOfWorld("Lehon"), SH) === "unknown", "the Core Worlds go round the Deep Core; west of them all is the Unknown Regions");
-t(X.regionOf(X.placeOfWorld("Coruscant"), SH) === "core" && X.regionOf(X.placeOfWorld("Kashyyyk"), SH) === "midRim" && X.regionOf(X.placeOfWorld("Ryloth"), SH) === "outerRim" && X.regionOf({ x: C0.x + X.shapeEdge(5, 0) + 0.3, y: C0.y }) === "wildSpace" && X.regionOf({ x: C0.x + 14, y: C0.y }) === "beyond", "a place's region by the crescents; Wild Space is the fringe beyond the last");
-t(same(X.fittedShapes(pts), SH) && SH.angles.length > 50 && SH.angles[0] === X.REGION_SHAPES.angles[0] && SH.angles.at(-1) === X.REGION_SHAPES.angles.at(-1), "fitted in finer steps, the same every time");
+t(X.regionOf(SH.deep) === "deepCore" && X.regionOf({ x: C0.x - 1, y: C0.y }) === "core" && X.regionOf({ x: C0.x - 3, y: C0.y }) === "unknown" && X.regionOf(X.placeOfWorld("Csilla")) === "unknown" && X.regionOf(X.placeOfWorld("Lehon")) === "unknown", "the Core Worlds go round the Deep Core; west of them all is the Unknown Regions");
+t(X.regionOf(X.placeOfWorld("Coruscant")) === "core" && X.regionOf(X.placeOfWorld("Corellia")) === "core" && X.regionOf(X.placeOfWorld("Kashyyyk")) === "midRim" && X.regionOf(X.placeOfWorld("Ryloth")) === "outerRim" && X.regionOf({ x: C0.x + X.shapeEdge(5, 0) + 0.3, y: C0.y }) === "wildSpace" && X.regionOf({ x: C0.x + 14, y: C0.y }) === "beyond", "a place's region by the crescents; Wild Space is the fringe beyond the last");
 const TR = await import(pathToFileURL(path.join(sys, "module/galaxy-territories.mjs")));
-t(TR.TERRITORIES.length >= 50 && TR.TERRITORIES.every(x => x.name && (x.pts ? (x.pts.length >= 4) : (x.at?.length === 2)) && ["deepCore", ...X.REGION_ORDER, "unknown", "wildSpace"].includes(x.region)), "the territories: a name, a region, an outline or a place");
+t(TR.TERRITORIES.length >= 78 && TR.TERRITORIES.filter(x => x.pts).length >= 70 && TR.TERRITORIES.every(x => x.name && x.at?.length === 2 && (!x.pts || x.pts.length >= 8) && ["deepCore", ...X.REGION_ORDER, "unknown", "wildSpace"].includes(x.region)), "the territories: a name, a region, where the name stands, and an outline unless the map shows only a cloud");
 t(TR.TERRITORIES.flatMap(x => x.pts ?? [x.at]).every(p => p[0] > 0 && p[0] < 24 && p[1] > 0 && p[1] < 22), "all on the grid");
+t(TR.TERRITORIES.filter(x => x.pts).every(x => TR.inside(x.pts, { x: x.at[0], y: x.at[1] })), "a name stands inside its own outline");
+{ const owners = new Map(); TR.TERRITORIES.forEach((x, i) => (x.pts ?? []).forEach(p => { const k = p.join(","); owners.set(k, (owners.get(k) ?? new Set()).add(i)); })); const sharedPts = [...owners.values()].filter(o => o.size > 1).length;
+  t(sharedPts > 700, `neighbours share the very points of their border (${sharedPts} shared)`); }
 t(TR.inside([[0, 0], [4, 0], [4, 4], [0, 4]], { x: 2, y: 2 }) && !TR.inside([[0, 0], [4, 0], [4, 4], [0, 4]], { x: 5, y: 2 }) && TR.territoryAt({ x: 0.2, y: 0.2 }) === null, "inside an outline or not");
-t(TR.territoryAt(X.placeOfWorld("Kashyyyk"))?.name === "Kashyyyk Region" && TR.territoryAt(X.placeOfWorld("Bothawui"))?.name === "Bothan Space" && TR.territoryAt(X.placeOfWorld("Csilla"))?.name === "Chiss Ascendancy" && TR.territoryAt(X.placeOfWorld("Bakura"))?.name === "Bakuran Terminus", "worlds in the territories named for them");
-const mid = TR.middleOf({ pts: [[0, 0], [2, 0], [2, 2], [0, 2]] }); t(mid.x === 1 && mid.y === 1 && TR.middleOf({ at: [3, 4] }).x === 3, "where a territory's name stands");
+const land = n => TR.territoryAt(X.placeOfWorld(n))?.name;
+t(land("Kashyyyk") === "Kashyyyk Region" && land("Bothawui") === "Bothan Space" && land("Csilla") === "Chiss Ascendancy" && land("Bakura") === "Bakuran Terminus" && land("Devaron") === "Devaronian Space" && land("Cato Neimoidia") === "Neimoidian Space" && land("Alderaan") === "The Graveyard", "worlds in the territories named for them");
+t(land("Tatooine") === "Southern Hutt Borderlands" && land("Geonosis") === "Southern Hutt Borderlands" && land("Kuat") === "Arrowhead" && land("Corellia") === "Corellian Fork" && land("Nar Shaddaa") === "Hutt Empire" && land("Kalee") === "Yam'rii Wastes" && land("Yavin 4") === "Gordian Reach" && land("Korriban") === "Sith Desolation", "and where the map has them");
+const mid = TR.middleOf({ pts: [[0, 0], [2, 0], [2, 2], [0, 2]] }); t(mid.x === 1 && mid.y === 1 && TR.middleOf({ at: [3, 4], pts: [[0, 0], [2, 0], [2, 2], [0, 2]] }).x === 3, "where a territory's name stands");
 
 // The words the ground asks for, and that it is listed.
 const src = fs.readFileSync(path.join(sys, "module/galaxy-chart.mjs"), "utf8"), word = k => k.split(".").reduce((o, x) => o?.[x], lang);

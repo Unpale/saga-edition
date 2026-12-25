@@ -39,17 +39,10 @@
     "effects": [
       {
         "label": "",
-        "applies": "target",
-        "duration": "encounter",
-        "steps": 2,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Friendly to {source} and fights on that side; destroyed when the encounter ends.",
-        "modifiers": [],
-        "action": ""
+        "applies": "self",
+        "duration": "manual",
+        "grants": "use",
+        "grantUse": "mechanics-capture-droid"
       }
     ],
     "grantedSkills": [],

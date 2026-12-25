@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Medium Concussion Missiles).</p>"
+    "notes": "<p>Attack options: Fire-Link (Medium Concussion Missiles).</p>",
+    "maker": "Incom"
   },
   "prototypeToken": {
     "name": "Z-95 Headhunter",

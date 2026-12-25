@@ -134,5 +134,17 @@
   {{else}}
     <p class="empty">{{localize "SAGA.Background.none"}}</p>
   {{/each}}
+  {{else if backgroundsIdle.length}}
+  <div class="block-head"><h3>{{localize "SAGA.Background.title"}}</h3></div>
+  <ol class="item-list">
+  {{#each backgroundsIdle}}
+      <li class="item-row" data-item-id="{{id}}">
+        <div class="item-line">
+          <a class="item-name" data-action="editItem">{{name}}</a> <span class="hint">{{localize "SAGA.Background.idle"}}</span>
+          <a data-action="deleteItem" data-tooltip="{{localize 'COMMON.Delete'}}" aria-label="{{localize 'COMMON.Delete'}} {{name}}"><i class="fa-solid fa-trash" inert></i></a>
+        </div>
+      </li>
+  {{/each}}
+  </ol>
   {{/if}}
 </section>

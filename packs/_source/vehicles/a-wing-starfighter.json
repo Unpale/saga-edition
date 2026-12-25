@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Medium Concussion Missiles).</p><p>Special actions: Jamming Suite.</p>"
+    "notes": "<p>Attack options: Fire-Link (Medium Concussion Missiles).</p><p>Special actions: Jamming Suite.</p>",
+    "maker": "Alliance Underground"
   },
   "prototypeToken": {
     "name": "A-Wing Starfighter",

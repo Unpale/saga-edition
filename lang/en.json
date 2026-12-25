@@ -156,6 +156,7 @@
     "Level": "Level",
     "Background": {
       "title": "Background",
+      "idle": "Not in use: the backgrounds rule is off",
       "add": "Add background",
       "none": "No background yet. Add one, or drag one here.",
       "category": "Kind",
@@ -555,6 +556,7 @@
       "Natural": "Is a Natural Weapon (part of the body: always ready, attacks count as unarmed)",
       "Improvised": "Is an Improvised Weapon",
       "WeaponTags": "Tags (words modifiers can ask for, like a weapon name: attuned, vehicle weapon)",
+      "MadeFor": "Made for this species (another wearing it is warned)",
       "Opportunity": "Can make attacks of opportunity though ranged (a pistol, a folded stock)",
       "ShieldAgainst": "Shield stops only (none ticked: all damage)",
       "AmmoType": "Loaded with (the name of the spare carried)",
@@ -577,6 +579,8 @@
       "IsScrap": "Scrap (can be salvaged)",
       "Scrap": "Salvage per point of the check ()",
       "Rejected": "Rejected by the body (does nothing)",
+      "BodyPart": "Body part it goes in",
+      "BodySide": "Which side (a part the body has two of)",
       "CostFactor": "Cost is multiplied by the droid's cost factor",
       "CostText": "Cost, when it is not a plain number",
       "WeightFactor": "Weight is multiplied by the droid's cost factor",
@@ -1137,6 +1141,8 @@
       "startingScores": "Ability scores all its members have",
       "scoresAsk": "All its members have the same scores: {scores}. Write them over the character's own?",
       "needsWorn": "Must wear, and is without it (Goggles: blind; Breath Mask: suffocating)",
+      "nativeWorld": "Home world (that gear is not needed there)",
+      "unsuitedDamage": "Damage each turn while it cannot breathe without that gear (dice)",
       "takesParts": "Droid parts it may have"
     },
     "Droid": {
@@ -1204,6 +1210,11 @@
       "noneTrained": "No character you control is trained in {skill}.",
       "recharged": "{name} has shut down and recharged for {hours} hour.",
       "maintenanceNote": "A droid recharges for {hours} hour after every {limit} hours of running. Past that it makes an Endurance check each hour, DC 10 + the hours over.",
+      "countTip": "Its running hours since the last recharge, worked out from the world clock. A player's droid is counted from its first recharge; any other only when switched on here.",
+      "countOff": "Stop counting",
+      "countOn": "Count its hours",
+      "overdue": "{name} is {over} hours past its recharge: an Endurance check for this hour at DC {dc}, or it moves -1 persistent step until it recharges.",
+      "runFor": "Running {hours} of {limit} hours since its last recharge.",
       "quirkGained": "{name}: {total} against Fortitude Defense {fortitude}. It will have a quirk when it is repaired.",
       "quirkAvoided": "{name}: {total} against Fortitude Defense {fortitude}. No quirk.",
       "chooseSystem": "{name}: built with",
@@ -1300,8 +1311,8 @@
         "hint": "Force Points come back each day instead of with each level: 1 at levels 1 to 5, 2 at 6 to 10, 3 at 11 to 15, 4 from 16. None carry over, and levelling up gives none."
       },
       "destinies": {
-        "name": "Destinies",
-        "hint": "Characters may have a destiny and gain Destiny Points. Switched off, the Destiny tab and Destiny Points are not shown and none are gained."
+        "name": "Optional rule: destinies",
+        "hint": "The Core Rulebook presents destinies as optional. On: characters may have a destiny and gain Destiny Points. Off: the Destiny tab and Destiny Points are not shown and none are gained."
       },
       "backgrounds": {
         "name": "Optional rule: backgrounds",
@@ -1332,6 +1343,18 @@
       "droidQuirks": {
         "name": "Optional rule: droid quirks",
         "hint": "A droid reduced to 0 hit points is attacked with 1d20+10 against its Fortitude Defense. If that beats it, the droid has a quirk when it is repaired. Quirks are in the Droid Systems compendium, and can be rolled on the Droid Quirks table."
+      },
+      "starshipManeuvers": {
+        "name": "Starship maneuvers",
+        "hint": "On: the starship maneuvers system is used. Off: nobody has maneuvers at a station; what characters already hold of them stays on their sheets."
+      },
+      "genericManeuvers": {
+        "name": "Optional rule: maneuvers for generic crews",
+        "hint": "A skilled, expert or ace generic crew has 1, 2 or 4 starship maneuvers, and as many again for its gunners. The GM picks them on the ship's Crew tab. With it off, a generic crew has no feats: no Vehicular Combat either."
+      },
+      "freeStarshipTactics": {
+        "name": "Optional rule: a free Starship Tactics feat",
+        "hint": "This table's own rule, not the books': every heroic character has the Starship Tactics feat once without spending a feat on it."
       },
       "vehicleInitiative": {
         "name": "One Initiative check for each vehicle",
@@ -1377,6 +1400,14 @@
         "name": "What gear sells for",
         "hint": "The share of an item's cost a character gets for selling it, in percent. The rules give no figure; 50 is a reading."
       },
+      "apprentices": {
+        "name": "Optional rule: padawans and apprentices",
+        "hint": "A hero of 8th level or more may train an apprentice who gains levels beside them and is knighted in time. Off: nobody new can be taken on; one already in training goes on."
+      },
+      "heirloomItems": {
+        "name": "Optional rule: heirloom items",
+        "hint": "A weapon, armor or other gear that was there when a destiny was fulfilled, or when its owner died pursuing one, may keep a benefit from it."
+      },
       "saberLock": {
         "name": "Optional rule: saber lock",
         "hint": "A Block whose check exactly equals the attack roll negates it and locks the blades: both make an Initiative check, and the higher may make an unarmed attack on the other as a free action."
@@ -1392,6 +1423,10 @@
       "simpleDroids": {
         "name": "Optional rule: simple droids",
         "hint": "A droid can be handed to a character as equipment: it takes no turn of its own and follows orders that cost its owner swift actions. The button for it appears on a droid's sheet."
+      },
+      "cardGames": {
+        "name": "Optional rule: full card and dice games",
+        "hint": "Sabacc in four versions and pazaak can be played card by card. These are the system's own procedures for games the rules settle with a single gambling check, which is there either way."
       },
       "shipUpkeep": {
         "name": "Optional rule: ship upkeep",
@@ -2011,6 +2046,10 @@
       "hadAlready": "{names} already had {what}.",
       "lentSkill": "with {name}'s modifier",
       "notAlly": "{name} is not an ally.",
+      "resultKept": "{name}: {n}",
+      "heldNobody": "{name} holds its result of {n}: target whoever it is now set against.",
+      "heldBeat": "{n} against {name}'s {what} {defense}: it holds.",
+      "heldMissed": "{n} against {name}'s {what} {defense}: it fails.",
       "notFoe": "{name} is not an enemy.",
       "noneBelowHalf": "{name}: nobody below half their hit points.",
       "rowTwice": "{name}: already used this turn.",
@@ -2425,6 +2464,8 @@
       "minTotal": "Only if the roll reaches",
       "darkSide": "Raises Dark Side Score by",
       "alongside": "Goes on with the item's other effect, no button of its own",
+      "alongsideOf": "Only with the effect labelled",
+      "keepsResult": "Its check is made once and its result kept while it lasts",
       "effectOn": "Offered",
       "rollTarget": "On rolls of",
       "useSkill": "Or: may use this skill's modifier in its place",
@@ -4374,6 +4415,72 @@
       "toWaiting": "Back to waiting",
       "edit": "Edit"
     },
+    "NpcPaste": {
+      "title": "NPC from a Statistics Block",
+      "lead": "Paste a statistics block: a character, a beast or a droid, with its name and Challenge Level on top.",
+      "placeholder": "Name CL 3\nMedium Human nonheroic 6/soldier 1\nInit +4; Senses Perception +9\nDefenses Ref 16 (flat-footed 15), Fort 15, Will 11\nhp 31; Threshold 15\n...",
+      "read": "Read It",
+      "empty": "There is nothing pasted yet.",
+      "name": "Name",
+      "cl": "CL {cl}",
+      "noLine": "no line saying what it is",
+      "kind": {
+        "heroic": "Character",
+        "nonheroic": "Nonheroic",
+        "beast": "Beast",
+        "droid": "Droid",
+        "class": "Class",
+        "species": "Species",
+        "feat": "Feat",
+        "talent": "Talent",
+        "power": "Force power",
+        "lore": "Force lore",
+        "system": "Droid system",
+        "thing": "Carried",
+        "attack": "Attack"
+      },
+      "lacks": "Not enough to build from. Missing: {what}.",
+      "lack": {
+        "name": "a name",
+        "classes": "a class with its levels",
+        "hp": "hit points"
+      },
+      "head": {
+        "read": "Lines Read",
+        "unread": "Lines Not Understood",
+        "matched": "Matched",
+        "natural": "Made from the Attack Line",
+        "lost": "Not Found",
+        "notes": "Going into the Notes",
+        "numbers": "Printed Against Worked Out"
+      },
+      "notFound": "kept as a note",
+      "natural": "a weapon with the line's damage",
+      "pick": "Search for it",
+      "unpick": "Back to the match found",
+      "pickFor": "In place of: {text}",
+      "col": {
+        "printed": "Printed",
+        "system": "Worked out",
+        "choice": "The sheet shows"
+      },
+      "holdPrinted": "The printed value ({n} as an adjustment)",
+      "keepSystem": "What the pieces come to",
+      "noHold": "worked out; the difference goes into the notes",
+      "row": {
+        "threshold": "Damage Threshold",
+        "bab": "Base attack bonus",
+        "grapple": "Grapple",
+        "attack": "Attack: {name}"
+      },
+      "agreeAll": "All {n} printed numbers agree with what the pieces come to.",
+      "agreeSome": "{n} other printed numbers agree with what the pieces come to.",
+      "apart": "Printed otherwise in its statistics block:",
+      "apartRow": "{name}: printed {printed}, worked out {system}",
+      "back": "Paste Again",
+      "create": "Create the NPC",
+      "made": "{name} is among the Actors."
+    },
     "Picker": {
       "title": "Find",
       "search": "Search",
@@ -4385,6 +4492,15 @@
       "button": "Search for it"
     },
     "Yard": {
+      "facts": {
+        "title": "Makers and Stock Figures",
+        "open": "Compare With the Compendium",
+        "hint": "Craft and droids already in this world are given their maker, and the unused emplacement points and escape pods of their compendium entry where theirs were never set. What would change is shown first.",
+        "craft": "Craft or droid",
+        "none": "Nothing to change: every craft and droid has what its compendium entry has.",
+        "apply": "Update {n}",
+        "done": "{n} updated."
+      },
       "day1": "day",
       "hour1": "hour",
       "wholeShip": "the whole ship",
@@ -5213,6 +5329,43 @@
       "installRoll": "Install and roll rejection",
       "install": "Install",
       "alreadyHad": "It was installed before",
+      "saySide": "Choose which side {name} goes on first: if the body rejects it, that one takes no more advanced cybernetics.",
+      "sideTip": "For an eye, arm, hand, leg or foot: which of the two",
+      "sided": "{side} {part}",
+      "side": {
+        "none": "No side",
+        "left": "Left",
+        "right": "Right"
+      },
+      "sayWhere": "Choose where {name} goes first: if the body rejects it, that body part takes no more advanced cybernetics.",
+      "forceCost": "Use the Force {penalty}",
+      "rejectedTag": "rejected",
+      "reopen": "Allow them again",
+      "closedHere": "No more advanced cybernetics here",
+      "replacedFailed": "{name} comes out of {who} ({part}) and a plain prosthesis takes its place: the lasting harm of the rejection is over.",
+      "partClosed": "{name} had a cybernetic rejected there ({part}): no more advanced cybernetics may be tried in that body part.",
+      "closedNow": "A cybernetic was rejected here before, and no advanced one may be tried there again: {parts}.",
+      "short": {
+        "cybernetic": "cybernetic",
+        "implant": "implant",
+        "bioImplant": "bio-implant"
+      },
+      "part": {
+        "none": "Not said",
+        "other": "Elsewhere",
+        "brain": "Brain",
+        "eye": "Eye",
+        "senses": "Senses",
+        "voice": "Voice and hearing",
+        "arm": "Arm",
+        "hand": "Hand",
+        "leg": "Leg",
+        "foot": "Foot",
+        "skeleton": "Skeleton",
+        "organ": "Organ"
+      },
+      "bodyPart": "Where it goes",
+      "bodyTitle": "In the Body",
       "rejectionRoll": "Rejection of {name} (against Fortitude Defense {fortitude})",
       "accepted": "{who}'s body accepts the {name}.",
       "rejectedCyber": "{who}'s body rejects the {name}: one persistent step down the condition track, and it does not function until replaced by surgery.",
@@ -5385,6 +5538,21 @@
       "cargo": "Cargo",
       "consumables": "Consumables",
       "carriedCraft": "Carried craft",
+      "maker": "Maker",
+      "builtBy": "Built by",
+      "crewManeuver": {
+        "title": "The Crew's Maneuvers",
+        "count": "Pilot {pilot} of {each}, gunners {gunner} of {each}",
+        "off": "This crew has no maneuvers: the optional rule is off, or its quality gives none.",
+        "full": "This crew has all the maneuvers of that kind its quality gives."
+      },
+      "pickBuilder": "Say who built it",
+      "nobody": "Nobody",
+      "traitNow": "Trait: {trait}",
+      "traitSpare": "Second trait, waiting: {trait}",
+      "spareTrait": "Second trait, waiting",
+      "jumpHours": "Hours since the jump",
+      "jumpRoll": "Read the trace",
       "hyperdrive": "Hyperdrive",
       "role": "Role",
       "roles": {
@@ -5495,6 +5663,8 @@
         "searchShip": "Search a ship",
         "communications": "Communications",
         "intercept": "Intercept",
+        "detectJump": "Detect a hyperspace jump",
+        "trackJump": "Track a jump's destination",
         "aidAttackSensors": "Aid an attack",
         "regulatePower": "Regulate power",
         "evade": "Dodge a hit",
@@ -5531,6 +5701,8 @@
         "searchShip": "A Use Computer check to learn about a target: DC 10 its size and whether its shields are up, DC 15 its make and number of weapon systems.",
         "communications": "A Use Computer check, DC 5, to hail another vehicle.",
         "intercept": "A Use Computer check, DC 20, to listen in on two other vehicles. +10 if their communications are encrypted.",
+        "detectJump": "A ship enters or leaves hyperspace in the same star system: a Use Computer check, DC 25, as a reaction, finds it and where it arrived or left from.",
+        "trackJump": "A full-round action and a Use Computer check, DC 25 and 5 more for each hour since the jump: the likeliest destination of a ship that fled into hyperspace.",
         "aidAttackSensors": "A Use Computer check against DC 10: one crew member gains +2 on their next attack.",
         "regulatePower": "Three swift actions, in one turn or over consecutive turns. Mechanics check, DC 20: the vehicle moves one step up the condition track.",
         "evade": "Once a round, as a reaction: a Pilot check against the attack roll turns a weapon hit aside.",
@@ -5599,6 +5771,10 @@
         "aided": "Aid given: {bonus} on {what}.",
         "shieldsUp": "{name} raises its shields.",
         "shieldsDown": "{name} lowers its shields.",
+        "jumpSeen": "{name} picks up a ship entering or leaving hyperspace, and where.",
+        "jumpMissed": "{name} picks up nothing.",
+        "jumpTracked": "{name} reads the trace: the likeliest destination is known.",
+        "jumpLost": "{name} cannot read the trace.",
         "recharged": "{name}'s shields are recharged to {rating}.",
         "regulated": "{name}'s power is regulated: one step up the condition track.",
         "dogfightOn": "{name} is in a dogfight: it cannot leave its square or attack anything outside the dogfight until it disengages.",
@@ -5941,6 +6117,8 @@
       "wearsShield": "Only wears shields down, by this much (0: ordinary damage)"
     },
     "Maneuver": {
+      "switchedOff": "Starship maneuvers are not used in this game.",
+      "freeFeat": "{feat}, once, by this table's optional rule.",
       "does": "What it does",
       "ignoresShield": "Its attack ignores the Shield Rating",
       "spreads": "Its attack covers an area",
@@ -6336,6 +6514,7 @@
       "removeDestroyed": "{name} is destroyed coming out of {item}. Its slot is free.",
       "roughNote": "Ripped out: destroyed if the check fails",
       "off": "Switched off (a removal that failed)",
+      "biotech": "Also a trait a Biotech Specialist can give",
       "wrongKind": "{name} does not go on that kind of item.",
       "noSlots": "{item} has {free} free upgrade slots; this takes {need}. Strip it or make it larger for more.",
       "gain": "Gain a slot",
@@ -6560,6 +6739,8 @@
         "noOther": "There is no other trait {item} could have.",
         "noSignature": "{name} has no signature device yet. Name one with the feat's button.",
         "full": "{item} already holds two traits.",
+        "noMachine": "{name} has no droid or vehicle of their own to name.",
+        "noSpare": "{item} holds no second trait to bring in.",
         "fitWhich": "A Trait for {item}",
         "tooDear": "{trait} costs {price} credits, more than there are.",
         "fitted": "{item} now has {trait}.",
@@ -6820,7 +7001,10 @@
       "traitKind": {
         "none": "Nothing",
         "swap": "Another in its place for the encounter",
-        "fit": "Fits one to the signature device"
+        "fit": "Fits one to the signature device",
+        "nameMachine": "Names a droid or vehicle the signature device (rolls nothing)",
+        "switchMachine": "Brings in the signature droid's or vehicle's other trait (rolls nothing)",
+        "biotech": "Fits a Biotech Specialist's trait"
       },
       "workOnWhich": "{name}: Work on What?",
       "nothingToWork": "{name} has nothing of that kind.",
@@ -8782,7 +8966,7 @@
         "even": "to break even",
         "down": "to lose"
       },
-      "oddsCheat": "The rest of the time, the house catches you and keeps your stake.",
+      "oddsCheat": "The rest of the time, the house catches you.",
       "toTakeTable": "to win the round",
       "chance": {
         "long": "A long shot",
@@ -8799,8 +8983,8 @@
       "broke": "{name} can't afford this one.",
       "tooPoor": "You don't have that many credits.",
       "houseCaught": "The house caught {name} cheating and keeps the stake.",
-      "cubesWon": "The cubes fall your way",
-      "cubesLost": "The cubes fall against you",
+      "houseSpares": "The house caught {name} cheating.",
+      "spare": "Let them keep the stake",
       "sitOut": "Sit this one out",
       "sitOutFor": "{name} sits out",
       "joinIn": "Join in",
@@ -9004,8 +9188,8 @@
         "duel": "Two players race to 20. Three sets win the match.",
         "sabacc": "An evening of sabacc, settled with one roll.",
         "pazaak": "A game of pazaak, settled with one roll.",
-        "wheel": "Place your bet and watch the wheel spin.",
-        "cubes": "Throw the cubes. You either win or you lose.",
+        "wheel": "Place your bet and watch the wheel spin. A sharp eye for the odds helps.",
+        "cubes": "Throw the cubes and hope. Nothing but luck counts here.",
         "race": "Bet on a race. Someone who knows the odds does better."
       },
       "rules": {
@@ -9189,14 +9373,13 @@
         "eachTitle": "Against Each Other",
         "stake": "Put down a stake. Everybody plays for themselves, against the house.",
         "all": "Everybody puts down a stake and rolls.",
-        "skill": "Roll a d20 and add half your level and your Wisdom modifier. Talents that help you gamble count too.",
+        "skill": "Roll a d20 and add your Wisdom modifier. Talents that help you gamble count too.",
         "luck": "Roll a d20 and add nothing. It's pure luck.",
         "gets": "What Your Roll Gets You",
-        "even": "With 11 or more you win as much as you staked. With 10 or less you lose the stake.",
         "best": "The highest result wins what the others lose. If it's a tie, they share it.",
         "behind": "If you're less than 5 behind the winner, you keep your stake. From 5 behind you pay half of it, and from 10 behind all of it.",
         "cheat": "If you're trained in Deception, you can roll that instead.",
-        "caught": "You have to beat the house's security, or you're caught and lose the stake.",
+        "caught": "You have to beat the house's security, or you're caught. What happens then is up to the house, but it usually keeps the stake.",
         "spotted": "The others roll Perception. Whoever matches your roll sees you cheat, and it's up to them to say so."
       },
       "hiddenNow": "Hidden from the players",
@@ -10896,6 +11079,16 @@
       "lendDefense": "{name} uses your defense, {n} in place of {was} ({source})",
       "defenseLent": "{source}: a defense of {n} in place of {was}."
     },
+    "NativeAir": {
+      "homeWorld": "{name} is on {world} and needs none of this here: {gear}.",
+      "homeScene": "{name} needs none of this in {scene}, which has air for every species: {gear}.",
+      "needs": "{name} is out of the air it is made for and needs this here: {gear}.",
+      "notFor": "{item} is made for a {species}: what it lets through is poisonous to {name}.",
+      "scene": {
+        "label": "Air for every species",
+        "hint": "Species that need a mask, goggles or a suit among others need none here (a dwelling with their own air)."
+      }
+    },
     "WornGear": {
       "without": "Without {gear}",
       "chokes": "Cannot breathe here. End this in air of its own.",
@@ -11779,10 +11972,8 @@
         "heartAndSoul": "Photograph: Heart and Soul nebulae",
         "m78": "Photograph: Messier 78",
         "witchHead": "Photograph: Witch Head nebula",
-        "pipe": "Photograph: Pipe Nebula",
         "galacticCentre": "Photograph: the galaxy's centre",
         "veil": "Photograph: Veil Nebula",
-        "milkyWay": "Photograph: the Milky Way",
         "spiral": "Photograph: a spiral galaxy"
       },
       "photos": {
@@ -11793,7 +11984,7 @@
         "title": "Picture Credits",
         "menu": "Show the Credits",
         "hint": "Who made the photographs behind the space backdrops.",
-        "lead": "The space backdrops use these pictures, resized and recompressed from the originals.",
+        "lead": "The space backdrops use these pictures as far backgrounds: resized, cleared of their small stars, softened and recompressed from the originals.",
         "by": "Credit:",
         "source": "Source",
         "note": "Their use does not imply endorsement by NASA, ESA or ESO."
@@ -11855,8 +12046,13 @@
     },
     "Jump": {
       "title": "Hyperspace Jump",
-      "after": "After the Jump",
-      "same": "As It Is Now",
+      "where": "Destination",
+      "choose": "Choose a scene",
+      "search": "Search the scenes",
+      "everyone": "Bring Everyone",
+      "tokens": "Tokens stay where they are: place the ship or the crew at the destination yourself.",
+      "into": "Into Hyperspace",
+      "inHyperspace": "In Hyperspace",
       "go": "Jump",
       "tunnel": "Hyperspace Tunnel",
       "centre": {

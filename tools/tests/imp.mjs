@@ -20,3 +20,20 @@ t("regenerative rule", [g("regenerative-implant").rules, g("regenerative-implant
 t("a comlink is no implant", g("comlink-short-range").implant, "");
 t("converter keeps its own will penalty", g("subelectronic-converter").modifiers.filter(m => m.target === "defense.will").length, 1);
 t("implant training rule", JSON.parse(fs.readFileSync("packs/_source/feats/implant-training.json", "utf8")).system.rules, ["implantTraining"]);
+// A body part where a cybernetic was rejected takes no more advanced ones; plain prostheses, implants and bio-implants are not kept out.
+t("advanced, part closed", I.partClosed({ implant: "cybernetic", rejection: 14 }, "eye", ["eye"]), true);
+t("advanced, another part", I.partClosed({ implant: "cybernetic", rejection: 14 }, "foot", ["eye"]), false);
+t("plain prosthesis may go there", I.partClosed({ implant: "cybernetic", rejection: 0 }, "eye", ["eye"]), false);
+t("a bio-implant is not kept out", I.partClosed({ implant: "bioImplant" }, "eye", ["eye"]), false);
+t("no part said, nothing closed", I.partClosed({ implant: "cybernetic", rejection: 14 }, "", ["eye"]), false);
+const rows = I.bodyRows([{ id: "a", implant: "cybernetic", bodyPart: "eye" }, { id: "b", implant: "implant" }, { id: "c", implant: "bioImplant", bodyPart: "" }], ["foot"], ["brain", "eye", "foot", "arm"]);
+t("body rows: by part, closed ones too, the rest last", rows.map(r => `${r.part}:${r.parts.map(p => p.id).join("")}${r.closed ? "!" : ""}`), ["brain:b", "eye:a", "foot:!", ":c"]);
+t("natural weapon types", I.NATURAL_TYPES, ["slashing", "piercing", "bludgeoning"]);
+t("the eyes say where they go", ["infrared-sensor-eye", "targeting-eye", "telescopic-eye"].map(n => g(n).bodyPart), ["eye", "eye", "eye"]);
+// A part the body has two of is on one side: a rejection closes that one only.
+const pairs = ["eye", "arm"];
+t("place of a paired part", [I.placeOf("eye", "left", pairs), I.placeOf("eye", "", pairs), I.placeOf("skeleton", "left", pairs)], ["eye:left", "eye", "skeleton"]);
+t("the other eye stays open", [I.partClosed({ implant: "cybernetic", rejection: 9 }, "eye:left", ["eye:left"]), I.partClosed({ implant: "cybernetic", rejection: 9 }, "eye:right", ["eye:left"])], [true, false]);
+t("places of a body", I.bodyPlaces(["brain", "eye"], pairs), ["brain", "eye:left", "eye:right", "eye"]);
+const sided = I.bodyRows([{ id: "a", implant: "cybernetic", bodyPart: "eye", bodySide: "right" }], ["eye:left"], I.bodyPlaces(["brain", "eye", "arm"], pairs));
+t("both sides listed where something is or was", sided.map(r => `${r.part}:${r.parts.map(p => p.id).join("")}${r.closed ? "!" : ""}`), ["eye:left:!", "eye:right:a"]);

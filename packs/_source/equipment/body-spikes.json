@@ -52,7 +52,10 @@
     ],
     "rules": [],
     "description": "<p>Bio-implant that grows bony spikes from the recipient's body. Any opponent grappling the recipient or grappled by them takes 1d4 piercing and slashing damage automatically at the end of each of the recipient's turns while the grapple continues.</p>",
-    "stackable": false
+    "stackable": false,
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

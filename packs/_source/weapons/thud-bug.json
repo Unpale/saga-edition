@@ -82,7 +82,10 @@
     "form": "",
     "stackable": true,
     "quantity": 1,
-    "plural": "Thud Bugs"
+    "plural": "Thud Bugs",
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

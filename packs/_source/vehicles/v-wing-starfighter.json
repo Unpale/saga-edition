@@ -76,7 +76,8 @@
         "cover": "cover"
       }
     ],
-    "notes": "<p>With its droid aboard: Mechanics +13, Perception +13, Use Computer +13.</p>"
+    "notes": "<p>With its droid aboard: Mechanics +13, Perception +13, Use Computer +13.</p>",
+    "maker": "Kuat Systems Engineering"
   },
   "prototypeToken": {
     "name": "V-Wing Starfighter",

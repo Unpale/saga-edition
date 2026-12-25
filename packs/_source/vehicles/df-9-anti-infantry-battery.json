@@ -69,7 +69,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>It cannot move.</p><p>Anti-Infantry Cannon: range not given.</p>"
+    "notes": "<p>It cannot move.</p><p>Anti-Infantry Cannon: range not given.</p>",
+    "maker": "Golan Arms"
   },
   "prototypeToken": {
     "name": "DF.9 Anti-Infantry Battery",

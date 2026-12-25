@@ -78,7 +78,8 @@
     ],
     "emplacement": 5,
     "notes": "<p>Medium Concussion Missiles: fired by the copilot or gunner.</p>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Gallofree Yards"
   },
   "prototypeToken": {
     "name": "YKL-37R Nova Courier",

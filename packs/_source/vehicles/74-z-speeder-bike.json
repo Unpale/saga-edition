@@ -65,7 +65,8 @@
     "notes": "",
     "kinds": [
       "speederBike"
-    ]
+    ],
+    "maker": "Aratech Repulsor Company"
   },
   "prototypeToken": {
     "name": "74-Z Speeder Bike",

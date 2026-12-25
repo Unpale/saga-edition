@@ -673,6 +673,8 @@ async function settleStep(pid, sid, made, { total = 0, aid = 0, dc = 0, who = ""
     // Finished: whoever built it is its maker.
     const maker = crafter ?? (p.crafter ? await fromUuid(p.crafter) : null);
     if ( (state === "done") && item && maker && ("madeBy" in (item.system ?? {})) ) await item.update({ "system.madeBy": maker.uuid, "system.madeByName": maker.name });
+    // (A droid or a craft built here: the same, in its own fields.)
+    if ( (state === "done") && maker && actorOf(p) ) await (await import("./yard.mjs")).markBuilt(actorOf(p), maker);
     key = built ? "built" : "noWork";
     tail = built ? "" : "";
     if ( many ) total = `${wins}/${hours}`;

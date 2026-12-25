@@ -46,7 +46,8 @@
     "effects": [],
     "rules": [],
     "description": "<p>A cybernetic replacement eye that zooms in on distant targets. The host takes range penalties on Perception checks every 20 squares instead of every 10.</p>",
-    "stackable": false
+    "stackable": false,
+    "bodyPart": "eye"
   },
   "effects": [],
   "folder": null,

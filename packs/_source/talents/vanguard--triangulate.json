@@ -80,7 +80,8 @@
         "addTo": "",
         "text": "Triangulated by {source}.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "alongside": true
       }
     ],
     "grantedSkills": [],

@@ -41,17 +41,10 @@
     "effects": [
       {
         "label": "",
-        "applies": "allies",
+        "applies": "self",
         "duration": "manual",
-        "steps": 1,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [],
-        "action": ""
+        "grants": "use",
+        "grantUse": "treat-injury-dull-the-pain"
       }
     ],
     "grantedSkills": [],

@@ -73,6 +73,14 @@ export function droidCost(systems, size) {
   return { total: Math.round(total), uncounted };
 }
 
+/**
+ * The Endurance check of a droid that goes on past its running hours: one each hour, at 10 for the first and 1 more for each hour
+ * after it. Null: it is not past them.
+ */
+export function overdueDc(hours, limit = SAGA.droidMaintenance.hours, base = SAGA.droidMaintenance.dc ?? 10) {
+  return (hours >= limit) ? base + (hours - limit) : null;
+}
+
 /** Hours a droid has run since it last recharged, and whether it is overdue. Null: not being counted. */
 export function runningHours(since, now) {
   if ( since === null || since === undefined ) return null;
@@ -309,8 +317,13 @@ export async function fitDroidSystem(actor, category, skill) {
 export async function maintenanceCheck(actor) {
   const { rollUse, findUse } = await import("./skilluse.mjs");
   const { promptCheck } = await import("./rolls.mjs");
-  return rollUse(actor, "endurance", findUse(SAGA.droidUses.maintenance, actor), { prompt: promptCheck, call: { id: null, dc: null, hidden: false }, on: actor });
+  // (Counted from the world's clock, the hour's own difficulty is known.)
+  const run = runningHours(actor.system.droid?.runSince, game.time.worldTime);
+  return rollUse(actor, "endurance", findUse(SAGA.droidUses.maintenance, actor), { prompt: promptCheck, call: { id: null, dc: run ? overdueDc(run.hours) : null, hidden: false }, on: actor });
 }
+
+/** Whether a droid's running hours are counted from the world's clock: switched for this droid (the GM's say for one that is no player's). */
+export const countRunning = (actor, on = actor.system.droid?.runSince === null) => actor.update({ "system.droid.runSince": on ? game.time.worldTime : null });
 
 /** The droid has recharged: its running hours start again, and what going without a recharge did to it is over. */
 export async function rechargeDroid(actor) {
@@ -319,8 +332,11 @@ export async function rechargeDroid(actor) {
   const worn = use ? actor.effects.filter(e => e.origin === use.uuid).map(e => e.id) : [];
   if ( worn.length ) {
     await actor.deleteEmbeddedDocuments("ActiveEffect", worn);
-    if ( actor.system.conditionPersistent ) await actor.update({ "system.conditionPersistent": false });
+    // (The steps it took for going without one are taken off with it: only a recharge removes them.)
+    if ( actor.system.conditionPersistent ) await actor.update({ "system.conditionPersistent": false, "system.condition": Math.max(0, (actor.system.condition ?? 0) - worn.length) });
   }
+  // Its running hours start again: counted for a player's droid, and for any other the GM has switched them on for.
+  if ( (actor.system.droid?.runSince !== null) || actor.hasPlayerOwner ) await actor.update({ "system.droid.runSince": game.time.worldTime });
   return say(actor, D("recharged", { name: actor.name, hours: SAGA.droidMaintenance.recharge }));
 }
 
@@ -345,7 +361,13 @@ export function droidContext(actor) {
       const c = droidCost((actor.itemTypes.droidSystem ?? []).map(item => ({ name: item.name, ...item.system })), s.size);
       return { total: c.total.toLocaleString(), uncounted: c.uncounted.join(", ") };
     })(),
-    running: { text: D("maintenanceNote", { limit: SAGA.droidMaintenance.hours, hours: SAGA.droidMaintenance.recharge }) },
+    running: (() => {
+      const run = runningHours(s.droid?.runSince, game.time.worldTime), dc = run ? overdueDc(run.hours) : null;
+      return { text: D("maintenanceNote", { limit: SAGA.droidMaintenance.hours, hours: SAGA.droidMaintenance.recharge }), counted: !!run, gm: game.user.isGM,
+        since: run ? D("runFor", { hours: run.hours, limit: SAGA.droidMaintenance.hours }) : "",
+        // Past its hours: what the rule asks is said to the GM, and nothing is done by itself (the clock may have leapt weeks).
+        overdue: (run?.overdue && game.user.isGM) ? D("overdue", { name: actor.name, over: run.hours - SAGA.droidMaintenance.hours + 1, dc }) : "" };
+    })(),
     abilities: Object.entries(s.droidAbilities ?? {}).filter(([, v]) => v).map(([key, v]) => `${v > 0 ? "+" : ""}${v} ${game.i18n.localize(`SAGA.AbilityAbbr.${key}`)}`).join(", "),
     install: SAGA.droidSystemCategories.map(category => ({ category, text: D(`install.${category}`) }))
   };

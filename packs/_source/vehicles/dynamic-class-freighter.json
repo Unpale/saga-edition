@@ -64,7 +64,8 @@
     ],
     "notes": "",
     "escapePods": 1,
-    "emplacement": 6
+    "emplacement": 6,
+    "maker": "Core Galaxy Systems"
   },
   "prototypeToken": {
     "name": "Dynamic-Class Freighter",

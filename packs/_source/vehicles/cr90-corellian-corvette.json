@@ -99,7 +99,8 @@
     ],
     "notes": "<p>Fighting space at character scale not given: that of its size is used.</p><p>Attack options: Focused Fire (1 Square).</p><p>Crew: 30 to 165* (Skilled Crew Quality).</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +55 here, +50 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
     "escapePods": 79,
-    "emplacement": 5
+    "emplacement": 5,
+    "maker": "Corellian Engineering Corporation"
   },
   "prototypeToken": {
     "name": "CR90 Corellian Corvette",

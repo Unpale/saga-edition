@@ -76,7 +76,8 @@
         "cover": "cover"
       }
     ],
-    "notes": "<p>With its droid aboard: Mechanics +13, Perception +13, Use Computer +13.</p>"
+    "notes": "<p>With its droid aboard: Mechanics +13, Perception +13, Use Computer +13.</p>",
+    "maker": "Incom"
   },
   "prototypeToken": {
     "name": "X-83 TwinTail Starfighter",

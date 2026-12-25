@@ -33,14 +33,14 @@
         "label": "An ally takes a move action",
         "applies": "self",
         "duration": "manual",
-        "trigger": "useSuccess",
-        "triggerTags": [
-          "persuasion-intimidate"
-        ],
-        "triggerNear": 6,
-        "asks": true,
+        "trigger": "",
+        "triggerTags": [],
+        "triggerNear": 0,
+        "asks": false,
         "grantTo": "ally",
-        "givesAction": "move"
+        "givesAction": "move",
+        "alongside": true,
+        "alongsideOf": "Deny a move action"
       }
     ],
     "grantedSkills": [],

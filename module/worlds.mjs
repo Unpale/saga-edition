@@ -13,7 +13,8 @@ const pal = (a, b, c, d) => ({ a: h(a), b: h(b), c: h(c), d: h(d) });
 
 /**
  * The archetypes: a kind of coded planet and what is changed of it. Colours a to d mean what the kind makes of them
- * (sea, lowland, dry land, highland for worlds with seas; dark to light bands for a giant; crust and fire for lava).
+ * (sea, lowland, dry land, highland for worlds with seas; upland sand, its palest ground, basin floor and regional stain
+ * for a desert; dark to light bands for a giant; crust and fire for lava).
  */
 export const ARCHETYPES = {
   temperate: { kind: "ocean", ...pal("#1c4c86", "#3a7440", "#86965a", "#a8a088"), sea: 0.55, caps: 1, cloudCover: 0.5, lights: 1 },
@@ -22,7 +23,7 @@ export const ARCHETYPES = {
   jungle: { kind: "jungle", ...pal("#1c4f4f", "#1c4a1a", "#2f6a22", "#4a5a2a"), sea: 0.42, caps: 0, cloudCover: 0.55, lights: 0.4 },
   swamp: { kind: "jungle", ...pal("#2c3c30", "#36482a", "#55582f", "#2c3222"), sea: 0.47, caps: 0, cloudCover: 0.7, cloudTint: h("#b4b8a6"), airTint: h("#9ab08a"), lights: 0.2 },
   savanna: { kind: "ocean", ...pal("#24567a", "#66763a", "#a2985a", "#7a6a4a"), sea: 0.44, caps: 0.5, cloudCover: 0.35, lights: 0.6 },
-  desert: { kind: "desert", ...pal("#a2703f", "#d2aa72", "#86542c", "#583a22"), caps: 0.4, air: true, airTint: h("#e8b888"), cloudCover: 0 },
+  desert: { kind: "desert", ...pal("#a2703f", "#d2aa72", "#644024", "#86542c"), caps: 0.4, air: true, airTint: h("#e8b888"), cloudCover: 0.15 },
   ice: { kind: "ice", ...pal("#9eb4ca", "#eef3f8", "#3c6c96", "#b8d2e6"), air: true, airTint: h("#a8d0ff"), cloudCover: 0.3 },
   tundra: { kind: "ocean", ...pal("#2a4c6c", "#8a968a", "#c9d2d6", "#eef2f4"), sea: 0.46, caps: 1, cloudCover: 0.45, airTint: h("#9ac4f0"), lights: 0.3 },
   lava: { kind: "lava" },

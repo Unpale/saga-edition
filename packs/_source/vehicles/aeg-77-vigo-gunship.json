@@ -105,7 +105,8 @@
       }
     ],
     "notes": "<p>Attack options: Fire-Link (Laser Cannons).</p>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Xizor Transport Systems"
   },
   "prototypeToken": {
     "name": "AEG-77 \"Vigo\" Gunship",

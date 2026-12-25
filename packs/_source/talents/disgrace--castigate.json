@@ -39,25 +39,10 @@
     "effects": [
       {
         "label": "",
-        "applies": "target",
-        "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Castigated until the end of {source}'s next turn.",
-        "modifiers": [
-          {
-            "target": "defense.all",
-            "value": -2,
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": ""
+        "applies": "self",
+        "duration": "manual",
+        "grants": "use",
+        "grantUse": "persuasion-castigate"
       }
     ],
     "grantedSkills": [],

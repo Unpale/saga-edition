@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Light Laser Cannons).</p>"
+    "notes": "<p>Attack options: Fire-Link (Light Laser Cannons).</p>",
+    "maker": "Neo-Crusader War Forge"
   },
   "prototypeToken": {
     "name": "Davaab-Type Starfighter",

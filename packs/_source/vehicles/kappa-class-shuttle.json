@@ -77,7 +77,8 @@
       }
     ],
     "notes": "<p>Docking Gun (Blaster Cannon): 2-square autofire character scale only.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +41 here, +11 printed</li><li>Docking Gun (Blaster Cannon): +7 here, +2 printed</li></ul>",
-    "escapePods": 6
+    "escapePods": 6,
+    "maker": "Republic Sienar"
   },
   "prototypeToken": {
     "name": "Kappa-Class Shuttle",

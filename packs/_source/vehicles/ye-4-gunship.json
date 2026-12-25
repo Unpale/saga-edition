@@ -105,7 +105,8 @@
       }
     ],
     "notes": "",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Sienar Fleet Systems"
   },
   "prototypeToken": {
     "name": "YE-4 Gunship",

@@ -76,7 +76,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Bomb Chute: range not given.</p><p>Payload: 20 Proton Bombs.</p><p><strong>Differences from the printed block</strong></p><ul><li>Laser Cannons: +3 here, +1 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
+    "notes": "<p>Bomb Chute: range not given.</p><p>Payload: 20 Proton Bombs.</p><p><strong>Differences from the printed block</strong></p><ul><li>Laser Cannons: +3 here, +1 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
+    "maker": "Nubia Star Drives, Incorporated"
   },
   "prototypeToken": {
     "name": "Freefall-Class Starfighter",

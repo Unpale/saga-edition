@@ -65,7 +65,8 @@
     "notes": "<p>Special actions: Battlefield Effects.</p>",
     "kinds": [
       "speederBike"
-    ]
+    ],
+    "maker": "Arakyd Industries"
   },
   "prototypeToken": {
     "name": "Kybuck Speeder Bike",

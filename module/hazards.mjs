@@ -329,8 +329,8 @@ async function rollSkill(hazard, index) {
   const actor = canvas.tokens.controlled[0]?.actor ?? game.user.character;
   if ( !s || !actor?.isOwner ) return ui.notifications.warn(H("whoRolls"));
   const { promptCheck } = await import("./rolls.mjs");
-  // (A plain Strength check: half the level and the modifier.)
-  const skill = (s.skill === "strength") ? { total: (actor.system.halfLevel ?? 0) + (actor.system.abilities?.str?.mod ?? 0), trained: true } : actor.system.skills?.[s.skill];
+  // (A plain Strength check: the modifier alone, with what the condition track takes off.)
+  const skill = (s.skill === "strength") ? { total: (actor.system.abilities?.str?.mod ?? 0) + (actor.system.conditionPenalty ?? 0), trained: true } : actor.system.skills?.[s.skill];
   if ( !skill ) return;
   if ( s.action && !(await takeAction(actor, s.action, { what: hazard.name })) ) return;
   const message = await promptCheck(actor, { mod: skill.total ?? 0, flavor: H("skillFlavor", { skill: game.i18n.localize(`SAGA.Skill.${s.skill}`), name: hazard.name }), targets: (s.skill === "strength") ? ["ability.str"] : [`skill.${s.skill}`, "skill.all"], untrained: !skill.trained,

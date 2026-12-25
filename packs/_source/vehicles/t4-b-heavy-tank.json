@@ -69,7 +69,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p>",
+    "maker": "Yutrane-Trackata"
   },
   "prototypeToken": {
     "name": "T4-B Heavy Tank",

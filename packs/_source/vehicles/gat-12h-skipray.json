@@ -84,7 +84,8 @@
       }
     ],
     "notes": "",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Sienar Fleet Systems"
   },
   "prototypeToken": {
     "name": "GAT-12h \"Skipray\"",

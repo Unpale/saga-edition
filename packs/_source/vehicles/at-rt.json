@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Its crew have a +2 cover bonus.</p><p>Cover not given (left at the default).</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Its crew have a +2 cover bonus.</p><p>Cover not given (left at the default).</p><p>Special actions: Battlefield Effects.</p>",
+    "maker": "Kuat Drive Yards"
   },
   "prototypeToken": {
     "name": "AT-RT",

@@ -67,7 +67,7 @@
         "label": "Directed Attack (allies)",
         "applies": "allies",
         "duration": "turnEnd",
-        "action": "free",
+        "action": "",
         "text": "Deals 1d6 more on each hit against the target {source} chose.",
         "modifiers": [
           {
@@ -79,7 +79,9 @@
             "markOf": "source"
           }
         ],
-        "within": 12
+        "within": 12,
+        "alongside": true,
+        "alongsideOf": "Directed Attack"
       }
     ],
     "grantedSkills": [],

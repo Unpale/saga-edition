@@ -63,7 +63,8 @@
       }
     ],
     "notes": "<p>With its droid aboard: Initiative +13, Perception +4, Pilot +13, Use Computer +13.</p><p><strong>Differences from the printed block</strong></p><ul><li>Microtractor-Pressor: +5 here, +2 printed</li></ul>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Huppla Pasa Tisc Shipwrights Collective"
   },
   "prototypeToken": {
     "name": "Punworcca 116-Class Interstellar Sloop",

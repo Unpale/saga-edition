@@ -59,8 +59,10 @@
             "useSkill": ""
           }
         ],
-        "action": "free",
-        "endsOn": "attack"
+        "action": "",
+        "endsOn": "attack",
+        "alongside": true,
+        "landsOn": "ally"
       }
     ],
     "grantedSkills": [],

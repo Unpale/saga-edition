@@ -64,7 +64,8 @@
     ],
     "emplacement": 4,
     "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 74 here, 76 printed</li></ul>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Amalgamated Hyperdyne"
   },
   "prototypeToken": {
     "name": "578-R Space Transport",

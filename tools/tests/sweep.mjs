@@ -90,6 +90,27 @@ const hulk = { effects: [fx("Supernova", { aboard: true }, [{ target: "skill.use
 eq("Use Computer aboard", FL.aboardLines(hulk, ["skill.useComputer", "skill.all"]), [{ value: -5, label: "Supernova" }]);
 eq("another skill aboard", FL.aboardLines(hulk, ["skill.pilot", "skill.all"]), []);
 
+// Optional rules stay out of sight while their setting is off (round 5).
+const HL = await load("heirloom");
+const heir = { itemTypes: { weapon: [{ id: "w", name: "Blade", type: "weapon", system: { carry: "held", quantity: 1 } }] } };
+SAGA.options = { ...(SAGA.options ?? {}), heirloomItems: false };
+eq("heirlooms off: nothing asked", HL.heirloomFields(heir, "none"), "");
+SAGA.options.heirloomItems = true;
+eq("heirlooms on: the choice is offered", HL.heirloomFields(heir, "none").includes("name=\"heirloom\""), true);
+eq("saber lock is listed only with its rule", src("skill-uses/initiative-saber-lock").system.onlyWithRule, "saberLock");
+const en = JSON.parse(fs.readFileSync(`${sys}/lang/en.json`, "utf8")).SAGA.Settings;
+for ( const key of ["heirloomItems", "simpleDroids", "saberLock", "droidQuirks", "shipUpkeep", "backgrounds"] ) eq(`${key} is named an optional rule`, en[key].name.startsWith("Optional rule: "), true);
+
+// An ability check has no level in it (Core Rulebook, Abilities): none of the places that make one adds half the level.
+for ( const file of ["sheets/actor-sheet", "challenge-run", "temptation", "dangers", "recovery", "hazards", "contest"] ) {
+  const text = fs.readFileSync(`${sys}/module/${file}.mjs`, "utf8");
+  eq(`${file}: no half level on an ability check`, /halfLevel[^\n]{0,40}abilities[^\n]{0,12}\.mod|halfLevel \+ \(s\.noConstitution|halfLevel \+ str/.test(text), false);
+}
+const CT = await load("contest");
+eq("a Strength check against being moved: Strength, attack bonus, size", CT.strengthBonus({ halfLevel: 4, str: 3, bab: 6, size: "large" }, { large: 5 }), 14);
+for ( const key of ["destinies", "apprentices"] ) eq(`${key} is named an optional rule`, en[key].name.startsWith("Optional rule: "), true);
+for ( const [file, fort, will] of [["beck-tori", 13, 11], ["kkayeh-dreambeast", 8, 8]] ) { const d = src(`npcs/${file}`).system.defenses; eq(`${file}: printed defenses`, [d.fortitude.misc, d.will.misc], [fort, will]); }
+
 //END
 console.log(`${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

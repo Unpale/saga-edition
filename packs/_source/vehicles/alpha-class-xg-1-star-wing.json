@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Medium Laser Cannons, Medium Ion Cannons).</p>"
+    "notes": "<p>Attack options: Fire-Link (Medium Laser Cannons, Medium Ion Cannons).</p>",
+    "maker": "Cygnus Spaceworks"
   },
   "prototypeToken": {
     "name": "Alpha-Class Xg-1 Star Wing",

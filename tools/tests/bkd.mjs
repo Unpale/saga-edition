@@ -130,6 +130,13 @@ eq("same seed and recipe, same world", planA, planB);
 eq("another seed, another world", [JSON.stringify(planA) !== JSON.stringify(planC), planA.kind === planC.kind], [true, true]);
 eq("another recipe, another world", JSON.stringify(planetPlan({ kind: "desert" }, 4711)) !== JSON.stringify(planA), true);
 eq("the recipe's kind by name, the plan's by number", [planetPlan({ kind: "lava" }, 1).kind, planetPlan({ kind: "lava" }, 1).name, planetPlan({ kind: "nonsense" }, 1).name], [7, "lava", "rocky"]);
+const storms = planetPlan({ kind: "ocean" }, 77).cyclones;
+eq("a world's weather has three places for storms, each a point of the sphere", [storms.length, storms.every(c => c.length === 4 && Math.abs(Math.hypot(c[0], c[1], c[2]) - 1) < 1e-9)], [3, true]);
+eq("a desert's storms are none unless the recipe asks", [planetPlan({ kind: "desert" }, 77).cyclones.every(c => c[3] === 0), planetPlan({ kind: "desert", cyclones: 3 }, 77).cyclones.every(c => c[3] !== 0)], [true, true]);
+eq("a storm winds the way its half of the world asks", storms.every(c => c[3] === 0 || Math.sign(c[3]) === -Math.sign(c[1])), true);
+eq("a desert has its basins and its clouds", [planetPlan({ kind: "desert" }, 5).clouds > 0, planetPlan({ kind: "desert" }, 5).sea > 0.4], [true, true]);
+{ const { knownWorld, recipeOf, presetOf } = await import(at("worlds.mjs")), t = recipeOf(knownWorld("tatooine"));
+  eq("Tatooine: dark basin floors under pale uplands, and clouds", [t.c.every((v, k) => v < t.a[k]), t.clouds, presetOf(knownWorld("tatooine")).clouds], [true, true, true]); }
 eq("a recipe's colours are the plan's, a little varied", planetPlan({ kind: "desert", a: [0.5, 0.5, 0.5] }, 3).a.every(v => Math.abs(v - 0.5) < 0.06), true);
 // Turning: by the shared clock, slower for a long day, not at all when off.
 eq("one turn in seconds", [turnSeconds("off", 24), turnSeconds("slow", 24), turnSeconds("faster", 24), turnSeconds("slow", 12), turnSeconds("slow", 500), turnSeconds("slow", 1)], [0, 1500, 360, 750, 4500, 525]);
@@ -149,8 +156,12 @@ eq("every world has its fields", WORLDS.filter(w => !(w.name && w.slug && Number
   && (w.day > 0) && (w.year > 0))).map(w => w.name), []);
 const EARTH = { gravity: "normal", day: 24, year: 365 };
 eq("what the rulebook does not give is as on Earth, and marked", WORLDS.filter(w => w.assumed && (!w.assumed.length || w.assumed.some(k => !(k in EARTH) || (w[k] !== EARTH[k])))).map(w => w.name), []);
-eq("the worlds without a block of facts have theirs marked", ["alderaan", "dagobah", "kuat"].map(s => knownWorld(s).assumed.includes("day") && knownWorld(s).assumed.includes("year") && knownWorld(s).assumed.includes("gravity")), [true, true, true]);
-eq("a world not said to have moons has none", ["ord-adinorr", "pleida", "prakith", "priva", "salliche", "secava", "u-one"].map(s => knownWorld(s).moons), [0, 0, 0, 0, 0, 0, 0]);
+eq("the worlds without a block of facts have theirs marked", ["ord-adinorr", "pleida", "secava"].map(s => knownWorld(s).assumed.includes("day") && knownWorld(s).assumed.includes("year") && knownWorld(s).assumed.includes("gravity")), [true, true, true]);
+eq("only the worlds no source gives facts for are left with assumed ones", WORLDS.filter(w => w.assumed).map(w => w.slug), ["iego", "ord-adinorr", "pleida", "priva", "secava", "u-one", "wortan"]);
+eq("facts found in a second transcription of the books", [knownWorld("alderaan").year, knownWorld("alderaan").moons, knownWorld("corellia").day, knownWorld("dagobah").year, knownWorld("taris").moons, knownWorld("point-nadir").gravity], [364, 1, 25, 341, 1, "normal"]);
+eq("a day the owner's index gives is no longer assumed", [knownWorld("kuat").day, knownWorld("kuat").assumed, knownWorld("bakura").day, knownWorld("thyferra").day], [20, undefined, 22.9, 21.3]);
+eq("a world only the index names is there, with nothing but defaults", [knownWorld("wortan").name, knownWorld("wortan").assumed, knownWorld("wortan").moons], ["Wortan", ["gravity", "day", "year"], 0]);
+eq("a world not said to have moons has none", ["ord-adinorr", "pleida", "priva", "secava", "u-one", "wortan"].map(s => knownWorld(s).moons), [0, 0, 0, 0, 0, 0]);
 eq("a world with all its facts has nothing marked", [knownWorld("tatooine").assumed, knownWorld("tatooine").day], [undefined, 23]);
 eq("slugs are unique and plain", [new Set(WORLDS.map(w => w.slug)).size, WORLDS.filter(w => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(w.slug) || (slugOf(w.name) !== w.slug)).map(w => w.name)], [WORLDS.length, []]);
 eq("regions, gravity, air and climate are the star chart's own", WORLDS.filter(w => !((w.region === "") || (w.region in GALAXY.regions)) || !GALAXY.gravity.includes(w.gravity) || !GALAXY.atmosphere.includes(w.atmosphere) || !GALAXY.climate.includes(w.climate)).map(w => w.name), []);
@@ -188,7 +199,8 @@ eq("the set is small", fs.readdirSync(`${root}/assets/space`).reduce((n, f) => n
 eq("every picture's name and every suited look exist", [SKIES.filter(s => typeof worded(`SAGA.Backdrop.sky.${s.key}`) !== "string").map(s => s.key), SKIES.flatMap(s => s.suits).filter(k => !backdrops().some(d => d.key === k))], [[], []]);
 eq("a look's usual sky is the first that suits it", [skiesFor("emissionNebula").map(s => s.key), skiesFor("deepField")[0].key, skiesFor("comet")], [["carina", "heartAndSoul"], "galacticCentre", []]);
 eq("the sky a look gets", [skyChoice("emissionNebula", "heartAndSoul").key, skyChoice("emissionNebula", "").key, skyChoice("emissionNebula", "veil").key, skyChoice("emissionNebula", "code"), skyChoice("emissionNebula", "carina", false), skyChoice("comet", "carina")], ["heartAndSoul", "carina", "carina", null, null, null]);
-eq("the looks with photographs offer the choice, the photograph first", ["emissionNebula", "reflectionNebula", "darkNebula", "supernovaRemnant", "deepField", "galacticRim"].map(k => { const f = backdrops().find(d => d.key === k).fields.find(x => x.key === "sky"); return [f.initial !== "code", "code" in f.choices]; }).flat().every(Boolean), true);
+eq("the dark nebula is drawn by code unless a photograph is asked for", [backdrops().find(d => d.key === "darkNebula").fields[0].initial, Object.keys(backdrops().find(d => d.key === "darkNebula").fields[0].choices)], ["code", ["galacticCentre", "code"]]);
+eq("the looks with photographs offer the choice, the photograph first", ["emissionNebula", "reflectionNebula", "supernovaRemnant", "deepField", "galacticRim"].map(k => { const f = backdrops().find(d => d.key === k).fields.find(x => x.key === "sky"); return [f.initial !== "code", "code" in f.choices]; }).flat().every(Boolean), true);
 const place = skyPlacement(7, 2048, 992, 4000, 3000), wide = (place.quarter % 2) ? 992 : 2048, tall = (place.quarter % 2) ? 2048 : 992;
 eq("the same seed lays it the same way", skyPlacement(7, 2048, 992, 4000, 3000), place);
 eq("it covers the scene on every side", [place.x - wide * place.scale / 2 <= 1e-6, place.x + wide * place.scale / 2 >= 4000 - 1e-6, place.y - tall * place.scale / 2 <= 1e-6, place.y + tall * place.scale / 2 >= 3000 - 1e-6], [true, true, true, true]);

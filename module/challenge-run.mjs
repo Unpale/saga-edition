@@ -39,7 +39,7 @@ const change = fn => queue = queue.then(async () => { const run = running(); if 
 export function keyOf(actor, key) {
   if ( !key ) return { name: "", mod: 0, targets: [] };
   const s = actor?.system;
-  if ( key.startsWith("ability.") ) { const k = key.slice(8); return { name: game.i18n.localize(SAGA.abilities[k]), mod: s ? s.halfLevel + s.abilities[k].mod + s.conditionPenalty + (s.modifiers.totals[key] ?? 0) : 0, targets: [key] }; }
+  if ( key.startsWith("ability.") ) { const k = key.slice(8); return { name: game.i18n.localize(SAGA.abilities[k]), mod: s ? s.abilities[k].mod + s.conditionPenalty + (s.modifiers.totals[key] ?? 0) : 0, targets: [key] }; }
   if ( key.startsWith("attack:") ) { const w = actor?.items.get(key.slice(7)), n = w ? attackOf(actor, w) : null; return { name: w?.name ?? T("attack"), mod: n?.attack ?? 0, targets: [`attack.${n?.kind ?? "melee"}`, "attack.all"] }; }
   return { name: skillName(key), mod: s?.skills?.[key]?.total ?? 0, targets: [`skill.${key}`, "skill.all"], untrained: !s?.skills?.[key]?.trained };
 }

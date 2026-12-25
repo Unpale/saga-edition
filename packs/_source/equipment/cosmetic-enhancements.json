@@ -36,7 +36,10 @@
     "effects": [],
     "rules": [],
     "description": "<p>Bio-implant changes to appearance only (tattoos, scarring, reshaped features, colour changes). Needs no attack against the recipient's Fortitude Defense, does not cause the usual Use the Force penalties for implants, and changes none of the recipient's statistics.</p>",
-    "stackable": false
+    "stackable": false,
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

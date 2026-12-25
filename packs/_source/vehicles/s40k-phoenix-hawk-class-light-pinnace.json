@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Crew: 1 or 2 (Normal Crew Quality).</p>"
+    "notes": "<p>Crew: 1 or 2 (Normal Crew Quality).</p>",
+    "maker": "Kuat Systems Engineering"
   },
   "prototypeToken": {
     "name": "S40K Phoenix Hawk-Class Light Pinnace",

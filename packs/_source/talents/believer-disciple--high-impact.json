@@ -40,25 +40,9 @@
       {
         "label": "",
         "applies": "self",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "High Impact.",
-        "modifiers": [
-          {
-            "target": "damage.melee",
-            "value": 0,
-            "formula": "@abilities.str.mod",
-            "condition": "next melee damage roll this turn (doubles your Strength bonus)",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": ""
+        "duration": "manual",
+        "grants": "use",
+        "grantUse": "use-the-force-high-impact"
       }
     ],
     "grantedSkills": [],

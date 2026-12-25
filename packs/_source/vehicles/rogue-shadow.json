@@ -56,7 +56,8 @@
       }
     ],
     "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Laser Cannons: +17 here, +15 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Sienar Fleet Systems"
   },
   "prototypeToken": {
     "name": "Rogue Shadow",

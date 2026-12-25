@@ -66,7 +66,8 @@
     "kinds": [
       "speeder",
       "speederBike"
-    ]
+    ],
+    "maker": "Aratech Repulsor Company"
   },
   "prototypeToken": {
     "name": "Urban Navigator Speeder Bike",

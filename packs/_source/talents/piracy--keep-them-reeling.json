@@ -14,7 +14,38 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "target": "attack.melee",
+        "value": 0,
+        "condition": "no damage; the target must move or withdraw away from you",
+        "group": "",
+        "useSkill": "",
+        "when": [
+          "melee"
+        ],
+        "action": "standard",
+        "unless": [
+          "area",
+          "fullAttack",
+          "opportunity"
+        ],
+        "confirm": true,
+        "state": [],
+        "dice": 0,
+        "replaces": true
+      }
+    ],
     "effects": [
       {
         "label": "it hit: no damage",
@@ -38,7 +69,10 @@
           "fullAttack",
           "opportunity"
         ],
-        "asks": false
+        "asks": false,
+        "triggerTags": [
+          "Keep Them Reeling"
+        ]
       }
     ],
     "grantedSkills": [],

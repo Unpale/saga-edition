@@ -175,7 +175,8 @@
       }
     ],
     "notes": "<p>Attack options: Focused Fire (1 Square).</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +53 here, +48 printed — the block uses the Colossal size bonus, not its own size's</li><li>Heavy Concussion Missile, Battery: +12 here with all 4 guns firing, +14 printed</li></ul>",
-    "escapePods": 182
+    "escapePods": 182,
+    "maker": "Mon Calamari Shipyards"
   },
   "prototypeToken": {
     "name": "ShaShore-Class Frigate",

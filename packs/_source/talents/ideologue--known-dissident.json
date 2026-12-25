@@ -41,22 +41,10 @@
     "effects": [
       {
         "label": "",
-        "applies": "target",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Cannot attack {source} or any vehicle {source} occupies. Ends if you are attacked. Mind-affecting.",
-        "modifiers": [],
-        "action": "",
-        "strikeKinds": [
-          "mindAffecting"
-        ],
-        "endsWhenHurt": true,
-        "noAttackOn": "source"
+        "applies": "self",
+        "duration": "manual",
+        "grants": "use",
+        "grantUse": "persuasion-known-dissident"
       }
     ],
     "grantedSkills": [],

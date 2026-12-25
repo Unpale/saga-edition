@@ -84,7 +84,9 @@
       }
     ],
     "notes": "<p>Fighting space at character scale not given: that of its size is used.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +51 here, +46 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Corellian Engineering Corporation",
+    "emplacement": 5
   },
   "prototypeToken": {
     "name": "Corellian Action VI Transport",

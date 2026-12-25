@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Crew: 1 to 3 (Skilled Crew Quality).</p>"
+    "notes": "<p>Crew: 1 to 3 (Skilled Crew Quality).</p>",
+    "maker": "Sienar Fleet Systems"
   },
   "prototypeToken": {
     "name": "TIE Scout",

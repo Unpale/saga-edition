@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Proton Grenade Launchers, Twin: expends 2 proton grenades.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 23 here, 21 printed</li><li>Grapple: +18 here, +12 printed</li></ul>"
+    "notes": "<p>Proton Grenade Launchers, Twin: expends 2 proton grenades.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 23 here, 21 printed</li><li>Grapple: +18 here, +12 printed</li></ul>",
+    "maker": "Rothana Heavy Engineering"
   },
   "prototypeToken": {
     "name": "AT-XT",

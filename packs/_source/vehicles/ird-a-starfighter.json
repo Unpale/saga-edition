@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Light Concussion Missiles).</p>"
+    "notes": "<p>Attack options: Fire-Link (Light Concussion Missiles).</p>",
+    "maker": "Corporate Sector Authority"
   },
   "prototypeToken": {
     "name": "IRD-A Starfighter",

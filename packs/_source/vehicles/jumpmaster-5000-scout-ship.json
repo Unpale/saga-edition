@@ -56,7 +56,9 @@
       }
     ],
     "notes": "",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Corellian Engineering Corporation",
+    "emplacement": 5
   },
   "prototypeToken": {
     "name": "JumpMaster 5000 Scout Ship",

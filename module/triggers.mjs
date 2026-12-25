@@ -100,6 +100,12 @@ function secondHit(card, them) {
   return had.size === 2;
 }
 
+/**
+ * Whether what follows a success with the item's own skill use is done without asking: it is not marked as a choice (`asks`),
+ * costs nothing (no Force or Destiny Point, no action but a free one) and waits on no further check of its own.
+ */
+export const straightOn = (item, def) => followsOwnUse(item, def) && !def.asks && !def.cost && !(def.action && (def.action !== "free")) && !def.checkSkill && !def.amountMax;
+
 /** Whether it is a choice of its owner's. */
 export const isOffer = (def, item) => !!(def.asks || answersDamage(def) || def.cost || def.grants || def.pushes || def.pushesFormula || def.addsToRoll || def.negates || def.makesReroll || def.parries || def.takesReadied || isDeed(def) && !(def.lowerTier && !def.asks) && !def.setsHazard && !def.hurtsNear || def.freeTrip || def.undoesPush || def.forgoesPowers || def.checkSkill || def.landsOn || def.placesBeyond || (def.regains === "power") || (def.action && (def.action !== "free")) || (def.amountMax && item));
 
@@ -314,8 +320,12 @@ async function settle(actor, other, ev, { note = "", attacker = null, only = nul
     await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: other }), content: `<p>${esc(T("standsFirm", { name: other.name, what: pushed.map(x => x.item.name).join(", ") }))}</p>` });
   }
   let offers = all.filter(x => isOffer(x.def, x.item)).filter(x => firstOf(x, ev, actor));
+  // What a check of the item's own brings at once, with nothing left to decide, is done at once: no card to press.
+  const atOnce = actor.isOwner ? offers.filter(x => straightOn(x.item, x.def)) : [];
+  offers = offers.filter(x => !atOnce.includes(x));
+  for ( const x of atOnce ) await take(actor, x.item, x.index, other, ev.weapon ?? "", { note, attacker, vars: varsOf(ev) });
   const stood = other?.system?.condition ?? 0;
-  for ( const x of all ) if ( !offers.includes(x) ) await useEffect(actor, x.item, x.index, { tokens: other ? [aimAt(other)] : [aimAt(actor)], trigger: true, note, attacker, vars: forItem(varsOf(ev), x.item) });
+  for ( const x of all ) if ( !offers.includes(x) && !atOnce.includes(x) ) await useEffect(actor, x.item, x.index, { tokens: other ? [aimAt(other)] : [aimAt(actor)], trigger: true, note, attacker, vars: forItem(varsOf(ev), x.item) });
   // (What follows on another item's step down the track: only if that item just moved it.)
   offers = offers.filter(x => !x.def.followsSteps || (all.some(y => y.item.name.toLowerCase() === x.def.followsSteps.trim().toLowerCase()) && ((other?.system?.condition ?? 0) > stood)));
   if ( !offers.length ) return;
@@ -763,14 +773,25 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
     }
     // (A use that says how far its own target may be is aimed by its user: at the one creature they have targeted, if they have;
     // otherwise, and for every other use, at whoever brought it on.)
-    const aimed = (use.reach > 0) ? [...(game.user.targets ?? [])].map(t => t.actor).filter(a => a && (a !== actor)) : [], on = (aimed.length === 1) ? aimed[0] : other;
-    if ( on === other ) tokenOf(other)?.object?.setTarget(true, { releaseOthers: true });
+    // (One made on every enemy in sight finds them itself: whoever the effect went on is not whom the check is made on.)
+    const aimed = (use.reach > 0) ? [...(game.user.targets ?? [])].map(t => t.actor).filter(a => a && (a !== actor)) : [], on = use.everyEnemy ? null : (aimed.length === 1) ? aimed[0] : other;
+    if ( on && (on === other) ) tokenOf(other)?.object?.setTarget(true, { releaseOthers: true });
     // (Made about damage that has since brought its target low: set against the defense it had before that damage.)
-    const stood = note ? game.messages.get(note)?.flags?.[ID]?.undo : null, was = ((stood?.actor === on?.uuid) && (use.against === "defense")) ? stood.defenses?.[use.defense] : null;
+    const stood = note ? game.messages.get(note)?.flags?.[ID]?.undo : null, was = (stood && on && (stood.actor === on.uuid) && (use.against === "defense")) ? stood.defenses?.[use.defense] : null;
     const eased = Number.isFinite(was) ? was - (on.system.defenses?.[use.defense]?.total ?? was) : 0;
     const adjust = eased ? [...(use.adjust ?? []), { label: T("asTheyStood"), value: eased, to: "dc", auto: "always" }] : (use.adjust ?? []);
     // (The button that gives the check counted its item's use.)
-    return rollUse(actor, [...use.skills][0], { ...use, adjust, action: "", openTo }, { prompt: promptCheck, on, paid: true });
+    const made = await rollUse(actor, [...use.skills][0], { ...use, adjust, action: "", openTo }, { prompt: promptCheck, on, paid: true });
+    // Its result is kept for as long as the effect lasts: whoever it is set against later is judged by it, with no new roll (see heldResult in effects.mjs).
+    const total = made?.flags?.[ID]?.roll?.total;
+    if ( def.keepsResult && Number.isFinite(total) ) {
+      const old = actor.effects.filter(e => e.flags?.[ID]?.heldResult?.item === item.id).map(e => e.id), entry = entryOf(actor);
+      if ( old.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", old);
+      await actor.createEmbeddedDocuments("ActiveEffect", [{ name: game.i18n.format("SAGA.Effect.resultKept", { name: item.name, n: total }), img: item.img, origin: item.uuid,
+        duration: { ...(EFFECT_DURATIONS[def.duration] ?? EFFECT_DURATIONS.encounter) }, ...(entry?.id ? { start: startFor(entry.parent, entry) } : {}),
+        flags: { [ID]: { heldResult: { total, item: item.id, use: made.flags[ID].useResult?.use ?? "", key: use.key }, fromActor: actor.uuid, endsTogether: !!def.endsTogether, of: item.name, modifiers: [], rules: [] } } }]);
+    }
+    return made;
   }
   // (Given by somebody, it is at no action, and may heal more by the giver's numbers.)
   if ( def.grants === "secondWind" ) { const { catchSecondWind } = await import("./damage.mjs"); return catchSecondWind(actor, [], { free: true, more: def.windMore ? Math.max(0, mostOf(item.parent, item, def.windMore)) : 0 }); }

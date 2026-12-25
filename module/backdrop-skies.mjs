@@ -6,16 +6,15 @@
 const CCBY = { licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/" };
 const JPL = { licence: "JPL Image Use Policy: free to use, credit asked", licenceUrl: "https://www.jpl.nasa.gov/jpl-image-use-policy/" };
 
-/** `suits`: the looks it can lie behind, the first of a look's list being its usual sky. `object`: one far-off thing, shown small, never over the whole map. */
+/** `level`: shown that much brighter than the others (a picture that is mostly dark). `stars`: how many of our own stars go over it.
+ * `suits`: the looks it can lie behind, the first of a look's list being its usual sky. `object`: one far-off thing, shown small, never over the whole map. */
 export const SKIES = [
-  { key: "carina", file: "carina-nebula.webp", w: 2048, h: 992, title: "Carina Nebula mosaic: Star birth in the extreme (Hubble)", credit: "NASA, ESA, N. Smith (University of California, Berkeley), and The Hubble Heritage Team (STScI/AURA)", ...CCBY, source: "https://esahubble.org/images/heic0707a/", suits: ["emissionNebula"] },
+  { key: "carina", file: "carina-nebula.webp", w: 2048, h: 992, level: 0.75, title: "Carina Nebula mosaic: Star birth in the extreme (Hubble)", credit: "NASA, ESA, N. Smith (University of California, Berkeley), and The Hubble Heritage Team (STScI/AURA)", ...CCBY, source: "https://esahubble.org/images/heic0707a/", suits: ["emissionNebula"] },
   { key: "heartAndSoul", file: "heart-and-soul-nebulae.webp", w: 2048, h: 1452, title: "Heart and Soul nebulae in infrared (WISE)", credit: "NASA/JPL-Caltech/UCLA", ...JPL, source: "https://images.nasa.gov/details/PIA13112", suits: ["emissionNebula"] },
   { key: "m78", file: "reflection-nebula-m78.webp", w: 2048, h: 1985, title: "Messier 78: a reflection nebula in Orion", credit: "ESO/Igor Chekalin", ...CCBY, source: "https://www.eso.org/public/images/eso1105a/", suits: ["reflectionNebula"] },
   { key: "witchHead", file: "witch-head-nebula.webp", w: 2048, h: 2048, title: "Witch Head nebula in infrared (WISE): Witch Head Brews Baby Stars", credit: "NASA/JPL-Caltech", ...JPL, source: "https://images.nasa.gov/details/PIA17553", suits: ["reflectionNebula"] },
-  { key: "pipe", file: "pipe-nebula.webp", w: 2048, h: 1916, title: "The mouthpiece of the Pipe Nebula (Barnard 59)", credit: "ESO", ...CCBY, source: "https://www.eso.org/public/images/eso1233a/", suits: ["darkNebula"], stars: 0.05 },
-  { key: "galacticCentre", file: "galactic-centre.webp", w: 2048, h: 1173, title: "A 340-million pixel starscape from Paranal (galactic centre)", credit: "ESO/S. Guisard (www.eso.org/~sguisard)", ...CCBY, source: "https://www.eso.org/public/images/eso0934a/", suits: ["deepField", "darkNebula"], stars: 0.08 },
-  { key: "veil", file: "veil-nebula.webp", w: 2048, h: 1366, title: "Veil Nebula (Hubble): Revisiting the Veil Nebula", credit: "NASA, ESA, Hubble Heritage Team", ...CCBY, source: "https://esahubble.org/images/heic1520a/", suits: ["supernovaRemnant"] },
-  { key: "milkyWay", file: "milky-way.webp", w: 2048, h: 1024, title: "The Milky Way panorama", credit: "ESO/S. Brunier", ...CCBY, source: "https://www.eso.org/public/images/eso0932a/", suits: ["deepField"], stars: 0.1 },
+  { key: "galacticCentre", file: "galactic-centre.webp", w: 2048, h: 1173, title: "A 340-million pixel starscape from Paranal (galactic centre)", credit: "ESO/S. Guisard (www.eso.org/~sguisard)", ...CCBY, source: "https://www.eso.org/public/images/eso0934a/", suits: ["deepField", "darkNebula"], stars: 0.45, level: 0.85 },
+  { key: "veil", file: "veil-nebula.webp", w: 2048, h: 1365, title: "Veil Nebula (Hubble): Revisiting the Veil Nebula", credit: "NASA, ESA, Hubble Heritage Team", ...CCBY, source: "https://esahubble.org/images/heic1520a/", suits: ["supernovaRemnant"] },
   { key: "spiral", file: "spiral-galaxy-ngc1232.webp", w: 640, h: 645, title: "Spiral galaxy NGC 1232", credit: "ESO", ...CCBY, source: "https://www.eso.org/public/images/eso9845d/", suits: ["galacticRim"], object: true }
 ];
 

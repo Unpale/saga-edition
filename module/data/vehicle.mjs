@@ -51,6 +51,10 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
       })),
       consumables: text("SAGA.Vehicle.consumables"),
       carriedCraft: text("SAGA.Vehicle.carriedCraft"),
+      // Who makes it: a company's name. (One maker's stock starships leave more emplacement points unused: SAGA.yard.makerSpare.)
+      maker: text("SAGA.Vehicle.maker"),
+      // Who built this one craft (not the company that designed it): the builder's uuid, and their name as it was.
+      builtBy: new f.StringField({ required: true, blank: true, initial: "" }), builtByName: new f.StringField({ required: true, blank: true, initial: "" }),
       hyperdrive: text("SAGA.Vehicle.hyperdrive"),
       availability: text("SAGA.Item.Availability"),
       cost: text("SAGA.Item.Cost"),

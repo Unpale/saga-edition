@@ -64,7 +64,8 @@
     ],
     "emplacement": 2,
     "notes": "",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Corellia StarDrive"
   },
   "prototypeToken": {
     "name": "Quartermaster-Class Supply Carrier",

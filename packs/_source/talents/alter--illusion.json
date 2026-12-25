@@ -39,17 +39,10 @@
     "effects": [
       {
         "label": "",
-        "applies": "target",
+        "applies": "self",
         "duration": "manual",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Believes {source}'s illusion is real until it interacts with it.",
-        "modifiers": [],
-        "action": ""
+        "grants": "use",
+        "grantUse": "use-the-force-illusion"
       }
     ],
     "grantedSkills": [],

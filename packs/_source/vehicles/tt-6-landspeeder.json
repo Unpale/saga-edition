@@ -62,7 +62,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p>",
+    "maker": "SoroSuub"
   },
   "prototypeToken": {
     "name": "TT-6 Landspeeder",

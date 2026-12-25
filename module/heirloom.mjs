@@ -12,6 +12,9 @@ const ID = "saga-edition";
 const L = (key, data) => data ? game.i18n.format(`SAGA.Heirloom.${key}`, data) : game.i18n.localize(`SAGA.Heirloom.${key}`);
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 
+/** Heirloom items are an optional rule (Legacy Era Campaign Guide, p. 97): a world setting, off unless the GM turns it on. One already made keeps its benefit either way. */
+export const heirloomsOn = () => !!SAGA.options?.heirloomItems;
+
 /** The gear that can be one. */
 export const HEIRLOOM_TYPES = ["weapon", "armor", "equipment"];
 
@@ -30,6 +33,7 @@ export const mayBecome = actor => HEIRLOOM_TYPES.flatMap(type => actor.itemTypes
 
 /** The two choices, for a dialog: which item, and which benefit. `none` names the choice of making none. */
 export function heirloomFields(actor, none = "") {
+  if ( !heirloomsOn() ) return "";
   const order = ["held", "worn", "carried", "stowed"], items = mayBecome(actor).sort((a, b) => (order.indexOf(a.system.carry) - order.indexOf(b.system.carry)) || a.name.localeCompare(b.name));
   if ( !items.length ) return "";
   const group = type => { const of = items.filter(i => i.type === type); return of.length ? `<optgroup label="${esc(none ? L("make", { type: game.i18n.localize(`TYPES.Item.${type}`) }) : game.i18n.localize(`TYPES.Item.${type}`))}">${of.map(i => `<option value="${i.id}">${esc(i.system.nickname || i.name)}</option>`).join("")}</optgroup>` : ""; };
@@ -64,7 +68,7 @@ export const heirloomCard = item => `<p><strong>${esc(L("card", { item: item.sys
 
 /** Somebody died pursuing their destiny, and leaves an heirloom in place of what their death would otherwise bring. */
 export async function leaveHeirloom(actor) {
-  if ( !game.user.isGM ) return;
+  if ( !game.user.isGM || !heirloomsOn() ) return;
   const fields = heirloomFields(actor);
   if ( !fields ) return ui.notifications.warn(L("nothing", { name: actor.name }));
   const picked = await foundry.applications.api.DialogV2.prompt({

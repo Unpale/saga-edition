@@ -62,7 +62,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Laser Cannon: +5 here, +7 printed</li></ul>"
+    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Laser Cannon: +5 here, +7 printed</li></ul>",
+    "maker": "Sienar Fleet Systems"
   },
   "prototypeToken": {
     "name": "TIE Aggressor",

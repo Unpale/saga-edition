@@ -62,7 +62,8 @@
         "cover": "cover"
       }
     ],
-    "notes": "<p>Cover not given (left at the default).</p><p>Grenade Launcher: range not given.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +21 here, +9 printed</li><li>Laser Cannon: +3 here, +1 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
+    "notes": "<p>Cover not given (left at the default).</p><p>Grenade Launcher: range not given.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +21 here, +9 printed</li><li>Laser Cannon: +3 here, +1 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
+    "maker": "Aratech Repulsor Company"
   },
   "prototypeToken": {
     "name": "Arrow-23 Landspeeder",

@@ -1,7 +1,8 @@
 /**
  * Games of chance: the rules, with nothing of Foundry in them. The window is in gambling-window.mjs.
  *
- *   A quick game is one roll each, on the ladder of the Gamble rules (payout) or against the others at the table (versus).
+ *   A quick game is one roll each, by the Gambling rules (Core Rulebook 47): a Wisdom check on the house's ladder (payout) or against
+ *   the others at the table (versus), or in a game of pure chance a bare d20 on a ladder of its own. Cheating: Scum and Villainy, a use of Deception.
  *   The sabacc table is played with cards. What everybody may know of it is one object (pub); the deck, the hands and
  *   who looked at whose cards is another (hid), which never leaves the GM's client but for a player's own cards.
  *   play(pub, hid, seat, act) changes both and says whether that was allowed.
@@ -9,20 +10,22 @@
  *   A card is a number: value * 10 + suit, so +7 of the second suit is 71 and −7 of it −71; the two sylops are 0 and 1.
  */
 export const RUNGS = [{ from: -Infinity, times: 0 }, { from: 5, times: 0.5 }, { from: 10, times: 1 }, { from: 15, times: 2 }, { from: 20, times: 5 }, { from: 25, times: 10 }];
-/** The quick games. luck: nothing but luck, so nobody's Wisdom counts and nobody can cheat. even: won or lost, half and half. */
-export const GAMES = { sabacc: {}, pazaak: {}, wheel: { luck: true }, cubes: { luck: true, even: true }, race: {} };
+/** The same for games of pure chance: a d20 and nothing else. */
+export const LUCK = [{ from: -Infinity, times: 0 }, { from: 16, times: 0.5 }, { from: 17, times: 1 }, { from: 18, times: 2 }, { from: 19, times: 5 }, { from: 20, times: 10 }];
+/** The quick games. luck: nothing but luck, so nobody's Wisdom counts, nobody can cheat, and it is always played against the house. */
+export const GAMES = { sabacc: {}, pazaak: {}, wheel: {}, cubes: { luck: true }, race: {} };
 export const SECURITY = { common: 15, good: 25, best: 35 };
 
 /* -------------------------------------------- */
 /*  One roll each                               */
 /* -------------------------------------------- */
 
-/** Which rung of the ladder a result lands on. */
-export const rungOf = total => RUNGS.findLastIndex(r => total >= r.from);
+/** The ladder a game is played on, and which rung of it a result lands on. */
+export const ladderOf = game => GAMES[game]?.luck ? LUCK : RUNGS;
+export const rungOf = (game, total) => ladderOf(game).findLastIndex(r => total >= r.from);
 /** What someone is up or down against the house. */
 export function payout(game, stake, total) {
-  if ( GAMES[game]?.even ) return (total >= 11) ? stake : -stake;
-  return Math.floor(stake * RUNGS[rungOf(total)].times) - stake;
+  return Math.floor(stake * ladderOf(game)[rungOf(game, total)].times) - stake;
 }
 
 /** Everybody against everybody: list of { id, stake, total, out } (out: caught cheating). What each is up or down, and by which part of their stake. */

@@ -58,7 +58,8 @@
     "notes": "<p>Not given in the statistics: armor bonus, crew quality (left at the default).</p><p>Fighting space at character scale not given: that of its size is used.</p><p>Crew: 1 (Swoop Gang Member).</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 18 printed</li><li>Flat-footed: 9 here, 11 printed</li><li>Initiative: +11 here, +7 printed</li><li>Grapple: +8 here, +16 printed</li></ul>",
     "kinds": [
       "speederBike"
-    ]
+    ],
+    "maker": "Mobquet"
   },
   "prototypeToken": {
     "name": "Nebulon-Q Swoop Racer",

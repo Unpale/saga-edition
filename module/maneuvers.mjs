@@ -19,7 +19,7 @@ import { SAGA } from "./config.mjs";
 import { takeAction } from "./turn.mjs";
 import { craftToken, around, sizeRank, tierAt, change, putOn, craftEffect, under } from "./fleet.mjs";
 import { fireWeapon, targeted, pickWeapon, offerShots, nearer } from "./gunnery.mjs";
-import { vehicleView, crewNumbers, occupantOf, isVehicle, crewCheck, settle, collide } from "./vehicle.mjs";
+import { vehicleView, crewNumbers, occupantOf, isVehicle, crewCheck, settle, collide, crewManeuvers } from "./vehicle.mjs";
 import { relay } from "./relay.mjs";
 
 const ID = "saga-edition";
@@ -127,15 +127,25 @@ async function turnPattern(vehicle, crew, item, flown) {
   const target = targeted()[0]?.actor, aimed = ["angle", "focus"].includes(flown.does);
   const how = await foundry.applications.api.DialogV2.wait({ window: { title: item.name, icon: "fa-solid fa-chess-board" }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: `<p>${escape(V("maneuver.patternAsk", { name: item.name }))}</p>`,
     buttons: [...((aimed && isVehicle(target) && (target !== vehicle)) ? [{ action: "turn", label: V("maneuver.turnTo", { name: target.name }) }] : []), { action: "end", label: V("maneuver.endPattern") }] });
-  if ( !["turn", "end"].includes(how) || !(await takeAction(crew.actor, "swift", { what: item.name })) ) return;
+  if ( !["turn", "end"].includes(how) || !(await acts(crew, "swift", { what: item.name }, vehicle)) ) return;
   const list = vehicle.flags[ID].maneuvers;
   await vehicle.setFlag(ID, "maneuvers", (how === "end") ? list.filter(m => m !== flown) : list.map(m => (m === flown) ? { ...m, target: target.uuid, targetName: target.name } : m));
   return say(vehicle, V((how === "end") ? "maneuver.ended" : "maneuver.turned", { name: item.name, target: target?.name ?? "" }));
 }
 
 /** Use one of the occupant's starship maneuvers from their station. */
+/**
+ * A seat nobody sits in, as the one whose action it is: a ship's pilot and each of its gunners have their own actions in the ship's turn, kept
+ * on the ship's place in the fight as a character's aboard are (turn.mjs keeps them by id; they are cleared as its turn begins).
+ */
+export const seatOf = (vehicle, station) => ({ id: `seat-${station?.id ?? "pilot"}`, name: `${vehicle.name}: ${station?.label?.trim() || game.i18n.localize(`SAGA.Vehicle.roles.${station?.role ?? "pilot"}`)}`,
+  uuid: "", system: {}, statuses: new Set(), effects: [], items: [], flags: { [ID]: { vehicle: vehicle.uuid } } });
+/** The action something takes, of whoever does it: a character's own, or the empty seat's in its ship's turn. */
+const acts = (crew, kind, how, vehicle = null, station = null) => crew.actor ? takeAction(crew.actor, kind, how) : vehicle ? takeAction(seatOf(vehicle, station), kind, how) : true;
+
 export async function useManeuver(vehicle, crew, item, station) {
-  if ( !item || !crew.actor ) return;
+  // (An empty seat has maneuvers only by the optional rule: the ship's own, rolled with the numbers of its crew's quality.)
+  if ( !item || (!crew.actor && !(crew.generic && crewManeuvers(vehicle).open)) ) return;
   const m = item.system, tags = [...(m.descriptors ?? [])], pattern = tags.includes("attackPattern"), st = vehicle.system.state, view = vehicleView(vehicle);
   const refuse = key => ui.notifications.warn(V(key, { name: item.name }));
   const flown = (vehicle.flags?.[ID]?.maneuvers ?? []).find(x => x.pattern && (x.id === item.id));
@@ -165,7 +175,7 @@ export async function useManeuver(vehicle, crew, item, station) {
   const spend = async () => {
     await item.update({ "system.spent": true });
     if ( item.flags?.[ID]?.lent ) setTimeout(() => item.parent?.items.has(item.id) && item.delete(), 4000);
-    else await (await import("./squadtactics.mjs")).offerManeuver(crew.actor, item);
+    else if ( crew.actor ) await (await import("./squadtactics.mjs")).offerManeuver(crew.actor, item);
   };
 
   // A gunner's attack that is better the more it beats: the attack decides, its damage says what came of it.
@@ -173,9 +183,9 @@ export async function useManeuver(vehicle, crew, item, station) {
     const message = await fireWeapon(vehicle, weapon, view, { from: station, strike: { name: item.name, tiers: item.system.toObject().tiers } });
     return message ? spend() : null;
   }
-  if ( ["cripple", "explode"].includes(m.does) ) return afterHit(vehicle, crew, item, spend);
+  if ( ["cripple", "explode"].includes(m.does) ) return afterHit(vehicle, crew, item, spend, station);
 
-  if ( !(await takeAction(crew.actor, m.action || "standard", { times: m.actionTimes ?? 1, what: `${item.name} (${vehicle.name})` })) ) return;
+  if ( !(await acts(crew, m.action || "standard", { times: m.actionTimes ?? 1, what: `${item.name} (${vehicle.name})` }, vehicle, station)) ) return;
   let total = null, natural = 0;
   if ( ["pilot", "useTheForce"].includes(m.check) ) {
     const tiers = [...m.tiers].map(t => t.dc).sort((a, b) => a - b);
@@ -191,16 +201,16 @@ export async function useManeuver(vehicle, crew, item, station) {
   const own = item.system.toObject().modifiers ?? [], got = own.filter(x => (x.atResult > 0) && ((m.check === "none") || (total >= x.atResult)));
   const top = Math.max(0, ...got.map(x => x.atResult));
   const modifiers = failed ? [] : [...own.filter(x => !(x.atResult > 0)), ...got.filter(x => x.atResult === top)];
-  const entry = { id: item.id, name: item.name, modifiers, pattern, by: crew.actor.uuid, does: m.does, target: target?.actor.uuid ?? "", targetName: target?.name ?? "",
+  const entry = { id: item.id, name: item.name, modifiers, pattern, by: (crew.actor ?? vehicle).uuid, does: m.does, target: target?.actor.uuid ?? "", targetName: target?.name ?? "",
     ...((m.does === "reflex") ? { reflexSet: total } : {}), ...((m.does === "weave") ? { speedTimes: 0.5 } : {}) };
-  const inPlay = (vehicle.flags?.[ID]?.maneuvers ?? []).filter(x => (x.id !== item.id) && !(pattern && x.pattern && (x.by === crew.actor.uuid)));
+  const inPlay = (vehicle.flags?.[ID]?.maneuvers ?? []).filter(x => (x.id !== item.id) && !(pattern && x.pattern && (x.by === (crew.actor ?? vehicle).uuid)));
   if ( !failed && (modifiers.length || pattern || ["reflex", "weave", "charisma"].includes(m.does)) ) await vehicle.setFlag(ID, "maneuvers", [...inPlay, entry]);
   // A natural 20 on the check brings every spent maneuver back at the end of this turn.
-  if ( (m.check === "pilot") && (natural === 20) ) await crew.actor.setFlag(ID, "maneuversBack", true);
+  if ( (m.check === "pilot") && (natural === 20) ) await (crew.actor ?? vehicle).setFlag(ID, "maneuversBack", true);
   const lines = [failed ? escape(V("maneuver.failed", { total })) : reached ? `<strong>${escape((m.check === "none") ? V("maneuver.done") : V("maneuver.reached", { dc: reached.dc }))}</strong> ${escape(reached.text)}` : "",
     m.special ? `<em>${escape(m.special)}</em>` : "", (!failed && (pattern || modifiers.length)) ? `<span class="hint">${escape(V(pattern ? "maneuver.holdsPattern" : "maneuverHolds"))}</span>` : "",
     ((m.check === "pilot") && (natural === 20)) ? `<span class="hint">${escape(V("maneuver.natural20"))}</span>` : ""].filter(Boolean);
-  await Msg().create({ speaker: speakerOf(crew.actor), content: `<p><strong>${escape(item.name)}</strong></p>${lines.map(l => `<p>${l}</p>`).join("")}` });
+  await Msg().create({ speaker: speakerOf(crew.actor ?? vehicle), content: `<p><strong>${escape(item.name)}</strong></p>${lines.map(l => `<p>${l}</p>`).join("")}` });
   // It flew at its target and was not up to it: they collide, and only the other one may still turn aside.
   if ( failed && m.collides ) {
     await vehicle.update({ "system.state.moved": true, "system.state.fullStop": false, [`flags.${ID}.noAvoid`]: { combat: game.combat?.id ?? "", round: game.combat?.round ?? 0, turn: game.combat?.turn ?? 0 } });
@@ -208,7 +218,7 @@ export async function useManeuver(vehicle, crew, item, station) {
   }
   if ( failed ) return;
   // An action gained: the pilot's, or the craft's where the craft alone is in the turn order.
-  if ( reached?.gives && game.combat?.started ) await relay("giveAction", { actor: game.combat.getCombatantsByActor(crew.actor).length ? crew.actor.uuid : vehicle.uuid, kind: reached.gives });
+  if ( reached?.gives && game.combat?.started ) await relay("giveAction", { actor: (crew.actor && game.combat.getCombatantsByActor(crew.actor).length) ? crew.actor.uuid : vehicle.uuid, kind: reached.gives });
   return act(vehicle, crew, item, reached, { weapon, target, station, miss });
 }
 
@@ -272,7 +282,7 @@ async function redirect(item, tier, target, was) {
 }
 
 /** What a gunner makes of the hit just scored. */
-async function afterHit(vehicle, crew, item, spend) {
+async function afterHit(vehicle, crew, item, spend, station = null) {
   const m = item.system, last = lastShot(vehicle), them = last?.token.actor;
   const refuse = key => ui.notifications.warn(V(key, { name: item.name }));
   if ( !last?.hit || !isVehicle(them) ) return refuse("maneuver.noHitYet");
@@ -280,7 +290,7 @@ async function afterHit(vehicle, crew, item, spend) {
     const came = cameOf(last.message, them);
     if ( came ? !(came.came?.over || (last.shot.crit && ((came.lost ?? 0) > 0))) : (!last.shot.crit && !(last.damage >= them.system.threshold.total)) ) return refuse("maneuver.notHardEnough");
     const tier = tierAt(m.tiers, Math.max(0, last.margin));
-    if ( !tier || !(await takeAction(crew.actor, m.action, { what: item.name })) ) return;
+    if ( !tier || !(await acts(crew, m.action, { what: item.name }, vehicle, station)) ) return;
     await spend();
     await putOn(them, await craftEffect({ name: item.name, text: tier.text, lasts: "encounter", from: vehicle, more: { repair: tier.check || 0 }, modifiers: [
       ...(tier.speed ? [{ target: speedKey(them), value: -tier.speed }] : []), ...(tier.handling ? ["defense.reflex", "skill.initiative", "skill.pilot"].map(target => ({ target, value: -tier.handling })) : [])] }));
@@ -289,7 +299,7 @@ async function afterHit(vehicle, crew, item, spend) {
   if ( (them.system.hp.value > 0) || !destroyedBy(last.message, them) ) return refuse("maneuver.notDestroyed");
   // Everything beside the one destroyed: by how far the attack beats each one's own defense.
   const near = around(them, 1).map(x => x.token).filter(t => reflexOf(t.actor) !== null), dealt = new Map(), area = [];
-  if ( !(await takeAction(crew.actor, m.action, { what: item.name })) ) return;
+  if ( !(await acts(crew, m.action, { what: item.name }, vehicle, station)) ) return;
   await spend();
   for ( const token of near ) {
     const by = last.total - reflexOf(token.actor), tier = (by > 0) ? tierAt(m.tiers, by) : null;

@@ -39,22 +39,10 @@
     "effects": [
       {
         "label": "",
-        "applies": "target",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "{source} has total concealment from you until it attacks you or makes a skill check against you.",
-        "modifiers": [],
-        "action": "",
-        "givesConcealment": false,
-        "givesTotalConcealment": true,
-        "concealsAlso": "marked",
-        "endsWhenTried": "mine",
-        "marksAs": "Vanish"
+        "applies": "self",
+        "duration": "manual",
+        "grants": "use",
+        "grantUse": "use-the-force-vanish"
       }
     ],
     "grantedSkills": [],

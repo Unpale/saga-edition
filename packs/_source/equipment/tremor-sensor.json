@@ -47,7 +47,8 @@
     "effects": [],
     "rules": [],
     "description": "<p>Cybernetic vibration sensors in the feet. The host takes no penalty on Perception checks to notice a target with concealment or total concealment if that target moved on its last turn.</p>",
-    "stackable": false
+    "stackable": false,
+    "bodyPart": "foot"
   },
   "effects": [],
   "folder": null,

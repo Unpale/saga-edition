@@ -9,7 +9,8 @@
     "hasDroidSystems": true,
     "droid": {
       "degree": 4,
-      "runSince": null
+      "runSince": null,
+      "maker": "Imperial Department of Military Research"
     },
     "size": "huge",
     "abilities": {

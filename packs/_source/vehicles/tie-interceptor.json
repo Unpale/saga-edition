@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Laser Cannons).</p>"
+    "notes": "<p>Attack options: Fire-Link (Laser Cannons).</p>",
+    "maker": "Sienar Fleet Systems"
   },
   "prototypeToken": {
     "name": "TIE Interceptor",

@@ -56,7 +56,7 @@ export const LANES = [
 
 /** Where on the grid a world lies, more exactly than its square, where that was read off a map of the galaxy (kept inside its own square). */
 export const SPOTS = {
-  "Coruscant": [11.01, 8.99], "Corellia": [12.58, 10.85], "Alderaan": [12.29, 9.05], "Kuat": [12.85, 9.58], "Devaron": [12.19, 12.53],
+  "Coruscant": [11.01, 8.99], "Cathar": [13.83, 5.26], "Tirahnn": [13.64, 7.79], "Corellia": [12.58, 10.85], "Alderaan": [12.29, 9.05], "Kuat": [12.8, 9.58], "Devaron": [12.24, 12.53],
   "Thyferra": [11.66, 13.41], "Tatooine": [16.96, 15.61], "Rodia": [16.91, 15.87], "Geonosis": [17.44, 15.72], "Christophsis": [16.77, 15.75],
   "Ryloth": [17.71, 16.61], "Naboo": [14.34, 16.06], "Bothawui": [17.22, 13.33], "Kamino": [18.09, 14.3], "Socorro": [16.15, 16.67],
   "Nelvaan": [16.83, 15.98], "Gamorr": [19.44, 13.31], "Eriadu": [12.56, 17.28], "Sullust": [12.56, 16.8], "Malastare": [13.12, 15.66],
@@ -288,12 +288,15 @@ export const REGION_SHAPES = {
   ]
 };
 
-/** How far out region k ends in a direction (degrees), or null where the crescents are open. */
+/** How far out region k ends in a direction (degrees), or null where the crescents are open. (A smooth curve through the distances read.) */
 export function shapeEdge(k, degrees, shapes = REGION_SHAPES) {
   const a = shapes.angles, t = ((((degrees + 180) % 360) + 360) % 360) - 180;
   if ( (t < a[0]) || (t > a.at(-1)) ) return null;
-  const j = Math.max(0, a.findLastIndex(x => x <= t)), n = Math.min(a.length - 1, j + 1), f = (n === j) ? 0 : (t - a[j]) / (a[n] - a[j]);
-  return (shapes.edges[k][j] * (1 - f)) + (shapes.edges[k][n] * f);
+  const j = Math.max(0, a.findLastIndex(x => x <= t)), n = Math.min(a.length - 1, j + 1), e = shapes.edges[k];
+  if ( n === j ) return e[j];
+  const h = a[n] - a[j], f = (t - a[j]) / h, slope = i => (i <= 0) ? (e[1] - e[0]) / (a[1] - a[0]) : (i >= a.length - 1) ? (e[i] - e[i - 1]) / (a[i] - a[i - 1]) : (e[i + 1] - e[i - 1]) / (a[i + 1] - a[i - 1]);
+  const f2 = f * f, f3 = f2 * f, curve = (((2 * f3) - (3 * f2) + 1) * e[j]) + ((f3 - (2 * f2) + f) * h * slope(j)) + (((-2 * f3) + (3 * f2)) * e[n]) + ((f3 - f2) * h * slope(n));
+  return Math.max(Math.min(e[j], e[n]) * 0.9, curve);
 }
 
 /** The region a place lies in, by those shapes. */
@@ -306,101 +309,43 @@ export function regionOf(p, shapes = REGION_SHAPES) {
 }
 
 /**
- * Those shapes with the edges between the regions moved to where the worlds are: looking out in each of the shapes' directions, an edge is put between
- * the outermost world of the regions inside it and the innermost of those outside it that lie near that direction, and left as the map has it where no
- * world says otherwise. The crescents keep their reach and their outer edge (which only moves out to hold an Outer Rim world).
- * @param {{x: number, y: number, region: string}[]} worlds
+ * The galaxy's disc under the regions, as numbers measured off a map of the galaxy (the brightness of its star cloud alone, read in rings round its bright
+ * middle and round each ring): a full, luminous disc with faint arms, not threads on black. `centre`: the bright middle, which the arms wind about;
+ * `rim`: the circle the disc ends at; `core`: the bright bar, its half length and half width in squares and its tilt in degrees; `light`: the cloud's
+ * light at a distance from the middle before the bar's own is added (fitted so that what is drawn falls off as the map's cloud does); `arms`: sets of
+ * arms that wind as one, each set `count` arms evenly round, the first passing `angle` degrees (0 east, 90 south) at distance `at`, winding outward
+ * clockwise at `pitch` degrees, between distances `from` and `to`, its `weight` how much it lifts the light on the arm and dims it between two. (On
+ * the map three arms at 8 degrees and four at 11 show clearly; the inner pair is the oval about the bar.)
  */
-export function fittedShapes(worlds, coarse = REGION_SHAPES, { spread = 8, gap = 0.28, step = 5, passes = 2 } = {}) {
-  // (Looked at in finer steps than the map was read in.)
-  const from = coarse.angles[0], to = coarse.angles.at(-1), angles = [...Array(Math.floor((to - from) / step) + 1).keys()].map(i => from + (i * step)).concat(((to - from) % step) ? [to] : []);
-  const shapes = { ...coarse, angles, edges: REGION_ORDER.map((z, k) => angles.map(t => shapeEdge(k, t, coarse))) };
-  const c = shapes.centre, order = ["deepCore", ...REGION_ORDER], last = REGION_ORDER.length - 1;
-  const pts = worlds.map(w => ({ k: order.indexOf(w.region) - 1, r: Math.hypot(w.x - c.x, w.y - c.y), a: (Math.atan2(w.y - c.y, w.x - c.x) * 180) / Math.PI })).filter(p => p.k >= -1);
-  const near = (a, b) => Math.abs((((a - b) + 540) % 360) - 180);
-  const edges = REGION_ORDER.map((z, k) => shapes.angles.map((a, j) => {
-    const map = shapes.edges[k][j], by = pts.filter(p => near(p.a, a) <= spread), inner = by.filter(p => p.k <= k).map(p => p.r), outer = by.filter(p => p.k > k).map(p => p.r);
-    const lo = inner.length ? Math.max(...inner) : null, hi = outer.length ? Math.min(...outer) : null;
-    if ( k === last ) return Math.max(map, (lo ?? 0) + gap);
-    if ( (j === 0) || (j === shapes.angles.length - 1) ) return map;
-    if ( (lo !== null) && (hi !== null) ) return (lo + hi) / 2;
-    if ( lo !== null ) return Math.max(map, lo + (gap / 2));
-    if ( hi !== null ) return Math.min(map, hi - (gap / 2));
-    return map;
-  }));
-  // Eased along each edge, so that no world pulls a spike out of it; the ends stay where the map has them.
-  const ease = row => row.map((v, j) => ((j === 0) || (j === row.length - 1)) ? v : (row[j - 1] + (2 * v) + row[j + 1]) / 4);
-  for ( let k = 0; k <= last; k++ ) for ( let i = 0; i < passes; i++ ) edges[k] = ease(edges[k]);
-  // The Deep Core's disc holds its own worlds and no others.
-  const from = p => Math.hypot(p.x - shapes.deep.x, p.y - shapes.deep.y), others = worlds.filter(w => order.includes(w.region) && (w.region !== "deepCore")).map(from), own = worlds.filter(w => w.region === "deepCore").map(from);
-  let reach = others.length ? Math.min(shapes.deep.r, Math.min(...others) - (gap / 2)) : shapes.deep.r;
-  if ( own.length && (Math.max(...own) >= reach) && (!others.length || (Math.max(...own) < Math.min(...others))) ) reach = (Math.max(...own) + (others.length ? Math.min(...others) : Math.max(...own) + gap)) / 2;
-  const deep = { ...shapes.deep, r: Math.round(Math.max(0.3, reach) * 100) / 100 };
-  // (How far the disc reaches from the crescents' middle in a direction.)
-  const rim = d => { const a = (d * Math.PI) / 180, ux = Math.cos(a), uy = Math.sin(a), ex = deep.x - c.x, ey = deep.y - c.y, along = (ex * ux) + (ey * uy), off2 = ((ex * ex) + (ey * ey)) - (along * along); return (off2 >= deep.r * deep.r) ? 0 : along + Math.sqrt((deep.r * deep.r) - off2); };
-  for ( let j = 0; j < shapes.angles.length; j++ ) { edges[0][j] = Math.max(rim(shapes.angles[j]) + gap, edges[0][j]); for ( let k = 1; k <= last; k++ ) edges[k][j] = Math.max(edges[k][j], edges[k - 1][j] + gap); }
-  return { ...shapes, deep, edges: edges.map(row => row.map(v => Math.round(v * 100) / 100)) };
-}
+export const DISC = {
+  centre: { x: 10.68, y: 10.46 }, rim: { x: 10.9, y: 10.5, r: 11.5 }, core: { long: 2.8, short: 2.25, tilt: -35 },
+  light: [[0, 0.827], [1, 0.671], [2, 0.65], [3, 0.744], [4, 0.822], [5, 0.745], [6, 0.72], [7, 0.669], [8, 0.652], [9, 0.6], [10, 0.581], [11, 0.48], [12, 0.526], [13, 0.279]],
+  arms: [{ count: 2, at: 6, angle: 10, pitch: 37, from: 4.8, to: 8.5, weight: 0.05 }, { count: 3, at: 7.5, angle: 21, pitch: 8.1, from: 4.5, weight: 0.06 }, { count: 4, at: 9, angle: -6, pitch: 11.2, from: 7.5, weight: 0.1 }]
+};
 
-/** The regions that lie as zones about the middle, from the inside out. (Wild Space is what lies beyond the last; the uncharted side is the wedge.) */
-export const ZONES = ["deepCore", "core", "colonies", "innerRim", "expansion", "midRim", "outerRim"];
+/** The direction (degrees) the first arm of a set passes at a distance from the middle. */
+export const armAngle = (set, r) => set.angle + ((Math.log(Math.max(0.05, r) / set.at) / Math.tan((set.pitch * Math.PI) / 180)) * 180) / Math.PI;
 
-/**
- * The regions as shapes: for each zone its outer edge as a distance from the middle in every direction, fitted to where the
- * worlds of each region lie, so that a world falls inside the zone of its own region wherever the worlds allow it. Looking
- * out from the middle in one direction, the edge between two neighbouring regions is put between the outermost world of
- * the inner ones and the innermost of the outer ones that lie near that direction; with none near, at the layout's
- * distance. The edges are then smoothed, and kept apart and in order.
- * @param {{x: number, y: number, region: string}[]} worlds   Places on the grid
- * @returns {{step: number, edges: number[][]}}  edges[k][j]: how far out zone k ends in direction j * step (radians, from east, turning with y)
- */
-export function fitZones(worlds, layout = LAYOUT, { n = 72, spread = 0.25, gap = 0.3 } = {}) {
-  const c = layout.centre, step = (2 * Math.PI) / n, base = ZONES.map(z => layout.bands.find(b => b.id === z)?.r ?? 0);
-  const pts = worlds.map(w => ({ k: ZONES.indexOf(w.region), r: Math.hypot(w.x - c.x, w.y - c.y), a: Math.atan2(w.y - c.y, w.x - c.x) })).filter(p => (p.k >= 0) && (p.r > 0.05));
-  const near = (a, b) => { const d = Math.abs(a - b) % (2 * Math.PI); return Math.min(d, (2 * Math.PI) - d); };
-  let edges = ZONES.map((z, k) => [...Array(n).keys()].map(j => {
-    const a = j * step, by = pts.filter(p => near(p.a, a) <= spread), inner = by.filter(p => p.k <= k).map(p => p.r), outer = by.filter(p => p.k > k).map(p => p.r);
-    const lo = inner.length ? Math.max(...inner) : null, hi = outer.length ? Math.min(...outer) : null;
-    if ( (lo !== null) && (hi !== null) ) return (lo + hi) / 2;
-    if ( lo !== null ) return Math.max(base[k], lo + (gap / 2));
-    if ( hi !== null ) return Math.min(base[k], hi - (gap / 2));
-    return base[k];
-  }));
-  const smooth = row => row.map((v, j) => (row[(j + n - 2) % n] + (2 * row[(j + n - 1) % n]) + (3 * v) + (2 * row[(j + 1) % n]) + row[(j + 2) % n]) / 9);
-  edges = edges.map(row => smooth(smooth(row)));
-  // In order from the inside out, and never closer than a gap.
-  for ( let j = 0; j < n; j++ ) { edges[0][j] = Math.max(gap, edges[0][j]); for ( let k = 1; k < ZONES.length; k++ ) edges[k][j] = Math.max(edges[k][j], edges[k - 1][j] + gap); }
-  return { step, edges: edges.map(row => row.map(v => Math.round(v * 1000) / 1000)) };
-}
-
-/** How far out a zone ends in a direction (between the fitted directions, in proportion). */
-export function edgeAt(zones, k, angle) {
-  const n = zones.edges[k].length, t = (((angle % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI)) / zones.step, j = Math.floor(t) % n, f = t - Math.floor(t);
-  return (zones.edges[k][j] * (1 - f)) + (zones.edges[k][(j + 1) % n] * f);
-}
-
-/** The region a place lies in by those shapes: the uncharted wedge first, then the zone, and beyond the last Wild Space. */
-export function zoneAt(zones, p, layout = LAYOUT) {
-  if ( inUnknown(p, layout) ) return "unknown";
-  const r = Math.hypot(p.x - layout.centre.x, p.y - layout.centre.y), a = Math.atan2(p.y - layout.centre.y, p.x - layout.centre.x);
-  return ZONES.find((z, k) => r <= edgeAt(zones, k, a)) ?? "wildSpace";
-}
-
-/**
- * The haze of stars of a spiral galaxy seen from above, always the same for the same seed: a bright middle, a bar, and arms
- * winding outward.
- * @returns {{x: number, y: number, b: number}[]}  places as offsets from the middle in squares, and a brightness 0 to 1
- */
-export function stars(seed = 20770525, count = 9000, reach = 10.2) {
-  let s = seed >>> 0;
-  const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const bell = () => (rnd() + rnd() + rnd() - 1.5) / 1.5, out = [];
-  for ( let i = 0; i < count; i++ ) {
-    const kind = rnd();
-    if ( kind < 0.22 ) { const r = Math.abs(bell()) * 1.9, a = rnd() * 2 * Math.PI; out.push({ x: Math.cos(a) * r * 1.25, y: Math.sin(a) * r * 0.9, b: 0.5 + (rnd() * 0.5) }); continue; }
-    const arm = Math.floor(rnd() * 4), t = rnd() ** 0.62, r = 1.1 + (t * (reach - 1.1)), wind = (arm * Math.PI / 2) + (r * 0.36) + (bell() * (0.2 + ((arm % 2) * 0.1)));
-    const loose = (kind > 0.86) ? rnd() * 2 * Math.PI : wind;
-    out.push({ x: (Math.cos(loose) * r) + (bell() * 0.25), y: (Math.sin(loose) * r) + (bell() * 0.25), b: (0.25 + (rnd() * 0.65)) * (1 - (t * 0.4)) * ((kind > 0.86) ? 0.55 : 1) });
-  }
+/** The middle line of arm k of a set, as places on the grid from its start to a distance. */
+export function armLine(set, k = 0, disc = DISC, to = 12.5, step = 0.1) {
+  const out = [];
+  for ( let r = set.from; r <= Math.min(to, set.to ?? to) + 1e-9; r += step ) { const d = ((armAngle(set, r) + ((k * 360) / set.count)) * Math.PI) / 180; out.push({ x: disc.centre.x + (Math.cos(d) * r), y: disc.centre.y + (Math.sin(d) * r) }); }
   return out;
+}
+
+/**
+ * The disc's light at a place, before any cloud is put in it: `v` 0 to 1, `core` 0 to 1 how much of it is the creamy bar, and `arm` from 1 on the
+ * middle of an arm to -1 midway between two. Beyond the rim it fades. (`turn` degrees and `push` squares let whoever draws it ruffle the arms, `lift`
+ * strengthen or weaken them, `edge` move the rim.)
+ */
+export function discLight(p, disc = DISC, { turn = 0, push = 0, lift = 1, edge = 0 } = {}) {
+  const dx = p.x - disc.centre.x, dy = p.y - disc.centre.y, r = Math.max(0, Math.hypot(dx, dy) + push), t = ((Math.atan2(dy, dx) * 180) / Math.PI) + turn, L = disc.light;
+  const j = Math.max(0, L.findLastIndex(q => q[0] <= r)), n = Math.min(L.length - 1, j + 1), f = (n === j) ? 0 : Math.min(1, (r - L[j][0]) / (L[n][0] - L[j][0]));
+  let v = (L[j][1] * (1 - f)) + (L[n][1] * f), arms = 0, most = 0;
+  for ( const set of disc.arms ) { const on = Math.max(0, Math.min(1, (r - set.from) / 1.5)) * ((set.to === undefined) ? 1 : Math.max(0, Math.min(1, (set.to - r) / 1.5))); arms += set.weight * on * Math.cos((set.count * (t - armAngle(set, r)) * Math.PI) / 180); most += set.weight * on; }
+  v *= 1 + (arms * lift);
+  const tilt = (disc.core.tilt * Math.PI) / 180, u = (dx * Math.cos(tilt)) + (dy * Math.sin(tilt)), w = (dy * Math.cos(tilt)) - (dx * Math.sin(tilt)), core = Math.exp(-(((u / disc.core.long) ** 2) + ((w / disc.core.short) ** 2)));
+  const out = Math.hypot(p.x - disc.rim.x, p.y - disc.rim.y) - disc.rim.r - edge;
+  if ( out > 0 ) v *= Math.max(0.04, 1 - (out / 1.3));
+  return { v: Math.max(0, Math.min(1, v + (core * 0.12))), core, arm: most ? arms / most : 0 };
 }

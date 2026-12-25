@@ -58,7 +58,8 @@
     "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Fighting space at character scale not given: that of its size is used.</p><p>Crew: 1 (Darth Maul).</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 17 here, 32 printed</li><li>Flat-footed: 10 here, 25 printed</li><li>Initiative: +12 here, +23 printed</li><li>Grapple: +3 here, +18 printed</li></ul>",
     "kinds": [
       "speederBike"
-    ]
+    ],
+    "maker": "Razalon"
   },
   "prototypeToken": {
     "name": "FC-20 Speeder Bike",

@@ -1,4 +1,6 @@
 <section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="starship">
+  {{#if starship.off}}<p class="empty">{{localize "SAGA.Maneuver.switchedOff"}}</p>{{else}}
+  {{#if starship.free}}<p class="hint">{{starship.free}}</p>{{/if}}
   <div class="suite-bar">
     <button type="button" class="readout roll" data-action="rollSkill" data-skill="{{starship.skill}}"><span class="value">{{starship.skillTotal}}</span><span class="eyebrow">{{localize (concat "SAGA.Skill." starship.skill)}}</span></button>
     <div class="readout"><span class="value">{{starship.ready}}<small> / {{starship.total}}</small></span><span class="eyebrow">{{localize "SAGA.Suite.readyCount"}}</span></div>
@@ -17,4 +19,5 @@
     {{else}}
     <p class="empty">{{localize "SAGA.Empty.maneuvers"}}</p>
     {{/if}}
+  {{/if}}
 </section>

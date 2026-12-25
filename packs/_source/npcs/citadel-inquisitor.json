@@ -1361,7 +1361,10 @@
             "endsTogether": true,
             "cost": "forcePoint",
             "marksAs": "Force Haze",
-            "grantMost": "@classLevel"
+            "grantMost": "@classLevel",
+            "grants": "use",
+            "grantUse": "use-the-force-force-haze",
+            "keepsResult": true
           }
         ],
         "maxUses": 1,

@@ -70,7 +70,8 @@
       }
     ],
     "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 26 here, 27 printed</li><li>Damage threshold: 76 here, 77 printed</li><li>Initiative: +0 here, -1 printed</li><li>Grapple: +38 here, +37 printed</li></ul>",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Corellian Engineering Corporation"
   },
   "prototypeToken": {
     "name": "The Scarlet Star",

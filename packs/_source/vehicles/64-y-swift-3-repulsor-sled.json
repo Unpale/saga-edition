@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Drop Net: range not given.</p><p>Drop Net: 2x2 squares grapple +13.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 13 here, 14 printed</li><li>Flat-footed: 10 here, 11 printed</li><li>Medium Blaster Cannon: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Drop Net: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
+    "notes": "<p>Drop Net: range not given.</p><p>Drop Net: 2x2 squares grapple +13.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 13 here, 14 printed</li><li>Flat-footed: 10 here, 11 printed</li><li>Medium Blaster Cannon: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li><li>Drop Net: +9 here, +7 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
+    "maker": "Aratech Repulsor Company"
   },
   "prototypeToken": {
     "name": "64-Y Swift 3 Repulsor Sled",

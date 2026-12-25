@@ -63,7 +63,8 @@
       }
     ],
     "notes": "",
-    "escapePods": 5
+    "escapePods": 5,
+    "maker": "Zentine Dynamics Shipyards"
   },
   "prototypeToken": {
     "name": "Ministry-Class Orbital Shuttle",

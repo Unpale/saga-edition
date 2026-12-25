@@ -12,10 +12,13 @@ const C = (key, data) => data ? game.i18n.format(`SAGA.Contest.${key}`, data) : 
 
 /* ---- Pure parts ---- */
 
-/** What a creature adds to its Strength check. `noSize`: a bonus for size does not count, a penalty still does. */
-export function strengthBonus({ halfLevel = 0, str = 0, bab = 0, size = "medium", steady = 0, other = 0, less = 0 }, sizes, { noSize = false } = {}) {
+/**
+ * What a creature adds to its Strength check against being moved (Core Rulebook, Force Thrust; Force Unleashed, Repulse): its Strength
+ * modifier, its base attack bonus, its size and its footing. No level: an ability check has none. `noSize`: a bonus for size does not count, a penalty still does.
+ */
+export function strengthBonus({ str = 0, bab = 0, size = "medium", steady = 0, other = 0, less = 0 }, sizes, { noSize = false } = {}) {
   const big = sizes[size] ?? 0;
-  return halfLevel + str + bab + (noSize ? Math.min(0, big) : big) + steady + other - Math.abs(less);
+  return str + bab + (noSize ? Math.min(0, big) : big) + steady + other - Math.abs(less);
 }
 
 /** Squares driven back for beating the check by so much. It must be beaten: a tie moves nobody. */
@@ -33,7 +36,7 @@ export function wayBack(from, to, squares) {
 /** A creature's Strength check: rolled once for one use, whatever becomes of the check against it. */
 export async function strengthCheck(them, { noSize = false, less = 0 } = {}) {
   const s = them.system, t = s.modifiers?.totals ?? {};
-  const mod = strengthBonus({ halfLevel: s.halfLevel ?? 0, str: s.abilities?.str?.mod ?? 0, bab: s.bab ?? 0, size: s.size, steady: t.steady ?? 0, other: (s.conditionPenalty ?? 0) + (t["ability.str"] ?? 0), less }, SAGA.grappleSize, { noSize });
+  const mod = strengthBonus({ str: s.abilities?.str?.mod ?? 0, bab: s.bab ?? 0, size: s.size, steady: t.steady ?? 0, other: (s.conditionPenalty ?? 0) + (t["ability.str"] ?? 0), less }, SAGA.grappleSize, { noSize });
   const roll = await new foundry.dice.Roll("1d20 + @mod", { mod }).evaluate();
   return { total: roll.total, die: roll.total - mod, mod };
 }

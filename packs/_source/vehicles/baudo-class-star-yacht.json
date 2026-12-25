@@ -57,7 +57,8 @@
     ],
     "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Light Laser Cannon: +4 here, +2 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
     "escapePods": 2,
-    "emplacement": 2
+    "emplacement": 2,
+    "maker": "Mendel Baudo"
   },
   "prototypeToken": {
     "name": "Baudo-Class Star Yacht",

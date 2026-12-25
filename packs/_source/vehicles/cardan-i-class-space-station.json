@@ -112,7 +112,8 @@
       }
     ],
     "notes": "<p>It cannot move.</p><p>Fighting space at character scale not given: that of its size is used.</p><p>Attack options: Focused Fire (3x3 Squares).</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: -9 here, -10 printed</li></ul>",
-    "escapePods": 188
+    "escapePods": 188,
+    "maker": "Kuat Drive Yards"
   },
   "prototypeToken": {
     "name": "Cardan I-Class Space Station",

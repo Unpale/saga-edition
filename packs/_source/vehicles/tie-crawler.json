@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Special actions: Battlefield Effects.</p>",
+    "maker": "Sienar Technologies"
   },
   "prototypeToken": {
     "name": "TIE Crawler",

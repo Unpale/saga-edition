@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Laser Cannons, Twin with Burst Fire: listed at -1, 7d10x2 (Point-Blank/Short Range).</p><p>Attack options: Burst Fire (Laser Cannons, Twin).</p><p><strong>Differences from the printed block</strong></p><ul><li>Flat-footed: 11 here, 12 printed</li><li>Laser Cannons, Twin: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>"
+    "notes": "<p>Laser Cannons, Twin with Burst Fire: listed at -1, 7d10x2 (Point-Blank/Short Range).</p><p>Attack options: Burst Fire (Laser Cannons, Twin).</p><p><strong>Differences from the printed block</strong></p><ul><li>Flat-footed: 11 here, 12 printed</li><li>Laser Cannons, Twin: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
+    "maker": "Kuat Drive Yards"
   },
   "prototypeToken": {
     "name": "A519 Invader Close Support Starfighter",

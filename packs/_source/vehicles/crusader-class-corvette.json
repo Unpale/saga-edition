@@ -126,7 +126,8 @@
       }
     ],
     "notes": "<p>Attack options: Focused Fire (1 Square).</p><p>Special actions: Tactical Fire.</p>",
-    "escapePods": 10
+    "escapePods": 10,
+    "maker": "Mandal Hypernautics"
   },
   "prototypeToken": {
     "name": "Crusader-Class Corvette",

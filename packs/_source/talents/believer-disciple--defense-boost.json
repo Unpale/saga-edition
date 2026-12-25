@@ -38,50 +38,11 @@
     ],
     "effects": [
       {
-        "label": "DC 15: Fortitude",
+        "label": "",
         "applies": "self",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "defense.fortitude",
-            "value": 1,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
-            "type": "force"
-          }
-        ],
-        "action": ""
-      },
-      {
-        "label": "DC 20: All defenses",
-        "applies": "self",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "defense.all",
-            "value": 1,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
-            "type": "force"
-          }
-        ],
-        "action": ""
+        "duration": "manual",
+        "grants": "use",
+        "grantUse": "use-the-force-defense-boost"
       }
     ],
     "grantedSkills": [],

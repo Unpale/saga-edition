@@ -42,11 +42,15 @@
         "applies": "self",
         "duration": "manual",
         "label": "move after the check succeeds",
-        "action": "free",
+        "action": "",
         "grants": "move",
         "grantSquares": "@speed",
         "grantSafe": true,
-        "grantCostThreatened": 2
+        "grantCostThreatened": 2,
+        "trigger": "useSuccess",
+        "triggerTags": [
+          "deception-disturbing-presence"
+        ]
       }
     ],
     "bonusTrainedSkills": 0,

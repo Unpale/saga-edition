@@ -91,7 +91,8 @@
       }
     ],
     "notes": "<p>Attack options: Focused Fire (1 Square).</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +49 here, +44 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
-    "escapePods": 6
+    "escapePods": 6,
+    "maker": "Gallofree Yards, Inc"
   },
   "prototypeToken": {
     "name": "GR-75 Medium Transport",

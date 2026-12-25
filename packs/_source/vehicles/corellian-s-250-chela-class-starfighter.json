@@ -55,7 +55,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Concussion Missiles).</p>"
+    "notes": "<p>Attack options: Fire-Link (Concussion Missiles).</p>",
+    "maker": "Corellian Engineering Corporation",
+    "emplacement": 5
   },
   "prototypeToken": {
     "name": "Corellian S-250 Chela-Class Starfighter",

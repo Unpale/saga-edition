@@ -19,6 +19,8 @@ export const FORCE_PENALTY_CAP = 5;
 /** A bio-implant's rejection attack: this, plus this much for each bio-implant already there. */
 export const BIO_REJECTION = { base: 5, perImplant: 2 };
 export const SURGERY = { dc: 20, hours: 1, retryBonus: 10, selfPenalty: 5 };
+/** The damage a natural weapon grown by a bio-implant may deal. */
+export const NATURAL_TYPES = ["slashing", "piercing", "bludgeoning"];
 
 /** A part taken out takes the natural weapon it grew with it. */
 globalThis.Hooks?.on("deleteItem", (item, options, userId) => {
@@ -58,6 +60,40 @@ export function rejectionBonus({ implant, rejection = 0 }, bioCount = 0) {
   return rejection;
 }
 
+/**
+ * Where in a body a part is: the body part, with its side where the body has two of it ("eye:left"). A paired part with no side
+ * said is the part alone.
+ */
+export const placeOf = (part, side, pairs = []) => (part && pairs.includes(part) && ["left", "right"].includes(side)) ? `${part}:${side}` : (part || "");
+
+/** Every place a body has, for its list: a paired part once for each side (and once with no side, for what was put there unsided). */
+export const bodyPlaces = (parts, pairs = []) => parts.flatMap(part => pairs.includes(part) ? [`${part}:left`, `${part}:right`, part] : [part]);
+
+/**
+ * Whether a part may go where it is meant to: an advanced cybernetic (one that can be rejected) may not be tried again in a body part
+ * where one was rejected. Plain prostheses, brain implants and bio-implants are not kept out by that.
+ */
+export function partClosed({ implant, rejection = 0 }, part, closed = []) {
+  return (implant === "cybernetic") && (rejection > 0) && !!part && closed.includes(part);
+}
+
+/**
+ * What is in a body, part by part, for the sheet: each body part that holds something or is closed, in the order given, then what
+ * sits in no named part.
+ * @param {{id, name, implant, bodyPart, rejected}[]} parts
+ * @param {string[]} closed   Body parts where no more advanced cybernetics may be tried
+ * @param {string[]} order    Every body part there is
+ */
+export function bodyRows(parts, closed = [], order = []) {
+  const at = p => (p.implant === "implant") ? "brain" : placeOf(p.bodyPart, p.bodySide, order.filter(key => key.includes(":")).map(key => key.split(":")[0]));
+  const used = part => closed.includes(part) || parts.some(p => at(p) === part);
+  // (Of a pair, both sides are listed once either has something.)
+  const other = part => part.endsWith(":left") ? part.replace(":left", ":right") : part.endsWith(":right") ? part.replace(":right", ":left") : "";
+  const rows = order.filter(part => used(part) || (other(part) && used(other(part)))).map(part => ({ part, closed: closed.includes(part), parts: parts.filter(p => at(p) === part) }));
+  const loose = parts.filter(p => !order.includes(at(p)));
+  return loose.length ? [...rows, { part: "", closed: false, parts: loose }] : rows;
+}
+
 /** Whether the host's body rejects the part: the attack equals or beats its Fortitude Defense. */
 export function isRejected(total, fortitude) {
   return total >= fortitude;
@@ -68,6 +104,8 @@ export function isRejected(total, fortitude) {
 const ID = "saga-edition";
 const I = (key, data) => game.i18n.format(`SAGA.Implant.${key}`, data);
 const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
+/** A place in a body in words: "Left eye", "Skeleton". */
+const placeName = place => { const [part, side] = String(place).split(":"); return side ? I("sided", { side: I(`side.${side}`), part: I(`part.${part}`).toLowerCase() }) : I(`part.${part || "other"}`); };
 
 /**
  * A part is being added to a character: it is installed, with what that takes said and the rejection
@@ -91,26 +129,40 @@ export async function installPart(actor, item) {
   const featFor = (s.implant === "bioImplant") ? "biotechSurgery" : "cyberneticSurgery";
   const surgeons = [...new Set([actor, ...(canvas?.tokens?.controlled ?? []).map(t => t.actor), ...game.actors.filter(a => a.isOwner)])].filter(a => a?.system?.rules?.has?.(featFor)).slice(0, 3);
   const feat = s.implant === "bioImplant" ? "biotechSurgery" : "cyberneticSurgery";
+  // Where in the body a cybernetic part goes: said on the part, or chosen here. Where one was rejected, no advanced one is tried again.
+  const closed = actor.getFlag(ID, "closedParts") ?? [], parts = CONFIG.SAGA.bodyParts.filter(part => part !== "brain"), pairs = CONFIG.SAGA.bodyPairs ?? [];
+  const where = (s.implant === "cybernetic") ? `<div class="form-group"><label>${escape(I("bodyPart"))}</label><div class="form-fields"><select name="bodyPart"><option value="">${escape(I("part.none"))}</option>${parts.map(part => `<option value="${part}"${(part === s.bodyPart) ? " selected" : ""}>${escape(I(`part.${part}`))}</option>`).join("")}</select>
+    <select name="bodySide" data-tooltip="${escape(I("sideTip"))}"><option value="">${escape(I("side.none"))}</option>${["left", "right"].map(side => `<option value="${side}"${(side === s.bodySide) ? " selected" : ""}>${escape(I(`side.${side}`))}</option>`).join("")}</select></div></div>` : "";
+  const said = action => (event, button) => ({ how: action, part: button.form?.elements?.bodyPart?.value ?? s.bodyPart ?? "", side: button.form?.elements?.bodySide?.value ?? s.bodySide ?? "" });
   const lines = [
     I(`surgery.${feat}`, { dc: SURGERY.dc }),
     actor.system.rules?.has(feat) ? I("surgeonSelf") : "",
     s.surgeryCost ? I("surgeryCost", { cost: s.surgeryCost }) : "",
     old.length ? I("replaces", { name: old.map(o => o.name).join(", ") }) : "",
     bonus ? I("rejectionRisk", { bonus, fortitude: actor.system.defenses.fortitude.total }) : I("noRejection"),
+    closed.length ? I("closedNow", { parts: closed.map(placeName).join(", ") }) : "",
     again ? I("triedBefore", { bonus: SURGERY.retryBonus }) : ""
   ].filter(Boolean);
-  const choice = await foundry.applications.api.DialogV2.wait({
+  const picked = await foundry.applications.api.DialogV2.wait({
     window: { title: I("installTitle", { name: item.name }), icon: "fa-solid fa-microchip" }, classes: ["saga", "saga-roll-window"], position: { width: 440 },
-    content: `<div class="saga-roll-dialog">${lines.map(line => `<p class="hint">${escape(line)}</p>`).join("")}</div>`,
+    content: `<div class="saga-roll-dialog">${where}${lines.map(line => `<p class="hint">${escape(line)}</p>`).join("")}</div>`,
     buttons: [
-      ...surgeons.map((a, i) => ({ action: `by:${a.uuid}`, label: I("operatedBy", { name: a.name, bonus: (a.system.skills?.treatInjury?.total ?? 0) - ((a === actor) ? SURGERY.selfPenalty : 0) }), icon: "fa-solid fa-user-doctor", default: i === 0 })),
-      { action: "install", label: I(surgeons.length ? "installElsewhere" : (bonus ? "installRoll" : "install")), icon: "fa-solid fa-syringe", default: !surgeons.length },
-      ...((careful && bonus) ? [{ action: "careful", label: I("installBy", { name: careful.name, bonus: Math.floor(full / 2) }), icon: "fa-solid fa-user-doctor" }] : []),
-      { action: "had", label: I("alreadyHad"), icon: "fa-solid fa-check" }
+      ...surgeons.map((a, i) => ({ action: `by:${a.uuid}`, callback: said(`by:${a.uuid}`), label: I("operatedBy", { name: a.name, bonus: (a.system.skills?.treatInjury?.total ?? 0) - ((a === actor) ? SURGERY.selfPenalty : 0) }), icon: "fa-solid fa-user-doctor", default: i === 0 })),
+      { action: "install", callback: said("install"), label: I(surgeons.length ? "installElsewhere" : (bonus ? "installRoll" : "install")), icon: "fa-solid fa-syringe", default: !surgeons.length },
+      ...((careful && bonus) ? [{ action: "careful", callback: said("careful"), label: I("installBy", { name: careful.name, bonus: Math.floor(full / 2) }), icon: "fa-solid fa-user-doctor" }] : []),
+      { action: "had", callback: said("had"), label: I("alreadyHad"), icon: "fa-solid fa-check" }
     ],
     rejectClose: false
   });
-  if ( !choice ) return null;
+  if ( !picked ) return null;
+  const choice = picked.how, part = (s.implant === "cybernetic") ? picked.part : "", side = (part && pairs.includes(part)) ? picked.side : "", place = placeOf(part, side, pairs);
+  // An advanced cybernetic says where it goes: what a rejection closes is that body part.
+  if ( (choice !== "had") && (s.implant === "cybernetic") && (s.rejection > 0) && (!part || (pairs.includes(part) && !side)) ) { ui.notifications.warn(I(part ? "saySide" : "sayWhere", { name: item.name })); return null; }
+  // An advanced cybernetic where one was rejected before: no more are tried there. (A player is refused, the GM told.)
+  if ( (choice !== "had") && partClosed(s, place, closed) ) {
+    ui.notifications.warn(I("partClosed", { name: actor.name, part: placeName(place) }));
+    if ( !game.user.isGM ) return null;
+  }
   // The surgeon's Treat Injury check: failed, nothing is installed and it can be tried again.
   let how = choice;
   if ( choice.startsWith("by:") ) {
@@ -125,6 +177,15 @@ export async function installPart(actor, item) {
   }
   if ( old.length ) await actor.deleteEmbeddedDocuments("Item", old.map(o => o.id));
   const data = item.toObject();
+  if ( s.implant === "cybernetic" ) Object.assign(data.system, { bodyPart: part, bodySide: side });
+  // A plain prosthesis put where an advanced cybernetic was rejected: that one comes out, and the lasting harm it did is over.
+  const failed = ((s.implant === "cybernetic") && !s.rejection && part) ? have.filter(other => other.system.rejected && (other.system.implant === "cybernetic") && (placeOf(other.system.bodyPart, other.system.bodySide, pairs) === place)) : [];
+  if ( failed.length ) {
+    const left = (actor.system.persistentFrom ?? []).filter(why => !failed.some(other => other.name === why));
+    await actor.deleteEmbeddedDocuments("Item", failed.map(other => other.id));
+    await actor.update({ "system.persistentFrom": left, "system.conditionPersistent": left.length > 0 });
+    await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${escape(I("replacedFailed", { name: failed.map(other => other.name).join(", "), who: actor.name, part: placeName(place) }))}</p>` });
+  }
   let rejected = false;
   if ( ["install", "careful"].includes(how) && bonus ) {
     const roll = await new foundry.dice.Roll("1d20 + @bonus", { bonus: (how === "careful") ? Math.floor(full / 2) : bonus }).evaluate();
@@ -138,11 +199,27 @@ export async function installPart(actor, item) {
       // A rejected bio-implant is destroyed. A rejected cybernetic stays in the body and does nothing.
       if ( s.implant === "bioImplant" ) { await actor.setFlag(ID, "rejectedImplants", [...new Set([...(actor.getFlag(ID, "rejectedImplants") ?? []), item.name])]); return null; }
       data.system.rejected = true;
+      // No more advanced cybernetics are tried in that body part.
+      if ( place ) await actor.setFlag(ID, "closedParts", [...new Set([...closed, place])]);
     }
   }
   const [made] = await actor.createEmbeddedDocuments("Item", [data]);
   // A natural weapon it grows comes with it.
   if ( made && s.naturalWeapon && !data.system.rejected ) await actor.createEmbeddedDocuments("Item", [{ name: item.name, type: "weapon", img: item.img,
-    system: { natural: true, damage: s.naturalWeapon, damageType: "slashing", damageTypeAlt: "piercing", damageTypeMode: "or", carry: "held" }, flags: { [ID]: { fromImplant: made.id } } }]);
+    // (Slashing, piercing or bludgeoning: each a form of the weapon, switched on its row.)
+    system: { natural: true, damage: s.naturalWeapon, damageType: NATURAL_TYPES[0], carry: "held", form: game.i18n.localize(`SAGA.DamageType.${NATURAL_TYPES[0]}`),
+      forms: NATURAL_TYPES.map(type => ({ label: game.i18n.localize(`SAGA.DamageType.${type}`), damageType: type })) }, flags: { [ID]: { fromImplant: made.id } } }]);
   return made ?? null;
 }
+
+/** What is in a creature's body, part by part, for its sheet. Null: nothing is, and no part is closed. */
+export function bodyContext(actor) {
+  const have = (actor.itemTypes.equipment ?? []).filter(item => item.system.implant), closed = actor.getFlag(ID, "closedParts") ?? [];
+  if ( !have.length && !closed.length ) return null;
+  const rows = bodyRows(have.map(item => ({ id: item.id, name: item.name, implant: item.system.implant, bodyPart: item.system.bodyPart ?? "", bodySide: item.system.bodySide ?? "", rejected: !!item.system.rejected })), closed, bodyPlaces(CONFIG.SAGA.bodyParts, CONFIG.SAGA.bodyPairs ?? []));
+  return { gm: game.user.isGM, penalty: actor.system.implants?.forcePenalty ?? 0,
+    rows: rows.map(row => ({ ...row, label: placeName(row.part), parts: row.parts.map(p => ({ ...p, kind: game.i18n.localize(`SAGA.Implant.short.${p.implant}`) })) })) };
+}
+
+/** A body part is open to advanced cybernetics again (the GM's say). */
+export const reopenPart = (actor, part) => actor.setFlag(ID, "closedParts", (actor.getFlag(ID, "closedParts") ?? []).filter(x => x !== part));

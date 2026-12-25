@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Proton Torpedoes).</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +8 here, +3 printed</li></ul>"
+    "notes": "<p>Attack options: Fire-Link (Proton Torpedoes).</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +8 here, +3 printed</li></ul>",
+    "maker": "MandalMotors"
   },
   "prototypeToken": {
     "name": "The Virago",

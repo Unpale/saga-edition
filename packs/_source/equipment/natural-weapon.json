@@ -45,7 +45,10 @@
     "rules": [],
     "description": "<p>A bio-implant that grows a natural weapon. On an unarmed attack you may use it instead, dealing 1d6 slashing, piercing or bludgeoning damage in place of your unarmed damage. You always count as armed with it.</p>",
     "stackable": false,
-    "naturalWeapon": "1d6"
+    "naturalWeapon": "1d6",
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

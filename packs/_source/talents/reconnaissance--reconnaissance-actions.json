@@ -56,7 +56,10 @@
         "addTo": "",
         "text": "Attacked by {source}.",
         "modifiers": [],
-        "action": "free"
+        "action": "",
+        "alongside": true,
+        "alongsideOf": "Forward Scouting",
+        "landsOn": "enemy"
       },
       {
         "label": "Group Sniping",

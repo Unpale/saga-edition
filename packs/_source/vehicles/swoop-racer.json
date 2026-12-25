@@ -58,7 +58,8 @@
     "notes": "<p>Special actions: Battlefield Effects.</p>",
     "kinds": [
       "speederBike"
-    ]
+    ],
+    "maker": "Lhosan Industries"
   },
   "prototypeToken": {
     "name": "Swoop Racer",

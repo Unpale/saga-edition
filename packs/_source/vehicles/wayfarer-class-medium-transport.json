@@ -98,7 +98,8 @@
       }
     ],
     "notes": "",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Kuat Systems Engineering"
   },
   "prototypeToken": {
     "name": "Wayfarer-Class Medium Transport",

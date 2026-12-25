@@ -84,7 +84,8 @@
       }
     ],
     "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Initiative: -1 here, +5 printed</li></ul>",
-    "escapePods": 3
+    "escapePods": 3,
+    "maker": "Cygnus Spaceworks"
   },
   "prototypeToken": {
     "name": "Theta-Class Shuttle",

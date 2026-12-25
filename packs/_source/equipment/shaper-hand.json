@@ -45,7 +45,10 @@
     "effects": [],
     "rules": [],
     "description": "<p>A living hand with shaping tools grown into it, taken in place of one of the shaper's own. It serves in place of a biotech tool kit.</p>",
-    "stackable": false
+    "stackable": false,
+    "tags": [
+      "biotech"
+    ]
   },
   "effects": [],
   "folder": null,

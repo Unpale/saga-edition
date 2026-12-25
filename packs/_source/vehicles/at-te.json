@@ -103,7 +103,8 @@
         "mode": "climb",
         "squares": 2
       }
-    ]
+    ],
+    "maker": "Rothana Heavy Engineering"
   },
   "prototypeToken": {
     "name": "AT-TE",

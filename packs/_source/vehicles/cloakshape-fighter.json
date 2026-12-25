@@ -56,7 +56,8 @@
       }
     ],
     "notes": "<p>Attack options: Optional Fire-Link (Medium Concussion Missiles).</p>",
-    "emplacement": 2
+    "emplacement": 2,
+    "maker": "Kuat Systems Engineering"
   },
   "prototypeToken": {
     "name": "CloakShape Fighter",

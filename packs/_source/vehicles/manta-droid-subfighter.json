@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Fire-Link (Torpedo Launchers).</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Attack options: Fire-Link (Torpedo Launchers).</p><p>Special actions: Battlefield Effects.</p>",
+    "maker": "Haor Chall"
   },
   "prototypeToken": {
     "name": "Manta Droid Subfighter",

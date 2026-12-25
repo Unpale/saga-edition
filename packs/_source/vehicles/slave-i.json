@@ -56,7 +56,8 @@
       }
     ],
     "notes": "<p>Could not read: Damage of Tracking Proton Torpedoes: Special (See Above).</p><p>Not given in the statistics: crew quality (left at the default).</p><p>Concussion Mines: range not given.</p><p>Crew: 1 (Boba Fett).</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 15 here, 17 printed</li><li>Flat-footed: 13 here, 15 printed</li><li>Initiative: -3 here, +8 printed</li><li>Grapple: +38 here, +52 printed</li><li>Blaster Cannons: +4 here, +18 printed</li><li>Concussion Mines: +4 here, +18 printed</li><li>Medium Concussion Missiles: +4 here, +18 printed</li><li>Ion Cannons: +4 here, +18 printed</li><li>Tracking Proton Torpedoes: +4 here, +18 printed</li><li>Tractor Beam: +4 here, +18 printed</li></ul>",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Kuat Drive Yards"
   },
   "prototypeToken": {
     "name": "Slave I",

@@ -70,7 +70,8 @@
       }
     ],
     "notes": "",
-    "escapePods": 1
+    "escapePods": 1,
+    "maker": "Sydon Vehicle Works"
   },
   "prototypeToken": {
     "name": "MRX-BR Pacifier",

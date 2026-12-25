@@ -39,19 +39,11 @@
     "effects": [
       {
         "label": "",
-        "applies": "target",
+        "applies": "self",
         "duration": "manual",
-        "steps": -1,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Persistent condition (DC 15 Treat Injury or 8 hours rest); loses its standard action next turn.",
-        "modifiers": [],
         "action": "standard",
-        "losesAction": "standard",
-        "persistent": true
+        "grants": "use",
+        "grantUse": "use-the-force-progenitors-call"
       }
     ],
     "grantedSkills": [],

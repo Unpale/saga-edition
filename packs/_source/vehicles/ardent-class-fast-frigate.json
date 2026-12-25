@@ -175,7 +175,8 @@
       }
     ],
     "notes": "<p>Attack options: Focused Fire (1 Square).</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +55 here, +66 printed</li><li>Medium Laser Cannon, Point-Defense, Battery: +15 here with all 5 guns firing, +11 printed</li><li>Tractor Beam, Battery: +15 here with all 5 guns firing, +9 printed</li></ul>",
-    "escapePods": 200
+    "escapePods": 200,
+    "maker": "Kuat Drive Yards"
   },
   "prototypeToken": {
     "name": "Ardent-Class Fast Frigate",

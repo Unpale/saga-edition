@@ -71,7 +71,8 @@
     ],
     "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 26 here, 27 printed</li><li>Damage threshold: 76 here, 77 printed</li><li>Grapple: +36 here, +37 printed</li></ul>",
     "escapePods": 2,
-    "emplacement": 10
+    "emplacement": 10,
+    "maker": "Corellian Engineering Corporation"
   },
   "prototypeToken": {
     "name": "Corellian YT-2400 Transport",

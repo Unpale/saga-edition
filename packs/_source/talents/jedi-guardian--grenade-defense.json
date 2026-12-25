@@ -40,24 +40,9 @@
       {
         "label": "",
         "applies": "self",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "skill.useTheForce",
-            "value": -5,
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": ""
+        "duration": "manual",
+        "grants": "use",
+        "grantUse": "use-the-force-grenade-defense"
       }
     ],
     "grantedSkills": [],

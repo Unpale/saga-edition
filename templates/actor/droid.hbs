@@ -10,6 +10,10 @@
   <div class="suite-bar">
     <label class="inline">{{localize "SAGA.Droid.degree"}}
       <select name="system.droid.degree">{{selectOptions degrees selected=system.droid.degree localize=true}}</select></label>
+    <label class="inline">{{localize "SAGA.Vehicle.maker"}} <input type="text" name="system.droid.maker" value="{{system.droid.maker}}"></label>
+    <span class="hint">{{localize "SAGA.Vehicle.builtBy"}}: {{#if system.droid.builtByName}}{{system.droid.builtByName}}{{else}}–{{/if}}</span>
+    {{#if isGM}}<button type="button" class="icon" data-action="pickDroidBuilder" data-tooltip="{{localize 'SAGA.Vehicle.pickBuilder'}}"><i class="fa-solid fa-magnifying-glass" inert></i></button>{{/if}}
+    {{#if actor.flags.saga-edition.traitSpare}}<span class="hint">{{localize "SAGA.Vehicle.spareTrait"}}: {{localize (concat "SAGA.Yard.trait." actor.flags.saga-edition.traitSpare)}}</span>{{/if}}
     <span class="hint">{{localize "SAGA.Droid.costFactor"}} ×{{droid.costFactor}}</span>
     <span class="hint" {{#if droid.cost.uncounted}}data-tooltip="{{localize 'SAGA.Droid.costUncounted'}}: {{droid.cost.uncounted}}"{{/if}}>{{localize "SAGA.Droid.systemsCost"}}: {{droid.cost.total}}{{#if droid.cost.uncounted}} +{{/if}}</span>
     {{#if droid.custom}}{{#if droid.abilities}}<span class="hint">{{localize "SAGA.Droid.fromDegree"}}: {{droid.abilities}}</span>{{/if}}{{else}}<span class="hint">{{localize "SAGA.Droid.fromChassis"}}</span>{{/if}}
@@ -20,7 +24,9 @@
       <button type="button" class="add" data-action="toggleShutDown" data-tooltip="{{localize 'SAGA.Droid.shutDownTip'}}"><i class="fa-solid fa-power-off" inert></i> {{localize (ifThen droid.shutDown "SAGA.Droid.startUp" "SAGA.Droid.shutDown")}}</button>
     </span>
   </div>
-  <p class="hint droid-traits">{{droid.running.text}} <button type="button" class="add" data-action="maintainDroid"><i class="fa-solid fa-dice-d20" inert></i> {{localize "SAGA.Skill.endurance"}}</button></p>
+  <p class="hint droid-traits">{{droid.running.text}}{{#if droid.running.counted}} <strong>{{droid.running.since}}</strong>{{/if}} <button type="button" class="add" data-action="maintainDroid"><i class="fa-solid fa-dice-d20" inert></i> {{localize "SAGA.Skill.endurance"}}</button>
+    {{#if droid.running.gm}}<button type="button" class="add" data-action="countRunning" data-tooltip="{{localize 'SAGA.Droid.countTip'}}"><i class="fa-solid fa-clock" inert></i> {{localize (ifThen droid.running.counted "SAGA.Droid.countOff" "SAGA.Droid.countOn")}}</button>{{/if}}</p>
+  {{#if droid.running.overdue}}<p class="hint droid-traits warn"><i class="fa-solid fa-triangle-exclamation" inert></i> {{droid.running.overdue}}</p>{{/if}}
   <p class="hint droid-traits">{{localize (ifThen droid.heuristic "SAGA.Droid.heuristic" "SAGA.Droid.notHeuristic")}} {{localize (ifThen droid.inhibited "SAGA.Droid.inhibited" "SAGA.Droid.notInhibited")}} {{localize "SAGA.Droid.nonliving"}}</p>
   {{/if}}
   {{#each droidSystems}}

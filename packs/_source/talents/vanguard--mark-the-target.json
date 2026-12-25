@@ -42,7 +42,7 @@
         "label": "The ally you name",
         "applies": "target",
         "duration": "round",
-        "action": "free",
+        "action": "",
         "endsOn": "attack",
         "modifiers": [
           {
@@ -54,15 +54,12 @@
             "markOf": "source"
           }
         ],
-        "trigger": "damage",
-        "triggerWhen": [
-          "ranged"
-        ],
-        "triggerUnless": [
-          "area"
-        ],
-        "asks": true,
-        "landsOn": "ally"
+        "trigger": "",
+        "triggerWhen": [],
+        "triggerUnless": [],
+        "asks": false,
+        "landsOn": "ally",
+        "alongside": true
       }
     ],
     "grantedSkills": [],

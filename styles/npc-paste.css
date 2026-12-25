@@ -1,0 +1,35 @@
+/* NPC from a Statistics Block (module/npc-paste-window.mjs). The shared parts come from "Every other window of the system" in saga.css. */
+.saga-npc-paste .window-content { padding: 10px 12px; overflow: hidden; }
+.saga-npc-paste .paste, .saga-npc-paste .review { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; }
+.saga-npc-paste .review { overflow-y: auto; padding-right: 4px; }
+.saga-npc-paste .lead { margin: 0; color: var(--saga-dim); }
+.saga-npc-paste textarea { flex: 1; min-height: 320px; resize: none; background: var(--saga-well); color: var(--saga-text); border: 1px solid var(--saga-edge); border-radius: 4px; padding: 8px; font-family: var(--font-mono, monospace); font-size: 12px; line-height: 1.45; }
+.saga-npc-paste header label { display: flex; align-items: center; gap: 8px; }
+.saga-npc-paste header label span { color: var(--saga-dim); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.saga-npc-paste header input { flex: 1; height: 32px; font-size: 16px; }
+.saga-npc-paste .what { margin: 4px 0 0; color: var(--saga-dim); }
+.saga-npc-paste .warn { margin: 0; padding: 6px 8px; border: 1px solid var(--saga-alert); border-radius: 4px; color: var(--saga-alert); }
+.saga-npc-paste section { border-top: 1px solid var(--saga-line); padding-top: 8px; }
+.saga-npc-paste .count { color: var(--saga-dim); font-weight: normal; }
+.saga-npc-paste ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.saga-npc-paste .lines li, .saga-npc-paste .matches li { display: grid; grid-template-columns: 130px 1fr; gap: 8px; align-items: baseline; padding: 2px 6px; background: var(--saga-panel); border-radius: 3px; font-size: 12px; }
+.saga-npc-paste .matches li { grid-template-columns: 110px 1fr 14px 1fr 26px 26px; align-items: center; }
+.saga-npc-paste .k { color: var(--saga-dim); }
+.saga-npc-paste .matches .fa-arrow-right { color: var(--saga-dim); font-size: 10px; }
+.saga-npc-paste .matches .n { font-weight: 600; }
+.saga-npc-paste li.lost, .saga-npc-paste .lines.lost li { border-left: 3px solid var(--saga-alert); }
+.saga-npc-paste li.lost .n { color: var(--saga-alert); font-weight: normal; }
+.saga-npc-paste .lines.lost li { grid-template-columns: 1fr; }
+.saga-npc-paste button.icon { width: 26px; height: 24px; padding: 0; line-height: 1; }
+.saga-npc-paste .notes li { padding: 2px 6px; font-size: 12px; color: var(--saga-dim); }
+.saga-npc-paste table.numbers { width: 100%; border-collapse: collapse; margin: 0; font-size: 12px; }
+.saga-npc-paste table.numbers th, .saga-npc-paste table.numbers td { padding: 3px 6px; text-align: left; border-bottom: 1px solid var(--saga-line); }
+.saga-npc-paste table.numbers thead th { color: var(--saga-dim); font-weight: normal; text-transform: uppercase; letter-spacing: 0.05em; font-size: 11px; }
+.saga-npc-paste table.numbers td:nth-child(2), .saga-npc-paste table.numbers td:nth-child(3) { font-variant-numeric: tabular-nums; width: 90px; }
+.saga-npc-paste table.numbers select { height: 24px; width: 100%; }
+.saga-npc-paste .hint { margin: 6px 0 0; color: var(--saga-dim); font-size: 12px; }
+.saga-npc-paste footer { display: flex; gap: 8px; justify-content: flex-end; flex: none; }
+.saga-npc-paste footer button { width: auto; padding: 0 14px; height: 32px; }
+.saga-npc-paste .review footer { position: sticky; bottom: 0; background: var(--saga-hull); padding: 8px 0 2px; border-top: 1px solid var(--saga-line); }
+.saga-npc-paste table.numbers td:nth-child(3) { color: var(--saga-cyan); }
+.saga-npc-paste h4 .count { margin-left: 6px; }

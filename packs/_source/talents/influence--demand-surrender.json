@@ -44,23 +44,10 @@
     "effects": [
       {
         "label": "",
-        "applies": "target",
-        "duration": "encounter",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "Surrendered to {source}: drops its weapons and takes no hostile action. Ends if {source}'s side attacks it.",
-        "modifiers": [],
-        "action": "",
-        "strikeKinds": [
-          "mindAffecting"
-        ],
-        "endsWhenHurt": true,
-        "noAttackOn": "side",
-        "endsWhenTried": "side"
+        "applies": "self",
+        "duration": "manual",
+        "grants": "use",
+        "grantUse": "persuasion-demand-surrender"
       }
     ],
     "maxUses": 1,

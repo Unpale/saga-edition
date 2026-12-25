@@ -38,7 +38,8 @@
     "effects": [],
     "rules": [],
     "description": "<p>A comlink implanted at the host's ears and throat. The host hears transmissions directly and can send by barely vocalising, so can use the comlink without making any sound others can hear.</p>",
-    "stackable": false
+    "stackable": false,
+    "bodyPart": "voice"
   },
   "effects": [],
   "folder": null,

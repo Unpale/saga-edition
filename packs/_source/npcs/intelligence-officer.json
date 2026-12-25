@@ -943,23 +943,10 @@
         "effects": [
           {
             "label": "",
-            "applies": "target",
-            "duration": "encounter",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Surrendered to {source}: drops its weapons and takes no hostile action. Ends if {source}'s side attacks it.",
-            "modifiers": [],
-            "action": "",
-            "strikeKinds": [
-              "mindAffecting"
-            ],
-            "endsWhenHurt": true,
-            "noAttackOn": "side",
-            "endsWhenTried": "side"
+            "applies": "self",
+            "duration": "manual",
+            "grants": "use",
+            "grantUse": "persuasion-demand-surrender"
           }
         ],
         "maxUses": 1,
@@ -1024,24 +1011,11 @@
         "effects": [
           {
             "label": "",
-            "applies": "target",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "Can take only a single swift action on its next turn.",
-            "modifiers": [],
+            "applies": "self",
+            "duration": "manual",
             "action": "standard",
-            "blocksActions": [
-              "standard",
-              "move"
-            ],
-            "strikeKinds": [
-              "mindAffecting"
-            ]
+            "grants": "use",
+            "grantUse": "persuasion-fluster"
           }
         ],
         "grantedSkills": [],

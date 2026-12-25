@@ -91,7 +91,8 @@
       }
     ],
     "notes": "",
-    "escapePods": 2
+    "escapePods": 2,
+    "maker": "Neo-Crusader War Forge"
   },
   "prototypeToken": {
     "name": "Teroch-Type Gunship",

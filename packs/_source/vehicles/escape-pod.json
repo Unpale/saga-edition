@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 20 here, 25 printed</li><li>Damage threshold: 30 here, 35 printed</li><li>Grapple: +15 here, +20 printed</li></ul>"
+    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 20 here, 25 printed</li><li>Damage threshold: 30 here, 35 printed</li><li>Grapple: +15 here, +20 printed</li></ul>",
+    "maker": "Corellian Engineering Corporation"
   },
   "prototypeToken": {
     "name": "Escape Pod",
