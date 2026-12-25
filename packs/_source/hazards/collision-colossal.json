@@ -34,7 +34,8 @@
         "dc": 15,
         "requires": "",
         "text": "As a reaction, halves the damage to everything involved; at starship scale there is no collision at all. Not during all-out movement.",
-        "ends": false
+        "ends": false,
+        "cuts": "collision"
       }
     ],
     "special": "",

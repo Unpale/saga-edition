@@ -9,6 +9,7 @@ import { relay, onRelay } from "./relay.mjs";
 import { ATTACK_DEEDS, doAttackDeed } from "./attacks.mjs";
 import { evalFormula, formulaData, readyDice } from "./formula.mjs";
 import { rollModifiers } from "./modifiers.mjs";
+import { standing } from "./verdict.mjs";
 import { bareDamage } from "./unarmed.mjs";
 import { tokensNear, spaceOf } from "./cover.mjs";
 import { areaOutcome, inArea } from "./area.mjs";
@@ -274,6 +275,10 @@ export function registerDeeds() {
     return m.update(change);
   });
   onRelay("shareAttack", async ({ message, rows, line }) => { const m = game.messages.get(message), r = m?.flags?.[ID]?.roll; if ( r ) await m.update({ [`flags.${ID}.roll.area`]: rows, [`flags.${ID}.roll.history`]: [...(r.history ?? []), { tag: "", line }] }); });
+  // Creatures of an area who have been given their share from its card: kept on the card, so that Apply to all leaves them out.
+  onRelay("shareTaken", async ({ message, tokens }, user) => { const m = game.messages.get(message), had = m?.flags?.[ID]?.damage?.taken ?? [];
+    const now = (tokens ?? []).filter(key => { const [scene, token] = String(key).split("."); return game.scenes.get(scene)?.tokens.get(token)?.actor?.testUserPermission(user, "OWNER"); });
+    if ( m?.flags?.[ID]?.damage && now.length ) await m.update({ [`flags.${ID}.damage.taken`]: [...new Set([...had, ...now])] }); });
   onRelay("loseItem", async ({ item }) => (await fromUuid(item))?.delete());
   onRelay("dropItem", async ({ item }) => (await fromUuid(item))?.update({ "system.carry": "dropped" }));
   // A disarm attempt that hit: its card offers to knock the weapon away.
@@ -281,7 +286,7 @@ export function registerDeeds() {
     // (Rolled out of this viewer's sight, a blind roll: nothing is added that would tell of it.)
     if ( message.isContentVisible === false ) return;
     const r = message.flags?.[ID]?.roll;
-    if ( !r?.when?.includes("disarm") || (r.verdict?.kind !== "attack") || !(r.total >= r.verdict.defense) || !r.verdict.target ) return;
+    if ( !r?.when?.includes("disarm") || (r.verdict?.kind !== "attack") || !standing(r).good || !r.verdict.target ) return;
     const them = fromUuidSync(r.verdict.target), held = (them?.itemTypes?.weapon ?? []).filter(w => (w.system.carry === "held") && !w.system.natural);
     if ( !held.length || html.querySelector("[data-saga-disarm]") ) return;
     const box = document.createElement("div"); box.className = "saga-effect-card";

@@ -214,7 +214,7 @@ export function wakeOnHealing(system, changes) {
 }
 
 /** A creature just killed spends a Force Point to live: unconscious at 0 hit points instead. */
-async function avoidDeath(actor) {
+export async function avoidDeath(actor) {
   if ( !actor?.isOwner ) return ui.notifications.warn("SAGA.Roll.notYours", { localize: true });
   if ( !actor.statuses.has("dead") ) return;
   // A follower has no Force Points: its leader spends one for it.

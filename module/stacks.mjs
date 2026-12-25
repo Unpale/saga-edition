@@ -5,8 +5,9 @@
  * Adding one more of something already carried raises the count of the line that is there.
  */
 
-import { sameLicence } from "./loot-rules.mjs";
+import { sameLicence, takenData, withParts, divide, joins, countOf, licenceTaken } from "./loot-rules.mjs";
 import { registerLicences } from "./licence.mjs";
+import { today } from "./history.mjs";
 
 /** What can be a stack: equipment, and weapons that are thrown. */
 export const STACKING = ["equipment", "weapon"];
@@ -82,6 +83,76 @@ export function stepCount(count, by) {
 export function changesUseOnly(changes, count, joined = false) {
   if ( ("name" in changes) || ("img" in changes) || ("type" in changes) ) return true;
   return Object.entries(changes.system ?? {}).some(([key, value]) => (key === "quantity") ? (!joined && (value > count)) : !["carry", "container"].includes(key));
+}
+
+/** Whether a container is a thing itself or lies, at whatever depth, in it: the thing cannot go in there. */
+export function liesIn(id, box, items) {
+  const seen = new Set();
+  for ( let at = box; at && !seen.has(at); ) {
+    if ( at === id ) return true;
+    seen.add(at);
+    const s = [...items].find(i => i.id === at)?.system;
+    at = (s?.carry === "stowed") ? s.container : "";
+  }
+  return false;
+}
+
+/* -------------------------------------------- */
+/*  From hand to hand                           */
+/* -------------------------------------------- */
+
+/** What a thing is a part of and does not come away from by being handed over: a body, or what it is fitted to. Null: it is a thing by itself. */
+export function partOf(item) {
+  const s = item.system, f = item.flags?.["saga-edition"] ?? {}, on = id => id ? (item.parent?.items.get(id) ?? null) : null;
+  if ( s.implant || s.natural || s.mounted || f.builtIn ) return item.parent;
+  return on(s.fittedTo) ?? on(f.givenBy);
+}
+
+/** How many of a stack are handed over. Null: called off. */
+async function askHowMany(item) {
+  const n = countOf(item), esc = text => foundry.utils.escapeHTML(String(text));
+  if ( !(n > 1) ) return n;
+  const picked = await foundry.applications.api.DialogV2.prompt({ window: { title: item.name, icon: "fa-solid fa-hand-holding" }, classes: ["saga", "saga-roll-window"], position: { width: 320 }, rejectClose: false,
+    content: `<div class="saga-roll-dialog"><div class="form-group"><label>${esc(game.i18n.localize("SAGA.Cargo.howMany"))}</label><div class="form-fields"><input type="number" name="n" value="${n}" min="1" max="${n}" step="1" autofocus></div></div></div>`,
+    ok: { label: "SAGA.Stack.handOver", icon: "fa-solid fa-hand-holding", callback: (event, button) => Math.clamp(Math.floor(Number(button.form.elements.n.value) || 0), 1, n) } });
+  return picked || null;
+}
+
+/**
+ * A thing goes from one character to another: it leaves the giver, with all that is fitted to it and lies in it, and the taker
+ * carries it. Of a stack, as many as are said. What is part of a body or of another thing is refused to a player.
+ * @returns {Promise<Item|null>}  what the taker has now
+ */
+export async function handOver(item, to) {
+  const from = item.parent, L = (key, data) => game.i18n.format(`SAGA.Stack.${key}`, data);
+  if ( !from.isOwner ) { ui.notifications.warn(game.i18n.format("SAGA.Cargo.notYours", { name: item.name })); return null; }
+  const whole = partOf(item);
+  if ( whole ) {
+    ui.notifications.warn(L("partOf", { name: item.name, of: whole.name }));
+    if ( !game.user.isGM ) return null;
+    // (An implant is put in the other body, as any is; a part that only makes sense on its own body is copied.)
+    if ( item.system.implant ) {
+      const made = await (await import("./implants.mjs")).installPart(to, item);
+      if ( made && from.items.has(item.id) ) await item.delete();
+      return made;
+    }
+    if ( whole === from ) { const data = item.toObject(); delete data._id; return (await to.createEmbeddedDocuments("Item", [data]))[0] ?? null; }
+  }
+  if ( !(countOf(item) > 0) ) { ui.notifications.warn(L("noneToGive", { name: item.name })); return null; }
+  const want = await askHowMany(item);
+  if ( !want || !from.items.has(item.id) ) return null;
+  // (Some may have been used while the question stood open.)
+  const { take, left } = divide(countOf(item), want), party = left ? [item] : withParts(item, from.items), ids = new Map(party.map(i => [i.id, foundry.utils.randomID()]));
+  if ( !take ) return null;
+  const line = { on: today(), who: to.name, text: game.i18n.format("SAGA.History.passed", { name: to.name }) }, counted = item.system.stackable || (item.type === "equipment");
+  const data = party.map(i => takenData(i.toObject(), { id: ids.get(i.id), fittedTo: (i === item) ? "" : (ids.get(i.system.fittedTo) ?? ""), container: (i === item) ? "" : (ids.get(i.system.container) ?? ""),
+    n: ((i === item) && counted) ? take : null, licence: licenceTaken(i), owner: from.uuid, line }));
+  const pile = (data.length === 1) ? to.items.find(i => joins(i, data[0])) : null;
+  if ( pile ) await pile.update({ "system.quantity": (pile.system.quantity ?? 0) + take }, { sagaStack: true });
+  else if ( (await to.createEmbeddedDocuments("Item", data, { keepId: true, sagaNoStack: true, sagaLicence: true })).length < data.length ) return null;
+  if ( left ) await item.update({ "system.quantity": left });
+  else await from.deleteEmbeddedDocuments("Item", party.map(i => i.id).filter(id => from.items.has(id)), { sagaUndone: true });
+  return pile ?? to.items.get(data[0]._id) ?? null;
 }
 
 export function registerStacks() {

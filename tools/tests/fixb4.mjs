@@ -1,0 +1,56 @@
+// Which fight and which token a craft's turn is settled by, whatever the GM looks at; cuts, eased gravity, effects that end once their giver acts: node tools/tests/fixb4.mjs "<system folder>"
+import { pathToFileURL } from "node:url";
+import { readFileSync } from "node:fs";
+globalThis.Hooks ??= { on() {}, once() {} };
+const things = {};
+globalThis.fromUuidSync = u => things[u] ?? null;
+globalThis.foundry = { utils: { escapeHTML: s => s, deepClone: o => structuredClone(o) }, applications: { api: { ApplicationV2: class {}, HandlebarsApplicationMixin: c => c } }, documents: {} };
+globalThis.game = { combats: [], combat: null };
+globalThis.canvas = { scene: null };
+const sys = process.argv[2], load = f => import(pathToFileURL(`${sys}/module/${f}.mjs`));
+const F = await load("fleet"), M = await load("missiles"), H = await load("hazards"), E = await load("effects"), { SAGA } = await load("config");
+let pass = 0, fail = 0;
+const eq = (n, a, b) => { if ( JSON.stringify(a) === JSON.stringify(b) ) pass++; else { fail++; console.log("FAIL", n, JSON.stringify(a), "want", JSON.stringify(b)); } };
+
+const scene = id => ({ id, tokens: [] }), here = scene("here"), away = scene("away");
+const actor = (id, more = {}) => things[id] = { id, uuid: id, type: "character", system: {}, flags: {}, ...more };
+const token = (id, s, a) => { const t = { id, parent: s, actorId: a.id, actor: a }; s.tokens.push(t); return t; };
+const pilot = actor("pilot"), gunner = actor("gunner", { flags: { "saga-edition": { vehicle: "ship" } } }), foe = actor("foe");
+const ship = actor("ship", { type: "vehicle", system: { stations: [{ role: "pilot", actor: "pilot" }] }, getDependentTokens: () => [...here.tokens, ...away.tokens].filter(t => t.actor.id === "ship") });
+const fought = token("shipAway", away, ship), seen = token("shipHere", here, ship), them = token("foeAway", away, foe);
+const fight = (id, s, list) => { const c = { id, started: true, scene: s, combatants: [] }; c.combatants = list.map(([a, t]) => ({ actor: a, token: t, tokenId: t?.id, parent: c })); return c; };
+canvas.scene = here;
+eq("in no fight: the one in view", F.craftToken(ship)?.id, "shipHere");
+canvas.scene = scene("empty");
+eq("in no fight and not in view: any it has", ["shipHere", "shipAway"].includes(F.craftToken(ship)?.id), true);
+canvas.scene = here;
+const other = fight("other", here, [[foe, null]]), real = fight("real", away, [[ship, fought], [foe, them]]);
+game.combat = other; game.combats = [other, real];
+eq("its fight's token, not the one in view", F.craftToken(ship)?.id, "shipAway");
+eq("its turn, in its own fight", F.turnTaker(ship)?.parent.id, "real");
+eq("the shot's fight", M.fightOfShot({ vehicle: "ship", gunner: "gunner", targets: [] })?.id, "real");
+real.combatants = fight("real", away, [[pilot, null], [foe, them]]).combatants.map(c => ({ ...c, parent: real }));
+eq("the pilot has the turn: the craft's token of that scene", [F.craftToken(ship)?.id, F.turnTaker(ship)?.actor.id], ["shipAway", "pilot"]);
+real.combatants = [{ actor: gunner, token: null, parent: real }];
+eq("only a gunner in the order: the fight and the token, but no turn of the craft's", [M.fightOfShot({ vehicle: "ship", gunner: "gunner" })?.id, F.craftToken(ship)?.id, F.turnTaker(ship)], ["real", "shipAway", null]);
+real.combatants = [{ actor: foe, token: them, tokenId: "foeAway", parent: real }]; game.combats = [other, real]; other.combatants = [];
+eq("else the fight its target is in", M.fightOfShot({ vehicle: "ship", gunner: "", targets: [{ scene: "away", token: "foeAway" }] })?.id, "real");
+eq("and never an unrelated one", M.fightOfShot({ vehicle: "ship", gunner: "", targets: [{ scene: "third", token: "x" }] }), null);
+game.combat = null; game.combats = [];
+eq("no fight at all", M.fightOfShot({ vehicle: "ship", gunner: "gunner" }), null);
+
+eq("what a check leaves of a hazard's damage", [H.cutShare("half", "starship"), H.cutShare("collision", "starship"), H.cutShare("collision", "character"), H.cutShare("", "starship")], [0.5, 0, 0.5, 1]);
+eq("what opens somebody to its giver stays on them", [E.lingers({ flatFooted: true, duration: "manual" }), E.lingers({ duration: "manual" })], [true, false]);
+const given = (id, gaveIn, by = "a", endsWhen = ["giverActs"]) => ({ id, flags: { "saga-edition": { endsWhen, gaveIn, fromActor: by } } }), on = [given(1, "f.1"), given(2, "f.2"), given(3, "f.1", "b"), given(4, "f.1", "a", ["moves"])];
+eq("over once its giver acted in a later turn", [E.overOnceActed(on, "a", { acted: true, turn: "f.2" }).map(e => e.id), E.overOnceActed(on, "a", { acted: false, turn: "f.2" }).length], [[1], 0]);
+
+const pen = (key, ...rules) => SAGA.gravityPenalties(key, new Set(rules)).map(m => `${m.target} ${m.value}`);
+eq("zero gravity, and eased", [pen("zero"), pen("zero", "steadyInZeroGravity"), pen("zero", "steadyInGravity").length], [["attack.all -5", "skill.all -5"], ["attack.all -2", "skill.all -2"], 2]);
+eq("low and high gravity, and eased", [pen("low"), pen("high"), pen("low", "steadyInGravity"), pen("high", "steadyInGravity")], [["attack.all -2"], ["attack.all -2"], [], []]);
+eq("one used to it has none at all, check or no check", [pen("zero", "gravityAdapted", "steadyInZeroGravity"), pen("zero", "zeroGravityNative"), pen("normal")], [[], [], []]);
+const src = f => JSON.parse(readFileSync(`${sys}/packs/_source/${f}.json`, "utf8")).system;
+eq("the uses say so", [src("skill-uses/acrobatics-zero-gravity-environments").successRules, src("skill-uses/acrobatics-low-or-high-gravity-environments").successRules, src("skill-uses/deception-feign-haywire").effects[0].endsWhen], [["steadyInZeroGravity"], ["steadyInGravity"], ["giverActs"]]);
+eq("the hazards say so", [src("hazards/enclosed-terrain").skills[0].cuts, src("hazards/orbital-defense-mines").skills.find(s => s.skill === "pilot").cuts, src("hazards/collision-huge").skills[0].cuts], ["half", "half", "collision"]);
+eq("every rule named is one", ["steadyInGravity", "steadyInZeroGravity"].every(r => SAGA.rules.includes(r)), true);
+console.log(pass, "pass", fail, "fail");
+process.exit(fail ? 1 : 0);

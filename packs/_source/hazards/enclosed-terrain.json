@@ -34,7 +34,8 @@
         "dc": 15,
         "requires": "",
         "text": "As a reaction, halves the damage, at starship scale too.",
-        "ends": false
+        "ends": false,
+        "cuts": "half"
       }
     ],
     "special": "",

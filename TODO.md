@@ -27,8 +27,6 @@ Things decided on but not built yet.
 
 ## NPCs and creatures
 
-- **Combat gloves on a ready-made NPC.** Their damage is rolled as the unarmed strike's, so a weapon's damage Misc cannot hold
-  it: the Anjiliac Thug's is 1 short of its block (1d4+7 for 1d4+8). The other 16 with gloves come out as printed.
 - **A weapon that deals no damage, rerolled.** What follows a hit with it (the Prehensile Tongue's grab, the Sarlacc's
   tentacle) is set off by the attack as first rolled: a reroll that turns a miss into a hit does not set it off, and the
   card still offers a damage roll for it.

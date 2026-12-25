@@ -15,7 +15,7 @@ import { bareDamage } from "./unarmed.mjs";
 import { SAGA } from "./config.mjs";
 import { unfamiliarLine } from "./biotech.mjs";
 import { withThings, weaponFacts } from "./usedwith.mjs";
-import { barredBy, classKeys, rollModifiers, rollOptions, critThreshold, critMargin, collectModifiers, forceDiceFor, actionFor, forceInsteadOf, deflectionLost } from "./modifiers.mjs";
+import { barredBy, classKeys, rollModifiers, rollOptions, critThreshold, critMargin, collectModifiers, forceDiceFor, actionFor, forceInsteadOf, deflectionLost, circumstancesHold } from "./modifiers.mjs";
 import { relay } from "./relay.mjs";
 import { mergePaid } from "./mindfields.mjs";
 import { useEffect, tradesFor, setTrade, isSpent as optionSpent, markUsed, applyRuleEffect, flatFootedTo, endSpentEffects, bearsOn, applyGains } from "./effects.mjs";
@@ -111,6 +111,7 @@ export function coverMade(c, them) {
 
 /** Attack and damage numbers for one weapon, with weapon-group talents added and reminders gathered. */
 export function weaponNumbers(actor, item, context, { asClub = false, thrown = false } = {}) {
+  item = strikeWith(actor, item, { asClub, thrown });
   const system = actor.system;
   // Thrown, a melee weapon attacks as a ranged one but still deals its melee damage.
   const hurled = thrown && !item.system.ranged && !asClub;
@@ -487,11 +488,12 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
     landed = hit;
     marginCrit = hit && (byMargin !== null) && ((roll.total - defense) >= byMargin);
     marginBy = byMargin;
-    chosen.push(game.i18n.format(hit ? "SAGA.Roll.hits" : "SAGA.Roll.misses", { name: aimedAt.name, defense: game.i18n.localize(`SAGA.Defense.${versusKey}`) }));
+    // (Where on the card this is said: the card says it by the result as it then stands.)
+    const judgedAt = chosen.push(game.i18n.format(hit ? "SAGA.Roll.hits" : "SAGA.Roll.misses", { name: aimedAt.name, defense: game.i18n.localize(`SAGA.Defense.${versusKey}`) })) - 1;
     await logEvent(actor, hit ? "attack" : "miss", [aimedAt.actor]);
     // (Only what the throw took from the stack comes back.)
     if ( !hit && item?.parent && !asClub && usesOneUp(item.system, !!thrown) && (rollModifiers(reminders, ["throw.returns"], group, context).bonus > 0) ) { await returnOne(item); chosen.push(game.i18n.format("SAGA.Roll.returned", { name: item.name })); }
-    verdict = { kind: "attack", name: aimedAt.name, defense, target: aimedAt.actor.uuid, versus: versusKey, label: game.i18n.localize(`SAGA.Defense.${versusKey}`), ...(cover && (versusKey === "reflex") ? { cover } : {}) };
+    verdict = { kind: "attack", name: aimedAt.name, defense, target: aimedAt.actor.uuid, versus: versusKey, label: game.i18n.localize(`SAGA.Defense.${versusKey}`), ...(cover && (versusKey === "reflex") ? { cover } : {}), ...(ghost ? { never: true } : coup ? { sure: true } : {}), line: judgedAt };
     for ( const note of theirs.notes ) chosen.push(`${aimedAt.name}: ${note}`);
     // What of the target's needs its player's say-so against an attack like this one: named, not counted.
     const maybe = rollOptions(aimedAt.actor.system.modifiers?.reminders ?? [], [`defense.${versusKey}`], "", { when: about });
@@ -518,15 +520,15 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
     if ( left ) chosen.push(game.i18n.format("SAGA.Roll.leftOut", { name: onto.name, bonus: left }));
     const defense = onto.actor.system.defenses[versus.defense].total - left + theirs.bonus + (versus.extra?.(onto.actor) ?? 0);
     const what = game.i18n.localize(`SAGA.Defense.${versus.defense}`);
-    chosen.push(game.i18n.format(roll.total >= defense ? "SAGA.Roll.beats" : "SAGA.Roll.fails", { name: onto.name, defense: what }));
-    verdict = { kind: "versus", name: onto.name, defense, label: what, on: onto.actor.uuid, versus: versusDefense || versus.defense };
+    const judgedAt = chosen.push(game.i18n.format(roll.total >= defense ? "SAGA.Roll.beats" : "SAGA.Roll.fails", { name: onto.name, defense: what })) - 1;
+    verdict = { kind: "versus", name: onto.name, defense, label: what, on: onto.actor.uuid, versus: versusDefense || versus.defense, line: judgedAt };
     for ( const note of theirs.notes ) chosen.push(`${onto.name}: ${note}`);
   }
   // A check against a difficulty: said on the card, with what the result brings.
   if ( (!attack || choices?.parry) && choices?.dc && (choices.dc.value !== null) ) {
     const d = choices.dc;
-    chosen.push(d.sure && (roll.total < d.value) ? game.i18n.format("SAGA.SkillUse.sureHelp", { dc: d.value }) : game.i18n.format(roll.total >= d.value ? "SAGA.SkillUse.succeeds" : "SAGA.SkillUse.failsDc", { dc: d.value, why: d.label ? ` (${d.label})` : "" }));
-    if ( !verdict ) verdict = { kind: "dc", dc: d.value, ...(d.sure ? { sure: true } : {}) };
+    const judgedAt = chosen.push(d.sure && (roll.total < d.value) ? game.i18n.format("SAGA.SkillUse.sureHelp", { dc: d.value }) : game.i18n.format(roll.total >= d.value ? "SAGA.SkillUse.succeeds" : "SAGA.SkillUse.failsDc", { dc: d.value, why: d.label ? ` (${d.label})` : "" })) - 1;
+    if ( !verdict ) verdict = { kind: "dc", dc: d.value, ...(d.sure ? { sure: true } : {}), ...(d.label ? { why: d.label } : {}), line: judgedAt };
   }
   if ( choices?.outcome ) for ( const line of (choices.outcome(roll.total) ?? []) ) chosen.push(line);
   // A use that switches something on for whoever succeeds: until the start of their next turn.
@@ -660,6 +662,8 @@ const extraOf = (use, picked) => (use?.versusExtra || picked?.versusMore) ? them
  *   one be taken as 10 or 20, or be rolled twice, is offered here too. Never part of the number rolled.
  */
 export async function promptCheck(actor, { mod, flavor, targets, fast = false, untrained = false, attack = null, use = null, optionTargets = [] }) {
+  // (What asks for a check of its own and names no defense has nothing to do with whoever happens to be targeted.)
+  if ( !attack && use && (use.versus === undefined) ) use = { ...use, versus: false };
   // (Kept from noticing somebody: no such check on them.)
   if ( targets.includes("skill.perception") && (await import("./minddeeds.mjs")).mayNotNotice(actor, targets, use?.call ?? null) ) return null;
   // Something of theirs rules the skill out (a rage): a player is refused, the GM is told and may go on. (A named use has asked already: skilluse.mjs.)
@@ -872,8 +876,8 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
    */
   const settled = new Set([...SAGA.whenUndecided.filter(key => key !== "area"), "pointBlank", "beyondPointBlank", "shortOrCloser", "cover",
     ...((((melee?.away ?? null) !== null) || ((range?.distance ?? null) !== null)) ? ["adjacent"] : [])]);
-  const whenOf = new Map(mods.reminders.filter(r => r.item).map(r => [`${r.item}:${r.index}`, r.when ?? []]));
-  const holdsNow = (e, when) => (whenOf.get(`${e.item}:${e.index}`) ?? []).every(key => when.includes(key) || !settled.has(key));
+  const whenOf = new Map(mods.reminders.filter(r => r.item).map(r => [`${r.item}:${r.index}`, r]));
+  const holdsNow = (e, when) => circumstancesHold(whenOf.get(`${e.item}:${e.index}`), when, settled);
 
   /** The attacks this comes to: one, more with what adds attacks to a full attack, and the other weapon's. */
   const planOf = (c, base) => {
@@ -1606,6 +1610,11 @@ export async function forceOnCard(message, actor, { payer = actor, gift = null }
   return applyToCard(message, actor, force);
 }
 
+/** Creatures of an area ("scene.token") that have had their share of a card's damage: kept on the card, by the GM's client where it is somebody else's. */
+const shareTaken = (message, tokens) => message.canUserModify(game.user, "update")
+  ? message.update({ [`flags.${ID}.damage.taken`]: [...new Set([...(message.flags?.[ID]?.damage?.taken ?? []), ...tokens])] })
+  : relay("shareTaken", { message: message.id, tokens });
+
 /** Cards a Force Point is being spent on at this moment, by their id. */
 const forcing = new Set();
 
@@ -1727,6 +1736,7 @@ export function rollWeaponAttack(actor, item, { asClub = false, fast = false, th
   if ( (item?.system?.grabsWith === "always") && !granted ) return import("./grapple.mjs").then(m => m.grab(actor, { weapon: item }));
   // A stripping that went badly leaves it not working until it is fixed.
   if ( item?.system?.broken ) { ui.notifications.warn(game.i18n.format("SAGA.Upgrade.brokenNoUse", { item: item.name })); return null; }
+  item = strikeWith(actor, item, { asClub, thrown });
   // Overheated (a part of it says for how long): it cannot be fired yet.
   if ( item?.system?.ranged && !asClub && !thrown && tooHot(item) ) return null;
   warnOut(item);
@@ -2028,6 +2038,9 @@ export const bareWeapon = item => (item?.type === "weapon") && !item.system.dama
 /** The weapons of a creature's that strike as its bare hands do: no damage of their own, something of theirs changes unarmed attacks, and they are on the body. */
 export const wornOnHands = actor => (actor?.itemTypes?.weapon ?? []).filter(w => bareWeapon(w) && ["held", "worn", "carried"].includes(w.system.carry ?? "carried")
   && [...(w.system.modifiers ?? [])].some(m => [...(m.when ?? [])].includes("unarmed")));
+
+/** Used itself, such a weapon is the bare hands it is worn on: the unarmed strike, with what the weapon brings to it. */
+const strikeWith = (actor, item, { asClub = false, thrown = false } = {}) => (!asClub && !thrown && bareWeapon(item) && wornOnHands(actor).some(w => w.id === item.id)) ? (unarmedStrike(actor) ?? item) : item;
 
 /** Such a weapon's hit sets off what follows that weapon (hazards.mjs), also a hit that a reroll or a Force Point made of a miss. */
 async function bareHit(r, actor, them) {
@@ -2446,6 +2459,7 @@ function coverFieldset(covers, kind, bare = false) {
 export async function rollWeaponDamage(actor, item, { crit = false, asClub = false, aimed = false, area = null, stun = false, second = false, damageType = "", thrown = false, when = [], sources = [], distance = null, allies = null, maim = false, carried = [], into = null, tags = [], fixed = null } = {}) {
   // (An attack made so as to deal no damage has none to roll.)
   if ( into?.flags?.[ID]?.roll?.noDamage ) return null;
+  item = strikeWith(actor, item, { asClub, thrown });
   // (What is known of the one creature aimed at: damage reduction of its own, a Shield Rating that is up.)
   const aim1 = (game.user.targets.size === 1) ? [...game.user.targets][0].actor?.system : null;
   const facing = aim1 ? [...((((aim1.reductions ?? []).some(x => x.value > 0)) || (aim1.dr > 0)) ? ["targetHasDr"] : []), ...(((aim1.shield?.rating ?? 0) > 0) ? ["targetShielded"] : [])] : [];
@@ -2781,16 +2795,22 @@ function onRenderChatMessage(message, html) {
     for ( const button of html.querySelectorAll("[data-saga-apply-area]") ) {
       button.addEventListener("click", async () => {
         // Each creature of the area takes its own share. Only those the user may edit: the GM does them all.
+        // (Whoever has had it already, by the button on its own line or by this one, is left out.)
         let done = 0;
+        const given = [], had = message.flags?.[ID]?.damage?.taken ?? [];
+        button.disabled = true;
         for ( const t of (damage.area ?? []) ) {
           const actor = game.scenes.get(t.scene)?.tokens.get(t.token)?.actor;
           if ( !actor?.isOwner ) continue;
+          if ( had.includes(`${t.scene}.${t.token}`) ) { done++; continue; }
+          if ( t.amount > 0 ) given.push(`${t.scene}.${t.token}`);
           // In an area each creature has its own cover from the blast.
           const whenHit = [...(damage.when ?? []).filter(key => key !== "cover"), ...((t.cover && (t.cover !== "none")) ? ["cover"] : [])];
           if ( t.amount > 0 ) await dealTo(actor, t.amount, { inArea: true, areaHit: t.hit ?? (t.share === "full"), ignoreDR: damage.ignoreDR, ...(damage.ignoreShield ? { ignoreShield: true } : {}), lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: whenHit, maim: !!damage.maim, from: damage.actor ?? "" });
           if ( (t.amount > 0) && damage.actor ) { const dealer = fromUuidSync(damage.actor); if ( dealer ) await logEvent(dealer, "damage", [actor]); }
           done++;
         }
+        if ( given.length ) await shareTaken(message, given); else button.disabled = false;
         if ( !done ) ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
       });
     }
@@ -2800,10 +2820,12 @@ function onRenderChatMessage(message, html) {
         const t = (damage.area ?? [])[Number(button.dataset.sagaApplyOne)];
         const actor = t ? game.scenes.get(t.scene)?.tokens.get(t.token)?.actor : null;
         if ( !actor?.isOwner ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
+        button.disabled = t.amount > 0;
         const whenHit = [...(damage.when ?? []).filter(key => key !== "cover"), ...((t.cover && (t.cover !== "none")) ? ["cover"] : [])];
         if ( t.amount > 0 ) await dealTo(actor, t.amount, { inArea: true, areaHit: t.hit ?? (t.share === "full"), ignoreDR: damage.ignoreDR, ...(damage.ignoreShield ? { ignoreShield: true } : {}), lessDR: damage.lessDR ?? 0, lessThreshold: damage.lessThreshold ?? 0, message: message.id, kind: damage.kind, types: damage.types ?? [], when: whenHit, maim: !!damage.maim, from: damage.actor ?? "" });
         const dealer = damage.actor ? fromUuidSync(damage.actor) : null;
         if ( dealer && (t.amount > 0) ) await logEvent(dealer, "damage", [actor]);
+        if ( t.amount > 0 ) await shareTaken(message, [`${t.scene}.${t.token}`]);
       });
     }
     for ( const button of html.querySelectorAll("[data-saga-apply-damage]") ) {

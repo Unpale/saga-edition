@@ -177,6 +177,8 @@ export async function installPart(actor, item) {
   }
   if ( old.length ) await actor.deleteEmbeddedDocuments("Item", old.map(o => o.id));
   const data = item.toObject();
+  // (In the body it is neither held nor stowed.)
+  Object.assign(data.system, { carry: "carried", container: "" });
   if ( s.implant === "cybernetic" ) Object.assign(data.system, { bodyPart: part, bodySide: side });
   // A plain prosthesis put where an advanced cybernetic was rejected: that one comes out, and the lasting harm it did is over.
   const failed = ((s.implant === "cybernetic") && !s.rejection && part) ? have.filter(other => other.system.rejected && (other.system.implant === "cybernetic") && (placeOf(other.system.bodyPart, other.system.bodySide, pairs) === place)) : [];

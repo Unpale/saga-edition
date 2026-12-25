@@ -34,7 +34,8 @@
         "dc": 16,
         "requires": "",
         "text": "As a reaction, halves the damage (one-quarter if already halved).",
-        "ends": false
+        "ends": false,
+        "cuts": "half"
       },
       {
         "skill": "useComputer",

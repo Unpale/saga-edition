@@ -22,6 +22,39 @@ export function xpForLevel(level) {
   return 500 * level * (level - 1);
 }
 
+/** The choices of a level that are kept as the id of an item the character has. */
+export const ITEM_CHOICES = ["talent", "classPick", "feat", "bonusFeat", "speciesFeat"];
+
+/** The ids of the items the levels of a history have chosen. */
+export const chosenIds = list => new Set((list ?? []).flatMap(entry => ITEM_CHOICES.map(key => entry.choices?.[key]).filter(Boolean)));
+
+/** Whether a locked level rests on an item: its class, or one of its choices. */
+export const heldByLock = (list, id) => (list ?? []).some(entry => entry.locked && ((entry.classId === id) || ITEM_CHOICES.some(key => entry.choices?.[key] === id)));
+
+/**
+ * What goes when a history changes: the items its levels no longer choose, where a level brought them in (picked from the
+ * compendium there), and the one that has just been replaced by a new pick.
+ * @param {object[]} before
+ * @param {object[]} after
+ * @param {(id: string) => boolean} brought   Whether a level's choice made that item
+ * @param {string} [replaced]                 The item another was chosen in place of
+ */
+export function droppedChoices(before, after, brought, replaced = "") {
+  const still = chosenIds(after);
+  return [...chosenIds(before)].filter(id => !still.has(id) && ((id === replaced) || brought(id)));
+}
+
+/**
+ * Current hit points once the most they can be has changed. With a change of the levels they go up and down by as much; a
+ * character still being made (no level locked) who has all of theirs goes on having all of them.
+ * @returns {number|null}  null: they stay
+ */
+export function hitPointsAfter({ value, was, max, levels = false, making = false }) {
+  if ( max === was ) return null;
+  const to = (making && (value >= was)) ? max : (!levels || (value <= 0)) ? value : (max > was) ? Math.min(max, value + max - was) : Math.max(Math.min(value, 1), value + max - was);
+  return (to === value) ? null : to;
+}
+
 /**
  * What a player may not do to a level history that has locked levels. A locked level keeps its place,
  * its class and every choice already made; a choice still empty may be filled in. Gaining a level
@@ -29,8 +62,9 @@ export function xpForLevel(level) {
  * @param {object[]} before   The stored history
  * @param {object[]} after    The proposed history
  * @param {number} xp         The character's experience points
+ * @param {(id: string) => boolean} [owned]   Whether the character still has an item. A choice whose item is gone counts as empty.
  */
-export function historyViolation(before, after, xp) {
+export function historyViolation(before, after, xp, owned = () => true) {
   for ( let i = 0; i < before.length; i++ ) {
     const old = before[i];
     if ( !old.locked ) continue;
@@ -44,7 +78,7 @@ export function historyViolation(before, after, xp) {
       if ( Array.isArray(value) ) {
         if ( value.some((v, n) => v && (next?.[n] !== v)) ) return "choice";
       }
-      else if ( value && (next !== value) ) return "choice";
+      else if ( value && (next !== value) && (!ITEM_CHOICES.includes(key) || owned(value)) ) return "choice";
     }
   }
   if ( (after.length > before.length) && (xp < xpForLevel(after.length)) ) return "xp";

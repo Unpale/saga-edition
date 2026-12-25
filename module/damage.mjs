@@ -8,6 +8,7 @@ import { immuneTo } from "./immunity.mjs";
 import { takeAction } from "./turn.mjs";
 import { SAGA } from "./config.mjs";
 import { leaderOf, masterOf } from "./leading.mjs";
+import { fightOf } from "./standing.mjs";
 import { trackDamage } from "./protocol.mjs";
 import { angledShield, under } from "./fleet.mjs";
 import { isUnit, wornBy, unitDown } from "./battalion.mjs";
@@ -144,12 +145,12 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   if ( !s?.hp ) return;
   // A projection: there is nothing there to hurt.
   if ( s.rules?.has("hologram") ) return ui.notifications.info(game.i18n.format("SAGA.Template.passesHologram", { name: actor.name }));
-  // The round it happens in, noted before anything it brings about.
-  const inRound = game.combat?.started ? game.combat.round : 0;
+  // The fight and the round it happens in, noted before anything it brings about.
+  const fight = fightOf(actor), inRound = fight?.round ?? 0;
   // Not a creature but a thing (a stretch of wall): what the token stands for takes it.
   if ( actor.token?.flags?.["saga-edition"]?.thing ) return (await import("./objects.mjs")).hurtThing(actor, amount, { ignoreDR, lessDR, kind, types, source, message });
   // As it was dealt, so that something answering it can have it taken back and dealt again (see reworkDamage).
-  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold, inArea, whole, crit, areaHit, lessShield, drBeaten, typed } };
+  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold, inArea, whole, crit, areaHit, lessShield, drBeaten, typed }, ...(again ? { again } : {}) };
   if ( again ) {
     amount = Math.max(0, Math.floor(amount * (again.times ?? 1)) - (again.less ?? 0) + (again.more ?? 0));
     if ( again.noSteps ) noThreshold = true;
@@ -349,7 +350,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const escape = foundry.utils.escapeHTML;
   const note = await foundry.documents.ChatMessage.implementation.create({
     speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
-    flags: { "saga-edition": { undo: before, dealt, came: { outcome: r.outcome ?? "", over: !!r.overThreshold }, ...(shielded?.absorbed ? { absorbed: actor.uuid } : {}), ...lostTo(before, r.hp), round: inRound, ...(holds.length ? { holdOn: holds } : {}), ...(avoid ? { avoidDeath: { actor: actor.uuid } } : {}), ...(spirit ? { forceSpirit: actor.uuid } : {}), ...(sacrifice ? { sacrifice: { actor: actor.uuid, condition: s.condition } } : {}) } },
+    flags: { "saga-edition": { undo: before, dealt, came: { outcome: r.outcome ?? "", over: !!r.overThreshold }, ...(shielded?.absorbed ? { absorbed: actor.uuid } : {}), ...lostTo(before, r.hp), fight: fight?.id ?? "", round: inRound, ...(holds.length ? { holdOn: holds } : {}), ...(avoid ? { avoidDeath: { actor: actor.uuid } } : {}), ...(spirit ? { forceSpirit: actor.uuid } : {}), ...(sacrifice ? { sacrifice: { actor: actor.uuid, condition: s.condition } } : {}) } },
     content: `<div class="saga-damage-result">${lines.map(line => `<p>${escape(line)}</p>`).join("")}
       ${sacrifice ? `<div class="saga-card-buttons"><button type="button" data-saga-sacrifice="1"><i class="fa-solid fa-hand" inert></i> ${game.i18n.localize("SAGA.Droid.sacrifice")}</button></div>` : ""}
       ${holds.length ? `<div class="saga-card-buttons">${holds.map((h, i) => `<button type="button" data-saga-hold-on="${i}"><i class="fa-solid fa-dice-d20" inert></i> ${escape(game.i18n.format("SAGA.ForcePower.holdOn", h))}</button>`).join("")}</div>` : ""}
@@ -444,6 +445,24 @@ export async function catchSecondWind(actor, notes = [], { free = false, more = 
     content: `<div class="saga-damage-result"><p>${escape(game.i18n.format("SAGA.SecondWind.caught", { name: actor.name, heal: hp - s.hp.value }))}</p>
       ${notes.length ? `<ul class="saga-roll-notes">${notes.map(n => `<li>${escape(n)}</li>`).join("")}</ul>` : ""}</div>`
   });
+}
+
+/** The notes of damage that still stands on a creature, oldest first. */
+export const standingDamage = actor => game.messages.contents.filter(m => { const f = m.flags?.["saga-edition"]; return (f?.undo?.actor === actor.uuid) && f.dealt && !f.undone; });
+
+/**
+ * Damage that was dealt is taken back for good (the attack missed after all, or somebody else takes it), whatever happened since: what
+ * was dealt after it is dealt again as it was, and hit points given back since are kept.
+ * @param {ChatMessage[]} notes   The notes that say it was dealt, all of one creature
+ */
+export async function takeBackDamage(notes) {
+  const actor = notes.length ? fromUuidSync(notes[0].flags["saga-edition"].undo.actor) : null, all = actor ? standingDamage(actor) : [];
+  const from = all.findIndex(m => notes.some(n => n.id === m.id)), since = (from < 0) ? [] : all.slice(from), last = since.at(-1)?.flags["saga-edition"];
+  if ( !last ) return;
+  const healed = Math.max(0, actor.system.hp.value - Math.max(0, last.undo.hp - (last.lost ?? 0)));
+  for ( const m of since.toReversed() ) await undoDamage(m, { quiet: true });
+  for ( const m of since ) if ( !notes.some(n => n.id === m.id) ) { const d = m.flags["saga-edition"].dealt; await applyDamageTo(actor, d.amount, { ...d.opts, again: d.again ?? {} }); }
+  if ( healed && !last.wasted ) await actor.update({ "system.hp.value": Math.min(actor.system.hp.max, actor.system.hp.value + healed) });
 }
 
 /**

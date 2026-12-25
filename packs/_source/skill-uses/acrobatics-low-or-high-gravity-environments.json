@@ -23,10 +23,13 @@
     "take10": false,
     "take20": false,
     "retry": "",
-    "success": "",
+    "success": "You take no penalty on attack rolls from low or high gravity.",
     "failure": "",
     "tiers": [],
     "description": "<p>Negate the penalties to attack rolls that low gravity and high gravity environments impose.</p>",
-    "common": false
+    "common": false,
+    "successRules": [
+      "steadyInGravity"
+    ]
   }
 }

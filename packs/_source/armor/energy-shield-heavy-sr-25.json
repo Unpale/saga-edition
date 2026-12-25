@@ -24,7 +24,7 @@
     "hands": 1,
     "container": "",
     "availability": [],
-    "action": "",
+    "action": "swift",
     "actionTimes": 1,
     "grantsFeats": [],
     "requirements": "",

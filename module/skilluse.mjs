@@ -1036,6 +1036,16 @@ export function openUsePanel(actor = null, skill = null) {
 /*  The GM asks for a check                     */
 /* -------------------------------------------- */
 
+/**
+ * The difficulties a use names, to choose among, the first being the one offered: its usual DC where it has one; nothing where the check is
+ * set against something else, or its DC is worked out when it is rolled.
+ */
+export function difficultiesOf(use) {
+  const rows = [...(use?.dcs ?? [])];
+  if ( !rows.length ) return [];
+  return [...((use.against !== "dc") || use.dcFrom ? [{ none: true, dc: "" }] : use.dc ? [{ usual: true, dc: use.dc }] : []), ...rows];
+}
+
 /** The GM's dialog: which skill, which use, what DC, and who rolls. */
 export async function callForCheck({ skill: firstSkill = null, use: firstUse = "", actor = null } = {}) {
   if ( !game.user.isGM ) return;
@@ -1048,11 +1058,15 @@ export async function callForCheck({ skill: firstSkill = null, use: firstUse = "
   if ( !who.length ) return ui.notifications.warn(C("nobody"));
   const lists = played(allUses());
   const skills = Object.keys(SAGA.skills);
+  const levelOptions = use => difficultiesOf(use).map((r, i) => `<option value="${i}">${escape(r.usual ? U("usual", { dc: r.dc }) : r.none ? C("dcNone") : `${r.label} (${r.dc})`)}</option>`).join("");
+  const dcFor = use => difficultiesOf(use)[0]?.dc ?? (use?.dc || "");
+  const firstOf = firstUse ? findUse(firstUse) : null;
   const options = (skill, on = "") => `<option value="">${escape(U("plain"))}</option>` + usesOf(lists, skill).map(use => `<option value="${escape(use.key)}"${use.key === on ? " selected" : ""}>${escape(use.name)}</option>`).join("");
   const content = `<div class="saga-roll-dialog">
     <div class="cover-line"><span class="who">${C("skill")}</span><select name="skill">${skills.map(key => `<option value="${key}"${key === firstSkill ? " selected" : ""}>${escape(game.i18n.localize(`SAGA.Skill.${key}`))}</option>`).join("")}</select></div>
     <div class="cover-line"><span class="who">${C("use")}</span><select name="use">${options(firstSkill ?? skills[0], firstUse)}</select></div>
-    <div class="cover-line"><span class="who">${C("dc")}</span><input type="number" name="dc" value="${(firstUse && findUse(firstUse)?.dc) || ""}" step="1" placeholder="${escape(C("dcNone"))}"></div>
+    <div class="cover-line" data-levels${difficultiesOf(firstOf).length ? "" : " hidden"}><span class="who">${U("difficulty")}</span><select name="level">${levelOptions(firstOf)}</select></div>
+    <div class="cover-line"><span class="who">${C("dc")}</span><input type="number" name="dc" value="${dcFor(firstOf)}" step="1" placeholder="${escape(C("dcNone"))}"></div>
     <label class="saga-tick"><input type="checkbox" name="hidden"><span>${C("hidden")}</span></label>
     <fieldset><legend>${C("who")}</legend>${who.map((a, i) => `<label class="saga-tick"><input type="checkbox" name="who.${i}" checked><span>${escape(a.name)}</span></label>`).join("")}</fieldset>
   </div>`;
@@ -1062,9 +1076,13 @@ export async function callForCheck({ skill: firstSkill = null, use: firstUse = "
     render: (event, dialog) => {
       const el = dialog.element ?? dialog;
       const skill = el.querySelector("select[name=skill]"), use = el.querySelector("select[name=use]"), dc = el.querySelector("input[name=dc]");
-      skill.addEventListener("change", () => { use.innerHTML = options(skill.value); });
-      // A use with one DC of its own offers it.
-      use.addEventListener("change", () => { const u = usesOf(lists, skill.value).find(x => x.key === use.value); if ( u?.dc && !dc.value ) dc.value = u.dc; });
+      const level = el.querySelector("select[name=level]"), box = el.querySelector("[data-levels]");
+      // The DC goes with the use: its own, the one of its difficulties taken, or none.
+      const follow = () => { const u = usesOf(lists, skill.value).find(x => x.key === use.value); level.innerHTML = levelOptions(u); box.hidden = !difficultiesOf(u).length; dc.value = dcFor(u); };
+      // (From one plain check to another, a DC typed stays.)
+      skill.addEventListener("change", () => { const plain = !use.value; use.innerHTML = options(skill.value); if ( !plain ) follow(); });
+      use.addEventListener("change", follow);
+      level.addEventListener("change", () => { dc.value = difficultiesOf(usesOf(lists, skill.value).find(x => x.key === use.value))[Number(level.value)]?.dc ?? ""; });
     }
   });
   if ( !picked ) return;

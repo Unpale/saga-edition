@@ -691,6 +691,15 @@ export function rollOptions(reminders, targets, weaponGroup = "", { when = [], u
 }
 
 /**
+ * Whether an option's own circumstances hold for a roll as its window has it: all of "when", and one at least of "whenAny". Only a
+ * circumstance the window settles ("settled") can rule it out by being absent.
+ */
+export function circumstancesHold(modifier, when, settled) {
+  const may = key => when.includes(key) || !settled.has(key), any = modifier?.whenAny ?? [];
+  return (modifier?.when ?? []).every(may) && (!any.length || any.some(may));
+}
+
+/**
  * What something of a character's does to the dice of a Force Point spent on a roll: so many sizes larger, dice that
  * come up below a number rolled again, and dice added to the result ("plus", with whose they are).
  */

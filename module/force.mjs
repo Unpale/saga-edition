@@ -179,13 +179,14 @@ const hereScene = actor => (actor?.token ?? actor?.getActiveTokens?.(false, true
 /** Its user's token: on the scene in view, or on the scene named (that of whoever it was used on). */
 const userToken = (actor, scene = null) => actor?.token ?? actor?.getActiveTokens?.(false, true)[0] ?? (scene ?? hereScene(actor))?.tokens.find(t => t.actor === actor) ?? null;
 
-function judgePower(actor, token, s, total, natural, kinds, area = null, chosen = [], tags = []) {
+function judgePower(actor, token, s, total, natural, kinds, area = null, chosen = [], tags = [], stood = null) {
   const them = token.actor, wide = chosen.some(d => d.asAreaAttack), half = s.halfOnMiss || wide || chosen.some(d => d.missesHalf), key = wide ? "reflex" : s.versus;
   const entry = immuneTo(immunitiesAgainst(them, actor), [...kinds, `${key}Defense`]);
   if ( entry ) return { immune: true, by: immunityText(entry), beat: false, margin: 0, share: "none", note: "" };
   const theirs = rollModifiers(them.system.modifiers?.reminders ?? [], [`defense.${key}`], "", { skipPlain: true, kinds, against: [actor.uuid], tags });
   const size = s.sizeBonus ? (SAGA.powerSizeBonus[them.system.size] ?? 0) : 0;
-  const defense = (them.system.defenses?.[key]?.total ?? 10) + theirs.bonus + size + guardOf(s, total) + chosen.reduce((n, d) => n + penaltyFor(them, actor, d), 0);
+  // (A check of its own may stand in for that defense: powerdeeds.mjs standIn.)
+  const defense = ((stood?.defense === key) ? stood.total : (them.system.defenses?.[key]?.total ?? 10)) + theirs.bonus + size + guardOf(s, total) + chosen.reduce((n, d) => n + penaltyFor(them, actor, d), 0);
   const notes = size ? [game.i18n.format("SAGA.ForcePower.sizeNote", { bonus: size })] : [];
   if ( s.areaAttack || wide ) {
     // An area placed away from its user is judged from its centre, as a burst is; a cone, or no placed area, from its user.
@@ -352,7 +353,44 @@ export async function performRegimen(actor, item) {
     if ( !sure ) return;
   }
   const message = await rollRegimen(actor, item);
-  return applyRegimen(actor, item, message?.rolls?.[0]?.total ?? 0, { why });
+  if ( !message ) return;
+  // (The card says whose result it is: a Force Point or a reroll put on it afterwards has the regimen judged again.)
+  await message.setFlag(ID, "regimen", { item: item.uuid, why, at: now });
+  return inTurn(message.id, () => judgeRegimen(message, actor, item));
+}
+
+/** A regimen's card is judged once at a time: what it gave has to be in place before it can be taken back. */
+const judging = new Map();
+const inTurn = (id, fn) => { const next = (judging.get(id) ?? Promise.resolve()).then(fn).catch(err => console.error(err)); judging.set(id, next); return next; };
+
+/**
+ * What the check of a regimen performed from the sheet comes to, by its card as it stands. Where an earlier judging of the same card
+ * gave another band, what that one brought is taken back first.
+ */
+async function judgeRegimen(message, actor, item) {
+  const mine = message.flags[ID].regimen, total = message.flags[ID].roll?.total ?? message.rolls?.[0]?.total ?? 0, dc = regimenTier(item.system.tiers, total)?.dc ?? 0;
+  if ( !regimenChanged(mine, dc, game.time.worldTime) ) return;
+  if ( mine.dc !== undefined ) await takeBackRegimen(actor, item, mine);
+  const said = await applyRegimen(actor, item, total, { why: mine.why ?? "" });
+  await message.setFlag(ID, "regimen", { dc, said: said?.id ?? "" });
+}
+
+/** Whether a regimen's card has to be judged (again): never judged yet, or its result has come to another band within the day it counts for. */
+export const regimenChanged = (had, dc, now) => (had.dc === undefined) || ((had.dc !== dc) && (now - (had.at ?? now) < DAY));
+
+/** What one judging of a regimen brought is undone: the day's failure, or its benefit wherever it lies; and the line that told of it. */
+async function takeBackRegimen(actor, item, had) {
+  const gone = () => new foundry.data.operators.ForcedDeletion();
+  if ( !had.dc ) await actor.update({ [`flags.${ID}.regimenFailed.${item.id}`]: gone() });
+  else if ( !had.why ) {
+    const own = actor.effects.filter(e => (e.origin === item.uuid) || (e.flags?.[ID]?.regimen && (e.name === item.name))).map(e => e.id);
+    if ( own.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", own);
+    const others = new Set(game.scenes.contents.flatMap(s => s.tokens.contents).map(t => t.actor).filter(a => a && (a !== actor)));
+    for ( const a of others ) { const ids = a.effects.filter(e => e.origin === item.uuid).map(e => e.id); if ( ids.length ) await relay("endEffects", { actor: a.uuid, ids }); }
+    await actor.update({ [`flags.${ID}.regimenAt`]: gone(), [`flags.${ID}.regimenName`]: gone() });
+  }
+  const line = game.messages.get(had.said);
+  if ( line?.canUserModify(game.user, "delete") ) await line.delete();
 }
 
 /** What a regimen's Use the Force check is rolled with: the skill, less the Dark Side Score where the regimen says so. */
@@ -813,7 +851,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   }
   const strengths = against ? aimed.map(token => { const had = ctx.strength[token.id], margin = had.immune ? 0 : total - had.total; return { token, immune: !!had.immune, by: had.immune ?? "", beat: margin > 0, margin, share: "none",
     note: had.immune ? "" : game.i18n.format("SAGA.Contest.rolled", { total: had.total, die: had.die, mod: `${(had.mod < 0) ? "\u2212" : "+"}${Math.abs(had.mod)}` }) }; }) : null;
-  const many = (s.pushEvery && strengths.length) ? strengths : (s.versus && ((aimed.length > 1) || ((s.areaAttack || used.some(o => o.def.asAreaAttack)) && aimed.length))) ? aimed.map(token => ({ token, ...judgePower(actor, token, s, total, natural, kinds, area, used.map(o => o.def), [item.name, "force power", ...(s.descriptors ?? [])].map(t => String(t).toLowerCase())) })) : null;
+  const many = (s.pushEvery && strengths.length) ? strengths : (s.versus && ((aimed.length > 1) || ((s.areaAttack || used.some(o => o.def.asAreaAttack)) && aimed.length))) ? aimed.map(token => ({ token, ...judgePower(actor, token, s, total, natural, kinds, area, used.map(o => o.def), [item.name, "force power", ...(s.descriptors ?? [])].map(t => String(t).toLowerCase()), ctx.stood?.[token.id]) })) : null;
   // How far each creature was beaten: some powers do more the further the check went past its defense.
   // Set against an attack made on its user: whether the check equals or beats that attack's roll.
   const incoming = (s.versusAttack && Number.isFinite(ctx.incoming)) ? ctx.incoming : null;
@@ -1168,6 +1206,12 @@ export async function regainPowers(actor) {
 /** Powers come back at the end of a turn after a natural 20, and when the fight is over. Called once, at init. */
 export function registerForce() {
   registerPowerDeeds();
+  // A regimen's check raised or rolled again on its card: judged again, by whoever changed it.
+  Hooks.on("updateChatMessage", (message, changes, options, userId) => {
+    if ( (userId !== game.user.id) || !message.flags?.[ID]?.regimen || (foundry.utils.getProperty(changes, `flags.${ID}.roll.total`) === undefined) ) return;
+    const item = fromUuidSync(message.flags[ID].regimen.item), actor = item?.parent;
+    if ( actor?.isOwner ) inTurn(message.id, () => judgeRegimen(message, actor, item));
+  });
   // One Force technique, secret or regimen more than a character's classes and feats give: a player is refused, the GM told. A tradition
   // joined without what it asks: the same. (What an effect lends for a while is not counted; an NPC is the GM's to build.)
   Hooks.on("preCreateItem", (item, data, options, userId) => {

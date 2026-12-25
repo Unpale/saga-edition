@@ -154,6 +154,51 @@ export async function rebuke(ctx, total, actor = null, name = "") {
     turn: ((came === "turns") && !ctx.turned) ? { message: a.message, token: a.token, scene: a.scene, on: user?.uuid ?? "", name: user?.name ?? "", dc: total } : null };
 }
 
+/** The defense a power, or a check of another kind, is set against by its card: "" where it meets none. */
+export const metBy = f => f?.roll?.verdict?.versus || f?.roll?.versus || (f?.power?.ctx?.item ? fromUuidSync(f.power.ctx.item)?.system.versus : "") || "";
+
+/** What of a use lets its result stand in for a defense of its maker's. */
+const standsFor = item => [...(item?.system.effects ?? [])].find(e => e.lendsResult && e.lendsDefense) ?? null;
+
+/**
+ * A use made in answer to a power whose result stands in for the defense that power meets: the power is judged again by it, and once
+ * more if the result changes. It is spent on that one power, and not kept for another.
+ */
+export async function standIn(actor, item, message, total) {
+  const id = message?.flags?.[ID]?.answers, def = id ? standsFor(item) : null, f = game.messages.get(id)?.flags?.[ID];
+  if ( !def || !["versus", undefined].includes(f?.roll?.verdict?.kind) || (metBy(f) !== def.lendsDefense) ) return;
+  if ( (await relay("standForDefense", { message: id, actor: actor.uuid, defense: def.lendsDefense, total, why: item.name })) === false ) return;
+  const spent = actor.effects.filter(e => (e.origin === item.uuid) && (e.flags?.[ID]?.lentFor === def.lendsDefense)).map(e => e.id);
+  if ( spent.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", spent);
+}
+onRelay("standForDefense", async ({ message: id, actor, defense, total, why }) => {
+  const message = game.messages.get(id), f = message?.flags?.[ID], v = f?.roll?.verdict, them = fromUuidSync(actor), by = f?.roll?.actor ? fromUuidSync(f.roll.actor) : null;
+  if ( !v && !f?.power || !them || !by ) return false;
+  const c = f.power?.ctx, power = c ? await fromUuid(c.item) : null, reached = f.roll.total ?? 0, F = power ? await import("./force.mjs") : null;
+  const own = (c?.targets ?? []).filter(t => tokenAt(t)?.actor === them).map(t => t.token), key = them.token?.id ?? them.id, had = f.stoodIn?.[key];
+  // Damage it has already dealt them is taken back before anything else it did, and dealt again as far as the new result leaves it.
+  const { standingDamage, takeBackDamage, applyDamageTo } = await import("./damage.mjs"), notes = standingDamage(them).filter(n => n.flags[ID].dealt.opts?.message === id);
+  await takeBackDamage(notes);
+  // (What the power has done to them may have lowered that defense: taken back first, by leaving them out of it.)
+  if ( power && !had && own.length ) {
+    const rolled = foundry.utils.deepClone(f.damage ?? null), shown = foundry.utils.deepClone(f.roll.damageRoll ?? null);
+    await F.settlePower(by, power, message, reached, { ...foundry.utils.deepClone(c), spared: [...(c.spared ?? []), ...own] }, false);
+    // (With nobody left in it its damage was forgotten: what was rolled stands.)
+    if ( rolled && !message.flags[ID].damage ) await message.update({ [`flags.${ID}.damage`]: rolled, [`flags.${ID}.roll.damageRoll`]: shown });
+  }
+  // What that defense was before anything stood in for it, so that a changed result takes the place of the earlier one.
+  const theirs = had?.theirs ?? them.system.defenses?.[defense]?.total ?? 10, mine = [v?.on, v?.target].includes(them.uuid);
+  await message.update({ [`flags.${ID}.stoodIn.${key}`]: { theirs, total }, ...(mine ? { [`flags.${ID}.roll.verdict.defense`]: v.defense - (had?.total ?? theirs) + total } : {}),
+    [`flags.${ID}.roll.history`]: [...(f.roll.history ?? []), { tag: game.i18n.localize("SAGA.Card.changed"), line: P("stoodIn", { name: them.name, why, total, defense: game.i18n.localize(`SAGA.Defense.${defense}`) }) }] });
+  if ( power ) await F.settlePower(by, power, message, reached, { ...foundry.utils.deepClone(message.flags[ID].power.ctx), spared: c.spared ?? [], stood: { ...(c.stood ?? {}), ...Object.fromEntries(own.map(t => [t, { defense, total }])) } }, false);
+  else if ( f.useResult ) await (await import("./useresults.mjs")).settleUse(by, message, reached, false);
+  const now = message.flags[ID].roll, row = (now.area ?? []).find(r => tokenAt(r)?.actor === them), share = row ? row.share : (mine && (reached < now.verdict.defense)) ? (power?.system.halfOnMiss ? "half" : "none") : "full";
+  // (Beaten for nobody any more: what was rolled for it has nobody to fall on.)
+  if ( power && (share === "none") && !row && message.flags[ID].damage ) await message.update({ [`flags.${ID}.damage`]: null, [`flags.${ID}.roll.damageRoll`]: null });
+  if ( share !== "none" ) for ( const n of notes ) { const d = n.flags[ID].dealt; await applyDamageTo(them, d.amount, { ...d.opts, again: (share === "half") ? { ...(d.again ?? {}), times: 0.5, why } : (d.again ?? {}) }); }
+  return true;
+});
+
 /** A power is worked out again with somebody left out of it, or taken in again. */
 onRelay("sparePower", async ({ message: id, token, spared }) => {
   const message = game.messages.get(id), f = message?.flags?.[ID], c = f?.power?.ctx, actor = f?.power ? fromUuidSync(f.power.actor) : null, item = c ? await fromUuid(c.item) : null;

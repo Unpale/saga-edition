@@ -132,7 +132,6 @@ export const isPartOf = (system, parts) => parts.has((system?.category === "appe
 /** The kinds of system there is room for on such a creature's sheet. */
 export const partCategories = parts => ["appendage", "accessory"].filter(c => (c === "appendage") ? parts.has("appendage") : [...parts].some(p => p !== "appendage"));
 
-/** Repair a droid: someone trained in Mechanics works on it for an hour. The droid itself takes -5. */
 /**
  * Optional rule, droid quirks. A repair of a droid that has a quirk waiting gives it one: the GM rolls on the quirk table or
  * picks one. A memory wipe takes away its software quirks (one that may be either asks which it was). Called by whoever made the use.
@@ -185,6 +184,7 @@ async function giveQuirk(message, how) {
     content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Droid.quirkGiven", { name: droid.name, quirk: doc.name }))}</p>` });
 }
 
+/** Repair a droid: someone trained in Mechanics works on it for an hour. The droid itself takes -5. */
 export async function repairDroid(actor) {
   const s = actor.system;
   const able = game.actors.filter(other => other.isOwner && other.system.skills?.mechanics?.trained);
@@ -206,11 +206,12 @@ export async function repairDroid(actor) {
     flavor: `${escape(D("repairCheck", { name: actor.name, dc: SAGA.droidRepair.dc }))}<p class="saga-banner">${escape(D(out.ok ? (plain(actor) ? "goodAsNew" : "repaired") : "notRepaired", { name: actor.name, healed: out.healed }))}</p>` });
   if ( !out.ok ) return;
   // One with no hit points to lose is as it was before it was hit. (Leaving the bottom of the track is what wakes it: see registerRecovery.)
-  if ( plain(actor) ) { await actor.update({ "system.condition": 0, "system.conditionPersistent": false }); if ( actor.statuses.has("prone") ) await actor.toggleStatusEffect("prone", { active: false }); return; }
+  if ( plain(actor) ) { await actor.update({ "system.condition": 0, "system.conditionPersistent": false }); if ( actor.statuses.has("prone") ) await actor.toggleStatusEffect("prone", { active: false }); return quirksAfter({ bringsQuirk: true }, [actor]); }
   // Hit points going up from 0 is what brings a disabled droid back: see wakeOnHealing.
   const was = s.condition;
   await actor.update({ "system.hp.value": out.hp, "system.conditionPersistent": false });
   if ( (was === actor.system.condition) && actor.statuses.has("unconscious") && (actor.system.condition < SAGA.conditionTrack.length - 1) ) await actor.toggleStatusEffect("unconscious", { active: false });
+  return quirksAfter({ bringsQuirk: true }, [actor]);
 }
 
 /** Shut a willing droid down (a standard action), or start it up again. */

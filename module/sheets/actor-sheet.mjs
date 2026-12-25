@@ -37,7 +37,8 @@ import { openUsePanel, rollUse, shortcutsFor, findUse } from "../skilluse.mjs";
 import { weightOf, fitsIn } from "../carry.mjs";
 import { siteText } from "../darksite.mjs";
 import { openWorkshop, namesOf } from "../workshop.mjs";
-import { stepCount } from "../stacks.mjs";
+import { stepCount, liesIn, handOver } from "../stacks.mjs";
+import { OBJECTS } from "../loot-rules.mjs";
 import { performRegimen, useSecret, mayJoinTradition, regimenContext, usePower, traditionWarning } from "../force.mjs";
 import { unleashedContext, useUnleashed } from "../unleashed.mjs";
 import { followersContext, followerAct } from "../followers.mjs";
@@ -54,7 +55,7 @@ import { destinyContext, grantDestinyBonus, applyDestinyPenalty, fulfilDestiny, 
 import { weaponHandling } from "../range.mjs";
 import { senseLabels } from "../senses.mjs";
 import { immunityLabels } from "../immunity.mjs";
-import { buildProgression, progressionView, seedProgression, xpForLevel } from "../progression.mjs";
+import { buildProgression, progressionView, seedProgression, xpForLevel, historyViolation, droppedChoices, ITEM_CHOICES } from "../progression.mjs";
 import { unlicensed } from "../loot-rules.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -492,7 +493,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         ...row,
         kind: `SAGA.Roll.${kind}`,
         attack: signed(w.attack),
-        damage: row.item.system.damage,
+        damage: row.item.system.damage || w.formula,
         damageBonus: signed(w.damage),
         // A melee weapon that can be thrown has a second line for throwing it.
         thrown: (!row.item.system.ranged && row.item.system.thrown) ? (() => {
@@ -612,28 +613,36 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     // Where each thing is: the choices depend on what it is and on which containers the character has.
     const containers = rows.equipment.filter(row => row.item.system.isContainer);
     const C = key => game.i18n.localize(`SAGA.Carry.${key}`);
+    // A part that is in the body is no gear: it stands there with its place, and is neither carried nor sold.
+    for ( const place of context.body?.rows ?? [] ) for ( const part of place.parts ) {
+      const row = rows.equipment.find(r => r.id === part.id);
+      if ( row ) part.row = { ...row, tags: [place.label, part.kind, ...(part.rejected ? [game.i18n.localize("SAGA.Implant.rejectedTag")] : []), ...(row.tags ?? [])] };
+    }
+    rows.equipment = rows.equipment.filter(row => !row.item.system.implant);
     for ( const row of physicalRows ) {
+      if ( row.item.system.implant ) continue;
       const s = row.item.system;
       const options = {};
       if ( row.item.type !== "armor" ) { options["held:1"] = C("held1"); options["held:2"] = C("held2"); }
       if ( row.item.type !== "weapon" ) options.worn = C("worn");
       options.carried = C("carried");
       options.dragged = C("dragged");
-      for ( const box of containers ) if ( box.item.id !== row.item.id ) options[`stowed:${box.item.id}`] = game.i18n.format("SAGA.Carry.stowedIn", { name: box.item.name });
+      for ( const box of containers ) if ( ((s.carry === "stowed") && (s.container === box.item.id)) || !liesIn(row.item.id, box.item.id, this.actor.items) ) options[`stowed:${box.item.id}`] = game.i18n.format("SAGA.Carry.stowedIn", { name: box.item.name });
       options.dropped = C("dropped");
-      row.carryValue = s.carry === "held" ? `held:${s.hands}` : (s.carry === "stowed" ? `stowed:${s.container}` : s.carry);
+      // (A container that is gone leaves its contents merely carried.)
+      const at = ((s.carry === "stowed") && !containers.some(box => box.item.id === s.container)) ? "carried" : s.carry;
+      row.carryValue = (at === "held") ? `held:${s.hands}` : (at === "stowed") ? `stowed:${s.container}` : at;
       // Each other place says what it takes to put the thing there from where it is now.
       for ( const key of Object.keys(options) ) {
         if ( key === row.carryValue ) continue;
-        const cost = carryAction(s.carry, key.split(":")[0], { weapon: row.item.type === "weapon", quickDraw: system.rules.has("quickDraw") });
+        const cost = carryAction(at, key.split(":")[0], { weapon: row.item.type === "weapon", quickDraw: system.rules.has("quickDraw") });
         const one = cost.action && (cost.action !== "none") ? game.i18n.localize(`SAGA.Action.${cost.action}`) : "";
         const label = cost.action === "none" ? C("notInFight") : (cost.action ? ((cost.times > 1) ? game.i18n.format("SAGA.Action.several", { times: cost.times, action: one }) : one) : C("free"));
         options[key] = `${options[key]} \u2013 ${label}`;
       }
       row.carryOptions = row.item.system.useOnly ? null : options;
-      // A container that is gone leaves its contents merely carried.
       if ( !(row.carryValue in options) ) row.carryValue = "carried";
-      row.away = ["stowed", "dropped"].includes(s.carry);
+      row.away = ["stowed", "dropped"].includes(at);
     }
     context.degrees = { 1: "SAGA.Droid.degree1", 2: "SAGA.Droid.degree2", 3: "SAGA.Droid.degree3",
       4: "SAGA.Droid.degree4", 5: "SAGA.Droid.degree5" };
@@ -801,21 +810,23 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       const clash = onHead(item) ? this.actor.itemTypes.armor.find(i => i.system.equipped && helmeted(i)) : helmeted(item) ? this.actor.itemTypes.equipment.find(i => onHead(i) && (i.system.carry === "worn")) : null;
       if ( clash ) { ui.notifications.warn(game.i18n.format("SAGA.Item.headTaken", { item: item.name, other: clash.name })); if ( !game.user.isGM ) return this.render(); }
     }
-    // What moving it takes of the turn. Called off, it stays where it was.
-    const cost = carryAction(item.system.carry, carry, { weapon: item.type === "weapon", quickDraw: this.actor.system.rules.has("quickDraw") });
+    // A container holds only so much, and does not go into what lies in it. Refused before anything is spent; too much in it, the GM is told, and may.
+    if ( carry === "stowed" ) {
+      const box = this.actor.items.get(extra);
+      if ( !box || liesIn(item.id, extra, this.actor.items) ) return this.render();
+      const inside = weightOf(this.actor.items.filter(i => (i.id !== item.id) && (i.system.carry === "stowed") && (i.system.container === extra)).map(i => i.system));
+      const more = (item.system.weight ?? 0) * (item.system.quantity ?? 1);
+      if ( !fitsIn(box.system.capacity, inside, more) ) {
+        ui.notifications.warn(game.i18n.format("SAGA.Load.full", { name: box.name, holds: box.system.capacity, inside: Math.round(inside * 10) / 10, item: item.name, more: Math.round(more * 10) / 10 }));
+        if ( !game.user.isGM ) return this.render();
+      }
+    }
+    // What moving it takes of the turn. Called off, it stays where it was. (Out of a container that is gone, it is merely carried.)
+    const from = ((item.system.carry === "stowed") && !this.actor.items.has(item.system.container)) ? "carried" : item.system.carry;
+    const cost = carryAction(from, carry, { weapon: item.type === "weapon", quickDraw: this.actor.system.rules.has("quickDraw") });
     if ( cost.action && (cost.action !== "none") && !(await takeAction(this.actor, cost.action, { times: cost.times ?? 1, what: `${item.name}: ${game.i18n.localize(`SAGA.Carry.did.${cost.what}`)}`, deed: { draw: "draw", holster: "draw", drop: "drop" }[cost.what] ?? "handle" })) ) return this.render();
     // Picking a thing up, or getting it out of where it is stowed, lets the guard down.
     if ( cost.provokes ) onDistracted(this.actor, cost.what);
-    // A container holds only so much.
-    if ( carry === "stowed" ) {
-      const box = this.actor.items.get(extra);
-      const inside = weightOf(this.actor.items.filter(i => (i.id !== item.id) && (i.system.carry === "stowed") && (i.system.container === extra)).map(i => i.system));
-      const more = (item.system.weight ?? 0) * (item.system.quantity ?? 1);
-      if ( box && !fitsIn(box.system.capacity, inside, more) ) {
-        ui.notifications.warn(game.i18n.format("SAGA.Load.full", { name: box.name, holds: box.system.capacity, inside: Math.round(inside * 10) / 10, item: item.name, more: Math.round(more * 10) / 10 }));
-        return this.render();
-      }
-    }
     const update = { _id: item.id, "system.carry": carry, "system.container": carry === "stowed" ? (extra ?? "") : "" };
     if ( carry === "held" ) update["system.hands"] = Number(extra) || 1;
     const updates = [update];
@@ -830,11 +841,21 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     return this.actor.updateEmbeddedDocuments("Item", updates);
   }
 
-  /** Replace the level history after letting `change` edit a copy of it. */
-  async #updateProgression(change) {
-    const list = foundry.utils.deepClone(this.actor.system._source.progression);
+  /**
+   * Replace the level history after letting `change` edit a copy of it. A feat or talent that a level brought in goes when no
+   * level has it any more, and so does the one another has just been chosen in place of (`replaced`, its id).
+   */
+  async #updateProgression(change, { replaced = "" } = {}) {
+    const items = this.actor.items, before = foundry.utils.deepClone(this.actor.system._source.progression), list = foundry.utils.deepClone(before);
     await change(list);
-    return this.actor.update({ "system.progression": list });
+    const done = await this.actor.update({ "system.progression": list });
+    const gone = droppedChoices(before, this.actor.system._source.progression, id => !!items.get(id)?.getFlag("saga-edition", "fromLevel"), replaced).filter(id => items.has(id));
+    if ( gone.length ) {
+      const names = gone.map(id => items.get(id).name).join(", ");
+      await this.actor.deleteEmbeddedDocuments("Item", gone);
+      ui.notifications.info(game.i18n.format("SAGA.Progress.takenOff", { name: this.actor.name, names }));
+    }
+    return done;
   }
 
   /**
@@ -891,17 +912,8 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     event.stopPropagation(); // not a form field: keep the sheet's own submit out of it
     const index = Number(control.closest("[data-level-index]").dataset.levelIndex);
     const field = control.dataset.levelField;
-    let value = control.value;
-
-    // A talent picked from the compendium is first added to the character, then assigned to the level.
-    if ( ["talent", "classPick", "feat", "bonusFeat", "speciesFeat"].includes(field) && value.startsWith("pack:") ) {
-      const packId = ["talent", "classPick"].includes(field) ? "saga-edition.talents" : "saga-edition.feats";
-      const source = await game.packs.get(packId)?.getDocument(value.slice(5));
-      if ( !source ) return;
-      const [created] = await this.actor.createEmbeddedDocuments("Item", [source.toObject()]);
-      value = created.id;
-    }
-    return this.#updateProgression(list => {
+    let value = control.value, replaced = "";
+    const change = list => {
       const entry = list[index];
       entry.choices ??= {};
       if ( field === "classId" ) entry.classId = value;
@@ -917,7 +929,23 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         entry.choices.startingFeats = picks;
       }
       else entry.choices[field] = value || null;
-    });
+    };
+
+    // A talent picked from the compendium is first added to the character, then assigned to the level: not where the level may not be changed.
+    if ( ITEM_CHOICES.includes(field) && value.startsWith("pack:") ) {
+      const s = this.actor.system._source, wanted = foundry.utils.deepClone(s.progression);
+      change(wanted);
+      const refused = game.user.isGM ? null : historyViolation(s.progression, wanted, s.xp, id => this.actor.items.has(id));
+      if ( refused ) { ui.notifications.warn(`SAGA.Progress.denied.${refused}`, { localize: true }); return this.render(); }
+      const packId = ["talent", "classPick"].includes(field) ? "saga-edition.talents" : "saga-edition.feats";
+      const source = await game.packs.get(packId)?.getDocument(value.slice(5));
+      if ( !source ) return;
+      const [created] = await this.actor.createEmbeddedDocuments("Item", [foundry.utils.mergeObject(source.toObject(), { flags: { "saga-edition": { fromLevel: true } } })]);
+      if ( !created ) return this.render();
+      replaced = s.progression[index].choices?.[field] ?? "";
+      value = created.id;
+    }
+    return this.#updateProgression(change, { replaced });
   }
 
   /** Whether this user may add a level now. Players need the experience for it; the GM does not. */
@@ -1076,6 +1104,8 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       if ( system && await (await import("../workstation.mjs")).partToStation(this.actor, item, system) ) return null;
       if ( system ) { const made = await this._onDropItem(event, system); if ( made ) await usePart(item); return made; }
     }
+    // Out of another character's hands: it is handed over, not copied. (One in a compendium has nothing to give.)
+    if ( (item.parent instanceof foundry.documents.Actor) && (item.parent !== this.actor) && !item.inCompendium && OBJECTS.includes(item.type) && this.actor.isOwner ) return handOver(item, this.actor);
     // Some species are only for followers.
     if ( (item.type === "species") && item.system.followersOnly && (item.parent !== this.actor) && !this.actor.system.isFollower ) { ui.notifications.warn("SAGA.Follower.notAlone", { localize: true }); return null; }
     // A character has one species: a new one replaces the old, and sets size and base speed.
@@ -1514,7 +1544,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     const dry = on ? noPower(this.actor, item) : "";
     if ( dry ) return ui.notifications.warn(game.i18n.format("SAGA.Run.noPower", { name: dry }));
     // A thing that runs on charges (a jet pack) needs one left.
-    const { runsOnCharges, switchOn } = await import("../charges.mjs"), charged = on && runsOnCharges(item);
+    const { runsOnCharges, switchOn, raiseShield } = await import("../charges.mjs"), charged = on && runsOnCharges(item);
     if ( charged && !(item.system.chargesLeft > 0) ) return ui.notifications.warn(game.i18n.format("SAGA.Charge.none", { name: item.name }));
     // Switching something on takes the action it is marked with.
     const cost = actionFor(this.actor.system.modifiers?.reminders, "switch", item.system.action, item.system.actionTimes ?? 1, { tags: [item.name, ...(item.system.tags ?? [])].map(t => String(t).trim().toLowerCase()) });
@@ -1523,12 +1553,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     if ( !(item.system.shieldRating > 0) ) return item.update({ "system.active": on });
     if ( !on ) return item.update({ "system.active": false, "system.shieldCurrent": 0 });
     // An energy shield: once an encounter, for one charge. It comes up at its full rating.
-    if ( item.system.limit && item.system.used ) return ui.notifications.warn(game.i18n.format("SAGA.Shield.usedUp", { name: item.name }));
-    if ( (item.system.charges > 0) && (item.system.chargesLeft <= 0) ) return ui.notifications.warn(game.i18n.format("SAGA.Shield.noCharges", { name: item.name }));
-    const update = { "system.active": true, "system.shieldCurrent": item.system.shieldRating };
-    if ( item.system.charges > 0 ) update["system.chargesLeft"] = item.system.chargesLeft - 1;
-    await item.update(update);
-    return spendItemUse(item);
+    return raiseShield(item);
   }
 
   /** A new encounter or a new day: everything limited to that span is ready again. */

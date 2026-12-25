@@ -230,7 +230,7 @@ async function finalTotals(job, who) {
   const actor = await fromUuid(who);
   if ( !actor || ((stored.messages ?? []).length !== stored.totals.length) ) return stored.totals;
   const { afterCard } = await import("./upgrades.mjs");
-  return stored.totals.map((total, i) => { const message = game.messages.get(stored.messages[i]); return message ? Math.max(total, afterCard(message, actor)) : total; });
+  return stored.totals.map((total, i) => { const message = game.messages.get(stored.messages[i]); return message?.flags?.[ID]?.roll ? afterCard(message, actor) : total; });
 }
 
 /* -------------------------------------------- */

@@ -8,6 +8,7 @@
  */
 import { cardOffers, takeCardOffer, takeTrigger } from "./triggers.mjs";
 import { answersDamage, usesOf, spendItemUse } from "./effects.mjs";
+import { metBy, standIn } from "./powerdeeds.mjs";
 import { findUse, grantedKeys, rollUse, allUses, shownNow } from "./skilluse.mjs";
 import { placeOf, besideMaster } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
@@ -210,6 +211,9 @@ function itemAnswers(message, actor) {
     if ( seen.has(use.key) || ![...(use.answers ?? [])].length || !shownNow(actor, use) ) continue;
     const skill = [...(use.skills ?? [])].find(k => actor.system.skills?.[k]);
     if ( !skill || (!given.has(use.key) && (use.granted || (use.trained && !actor.system.skills[skill].trained))) ) continue;
+    // (One whose result stands in for a defense answers a power only where that defense is the one it meets.)
+    const stands = [...(use.effects ?? [])].filter(e => e.lendsResult && e.lendsDefense);
+    if ( stands.length && what.kinds.includes("power") && !stands.some(e => e.lendsDefense === metBy(message.flags?.[ID])) ) continue;
     seen.add(use.key);
     const giver = actor.items.find(i => [...(i.system.grantsUses ?? [])].includes(use.key));
     add(use.key, use.name, use, { use: use.key, skill }, { gone: !!(giver?.system.limit && giver.system.used), note: signed(actor.system.skills[skill].total) });
@@ -227,7 +231,9 @@ async function useItem(o) {
     if ( !use ) return null;
     const m = await rollUse(actor, o.skill, use, { prompt: promptCheck, on: (use.against === "dc") ? null : other });
     // (What it answered is remembered with it, for whatever its success brings.)
-    if ( m?.flags?.[ID]?.roll ) { m.sagaAnswers = o.message; if ( m.canUserModify(game.user, "update") ) await m.update({ [`flags.${ID}.answers`]: o.message }); }
+    if ( m?.flags?.[ID]?.roll ) { m.sagaAnswers = o.message; if ( m.canUserModify(game.user, "update") ) await m.update({ [`flags.${ID}.answers`]: o.message });
+      // (Its result may stand in for the defense that was met: what it answers is judged again by it.)
+      const made = m.flags[ID].useResult?.use ? await fromUuid(m.flags[ID].useResult.use) : null; if ( made ) await standIn(actor, made, m, m.flags[ID].roll.total ?? 0); }
     // One that answers damage: made against the damage as its DC, what it does to that damage is done.
     const fix = note && [...(use.effects ?? [])].find(e => e.leavesAt || e.cutBy || ((e.cutTimes ?? null) !== null));
     const dealt = game.messages.get(note)?.flags?.[ID]?.dealt?.amount ?? 0, total = m?.flags?.[ID]?.roll?.total ?? -Infinity;

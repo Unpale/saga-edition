@@ -174,6 +174,18 @@ const IMMUNE = { "mind-affecting effects": ["mindAffecting"], "fear effects": ["
 const skillKeys = new Map(Object.keys(SAGA.skills ?? {}).map(key => [key.toLowerCase(), key]));
 export const skillKey = text => skillKeys.get(letters(text)) ?? null;
 
+/** The choices printed in one bracket: "pistols, simple weapons", "pistols and rifles". What a further bracket holds is not cut up. */
+export function choicesOf(detail) {
+  const out = []; let depth = 0, cur = "";
+  for ( const part of String(detail ?? "").split(/([()[\],;]|\s+(?:and|&)\s+)/i) ) {
+    if ( /^[([]$/.test(part) ) depth++; else if ( /^[)\]]$/.test(part) ) depth = Math.max(0, depth - 1);
+    if ( !depth && /^(?:[,;]|\s+(?:and|&)\s+)$/i.test(part) ) { out.push(cur); cur = ""; } else cur += part;
+  }
+  return [...out, cur].map(t => t.trim().replace(/^and\s+/i, "")).filter(Boolean);
+}
+/** Whether a feat or a talent is taken for one thing chosen: a weapon group, a kind of armor, a skill. */
+const takesChoice = doc => { const s = doc.system ?? {}, says = JSON.stringify([s.modifiers ?? [], s.effects ?? [], s.conditionalFeats ?? []]); return [...(s.rules ?? [])].some(r => ["weaponProficiency", "armorProficiency", "skillFocus", "tripleCrit"].includes(r)) || says.includes("@chosen\"") || /^Skill Training$/i.test(doc.name); };
+
 /** An attack line: "Claws (2) +11* (1d8+20)", "blaster rifle +4 (3d8) with Rapid Shot". */
 export function attackOf(line) {
   const m = /^(.*?)\s*([+-]\s*\d+)\**\s*\(([^)]*)\)/.exec(String(line).replace(/\s+/g, " ").trim());
@@ -228,6 +240,17 @@ export function assemble(block, packs, picks = new Map()) {
     for ( const name of [text, base, plain, plain.replace(/\s+with\s+.*$/i, ""), ALIAS.get(norm(plain)) ?? ""].filter(Boolean) ) for ( const pack of among ) { const doc = get(pack, name); if ( doc ) return { doc, pack, quantity: count ? Number(count[1]) : 1 }; }
     return null;
   };
+  /**
+   * An entry with several choices in one bracket, "(pistols, simple weapons)", is as many entries, each with its own: where the thing takes
+   * a choice, or where each has an entry of its own in the compendium. Anything else stays as it is printed.
+   */
+  const eachChoice = (pack, entry) => {
+    if ( get(pack, entry) ) return [entry];
+    const { base, detail } = split(entry), parts = choicesOf(detail);
+    if ( parts.length < 2 ) return [entry];
+    const each = parts.map(part => `${base} (${part})`), doc = get(pack, base);
+    return ((doc && takesChoice(doc)) || each.every(name => get(pack, name))) ? each : [entry];
+  };
   const beast = b.kind === "beast", droid = b.kind === "droid";
 
   for ( const c of b.classes ) { const found = look("class", `${c.name} ${c.levels}`, () => { const doc = get("classes", c.name); return doc ? { doc, pack: "classes" } : null; }, "Class not in the compendium"); if ( found ) add(found.doc, { levels: c.levels }); }
@@ -242,9 +265,7 @@ export function assemble(block, packs, picks = new Map()) {
   // A droid with no chassis for a species: its listed scores have its degree's and its size's adjustments in them, which the system adds as well.
   if ( droid && !embedded.some(i => i.type === "species") ) for ( const source of [SAGA.droidDegrees?.[b.degree] ?? {}, SAGA.droidSizes?.[b.size]?.abilities ?? {}] ) for ( const [key, by] of Object.entries(source) ) adjust = { ...adjust, [key]: (adjust[key] ?? 0) + by };
   const trained = new Set(b.skills.filter(s => !s.fromSenses).map(s => skillKey(s.name)).filter(Boolean));
-  for ( const [pack, list, kind, word] of [["feats", b.feats, "feat", "Feat not in the compendium"], ["talents", b.talents, "talent", "Talent not in the compendium"]] ) for ( const raw of list ) {
-    const entry = tidy(raw);
-    if ( !entry || /^unassigned/i.test(entry) ) continue;
+  for ( const [pack, list, kind, word] of [["feats", b.feats, "feat", "Feat not in the compendium"], ["talents", b.talents, "talent", "Talent not in the compendium"]] ) for ( const entry of list.map(tidy).flatMap(text => (!text || /^unassigned/i.test(text)) ? [] : eachChoice(pack, text)) ) {
     const found = look(kind, entry, () => findChosen(pack, entry), word);
     if ( !found ) continue;
     const rules = [...(found.doc.system?.rules ?? [])], skill = found.choice ? skillKey(found.choice) : null, changes = {};

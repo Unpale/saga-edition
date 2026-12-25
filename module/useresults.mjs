@@ -227,6 +227,8 @@ export async function settleUse(actor, message, total, first = true) {
   const leapt = ctx.leap ? (await import("./skilluse.mjs")).leapSquares(total, ctx.leap) : null;
   if ( leapt !== null ) said.unshift(U((leapt === 1) ? "clearsOne" : "clears", { n: leapt, m: String(leapt * 1.5).replace(/\.0$/, "") }));
   if ( (leapt > 0) && first && ctx.leap.onMap ) landLeap(actor, leapt, item.name);
+  // Made in answer to something, with a result that stands in for a defense: what it answers is judged by it.
+  await (await import("./powerdeeds.mjs")).standIn(actor, item, message, total);
   if ( !message.canUserModify(game.user, "update") ) return;
   return message.update({ [`flags.${ID}.useResult`]: ctx,
     [`flags.${ID}.roll.card.outcome`]: [...base, ...((leapt !== null) ? [said.shift()] : []), ...(said.length ? [game.i18n.format("SAGA.ForcePower.given", { name: said.join(", ") })] : [])] });

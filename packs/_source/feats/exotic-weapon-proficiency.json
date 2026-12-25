@@ -22,7 +22,7 @@
     "rules": [
       "weaponProficiency"
     ],
-    "description": "<p>Choose one exotic weapon (melee or ranged); you attack with it without the -5 nonproficiency penalty. Can be taken again for a different exotic weapon.</p><p><em>Type the exotic weapon's name on this feat. Attacks with that weapon then take no -5 penalty.</em></p>",
+    "description": "<p>Choose one exotic weapon (melee or ranged); you attack with it without the -5 nonproficiency penalty. Can be taken again for a different exotic weapon.</p><p><em>Pick the exotic weapon on this feat. Attacks with that weapon then take no -5 penalty.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

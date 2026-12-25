@@ -40,7 +40,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+2 on damage rolls with the chosen weapon or group. Stacks with Weapon Specialization. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+    "description": "<p>+2 on damage rolls with the chosen weapon or group. Stacks with Weapon Specialization. Can be taken more than once for different groups.</p><p><em>Pick the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

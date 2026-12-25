@@ -13,13 +13,13 @@ eq("pending area", unfitFor({ improves: ["range"] }, { type: "weapon", system: {
 eq("other area", unfitFor({ improves: ["damage"] }, { type: "weapon", system: { stripped: ["range"] } }), []);
 console.log(p, "pass", f, "fail");
 {
-  const { followUp } = await import(`file:///${sys}/module/upgrades.mjs`);
+  const { afterCard } = await import(`file:///${sys}/module/upgrades.mjs`);
   let p2 = 0, f2 = 0; const eq2 = (n, a, b) => { a === b ? p2++ : (f2++, console.log("FAIL", n, a, b)); };
-  eq2("force adds", followUp(14, { forced: true, total: 19 }), 19);
-  eq2("reroll second lower", followUp(14, { rerollKeep: "second", total: 9 }), 9);
-  eq2("reroll better", followUp(14, { rerollKeep: "better", total: 9 }), 14);
-  eq2("reroll either higher", followUp(14, { rerollKeep: "either", total: 22 }), 22);
-  eq2("unrelated", followUp(14, { total: 30 }), 14);
+  const card = (roll, first = 14) => ({ id: "x", rolls: [{ total: first }], flags: { "saga-edition": { roll } } });
+  eq2("force adds", afterCard(card({ forced: true, total: 19 })), 19);
+  eq2("reroll second lower", afterCard(card({ rerollKeep: "second", total: 9 })), 9);
+  eq2("as rolled", afterCard(card({ total: 14 })), 14);
+  eq2("no total on the card", afterCard(card(undefined)), 14);
   console.log("card:", p2, "pass", f2, "fail");
 }
 {

@@ -93,12 +93,17 @@ const entriesOf = combat => combat?.combatants.filter(c => c.flags?.[ID]?.missil
 const pendingOf = c => c.flags[ID].missile;
 const targetOf = pending => { const t = pending.targets?.[0]; return game.scenes.get(t?.scene)?.tokens.get(t?.token) ?? null; };
 const tokenOf = pending => { for ( const s of game.scenes ) { const t = s.tokens.find(x => isMissile(x) && (x.flags[ID].thing.id === pending.id)); if ( t ) return t; } return null; };
+/** The started fight a shot is part of, whichever one this client has in view: its gunner's or its craft's, else the one where its target is. */
+export function fightOfShot(pending) {
+  const on = [...(game.combats ?? [])].filter(c => c.started), gunner = lookup(pending.gunner), vehicle = lookup(pending.vehicle), t = pending.targets?.[0];
+  return (gunner ? on.find(c => c.combatants.some(x => x.actor === gunner)) : null) ?? (vehicle ? turnTaker(vehicle)?.parent : null) ?? on.find(c => c.combatants.some(x => t && (x.tokenId === t.token))) ?? on.find(c => t && (c.scene?.id === t.scene)) ?? null;
+}
 const mid = t => { const g = t.parent.grid.size, s = t._source ?? t; return { x: s.x + t.width * g / 2, y: s.y + t.height * g / 2 }; };
 const spot = target => { const g = target.parent.grid.size, c = mid(target); return { x: Math.round(c.x - SIZE * g / 2), y: Math.round(c.y - SIZE * g / 2) }; };
 
 /** A locked missile has missed: it stays on its target. Says whether it could: only in a fight. */
 export async function holdLock(pending) {
-  if ( !game.combat?.started ) return false;
+  if ( !fightOfShot(pending) ) return false;
   return relay("missileLock", pending);
 }
 
@@ -106,9 +111,10 @@ export async function holdLock(pending) {
 const wayOf = (firer, target) => { if ( firer?.parent !== target.parent ) return { from: null, dir: 0 }; const a = mid(firer), b = mid(target); return { from: a, dir: Math.atan2(b.y - a.y, b.x - a.x) }; };
 
 async function lock(pending) {
-  const combat = game.combat, vehicle = lookup(pending.vehicle), target = targetOf(pending), firer = pending.from ? game.scenes.get(pending.from.scene)?.tokens.get(pending.from.token) : null;
-  if ( !combat?.started || !vehicle ) return;
-  const gunner = lookup(pending.gunner), by = combat.combatants.find(c => gunner && (c.actor === gunner)) ?? turnTaker(vehicle) ?? combat.combatant;
+  const combat = fightOfShot(pending), vehicle = lookup(pending.vehicle), target = targetOf(pending), firer = pending.from ? game.scenes.get(pending.from.scene)?.tokens.get(pending.from.token) : null;
+  // (Told so, whoever fired it gets the button for the second attack instead: see gunnery.mjs.)
+  if ( !combat || !vehicle ) return false;
+  const gunner = lookup(pending.gunner), taker = turnTaker(vehicle), by = combat.combatants.find(c => gunner && (c.actor === gunner)) ?? ((taker?.parent === combat) ? taker : null) ?? combat.combatant;
   const side = firer?.disposition ?? vehicle.prototypeToken.disposition;
   if ( target ) {
     const others = target.parent.tokens.filter(t => isMissile(t) && (dataOf(t).target === target.id)).map(t => (dataOf(t).dir ?? 0) + (dataOf(t).place ?? 0)), way = wayOf(firer, target);

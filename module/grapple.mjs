@@ -254,8 +254,8 @@ export async function grapple(actor, { free = false, held = false, token = null,
   // (One pinned already may be held on to at less of the turn, where something says so.)
   const pinned = holdsOn(target.actor).some(e => (holdOf(e).by === actor.uuid) && (holdOf(e).kind === "pin"));
   const cost = pinned ? actionFor(actor.system.modifiers?.reminders, "grapple", "standard") : { kind: "standard", times: 1 };
-  if ( !free && !(await takeAction(actor, cost.kind, { times: cost.times, what: G("grapple") })) ) return;
-  // The attack that begins it, unless the creature is in hand already.
+  // The attack that begins it, unless the creature is in hand already. (That attack is the action: it is taken as the attack is rolled.)
+  if ( (already || held) && !free && !(await takeAction(actor, cost.kind, { times: cost.times, what: G("grapple") })) ) return;
   if ( !already && !held ) {
     const hit = await holdAttack(actor, target, { free, label: G("grappleAttack", { name: target.name }), weapon: holdWeapon(actor, "grapple") });
     if ( !hit ) return hit;

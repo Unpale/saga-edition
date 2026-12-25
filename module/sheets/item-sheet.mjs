@@ -1,8 +1,8 @@
 import { slotsOf } from "../sounds.mjs";
 import { rowsText, parseRows, useChoices } from "../skilluse.mjs";
 import { creditText } from "../config.mjs";
-import { addFinders } from "../picker.mjs";
-import { thingName } from "../usedwith.mjs";
+import { addFinders, pickGroup } from "../picker.mjs";
+import { thingName, tiedWords } from "../usedwith.mjs";
 import { openWorkshop, namesOf } from "../workshop.mjs";
 import { ammoView, reload } from "../ammo.mjs";
 import { modeView, switchMode } from "../firemode.mjs";
@@ -266,6 +266,21 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     this.#applyPane();
     // A field that holds the name of something else has a search beside it: names are found, not typed from memory.
     addFinders(this.element);
+    // The weapon group (or armor) a feat or talent is taken for is picked: one mistyped would do nothing.
+    const group = this.element.querySelector("input[name='system.weaponGroup']");
+    if ( group && this.isEditable && !group.disabled ) {
+      const button = document.createElement("a"), open = async event => {
+        event.preventDefault(); event.stopPropagation();
+        const got = await pickGroup({ armor: !!this.item.system.rules?.has("armorProficiency"), title: this.item.name, current: group.value });
+        if ( (got !== null) && (got !== this.item.system.weaponGroup) ) await this.item.update({ "system.weaponGroup": got });
+      };
+      group.readOnly = true;
+      Object.assign(button, { className: "find-name", tabIndex: 0, innerHTML: '<i class="fa-solid fa-magnifying-glass" inert></i>' });
+      button.dataset.find = ""; button.setAttribute("role", "button");
+      button.dataset.tooltip = game.i18n.localize("SAGA.Picker.button"); button.setAttribute("aria-label", button.dataset.tooltip);
+      for ( const el of [group, button] ) { el.addEventListener("click", open); el.addEventListener("keydown", event => { if ( event.key === "Enter" ) open(event); }); }
+      group.after(button);
+    }
     for ( const input of this.element.querySelectorAll("[data-path]") ) {
       input.addEventListener("change", event => {
         event.stopPropagation();
@@ -523,6 +538,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       context.isHazard = true;
       context.hazardRows = (system.skills ?? []).map((s, i) => ({ s, index: i, path: `skills.${i}` }));
       context.hazardActions = Object.fromEntries(SAGA.actions.map(key => [key, key ? game.i18n.localize(`SAGA.Action.${key}`) : game.i18n.localize("SAGA.Hazard.skillNoAction")]));
+      context.hazardCuts = Object.fromEntries(["", "half", "collision"].map(key => [key, game.i18n.localize(`SAGA.Hazard.skillCuts.${key || "none"}`)]));
       context.hazardStations = { "": game.i18n.localize("SAGA.Hazard.skillStationNone"), ...Object.fromEntries(SAGA.crewRoles.map(key => [key, game.i18n.localize(`SAGA.Vehicle.roles.${key}`)])) };
       context.hazardSkills = Object.fromEntries([...Object.keys(SAGA.skills), "strength"].map(key => [key, game.i18n.localize(`SAGA.Skill.${key}`)]));
       context.canHazard = this.isEditable;
@@ -547,7 +563,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       ...[...(system.featChoices ?? [])].map(text => game.i18n.format("SAGA.Species.featChoiceLine", { feats: text.split("|").map(t => t.trim()).filter(Boolean).join(" / ") })),
       ...[...(system.rules ?? [])].map(rule => game.i18n.localize(`SAGA.Rule.${rule}`)),
       ...[...(system.immune ?? [])].map(key => game.i18n.format("SAGA.Immune.gives", { what: game.i18n.localize(`SAGA.Immune.name.${key}`) })),
-      ...modifiers.map(m => describeModifier(m, labelFor)),
+      ...modifiers.map(m => describeModifier(m, labelFor) + tiedWords(item, m)),
       ...(system.effects ?? []).map(effect => {
         if ( effect.addTo ) {
           const parts = [...effect.modifiers.map(m => describeModifier(m, labelFor)), effect.text].filter(Boolean);

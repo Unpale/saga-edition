@@ -28,6 +28,9 @@
     "tiers": [],
     "description": "<p>Maneuver in zero gravity. When crossing wide spaces or congested areas, an Acrobatics check at no penalty lets you arrive on target (no DC is given). As a swift action, a DC 20 check reduces your zero-gravity penalty on attack rolls and skill checks from -5 to -2.</p>",
     "common": false,
-    "effects": []
+    "effects": [],
+    "successRules": [
+      "steadyInZeroGravity"
+    ]
   }
 }

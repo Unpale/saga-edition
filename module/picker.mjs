@@ -71,6 +71,22 @@ export async function pickName(types = []) {
 }
 
 /**
+ * What a feat or talent that is taken for one kind of weapon or armor can be taken for: the groups of all the weapons there are
+ * (an exotic weapon is a group of its own), or for armor its types and each suit by name.
+ * @param {boolean} armor
+ */
+export async function pickGroup({ armor = false, title = "", current = "" } = {}) {
+  const found = new Map(), type = armor ? "armor" : "weapon";
+  const add = (name, img, words, first = false) => { const key = String(name ?? "").trim().toLowerCase(); if ( key && !found.has(key) ) found.set(key, { id: String(name).trim(), name: String(name).trim(), img, words, first }); };
+  if ( armor ) for ( const key of CONFIG.SAGA.armorTypes ) found.set(key, { id: key, name: game.i18n.localize(`SAGA.ArmorType.${key}`), img: "icons/svg/shield.svg", words: "", first: true });
+  else add("Unarmed", "icons/svg/combat.svg", "");
+  const of = e => armor ? add(e.name, e.img, "") : add(e.system?.group, e.img, e.system?.exotic ? game.i18n.localize("SAGA.Upgrade.alter.field.exotic") : "", !e.system?.exotic);
+  for ( const pack of game.packs ) if ( (pack.documentName === "Item") && pack.visible ) for ( const e of await pack.getIndex({ fields: ["type", "img", "system.group", "system.exotic"] }) ) if ( e.type === type ) of(e);
+  for ( const item of [...game.items, ...game.actors.filter(a => a.isOwner).flatMap(a => a.itemTypes[type] ?? [])] ) if ( item.type === type ) of(item);
+  return (await pickFrom([...(current ? [{ id: "", name: P("clear"), img: "icons/svg/cancel.svg", words: "", first: true }] : []), ...found.values()], { title }))?.id ?? null;
+}
+
+/**
  * The fields of an item's editor that hold the names of other things, and the kinds of thing each names.
  * A field is told by the path it saves to.
  */

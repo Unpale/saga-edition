@@ -1452,6 +1452,7 @@
 
 /* ---- Cover in the attack dialog ---- */
 .saga-roll-dialog .cover-line { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; }
+.saga-roll-dialog .cover-line[hidden] { display: none; }
 .saga-roll-dialog .cover-line .who { font-weight: bold; font-size: 13px; }
 .saga-roll-dialog .cover-line select { height: 26px; }
 .saga-roll-dialog .cover-line small { grid-column: 1 / -1; font-size: 11px; opacity: 0.75; }
@@ -3240,6 +3241,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 
 /* The search beside a field that holds another thing's name. */
 .saga a.find-name { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-left: 4px; color: var(--saga-dim); border: 1px solid var(--saga-edge); border-radius: 2px; cursor: pointer; }
+.saga input:has(+ a.find-name) { flex: 1 1 0; width: auto; min-width: 0; } .saga input[readonly]:has(+ a.find-name) { cursor: pointer; }
 .saga a.find-name:hover, .saga a.find-name:focus-visible { color: var(--saga-amber); border-color: var(--saga-amber); }
 
 /* A new design: its frame, and what the frame gives up. */
@@ -3441,6 +3443,8 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga .station-actions .turn-slot small { color: var(--saga-dim); }
 .saga .vehicle-header .effect-chips { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 4px 0; }
 .saga button.tag.fault { width: auto; min-height: 0; height: 20px; padding: 0 6px; font-size: 11px; color: var(--saga-alert); border: 1px solid var(--saga-alert); background: none; }
+.saga button.tag.saga-part-pick { display: inline-flex; align-items: center; gap: 4px; flex: none; width: auto; min-height: 0; height: 20px; margin: 0 6px; padding: 0 6px; font-size: 11px; line-height: 1; }
+.saga dl.facts .saga-part-pick { margin: 0; }
 .saga-paint-label { position: fixed; z-index: 1000; pointer-events: none; padding: 4px 8px; font: 13px var(--saga-body, sans-serif); color: #e9e4d4; background: #10161f; border: 1px solid #f0a83a; border-radius: 2px; }
 .saga-broadside .window-content { padding: 12px; gap: 10px; }
 .saga-broadside .scroll { overflow: auto; max-height: 65vh; }

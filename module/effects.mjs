@@ -19,6 +19,7 @@ import { beginTurnWaiting } from "./waiting.mjs";
 import { applyDamageTo } from "./damage.mjs";
 import { remindTurn } from "./remind.mjs";
 import { SAGA } from "./config.mjs";
+import { raisesShield, raiseShield } from "./charges.mjs";
 import { leaderOf, followersOf, fighters, entryFor, ledOf, tokenOn, groupOn, vehicleOf, crewOf } from "./leading.mjs";
 import { tokenIn } from "./standing.mjs";
 import { craftToken } from "./fleet.mjs";
@@ -277,7 +278,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       kinds: [...new Set([...(def.strikeKinds ?? []), ...((item.type === "forcePower") ? (SAGA.effectKinds ?? []).filter(k => [...(item.system?.descriptors ?? [])].some(d => String(d).toLowerCase().replace(/[^a-z]/g, "") === k.toLowerCase())) : [])])],
       rerollsInitiative: (item.type === "skillUse") ? (def.rerollsInitiative ?? "") : "", tempAtHalf: !!def.tempHalf, noEscape: !!def.noEscape, attackProvokes: !!def.attackProvokes, holdsUpTo: def.holdsUpTo ?? 0, wardsWeapon: def.wardsWeapon ?? 0, locksWeapons: [...(def.locksWeapons ?? [])], turnDamageDown: def.turnDamageDown ? readyDice(def.turnDamageDown, numbers) : "", turnDamageDownType: def.turnDamageDownType ?? "", bottomStatus: def.bottomStatus ?? "", harmLess: def.thresholdLess ?? 0, bottomAttitude: def.bottomAttitude ?? "",
       seenBy: def.seenByGiver ? source.uuid : "", needsComlink: !!def.needsComlink, jamsComms: def.jamsComms ?? 0, language: def.lendsLanguage ? (vars.language ?? "") : "",
-      takesPlaceOf: def.takesPlaceOf ?? "", endsWhen: [...(def.endsWhen ?? [])],
+      takesPlaceOf: def.takesPlaceOf ?? "", endsWhen: [...(def.endsWhen ?? [])], ...([...(def.endsWhen ?? [])].includes("giverActs") ? { gaveIn: turnMark(fightOf(source)) } : {}),
       persistent: !!def.persistent || (!!def.stepsAfter && (useMore(source, item, "stepsPersistent") > 0)), endsWhenChosen: !!def.endsWhenChosen, nextDamage: def.nextDamage ?? "", endsWhenHurt: !!def.endsWhenHurt, proneAfter: !!def.proneAfter, endsWhenStruck: !!def.endsWhenStruck, allConcealed: def.allConcealed ?? "", barsAnswers: [...(def.barsAnswers ?? [])], powerSteps: def.powerSteps ?? 0, givesConcealment: !!def.givesConcealment, givesTotalConcealment: !!def.givesTotalConcealment, concealsAlso: def.concealsAlso ?? "", noOpportunityOn: !!def.noOpportunityOn, noOpportunityBeside: !!def.noOpportunityBeside, bars: def.noAttackOn ? { on: def.noAttackOn, within: def.noAttackWithin ?? 0, still: !!def.stillOpportunity, coverFrees: !!def.coverFrees } : null, endsWhenTried: def.endsWhenTried ?? "", losesEverywhere: [...(def.losesEverywhere ?? [])], endsAtTop: !!def.endsAtTop, endsAtFullHp: !!def.endsAtFullHp, costsSwift: def.costsSwift ?? "", turnTempHp: def.turnTempHp ? Math.max(0, Math.floor(evalFormula(def.turnTempHp, numbers))) : 0, givesTo, turnHealMost: def.turnHealMost ? Math.floor(evalFormula(def.turnHealMost, numbers)) : 0, attackSteps: def.attackSteps ?? 0, blocksUse: !!def.blocksUse, allowsAgain: def.allowsAgain ?? "", freesGrapple: !!def.freesGrapple, delaysDamage: !!def.delaysDamage, shieldMax: def.shieldRating ?? 0, shieldNow: def.shieldRating ?? 0, prone: !!def.prone, removes: [...(def.removes ?? [])], clearsPersistent: !!def.clearsPersistent, endsHazards: [...(def.endsHazards ?? [])], heal: def.heal ? { formula: def.heal, data: numbers } : null, anchor: def.anchor ?? "",
       atMargin: def.atMargin ?? null,
       // Given by a check result of at least this much (a Force power's).
@@ -354,10 +355,13 @@ export const answersDamage = def => !!(def.holdsDamage || def.cutFromShield || d
 /** Whether what an effect gives comes after the effect is in place: its own numbers count against the damage it answers. */
 const countsFirst = def => (def.applies === "self") && answersDamage(def) && !!(def.modifiers ?? []).length;
 
+/** Whether an effect gives hit points back besides changing the damage it answers: those come once that damage has been dealt again, or taking it back would undo them. */
+export const healsAfter = def => (def.applies === "self") && answersDamage(def) && !!def.heal && !(def.modifiers ?? []).length;
+
 /** Whether an effect definition leaves anything behind, or only acts at the moment it is used. */
 /** Whether a weapon runs on a cell, a power pack or a generator. */
 const onPower = s => !!s.lightsaber || /cell|pack|generator/i.test(s.ammoType ?? "") || (s.damageType === "energy");
-const lingers = def => !!(def.openToTarget || def.turnForce || def.barsPower || def.keepsDie || def.lendsOwnDefense || def.cannotNotice || def.placesGun || def.roughAround || def.proneAfter || def.endsWhenStruck || def.allConcealed || [...(def.barsAnswers ?? [])].length || def.powerSteps || def.holds || def.noEscape || def.attackProvokes || def.wardsWeapon || [...(def.locksWeapons ?? [])].length || def.turnSteps || def.stepStatus || def.suffocates || def.stepsAfter || def.sizeStep || def.eachRound || [...(def.losesTypes ?? [])].length || def.growsWhenHurt || def.shotFrom || def.turnDamage || def.turnHeal || def.givesTotalConcealment || def.givesConcealment || def.noOpportunityOn || def.noAttackOn || def.endsWhenTried || [...(def.losesEverywhere ?? [])].length || def.endsAtTop || def.endsAtFullHp || def.costsSwift || def.turnTempHp || def.attackSteps || def.losesAction || [...(def.blocksActions ?? [])].length) || !((def.bladeOut || def.stopsMove || def.grants || def.regains || def.pushes || def.givesAction || def.restoresShield || def.makesRough || def.swaps || def.addsToRoll || def.negates || def.setsInitiative || def.swapsInitiative || def.makesReroll || def.undoesPush || def.forgetsRepeat || def.forgoesPowers || def.makesPersistent || def.strikes || isDeed(def) || answersDamage(def)) && !def.text && !def.nextDamage && !(def.modifiers ?? []).length && ![...(def.statuses ?? [])].length) && !!((def.modifiers ?? []).length || def.nextDamage || def.blocksUse || def.delaysDamage || def.shieldRating || [...(def.statuses ?? [])].length || def.text || (def.duration && (def.duration !== "manual")));
+export const lingers = def => !!(def.openToTarget || def.flatFooted || def.turnForce || def.barsPower || def.keepsDie || def.lendsOwnDefense || def.cannotNotice || def.placesGun || def.roughAround || def.proneAfter || def.endsWhenStruck || def.allConcealed || [...(def.barsAnswers ?? [])].length || def.powerSteps || def.holds || def.noEscape || def.attackProvokes || def.wardsWeapon || [...(def.locksWeapons ?? [])].length || def.turnSteps || def.stepStatus || def.suffocates || def.stepsAfter || def.sizeStep || def.eachRound || [...(def.losesTypes ?? [])].length || def.growsWhenHurt || def.shotFrom || def.turnDamage || def.turnHeal || def.givesTotalConcealment || def.givesConcealment || def.noOpportunityOn || def.noAttackOn || def.endsWhenTried || [...(def.losesEverywhere ?? [])].length || def.endsAtTop || def.endsAtFullHp || def.costsSwift || def.turnTempHp || def.attackSteps || def.losesAction || [...(def.blocksActions ?? [])].length) || !((def.bladeOut || def.stopsMove || def.grants || def.regains || def.pushes || def.givesAction || def.restoresShield || def.makesRough || def.swaps || def.addsToRoll || def.negates || def.setsInitiative || def.swapsInitiative || def.makesReroll || def.undoesPush || def.forgetsRepeat || def.forgoesPowers || def.makesPersistent || def.strikes || isDeed(def) || answersDamage(def)) && !def.text && !def.nextDamage && !(def.modifiers ?? []).length && ![...(def.statuses ?? [])].length) && !!((def.modifiers ?? []).length || def.nextDamage || def.blocksUse || def.delaysDamage || def.shieldRating || [...(def.statuses ?? [])].length || def.text || (def.duration && (def.duration !== "manual")));
 
 /** The numbers of the one using an effect, for formulas. */
 function sourceData(source, item) {
@@ -838,6 +842,12 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   if ( def && asTarget && (def.applies === "self") ) def = { ...def, applies: "target" };
   if ( !def ) return;
   if ( actor.system.suspended?.has(item.id) ) return ui.notifications.warn(game.i18n.format("SAGA.Class.suspended", { names: item.name }));
+  // An energy shield's own button switches the shield on, as its lamp does.
+  if ( !free && !trigger && raisesShield(item, def) ) {
+    const act = item.system.action || def.action;
+    if ( act && !(await takeAction(actor, act, { times: item.system.actionTimes ?? 1, what: item.name, deed: "activate" })) ) return false;
+    return raiseShield(item);
+  }
   // A class's feature waits for its class level.
   if ( (def.fromLevel > 0) && (item.type === "class") && ((item.system.levels ?? 0) < def.fromLevel) ) return ui.notifications.warn(game.i18n.format("SAGA.Effect.notYet", { name: def.label || item.name, level: def.fromLevel }));
   // About one power alone: the one that set it off, or, used by hand, the latest one aimed at its user.
@@ -1080,7 +1090,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     if ( !near.length ) { ui.notifications.warn(game.i18n.format("SAGA.Follower.noneBeside", { name: def.label || item.name, kind: def.followerSpecies || game.i18n.localize("SAGA.Follower.aFollower"), target: aimedAt[0]?.name ?? game.i18n.localize("SAGA.Follower.theTarget") })); if ( !game.user.isGM ) return; }
     else vars = { ...vars, followerStr: Math.max(...near.map(a => a.system.abilities.str.mod)) };
   }
-  let after = null;
+  let after = null, before = null;
   let data = effectData(item, def, actor, { amount, vars, target: aimedAt[0]?.actor.uuid ?? "" });
   const lend = d => {
     if ( def.lendsResult && vars.total ) foundry.utils.setProperty(d, `flags.${ID}.lentResult`, vars.total);
@@ -1182,7 +1192,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     if ( def.poisonAttack ) { await (await import("./poison.mjs")).coatOwn(actor, item, def); return true; }
     // What it gives besides: an attack, a move, a power back. Once the effect itself is in place.
     const other = aimedAt[0]?.actor ?? null, gifts = () => import("./triggers.mjs").then(T => T.giveBesides(actor, item, def, { other, weapon, note, attacker, vars: { ...vars, amount } }));
-    if ( def.bladeOut || def.stopsMove || def.takesForce || def.pushesAround || def.placesBeyond || def.regainsUse || def.strikeOnHit || def.undoesSteps || def.raisesDarkSide || def.attunesArmor || [...(def.endsKinds ?? [])].length || def.grants || def.regains || def.pushes || def.pushesFormula || def.givesAction || def.restoresShield || def.makesRough || def.swaps || def.addsToRoll || def.negates || def.setsInitiative || def.swapsInitiative || def.makesReroll || def.undoesPush || def.forgetsRepeat || def.forgoesPowers || def.strikes || def.tellsGm || isDeed(def) || answersDamage(def) ) { if ( countsFirst(def) ) after = gifts; else setTimeout(gifts, 60); }
+    if ( def.bladeOut || def.stopsMove || def.takesForce || def.pushesAround || def.placesBeyond || def.regainsUse || def.strikeOnHit || def.undoesSteps || def.raisesDarkSide || def.attunesArmor || [...(def.endsKinds ?? [])].length || def.grants || def.regains || def.pushes || def.pushesFormula || def.givesAction || def.restoresShield || def.makesRough || def.swaps || def.addsToRoll || def.negates || def.setsInitiative || def.swapsInitiative || def.makesReroll || def.undoesPush || def.forgetsRepeat || def.forgoesPowers || def.strikes || def.tellsGm || isDeed(def) || answersDamage(def) ) { if ( countsFirst(def) ) after = gifts; else if ( healsAfter(def) ) before = gifts; else setTimeout(gifts, 60); }
   }
   // An attack of its own: what it does waits for the attack to hit.
   if ( def.strikeOnHit && !free ) return true;
@@ -1259,6 +1269,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   };
   if ( def.followersToo ) for ( const a of followersOf(actor) ) if ( tokenOn(a, tokenIn(actor)?.parent ?? globalThis.canvas?.scene) && !a.statuses.has("dead") ) await applyTo(a, data, def.steps, keep, tempHp);
   if ( def.letsGo ) for ( const h of marksHeld(actor, def.marksAs || item.name) ) await relay("endEffects", { actor: h.actor.uuid, ids: [h.e.id] });
+  if ( before ) await before();
   if ( def.applies === "self" ) { const own = await share(actor), made = await applyTo(actor, own.data, own.steps, keep, tempHp); if ( after ) await after(); return made; }
 
   const targets = aimedAt;
@@ -1595,6 +1606,9 @@ async function endTurn(combat) {
   const prev = combat.previous?.combatantId ? combat.combatants.get(combat.previous.combatantId) : null;
   const actor = prev?.actor, hp = actor?.system.hp;
   await followersHold(prev);
+  // What it put on others for as long as it does nothing else is over once it has acted.
+  if ( actor ) { const spent = { acted: !!(prev.getFlag(ID, "actions")?.log?.length || prev.getFlag(ID, "moved")), turn: turnMark(combat, combat.previous.round) };
+    for ( const who of fighters(combat) ) { const ids = overOnceActed(who.effects, actor.uuid, spent).map(e => e.id); if ( ids.length ) await who.deleteEmbeddedDocuments("ActiveEffect", ids); } }
   for ( const who of groupOn(actor) ) if ( who.getFlag(ID, "maneuversBack") ) {
     await who.unsetFlag(ID, "maneuversBack");
     const spent = (who.itemTypes?.maneuver ?? []).filter(item => item.system.spent).map(item => ({ _id: item.id, "system.spent": false }));
@@ -1787,6 +1801,12 @@ async function movementBack(entry, token) {
   await entry.setFlag(ID, "actions", noted(pool, movementUndone(pool, raw, entry.actor?.system.movement?.total ?? entry.actor?.system.speed ?? 6)));
   if ( !raw && entry.getFlag(ID, "moved") ) await entry.unsetFlag(ID, "moved");
 }
+
+/** A round of a fight, to know again. */
+const turnMark = (fight, round = fight?.round) => fight ? `${fight.id}.${round}` : "";
+
+/** The effects among these that end with the turn just over: their giver took an action in it (`endsWhen`: "giverActs"), and it is not the turn they were given in. */
+export const overOnceActed = (effects, giver, { acted = false, turn = "" } = {}) => acted ? endingWhen(effects, "giverActs").filter(e => (e.flags[ID].fromActor === giver) && (e.flags[ID].gaveIn !== turn)) : [];
 
 /** The effects a creature carries that are over when it does this ("moves", "stands"). */
 export const endingWhen = (effects, what) => [...(effects ?? [])].filter(e => [...(e.flags?.[ID]?.endsWhen ?? [])].includes(what));

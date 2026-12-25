@@ -19,19 +19,11 @@
 
 import { cardOffers, lendersFor } from "./triggers.mjs";
 import { answersOn } from "./reactions.mjs";
+import { standing, verdictLine, sumText } from "./verdict.mjs";
 
 const ID = "saga-edition";
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 const C = (key, data) => data ? game.i18n.format(`SAGA.Card.${key}`, data) : game.i18n.localize(`SAGA.Card.${key}`);
-
-/** How a roll stands against what it was set against. `good` is null when it was set against nothing. */
-export function standing(roll) {
-  const v = roll.verdict, total = roll.total ?? 0, natural = roll.natural ?? 0;
-  if ( v?.kind === "attack" ) return { good: (natural !== 1) && ((natural === 20) || (total >= v.defense)), by: total - v.defense, name: v.name, defense: v.defense, label: v.label };
-  if ( v?.kind === "versus" ) return { good: total >= v.defense, by: total - v.defense, name: v.name, defense: v.defense, label: v.label };
-  if ( v?.kind === "dc" ) return { good: !!v.sure || (total >= v.dc), by: total - v.dc, dc: v.dc };
-  return { good: null };
-}
 
 /** What is plain to see about a creature: where it is on the condition track, and its conditions. */
 function stateOf(actor) {
@@ -84,7 +76,7 @@ export function drawCard(message, html) {
   else if ( c.banner && !c.damageOnly ) banner = `<p class="sc-verdict note"><b>${esc(c.banner)}</b></p>`;
 
   // The two figures.
-  const dieText = (c.dice && (r.natural || c.dice !== "1d20")) ? `${c.dice === "1d20" ? r.natural : c.dice} ${c.mod >= 0 ? "+" : "−"} ${Math.abs(c.mod)}` : "";
+  const dieText = sumText(r);
   const checkCell = c.damageOnly ? "" : `<div class="sc-cell"><span class="sc-l">${C(c.attack ? "attack" : "check")}</span><b class="sc-n">${r.total}</b>${full && dieText ? `<small>${esc(dieText)}</small>` : ""}</div>`;
   const kinds = r.damageKinds ?? [];
   const labels = { normal: "rollDamage", second: "rollSecond", crit: "rollCrit" };
@@ -114,12 +106,13 @@ export function drawCard(message, html) {
   const tags = [...stateOf(target), ...((r.history ?? []).map(h => ({ text: h.tag })).filter(t => t.text))];
   const tagLine = tags.length ? `<p class="sc-tags">${tags.map(t => `<span class="${t.bad ? "bad" : ""}">${esc(t.text)}</span>`).join("")}</p>` : "";
 
-  // An area: one line for each creature in it.
+  // An area: one line for each creature in it. (Whoever has been given its share is marked, and left out of Apply to all.)
+  const had = t => (dmg?.taken ?? []).includes(`${t.scene}.${t.token}`), waits = area.some(t => (t.amount > 0) && !had(t));
   const rows = many ? `<div class="sc-rows">${area.map((t, i) => {
     const hit = t.share !== "none";
-    const them = game.scenes.get(t.scene)?.tokens.get(t.token)?.actor;
+    const them = game.scenes.get(t.scene)?.tokens.get(t.token)?.actor, taken = had(t);
     return `<div class="sc-row"><b>${esc(t.name)}</b><span class="${hit ? "good" : "bad"}">${t.label ? esc(t.label) : game.i18n.localize(`SAGA.Area.share.${t.share}`)}${("amount" in t) ? ` · ${t.amount}` : ""}${(t.more && t.amount) ? ` <small>${esc(game.i18n.format("SAGA.Template.twoMore", { n: t.more }))}</small>` : ""}${t.note ? ` <small>${esc(t.note)}</small>` : ""}</span>
-      ${("amount" in t) && them?.isOwner ? `<button type="button" class="sc-key" data-saga-apply-one="${i}">${C("apply")}</button>` : ""}</div>`;
+      ${("amount" in t) && them?.isOwner ? `<button type="button" class="sc-key" data-saga-apply-one="${i}">${taken ? '<i class="fa-solid fa-check" inert></i> ' : ""}${C(taken ? "applyAgain" : "apply")}</button>` : ""}</div>`;
   }).join("")}</div>` : (c.areaKind ? `<p class="sc-quiet">${game.i18n.localize("SAGA.Area.nobody")}</p>` : "");
 
   // Applying the damage.
@@ -129,7 +122,7 @@ export function drawCard(message, html) {
   const runs = t => !!game.scenes.get(t.scene)?.tokens.get(t.token)?.actor?.isOwner;
   const mayApply = many ? area.some(runs) : ((who === "targeted") || (dmg?.targets ?? []).some(runs));
   const applyRow = (!dmg || !mayApply) ? "" : many
-    ? `<div class="sc-apply"><button type="button" class="sc-main" data-saga-apply-area="1">${C("applyAll")}</button></div>`
+    ? `<div class="sc-apply"><button type="button" class="sc-main" data-saga-apply-area="1"${(dmg.taken?.length && !waits) ? " disabled" : ""}>${C("applyAll")}</button></div>`
     : `<div class="sc-apply"><button type="button" class="sc-main" data-saga-apply-damage="full" data-who="${who}" data-tooltip="${esc(C(who === "targets" ? "toTargets" : "toTargeted"))}">${C("applyN", { n: dmg.total })}</button>
         <button type="button" class="sc-key" data-saga-apply-damage="half" data-who="${who}">${C("half")}</button></div>`;
 
@@ -153,7 +146,9 @@ export function drawCard(message, html) {
   const foot = [...lent, ...strikes, ...offers, ...after, ...rerolls, ...force, ...answer];
 
   // What it is made of: for the GM and for whoever rolled.
-  const made = full ? [...(c.lines ?? []), ...(c.notes ?? []), ...(r.history ?? []).map(h => h.line).filter(Boolean), ...(d?.notes ?? [])] : [];
+  const lines = [...(c.lines ?? [])];
+  if ( (r.verdict?.line >= 0) && (r.verdict.line < lines.length) ) lines[r.verdict.line] = verdictLine(r);
+  const made = full ? [...lines, ...(c.notes ?? []), ...(r.history ?? []).map(h => h.line).filter(Boolean), ...(d?.notes ?? [])] : [];
   const remember = full ? (c.remember ?? []) : [];
   const breakdown = (made.length || remember.length) ? `<details class="sc-more"><summary>${C("breakdown")}</summary>
     ${made.length ? `<ul>${made.map(line => `<li>${esc(line)}</li>`).join("")}</ul>` : ""}

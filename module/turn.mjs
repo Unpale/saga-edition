@@ -14,6 +14,7 @@
  */
 import { squaresOf } from "./ground.mjs";
 import { SAGA } from "./config.mjs";
+import { actionFor } from "./modifiers.mjs";
 import { leaderOf, followersOf, ledOf, setLed, orderNeed, noteOrder, unwalk, movesFor, mayOrder, commandersOf, swiftsFor } from "./leading.mjs";
 
 const ID = "saga-edition";

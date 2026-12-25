@@ -897,7 +897,14 @@
       "pilotBest": "Destiny: the next Pilot check aboard {ship}",
       "shipNoOther": "No other ship was picked.",
       "shipRedirected": "The {amount} damage {ship} took goes to {other} instead.",
-      "ownReward": "What the destiny gives"
+      "ownReward": "What the destiny gives",
+      "missWhich": "The attack",
+      "missRow": "{name}: {attack}",
+      "shieldWhich": "The damage",
+      "shieldRow": "{amount} to {name}",
+      "didMiss": "{attack} by {name} misses after all.",
+      "didShield": "{taker} takes the {amount} damage meant for {name}.",
+      "beyondReach": "{name} is not within the reach of {other}."
     },
     "Combat": {
       "followerActs": "{name} follows {leader} and acts on their turn, so it has no place of its own in the order.",
@@ -1724,7 +1731,8 @@
       "needs": "needs {names}",
       "alsoRequires": "also requires {text}",
       "gainTechnique": "A Force technique: add it on the Force tab.",
-      "gainSecret": "A Force secret: add it on the Force tab."
+      "gainSecret": "A Force secret: add it on the Force tab.",
+      "takenOff": "Taken off {name}: {names}."
     },
     "SkillsAuto": "automatic",
     "SkillGranted": "Trained automatically by a species, feat or talent",
@@ -1925,6 +1933,8 @@
       "regrowsLimbs": "Lost limbs grow back",
       "secondReaction": "Two different answers to one thing, once",
       "gravityAdapted": "No penalties from low, high or zero gravity",
+      "steadyInGravity": "No attack penalty from low or high gravity",
+      "steadyInZeroGravity": "Zero gravity costs -2 on attacks and skill checks, not -5",
       "lowGravityNative": "Native to low gravity: no penalties there",
       "highGravityNative": "Native to high gravity: no penalties there",
       "zeroGravityNative": "Native to zero gravity: no penalties there",
@@ -3199,7 +3209,7 @@
       "oncePerTarget": "Uses are counted for each target",
       "targetNeeds": "The target must be (flanked, darkSide, living, ally, enemy)",
       "takesPlaceOf": "Taken in place of (ends that effect of the same giver)",
-      "endsWhen": "Ends when its carrier (moves, stands)",
+      "endsWhen": "Ends when its carrier (moves, stands) or its giver (giverActs) does",
       "alsoTarget": "The creature they are near has it too, while it stands",
       "gmTells": "What it shows is the GM's to say (the GM is asked, the player told)",
       "seenByGiver": "Its carrier counts as in its giver's line of sight",
@@ -3831,7 +3841,8 @@
       "hidden": "Rolled out of your sight.",
       "condition": "Condition {step}",
       "added": "Added",
-      "whole": "not halved"
+      "whole": "not halved",
+      "applyAgain": "Apply again"
     },
     "AttackDialog": {
       "weapon": "Weapon",
@@ -5043,7 +5054,8 @@
       "none": "Nothing matches.",
       "world": "world",
       "find": "Find: {what}",
-      "button": "Search for it"
+      "button": "Search for it",
+      "clear": "None"
     },
     "Yard": {
       "facts": {
@@ -5830,6 +5842,15 @@
       "skillsHint": "Checks that help against it. Each is a button on its card; one that ends it takes it off the creature seen to.",
       "skillWhich": "Skill",
       "skillAvoids": "Keeps it from happening",
+      "skillCuts": {
+        "label": "Success cuts its damage",
+        "none": "No",
+        "half": "To half",
+        "collision": "As a collision"
+      },
+      "cutAlready": "{name} has already cut the damage of this one.",
+      "cutTried": "{name} has already made this check.",
+      "cutAllOut": "{name} is moving all-out: no check against a collision.",
       "skillStation": "Aboard a craft, made by its",
       "skillStationNone": "Pilot (none named)",
       "skillEnds": "Success ends it",
@@ -7431,7 +7452,8 @@
       "grappleAnswers": "A flying or hovering target may answer it with a grapple check",
       "needsSight": "Needs line of sight",
       "needsHearing": "Needs to be heard",
-      "outOfSight": "{name} is out of sight."
+      "outOfSight": "{name} is out of sight.",
+      "stoodIn": "{why}: {name}’s result of {total} stands in for {defense} Defense."
     },
     "Blade": {
       "light": "Ignite",
@@ -9168,7 +9190,10 @@
     "Stack": {
       "tip": "How many you carry. Shift-click: five at a time.",
       "added": "{name}: now {count}.",
-      "noneLeft": "No {name} left to throw."
+      "noneLeft": "No {name} left to throw.",
+      "handOver": "Hand Over",
+      "partOf": "{name} is part of {of} and does not change hands.",
+      "noneToGive": "There is no {name} left."
     },
     "Hud": {
       "on": "left",
@@ -13560,6 +13585,9 @@
       "sight": "Sight",
       "hearing": "Hearing",
       "noThing": "None chosen",
+      "choosePart": "Choose the part",
+      "madeWithIt": "made with {name}",
+      "itInUse": "while {name} is in use",
       "nobody": "Nobody",
       "ground": {
         "title": "Kind of Ground",

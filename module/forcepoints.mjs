@@ -8,6 +8,7 @@ import { sitePays, whoPays } from "./darksite.mjs";
 import { destinyGain, sortDestinies } from "./destiny.mjs";
 import { takeAction } from "./turn.mjs";
 import { thisLevel } from "./temptation.mjs";
+import { heldByLock, hitPointsAfter } from "./progression.mjs";
 
 const ID = "saga-edition";
 /** The optional rules of this section of the settings. */
@@ -70,7 +71,45 @@ function registerRecoveryAtEnd() {
  */
 export const isHomeWorld = (homeOf, species) => !!String(species ?? "").trim() && [...(homeOf ?? [])].some(name => String(name).trim().toLowerCase() === String(species).trim().toLowerCase());
 
+/** The levels of a character: hit points that go along with the most they can be, and what a locked level holds. */
+function registerLevels() {
+  const mine = userId => userId === game.user.id, owner = item => (item.parent instanceof foundry.documents.Actor) ? item.parent : null;
+  // How things stood is noted on the change itself, and looked at again once the character has been worked out anew.
+  const before = (actor, options, changes = null) => {
+    const s = actor?.system;
+    if ( !s?.hp || !s.progression || s.isFollower || options.sagaHp || (changes?.system?.hp?.value !== undefined) ) return;
+    options.sagaHp = { was: s.hp.max, full: s.hp.value >= s.hp.max, levels: !!changes?.system?.progression };
+  };
+  const after = (actor, options) => {
+    const at = options.sagaHp;
+    if ( !actor || !at || at.seen ) return;
+    at.seen = true;
+    setTimeout(() => {
+      const s = actor.system, making = at.full && s.hasProgression && !s._source.progression.some(e => e.locked);
+      const to = (!making && !at.levels) ? null : hitPointsAfter({ value: making ? at.was : s.hp.value, was: at.was, max: s.hp.max, levels: at.levels, making });
+      if ( (to !== null) && (to !== s.hp.value) ) actor.update({ "system.hp.value": to });
+    }, 0);
+  };
+  Hooks.on("preUpdateActor", (actor, changes, options, userId) => { if ( mine(userId) ) before(actor, options, changes); });
+  Hooks.on("updateActor", (actor, changes, options, userId) => { if ( mine(userId) ) after(actor, options); });
+  Hooks.on("preCreateItem", (item, data, options, userId) => { if ( mine(userId) ) before(owner(item), options); });
+  Hooks.on("preUpdateItem", (item, changes, options, userId) => { if ( mine(userId) ) before(owner(item), options); });
+  for ( const hook of ["createItem", "deleteItem"] ) Hooks.on(hook, (item, options, userId) => { if ( mine(userId) ) after(owner(item), options); });
+  Hooks.on("updateItem", (item, changes, options, userId) => { if ( mine(userId) ) after(owner(item), options); });
+  // What a locked level rests on, its class or a choice made on it, is not a player's to delete.
+  Hooks.on("preDeleteItem", (item, options, userId) => {
+    if ( !mine(userId) ) return;
+    const actor = owner(item), list = actor?.system._source?.progression;
+    if ( !game.user.isGM && !options.sagaUndone && heldByLock(list, item.id) ) {
+      ui.notifications.warn((item.type === "class") ? "SAGA.Progress.denied.class" : "SAGA.Progress.denied.choice", { localize: true });
+      return false;
+    }
+    before(actor, options);
+  });
+}
+
 export function registerForcePoints() {
+  registerLevels();
   // A planet of origin is a world its character was raised on that is not the home of their species: taking one's own home world, or a
   // species whose home the character's planet of origin is, is refused to a player; the GM is told and it stands.
   Hooks.on("preCreateItem", (item, data, options, userId) => {
@@ -303,7 +342,7 @@ export async function useForcePoint(actor) {
   const content = `<div class="saga-roll-dialog">
     <p class="hint">${F("useHint")}</p>
     ${option("darkSide", F("lower"), `${F(lost ? "lowerLost" : atoned ? "lowerDone" : slow ? "lowerSlow" : "lowerHint")}${(price > 1) ? ` ${game.i18n.format("SAGA.Force.lowerPrice", { n: price })}` : ""}`, !(s.darkSide > 0) || poor || lost || atoned || (slow && !!combatantOf(actor)))}
-    ${option("death", F("death"), F("deathHint"))}
+    ${option("death", F("death"), F("deathHint"), !actor.statuses.has("dead"))}
     ${option("power", F("power"), F("powerHint"), !powers.length)}
     ${powers.length ? `<div class="form-group"><label>${F("which")}</label><div class="form-fields"><select name="power">${powers.map(p => `<option value="${p.id}">${escape(p.name)}</option>`).join("")}</select></div></div>` : ""}
     ${((powers.length > 1) && (s.modifiers?.totals?.["power.regain"] > 0)) ? `<div class="form-group"><label>${F("whichToo")}</label><div class="form-fields"><select name="power2">${powers.map((p, i) => `<option value="${p.id}"${(i === 1) ? " selected" : ""}>${escape(p.name)}</option>`).join("")}</select></div></div>` : ""}
@@ -316,6 +355,8 @@ export async function useForcePoint(actor) {
     rejectClose: false
   });
   if ( !picked?.use ) return;
+  // Avoiding death is for one who has just been killed: the point is spent there, and they live, unconscious.
+  if ( picked.use === "death" ) return (await import("./recovery.mjs")).avoidDeath(actor);
   // Lowering the Dark Side Score is a swift action; the other two are reactions.
   if ( (picked.use === "darkSide") && !slow && !(await takeAction(actor, "swift", { what: F("lower") })) ) return;
   if ( !(await spendForcePoint(actor, { ask: false })) ) return;
@@ -325,7 +366,6 @@ export async function useForcePoint(actor) {
     if ( slow ) { await actor.setFlag(ID, "atoned", s.level); await (await import("./clock.mjs")).spendTime(actor, { name: F("atoning"), takes: "1", takesUnit: "day" }); }
     return say(actor, game.i18n.format(slow ? "SAGA.Force.didAtone" : "SAGA.Force.didLower", { name: actor.name, score: Math.max(0, (s.darkSide ?? 0) - 1) }));
   }
-  if ( picked.use === "death" ) return say(actor, game.i18n.format("SAGA.Force.didDeath", { name: actor.name }));
   const power = actor.items.get(picked.power);
   // (Some have two back for it.)
   const back = [...new Set([power, (s.modifiers?.totals?.["power.regain"] > 0) ? actor.items.get(picked.power2) : null].filter(Boolean))];

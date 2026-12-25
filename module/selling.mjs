@@ -5,14 +5,15 @@
  * closed. The GM is told, as of a purchase.
  */
 import { creditText } from "./config.mjs";
+import { countOf } from "./loot-rules.mjs";
 
 const ID = "saga-edition";
 const L = (key, data) => data ? game.i18n.format(`SAGA.Sell.${key}`, data) : game.i18n.localize(`SAGA.Sell.${key}`);
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 
-/** What can be sold: gear of a price, not an upgrade fitted to something. */
+/** What can be sold: gear of a price of which there is some left; not an upgrade fitted to something, nor a part that is in a body. */
 const SELLABLE = ["weapon", "armor", "equipment", "upgrade"];
-export const sellable = item => !!item && SELLABLE.includes(item.type) && (((Number(item.system.cost) || 0) > 0) || (chartedWorth(item) > 0)) && !item.system.fittedTo && !item.system.useOnly;
+export const sellable = item => !!item && SELLABLE.includes(item.type) && (((Number(item.system.cost) || 0) > 0) || (chartedWorth(item) > 0)) && !item.system.fittedTo && !item.system.useOnly && !item.system.implant && (countOf(item) > 0);
 /** What is still on a credit chip (chips.mjs): sold with it, that would be lost, so such a chip is not sold. */
 export const stillOn = item => item?.system?.holdsCredits ? Math.max(0, Number(item.system.credits) || 0) : 0;
 /** A route the party charted themselves (navdata.mjs) fetches what the GM says it is worth, no more and no less; nothing while the GM has said nothing. */
@@ -52,13 +53,16 @@ async function howMany(item) {
 /** Sell so many of it, once its owner is sure: a stack asks how many, anything else whether. */
 export async function sell(actor, item, count = null, { to = null } = {}) {
   if ( !game.user.isGM && (await import("./shop.mjs")).locked() ) return ui.notifications.warn(L("closed"));
+  if ( !sellable(item) ) return;
   if ( stillOn(item) ) return ui.notifications.warn(L("loaded", { name: item.name, amount: money(stillOn(item)) }));
   if ( count === null ) {
     if ( (item.system.quantity ?? 1) > 1 ) count = await howMany(item);
     else count = (await foundry.applications.api.DialogV2.confirm({ window: { title: L("title"), icon: "fa-solid fa-coins" }, rejectClose: false,
       content: `<p>${esc(L("ask", { what: item.name, price: money(saleOf(item, 1)) }))}</p>` })) ? 1 : null;
   }
-  if ( !count || !actor.items.has(item.id) || stillOn(item) ) return;
+  // (It may have been used up while the question stood open.)
+  if ( !count || !actor.items.has(item.id) || stillOn(item) || !sellable(item) ) return;
+  count = Math.min(count, Math.max(1, countOf(item)));
   const price = saleOf(item, count), what = named(item, count);
   const { changeCredits } = await import("./ledger.mjs");
   await changeCredits(actor, price, to ? L("whyTo", { what, vendor: to.name }) : L("why", { what }));

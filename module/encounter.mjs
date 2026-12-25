@@ -324,6 +324,11 @@ export function tallyOf(messages, combat, uuid, attacks) {
   return t;
 }
 
+/** The notes of damage that belong to one fight: done in it, to somebody in it, and not taken back. (A note with no fight on it is older than that.) */
+export const fightNotes = (messages, fight, actors) => messages.filter(m => { const f = m.flags?.[ID]; return f?.undo && !f.undone && ((f.fight ?? fight) === fight) && actors.includes(f.undo.actor); });
+/** How many rounds were fought: up to the last one in which somebody was hurt; with no notes, all there were. */
+export const roundsFought = (notes, all) => Math.max(0, ...notes.map(m => m.flags[ID].round ?? 0)) || all;
+
 async function fightOver(combat) {
   const start = combat.flags?.[ID]?.start;
   if ( !lead() || !start || (combat.round < 1) ) return;
@@ -340,9 +345,9 @@ async function fightOver(combat) {
   // What it took and what was dealt, against what the sheets alone would have done: only a fight that was fought out says anything.
   // Counted from the notes of damage, or from the hit points themselves where that is more (the chat was cleared, or a number typed).
   let said = "";
-  const notes = since.filter(m => m.flags?.[ID]?.undo && !m.flags[ID].undone), began = a => start.hp[a.uuid.replaceAll(".", "_")] ?? [a.system.hp.max, 0, 0];
+  const notes = fightNotes(since, combat.id, [...ours, ...foes.map(c => c.actor)].map(a => a.uuid)), began = a => start.hp[a.uuid.replaceAll(".", "_")] ?? [a.system.hp.max, 0, 0];
   const lostBy = a => { const own = notes.filter(m => m.flags[ID].undo.actor === a.uuid).map(m => m.flags[ID]), sum = k => own.reduce((s, f) => s + (f[k] ?? 0), 0); return Math.max(began(a)[0] - Math.max(0, a.system.hp.value) - sum("wasted"), sum("lost")); };
-  const lost = ours.reduce((s, a) => s + lostBy(a), 0), dealt = foes.reduce((s, c) => s + lostBy(c.actor), 0), rounds = Math.max(...notes.map(m => m.flags[ID].round ?? 0)) || combat.round;
+  const lost = ours.reduce((s, a) => s + lostBy(a), 0), dealt = foes.reduce((s, c) => s + lostBy(c.actor), 0), rounds = roundsFought(notes, combat.round);
   if ( whole && (foes.filter(beaten).length * 2 >= foes.length) ) {
     const mine = ours.map(a => { const [hp, condition, winds] = began(a), x = fighterOf(a, { hero: true }); return { ...x, hp, condition, wind: x.wind ? { ...x.wind, left: Math.max(0, x.wind.left - winds) } : null }; });
     const had = mine.reduce((s, x) => s + x.hp, 0), them = foes.map(c => fighterOf(c.actor, {})), logs = game.settings.get(ID, "encounterLog") ?? {}, key = ships ? "ships" : "foot", log = logs[key], was = F.learned(log);

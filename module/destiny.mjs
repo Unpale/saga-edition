@@ -9,6 +9,11 @@
 import { SAGA } from "./config.mjs";
 import { effectData } from "./effects.mjs";
 import { describeModifier } from "./modifiers.mjs";
+import { relay, onRelay } from "./relay.mjs";
+import { cardHits } from "./triggers.mjs";
+import { fightOf } from "./standing.mjs";
+import { reachOf, squaresApart } from "./threat.mjs";
+import { placeOf } from "./near.mjs";
 
 const ID = "saga-edition";
 const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
@@ -283,6 +288,58 @@ async function shipUse(actor, ship, use) {
   return "";
 }
 
+/** Messages a Destiny Point may still reach back to: those of the fight under way, or the latest few where there is none. */
+const recent = fight => fight ? game.messages.contents.filter(m => { const f = m.flags?.[ID]; return (f?.fight === fight.id) || String(f?.roll?.round ?? "").startsWith(`${fight.id}.`); }) : game.messages.contents.slice(-12);
+
+/**
+ * The attacks that hit a creature, newest first. Pure: it is given the messages.
+ * @param {string[]} tokens   Its tokens, as an area's rows name them: "scene.token"
+ */
+export function hitsOn(messages, uuid, tokens = []) {
+  return messages.filter(m => {
+    const r = m.flags?.[ID]?.roll, mine = (r?.area ?? []).find(row => tokens.includes(`${row.scene}.${row.token}`));
+    if ( !r?.card?.attack ) return false;
+    return r.area?.length ? (!!mine && (mine.share !== "none")) : ((r.verdict?.target === uuid) && cardHits(r));
+  }).toReversed();
+}
+
+/** Damage that still stands on others, newest first. Pure. */
+export const hurtOthers = (messages, uuid) => messages.filter(m => { const f = m.flags?.[ID]; return f?.undo && f.dealt && !f.undone && (f.undo.actor !== uuid) && ((f.dealt.amount ?? 0) > 0); }).toReversed();
+
+const hereOf = actor => actor?.token ?? actor?.getActiveTokens?.(false, true)[0] ?? null;
+/** How far apart two creatures stand, in squares: null where the map does not say. */
+const apart = (one, two) => { const a = hereOf(one), b = hereOf(two); return (a && b && (a.parent === b.parent)) ? squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) : null; };
+
+/** An attack is made to miss one creature, whatever its dice said: on its card, and in the damage it has dealt. On the GM's client. */
+async function makeMiss({ message, actor }) {
+  const m = game.messages.get(message), them = fromUuidSync(actor), r = m?.flags?.[ID]?.roll;
+  if ( !r || !them ) return false;
+  if ( r.area?.length ) {
+    const tokens = (them.token ? [them.token] : them.getActiveTokens(false, true)).map(t => `${t.parent.id}.${t.id}`), damage = m.flags[ID].damage;
+    const missed = rows => rows.map(row => tokens.includes(`${row.scene}.${row.token}`) ? { ...row, share: "none", amount: 0, note: D("spendTitle") } : row);
+    await m.update({ [`flags.${ID}.roll.area`]: missed(r.area), ...(damage?.area ? { [`flags.${ID}.damage.area`]: missed(damage.area) } : {}) });
+  }
+  else {
+    // (A 20 that hit by itself no longer does, and is no critical hit.)
+    if ( r.natural === 20 ) await m.update({ [`flags.${ID}.roll.natural`]: 19, [`flags.${ID}.roll.damageKinds`]: (r.damageKinds ?? []).filter(k => k !== "crit"), [`flags.${ID}.roll.card.crit`]: false, [`flags.${ID}.roll.card.banner`]: "" });
+    await (await import("./rolls.mjs")).forceOnCard(m, fromUuidSync(r.actor), { gift: { negates: true, source: D("spendTitle") } });
+  }
+  const { standingDamage, takeBackDamage } = await import("./damage.mjs");
+  await takeBackDamage(standingDamage(them).filter(n => n.flags[ID].dealt.opts?.message === message));
+  return true;
+}
+
+/** Damage one creature was dealt goes to another in its place. On the GM's client. */
+async function takeInstead({ note, actor }) {
+  const m = game.messages.get(note), f = m?.flags?.[ID], taker = fromUuidSync(actor);
+  if ( !f?.dealt || f.undone || !taker ) return false;
+  const { takeBackDamage, applyDamageTo } = await import("./damage.mjs"), again = f.dealt.again ?? {};
+  await takeBackDamage([m]);
+  await applyDamageTo(taker, f.dealt.amount, { ...f.dealt.opts, again: { times: again.times ?? 1, less: again.less ?? 0, more: again.more ?? 0, why: D("spendTitle"), threshold: taker.system.modifiers?.totals?.["taken.forAlly"] ?? 0 } });
+  await import("./triggers.mjs").then(T => T.fire(taker, "tookForAlly"));
+  return true;
+}
+
 export async function spendDestinyPoint(actor, { rollCrit = null } = {}) {
   const { active } = destiniesOf(actor);
   const have = actor.system.destinyPoints?.value ?? 0;
@@ -296,13 +353,21 @@ export async function spendDestinyPoint(actor, { rollCrit = null } = {}) {
   const on = active.system.shipUses ? (await import("./vehicle.mjs")).aboard(actor) : null;
   const ship = (on && (!active.system.linkedShip || (active.system.linkedShip === on.vehicle.uuid))) ? { vehicle: on.vehicle, roles: on.stations.map(st => st.role) } : null;
   const option = (value, off = false, extra = "") => `<label class="saga-tick mode${off ? " off" : ""}"><input type="radio" name="use" value="${value}"${off ? " disabled" : ""}><span>${escape(D(`use.${value}`))}<small>${escape(D(`hint.${value}`))}</small>${extra}</span></label>`;
+  // What has hit them, and what somebody within their reach was just dealt. (The GM may go past the reach.)
+  const said = recent(fightOf(actor)), hits = hitsOn(said, actor.uuid, (actor.token ? [actor.token] : actor.getActiveTokens(false, true)).map(t => `${t.parent.id}.${t.id}`));
+  const reach = reachOf(actor), farFrom = m => apart(actor, fromUuidSync(m.flags[ID].undo.actor)) ?? 0, hurt = hurtOthers(said, actor.uuid).filter(m => fromUuidSync(m.flags[ID].undo.actor) && (game.user.isGM || (farFrom(m) <= reach)));
+  const hitWords = m => ({ attack: m.flags[ID].roll.card.title || m.flags[ID].roll.name, name: fromUuidSync(m.flags[ID].roll.actor)?.name ?? m.speaker?.alias ?? "" });
+  const hurtWords = m => ({ name: fromUuidSync(m.flags[ID].undo.actor)?.name ?? "", amount: m.flags[ID].dealt.amount });
+  const which = (name, label, rows) => rows.length ? `<div class="form-group"><label>${escape(D(label))}</label><div class="form-fields"><select name="${name}">${rows.map(row => `<option value="${row.id}">${escape(row.text)}</option>`).join("")}</select></div></div>` : "";
   const content = `<div class="saga-roll-dialog">
     <p class="hint">${escape(D("spendHint", { points: have }))}</p>
     ${option("crit")}
     ${weapons.length ? `<div class="form-group"><label>${escape(D("critWith"))}</label><div class="form-fields"><select name="weapon"><option value="">${escape(D("critNone"))}</option>${weapons.map(w => `<option value="${w.id}">${escape(w.name)}</option>`).join("")}</select></div></div>` : ""}
-    ${option("miss")}
+    ${option("miss", !hits.length)}
+    ${which("hit", "missWhich", hits.map(m => ({ id: m.id, text: D("missRow", hitWords(m)) })))}
     ${option("turn", !mine || acted, (mine && acted) ? `<small>${escape(D("turnUsed"))}</small>` : "")}
-    ${option("shield")}
+    ${option("shield", !hurt.length)}
+    ${which("hurt", "shieldWhich", hurt.map(m => ({ id: m.id, text: D("shieldRow", hurtWords(m)) })))}
     ${option("power")}
     ${option("force")}
     ${option("other")}
@@ -314,6 +379,19 @@ export async function spendDestinyPoint(actor, { rollCrit = null } = {}) {
     rejectClose: false
   });
   if ( !picked?.use ) return;
+  // (Done first: with nobody there to do it, the point is not spent.)
+  let done = "";
+  if ( picked.use === "miss" ) {
+    const m = game.messages.get(picked.hit);
+    if ( !m || ((await relay("destinyMiss", { message: m.id, actor: actor.uuid })) === false) ) return;
+    done = D("didMiss", hitWords(m));
+  }
+  if ( picked.use === "shield" ) {
+    const m = game.messages.get(picked.hurt), words = m ? hurtWords(m) : null;
+    if ( m && (farFrom(m) > reach) ) ui.notifications.warn(D("beyondReach", { name: words.name, other: actor.name }));
+    if ( !m || ((await relay("destinyShield", { note: m.id, actor: actor.uuid })) === false) ) return;
+    done = D("didShield", { ...words, taker: actor.name });
+  }
   const changes = { "system.destinyPoints.value": have - 1 };
   if ( picked.use === "force" ) changes["system.forcePoints.value"] = (actor.system.forcePoints?.value ?? 0) + 3;
   await actor.update(changes);
@@ -329,7 +407,7 @@ export async function spendDestinyPoint(actor, { rollCrit = null } = {}) {
     const said = await shipUse(actor, ship.vehicle, picked.use);
     return say(actor, `<p><strong>${escape(D("spentCard", { name: actor.name }))}</strong></p><p>${escape(said || D(`did.${picked.use}`, { ship: ship.vehicle.name }))}</p>`);
   }
-  await say(actor, `<p><strong>${escape(D("spentCard", { name: actor.name }))}</strong></p><p>${escape(D(`did.${picked.use}`))}</p>`);
+  await say(actor, `<p><strong>${escape(D("spentCard", { name: actor.name }))}</strong></p><p>${escape(done || D(`did.${picked.use}`))}</p>`);
   const weapon = picked.use === "crit" ? actor.items.get(picked.weapon) : null;
   if ( weapon && rollCrit ) return rollCrit(actor, weapon);
 }
@@ -412,6 +490,8 @@ async function takeVengeance(fallen, fallenId) {
 
 /** Wire the vengeance button on chat cards. Called once, at init. */
 export function registerDestiny() {
+  onRelay("destinyMiss", makeMiss);
+  onRelay("destinyShield", takeInstead);
   Hooks.on("renderChatMessageHTML", (message, html) => {
     const offer = message.flags?.[ID]?.vengeance;
     if ( !offer ) return;

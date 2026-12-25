@@ -24,7 +24,7 @@
     "hands": 1,
     "container": "",
     "availability": [],
-    "action": "",
+    "action": "swift",
     "actionTimes": 1,
     "grantsFeats": [],
     "requirements": "",
@@ -72,7 +72,7 @@
         "addTo": "",
         "text": "{source}'s energy shield is active (one charge used) until the end of the encounter; SR applies only against Energy damage.",
         "modifiers": [],
-        "action": ""
+        "action": "swift"
       }
     ],
     "rules": [],

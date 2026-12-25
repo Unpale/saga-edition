@@ -317,7 +317,8 @@ async function settle(actor, other, ev, { note = "", attacker = null, only = nul
   // (What answers damage needs the note of it. One brought down can only answer that.)
   const full = def => (def.holdsUpTo > 0) && other && !roomLeft(def.holdsUpTo, other.system.size, heldUnder(actor, other, def));
   // (`only`: told again for a narrower reason, to what asks for that reason alone.)
-  let all = answering(actor, ev).filter(x => !only || only(x.def)).filter(x => !full(x.def) || void ui.notifications.info(T("noRoom", { name: actor.name, other: other.name }))).filter(x => (!answersDamage(x.def) || note) &&  (other || !["attack", "meleeAttack", "rangedAttack"].includes(x.def.grants) || ["secondWind", "useSuccess"].includes(x.def.trigger)) && !(ev.keys.has("drop") && (x.def.applies === "target") && (x.def.steps > 0)));
+  // (What goes by the hit alone has been done as the attack hit: settleForgets.)
+  let all = answering(actor, ev).filter(x => !(x.def.forgetsRepeat && (x.def.trigger === "hit"))).filter(x => !only || only(x.def)).filter(x => !full(x.def) || void ui.notifications.info(T("noRoom", { name: actor.name, other: other.name }))).filter(x => (!answersDamage(x.def) || note) &&  (other || !["attack", "meleeAttack", "rangedAttack"].includes(x.def.grants) || ["secondWind", "useSuccess"].includes(x.def.trigger)) && !(ev.keys.has("drop") && (x.def.applies === "target") && (x.def.steps > 0)));
   // What hangs on the target's Grapple check: one is rolled for it, for all of them.
   if ( other && all.some(x => x.def.rollsGrapple) ) {
     const beat = await (await import("./duel.mjs")).beatsGrapple(other, ev.total ?? 0, all.find(x => x.def.rollsGrapple).item.name);
@@ -1040,6 +1041,38 @@ export function cardOffers(message, { spent = false, old = false } = {}) {
 
 /** Used by hand, as an answer to nothing in particular: with its check and its price, as when something sets it off. */
 export { take as takeUp, ready as readyNow };
+/** Whether an attack hit, by what its card says: the die, and its total against the defense it met. */
+export const cardHits = r => (r?.verdict?.kind === "attack") && (r.natural !== 1) && ((r.natural === 20) || ((r.total ?? 0) >= (r.verdict.defense ?? Infinity)));
+
+/**
+ * What keeps the use behind an attack from counting (`forgetsRepeat`) goes by the hit itself, whether or not any damage is dealt from it:
+ * done as the card shows a hit, and taken back if something turns that hit into a miss. On the GM's client.
+ */
+const forgetting = new Set();
+async function settleForgets(message) {
+  const f = message.flags?.[ID], v = f?.roll?.verdict, had = f?.forgot ?? null;
+  if ( !game.users.activeGM?.isSelf || (v?.kind !== "attack") || !v.target || forgetting.has(message.id) || (cardHits(f.roll) === !!had) ) return;
+  const by = fromUuidSync(f.roll.actor), them = fromUuidSync(v.target);
+  if ( !by?.items || !them ) return;
+  forgetting.add(message.id);
+  try {
+    if ( had ) {
+      await message.update({ [`flags.${ID}.forgot`]: null });
+      for ( const o of had ) {
+        const item = by.items.get(o.item), key = item?.system.effects?.[o.index]?.forgetsRepeat, n = item ? usesOf(by, item, o.index) : null;
+        if ( key ) await by.setFlag(ID, `repeats.${key}`, (by.getFlag(ID, `repeats.${key}`) ?? 0) + 1);
+        if ( n?.used ) await item.setFlag(ID, `uses.${n.key}.n`, n.used - 1);
+      }
+      return;
+    }
+    const ev = eventOf(message, by, them, new Set(["hit"])), found = answering(by, ev).filter(x => x.def.forgetsRepeat);
+    if ( !found.length ) return;
+    await message.update({ [`flags.${ID}.forgot`]: found.map(x => ({ item: x.item.id, index: x.index })) });
+    for ( const x of found ) await useEffect(by, x.item, x.index, { tokens: [aimAt(them)], trigger: true, attacker: by, vars: forItem(varsOf(ev), x.item) });
+  }
+  finally { forgetting.delete(message.id); }
+}
+
 /** Whether anything of a creature's waits for this. */
 export const listensFor = (actor, key) => hears(actor, [key]);
 export const useAnswer = (actor, item, index) => take(actor, item, index, null, "", {});
@@ -1416,6 +1449,8 @@ export function registerTriggers() {
       for ( const who of listenersOf(t) ) if ( hears(who, [key]) ) tell(who, doc.actor, [key]);
     }
   });
+  Hooks.on("createChatMessage", settleForgets);
+  Hooks.on("updateChatMessage", settleForgets);
   // A check made by somebody else: their friends and their enemies near may answer it.
   Hooks.on("createChatMessage", message => {
     const r = message.flags?.[ID]?.roll;

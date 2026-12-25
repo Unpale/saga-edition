@@ -227,6 +227,8 @@ export function alteredHost(type, s, own, alters = []) {
     }
     if ( to !== undefined ) out[key] = to;
   }
+  // It holds no more shots than there is room for now.
+  if ( (type === "weapon") && (out.ammoCapacity > 0) && (s.ammoLeft > out.ammoCapacity) ) out.ammoLeft = out.ammoCapacity;
   return out;
 }
 
@@ -509,24 +511,10 @@ export async function settle(message, actor, { title, text, enough }) {
   return total;
 }
 
-/**
- * What a check came to once its chat card was done with: a reroll replaces the result or betters it, as the
- * reroll says, and a Force Point adds to it.
- */
-export function afterCard(message, actor) {
-  const first = message.flags?.[ID]?.roll ?? {};
-  let total = message.rolls?.[0]?.total ?? first.total ?? 0;
-  const later = game.messages.contents.filter(m => (m.timestamp >= message.timestamp) && (m.id !== message.id) && (m.flags?.[ID]?.roll?.actor === actor.uuid) && (m.flags[ID].roll.name === first.name));
-  for ( const m of later ) total = followUp(total, m.flags[ID].roll);
-  return total;
-}
-
-/** One card that followed a check, applied to its running total. */
-export function followUp(total, roll) {
-  if ( roll.forced ) return Math.max(total, roll.total ?? 0);
-  if ( roll.rerollKeep === "second" ) return roll.total ?? total;
-  if ( roll.rerollKeep ) return Math.max(total, roll.total ?? 0);
-  return total;
+/** What a check came to once its chat card was done with: a reroll and a Force Point go on the card's own total. */
+export function afterCard(message) {
+  const now = globalThis.game?.messages?.get(message.id) ?? message;
+  return now.flags?.[ID]?.roll?.total ?? now.rolls?.[0]?.total ?? 0;
 }
 
 /** Fit an upgrade to an item, or take it off (hostId: ""). byHand: no check, for what is already fitted in the story. */

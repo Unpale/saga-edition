@@ -632,7 +632,7 @@ export const automation = () => ({
     // Put on a creature, it ends what the same giver put there before by this name (an item's, or an effect's label): taken in its place.
     takesPlaceOf: new f.StringField({ required: true, blank: true, initial: "" }),
     // It is over when its carrier moves, or stands up from prone.
-    endsWhen: new f.SetField(new f.StringField({ choices: ["moves", "stands"] })),
+    endsWhen: new f.SetField(new f.StringField({ choices: ["moves", "stands", "giverActs"] })),
     // With "near the other creature": that creature has it too, while it still stands.
     alsoTarget: new f.BooleanField(),
     // What it shows its user is the GM's to say: used, the GM is asked and the answer goes to the player.
@@ -2007,6 +2007,8 @@ export class HazardData extends BaseItemData {
         ends: new f.BooleanField(),
         // Made as it strikes, it keeps it from happening at all (a trap room asks for it first).
         avoids: new f.BooleanField(),
+        // Made in answer to it, it cuts its damage: to half ("half"); or as the reaction to a collision, to half, to none at starship scale, and not in all-out movement ("collision").
+        cuts: new f.StringField({ required: true, blank: true, initial: "", choices: { "": "SAGA.Hazard.skillCuts.none", half: "SAGA.Hazard.skillCuts.half", collision: "SAGA.Hazard.skillCuts.collision" } }),
         // Aboard a craft that comes to it, the check is whoever has this station's (none named: its pilot's); a craft without that station has no such check.
         station: new f.StringField({ required: true, blank: true, initial: "", choices: Object.fromEntries(SAGA.crewRoles.map(key => [key, `SAGA.Vehicle.roles.${key}`])) }),
         // The key of a skill use this is (holding one's breath): the button opens that use, with its own DC and results.

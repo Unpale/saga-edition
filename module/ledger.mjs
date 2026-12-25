@@ -7,12 +7,12 @@
  */
 import { relay, onRelay } from "./relay.mjs";
 import { creditText } from "./config.mjs";
+import { today } from "./history.mjs";
 
 const ID = "saga-edition";
 export const LEDGER_MAX = 200;
 const L = (key, data) => data ? game.i18n.format(`SAGA.Ledger.${key}`, data) : game.i18n.localize(`SAGA.Ledger.${key}`);
 const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
-const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const signed = n => `${n < 0 ? "\u2212" : "+"}${Math.abs(n).toLocaleString("en-US")}`;
 
 /* -------------------------------------------- */

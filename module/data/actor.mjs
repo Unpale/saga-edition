@@ -203,7 +203,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       return false;
     }
     if ( Array.isArray(system.progression) ) {
-      const reason = historyViolation(this._source.progression, system.progression, this._source.xp);
+      const reason = historyViolation(this._source.progression, system.progression, this._source.xp, id => this.parent.items.has(id));
       if ( reason ) {
         ui.notifications.warn(`SAGA.Progress.denied.${reason}`, { localize: true });
         return false;
@@ -342,7 +342,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // Gear in use: armor while worn, anything else while carried.
     // Gear in use: armor while worn, anything else while it is on the body (held, worn or carried, not stowed or dropped).
     // (What is made to be worn counts only while it is.)
-    const onBody = item => item.system.wear ? (item.system.carry === "worn") : !["stowed", "dropped"].includes(item.system.carry);
+    const onBody = item => item.system.implant ? true : item.system.wear ? (item.system.carry === "worn") : !["stowed", "dropped"].includes(item.system.carry);
     // The states of the character that modifiers can be tied to: the suit worn, and what is in hand.
     const states = new Set();
     const wornNow = (itemTypes.armor ?? []).filter(item => item.system.equipped);
@@ -352,7 +352,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     if ( !suit || (suit.system.armorType === "light") ) states.add("armorLightOrNone");
     if ( wornNow.some(item => (item.system.shieldRating > 0) && item.system.active) ) states.add("shieldUp");
     if ( this.parent?.effects?.some(e => e.active && e.flags?.["saga-edition"]?.defending) ) states.add("fightingDefensively");
-    const inHands = [...(itemTypes.weapon ?? []), ...(itemTypes.equipment ?? [])].filter(item => item.system.carry === "held");
+    const inHands = [...(itemTypes.weapon ?? []), ...(itemTypes.equipment ?? [])].filter(item => (item.system.carry === "held") && !item.system.implant);
     const weaponsInHand = inHands.filter(item => item.type === "weapon");
     // (Or a weapon a part of it makes count as one for Block and Deflect, in the hands of one proficient with it: parts.mjs.)
     if ( weaponsInHand.some(item => item.system.lightsaber || bladeForBlock(item, itemTypes.upgrade ?? [], new Set(choicesOf("weaponProficiency").flatMap(g => [g, ...(SAGA.proficiencyIncludes?.[g] ?? [])])))) ) states.add("holdingLightsaber");
@@ -504,7 +504,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       ...standing.filter(c => c.system.modifiers?.length),
       ...effectSources(this.parent), ...movedBonuses(itemTypes),
       // What the gravity here does to attacks and checks; its penalties spare one used to it.
-      ...(gravity ? [{ name: globalThis.game?.i18n?.localize(`SAGA.Gravity.${this.gravity}`) ?? this.gravity, system: { modifiers: [...((this.rules.has("gravityAdapted") || this.rules.has(`${this.gravity}GravityNative`)) ? [] : gravity.penalties), ...gravity.others,
+      ...(gravity ? [{ name: globalThis.game?.i18n?.localize(`SAGA.Gravity.${this.gravity}`) ?? this.gravity, system: { modifiers: [...SAGA.gravityPenalties(this.gravity, this.rules), ...gravity.others,
         ...(gravity.note ? [{ target: "skill.endurance", value: 0, condition: globalThis.game?.i18n?.localize(gravity.note) ?? "" }] : []),
         ...(gravity.lift ? [{ target: "ability.str", value: gravity.lift, ...((gravity.lift > 0) ? { type: "circumstance" } : {}), condition: globalThis.game?.i18n?.localize("SAGA.Gravity.lift") ?? "" }] : [])] } }] : []),
       // Where the dark side is strong, its powers come easier to the dark.
@@ -588,7 +588,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // wielder takes two whatever the grip says.
     const sizeOrder = Object.keys(SAGA.sizes);
     const handsFor = item => (item.type === "weapon") && !((item.system.hands === 1) && this.rules.has("oneHandGrip")) && (weaponHandling(item.system.size, this.size, sizeOrder) === "twoHanded") ? 2 : (item.system.hands ?? 1);
-    const inHand = [...(itemTypes.weapon ?? []), ...(itemTypes.equipment ?? []), ...(itemTypes.armor ?? [])].filter(item => item.system.carry === "held");
+    const inHand = [...(itemTypes.weapon ?? []), ...(itemTypes.equipment ?? []), ...(itemTypes.armor ?? [])].filter(item => (item.system.carry === "held") && !item.system.implant);
     // Melee reach, before whatever a weapon adds.
     this.reach = (species?.system.reach ?? SAGA.defaultReach) + Math.max(0, grown) + (this.modifiers?.totals?.reach ?? 0);
     this.hands = {

@@ -17,6 +17,7 @@ import { craftLoad } from "./craftrules.mjs";
 import { SAGA } from "./config.mjs";
 import { collectModifiers, rollModifiers, critThreshold } from "./modifiers.mjs";
 import { relay, onRelay } from "./relay.mjs";
+import { pickToken } from "./standing.mjs";
 
 const ID = "saga-edition";
 
@@ -143,12 +144,23 @@ export function auraFits(aura, { size = "", kind = "", vehicle = true, starship 
 const lookup = uuid => { try { return uuid ? fromUuidSync(uuid) : null; } catch { return null; } };
 const isVehicle = actor => actor?.type === "vehicle";
 
-/** A craft's token on the map in view, or in the fight's scene. */
+/** The place of a craft in a started fight, whichever one this client has in view: its own, else its pilot's, else that of anyone aboard. */
+function placeInFight(vehicle) {
+  const all = [...(globalThis.game?.combats ?? [])].filter(c => c.started).flatMap(c => [...c.combatants]);
+  const pilot = pilotOf(vehicle);
+  return all.find(c => c.actor === vehicle) ?? (pilot ? all.find(c => c.actor === pilot) : null) ?? all.find(c => vehicle.uuid && (c.actor?.flags?.[ID]?.vehicle === vehicle.uuid)) ?? null;
+}
+
+/**
+ * A craft's token: the one it has in the fight it is in, else the one on the map in view, else the one on the active scene, else any.
+ * (Read from the world's documents: the GM's client settles a craft's turn and its moves whichever scene it is looking at.)
+ */
 export function craftToken(vehicle) {
   if ( !vehicle ) return null;
   if ( vehicle.token ) return vehicle.token;
-  for ( const scene of [globalThis.canvas?.scene, globalThis.game?.combat?.scene] ) { const t = scene?.tokens?.find(x => x.actorId === vehicle.id); if ( t ) return t; }
-  return null;
+  const on = scene => scene?.tokens?.find(x => x.actorId === vehicle.id) ?? null, place = placeInFight(vehicle);
+  return ((place?.actor === vehicle) ? place.token : null) ?? on(place?.token?.parent) ?? on(place?.parent?.scene) ?? on(globalThis.canvas?.scene) ?? on(globalThis.game?.combat?.scene)
+    ?? pickToken(vehicle.getDependentTokens?.() ?? []);
 }
 
 /** A token's space, in squares. (Where it is saved to be, while it glides there.) */
@@ -293,10 +305,8 @@ export function againstMe(target, attacker, when = []) {
 
 /** Who takes the craft's turn: itself when it has one, else its pilot. */
 export function turnTaker(vehicle) {
-  const combat = game.combat?.started ? game.combat : null;
-  if ( !combat ) return null;
-  const pilot = pilotOf(vehicle);
-  return combat.combatants.find(c => c.actor === vehicle) ?? (pilot ? combat.combatants.find(c => c.actor === pilot) : null) ?? null;
+  const place = placeInFight(vehicle);
+  return (place && ((place.actor === vehicle) || (place.actor === pilotOf(vehicle)))) ? place : null;
 }
 
 /**
@@ -313,7 +323,7 @@ export async function craftEffect({ name, text = "", modifiers = [], rules = [],
   if ( span ) {
     data.duration = { ...span };
     const turn = from ? turnTaker(from) : null;
-    if ( turn && ["turnStart", "turnEnd"].includes(span.expiry) ) data.start = startFor(game.combat, turn);
+    if ( turn && ["turnStart", "turnEnd"].includes(span.expiry) ) data.start = startFor(turn.parent, turn);
   }
   return data;
 }
@@ -468,7 +478,7 @@ async function giveForTurn(source, item, option, vehicle, token) {
   const made = tacticEffect(source, item, option, token), key = `${source.uuid}|${item.id}`, { tactic, ...flags } = made.flags[ID];
   const data = await craftEffect({ name: made.name, text: made.description, modifiers: flags.modifiers, from: vehicle, more: { ...flags, tacticTurn: key } });
   // (Chosen again in the same turn: the earlier choice goes. One from its last turn is ending by itself.)
-  const now = game.combat?.round ?? null;
+  const now = (turnTaker(vehicle)?.parent ?? game.combat)?.round ?? null;
   const old = vehicle.effects.filter(e => (e.flags?.[ID]?.tacticTurn === key) && ((e.start?.round ?? null) === now)).map(e => e.id);
   if ( old.length ) await vehicle.deleteEmbeddedDocuments("ActiveEffect", old);
   return vehicle.createEmbeddedDocuments("ActiveEffect", [{ ...data, img: item.img }]);

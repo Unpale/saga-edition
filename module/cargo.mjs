@@ -14,6 +14,7 @@ import { cargoTons } from "./yard.mjs";
 import { weightOf, fitsIn } from "./carry.mjs";
 import { unlicensed, sameLicence } from "./loot-rules.mjs";
 import { settleLicence, dueText, dueOf } from "./licence.mjs";
+import { liesIn } from "./stacks.mjs";
 
 const ID = "saga-edition", ADRIFT = "adrift";
 const G = (key, data) => data ? game.i18n.format(`SAGA.Cargo.${key}`, data) : game.i18n.localize(`SAGA.Cargo.${key}`);
@@ -128,7 +129,7 @@ export function roomFor(vehicle, item, n, hold, box) {
 export async function stow(vehicle, item, hold = "", box = "") {
   if ( !mayUse(vehicle) ) return warn(G("notOpen", { name: vehicle.name }));
   if ( !STOWABLE.includes(item.type) ) return warn(G("notCargo", { name: item.name }));
-  if ( (box === item.id) || !vehicle.items.get(box)?.system.isContainer ) box = "";
+  if ( liesIn(item.id, box, vehicle.items) || !vehicle.items.get(box)?.system.isContainer ) box = "";
   if ( !item.parent ) {
     if ( !game.user.isGM ) return warn(G("notYours", { name: item.name }));
     if ( !roomForNew(vehicle, item, hold, box) ) return null;

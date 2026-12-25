@@ -5,6 +5,8 @@
  *     noted for an item that already has a past, and its owner can add a line by hand.
  */
 
+import { dayWord } from "./calendar.mjs";
+
 const ID = "saga-edition";
 export const HISTORY_MAX = 40;
 export const HISTORY_HOSTS = ["weapon", "armor", "equipment"];
@@ -16,9 +18,8 @@ export function withEntry(list = [], entry, max = HISTORY_MAX) {
   return [...list, { on: String(entry.on ?? ""), who: String(entry.who ?? ""), text }].slice(-max);
 }
 
-/** Today, as the log writes it. */
-/** The day, by the clock of whoever is playing. */
-export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+/** Today, as the log writes it: the world clock's day, as the calendar says it. */
+export const today = () => dayWord(Math.floor(Math.max(0, game.time.worldTime) / 86400) + 1, true);
 
 /** Write a line in an item's history. */
 export async function logHistory(item, text, { who = "" } = {}) {
