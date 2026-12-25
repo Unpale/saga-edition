@@ -157,7 +157,7 @@ function drawOrder(combat, room) {
 }
 
 /** The thin bar: your actions on your turn, and who is acting on another's. */
-function drawBar(combat) {
+function drawBar(combat, split = false) {
   const entry = combat.combatant, { actor, crew } = focus(entry), handle = grip("bar", H("gripBar"));
   if ( actor ) {
     const turn = turnOf(actor), cells = tracking() ? cellsFor(actor) : [];
@@ -167,7 +167,9 @@ function drawBar(combat) {
     const undo = turn?.getFlag(ID, "actions")?.log?.length ? key(H("undo"), "undo", { tip: H("undoTip") }) : "";
     const own = entry.actor === actor;
     const wait = own ? key(game.i18n.localize("SAGA.Follower.defendKey"), "defend", { tip: game.i18n.localize("SAGA.Follower.defendTip") }) + key(game.i18n.localize("SAGA.Waiting.delay"), "delay", { tip: game.i18n.localize("SAGA.Waiting.delayTip") }) + (entry.getFlag(ID, "readied") ? "" : key(game.i18n.localize("SAGA.Waiting.ready"), "ready", { tip: game.i18n.localize("SAGA.Waiting.readyTip") })) : "";
-    return `<div class="you bar-${option("actionBar")} ${cells.length ? "" : "bare"}">${handle}${crews}${cells.length ? `<div class="cells">${row}</div>` : ""}${undo}${wait}${anyKey(actor)}${key(H("endTurn"), "endTurn", { kind: "go" })}</div>`;
+    // Too many for the room there is: the keys that are no action of the turn go on a smaller bar of their own, below.
+    const side = `${undo}${wait}${anyKey(actor)}`, two = split && !!cells.length && !!side;
+    return `<div class="you bar-${option("actionBar")} ${cells.length ? "" : "bare"}">${handle}${crews}${cells.length ? `<div class="cells">${row}</div>` : ""}${two ? "" : side}${key(H("endTurn"), "endTurn", { kind: "go" })}</div>${two ? `<div class="you second">${side}</div>` : ""}`;
   }
   const mine = ownEntry(combat);
   if ( !mine ) return "";
@@ -182,14 +184,22 @@ function drawBar(combat) {
     <span class="lamp ${left.left > 0 ? "" : "off"}">${esc(H(left.left > 0 ? "opportunity" : "opportunityUsed"))}${left.max > 1 ? ` ${left.left}/${left.max}` : ""}</span></div>`;
 }
 
+/** Whether the bar holds more than there is room for: an action's word cut short, or keys past its end. */
+const barRoom = { key: "", split: false };
+export const overfull = (words, bar) => words.some(w => w.need > w.has + 1) || (bar.need > bar.has + 1);
+const crowded = you => !!you && !you.classList.contains("wait") && overfull([...you.querySelectorAll("button.c > span")].map(s => ({ need: s.scrollWidth, has: s.clientWidth })), { need: you.scrollWidth, has: you.clientWidth });
+
 /** The key for what can be used at any time, when there is any. */
 const anyKey = actor => anyTime(actor).length ? key(H("anyTime"), "panel", { kind: "more", data: `data-event="any:${actor.uuid}"`, tip: H("anyTimeTip") }) : "";
+
+/** How many answers a line shows by name before the rest go behind its "more" key (the box below it holds them all). */
+export const shownIn = width => (width < 560) ? 1 : (width < 820) ? 2 : 3;
 
 /** What may be answered: done to one of yours (red), or near them (blue). */
 function drawAnswers(events, room) {
   const starred = favourites(), first = list => [...list].filter(o => !o.gone).sort((a, b) => (starred.has(b.star) - starred.has(a.star)) || (GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group)));
   const line = (e, kind) => {
-    const all = first(e.offers), shown = all.slice(0, (room.width < 820) ? 2 : 3), more = e.offers.length - shown.length;
+    const all = first(e.offers), shown = all.slice(0, shownIn(room.width)), more = e.offers.length - shown.length;
     return `<div class="${kind}" data-event="${e.id}">${kind === "slip" ? `<span class="haz"></span>` : ""}<b>${esc(e.title)}</b>${e.sub ? `<em>${esc(e.sub)}</em>` : ""}
       ${shown.map(o => key(o.short, "answer", { kind: "re", data: `data-offer="${o.id}"`, tip: [o.label === o.short ? "" : o.label, o.tip].filter(Boolean).join(". ") })).join("")}${more ? key(H("more", { n: more }), "panel", { kind: "more" }) : ""}${key(H(kind === "slip" ? "letBe" : "pass"), "aside", { kind: "q" })}</div>`;
   };
@@ -245,7 +255,12 @@ function draw() {
   if ( put("row", drawOrder(combat, room)) ) slide(row, before, room.scale);
   // A cell that has just been used flares once.
   const lit = [...root.querySelectorAll(".c")].map(c => `${c.dataset.cell}.${c.dataset.state}`), same = turn === lastTurn;
-  if ( put("bar", drawBar(combat)) && same ) for ( const [i, c] of root.querySelectorAll(".c").entries() ) c.classList.toggle("zap", (c.dataset.state === "off") && (lit[i] === `${c.dataset.cell}.on`));
+  // (Whether the bar has room for all of it is known once it is drawn: asked again only when the room or what is on it changes.)
+  const fits = `${turn}|${Math.round(room.width)}|${combat.combatant?.getFlag(ID, "actions") ? Object.keys(combat.combatant.getFlag(ID, "actions")).length : 0}`;
+  if ( fits !== barRoom.key ) Object.assign(barRoom, { key: fits, split: false });
+  let fresh = put("bar", drawBar(combat, barRoom.split));
+  if ( !barRoom.split && crowded(bar.querySelector(".you")) ) { barRoom.split = true; fresh = put("bar", drawBar(combat, true)) || fresh; }
+  if ( fresh && same ) for ( const [i, c] of root.querySelectorAll(".c").entries() ) c.classList.toggle("zap", (c.dataset.state === "off") && (lit[i] === `${c.dataset.cell}.on`));
   const answers = drawAnswers(waiting(combat), room);
   for ( const k of ["chance", "slip", "all"] ) put(k, answers[k]);
   const find = root.querySelector("[data-find]");

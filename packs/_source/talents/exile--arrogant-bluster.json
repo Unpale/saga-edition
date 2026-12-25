@@ -49,7 +49,8 @@
             "keep": "second",
             "max": 1
           }
-        ]
+        ],
+        "takesPlaceOf": "Bluster"
       }
     ],
     "grantedSkills": [],

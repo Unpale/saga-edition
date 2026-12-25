@@ -36,10 +36,11 @@
         "useSkill": "",
         "type": "dodge",
         "when": [
-          "opportunity"
+          "opportunity",
+          "provokedByMove"
         ],
         "action": "",
-        "confirm": true,
+        "confirm": false,
         "state": [],
         "dice": 0
       }

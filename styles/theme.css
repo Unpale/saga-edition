@@ -81,7 +81,7 @@
   }
 
   /* The system's own windows keep the measures they were drawn with. */
-  body.saga-theme :is(.application.saga, .saga-dialog) { --input-height: 2rem; }
+  body.saga-theme :is(.application.saga, .saga-dialog) { --input-height: 2rem; --table-row-color-even: rgba(255, 255, 255, 0.1); --table-row-color-odd: transparent; }
   body.saga-theme :is(.application.saga, .saga-dialog) :is(a.button, button, kbd) { --button-size: 2em; }
 
   /* What Foundry's two colour schemes set, set once for both: the look is dark whichever was picked. */
@@ -340,6 +340,7 @@
 
   /* ---------- Windows ---------- */
   /* The frame is the same for every window, the system's included: one hull, one line. */
+  body.saga-theme :is(.application, .window-app) { border-radius: 3px; }
   body.saga-theme .application { box-shadow: 0 6px 22px #000b; }
   body.saga-theme .application .window-content { backdrop-filter: none; -webkit-backdrop-filter: none; }
   body.saga-theme .application .window-resize-handle { filter: none; background: linear-gradient(135deg, transparent 50%, var(--saga-edge) 50% 58%, transparent 58% 72%, var(--saga-edge) 72% 80%, transparent 80%); opacity: 0.8; }

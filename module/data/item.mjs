@@ -177,6 +177,8 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   wearing: new f.SetField(new f.StringField()),
   // Only with these weapons, by name or by weapon group ("sporting blaster rifle", "atlatl", "cesta").
   weaponNames: new f.SetField(new f.StringField()),
+  // Never with a weapon of these groups ("heavy weapons"): a group that takes in another rules that one out too.
+  notGroups: new f.SetField(new f.StringField()),
   // Only on rolls that carry one of these tags: the name of a Force power or of a skill use, or a tag either has.
   onlyFor: new f.SetField(new f.StringField()),
   // Not against creatures of these species, by name (a Zeltron's charm on another Zeltron). Only while its owner is trained in this skill.
@@ -244,6 +246,8 @@ const modifierList = () => new f.ArrayField(new f.SchemaField({
   attacks: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
   // Its attacks are each made on a different creature: with fewer creatures targeted than attacks a player is refused, the GM told.
   differentTargets: new f.BooleanField(),
+  // It holds only if the roll it is on comes to at least this much (an attack that must reach a set Reflex Defense to ignore cover). 0: always.
+  minTotal: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
   // Here because its item is an heirloom (heirloom.mjs): said of every roll, not only those with this weapon, and all such lines of an item share their uses.
   heirloom: new f.BooleanField(),
   // Using it raises the Dark Side Score by this much.
@@ -578,6 +582,14 @@ export const automation = () => ({
     onlyShared: new f.BooleanField(),
     // Its uses are counted for each creature by itself. Bonus hit points only for one at half its hit points or fewer.
     oncePerTarget: new f.BooleanField(),
+    // Going on one creature, it must be this (all of them): flanked by its user, with a Dark Side Score of 1 or more, living, an ally, an enemy. A player is refused, the GM told.
+    targetNeeds: new f.SetField(new f.StringField({ choices: ["flanked", "darkSide", "living", "ally", "enemy"] })),
+    // Put on a creature, it ends what the same giver put there before by this name (an item's, or an effect's label): taken in its place.
+    takesPlaceOf: new f.StringField({ required: true, blank: true, initial: "" }),
+    // It is over when its carrier moves, or stands up from prone.
+    endsWhen: new f.SetField(new f.StringField({ choices: ["moves", "stands"] })),
+    // With "near the other creature": that creature has it too, while it still stands.
+    alsoTarget: new f.BooleanField(),
     tempHalf: new f.BooleanField(),
     // It takes one of the uses of another item's effect, by name (Rage).
     spendsUse: new f.StringField({ required: true, blank: true, initial: "" }),
@@ -662,6 +674,10 @@ export const automation = () => ({
     checkSkill: new f.StringField({ required: true, blank: true }),
     // As a way of using a power: a line on the card when it is chosen ("@level" is its user's level).
     cardNote: new f.StringField({ required: true, blank: true }),
+    // A line whispered to the GM when it is used: what is theirs to settle ({name}: its user, {other}: whom it is about).
+    tellsGm: new f.StringField({ required: true, blank: true }),
+    // Set off by an attack: one thing the creature attacked holds or wears ends in its user's hand.
+    seizes: new f.BooleanField(),
     // On the creature it goes on: whoever used it sees what that creature sees, for as long as it lasts.
     sharesSight: new f.BooleanField(),
     checkDc: new f.StringField({ required: true, blank: true }),

@@ -42,7 +42,10 @@ export const GALAXY = {
   atmosphere: ["breathable", "mask", "suit", "hazardSuit", "none"],
   climate: ["arid", "temperate", "tropical", "subarctic", "superheated"],
   // A ship disabled by its course: how bad the hazard it meets is (the tables are in the Tables compendium), and the roll that brings two.
-  severities: ["Minor", "Moderate", "Major"], twice: 20, twiceDeep: 3
+  severities: ["Minor", "Moderate", "Major"], twice: 20, twiceDeep: 3,
+  // What a bad course does to the ship it disables: a table of the Tables compendium (its source file, until the compendium is rebuilt with it).
+  // A row's fields say what it does: does "modifier" (target, amount), "damage" (amount: a percentage of its hit points), "hyperdrive", "twice".
+  mishap: { table: "Hyperspace Mishaps", file: "hyperspace-mishaps" }
 };
 
 /* -------------------------------------------- */
@@ -161,11 +164,42 @@ export async function drawHazards(tables, d20, depth = 0, g = GALAXY) {
   return entry ? [{ table, id: entry.id }] : [];
 }
 
+/** What a bad course does to the ship it disabled: a d20 on the mishap table; the row that says "twice" brings two more instead. */
+export async function drawMishaps(rows, d20, depth = 0, g = GALAXY) {
+  const row = entryAt(rows, await d20());
+  if ( !row ) return [];
+  if ( row.does !== "twice" ) return [{ table: "mishap", id: row.id }];
+  return (depth < g.twiceDeep) ? [...await drawMishaps(rows, d20, depth + 1, g), ...await drawMishaps(rows, d20, depth + 1, g)] : [];
+}
+
+/** The damage of a row that deals a percentage of a ship's hit points. */
+export const mishapHurt = (maxHp, percent) => Math.round((Number(maxHp) || 0) * (Number(percent) || 0) / 100);
+
+/** The hyperdrive a ship is using: the best of those it still has ({ id, cls, gone }). Null: none. */
+export const driveInUse = drives => drives.filter(d => (d.cls > 0) && !d.gone).sort((a, b) => a.cls - b.cls)[0] ?? null;
+
 /** The entry a pick stands for. Null: none (the GM dropped it). */
 export const hazardOf = (tables, pick) => (tables?.[pick?.table] ?? []).find(r => r.id === pick.id) ?? null;
 
 /** The GM's picks with one changed ("add": one more). A pick of nothing takes the place it is put in. */
 export const changedPicks = (picks, at, pick) => (at === "add") ? [...picks, pick] : picks.map((p, i) => (i === Number(at)) ? pick : p);
+
+/**
+ * A viewer's view of the chart: k times the size that fits, moved by x and y (pixels from the middle). Zoomed to `to` about a
+ * point p (pixels from the middle of the chart), what was under the point stays under it. At the smallest it is the whole chart again.
+ */
+export function zoomAbout({ k = 1, x = 0, y = 0 } = {}, to, p = { x: 0, y: 0 }, { min = 1, max = 8 } = {}) {
+  const k2 = Math.min(max, Math.max(min, Number(to) || min));
+  if ( k2 <= min ) return { k: min, x: 0, y: 0 };
+  return { k: k2, x: p.x - (((p.x - x) / k) * k2), y: p.y - (((p.y - y) / k) * k2) };
+}
+
+/** A view kept on the chart: it cannot be pushed further than a quarter of the room from the middle of the picture's edge. plate: its size when it fits; room: the size of the space it is shown in. */
+export function panWithin({ k = 1, x = 0, y = 0 } = {}, plate, room) {
+  if ( k <= 1 ) return { k: 1, x: 0, y: 0 };
+  const most = (size, space) => Math.max(0, ((size * k) / 2) - (space / 4)), mx = most(plate.w, room.w), my = most(plate.h, room.h);
+  return { k, x: Math.min(mx, Math.max(-mx, x)), y: Math.min(my, Math.max(-my, y)) };
+}
 
 /** The gravity a scene has: its own where one was chosen there, else that of the world it is on. */
 export function sceneGravity(flags, world) {
@@ -299,53 +333,86 @@ export async function astrogate(ship, crew, view, { skill = "useComputer", who =
 }
 
 /* -------------------------------------------- */
-/*  A ship lost on the way: the GM's card       */
+/*  A ship lost on the way: the GM's cards      */
 /* -------------------------------------------- */
 
 const HAZARDS = "Space Travel Hazards";
-/** The space travel hazard tables of the Tables compendium, as plain lists: { severity, Minor, Moderate, Major }. Null: they are not there. */
+const rowsOf = results => results.map(r => ({ id: r.id ?? r._id, name: r.name, text: r.description, range: [...r.range], ...(r.flags?.[ID]?.mishap ?? {}) }));
+/**
+ * The tables of the Tables compendium a lost ship's cards draw on, as plain lists: { mishap, severity, Minor, Moderate, Major }.
+ * A table that is not in the built compendium yet is read from its source file.
+ */
 async function hazardTables() {
   const pack = game.packs.get(`${ID}.tables`), docs = pack ? await pack.getDocuments() : [];
-  const rows = name => docs.find(t => t.name === name)?.results.map(r => ({ id: r.id, name: r.name, text: r.description, range: [...r.range] })) ?? null;
-  const severity = rows(HAZARDS);
-  if ( !severity ) return null;
-  return { severity, ...Object.fromEntries(GALAXY.severities.map(s => [s, rows(`${HAZARDS} (${s})`) ?? []])) };
+  const rows = name => { const t = docs.find(d => d.name === name); return t ? rowsOf(t.results.contents) : null; };
+  let mishap = rows(GALAXY.mishap.table);
+  if ( !mishap ) try { mishap = rowsOf((await (await fetch(foundry.utils.getRoute(`systems/${ID}/packs/_source/tables/${GALAXY.mishap.file}.json`))).json()).results); } catch { mishap = []; }
+  return { mishap, severity: rows(HAZARDS) ?? [], ...Object.fromEntries(GALAXY.severities.map(s => [s, rows(`${HAZARDS} (${s})`) ?? []])) };
 }
 
-/** The card's inside: each hazard with a key to change it, and the key that tells the players. */
-function hazardHTML(ship, picks, tables) {
+/** The card's inside: each row with its keys, and the keys of the card. `of`: "mishap" (what the bad course did) or "space" (what is out there). */
+function hazardHTML({ of, ship, picks, applied = [] }, tables) {
   const rows = picks.map((p, i) => { const e = hazardOf(tables, p);
-    return `<div class="hazard"><p class="made">${esc(e ? G(`severity.${p.table}`) : G("hazard.none"))}</p>${e ? `<div class="text">${e.text}</div>` : ""}<button type="button" data-saga-galaxy-hazard="${i}">${esc(G("hazard.change"))}</button></div>`; }).join("");
-  return `<div class="saga-galaxy-card lost"><p>${esc(G("hazard.intro", { name: ship }))}</p>${rows}<button type="button" data-saga-galaxy-hazard="add">${esc(G("hazard.add"))}</button>
-    <button type="button" data-saga-galaxy-tell${picks.some(p => hazardOf(tables, p)) ? "" : " disabled"}>${esc(G("hazard.tell"))}</button></div>`;
+    return `<div class="hazard"><p class="made">${esc(e ? G(`severity.${p.table}`) : G("hazard.none"))}</p>${e ? `<div class="text">${e.text}</div>` : ""}
+      <button type="button" data-saga-galaxy-hazard="${i}">${esc(G("hazard.change"))}</button>${(e?.does && (e.does !== "twice")) ? (applied.includes(i) ? `<span class="done">${esc(G("hazard.applied"))}</span>` : `<button type="button" data-saga-galaxy-apply="${i}">${esc(G("hazard.apply"))}</button>`) : ""}</div>`; }).join("");
+  return `<div class="saga-galaxy-card lost"><p>${esc(G(`hazard.intro.${of}${ship ? "" : "Any"}`, { name: ship }))}</p>${rows}<button type="button" data-saga-galaxy-hazard="add">${esc(G("hazard.add"))}</button>
+    <button type="button" data-saga-galaxy-tell${picks.some(p => hazardOf(tables, p)) ? "" : " disabled"}>${esc(G("hazard.tell"))}</button>${(of === "mishap") ? `<button type="button" data-saga-galaxy-space>${esc(G("hazard.space"))}</button>` : ""}</div>`;
 }
 
-/** A ship was disabled by its course: the hazard table is rolled for the GM alone, to keep, change or drop. */
-async function hazardCard(ship) {
-  const tables = await hazardTables();
-  if ( !tables ) return;
-  const d20 = async () => (await new foundry.dice.Roll("1d20").evaluate()).total, picks = await drawHazards(tables, d20);
-  return Msg().create({ speaker: { alias: G("hazard.title") }, whisper: game.users.filter(u => u.isGM).map(u => u.id), content: hazardHTML(ship.name, picks, tables),
-    flags: { [ID]: { galaxy: { kind: "hazard", ship: ship.name, picks } } } });
+/**
+ * A card for the GMs alone, to keep, change or drop what a table gave: "mishap", what a bad course did to the ship it disabled
+ * (the hyperspace mishaps); "space", what a ship meets out there (the space travel hazards: how bad, then the hazard).
+ */
+export async function hazardCard(of, ship = null) {
+  const tables = await hazardTables(), d20 = async () => (await new foundry.dice.Roll("1d20").evaluate()).total;
+  const picks = (of === "mishap") ? await drawMishaps(tables.mishap, d20) : await drawHazards(tables, d20);
+  const galaxy = { kind: "hazard", of, ship: ship?.name ?? "", shipUuid: ship?.uuid ?? "", picks, applied: [] };
+  return Msg().create({ speaker: { alias: G(`hazard.title.${of}`) }, whisper: game.users.filter(u => u.isGM).map(u => u.id), content: hazardHTML(galaxy, tables), flags: { [ID]: { galaxy } } });
 }
 
-/** The GM's keys on that card. */
+/** What a row of the mishap table does to the ship, when the GM says so: by the row's own fields (`does`, `target`, `amount`). */
+async function applyMishap(ship, row) {
+  if ( row.does === "modifier" ) {
+    // It lasts until the ship has no persistent condition left: taken off then by itself (registerGalaxy), or by hand.
+    const { craftEffect, putOn } = await import("./fleet.mjs");
+    return putOn(ship, await craftEffect({ name: row.name, text: row.text, modifiers: [{ target: row.target, value: row.amount }], lasts: "manual", from: ship, more: { untilMended: true } }));
+  }
+  if ( row.does === "damage" ) return (await import("./damage.mjs")).applyDamageTo(ship, mishapHurt(ship.system.hp.max, row.amount), { ignoreDR: true, ignoreShield: true, noThreshold: true });
+  if ( row.does === "hyperdrive" ) {
+    const drive = driveInUse(ship.itemTypes.vehicleSystem.map(i => ({ id: i.id, cls: i.system.hyperdriveClass, gone: i.flags?.[ID]?.out?.until === "destroyed" })));
+    if ( !drive ) return ui.notifications.warn(V("refuse.noHyperdrive"));
+    return ship.items.get(drive.id).setFlag(ID, "out", { until: "destroyed" });
+  }
+}
+
+/** The GM's keys on such a card. */
 async function hazardKeys(message, html) {
   const g = message.flags?.[ID]?.galaxy;
   if ( (g?.kind !== "hazard") || !game.user.isGM ) return;
-  const set = async picks => { const tables = await hazardTables(); return message.update({ content: hazardHTML(g.ship, picks, tables), [`flags.${ID}.galaxy.picks`]: picks }); };
+  const of = g.of ?? "space";
+  const set = async (picks, applied = g.applied ?? []) => { const tables = await hazardTables(); return message.update({ content: hazardHTML({ ...g, of, picks, applied }, tables), [`flags.${ID}.galaxy.picks`]: picks, [`flags.${ID}.galaxy.applied`]: applied }); };
   for ( const b of html.querySelectorAll("[data-saga-galaxy-hazard]") ) b.addEventListener("click", async () => {
     const tables = await hazardTables(), { pickFrom } = await import("./picker.mjs"), at = b.dataset.sagaGalaxyHazard;
-    const list = [{ id: "|", name: G("hazard.none"), img: "icons/svg/cancel.svg", words: "" }, ...GALAXY.severities.flatMap(s => tables[s].map(e => ({ id: `${s}|${e.id}`, name: e.name, img: "icons/svg/hazard.svg", words: G(`severity.${s}`) })))];
-    const got = await pickFrom(list, { title: G("hazard.title") });
+    const from = (of === "mishap") ? ["mishap"] : GALAXY.severities;
+    const list = [{ id: "|", name: G("hazard.none"), img: "icons/svg/cancel.svg", words: "" }, ...from.flatMap(s => tables[s].filter(e => e.does !== "twice").map(e => ({ id: `${s}|${e.id}`, name: e.name, img: "icons/svg/hazard.svg", words: G(`severity.${s}`) })))];
+    const got = await pickFrom(list, { title: G(`hazard.title.${of}`) });
     if ( !got ) return;
-    const [table, id] = got.id.split("|"), pick = { table, id };
-    return set(changedPicks(g.picks, at, pick));
+    const [table, id] = got.id.split("|");
+    // (A row that is changed has not been applied.)
+    return set(changedPicks(g.picks, at, { table, id }), (g.applied ?? []).filter(i => i !== Number(at)));
+  });
+  for ( const b of html.querySelectorAll("[data-saga-galaxy-apply]") ) b.addEventListener("click", async () => {
+    const tables = await hazardTables(), i = Number(b.dataset.sagaGalaxyApply), row = hazardOf(tables, g.picks[i]), ship = g.shipUuid ? await fromUuid(g.shipUuid) : null;
+    if ( !row || (ship?.type !== "vehicle") ) return;
+    b.disabled = true;
+    await applyMishap(ship, row);
+    return set(g.picks, [...new Set([...(g.applied ?? []), i])]);
   });
   html.querySelector("[data-saga-galaxy-tell]")?.addEventListener("click", async () => {
     const tables = await hazardTables(), told = g.picks.map(p => hazardOf(tables, p)).filter(Boolean);
-    if ( told.length ) await Msg().create({ speaker: { alias: g.ship }, content: `<div class="saga-galaxy-card">${told.map(e => `<div class="text">${e.text}</div>`).join("")}</div>` });
+    if ( told.length ) await Msg().create({ speaker: { alias: g.ship || G(`hazard.title.${of}`) }, content: `<div class="saga-galaxy-card">${told.map(e => `<div class="text">${e.text}</div>`).join("")}</div>` });
   });
+  html.querySelector("[data-saga-galaxy-space]")?.addEventListener("click", async () => hazardCard("space", g.shipUuid ? await fromUuid(g.shipUuid) : null));
 }
 
 /** The GM says where the ship comes out: the party is there, the visit is dated, and everyone sees the world's card. */
@@ -369,6 +436,13 @@ export function registerGalaxy() {
   const win = () => import("./galaxy-window.mjs");
   game.settings.register(ID, "galaxy", { scope: "world", config: false, type: Object, default: blank(), onChange: () => win().then(m => m.redraw()) });
   addTool("sagaGalaxy", { title: "SAGA.Galaxy.title", icon: "fa-solid fa-route", open: () => win().then(m => m.openGalaxy()) });
+  addTool("sagaSpaceHazard", { title: "SAGA.Galaxy.hazard.title.space", icon: "fa-solid fa-meteor", gm: true, open: () => hazardCard("space") });
+  // What a mishap put on a ship "until all persistent conditions are removed" goes when the ship has none left.
+  Hooks.on("updateActor", async (actor, changed) => {
+    if ( !isGM() || (changed.system?.conditionPersistent !== false) ) return;
+    const over = actor.effects.filter(e => e.flags?.[ID]?.untilMended).map(e => e.id);
+    if ( over.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", over);
+  });
   win().then(m => m.registerGalaxyMenu());
 
   Hooks.on("createChatMessage", async message => {
@@ -382,7 +456,7 @@ export function registerGalaxy() {
       if ( ship?.type !== "vehicle" ) return;
       if ( !g.applied ) await ship.update(mishapChanges(ship.system, g.damage, SAGA.conditionTrack.length - 1));
       // Disabled, it drops out somewhere on the way: what it meets there is rolled for the GM alone.
-      if ( g.lost ) await hazardCard(ship);
+      if ( g.lost ) await hazardCard("mishap", ship);
     }
     const data = stateNow(), course = data.course;
     if ( !course || (course.state !== "plotted") ) return;

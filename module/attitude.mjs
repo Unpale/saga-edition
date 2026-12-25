@@ -1,5 +1,5 @@
 /**
- * Attitude: how a creature stands toward a character. It is the GM's to keep; players see it only of the people on the Contacts page (contacts.mjs).
+ * Attitude: how a creature stands toward a character. It is the GM's to keep, and is never shown to the players.
  *
  * A creature has one attitude for everyone (system.attitude) and may have another toward a particular character
  * (flags.saga-edition.attitudes, by that character's actor id). Nothing changes it by itself: whatever would (Change

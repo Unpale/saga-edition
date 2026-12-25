@@ -22,3 +22,14 @@ t("moving on is the same move", left(T.spendMovement(m.pool).pool), [1, 0, 1]);
 let after = T.spendAction(m.pool, "swift").pool; m = T.spendMovement(after); t("moving again after acting is a second move", [m.ok, left(m.pool)], [true, [0, 0, 0]]);
 m = T.spendMovement(p); r = T.spendAction(T.refundMovement(m.pool), "standard"); t("charge gives the move back", left(r.pool), [0, 1, 1]);
 t("free limit", [T.freeActionLimit(3, 1), T.freeActionLimit(-2, -1), T.freeActionLimit(0, 0)], [4, 1, 1]);
+// A charge resolved: nothing is left of the turn; for one who goes on after it, what was left stays as swift actions.
+r = T.turnOver({ ...T.freshActions(), standard: 0 }, "charge"); t("charge ends the turn", [left(r), r.over.why, r.over.may], [[0, 0, 0], "charge", []]);
+r = T.turnOver({ ...T.freshActions(), standard: 0 }, "charge", ["swift"]); t("going on after a charge: swift actions", [left(r), r.over.may], [[0, 0, 2], ["swift"]]);
+// The last stretch of a path, by its cost counted back from the end: straight or not; null where the path does not tell.
+const way = (...pts) => pts.map(([x, y, cost]) => ({ x, y, cost }));
+t("straight stretch", T.straightStretch(way([0, 0, 0], [100, 0, 5], [300, 0, 10]), 15), true);
+t("a bend in it", T.straightStretch(way([0, 0, 0], [100, 100, 5], [300, 100, 10]), 15), false);
+t("a bend before the stretch does not count", T.straightStretch(way([0, 0, 0], [0, 200, 10], [300, 200, 15]), 15), true);
+t("a diagonal is straight", T.straightStretch(way([0, 0, 0], [100, 100, 5], [200, 200, 5]), 10), true);
+t("there and back is not", T.straightStretch(way([0, 0, 0], [200, 0, 10], [100, 0, 5]), 15), false);
+t("too short a path tells nothing", T.straightStretch(way([0, 0, 0], [100, 0, 5]), 15), null);

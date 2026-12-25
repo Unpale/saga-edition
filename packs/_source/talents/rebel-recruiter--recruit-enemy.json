@@ -54,7 +54,7 @@
       },
       {
         "label": "Won over: half the damage",
-        "applies": "self",
+        "applies": "target",
         "duration": "manual",
         "trigger": "drop",
         "triggerUnless": [
@@ -64,7 +64,9 @@
         "action": "free",
         "cutTimes": 0.5,
         "uses": "1",
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "steps": -1,
+        "tellsGm": "{other} now counts {name} as a friend and fights on their side until the encounter ends. Its attitude and its side on the map are yours to set."
       }
     ],
     "grantedSkills": [],

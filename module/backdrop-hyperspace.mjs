@@ -8,6 +8,7 @@
  * Everything is worked out from the time alone, so the still picture is simply the moment nought.
  */
 import { registerBackdrop } from "./backdrop.mjs";
+import { GAIN } from "./backdrop-parts.mjs";
 
 /* -------------------------------------------- */
 /*  Numbers only
@@ -128,8 +129,19 @@ function trail(PIXI) {
   return PIXI.Texture.from(c);
 }
 
+/**
+ * The scene's brightness, laid over the finished picture (its parts are lights added to one another, so each cannot be given it alone):
+ * dimmer is plain dimming; brighter lifts the faint most and lets nothing pass white (`gained`, module/backdrop-parts.mjs).
+ */
+const BRIGHT = `
+varying vec2 vTextureCoord; uniform sampler2D uSampler; uniform float uGainAll;${GAIN}
+void main(){ vec4 c = texture2D(uSampler, vTextureCoord);
+  /* dimmed, its white would stand grey against the blue and look yellow: it is cooled as it dims */
+  vec3 cool = mix(vec3(1.0), vec3(0.6, 0.82, 1.0), clamp(1.0 - uGainAll, 0.0, 1.0));
+  gl_FragColor = vec4(gained(c.rgb, uGainAll) * cool, c.a); }`;
+
 /** @returns {{view: PIXI.Container, tick: (dt: number, t: number) => void, destroy: () => void}} */
-export function make({ width, height, seed, PIXI = globalThis.PIXI }) {
+export function make({ width, height, seed, gain = 1, renderer = null, PIXI = globalThis.PIXI }) {
   const random = seeded(seed), view = new PIXI.Container(), R = Math.hypot(width, height) * 0.53, inner = R * 0.004, made = [];
   view.eventMode = "none";
   const hold = view.addChild(new PIXI.Container());
@@ -137,6 +149,7 @@ export function make({ width, height, seed, PIXI = globalThis.PIXI }) {
   const edge = view.addChild(new PIXI.Graphics().beginFill(0xFFFFFF).drawRect(0, 0, width, height).endFill());
   hold.mask = edge;
   hold.addChild(new PIXI.Graphics().beginFill(0x030818).drawRect(-width / 2, -height / 2, width, height).endFill());
+  if ( (Number(gain) || 1) !== 1 ) { const bright = new PIXI.Filter(undefined, BRIGHT, { uGainAll: Number(gain) }); bright.resolution = renderer?.resolution ?? 1; hold.filters = [bright]; }
 
   // The two cloths on their rings. (The mesh keeps where the cloth lay at the start; each moment it is slid on from there.)
   const layer = (stops, weaveOf, grid, pace, turn, add) => {
@@ -186,5 +199,5 @@ export function make({ width, height, seed, PIXI = globalThis.PIXI }) {
 
 /** Called at init. */
 export function registerHyperspace() {
-  registerBackdrop("hyperspace", { label: "SAGA.Jump.tunnel", group: "motion", make });
+  registerBackdrop("hyperspace", { label: "SAGA.Jump.tunnel", group: "motion", gain: true, make });
 }

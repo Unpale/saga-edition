@@ -27,7 +27,10 @@
         "action": "free",
         "uses": "1",
         "usesPer": "turn",
-        "text": "Counts as flat-footed for {source}'s next attack."
+        "text": "Counts as flat-footed for {source}'s next attack.",
+        "targetNeeds": [
+          "flanked"
+        ]
       }
     ],
     "grantedSkills": [],

@@ -29,7 +29,8 @@
           "Thermal Detonator"
         ],
         "confirm": true,
-        "condition": "bounced off a surface (Reflex Defense 15): not total cover"
+        "condition": "bounced off a surface: cover and improved cover ignored if the roll reaches Reflex Defense 15; not total cover",
+        "minTotal": 15
       }
     ],
     "effects": [],

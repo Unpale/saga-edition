@@ -35,7 +35,8 @@
         "asks": true,
         "losesAction": "standard",
         "uses": "1",
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "takesPlaceOf": "Hesitating"
       }
     ],
     "grantedSkills": [],

@@ -2,7 +2,7 @@
  * The Mission Briefing window: the holographic table. Everybody sees the picture and the markers on it as they are dropped, moved and taken
  * off; only the GM's has the controls, and only the GM's can be pressed.
  */
-import { KINDS, briefing, changeBriefing, placeMark, moveMark, dropMark } from "./briefing.mjs";
+import { KINDS, briefing, changeBriefing, turnTo, placeMark, moveMark, dropMark } from "./briefing.mjs";
 
 const T = (key, data) => data ? game.i18n.format(`SAGA.Briefing.${key}`, data) : game.i18n.localize(`SAGA.Briefing.${key}`);
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
@@ -142,15 +142,17 @@ class BriefingWindow extends foundry.applications.api.ApplicationV2 {
     if ( gm ) this.#controls(content.querySelector(".controls"), state);
   }
 
-  #controls(box, { shown, img }) {
+  #controls(box, { shown, img, marks }) {
     const focus = box.querySelector(":focus")?.dataset.do;
     box.innerHTML = `<button type="button" class="saga-chip act" data-do="picture"><span>${esc(T(img ? "change" : "choose"))}</span></button>
       ${img ? `<div class="chips" role="group" aria-label="${esc(T("next"))}">${["", ...KINDS].map(k => `<button type="button" class="saga-chip kind${(k === this.kind) ? " on" : ""}" data-do="kind-${k}" data-kind="${k}" aria-pressed="${k === this.kind}">${signSVG(k)}<span>${esc(T(`kind.${k || "plain"}`))}</span></button>`).join("")}</div>
+      <button type="button" class="saga-chip act" data-do="clear"${marks.length ? "" : " disabled"}><span>${esc(T("clear"))}</span></button>
       <button type="button" class="${shown ? "saga-chip" : "primary"} show" data-do="show"><span>${esc(T(shown ? "close" : "show"))}</span></button>` : ""}`;
-    box.querySelector('[data-do="picture"]').addEventListener("click", () => new foundry.applications.apps.FilePicker.implementation({ type: "image", current: img,
-      // Another picture is another place: the markers were for the one before.
-      callback: path => changeBriefing(b => (path === b.img) ? {} : { img: path, marks: [] }) }).render({ force: true }));
+    box.querySelector('[data-do="picture"]').addEventListener("click", () => new foundry.applications.apps.FilePicker.implementation({ type: "image", current: img, callback: path => changeBriefing(b => turnTo(b, path)) }).render({ force: true }));
     box.querySelectorAll("[data-kind]").forEach(el => el.addEventListener("click", () => { this.kind = el.dataset.kind; this.render(); }));
+    box.querySelector('[data-do="clear"]')?.addEventListener("click", async () => {
+      if ( await foundry.applications.api.DialogV2.confirm({ window: { title: T("clear") }, content: `<p>${esc(T("clearAsk", { n: marks.length }))}</p>`, rejectClose: false }) ) changeBriefing(b => (b.img === img) ? { marks: [] } : {});
+    });
     box.querySelector('[data-do="show"]')?.addEventListener("click", () => { this.own = true; return changeBriefing(b => ({ shown: b.shown ? "" : foundry.utils.randomID(8) })); });
     if ( focus ) box.querySelector(`[data-do="${focus}"]`)?.focus();
   }

@@ -25,6 +25,7 @@ import { placeOf } from "./near.mjs";
 import { evalFormula, formulaData } from "./formula.mjs";
 import { mountOf } from "./riding.mjs";
 import { vehicleOf } from "./leading.mjs";
+import { turnContext } from "./turn.mjs";
 
 import { attitudeOf } from "./attitude.mjs";
 
@@ -203,6 +204,9 @@ export function shortcutsFor(actor, where) {
   return [...out.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** Movement in one round set against a speed: "movedOverDouble" for more than twice the speed, "movedOverSpeed" for more than the speed, else "". */
+export const movedBand = (moved, speed) => (moved > 2 * speed) ? "movedOverDouble" : (moved > speed) ? "movedOverSpeed" : "";
+
 /** Whether a row that holds by itself does: true, false, or null when only the player can say. */
 function autoHolds(auto, actor, them) {
   if ( !auto ) return null;
@@ -219,6 +223,14 @@ function autoHolds(auto, actor, them) {
   if ( kind === "askIfDegree" ) return (them?.system.hasDroidSystems && !what.split(",").map(n => Number(n.trim())).includes(them.system.droid?.degree)) ? false : null;
   if ( kind === "targetHigherLevel" ) return them ? (them.system.level ?? 0) > (actor.system.level ?? 0) : null;
   if ( kind === "always" ) return true;
+  // How far it has moved this turn of a fight, set against its speed (counted as it moves, see turn.mjs): over its speed, or over twice
+  // that, never both. Outside a fight nothing is counted, and its player says.
+  if ( (kind === "movedOverSpeed") || (kind === "movedOverDouble") ) {
+    const t = turnContext(actor);
+    return (t && (t.speed > 0)) ? movedBand(t.moved, t.speed) === kind : null;
+  }
+  // Asked of everybody but one who has the thing named: for them it does not hold (what the row would cost is theirs for nothing).
+  if ( kind === "askUnlessItem" ) return owns(what) ? false : null;
   if ( kind === "targetLiving" ) return them ? !(them.system.hasDroidSystems || them.system.noConstitution) : null;
   return null;
 }
@@ -428,8 +440,8 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
     // Paid as the check is made, by whatever gives the use (a dark side site may pay for a dark side talent).
     costsForce: !!use?.costsForce, payer: use?.costsForce ? (actor.items.find(i => i.system.grantsUses?.has?.(use.key) ?? [...(i.system.grantsUses ?? [])].includes(use.key)) ?? null) : null,
     optionOf: picked => others[pickedWay(picked)] ?? null,
-    // What modifiers may ask for by name: the use, and any tags it has.
-    tags: use ? [use.name, use.key, ...(use.tags ?? [])] : [],
+    // What modifiers may ask for by name: the use, any tags it has, and the kinds of effect it is ("fear").
+    tags: use ? [use.name, use.key, ...(use.tags ?? []), ...(use.effectKinds ?? [])] : [],
     // The choice is kept for next time.
     remember: async picked => {
       if ( picked?.["use.action"] !== undefined ) took = others[pickedWay(picked)] ?? null;

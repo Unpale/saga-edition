@@ -9,6 +9,7 @@
 import { squaresApart } from "./threat.mjs";
 import { placeOf } from "./near.mjs";
 import { onRelay, relay } from "./relay.mjs";
+import { tokenIn } from "./standing.mjs";
 
 const ID = "saga-edition";
 const A = (key, data) => data ? game.i18n.format(`SAGA.Attacking.${key}`, data) : game.i18n.localize(`SAGA.Attacking.${key}`);
@@ -79,7 +80,8 @@ export const travelled = (moved, away) => [...(((moved >= 2) && (away > 0)) ? ["
 /*  On the map                                  */
 /* -------------------------------------------- */
 
-const tokenOf = actor => actor?.token ?? actor?.getActiveTokens?.(false, true)[0] ?? null;
+// (From the world's documents, whichever scene is in view: see standing.mjs.)
+const tokenOf = actor => tokenIn(actor);
 const apart = (a, b) => (a && b && (a.parent === b.parent)) ? squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) : null;
 const upright = t => t.actor && !t.hidden && !t.actor.statuses?.has("dead") && !t.actor.system.helpless;
 

@@ -33,13 +33,19 @@ const ID = "saga-edition";
 /** The numbers of the rules above. The range step is SAGA.vehicleRules.sensors. */
 export const SENSOR_RULES = {
   uses: { detect: "use-computer-use-sensors", search: "use-computer-search-starship", hide: "pilot-starship-stealth" },
-  // The DC to find a craft that is not hiding. (No table lists a Medium vehicle: a Medium target's DC, as for a creature.)
-  sizeDc: { medium: 5, large: 0, huge: -5, gargantuan: -10, colossal: -15, colossalFrigate: -15, colossalCruiser: -15, colossalStation: -15 },
+  // The DC to find a craft that is not hiding. (The table ends at Large: by the owner's ruling a Medium craft is found as a Large one is.)
+  sizeDc: { medium: 0, large: 0, huge: -5, gargantuan: -10, colossal: -15, colossalFrigate: -15, colossalCruiser: -15, colossalStation: -15 },
   poweredDown: -5,
   // What a search tells, by the result reached.
   search: [{ dc: 10, finds: ["size", "shields"] }, { dc: 15, finds: ["make", "weapons"] }],
   // A craft may be read as a reaction the first time it comes this near.
   approach: 30,
+  // What stands between the two craft takes off the check as it does off noticing anything: cover or concealment, and total cover or concealment.
+  obstacles: { partial: -5, total: -10 },
+  // Vehicle Sneak: the craft counts as so many sizes smaller for hiding.
+  sneakSizes: 2,
+  // A battlestation's sensors: how exact they are by its challenge level. Each takes in all before it.
+  station: [{ from: 1, key: "low" }, { from: 5, key: "moderate" }, { from: 9, key: "medium" }, { from: 13, key: "heavy" }, { from: 17, key: "exact" }],
   stealth: { size: { medium: 0, large: -5, huge: -10, gargantuan: -15, colossal: -20, colossalFrigate: -20, colossalCruiser: -20, colossalStation: -20 }, untrainedPilot: -5 }
 };
 
@@ -51,6 +57,54 @@ export const SENSOR_RULES = {
 export function rangePenalty(squares, scale, rule = SAGA.vehicleRules?.sensors ?? { perSquares: 10, penalty: -5 }) {
   if ( (scale !== "starship") || !(squares > 0) ) return 0;
   return Math.floor(squares / rule.perSquares) * rule.penalty || 0;
+}
+
+/** What obstacles between the two craft take off the check: by the cover ("none", "cover", "improved", "total") and concealment ("none", "concealment", "total") the target has. */
+export function obstaclePenalty(cover = "none", concealment = "none") {
+  if ( (cover === "total") || (concealment === "total") ) return SENSOR_RULES.obstacles.total;
+  return ((cover !== "none") || (concealment !== "none")) ? SENSOR_RULES.obstacles.partial : 0;
+}
+
+/**
+ * The squares for each step of the range penalty: the usual, or the shortest of what clogs the sensors (a dust cloud's `sensorStep`).
+ * @param {number[]} steps  What the craft is in or carries says, in squares
+ */
+export function rangeStep(steps, rule = SAGA.vehicleRules?.sensors ?? { perSquares: 10, penalty: -5 }) {
+  const short = steps.filter(n => n > 0);
+  return { ...rule, perSquares: Math.min(rule.perSquares, ...short) };
+}
+
+/** A size so many categories smaller, for hiding. */
+export function smallerSize(size, by, sizes = Object.keys(SENSOR_RULES.stealth.size)) {
+  const at = sizes.indexOf(size);
+  return (at < 0) ? size : sizes[Math.max(0, at - by)];
+}
+
+/** How exact a station's sensors are: 1 (low) to 5 (exact). */
+export const precisionOf = cl => Math.max(1, SENSOR_RULES.station.filter(p => cl >= p.from).length);
+
+/**
+ * What a station's sensors show of an area, as exact as they are.
+ * @param {object} o
+ * @param {number} o.cl          The station's challenge level
+ * @param {object[]} o.beings    Who is there: { droid, kind (species, or a droid's model), hp, max, carried: names }
+ * @param {number} [o.alarm]     The level of an alarm that sounds (0: none)
+ * @param {number} [o.faults]    Systems out of order or without power
+ * @returns {{level: number, key: string, rows: {key: string, value: any}[]}}
+ */
+export function stationReadout({ cl, beings = [], alarm = 0, faults = 0 }) {
+  const level = precisionOf(cl), rows = [], living = beings.filter(b => !b.droid), droids = beings.filter(b => b.droid);
+  const tally = list => Object.entries(list.reduce((all, b) => ({ ...all, [b.kind || "?"]: (all[b.kind || "?"] ?? 0) + 1 }), {})).map(([name, n]) => ({ name, n })).sort((a, b) => a.name.localeCompare(b.name));
+  // Low: power failures, malfunctions, local alarms.
+  rows.push({ key: "alarm", value: alarm }, { key: "faults", value: faults });
+  // Moderate: whether there is life. Medium: how many, and whether there are droids.
+  if ( level === 2 ) rows.push({ key: "life", value: living.length > 0 });
+  if ( level >= 3 ) rows.push({ key: "lifeforms", value: living.length });
+  if ( level === 3 ) rows.push({ key: "droidsPresent", value: droids.length > 0 });
+  // Heavy: which species, which droid models. Exact: their health, and what they carry.
+  if ( level >= 4 ) rows.push({ key: "species", value: tally(living) }, { key: "models", value: tally(droids) });
+  if ( level >= 5 ) rows.push({ key: "each", value: living.map(b => ({ kind: b.kind || "?", hp: b.hp, max: b.max, carried: [...(b.carried ?? [])] })) });
+  return { level, key: SENSOR_RULES.station[level - 1].key, rows };
 }
 
 /**
@@ -83,8 +137,9 @@ export function weaponSystems(systems) {
 }
 
 /** What a pilot adds to the Stealth check that hides a starship. */
-export function stealthParts({ size, dex = 0, trainedPilot = true }) {
-  const parts = [{ key: "size", value: SENSOR_RULES.stealth.size[size] ?? 0 }, { key: "dex", value: dex }];
+export function stealthParts({ size, dex = 0, trainedPilot = true, sneak = false }) {
+  const counted = sneak ? smallerSize(size, SENSOR_RULES.sneakSizes) : size;
+  const parts = [{ key: sneak ? "sizeSneak" : "size", value: SENSOR_RULES.stealth.size[counted] ?? 0 }, { key: "dex", value: dex }];
   if ( !trainedPilot ) parts.push({ key: "untrained", value: SENSOR_RULES.stealth.untrainedPilot });
   return { bonus: parts.reduce((sum, p) => sum + p.value, 0), parts: parts.filter(p => p.value) };
 }
@@ -98,6 +153,16 @@ export function scanReading(scan, total) {
   if ( scan.kind === "detect" ) { const found = total >= scan.need; return { verdict: found ? "contact" : "noContact", good: found, shown: [], next: null }; }
   const f = searchFinds(total);
   return { verdict: ["noReading", "partial", "identified"][Math.min(2, f.step)], good: f.step > 0, shown: f.finds, next: f.next };
+}
+
+/**
+ * What is to be done about the sight of a craft's token: "on" (a player's character has come aboard, and it had none), "off" (the last has left one
+ * that was given sight for them), or null. A token whose sight the GM set is left alone.
+ * @param {object} o  manned: a player's character is aboard; enabled: the token has sight; given: sight was switched on for the crew
+ */
+export function sightChange({ manned, enabled, given }) {
+  if ( manned ) return enabled ? null : "on";
+  return (given && enabled) ? "off" : null;
 }
 
 /** Whether a craft may still be read as a reaction: it has not been tried before, and it is near enough. "" or why not. */
@@ -151,11 +216,14 @@ export async function sensorAct(vehicle, crew, act, { role = "", skill = "useCom
     ui.notifications.warn(B("noSensors", { name: vehicle.name }));
     if ( !game.user.isGM ) return null;
   }
-  const mine = craftToken(vehicle), scale = vehicle.system.scale;
+  const mine = craftToken(vehicle), scale = vehicle.system.scale, search = act !== "useSensors";
   const squares = (mine && (mine.parent === target.parent)) ? squaresApart({ ...mine._source, width: mine.width, height: mine.height }, { ...target._source, width: target.width, height: target.height }, mine.parent.grid.size) : null;
-  const range = rangePenalty(squares, scale), lines = [];
+  // Dust that clogs the sensors shortens the step of the range penalty; what stands in the way of finding a craft takes off the check.
+  const step = rangeStep(await sensorSteps(vehicle, mine, crew.actor)), range = rangePenalty(squares, scale, step), lines = [];
   if ( squares !== null ) lines.push(range ? B("line.range", { squares, penalty: signed(range) }) : B("line.near", { squares }));
-  const search = act !== "useSensors";
+  if ( (squares !== null) && (step.perSquares < (SAGA.vehicleRules?.sensors?.perSquares ?? 10)) ) lines.push(B("line.clogged", { n: step.perSquares }));
+  const blocked = (!search && mine && (mine.parent === target.parent)) ? obstaclesBetween(mine, target) : 0;
+  if ( blocked ) lines.push(B((blocked === SENSOR_RULES.obstacles.total) ? "line.blocked" : "line.obstacles", { penalty: signed(blocked) }));
   // As it comes near for the first time, reading it takes no action; after that it takes a move action.
   if ( act === "identifyShip" ) {
     const fight = game.combat?.started ? game.combat.id : "", was = vehicle.flags?.[ID]?.identified ?? {}, tried = (was.fight === fight) ? (was.ids ?? []) : [];
@@ -166,13 +234,34 @@ export async function sensorAct(vehicle, crew, act, { role = "", skill = "useCom
   const view = vehicleView(them);
   const scan = search ? { kind: "search", need: null, parts: [] }
     : { kind: "detect", ...detectNeed({ size: them.system.size, hiding: hidingOf(them), harder: craftTotals(them).sensorDc ?? 0, poweredDown: !them.system.state.powered }) };
-  const r = await crewCheck(vehicle, crew, { skill: search ? "useComputer" : skill, role, extra: range + (search ? 0 : together), title: `${label}: ${target.name}`, lines,
+  const r = await crewCheck(vehicle, crew, { skill: search ? "useComputer" : skill, role, extra: range + blocked + (search ? 0 : together), title: `${label}: ${target.name}`, lines,
     use: search ? SENSOR_RULES.uses.search : SENSOR_RULES.uses.detect, tags: [search ? "Search starship" : "Use sensors"], against: [them.uuid] });
   if ( !r?.message ) return null;
   await Msg().create({ speaker: Msg().getSpeaker({ actor: vehicle }), content: `<p>${escape(B(search ? "title.search" : "title.detect"))}: ${escape(target.name)}</p>`,
     flags: { [ID]: { scan: { ...scan, roll: r.message.id, total: r.total, ship: vehicle.name, name: target.name, finds: search ? tellsOf(them, view) : null } } } });
   return r;
 }
+
+/** The range steps that what clogs a craft's sensors gives: from the effects on it and on whoever works its sensors, and from the hazards of the zones its token is in (their modifiers on `sensorStep`). */
+async function sensorSteps(vehicle, token, operator = null) {
+  const of = list => (list ?? []).filter(m => (m.target === "sensorStep") && (m.value > 0)).map(m => m.value);
+  const out = [...vehicle.effects, ...(operator?.effects ?? [])].filter(e => e.active).flatMap(e => of(e.flags?.[ID]?.modifiers));
+  if ( token ) {
+    const { hazardNamesAt } = await import("./dangers.mjs"), { hazardByName } = await import("./hazards.mjs");
+    for ( const name of hazardNamesAt(token) ) out.push(...of((await hazardByName(name))?.system?.modifiers));
+  }
+  return out;
+}
+
+/** What obstacles between two craft take off finding the second: walls, low objects and other craft in the way (cover), and concealing areas of the map. */
+function obstaclesBetween(from, to) {
+  const grid = from.parent.grid.size, rect = t => ({ x: t.x, y: t.y, w: (t.width ?? 1) * grid, h: (t.height ?? 1) * grid });
+  const cover = MAP.coverForTokens?.(from, to)?.level ?? "none";
+  const hidden = MAP.concealmentBetween ? MAP.concealmentBetween({ attacker: rect(from), target: rect(to), grid, zones: MAP.concealmentZones(from.parent, to.elevation ?? 0) }).level : "none";
+  return obstaclePenalty(cover, hidden);
+}
+/** (Read once the game is up: the map's own rules for cover and concealment.) */
+const MAP = {};
 
 /** Hide a starship: the pilot's Stealth check, kept on the craft for sensors to reach. Asked again while hiding, it may also end. */
 async function hide(vehicle, crew, label) {
@@ -184,13 +273,42 @@ async function hide(vehicle, crew, label) {
     if ( !how ) return null;
     if ( how === "stop" ) { await vehicle.unsetFlag(ID, "hiding"); return Msg().create({ speaker: Msg().getSpeaker({ actor: vehicle }), content: `<p>${escape(B("hide.ended", { name: vehicle.name }))}</p>` }); }
   }
-  const view = vehicleView(vehicle), parts = stealthParts({ size: vehicle.system.size, dex: view.dex, trainedPilot: crew.trained("pilot") });
+  const view = vehicleView(vehicle), parts = stealthParts({ size: vehicle.system.size, dex: view.dex, trainedPilot: crew.trained("pilot"), sneak: crew.has("vehicleSneak") });
   const r = await crewCheck(vehicle, crew, { skill: "stealth", role: "pilot", extra: parts.bonus, title: label, use: SENSOR_RULES.uses.hide, tags: ["Starship stealth"],
     lines: [...parts.parts.map(p => `${B(`part.${p.key}`)} ${signed(p.value)}`), B("hide.needs")] });
   if ( !r?.message ) return null;
   // (At least 1: a craft that hides is hiding, however badly.)
   await vehicle.setFlag(ID, "hiding", Math.max(1, r.total));
   return r;
+}
+
+/**
+ * What a station's sensors show of its map now, for the console that reads them: the card's data, and the same as plain lines for the console's screen.
+ * Whoever the GM keeps hidden on the map is not read. The dead are no lifeforms.
+ */
+export function stationScan(scene, { cl, alarm = 0, faults = 0, console: desk = "" } = {}) {
+  const beings = scene.tokens.filter(t => t.actor && !t.hidden && !t.flags?.[ID]?.thing && ["character", "npc"].includes(t.actor.type) && !t.actor.statuses?.has("dead")).map(t => {
+    const s = t.actor.system;
+    // (A droid has no species: its model is what its actor is called.)
+    return { droid: !!s.hasDroidSystems, kind: s.speciesName || (s.hasDroidSystems ? t.actor.name : ""), hp: s.hp?.value ?? 0, max: s.hp?.max ?? 0,
+      carried: t.actor.items.filter(i => ["weapon", "armor", "equipment"].includes(i.type) && !i.system.natural).map(i => i.name) };
+  });
+  const read = stationReadout({ cl, beings, alarm, faults }), card = { kind: "station", ship: desk, name: scene.navName || scene.name, level: read.key, rows: read.rows };
+  return { card, text: stationLines(card).map(l => l.label ? `${l.label}: ${l.value}` : l.value).join("\n") };
+}
+
+/** A station reading as lines of words: { label, value, cell }. cell: a short figure, shown in a box on the card. */
+function stationLines(card) {
+  const T = (key, data) => data ? game.i18n.format(`SAGA.Bridge.station.${key}`, data) : game.i18n.localize(`SAGA.Bridge.station.${key}`);
+  const tally = list => list.length ? list.map(x => (x.n > 1) ? T("times", { name: (x.name === "?") ? T("unknown") : x.name, n: x.n }) : ((x.name === "?") ? T("unknown") : x.name)).join(", ") : T("none");
+  return card.rows.flatMap(r => {
+    const label = (r.key === "each") ? "" : T(`row.${r.key}`);
+    if ( r.key === "alarm" ) return [{ label, value: r.value ? T("alarmLevel", { n: r.value }) : T("none"), cell: true }];
+    if ( ["life", "droidsPresent"].includes(r.key) ) return [{ label, value: T(r.value ? "present" : "none"), cell: true }];
+    if ( ["faults", "lifeforms"].includes(r.key) ) return [{ label, value: String(r.value), cell: true }];
+    if ( ["species", "models"].includes(r.key) ) return [{ label, value: tally(r.value) }];
+    return r.value.map(b => ({ label: "", value: `${T("each", { kind: (b.kind === "?") ? T("unknown") : b.kind, hp: b.hp, max: b.max })}. ${T("carries", { list: b.carried.length ? b.carried.join(", ") : T("nothing") })}.` }));
+  });
 }
 
 /** The total of the check a scan rests on, as its card stands now. */
@@ -203,6 +321,15 @@ function totalOf(scan) {
 export function drawScan(message, html) {
   const scan = message.flags?.[ID]?.scan, body = html.querySelector(".message-content");
   if ( !scan || !body ) return;
+  if ( scan.kind === "station" ) {
+    const lines = stationLines(scan), S = key => game.i18n.localize(`SAGA.Bridge.station.${key}`);
+    html.classList.remove("saga-note-message"); html.classList.add("saga-card-message");
+    body.innerHTML = `<div class="saga-card saga-scan"><header class="sc-head"><b>${escape(S("title"))}</b><small>${escape(scan.ship ?? "")}</small></header>
+      <p class="sc-verdict note"><b>${escape(S(`precision.${scan.level}`))}</b><span>${escape(scan.name ?? "")}</span></p>
+      <div class="sc-cells saga-scan-cells">${lines.filter(l => l.cell).map(l => `<div class="sc-cell"><span class="sc-l">${escape(l.label)}</span><span class="sc-fig">${escape(l.value)}</span></div>`).join("")}</div>
+      ${lines.some(l => !l.cell) ? `<div class="sc-out">${lines.filter(l => !l.cell).map(l => `<p class="sc-text">${l.label ? `<span class="sc-l">${escape(l.label)}</span> ` : ""}${escape(l.value)}</p>`).join("")}</div>` : ""}</div>`;
+    return;
+  }
   const total = totalOf(scan), read = scanReading(scan, total), search = scan.kind === "search", f = scan.finds ?? {};
   const known = key => read.shown.includes(key);
   const cell = (key, value) => `<div class="sc-cell${known(key) ? "" : " is-unread"}"><span class="sc-l">${escape(B(`find.${key}`))}</span><span class="sc-fig">${known(key) ? escape(value) : "\u2013"}</span></div>`;
@@ -218,8 +345,32 @@ export function drawScan(message, html) {
     ${cells}${more}${working}</div>`;
 }
 
+/** The characters of players in a craft's stations. */
+const playersAboard = vehicle => (vehicle?.system?.stations ?? []).map(st => { try { return st.actor ? fromUuidSync(st.actor) : null; } catch { return null; } }).filter(a => a && !isVehicle(a) && a.hasPlayerOwner);
+
+/**
+ * Whoever sits in a station sees the map through the craft's token: while a player's character is aboard, its tokens have sight (the craft is
+ * lent to their players as they sit down, which is what lets them see through it); when the last has left, sight goes back to what it was.
+ * A craft with no player aboard is never given sight. Done by the GM's client as the stations change, and as a token of the craft is put on a map.
+ */
+export async function crewSight(vehicle) {
+  if ( !game.user.isGM || !isVehicle(vehicle) ) return;
+  const manned = playersAboard(vehicle).length > 0;
+  const tokens = vehicle.isToken ? [vehicle.token] : game.scenes.contents.flatMap(s => s.tokens.filter(t => t.actorLink && (t.actorId === vehicle.id)));
+  for ( const t of tokens.filter(Boolean) ) {
+    const what = sightChange({ manned, enabled: !!t.sight?.enabled, given: t.flags?.[ID]?.sightGiven === true });
+    if ( what === "on" ) await t.update({ "sight.enabled": true, [`flags.${ID}.sightGiven`]: true });
+    else if ( what === "off" ) await t.update({ "sight.enabled": false, [`flags.${ID}.sightGiven`]: false });
+    else if ( !manned && (t.flags?.[ID]?.sightGiven === true) ) await t.update({ [`flags.${ID}.sightGiven`]: false });
+  }
+}
+
 export function registerScan() {
+  Hooks.on("updateActor", (actor, changed) => { if ( game.users.activeGM?.isSelf && isVehicle(actor) && (changed.system?.stations !== undefined) ) crewSight(actor); });
+  Hooks.on("createToken", token => { if ( game.users.activeGM?.isSelf && isVehicle(token.actor) ) crewSight(token.actor); });
   SAGA.sensorRules = SENSOR_RULES;
+  Hooks.once("ready", async () => Object.assign(MAP, { coverForTokens: (await import("./cover.mjs")).coverForTokens }, await import("./concealment.mjs")));
+  if ( !SAGA.modifierTargets.includes("sensorStep") ) SAGA.modifierTargets.push("sensorStep");
   // What is fitted to a craft may make it harder to find.
   if ( !SAGA.modifierTargets.includes("sensorDc") ) SAGA.modifierTargets.push("sensorDc");
   // Reading a craft as it comes near, and hiding one's own: actions of their stations like any other.

@@ -18,7 +18,7 @@
       {
         "target": "skill.mechanics",
         "value": 0,
-        "condition": "Disable Device: no trace at no extra DC (leave that box unticked); mishap only on failing by 10 or more",
+        "condition": "Disable Device: no trace at no extra DC; mishap only on failing by 10 or more",
         "group": "",
         "useSkill": "",
         "kind": "",

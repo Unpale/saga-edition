@@ -12,7 +12,8 @@ import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { cargoTons } from "./yard.mjs";
 import { weightOf, fitsIn } from "./carry.mjs";
-import { unlicensed } from "./loot-rules.mjs";
+import { unlicensed, sameLicence } from "./loot-rules.mjs";
+import { settleLicence } from "./licence.mjs";
 
 const ID = "saga-edition", ADRIFT = "adrift";
 const G = (key, data) => data ? game.i18n.format(`SAGA.Cargo.${key}`, data) : game.i18n.localize(`SAGA.Cargo.${key}`);
@@ -199,10 +200,12 @@ function split(item, n, { hold, box }) {
 /** Put what comes where it goes, on a pile of the same where there is one, and take it from where it was. */
 async function place(to, data, gone, item, left = null) {
   const first = data[0], craft = isCraft(to), from = item.parent;
+  // (Whose licence it was is known here: licence.mjs need not look for it.)
+  for ( const o of data ) settleLicence(o, to, from);
   const pile = (craft && first.system.stackable && (data.length === 1)) ? cargoOf(to).find(i => (i.id !== item.id) && i.system.stackable && (i.type === first.type) && (i.name.trim().toLowerCase() === first.name.trim().toLowerCase())
-    && ((i.flags?.[ID]?.hold ?? "") === (first.flags?.[ID]?.hold ?? "")) && (boxOf(i) === (first.system.container ?? ""))) : null;
+    && ((i.flags?.[ID]?.hold ?? "") === (first.flags?.[ID]?.hold ?? "")) && (boxOf(i) === (first.system.container ?? "")) && sameLicence(i, first)) : null;
   if ( pile ) await pile.update({ "system.quantity": (pile.system.quantity ?? 0) + (first.system.quantity ?? 1) }, { sagaStack: true });
-  else await to.createEmbeddedDocuments("Item", data, { keepId: true, sagaNoStack: craft });
+  else await to.createEmbeddedDocuments("Item", data, { keepId: true, sagaNoStack: craft, sagaLicence: true });
   if ( left !== null ) await item.update({ "system.quantity": left });
   const there = gone.filter(id => from.items.has(id));
   if ( there.length ) await from.deleteEmbeddedDocuments("Item", there, { sagaUndone: true });

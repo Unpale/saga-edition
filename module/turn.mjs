@@ -72,6 +72,29 @@ export function spendMovement(pool) {
   return { ok: true, pool: { ...spent.pool, moving: true, movedFrom: spent.took[0] }, took: spent.took };
 }
 
+/** What is left of a turn once it is over but for some kinds of action: nothing, or (with "swift" allowed) so many swift actions. */
+export function turnOver(pool, why, may = []) {
+  const swift = may.includes("swift") ? SLOTS.reduce((n, slot) => n + (pool[slot] ?? 0), 0) : 0;
+  return { ...pool, standard: 0, move: 0, swift, moving: false, over: { why, may: [...may] } };
+}
+
+/**
+ * Whether the last stretch of a path runs in one straight line. `points`: where the token went this turn, in order, each with what
+ * getting there cost; `need`: how much of that cost, counted back from the end, the stretch is. Null: the path does not tell.
+ */
+export function straightStretch(points, need) {
+  if ( !(need > 0) || ((points?.length ?? 0) < 2) ) return null;
+  let at = points.length - 1, cost = 0;
+  while ( (at > 0) && (cost < need - 1e-6) ) { cost += Number(points[at].cost) || 0; at--; }
+  if ( cost < need - 1e-6 ) return null;
+  const line = points.slice(at), a = line[0], b = line.at(-1), dx = b.x - a.x, dy = b.y - a.y, long = Math.hypot(dx, dy);
+  if ( !long ) return false;
+  // Every point on the line from the first to the last, and each no nearer the start than the one before it.
+  let far = -1;
+  for ( const p of line ) { const off = Math.abs(((p.x - a.x) * dy) - ((p.y - a.y) * dx)) / long, along = (((p.x - a.x) * dx) + ((p.y - a.y) * dy)) / long; if ( (off > 1) || (along < far - 1e-6) ) return false; far = along; }
+  return true;
+}
+
 /** A charge is one standard action that includes its movement: the move actions that movement took are given back (at most so many). */
 export function refundMovement(pool, most = Infinity) {
   const slots = [pool.movedFrom ?? []].flat().slice(0, most);
@@ -330,6 +353,11 @@ export async function takeAction(actor, kind, { times = 1, what = "", charge = f
   // A follower does only what followers can be told to do.
   if ( entry.follower && !mayOrder(kind, deed) ) ui.notifications.info(game.i18n.format("SAGA.Follower.notAnOrder", { what: what || actor.name, leader: entry.leader.name }));
   const had = poolOf(entry);
+  // The turn is over for it (a charge was resolved): a player is refused, the GM is told and may go on.
+  if ( had.over && !(had.over.may ?? []).includes(kind) ) {
+    ui.notifications.warn(game.i18n.format(`SAGA.Turn.over.${had.over.why}`, { name: actor.name }));
+    if ( !game.user.isGM ) return false;
+  }
   let pool = had;
   if ( charge && !squad ) pool = refundMovement(pool);
   else if ( charge ) {
@@ -365,6 +393,17 @@ export async function takeAction(actor, kind, { times = 1, what = "", charge = f
 }
 
 /**
+ * The rest of a creature's turn is spent (a charge was resolved): what is left of it is taken. `may`: the kinds of action it may
+ * still take; with "swift" among them, what was left of the turn stays as swift actions.
+ */
+export async function endTurn(actor, why, { may = [] } = {}) {
+  const entry = turnOf(actor);
+  if ( !tracking() || !entry?.isOwner ) return;
+  const pool = poolOf(entry);
+  await entry.setFlag(ID, "actions", turnOver(pool, why, may));
+}
+
+/**
  * How far a token has moved this turn, in squares. Foundry keeps the path of a combatant's turn with what
  * each stretch cost, difficult ground included; where it has none, the straight distance of this move is added.
  */
@@ -380,6 +419,7 @@ export function squaresMoved(token, movement, before = 0) {
 export async function takeMovement(entry, movement = null) {
   if ( !tracking() ) return;
   const pool = { ...poolOf(entry) };
+  if ( pool.over ) ui.notifications.warn(game.i18n.format(`SAGA.Turn.over.${pool.over.why}`, { name: entry.name }));
   const plain = entry.actor?.system.movement?.total ?? entry.actor?.system.speed ?? 6;
   // Running takes the whole turn, once, and covers the run distance the sheet shows.
   const running = (entry.token?.movementAction === "sagaRun") || !!movement?.passed?.waypoints?.some?.(w => w.action === "sagaRun");

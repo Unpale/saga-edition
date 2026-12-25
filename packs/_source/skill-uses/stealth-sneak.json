@@ -33,12 +33,14 @@
       {
         "label": "Moved more than your speed this round",
         "value": -5,
-        "to": "check"
+        "to": "check",
+        "auto": "movedOverSpeed"
       },
       {
         "label": "Moved more than twice your speed this round",
         "value": -10,
-        "to": "check"
+        "to": "check",
+        "auto": "movedOverDouble"
       },
       {
         "label": "Size: Fine",

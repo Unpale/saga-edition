@@ -438,6 +438,8 @@ export async function seat(vehicle, id, actor, { free = false } = {}) {
     const other = aboard(actor);
     if ( other && (other.vehicle !== vehicle) ) {
       for ( const st of other.stations ) await editStation(other.vehicle, st.id, { actor: "" });
+      // (What they were lent of the craft they leave goes back.)
+      await lend(other.vehicle, actor, false);
     }
     if ( isUnit(vehicle) ) {
       if ( vehicle.system.unit.disbanded ) return ui.notifications.warn(game.i18n.localize("SAGA.Unit.blocked.disbanded"));

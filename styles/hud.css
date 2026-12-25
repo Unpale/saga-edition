@@ -111,6 +111,10 @@
   .you .cells { flex: 1; min-width: 0; display: flex; gap: 4px; margin-right: 6px; }
   .you .key { padding: 0 12px; }
   .you.bare, .you.wait { width: max-content; max-width: 100%; }
+  /* The second, smaller bar: what the first had no room for. */
+  .under > [data-part="bar"]:has(.second) { flex-direction: column; align-items: center; gap: 3px; }
+  .you.second { width: max-content; max-width: 100%; height: 28px; padding: 0 20px; flex-wrap: nowrap; }
+  .you.second .key { height: 20px; line-height: 20px; font-size: 12px; padding: 0 11px; flex: 0 1 auto; min-width: 44px; overflow: hidden; text-overflow: ellipsis; }
   .you.wait { height: 28px; gap: 10px; color: var(--ink); font-size: 13px; }
   .you.wait .who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .you .crew { display: flex; gap: 3px; }

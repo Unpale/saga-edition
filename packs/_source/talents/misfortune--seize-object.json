@@ -23,7 +23,7 @@
         "dieFrom": 0,
         "dieTo": 0,
         "dieAs": 0,
-        "per": "",
+        "per": "item",
         "max": 1,
         "used": 0,
         "target": "attack.melee",
@@ -52,10 +52,28 @@
         "forItem": "",
         "allyMin": 0,
         "allyWithin": 0,
-        "marked": false
+        "marked": false,
+        "replaces": true
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "applies": "self",
+        "duration": "manual",
+        "label": "Take it",
+        "trigger": "landed",
+        "triggerWhen": [
+          "disarm"
+        ],
+        "takesWeapon": false,
+        "triggerTags": [
+          "Seize Object"
+        ],
+        "seizes": true,
+        "uses": "1",
+        "usesPer": "encounter"
+      }
+    ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

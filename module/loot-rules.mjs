@@ -5,6 +5,7 @@
  * A licence. An object with a rating (licensed, restricted, military, illegal) is owned legally only by one who has a licence for it.
  * A licence is bought for one object, by whoever has it then: another of the same kind needs its own, and it does not come along when
  * the object is looted. Gear says how that stands in its field `licence`:
+ * (Changing hands in general, and getting one: licence.mjs.)
  *   ""      nobody said (all gear from before, and what a GM or a pack hands out)
  *   "held"  its carrier has a licence for it
  *   "none"  it is carried without one
@@ -63,6 +64,9 @@ export const ratingOf = item => { const own = list((typeof item?.system?.availab
 /** How a thing stands once it is taken: its licence was for whoever had it, so one that needs a licence is carried without. */
 export const licenceTaken = item => (ratingOf(item) && ("licence" in item.system)) ? "none" : "";
 
+/** Whether two of a kind stand alike, so that they may lie on one pile: the same licence, and got by the same person where they are put away. */
+export const sameLicence = (a, b) => ((a?.system?.licence ?? "") === (b?.system?.licence ?? "")) && ((a?.system?.licence === "none") || ((flagsOf(a).holder ?? "") === (flagsOf(b).holder ?? "")));
+
 /** Whether a thing is carried without the licence it needs. */
 export const unlicensed = item => (item?.system?.licence === "none") && !!ratingOf(item);
 
@@ -93,17 +97,17 @@ export function takenData(data, { id, fittedTo = "", container = "", n = null, l
   if ( n !== null ) set("quantity", n);
   if ( line && s.history?.length ) s.history = withEntry(s.history, line);
   const own = { ...(out.flags?.[ID] ?? {}) };
-  for ( const key of ["hold", "lock", "primed", "primedShot", "givenBy"] ) delete own[key];
+  for ( const key of ["hold", "holder", "lock", "primed", "primedShot", "givenBy"] ) delete own[key];
   if ( hold !== null ) own.hold = hold;
   out.flags = { ...(out.flags ?? {}), [ID]: own };
   return out;
 }
 
-/** Whether what is taken goes onto a pile that is there: the same thing by name, lying in the same place, and no licensed one among unlicensed. */
+/** Whether what is taken goes onto a pile that is there: the same thing by name, lying in the same place, and licensed alike. */
 export function joins(pile, data) {
   const s = pile.system, name = x => x.name.trim().toLowerCase();
   return !!s.stackable && !!data.system.stackable && (pile.type === data.type) && (name(pile) === name(data)) && (s.carry !== "dropped") && ((s.container ?? "") === (data.system.container ?? ""))
-    && ((flagsOf(pile).hold ?? "") === (flagsOf(data).hold ?? "")) && ((s.licence === "none") === (data.system.licence === "none"));
+    && ((flagsOf(pile).hold ?? "") === (flagsOf(data).hold ?? "")) && sameLicence(pile, data);
 }
 
 /* -------------------------------------------- */

@@ -31,6 +31,9 @@
             ],
             "unless": [
               "vehicleWeapon"
+            ],
+            "notGroups": [
+              "heavy weapons"
             ]
           },
           {

@@ -163,6 +163,9 @@ export async function spendForcePoint(actor, { ask = true, uncounted = false, ta
   return true;
 }
 
+/** What of a character's makes the die of a Force Point count as its most when they call on the dark side with it (a line "force.darkMost"), and has a use left. */
+export const darkMostOf = actor => [...(actor?.items ?? [])].find(i => [...(i.system?.modifiers ?? [])].some(m => (m.target === "force.darkMost") && ((m.value ?? 0) > 0)) && !(i.system.limit && i.system.used) && !actor.system?.suspended?.has?.(i.id)) ?? null;
+
 /**
  * Roll what a Force Point adds to a roll: the best of the dice for the character's level, and one more
  * die when they call on the dark side.
@@ -174,6 +177,15 @@ export async function rollForceBonus(actor, { dark = false, more = 0, darkSide =
   const count = forceDice(actor.system.level ?? 1) + Math.max(0, more);
   // (Larger dice, or low ones rolled again, where something of theirs says so.)
   const size = Math.min(12, 6 + (2 * Math.max(0, step)));
+  // Calling on the dark side, with something that makes this Force Point's own die count as the most it can show (once, as its item allows):
+  // asked before the dice are rolled. The die the dark side adds is rolled all the same.
+  const most = (dark && !fixed) ? darkMostOf(actor) : null;
+  if ( most && await foundry.applications.api.DialogV2.confirm({ window: { title: "SAGA.Force.title" }, content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Effect.darkMost", { name: most.name }))}</p>`, rejectClose: false }) ) {
+    await (await import("./effects.mjs")).spendItemUse(most);
+    const extra = await new foundry.dice.Roll("1d6").evaluate();
+    await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + 1 + darkSide });
+    return { bonus: size + extra.total + (added?.total ?? 0) + adds, line: `${game.i18n.format("SAGA.Force.cardFixed", { bonus: size, source: most.name })} ${game.i18n.format("SAGA.Force.cardDark", { bonus: extra.total })}${addedLine}${adds ? ` ${game.i18n.format("SAGA.Force.cardPlus", { bonus: adds, source: addsFrom })}` : ""}` };
+  }
   const roll = await new foundry.dice.Roll(`${count}d${size}${atLeast > 1 ? `rr<${atLeast}` : ""}kh`).evaluate();
   // (A number that stands in for the roll, or the most the die can show.)
   if ( fixed ) { const bonus = fixed.value || size; return { bonus: bonus + (added?.total ?? 0) + adds, line: game.i18n.format("SAGA.Force.cardFixed", { bonus, source: fixed.source }) + addedLine }; }

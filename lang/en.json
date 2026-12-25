@@ -863,6 +863,12 @@
       "secondWind": "Second wind",
       "none": "{what} takes a {action}, and none was left this turn.",
       "noneSurprise": "{what} takes a {action}. The surprise round allows a single standard, move or swift action, and it was used.",
+      "over": {
+        "charge": "{name} has charged: no further actions this turn."
+      },
+      "chargeShort": "A charge moves at least 2 squares in a straight line first: {name} has moved {moved} since it last did anything else.",
+      "chargeFar": "A charge moves no more than its speed: {name} has moved {moved} squares, and its speed is {speed}.",
+      "chargeBent": "A charge moves in a straight line: {name} did not.",
       "noRun": "{name} cannot run now: running takes the whole turn.",
       "runFar": "{name} has run {moved} squares; a run covers {run}.",
       "ran": "Ran",
@@ -1522,6 +1528,7 @@
       "noFlank": "Cannot be flanked",
       "flankersFlat": "Those it flanks are flat-footed to it",
       "crowdFlat": "A target beside it and two allies is flat-footed to it",
+      "chargeGoesOn": "After a charge: swift actions, reactions and free actions still",
       "areaCover": "With cover, takes nothing from areas",
       "secondWindAnytime": "Second wind at any hit points",
       "secondWindRepeat": "More than one second wind in an encounter",
@@ -1568,6 +1575,7 @@
       "missilesMiss": "Missiles that miss by 5 destroy themselves",
       "vehicularSurge": "Once a day, bonus hit points for the vehicle",
       "hyperspacePilot": "Plots jumps and reads sensors with Pilot",
+      "vehicleSneak": "A vehicle they pilot hides as one two sizes smaller",
       "hyperspaceForce": "Plots jumps and reads sensors with Use the Force",
       "adeptAssistant": "Aid on Mechanics, Pilot and Use Computer gives +5",
       "quickSystems": "Shields and power take two swift actions",
@@ -1741,6 +1749,7 @@
       "moves.climbMore": "Climb speed, added",
       "moves.burrowMore": "Burrow speed, added",
       "cover.more": "Cover gives more",
+      "cover.max": "Cover one step better, up to total cover",
       "notice.within": "Perception: cover and concealment ignored within (squares)",
       "threat.ranged": "Squares threatened with a ranged weapon",
       "aim.safe": "Aiming provokes nothing (1)",
@@ -1915,6 +1924,7 @@
       "armor.maxDex": "Armor: maximum Dexterity bonus, added",
       "run.times": "Running: speed multiplied again by",
       "force.uncounted": "A Force Point here is not the one a round (1)",
+      "force.darkMost": "Calling on the dark side with a Force Point: its die counts as the most it can show (1)",
       "placed.hp": "Turret: hit points",
       "placed.reflex": "Turret: Reflex Defense",
       "placed.threshold": "Turret: damage threshold",
@@ -1935,7 +1945,8 @@
       "use.several": "Creatures one check of a use may be made on",
       "suite.dark": "Force powers that must be of the dark side",
       "suite.notLight": "Force powers that must not be of the light side",
-      "sensorDc": "DC to find it with sensors"
+      "sensorDc": "DC to find it with sensors",
+      "sensorStep": "Squares for each −5 on using sensors (in place of 10)"
     },
     "SkillVia": "via",
     "Effect": {
@@ -2004,6 +2015,14 @@
       "poisoned": "{name} is poisoned ({poison}).",
       "noSuchWeapon": "{name} has no weapon of that kind.",
       "needsState": "{name} works only: {state}.",
+      "targetNot": {
+        "flanked": "{name} is not flanked by {user}.",
+        "darkSide": "{name} has no Dark Side Score.",
+        "living": "{name} is not a living creature.",
+        "ally": "{name} is not an ally.",
+        "enemy": "{name} is not an enemy."
+      },
+      "darkMost": "{name}: count the Force Point's die as the most it can show? (Once an encounter.)",
       "markStands": "{name} is still on a creature that stands: it cannot go on another yet."
     },
     "Grip": {
@@ -2059,6 +2078,8 @@
       "rerollLowest": "{source}: reroll the lowest die",
       "whichDie": "Which die is rolled again?",
       "dieRerolled": "{source}: a {was} rolled again came up {now}; the damage is now {total}.",
+      "rerollAll": "Reroll the damage: {source}",
+      "rerolledAll": "{source}: {was} rolled again came to {now}; the damage is {total}.",
       "join": "Add it to an ally’s hit",
       "joined": "added to the hit of {name}",
       "nothingToJoin": "No earlier hit by an ally on that creature to add it to.",
@@ -2190,6 +2211,7 @@
         "forceInstead": "Stands in for a Force Point's roll (0: the most it can show)",
         "rerollDie": "Reroll one damage die",
         "rerollLowest": "Reroll the lowest damage die",
+        "rerollKeeps": "Every reroll of this keeps the better result (gives no reroll)",
         "asTen": "Turn the die to a 10 after seeing it",
         "forcePlus": "Dice added to a Force Point's result (the value is how many d6)",
         "untrained": "An untrained skill used as if trained (the value is added)",
@@ -2315,6 +2337,8 @@
       "triggerSize": "At most this many sizes larger",
       "triggerNear": "Within (squares)",
       "triggerDefense": "It also beat",
+      "tellsGm": "A line for the GM alone when it is used ({name}, {other})",
+      "seizes": "Takes a thing the other creature holds or wears",
       "amountMax": "Asks for an amount, up to",
       "amountMaxTip": "Its modifiers read the number chosen as @amount",
       "amountOf": "@amount is that of",
@@ -2392,6 +2416,7 @@
       "atResultTip": "On a Force power: the roll applies the highest one reached. 0: it has a button instead.",
       "attacks": "Extra attacks in a full attack",
       "differentTargets": "Each of its attacks on a different creature",
+      "minTotal": "Only if the roll reaches",
       "darkSide": "Raises Dark Side Score by",
       "alongside": "Goes on with the item's other effect, no button of its own",
       "effectOn": "Offered",
@@ -2566,6 +2591,7 @@
       "goesWith": "Goes with the option of",
       "targetClasses": "Only against someone with levels in one of these classes (names, with commas between)",
       "weaponNames": "Only with these weapons or weapon groups (names, with commas between)",
+      "notGroups": "Never with these weapon groups (names, with commas between)",
       "perAlly": "Counted once for each",
       "perAllyNone": "(not per ally)",
       "allyWithin": "Only with an ally within (squares)",
@@ -2810,6 +2836,10 @@
       "lendsSkills": "May use your modifier for any skill but Use the Force",
       "onlyShared": "Only for a target who has it too",
       "oncePerTarget": "Uses are counted for each target",
+      "targetNeeds": "The target must be (flanked, darkSide, living, ally, enemy)",
+      "takesPlaceOf": "Taken in place of (ends that effect of the same giver)",
+      "endsWhen": "Ends when its carrier (moves, stands)",
+      "alsoTarget": "The creature they are near has it too, while it stands",
       "tempHalf": "Bonus hit points only at half hit points or fewer",
       "spendsUse": "Takes one use of",
       "onMount": "Goes on your mount",
@@ -3276,10 +3306,12 @@
       "targetDamagedByAlly": "an ally damaged the target since your last turn",
       "targetDamagedAlly": "target damaged an ally of yours since your last turn",
       "missedTargetLately": "your last attack on the target missed",
+      "provokedByMove": "the target's movement let you strike (an attack of opportunity for moving)",
       "intoMelee": "the target is next to an ally of yours (ranged)",
       "natural1": "On a natural 1",
       "natural20": "On a natural 20",
       "damagedByMe": "a creature you damaged in this fight",
+      "dealerAlly": "dealt by somebody on your side",
       "notProficient": "with a weapon it is not proficient with",
       "selfBuilt": "with a weapon its wielder built",
       "attuned": "with a lightsaber its wielder built and is attuned to",
@@ -3440,6 +3472,8 @@
       "targetProne": "Target is prone",
       "chargeEffect": "Charged",
       "chargeText": "After a charge: -2 to Reflex Defense until the start of your next turn.",
+      "hasty": "Trading precision for speed",
+      "hastyText": "After a full attack with more attacks: the same penalty on all attack rolls until the start of your next turn.",
       "several": "Several attacks this turn: {penalty}",
       "severalNone": "Several attacks this turn: no penalty",
       "targetUnaware": "Target is unaware of you",
@@ -3700,7 +3734,7 @@
       "goesDead": "Sparks, and the {name} goes dead."
     },
     "Attitude": {
-      "label": "How it stands toward everyone (players see it only on the Contacts page)",
+      "label": "How it stands toward everyone (the GM's; players never see it)",
       "everyone": "everyone",
       "noteTitle": "Attitude",
       "note": "{name} should turn from {from} to {to} toward {who}.",
@@ -7348,6 +7382,9 @@
       "cutBy": "less damage",
       "tooLate": "{name}: that damage has been dealt with already.",
       "asItStood": "As you stood before the damage",
+      "asTheyStood": "Its defense before the damage",
+      "nothingToSeize": "{name} holds and wears nothing that can be taken.",
+      "seized": "{name} takes {what} from {other}, and holds it.",
       "noShield": "{name} has no energy shield up.",
       "healed": "{name} regains {n} hit points ({why}).",
       "toPush": "move them {n} squares",
@@ -7493,6 +7530,7 @@
       "pointOne": "{what}: click where {name} goes, 1 square away (Esc calls it off).",
       "pointAnywhere": "{what}: click where {name} goes, anywhere in sight (Esc calls it off).",
       "tooFarOne": "No more than 1 square away.",
+      "needsView": "Open the scene {name} is on to point at where it goes.",
       "toPushOne": "move them 1 square",
       "toPushSome": "push them back",
       "stepsUndone": "{why}: {name} is moved {n} up the condition track again.",
@@ -8190,6 +8228,7 @@
         "bye": "Leave",
         "download": "Copy a file to take with you",
         "watch": "Look through the cameras",
+        "sensors": "Read the station's sensors, or tamper with them",
         "activate": "Activate something"
       },
       "arg": {
@@ -8199,6 +8238,7 @@
         "alarm": "raise | off",
         "file": "file",
         "camera": "camera",
+        "sensors": "mask | false | off",
         "switch": "what"
       },
       "door": {
@@ -8278,6 +8318,10 @@
         "nothing": "Nothing on {what}",
         "camerasOff": "{name}: the cameras are off.",
         "camerasOn": "{name}: the cameras are on.",
+        "sensorsOff": "{name} has shut the station's sensors down: nobody is seen moving there until one of the crew notices they are off.",
+        "sensorsOn": "{name} has put the station's sensors back on.",
+        "sensorsMask": "{name} masks the sensor readings: what they show passes for an anomaly. Say what comes of it.",
+        "sensorsFalse": "{name} makes the sensors show something that is not there. Say where, and what comes of it.",
         "message": "{name} sends from the {from}: {text}",
         "downloaded": "Downloaded {what}",
         "downloadedTell": "Downloaded {what}: tell them what it says",
@@ -8365,6 +8409,13 @@
       "breakDl": "Break it off",
       "dl": "Download",
       "dlHowLong": "How long",
+      "sensors": {
+        "readings": "Sensor readings",
+        "off": "Sensor shutdown",
+        "on": "Sensors restored",
+        "mask": "Sensor mask",
+        "false": "False sensor reading"
+      },
       "dlUnit": {
         "none": "None, read at once",
         "round": "Rounds",
@@ -8571,6 +8622,7 @@
         "systemOut": "System knocked out",
         "shipDestroyed": "Ship destroyed",
         "hyperspace": "Jump to hyperspace",
+        "jump": "Hyperspace Jump from GM Tools",
         "alarm": "Alarm",
         "granted": "Access granted",
         "denied": "Access denied",
@@ -10894,6 +10946,8 @@
       "title": "Contacts",
       "add": "Add to the party's contacts",
       "isOne": "One of the party's contacts: open the page",
+      "search": "Search by name or place",
+      "noMatch": "Nobody by that name or place.",
       "met": "First met",
       "metAt": "First met: {place}",
       "toward": "toward {names}",
@@ -10909,6 +10963,8 @@
       "choose": "Choose a picture",
       "change": "Another picture",
       "next": "The next marker",
+      "clear": "Clear the markers",
+      "clearAsk": "Take every marker ({n}) off this picture?",
       "show": "Show everyone",
       "close": "Close for everyone",
       "kind": {
@@ -10918,6 +10974,45 @@
         "danger": "Danger",
         "exit": "Exit"
       }
+    },
+    "Licence": {
+      "title": "Getting a Licence",
+      "open": "Get a licence for it",
+      "use": {
+        "licensed": "Licence: Licensed",
+        "restricted": "Licence: Restricted",
+        "military": "Licence: Military",
+        "illegal": "Licence: Illegal"
+      },
+      "how": "By What Means",
+      "way": {
+        "apply": "Apply at the Bureau",
+        "bribe": "Bribe an Official",
+        "identity": "Use a False Identity"
+      },
+      "fee": "Fee",
+      "dc": "DC",
+      "time": "Time",
+      "day": "{n} day",
+      "days": "{n} days",
+      "record": "The application goes on public record. Refused, the fee and the days are lost.",
+      "illicit": "The application goes on public record. Refused, the fee and the days are lost; failing by 5 or more alerts the local authorities.",
+      "short": "Not enough credits: {have} in hand.",
+      "file": "File the Application",
+      "check": "{skill}: licence for {name}",
+      "against": "DC {dc} for the licence",
+      "takes": "Fee {fee}, {time}",
+      "feeFor": "Licence fee: {name}",
+      "shortBy": "{total} against DC {dc}: the licence would be refused.",
+      "history": "Licensed",
+      "granted": "Licence granted: {name}. It takes {time} to come through.",
+      "refused": "Licence refused: {name}. The fee is lost, and {time} with it.",
+      "told": {
+        "apply": "{name} applied for a licence: {item}. It takes {time}, and the application is on public record.",
+        "bribe": "{name} tried to bribe an official for a licence: {item}. It takes {time}, and the application is on public record.",
+        "identity": "{name} applied for a licence under a false identity: {item}. It takes {time}, and the application is on public record."
+      },
+      "alarm": "The local authorities are alerted."
     },
     "Loot": {
       "spoils": "Spoils",
@@ -11035,11 +11130,15 @@
           "fitted": "Fitted against sensors",
           "poweredDown": "Powered down",
           "dex": "Dexterity",
-          "untrained": "Not trained in Pilot"
+          "untrained": "Not trained in Pilot",
+          "sizeSneak": "Size, as two smaller"
         },
         "line": {
           "range": "{squares} squares away: {penalty}",
-          "near": "{squares} squares away"
+          "near": "{squares} squares away",
+          "clogged": "Sensors clogged: −5 for every {n} squares",
+          "obstacles": "Obstacles in the way: {penalty}",
+          "blocked": "Wholly behind obstacles: {penalty}"
         },
         "pickTarget": "Target the ship to read first.",
         "noSensors": "{name} has no working sensors.",
@@ -11071,6 +11170,33 @@
         "hidingState": "Hiding (Stealth {total})",
         "stepsDown": "{n} down",
         "stepsUp": "{n} up"
+      },
+      "station": {
+        "title": "Station Sensors",
+        "precision": {
+          "low": "Low Precision",
+          "moderate": "Moderate Precision",
+          "medium": "Medium Precision",
+          "heavy": "Heavy Precision",
+          "exact": "Exact Precision"
+        },
+        "row": {
+          "alarm": "Alarm",
+          "faults": "Faults",
+          "life": "Life",
+          "lifeforms": "Lifeforms",
+          "droidsPresent": "Droids",
+          "species": "Species",
+          "models": "Droid models"
+        },
+        "none": "None",
+        "present": "Present",
+        "alarmLevel": "Level {n}",
+        "unknown": "Unknown",
+        "times": "{name} ×{n}",
+        "each": "{kind}: {hp} of {max} hit points",
+        "carries": "Carries {list}",
+        "nothing": "nothing"
       },
       "elsewhere": {
         "Vehicle": {
@@ -11106,6 +11232,11 @@
       "arrivedDay": "Arrived Day {n}",
       "charted": "{n} worlds charted",
       "chartedOne": "1 world charted",
+      "zoom": {
+        "in": "Closer",
+        "out": "Farther",
+        "fit": "The whole chart"
+      },
       "unvisited": "The party has never been here.",
       "empty": "Nothing is charted yet.",
       "emptyGM": "Nothing is charted yet. Choose a picture of your galaxy, then mark its worlds.",
@@ -11256,11 +11387,22 @@
       "severity": {
         "Minor": "Minor hazard",
         "Moderate": "Moderate hazard",
-        "Major": "Major hazard"
+        "Major": "Major hazard",
+        "mishap": "Hyperspace mishap"
       },
       "hazard": {
-        "title": "Lost on the Way",
-        "intro": "{name} dropped out of hyperspace. Only you see this: keep what the table gave, change it or drop it, then tell the players what you decide.",
+        "title": {
+          "mishap": "Lost on the Way",
+          "space": "What Is Out There"
+        },
+        "intro": {
+          "mishap": "{name} dropped out of hyperspace: this is what the bad course did to it. Only you see this: keep it, change it or drop it, apply it to the ship if you wish, then tell the players what you decide.",
+          "space": "What {name} runs into out there. Only you see this: keep it, change it or drop it, then tell the players what you decide.",
+          "spaceAny": "What a ship runs into out there. Only you see this: keep it, change it or drop it, then tell the players what you decide."
+        },
+        "apply": "Apply to the Ship",
+        "applied": "Applied",
+        "space": "What Is Out There",
         "none": "Nothing happens",
         "change": "Change",
         "add": "One more",
@@ -11360,6 +11502,11 @@
         "world": "World",
         "sun1": "First sun",
         "sun2": "Second sun"
+      },
+      "lit": "Global illumination was switched on for this scene: a space scene is lit everywhere.",
+      "weather": {
+        "sandstorm": "Sandstorm",
+        "ash": "Falling Ash"
       }
     },
     "Jump": {
@@ -11370,6 +11517,8 @@
       "tunnel": "Hyperspace Tunnel",
       "centre": {
         "title": "Centre the Map on a Ship",
+        "undoKey": "Take Back Centring the Map",
+        "undone": "The map is back where it was.",
         "search": "Search the ships on this map",
         "hidden": "Hidden",
         "noShips": "There is no ship on this map to centre it on.",

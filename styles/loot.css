@@ -36,3 +36,22 @@
 /* For the GM: a body closed to the players. */
 .saga-bodies li.is-shut [data-body] > i { flex: none; font-size: 12px; opacity: 0.75; }
 .saga-bodies li.is-shut img { opacity: 0.6; }
+
+/* Getting a licence. */
+.saga.sheet button.tag.licence { display: inline-flex; align-items: center; gap: 4px; width: auto; min-height: 0; height: 20px; padding: 0 6px; font-size: 11px; line-height: 1; background: none; }
+.saga.sheet button.tag.licence:hover { background: color-mix(in srgb, var(--saga-alert) 16%, transparent); }
+.saga-licence .window-content { padding: 0; }
+.saga-licence header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--saga-line); background: var(--saga-well); }
+.saga-licence header img { flex: none; width: 36px; height: 36px; object-fit: contain; border: 0; }
+.saga-licence header b { display: block; font-size: 14px; overflow-wrap: anywhere; }
+.saga-licence .body { padding: 4px 16px 10px; }
+.saga-licence h4 { margin: 10px 0 6px; }
+.saga-licence .ways { display: grid; gap: 6px; }
+.saga-licence .ways .saga-chip > span { width: 100%; justify-content: space-between; }
+.saga-licence .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 8px; }
+.saga-licence .tiles div { padding: 8px 10px; border: 1px solid var(--saga-line); border-left: 2px solid var(--saga-cyan); background: var(--saga-well); }
+.saga-licence .tiles small { display: block; font-size: 11px; color: var(--saga-dim); }
+.saga-licence .tiles b { font-family: var(--saga-display); font-size: 17px; font-weight: 400; color: var(--saga-cyan); }
+.saga-licence .hint { margin: 0; }
+.application.saga.saga-licence .hint.short { margin-top: 6px; color: var(--saga-alert); }
+.application.saga.saga-licence .form-footer { display: flex; margin: 0; padding: 12px 16px 14px; }

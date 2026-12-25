@@ -49,5 +49,25 @@ eq("nothing asked, nothing given", U.levelsFor([{ damage: "2d6" }], { jedi: 8 })
 const F = await import(pathToFileURL(sys + "/module/formula.mjs"));
 eq("the dice are worked out", F.readyDice("(@levels.sithApprentice + @levels.sithLord)d6", { levels: U.levelsFor([{ damage: "@levels.sithLord" }, { damage: "@levels.sithApprentice" }], { sithApprentice: 3 }) }), "3d6");
 
+// Round 2. "Whenever you reroll this, keep the better": no reroll of its own, and every reroll there is keeps the better result.
+r = M.collectModifiers([item("Acute", [{ target: "skill.perception", condition: "may reroll", kind: "reroll" }]), item("Add", [{ target: "skill.perception", condition: "after", kind: "reroll", keep: "add", value: 3 }]),
+  item("Instincts", [{ target: "skill.perception", condition: "always keep the better", kind: "rerollKeeps" }]), item("Swimmer", [{ target: "skill.swim", condition: "always keep the better", kind: "rerollKeeps" }])]);
+eq("the reroll there is keeps the better, an added amount stays what it is", M.rollOptions(r.reminders, ["skill.perception", "skill.all"]).rerolls.map(o => [o.source, o.keep]), [["Acute", "better"], ["Add", "add"]]);
+eq("it gives no reroll", M.rollOptions(r.reminders, ["skill.swim", "skill.all"]).rerolls, []);
+eq("another skill's rerolls are left alone", M.rollOptions(M.collectModifiers([item("Acute", [{ target: "skill.perception", condition: "may reroll", kind: "reroll" }]), item("Swimmer", [{ target: "skill.swim", condition: "x", kind: "rerollKeeps" }])]).reminders, ["skill.perception"]).rerolls.map(o => o.keep), ["second"]);
+eq("nothing in the totals or the roll", [r.totals, M.rollModifiers(r.reminders, ["skill.swim"], "", { skipPlain: true }).bonus], [{}, 0]);
+
+// A line that is never for weapons of some group.
+r = M.collectModifiers([item("Sniper", [{ target: "attack.ranged", value: 2, notGroups: new Set(["Heavy Weapons"]) }])]);
+eq("not on the sheet", r.totals, {});
+eq("with a rifle, with a heavy weapon, with no weapon named", [M.rollModifiers(r.reminders, ["attack.ranged"], "Rifles").bonus, M.rollModifiers(r.reminders, ["attack.ranged"], "Heavy Weapons").bonus, M.rollModifiers(r.reminders, ["attack.ranged"], "").bonus], [2, 0, 2]);
+r = M.collectModifiers([item("Opt", [{ target: "attack.ranged", value: 2, condition: "aimed", notGroups: ["heavy weapons"] }])]);
+eq("an option is not offered with that group", [M.rollOptions(r.reminders, ["attack.ranged"], "Rifles").bonuses.length, M.rollOptions(r.reminders, ["attack.ranged"], "heavy weapons").bonuses.length], [1, 0]);
+
+// Movement in a round against a speed: the Sneak rows.
+globalThis.game.i18n = { localize: k => k, format: k => k };
+const SU = await import(pathToFileURL(sys + "/module/skilluse.mjs"));
+eq("bands of movement", [0, 6, 7, 12, 13].map(n => SU.movedBand(n, 6)), ["", "", "movedOverSpeed", "movedOverSpeed", "movedOverDouble"]);
+
 console.log(`${pass} pass ${fail} fail`);
 if ( fail ) process.exit(1);

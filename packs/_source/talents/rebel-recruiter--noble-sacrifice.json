@@ -33,7 +33,10 @@
         "trigger": "allyDrop",
         "asks": true,
         "within": 99,
-        "triggerAboutHas": "Recruit Enemy"
+        "triggerAboutHas": "Recruit Enemy",
+        "triggerUnless": [
+          "dealerAlly"
+        ]
       },
       {
         "label": "Yourself",
@@ -43,7 +46,43 @@
         "action": "free",
         "trigger": "allyDrop",
         "asks": true,
-        "triggerAboutHas": "Recruit Enemy"
+        "triggerAboutHas": "Recruit Enemy",
+        "triggerUnless": [
+          "dealerAlly"
+        ]
+      },
+      {
+        "label": "Allies in sight",
+        "applies": "allies",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "10 + @classLevel",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "text": "Bonus hit points from {source}'s Noble Sacrifice.",
+        "modifiers": [],
+        "action": "reaction",
+        "trigger": "foeDrop",
+        "asks": true,
+        "within": 99,
+        "triggerAboutHas": "Recruit Enemy",
+        "triggerUnless": [
+          "dealerAlly"
+        ]
+      },
+      {
+        "label": "Yourself",
+        "applies": "self",
+        "duration": "encounter",
+        "tempHp": "10 + @classLevel",
+        "action": "free",
+        "trigger": "foeDrop",
+        "asks": true,
+        "triggerAboutHas": "Recruit Enemy",
+        "triggerUnless": [
+          "dealerAlly"
+        ]
       }
     ],
     "grantedSkills": [],

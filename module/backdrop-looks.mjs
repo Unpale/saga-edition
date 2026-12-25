@@ -87,7 +87,7 @@ void main(){
 /** A spiral galaxy far away: a smudge with a bright middle and two arms. */
 function galaxy(stage, { size = 300, tilt = 0.45, angle = 0, power = 1, salt = "galaxy" } = {}) {
   const r = stage.rand(salt), res = Math.min(512, Math.max(64, Math.round(size)));
-  const texture = stage.bake(GALAXY, { uTilt: tilt, uTwist: r.range(2.4, 3.4) * r.sign(), uSeed: r.range(0, 90), uCore: [1.0 * power, 0.92 * power, 0.78 * power], uArm: [0.5 * power, 0.62 * power, 0.95 * power] }, res, res);
+  const texture = stage.bake(GALAXY, { uTilt: tilt, uTwist: r.range(2.4, 3.4) * r.sign(), uSeed: r.range(0, 90), uCore: [1.0 * power, 0.92 * power, 0.78 * power], uArm: [0.5 * power, 0.62 * power, 0.95 * power] }, res, res, { gain: true });
   const sprite = new stage.PIXI.Sprite(texture);
   sprite.anchor.set(0.5); sprite.width = sprite.height = size; sprite.rotation = angle;
   return sprite;
@@ -456,7 +456,7 @@ const LOOKS = {
     const up = r.range(-0.35, 0.35) - Math.PI / 2, u = [Math.cos(up), Math.sin(up)], cols = new Float32Array(24), n = 3 + r.int(3);
     for ( let i = 0; i < n; i++ ) { const x = A[0] * (0.2 + 0.6 * (i + r.range(0.1, 0.9)) / n), tall = r.range(0.35, 0.75) * A[1]; cols.set([x - u[0] * 0.1, A[1] + 0.1, tall + 0.14, r.range(0.05, 0.10)], i * 4); }
     const [tw, th] = textureSize(stage.width, stage.height, 2048);
-    const tex = stage.bake(PILLARS, { uAspect: A, uSeed: [r.range(0, 90), r.range(0, 90)], uUp: u, uCol: cols, uRim: [0.09, 0.045, 0.015], uBody: [0.05, 0.022, 0.016] }, tw, th);
+    const tex = stage.bake(PILLARS, { uAspect: A, uSeed: [r.range(0, 90), r.range(0, 90)], uUp: u, uCol: cols, uRim: [0.09, 0.045, 0.015], uBody: [0.05, 0.022, 0.016] }, tw, th, { gain: true });
     const pillars = new stage.PIXI.Sprite(tex); pillars.width = stage.width; pillars.height = stage.height;
     stage.add(pillars);
     return stage.done();
@@ -747,5 +747,5 @@ const LOOKS = {
 
 /** Give every look of the system to the framework. */
 export function registerLooks(register) {
-  for ( const [key, def] of Object.entries(LOOKS) ) register(key, { label: T(`looks.${key}`), ...(def.fields?.some(f => f.key === "sun1x") ? { handles: worldHandles() } : {}), ...def });
+  for ( const [key, def] of Object.entries(LOOKS) ) register(key, { label: T(`looks.${key}`), gain: true, ...(def.fields?.some(f => f.key === "sun1x") ? { handles: worldHandles() } : {}), ...def });
 }

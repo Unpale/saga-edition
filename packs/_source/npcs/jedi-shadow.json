@@ -1169,7 +1169,12 @@
             "text": "Denied its Dexterity bonus to Reflex Defense against {source}.",
             "modifiers": [],
             "action": "",
-            "flatFooted": true
+            "flatFooted": true,
+            "within": 1,
+            "targetNeeds": [
+              "darkSide",
+              "enemy"
+            ]
           }
         ],
         "grantedSkills": [],

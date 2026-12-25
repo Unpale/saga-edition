@@ -19,7 +19,7 @@ import { mergePaid } from "./mindfields.mjs";
 import { useEffect, tradesFor, setTrade, isSpent as optionSpent, markUsed, applyRuleEffect, flatFootedTo, endSpentEffects, bearsOn, applyGains } from "./effects.mjs";
 import { applyDamageTo } from "./damage.mjs";
 import { unawareNow } from "./combat.mjs";
-import { takeAction, turnOf } from "./turn.mjs";
+import { takeAction, turnOf, endTurn, straightStretch } from "./turn.mjs";
 import { useOpportunity, onDistracted, squaresApart } from "./threat.mjs";
 import { useShots, shotsFor, ammoView } from "./ammo.mjs";
 import { usesOneUp, throwOne, returnOne, thrownByHand } from "./stacks.mjs";
@@ -92,6 +92,18 @@ function linesFor(actor, item, asClub = false, group = item?.system?.group ?? ""
   return all.map(r => (r.group && exoticGroup(r.group) && (r.group.trim().toLowerCase() !== group.trim().toLowerCase())) ? { ...r, group } : r);
 }
 
+/**
+ * The cover a creature has, after what it does to make more of it: every 5 of cover.more is cover taken for improved cover (and no
+ * further), anything less is so much more on the bonus; cover.max is a step up that goes as far as total cover (hunkered down).
+ */
+export function coverMade(c, them) {
+  if ( !them || (c.level === "none") || (c.level === "total") ) return c;
+  const totals = them.system.modifiers?.totals ?? {}, more = totals["cover.more"] ?? 0, up = totals["cover.max"] ?? 0;
+  if ( !more && !up ) return c;
+  const level = (up > 0) ? COVER_LEVELS[Math.min(COVER_LEVELS.length - 1, COVER_LEVELS.indexOf(c.level) + 1)] : ((more >= 5) && (c.level === "cover")) ? "improved" : c.level;
+  return { ...c, level, more: (level === "total") ? 0 : more % 5 };
+}
+
 /** Attack and damage numbers for one weapon, with weapon-group talents added and reminders gathered. */
 export function weaponNumbers(actor, item, context, { asClub = false, thrown = false } = {}) {
   const system = actor.system;
@@ -143,7 +155,8 @@ export function weaponNumbers(actor, item, context, { asClub = false, thrown = f
   const within = { ...(context ?? {}), when: [...new Set([...(context?.when ?? []), ...props, ...atVehicle])], weaponNames: names };
   const attack = rollModifiers(reminders, [`attack.${kind}`], group, within);
   // (Thrown, a melee weapon's damage is that of a ranged attack: what is said of melee damage is not said of it.)
-  const damage = rollModifiers(reminders, [`damage.${hurled ? "ranged" : damageKind}`], group, within);
+  // (A reroll of the whole damage is a button on its card, no part of the numbers.)
+  const damage = rollModifiers(reminders.filter(r => r.kind !== "reroll"), [`damage.${hurled ? "ranged" : damageKind}`], group, within);
   // (One known as of an ordinary group is no exotic weapon in these hands.)
   if ( knownAs && props.includes("exotic") ) props.splice(props.indexOf("exotic"), 1);
   // Without proficiency in the weapon's group, attacks take a penalty. A weapon with no group, or one
@@ -284,10 +297,7 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
   const before = rollModifiers(reminders, targets, group, (area && attack) ? { ...context, marks: [], against: [] } : context);
   // What a target makes of the cover it has: every 5 of it is cover taken for improved cover, and anything less is so much more on the bonus.
   const aims = [...game.user.targets];
-  const coverNow = (choices?.cover ?? []).map((c, i) => {
-    const more = ((c.level === "none") || (c.level === "total") || (aims.length !== choices.cover.length)) ? 0 : (aims[i]?.actor?.system.modifiers?.totals?.["cover.more"] ?? 0);
-    return more ? { ...c, level: ((more >= 5) && (c.level === "cover")) ? "improved" : c.level, more: more % 5 } : c;
-  });
+  const coverNow = (choices?.cover ?? []).map((c, i) => coverMade(c, (aims.length === choices.cover.length) ? aims[i]?.actor : null));
   // The dialog's choices: a typed bonus, ticked conditional bonuses, and how the die is rolled.
   const chosen = [];
   let extra = 0;
@@ -375,7 +385,10 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
     chosen.push(game.i18n.format("SAGA.Check.lifted", { source: choices.floor.source, natural, as: choices.floor.as }));
     natural = choices.floor.as;
   }
-  let verdict = null;
+  let verdict = null, helped = false;
+  // What holds only if the roll comes to so much (the number is on the item's own line): left out of what a lower roll ignores.
+  const minOf = r => r.item ? (actor.items.get(r.item)?.system.modifiers?.[r.index]?.minTotal ?? 0) : 0;
+  const reaching = reminders.filter(r => !(minOf(r) > roll.total));
   // One target: the attack is set against its Reflex Defense, with whatever of the target's own counts
   // against an attack like this one, and its cover.
   // An attack that works out its own area (a vehicle's strafing run) is not judged here against the one creature marked.
@@ -391,18 +404,19 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
     const sure = ((actor.system.modifiers?.totals?.["aid.sure"] ?? 0) + rollModifiers(reminders, ["aid.sure"], group, { ...context, tags: ["attack"] }).bonus) > 0, works = sure || ((natural !== 1) && ((natural === 20) || (roll.total >= SAGA.aidDefense)));
     chosen.push(game.i18n.format(works ? "SAGA.Situation.helpWorks" : "SAGA.Situation.helpFails", { defense: SAGA.aidDefense }));
     verdict = { kind: "help", defense: SAGA.aidDefense };
-    if ( works ) setTimeout(() => helpAttack(actor, helping, aimedAt), 50);
+    helped = works;
   }
   const versusKey = versusDefense ? versusDefense : (item?.system?.attackDefense && !asClub) ? item.system.attackDefense : "reflex";
   if ( !helping && aimedAt?.actor?.system.defenses?.reflex && !covers.includes("total") ) {
     const about = context.when.filter(key => SAGA.attackKeys.includes(key));
     // Whatever of the target's is against the creature it has marked: this attacker, if its mark is on them.
     const theirMarks = [...new Set(actor.effects.filter(e => e.active && e.flags?.[ID]?.mark).flatMap(e => [...((e.flags[ID].fromActor === aimedAt.actor.uuid) ? [e.flags[ID].mark] : []), `${e.flags[ID].fromActor}|${e.flags[ID].mark}`]))];
-    const theirs = rollModifiers(aimedAt.actor.system.modifiers?.reminders ?? [], [`defense.${versusKey}`], "", { when: [...about, ...classKeys(actor)], skipPlain: true, marks: theirMarks,
+    // (What the attack is made with is known to it too: a defense against some weapons alone counts by itself.)
+    const theirs = rollModifiers(aimedAt.actor.system.modifiers?.reminders ?? [], [`defense.${versusKey}`], "", { when: [...about, ...classKeys(actor)], skipPlain: true, marks: theirMarks, weaponNames: choices?.weaponNames ?? [],
       against: [actor.uuid], kinds: [...(stun ? ["stun"] : []), ...(choices?.kinds ?? [])] });
     // What this attack ignores of it: cover (so many steps, or what creatures give), the armor worn, dodge and deflection.
     // (Asked without the penalty for two weapons, which the answer would otherwise carry: it is no part of what is ignored.)
-    const shed = key => (actor.system.modifiers?.totals?.[`ignore.${key}`] ?? 0) + rollModifiers(reminders, [`ignore.${key}`], group, { ...context, twoWeaponPenalty: 0, sources: new Set(choices?.sources ?? []) }).bonus;
+    const shed = key => (actor.system.modifiers?.totals?.[`ignore.${key}`] ?? 0) + rollModifiers(reaching, [`ignore.${key}`], group, { ...context, twoWeaponPenalty: 0, sources: new Set(choices?.sources ?? []) }).bonus;
     const cut = shed("cover"), soft = shed("softCover");
     const softOnly = !!choices?.cover?.length && choices.cover.every(c => c.soft);
     const eased = level => (soft && softOnly) ? "none" : COVER_LEVELS[Math.max(0, COVER_LEVELS.indexOf(level) - cut)] ?? level;
@@ -431,7 +445,7 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
       && (pressed || open || !theirRules?.has("uncannyDodge") || !!their.helpless);
     const instead = denied ? (their.modifiers?.totals?.["defense.denied"] ?? 0) : 0;
     const caught = denied ? (aimedAt.actor.system.defenses.reflex.dexBonus ?? 0) + (shed("dodge") ? 0 : dodges) - instead : 0;
-    const dodged = denied && !shed("dodge") ? theirs.bonus - rollModifiers(aimedAt.actor.system.modifiers?.reminders ?? [], [`defense.${versusKey}`], "", { when: [...about, ...classKeys(actor)], skipPlain: true, marks: theirMarks, against: [actor.uuid], kinds: [...(stun ? ["stun"] : []), ...(choices?.kinds ?? [])], leaves: ["dodge"] }).bonus : 0;
+    const dodged = denied && !shed("dodge") ? theirs.bonus - rollModifiers(aimedAt.actor.system.modifiers?.reminders ?? [], [`defense.${versusKey}`], "", { when: [...about, ...classKeys(actor)], skipPlain: true, marks: theirMarks, weaponNames: choices?.weaponNames ?? [], against: [actor.uuid], kinds: [...(stun ? ["stun"] : []), ...(choices?.kinds ?? [])], leaves: ["dodge"] }).bonus : 0;
     const was = ((versusKey === "reflex") && (context.when.includes("targetUnaware") || context.when.includes("targetFlatFooted"))) ? (aimedAt.actor.system.defenses.reflex.dexBonus ?? 0) : 0;
     void was;
     if ( caught > 0 ) chosen.push(game.i18n.format("SAGA.Roll.noDex", { name: aimedAt.name, bonus: caught }));
@@ -510,8 +524,10 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
   if ( initiative ) await setInitiative(actor, roll.total);
   // An area attack: who is in the area, and what each of them takes.
   // (What the attack leaves out of a defense is kept with its area, for when it is judged again.)
-  const ignores = (area && attack) ? Object.fromEntries(["cover", "armor", "dodge"].map(key => [key, (actor.system.modifiers?.totals?.[`ignore.${key}`] ?? 0) + rollModifiers(reminders, [`ignore.${key}`], group, { ...context, twoWeaponPenalty: 0, sources: new Set(choices?.sources ?? []) }).bonus])) : {};
+  const ignores = (area && attack) ? Object.fromEntries(["cover", "armor", "dodge"].map(key => [key, (actor.system.modifiers?.totals?.[`ignore.${key}`] ?? 0) + rollModifiers(reminders.filter(r => !minOf(r)), [`ignore.${key}`], group, { ...context, twoWeaponPenalty: 0, sources: new Set(choices?.sources ?? []) }).bonus])) : {};
   if ( area ) area.ignores = ignores;
+  // (And what it leaves out only if the roll comes to so much: judged with the total that stands.)
+  if ( area && attack ) area.ignoresIf = reminders.filter(r => minOf(r) && String(r.target).startsWith("ignore.")).map(r => ({ key: r.target.slice(7), min: minOf(r), value: rollModifiers([r], [r.target], group, { ...context, twoWeaponPenalty: 0, sources: new Set(choices?.sources ?? []) }).bonus })).filter(x => x.value);
   // (And what the roll was made with, so that what counts against one creature in it alone can be added for that one.)
   if ( area && attack ) area.rolled = { targets, group, when: context.when, weaponNames: context.weaponNames, tags: context.tags, sources: [...(choices?.sources ?? [])], confirmed: [...(choices?.confirmed ?? [])], distance: context.distance, twoWeaponPenalty: context.twoWeaponPenalty };
   // Several creatures attacked one by one with the one damage: each after the first has an attack roll of its own.
@@ -569,7 +585,7 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
   const ticked = new Set((choices?.bonuses ?? []).map(e => e?.source).filter(Boolean));
   const usedUp = ticked.size ? actor.effects.filter(e => e.flags?.[ID]?.endsWhenChosen && (ticked.has(e.name) || ticked.has(e.flags[ID].from))).map(e => e.id) : [];
   if ( usedUp.length && actor.isOwner ) await actor.deleteEmbeddedDocuments("ActiveEffect", usedUp);
-  return roll.toMessage({
+  const made = await roll.toMessage({
     speaker: speakerFor(actor),
     flavor: escape(flavor),
     flags: { [ID]: { roll: { actor: actor.uuid, round: fight ? `${fight.id}.${fight.round}` : "", turn: fight ? `${fight.id}.${fight.round}.${fight.turn}` : attack ? turnKey() : "", critRange: attack ? critRange : null, item: item?.id ?? null, itemFrom: item?.flags?.[ID]?.borrowed ?? "", targets, group, weaponNames: choices?.weaponNames ?? [], tags: choices?.tags ?? [], offers, asClub, aimed, stun, thrown, secondEnd: !!choices?.secondEnd && !!item?.system.damage2 && !asClub, when: [...(choices?.when ?? []), ...run, ...(beatBy5 ? ["beatBy5"] : []), ...(beatsFort ? ["beatsFortitude"] : [])], sources: choices?.sources ?? [...new Set((choices?.bonuses ?? []).map(e => e?.source).filter(Boolean))], distance: choices?.distance ?? null, allies: choices?.allies ?? null, damageType: choices?.damageType ?? "", area: struck?.targets ?? null,
@@ -582,6 +598,9 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
       history: [],
       check: rerolls.length ? { name: flavor, mod: finalMod, natural, total: roll.total, rerolls, rerolled: "", floor: choices?.floor ?? null } : null } } }
   }, choices?.private ? { messageMode: "gm" } : {});
+  // Help with an attack that came off: given once its card is there, so that whoever answers it has something to answer.
+  if ( helped ) setTimeout(() => helpAttack(actor, helping, aimedAt, made), 50);
+  return made;
 }
 
 /* -------------------------------------------- */
@@ -1092,7 +1111,18 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     // Something on the attacker keeps it from attacking this one.
     if ( !(await mayAttack(actor, { melee: attack.kind === "melee", opportunity: !!q["sit.opportunity"] })) ) return null;
     // Stopped short this turn, it does not charge again.
+    // Total cover: no line to it, and no attack. (What the target does with its cover counts: hunkered down behind improved cover.)
+    const shut = (attack.item?.system.area || first.firing.autofire) ? null : first.cover.map((x, i) => coverMade(x, (game.user.targets.size === first.cover.length) ? [...game.user.targets][i]?.actor : null)).find(x => x.level === "total");
+    if ( shut ) { ui.notifications.warn(game.i18n.format("SAGA.Cover.cardTotal", { name: shut.name || game.i18n.localize("SAGA.Cover.theTarget") })); if ( !game.user.isGM ) return null; }
     if ( q["sit.charge"] && turnOf(actor)?.getFlag(ID, "actions")?.noCharge ) { ui.notifications.warn(game.i18n.format("SAGA.Duel.noCharge", { name: actor.name })); if ( !game.user.isGM ) return null; }
+    // A charge: its speed at most, 2 squares at least, in a straight line. Said, never refused: the map does not always tell.
+    const going = q["sit.charge"] ? turnOf(actor) : null, run = going?.getFlag(ID, "actions");
+    if ( run && !use?.free ) {
+      const moved = run.moving ? Math.max(0, (run.moved ?? 0) - (run.segStart ?? 0)) : 0, speed = actor.system.movement?.total ?? actor.system.speed ?? 6, token = going.token ?? attackerToken(actor);
+      if ( moved < 2 ) ui.notifications.warn(game.i18n.format("SAGA.Turn.chargeShort", { name: actor.name, moved }));
+      else if ( moved > speed ) ui.notifications.warn(game.i18n.format("SAGA.Turn.chargeFar", { name: actor.name, moved, speed }));
+      else if ( straightStretch(token?.movementHistory ?? [], moved * (token?.parent?.grid?.distance || 1)) === false ) ui.notifications.warn(game.i18n.format("SAGA.Turn.chargeBent", { name: actor.name }));
+    }
     // An option whose attacks each go on a different creature, and fewer creatures targeted than it makes attacks (with none targeted, nothing is known).
     const apart = first.extras.find(e => e.differentTargets), wanted = 1 + first.extras.reduce((sum, e) => sum + e.attacks, 0);
     if ( apart && game.user.targets.size && (game.user.targets.size < wanted) ) { ui.notifications.warn(game.i18n.format("SAGA.Duel.differentTargets", { source: apart.source, n: wanted })); if ( !game.user.isGM ) return null; }
@@ -1189,6 +1219,12 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     }
     }
     finally { if ( spread ) for ( const t of spread ) if ( !t.destroyed ) t.setTarget(true, { releaseOthers: false }); }
+    // More attacks bought with a penalty on all attack rolls until the next turn: the attacks made outside this action have it too.
+    const hasty = c.extras.map(e => actor.items.get(e.item)?.system.modifiers?.[e.index]).filter(m => m && (m.type === "multiattack") && (m.value < 0) && m.attacks);
+    if ( hasty.length && last ) await applyRuleEffect(actor, { name: game.i18n.localize("SAGA.Situation.hasty"), text: game.i18n.localize("SAGA.Situation.hastyText"),
+      modifiers: [{ target: "attack.all", value: hasty.reduce((sum, m) => sum + m.value, 0), formula: "", type: "multiattack", condition: "", group: "", useSkill: "", whenAny: ["melee", "ranged"] }], duration: "round" });
+    // A charge resolved: no further actions this turn, but for one who goes on after it (swift actions; reactions and free actions take none).
+    if ( q["sit.charge"] && last && !use?.free ) await endTurn(actor, "charge", { may: actor.system.rules?.has("chargeGoesOn") ? ["swift"] : [] });
     return last;
   };
 
@@ -1530,6 +1566,12 @@ export async function applyToCard(message, actor, force, gift = false) {
     critNow = hit && !was && !r.area && !!r.damageKinds?.length && !r.damageKinds.includes("crit") && ((r.natural ?? 0) >= (r.critRange ?? 21));
   }
   else if ( v?.kind === "versus" ) lines.push(game.i18n.format(total >= v.defense ? "SAGA.Roll.beats" : "SAGA.Roll.fails", { name: v.name, defense: v.label }));
+  // Help with an attack that no longer comes to enough (somebody made it fail): what it gave is taken back.
+  else if ( (v?.kind === "help") && (total < v.defense) && !r.helpUndone ) {
+    lines.push(game.i18n.format("SAGA.Situation.helpFails", { defense: v.defense }));
+    for ( const t of game.scenes.contents.flatMap(s => s.tokens.contents) ) { const gone = t.actor?.isOwner ? t.actor.effects.filter(e => e.flags?.[ID]?.helpOf === message.id).map(e => e.id) : []; if ( gone.length ) await t.actor.deleteEmbeddedDocuments("ActiveEffect", gone); }
+    if ( message.canUserModify(game.user, "update") ) await message.update({ [`flags.${ID}.roll.helpUndone`]: true });
+  }
   else if ( v?.kind === "dc" ) lines.push(game.i18n.format((v.sure || (total >= v.dc)) ? "SAGA.SkillUse.succeeds" : "SAGA.SkillUse.failsDc", { dc: v.dc, why: "" }));
   // What the result switches on is worked out again from the new total.
   if ( r.gains ) { const gained = await applyGains(actor, r.gains, total); if ( gained?.text ) lines.push(gained.text); }
@@ -1826,7 +1868,7 @@ async function placeShot(actor, item, firing, option = null) {
  * @returns {{html: string, targets: {scene: string, token: string, name: string, share: string}[]}}
  */
 function resolveArea(actor, area, { total, natural, ignores = {}, types = [] }) {
-  const shedding = key => ignores[key] ?? 0;
+  const shedding = key => (ignores[key] ?? 0) + (area.ignoresIf ?? []).filter(x => (x.key === key) && (total >= x.min)).reduce((sum, x) => sum + x.value, 0);
   const from = attackerToken(actor);
   const primary = area.primary ? fromUuidSync(area.primary) : null;
   const scene = primary?.parent ?? from?.parent ?? canvas.scene;
@@ -1868,7 +1910,7 @@ function resolveArea(actor, area, { total, natural, ignores = {}, types = [] }) 
     const hidden = (from && (from !== token) && (from.parent === token.parent)) ? concealmentForTokens(from, token).level : "none";
     const bared = (shedding("dodge") ? (token.actor.system.dodgeBonus ?? 0) : 0) + ((cover.level !== "none") ? Math.min(COVER_BONUS[cover.level] ?? 0, token.actor.system.modifiers?.byType?.["defense.reflex"]?.cover ?? 0) : 0) + (shedding("armor") ? (token.actor.system.defenses?.reflex?.armor ?? 0) : 0);
     if ( (cover.level !== "none") && shedding("cover") ) cover = { ...cover, level: COVER_LEVELS[Math.max(0, COVER_LEVELS.indexOf(cover.level) - shedding("cover"))] ?? cover.level };
-    const guard = (token.actor === actor) ? 0 : -bared - (from ? foeNotes(from, token) : []).reduce((n, x) => n + x.value, 0) + rollModifiers(token.actor.system.modifiers?.reminders ?? [], ["defense.reflex"], "", { skipPlain: true, when: ["area", ...(((area.kind === "autofire") || area.sprays) ? ["autofire", "ranged"] : [])], against: [actor.uuid] }).bonus;
+    const guard = (token.actor === actor) ? 0 : -bared - (from ? foeNotes(from, token) : []).reduce((n, x) => n + x.value, 0) + rollModifiers(token.actor.system.modifiers?.reminders ?? [], ["defense.reflex"], "", { skipPlain: true, when: ["area", ...(((area.kind === "autofire") || area.sprays) ? ["autofire", "ranged"] : [])], weaponNames: rolled?.weaponNames ?? [], against: [actor.uuid] }).bonus;
     const sheltered = (cover.level !== "none") && token.actor.system.rules?.has("areaCover");
     // Friends of whoever made it are spared a share, where something of theirs says so.
     const friend = !!from && (token !== from) && (token.disposition === from.disposition) && !!(actor.system.modifiers?.totals?.["area.sparesAllies"]);
@@ -2060,6 +2102,9 @@ function detectSituation(actor, melee) {
   if ( them ) {
     const ts = them.system, sizes = Object.keys(SAGA.sizes);
     fixed.push(...recentCircumstances(actor, them));
+    // Its movement this turn let this attacker strike (threat.mjs keeps who was told of it): an attack of opportunity now is one for that.
+    const moved = combat ? entryFor(combat, them) : null, told = moved?.getFlag(ID, "provoked");
+    if ( told && from && target && (told.stamp === `${combat.round}.${combat.turn}`) && (told.ids ?? []).includes((moved.tokenId === target.id) ? from.id : `${target.id}:${from.id}`) ) fixed.push("provokedByMove");
     if ( them.token?.flags?.[ID]?.thing ) fixed.push("targetObject");
     if ( ts.condition > 0 ) fixed.push("targetConditionDown");
     if ( ts.hp && (ts.hp.value < ts.hp.max) ) fixed.push("targetHurt");
@@ -2142,13 +2187,19 @@ async function lastsToTurnEnd(actor) {
 }
 
 /** Help with an attack came off: a friend is better against that creature on their next attack, or that creature worse on its own. */
-async function helpAttack(actor, how, at) {
+async function helpAttack(actor, how, at, card = null) {
+  // Aid for a friend's attack is something that friend's enemies may answer (and make fail: see applyToCard).
+  if ( (how === "aidAlly") && card ) { const mine = attackerToken(actor), T = await import("./triggers.mjs");
+    for ( const t of mine?.parent?.tokens ?? [] ) if ( t.actor && (t !== mine) && !t.hidden && (t.disposition !== mine.disposition) ) for ( const who of T.listenersOf(t) ) T.tell(who, actor, ["foeCheck"], { tags: ["aid-another", "Aid Another", "attack"], total: card.flags?.[ID]?.roll?.total ?? 0, dc: SAGA.aidDefense, message: card.id }); }
   const amount = 2 + (actor.system.modifiers?.totals?.["aid.given"] ?? 0) + rollModifiers(actor.system.modifiers?.reminders ?? [], ["aid.given"], "", { tags: ["attack"] }).bonus;
   const { pickTarget } = await import("./effects.mjs"), name = game.i18n.localize(`SAGA.Situation.short.${how}`);
   if ( (how === "hinder") && at?.actor ) { const last = game.messages.contents.toReversed().find(m => (m.flags?.[ID]?.roll?.actor === actor.uuid) && (m.flags[ID].roll.verdict?.kind === "help")), t = last?.flags[ID].roll.total ?? 0;
     import("./triggers.mjs").then(T => T.tell(actor, at.actor, ["useSuccess"], { tags: ["hinder", ...((t >= (at.actor.system.defenses?.will?.total ?? Infinity)) ? ["hinder-will"] : [])], total: t })); }
   const whom = (how === "hinder") ? at : await pickTarget(actor, game.i18n.localize("SAGA.Situation.helpWhom"));
   if ( !whom?.actor ) return;
+  // (Made to fail while its friend was being picked: nothing is given.)
+  const stands = card ? game.messages.get(card.id)?.flags?.[ID]?.roll : null;
+  if ( stands?.helpUndone ) return;
   // Something of the helper's makes hindering an enemy worse, and last to the end of their next turn.
   const heavy = (how === "hinder") ? (actor.system.modifiers?.totals?.["aid.hinder"] ?? 0) : 0, lasting = heavy ? await lastsToTurnEnd(actor) : {};
   // Damage added for a friend who carries an effect of the helper's (the one named on the modifier).
@@ -2156,7 +2207,7 @@ async function helpAttack(actor, how, at) {
     .map(r => ({ target: "damage.all", value: r.value, formula: "", type: "", condition: "", group: "", useSkill: "" })) : [];
   const doc = whom.document ?? whom, mod = { target: "attack.all", value: (how === "hinder") ? -(heavy || amount) : amount, formula: "", type: "", condition: "", group: "", useSkill: "" };
   await relay("applyEffects", { keep: true, tempHp: null, targets: [{ scene: doc.parent.id, token: doc.id, steps: 0,
-    data: { name, img: "icons/svg/sword.svg", origin: actor.uuid, description: "", ...lasting, flags: { [ID]: { fromActor: actor.uuid, rules: [], endsOn: heavy ? "" : "attack", modifiers: [...more, (how === "aidAlly" && at) ? { ...mod, versus: at.actor.uuid } : mod, ...(((how === "aidAlly") && ((actor.system.modifiers?.totals?.["aid.barrage"] ?? 0) > 0)) ? [{ target: "damage.all", value: 0, marginDice: 1, formula: "", type: "", condition: "", group: "", useSkill: "" }] : [])] } } } }] });
+    data: { name, img: "icons/svg/sword.svg", origin: actor.uuid, description: "", ...lasting, flags: { [ID]: { helpOf: card?.id ?? "", fromActor: actor.uuid, rules: [], endsOn: heavy ? "" : "attack", modifiers: [...more, (how === "aidAlly" && at) ? { ...mod, versus: at.actor.uuid } : mod, ...(((how === "aidAlly") && ((actor.system.modifiers?.totals?.["aid.barrage"] ?? 0) > 0)) ? [{ target: "damage.all", value: 0, marginDice: 1, formula: "", type: "", condition: "", group: "", useSkill: "" }] : [])] } } } }] });
 }
 
 /** The dialog's section for what kind of attack this is and how the target stands. Each line is a circumstance modifiers can be tied to. */
@@ -2375,10 +2426,15 @@ export async function rollWeaponDamage(actor, item, { crit = false, asClub = fal
   const afterDice = (kind === "stun") ? eased.afterStun : 0, after = afterDice ? (await new foundry.dice.Roll(`${afterDice}${/d\d+/.exec(w.formula)?.[0] ?? "d6"}`).evaluate()).total : 0;
   if ( after ) damageRoll.notes.push(game.i18n.format("SAGA.Damage.afterHalf", { n: after }));
   // A die of it may be rolled again; it may be added to an ally's hit; the target's threshold may count as half.
-  const offered = rollOptions(actor.system.modifiers.reminders, [`damage.${w.damageKind}`], w.group, { when: bare.when, weaponNames: w.names, tags, marks: context.marks ?? [] }).dieRerolls
+  const ways = rollOptions(actor.system.modifiers.reminders, [...new Set([`damage.${w.damageKind}`, `damage.${w.hurled ? "ranged" : w.damageKind}`])], w.group, { when: bare.when, weaponNames: w.names, tags, marks: context.marks ?? [] });
+  // The whole of it may be rolled again, by something of theirs that is not used up: a button on the card (see rerollDamage).
+  const wholes = (fixed !== null) ? [] : ways.rerolls.filter((o, i, all) => ["better", "second", "either"].includes(o.keep) && !optionSpent(actor, o) && (all.findIndex(x => x.source === o.source) === i));
+  const offered = ways.dieRerolls
     .filter(o => !optionSpent(actor, o) && ((o.kind !== "rerollLowest") || ((roll.dice ?? []).reduce((n, d) => n + (d.results?.length ?? 0), 0) >= 2)));
   const damage = { total: dealt, after, lessDR: eased.dr, lessThreshold: eased.threshold, lessShield: eased.shield, drBeaten: eased.drBeaten, ignoreDR: w.ignoreDR, ignoreShield: !!item?.system?.ignoresShield, kind, types, ...((typed.length && !shares.length) ? { typed } : {}), area: shares, actor: actor.uuid, when: context.when, maim,
-    halfThreshold: eased.halfThreshold, joins: eased.joins, dieRerolls: (fixed !== null) ? [] : offered, perDie: (crit ? 2 + less("crit.times") : 1) * times,
+    halfThreshold: eased.halfThreshold, joins: eased.joins, dieRerolls: (fixed !== null) ? [] : offered, rerolls: wholes,
+    // (What rolling it again needs: the dice as they were rolled, and what was made of their sum.)
+    ...(wholes.length ? { again: { formula: roll.formula, most, times, maim, dice, extras: (w.damageExtra ?? []).filter(part => foundry.dice.Roll.validate(part)), typedOnes, factor: ((crit ? 2 + less("crit.times") : 1) * times) / (maim ? 2 : 1) } } : {}), perDie: (crit ? 2 + less("crit.times") : 1) * times,
     targets: targets.map(token => ({ scene: token.document.parent.id, token: token.id })) };
   // What gives up its bonus for this damage roll is switched off now.
   for ( const r of actor.system.modifiers.reminders.filter(x => x.switchesOff && sources.includes(x.source)) ) { const own = actor.items.get(r.item); if ( own?.system.active ) await own.update({ "system.active": false }); }
@@ -2408,6 +2464,29 @@ async function oneHarder(rows, more, what) {
   if ( !more || !hit.length ) return rows ?? [];
   const { pickFrom } = await import("./picker.mjs"), got = (hit.length === 1) ? { id: hit[0].token } : await pickFrom(hit.map(r => ({ id: r.token, name: r.name, img: "", words: "" })), { title: what });
   return got ? rows.map(r => (r.token === got.id) ? { ...r, more: (r.more ?? 0) + more } : r) : rows;
+}
+
+/**
+ * The whole of a damage roll rolled again, by something of its maker's that allows it: the same dice, and the better of the two stands
+ * (or the second, where the item says so). What Apply uses follows; the use is counted.
+ * @param {ChatMessage} message   The card with the damage on it
+ * @param {number} index          Which of its offers (damage.rerolls)
+ */
+async function rerollDamage(message, index) {
+  const f = message.flags[ID], damage = f.damage, o = damage?.rerolls?.[index], a = damage?.again, actor = fromUuidSync(damage?.actor ?? "");
+  if ( !o || !a || damage.rerolled || !actor?.isOwner ) return;
+  if ( optionSpent(actor, o) ) return ui.notifications.warn(game.i18n.format("SAGA.Check.alreadyUsed", { source: o.source, when: game.i18n.localize(`SAGA.Check.used.${o.span || "encounter"}`) }));
+  if ( o.costsForce && !(await spendForcePoint(actor, { item: actor.items.get(o.item) })) ) return;
+  await markUsed(actor, [o]);
+  const roll = await new foundry.dice.Roll(a.formula).evaluate(a.most ? { maximize: true } : {});
+  const now = Math.max(1, Math.floor((a.maim ? Math.floor(roll.total / 2) : roll.total) * (a.times || 1))), was = damage.total ?? 0;
+  const stands = (o.keep === "second") || (now > was), total = stands ? now : was;
+  const line = game.i18n.format("SAGA.Damage.rerolledAll", { source: o.source, was, now, total });
+  const typed = (stands && damage.typed && a.typedOnes?.length) ? typedShares(roll, a.dice, a.extras ?? [], a.typedOnes, a.factor ?? 1, total) : null;
+  foundry.audio.AudioHelper.play({ src: CONFIG.sounds.dice });
+  await message.update({ ...(stands ? { rolls: [...message.rolls.map(x => x.toJSON()), roll.toJSON()] } : {}), [`flags.${ID}.damage.total`]: total, [`flags.${ID}.damage.rerolled`]: line, [`flags.${ID}.damage.area`]: shareRows(damage.area, total),
+    ...(typed ? { [`flags.${ID}.damage.typed`]: typed } : {}),
+    ...(f.roll?.damageRoll ? { [`flags.${ID}.roll.damageRoll.total`]: total, [`flags.${ID}.roll.damageRoll.notes`]: [...(f.roll.damageRoll.notes ?? []), line] } : {}) });
 }
 
 /**
@@ -2538,6 +2617,7 @@ function onRenderChatMessage(message, html) {
     // A die of it rolled again; this hit added to an ally's.
     const dealer = fromUuidSync(damage.actor ?? "");
     const extra = [...(damage.dieRerolled ? [] : (damage.dieRerolls ?? []).map((o, i) => ({ text: game.i18n.format(`SAGA.Damage.${o.kind}`, { source: o.source }), go: () => rerollDamageDie(message, i) }))),
+      ...(damage.rerolled ? [] : (damage.rerolls ?? []).filter(o => !dealer || !optionSpent(dealer, o)).map(o => ({ text: game.i18n.format("SAGA.Damage.rerollAll", { source: o.costsForce ? game.i18n.format("SAGA.Check.forAPoint", { source: o.source }) : o.source }), go: () => rerollDamage(message, damage.rerolls.indexOf(o)) }))),
       ...((damage.joins && !damage.joined) ? [{ text: game.i18n.localize("SAGA.Damage.join"), go: () => joinDamage(message) }] : [])];
     if ( dealer?.isOwner && extra.length && game.messages.contents.slice(-12).includes(message) ) {
       const box = document.createElement("div");
@@ -2545,6 +2625,7 @@ function onRenderChatMessage(message, html) {
       for ( const x of extra ) { const b = document.createElement("button"); b.type = "button"; b.textContent = x.text; b.addEventListener("click", () => { b.disabled = true; x.go(); }); box.append(b); }
       (html.querySelector(".message-content") ?? html).append(box);
     }
+    if ( damage.rerolled ) { const p = document.createElement("p"); p.className = "saga-rerolled"; p.textContent = damage.rerolled; (html.querySelector(".message-content") ?? html).append(p); }
     if ( damage.dieRerolled ) { const p = document.createElement("p"); p.className = "saga-rerolled"; p.textContent = damage.dieRerolled; (html.querySelector(".message-content") ?? html).append(p); }
     for ( const button of html.querySelectorAll("[data-saga-apply-area]") ) {
       button.addEventListener("click", async () => {

@@ -3,9 +3,9 @@ import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 const root = process.argv[2];
 const at = file => pathToFileURL(`${root}/module/${file}`);
-const { seedOf, rng, rgbOf, lightFrom, textureSize, driftAt, WORLD_KINDS } = await import(at("backdrop-parts.mjs"));
+const { seedOf, rng, rgbOf, lightFrom, textureSize, driftAt, WORLD_KINDS, gainOf, withGain } = await import(at("backdrop-parts.mjs"));
 globalThis.Hooks ??= { on() {} };
-const { registerBackdrop, backdrops, cleanBackdrop, backdropOf, optionsFor, fieldShown, makeBackdrop, GROUPS, brightnessOf, handlesOf, movedValue, moveHandle, shownAt, hasHandles } = await import(at("backdrop.mjs"));
+const { registerBackdrop, backdrops, cleanBackdrop, backdropOf, optionsFor, fieldShown, makeBackdrop, GROUPS, brightnessOf, brightnessFor, changedKind, lightsOn, handlesOf, movedValue, moveHandle, shownAt, hasHandles } = await import(at("backdrop.mjs"));
 const { registerLooks, worldFields, worldOf, worldHandles } = await import(at("backdrop-looks.mjs"));
 let pass = 0, fail = 0;
 const eq = (n, a, b) => { if ( JSON.stringify(a) === JSON.stringify(b) ) pass++; else { fail++; console.log("FAIL", n, JSON.stringify(a), "want", JSON.stringify(b)); } };
@@ -85,7 +85,7 @@ registerBackdrop("empty", { label: "x", make: () => ({}) });
 eq("nothing to show, nothing built", makeBackdrop({ kind: "empty" }, { width: 1, height: 1, PIXI: {} }), null);
 
 // Brightness: 100 as made, never brighter, never black.
-eq("brightness held to its limits", [brightnessOf(undefined), brightnessOf("55"), brightnessOf(3), brightnessOf(400), brightnessOf("dim")], [100, 55, 10, 100, 100]);
+eq("brightness held to its limits", [brightnessOf(undefined), brightnessOf("55"), brightnessOf(3), brightnessOf(400), brightnessOf("dim"), brightnessOf(150)], [100, 55, 10, 200, 100, 150]);
 eq("stored with the backdrop", backdropOf({ flags: { "saga-edition": { backdrop: { kind: "comet", brightness: 40 } } } }).brightness, 40);
 
 // Handles: from the stored hundredths to pixels and back.
@@ -101,5 +101,27 @@ eq("only that handle's place changes", [dragged.sun1x, dragged.sun1y, dragged.x,
 eq("there and back", handlesOf(wdef, dragged, 4000, 3000)[1].x, 400);
 eq("a handle off the map is shown at its edge", [shownAt(-800, 300, { x: 0, y: 0, width: 4000, height: 3000 }, 50), shownAt(2000, 1500, { x: 0, y: 0, width: 4000, height: 3000 }, 50)], [{ x: 50, y: 300 }, { x: 2000, y: 1500 }]);
 eq("which looks can be moved by hand", [hasHandles({ kind: "planet" }), hasHandles({ kind: "lowOrbit" }), hasHandles({ kind: "comet" }), hasHandles({ kind: "" })], [true, true, false, false]);
+
+// Brighter than made: the faint gains most, white stays white, nothing passes it; dimmer is a plain dimming.
+near("as made", [gainOf(0.3, 1), gainOf(1, 1)], [0.3, 1]);
+near("dimmed", [gainOf(0.4, 0.5)], [0.2]);
+near("twice as bright: faint doubled, white kept", [gainOf(0.01, 2), gainOf(0.5, 2), gainOf(1, 2)], [0.0198, 0.6667, 1], 1e-3);
+eq("never past white, always rising", [0.1, 0.3, 0.6, 0.9, 1].map(v => gainOf(v, 2)).every((v, i, l) => v <= 1 && (!i || v > l[i - 1])), true);
+const wrapped = withGain("precision highp float;\nvoid main(){ gl_FragColor = vec4(1.0); }");
+eq("worked into a shader once", [wrapped.includes("void mainAsMade()"), wrapped.includes("uniform float uGainAll"), (wrapped.match(/void main\(\)/g) ?? []).length, withGain(wrapped) === wrapped], [true, true, 1, true]);
+eq("a look that builds itself bright gets the gain and no veil", [brightnessFor({ gain: true }, 150), brightnessFor({ gain: true }, 50)], [{ gain: 1.5, veil: 0 }, { gain: 0.5, veil: 0 }]);
+eq("any other look can only be dimmed, by a veil", [brightnessFor({}, 150), brightnessFor({}, 60).gain, Math.round(brightnessFor({}, 60).veil * 100)], [{ gain: 1, veil: 0 }, 1, 40]);
+let handed = null; registerBackdrop("bright", { label: "x", gain: true, make(ctx) { handed = ctx.gain; return { view: {} }; } });
+eq("handed to make", [makeBackdrop({ kind: "bright", brightness: 180 }, { width: 1, height: 1, PIXI: {} }).veil, handed], [0, 1.8]);
+eq("every look of the system builds itself bright", backdrops().filter(d => worded(d.label) && !d.gain && d.key !== "hyperspace").map(d => d.key), []);
+
+// The first backdrop of a scene switches its global light on.
+eq("the look an update gives", [changedKind({ "flags.saga-edition.backdrop": { kind: "comet" } }), changedKind({ flags: { "saga-edition": { backdrop: { kind: "pulsar" } } } }), changedKind({ "flags.saga-edition.backdrop.kind": "planet" }), changedKind({ "flags.saga-edition.backdrop": { value: { kind: "comet" } } }), changedKind({ name: "x" })], ["comet", "pulsar", "planet", "comet", undefined]);
+eq("light on: none to a look, unlit", [lightsOn("", "comet", false), lightsOn("", "comet", true), lightsOn("comet", "pulsar", false), lightsOn("", "", false), lightsOn("", "nowhere", false), lightsOn("", undefined, false)], [true, false, false, false, false, false]);
+
+// The weather added to Foundry's list.
+const { weatherEntries } = await import(at("weather.mjs"));
+const wx = weatherEntries({ effectClass: 1, SandShader: 2, AshShader: 3, blendMode: 4 });
+eq("sandstorm and falling ash", Object.values(wx).map(e => [e.id, typeof worded(e.label), e.effects.length, e.effects[0].shaderClass]), [["sagaSandstorm", "string", 1, 2], ["sagaAsh", "string", 1, 3]]);
 console.log(`${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

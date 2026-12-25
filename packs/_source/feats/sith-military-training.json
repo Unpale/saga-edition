@@ -44,7 +44,8 @@
         "nearOther": true,
         "strikeKinds": [
           "mindAffecting"
-        ]
+        ],
+        "alsoTarget": true
       },
       {
         "label": "Brutal strike",
@@ -73,7 +74,8 @@
         "nearOther": true,
         "strikeKinds": [
           "mindAffecting"
-        ]
+        ],
+        "alsoTarget": true
       }
     ],
     "bonusTrainedSkills": 0,

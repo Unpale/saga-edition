@@ -104,7 +104,7 @@ export function contextOf(scene, con, actor) {
   const cameras = camerasOf(scene, con), switches = switchesOf(scene, con), none = [...(cameras.length ? [] : ["watch"]), ...(switches.length ? [] : ["activate"])];
   // (What there is none of here is not among its commands.)
   return { able: SAGA.consoles[con.kind].able.filter(c => !none.includes(c)), attitude: attitudeToward(con, actor), doors: doorsOf(scene, con), files: filesOf(scene, con), cameras, switches, dark: con.cameras === false,
-    found: con.talk?.found ?? [], wiping: !!stationOf(scene).wipe, operator: !!con.operator };
+    found: con.talk?.found ?? [], wiping: !!stationOf(scene).wipe, operator: !!con.operator, sensorsOff: stationOf(scene).sensors === false };
 }
 
 /** The token of an actor on this scene, and whether it is next to a console. */
@@ -147,7 +147,7 @@ export async function typeLine(scene, id, raw) {
   const w = weigh(raw, contextOf(scene, con, actor));
   let roll = null;
   if ( w.check ) { roll = await checkFor(scene, con, actor, w.check); if ( !roll ) return false; }
-  else if ( !w.say && !w.which && (COMMANDS[w.cmd]?.changes || (w.cmd === "message")) && !(await (await import("./turn.mjs")).takeAction(actor, "standard", { what: con.name })) ) return false;
+  else if ( !w.say && !w.which && (COMMANDS[w.cmd]?.changes || w.changes || (w.cmd === "message")) && !(await (await import("./turn.mjs")).takeAction(actor, "standard", { what: con.name })) ) return false;
   return relay("consoleLine", { scene: scene.id, id, raw, roll, actor: actor.uuid });
 }
 
@@ -294,7 +294,7 @@ async function carryOut(scene, con, actor, raw, roll) {
   }
   // An order. Its own difficulty first, then whoever is fighting it.
   if ( w.dc && (roll.total < dcOf(scene, w.dc) + harder) ) { say(con, "fail"); note(con, K("feed.failed", { name: talk.name, what: `/${w.cmd}` })); return false; }
-  if ( con.operator && COMMANDS[w.cmd].changes ) {
+  if ( con.operator && (COMMANDS[w.cmd].changes || w.changes) ) {
     roll.against ??= (await new foundry.dice.Roll("1d20 + @b", { b: Number(con.operator.bonus) || 0 }).evaluate()).total;
     talk.log.push({ k: "op", w: K("someoneElse"), t: K("belay") });
     if ( roll.total < roll.against ) { say(con, "op"); note(con, K("feed.operator", { what: `/${w.cmd}`, total: roll.against })); return false; }
@@ -316,6 +316,19 @@ async function carryOut(scene, con, actor, raw, roll) {
     const zone = zonesFor(scene, con).find(r => r.name === what), on = zone ? await flipZone(scene, zone) : null;
     sfx("activated", { scene });
     await toAll(K((on === null) ? "activated" : on ? "switchedOn" : "switchedOff", { what, name: talk.name }));
+  }
+  else if ( w.cmd === "sensors" ) {
+    what = (w.mode === "read") ? "" : w.mode;
+    if ( w.mode === "read" ) {
+      // What the station's sensors show of this map, as exact as its challenge level makes them: on the screen, and as a card.
+      const { stationScan } = await import("./scan.mjs"), st = stationOf(scene);
+      const scan = stationScan(scene, { cl: st.cl, alarm: st.alarm?.level ?? 0, faults: consolesOf(scene).filter(x => x.broken || powerless(scene, x)).length, console: con.name });
+      say(con, "find", { x: K("sensors.readings") });
+      talk.log.push({ k: "file", w: K("sensors.readings"), t: scan.text });
+      await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: con.name }, content: `<p>${esc(K("sensors.readings"))}</p>`, flags: { [ID]: { scan: scan.card } } });
+    }
+    else if ( ["off", "on"].includes(w.mode) ) { await setStation(scene, { sensors: w.mode === "on" }); say(con, "activate", { x: K(`sensors.${w.mode}`) }); await toGM(K(`feed.sensors${(w.mode === "on") ? "On" : "Off"}`, { name: talk.name })); }
+    else { say(con, "activate", { x: K(`sensors.${w.mode}`) }); await toGM(K(`feed.sensors${(w.mode === "mask") ? "Mask" : "False"}`, { name: talk.name })); }
   }
   else if ( w.cmd === "cameras" ) { con.cameras = !(con.cameras ?? true); what = K(con.cameras ? "on" : "off"); say(con, con.cameras ? "camerasOn" : "cameras"); await toGM(K(con.cameras ? "feed.camerasOn" : "feed.camerasOff", { name: con.name })); }
   else if ( w.cmd === "lights" ) { await switchLights(scene, con); what = K(con.dark ? "off" : "on"); say(con, con.dark ? "lights" : "lightsOn"); }

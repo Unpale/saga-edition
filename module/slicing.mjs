@@ -22,6 +22,8 @@ export const COMMANDS = {
   watch: { arg: "camera", need: FRIENDLY, words: ["watch", "look through", "camera feed", "show the camera", "show me the camera", "see the camera"] },
   find: { arg: "what", need: 2, words: ["find", "search", "look up", "where is", "show me", "who is in"] },
   download: { arg: "file", need: FRIENDLY, changes: true, words: ["download", "copy"] },
+  // The station's sensors: what they show; masked, or made to show what is not there; shut down (Helpful, and a check).
+  sensors: { arg: "sensors", need: FRIENDLY, words: ["sensor", "life signs", "readings"] },
   activate: { arg: "switch", need: FRIENDLY, changes: true, words: ["activate", "trigger", "set off"] },
   open: { arg: "door", need: FRIENDLY, changes: true, words: ["open", "unlock", "release"] },
   close: { arg: "door", need: FRIENDLY, changes: true, words: ["close", "shut"] },
@@ -36,6 +38,14 @@ export const COMMANDS = {
 };
 
 const OFF = /\b(off|silence|stop|quiet|cancel|end)\b/i;
+/** What is asked of the sensors: "off", "on", "mask", "false", or "read". */
+export function sensorsMeant(arg) {
+  const text = String(arg ?? "");
+  if ( /\b(off|shut ?down|disable|kill|blind)\b/i.test(text) ) return "off";
+  if ( /\b(on|restore|back)\b/i.test(text) ) return "on";
+  if ( /\b(mask|hide|anomal\w*)\b/i.test(text) ) return "mask";
+  return /\b(false|fake|ghost|decoy)\b/i.test(text) ? "false" : "read";
+}
 const has = (text, word) => new RegExp(`(^|\\W)${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?(?=\\W|$)`, "i").test(text);
 
 /** What was typed: { cmd, arg }. cmd is null when it means nothing here. @param {string[]} able  the commands this console knows */
@@ -83,6 +93,14 @@ export function weigh(raw, c) {
   if ( it.always ) return { cmd };
   if ( c.attitude < ((off && (cmd === "alarm")) ? HELPFUL : it.need) ) return { cmd, say: "no", refused: true };
   if ( cmd === "who" ) return { cmd, check: "who" };
+  if ( cmd === "sensors" ) {
+    const mode = sensorsMeant(arg);
+    if ( mode === "read" ) return c.sensorsOff ? { cmd, say: "none" } : { cmd, mode };
+    // Shutting them down takes a Helpful computer and a Moderate check; putting them back, or tampering with what they show, an order like any other.
+    if ( ["off", "on"].includes(mode) && (c.attitude < HELPFUL) ) return { cmd, say: "no", refused: true };
+    if ( (mode === "off") ? c.sensorsOff : ((mode === "on") ? !c.sensorsOff : false) ) return { cmd, say: "unk" };
+    return { cmd, mode, changes: true, ...(((mode === "off") || c.operator) ? { check: "order", dc: (mode === "off") ? "moderate" : "" } : {}) };
+  }
   if ( cmd === "find" ) {
     if ( !arg ) return { cmd, say: "unk" };
     const file = fileMeant(arg, c.files ?? []);
@@ -147,6 +165,7 @@ export function offers(line, { able, attitude, doors, files = [], cameras = [], 
   if ( !gap ) return able.filter(c => c.startsWith(cmd)).map(c => ({ value: `/${c}${COMMANDS[c].arg ? " " : ""}`, label: `/${c}`, arg: COMMANDS[c].arg ? word("arg", COMMANDS[c].arg) : "", note: word("does", c) }));
   if ( !able.includes(cmd) ) return [];
   const typed = rest.toLowerCase();
+  if ( COMMANDS[cmd].arg === "sensors" ) return ["mask", "false", "off", "on"].filter(o => o.startsWith(typed) && (o !== typed)).map(o => ({ value: `/${cmd} ${o}`, label: o, arg: "", note: word("sensors", o) }));
   if ( COMMANDS[cmd].arg === "alarm" ) return ["raise", "off"].filter(o => o.startsWith(typed) && (o !== typed)).map(o => ({ value: `/${cmd} ${o}`, label: o, arg: "", note: "" }));
   if ( (COMMANDS[cmd].arg === "file") && (attitude >= FRIENDLY) ) return files.filter(f => !f.wiped && (f.rounds || wiping) && ((f.how !== "secret") || (attitude >= HELPFUL)) && f.name.toLowerCase().startsWith(typed) && (f.name.toLowerCase() !== typed)).map(f => ({ value: `/${cmd} ${f.name}`, label: f.name, arg: "", note: "" }));
   const named = { camera: (attitude >= FRIENDLY) && !dark ? cameras : [], switch: (attitude >= FRIENDLY) ? switches : [] }[COMMANDS[cmd].arg];

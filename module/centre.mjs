@@ -9,6 +9,11 @@
  * One update for each kind of document, so each is one step of Foundry's own undo.
  *
  *     GM Tools > Centre the Map on a Ship: the ship that is selected, the only ship there is, or one chosen from a list.
+ *
+ * Every client that looks at the scene then turns its view to the ship (the system's socket, `op: "centreView"`).
+ * One Ctrl+Z takes the whole of it back, whatever layer the GM has open: while the shift is still the last thing in the history of every
+ * layer it wrote to (`stillLast`), the key is taken before Foundry's own undo, those steps are dropped from the histories and everything
+ * is shifted back the same way, as no move. Once anything else was done on one of those layers the key is Foundry's again.
  */
 import { addTool } from "./toolbar.mjs";
 
@@ -93,6 +98,12 @@ export function shiftTurns(combatants, dx, dy) {
   return (combatants ?? []).filter(c => Number.isFinite(c.flags?.[ID]?.turnFrom?.x) && Number.isFinite(c.flags[ID].turnFrom.y)).map(c => ({ _id: c._id, [`flags.${ID}.turnFrom`]: at(c.flags[ID].turnFrom, dx, dy) }));
 }
 
+/**
+ * Whether a shift is still the last thing that was done: the newest step in the history of every layer it wrote to is the one it left there.
+ * @param {[object, object][]} steps   for each layer: the step the shift left, the newest step there now
+ */
+export const stillLast = steps => (steps.length > 0) && steps.every(([left, now]) => !!left && (left === now));
+
 /** The order the kinds are written in. Tokens come before regions: what Foundry then works out about who stands in which region is its last word. */
 export const ORDER = ["Wall", "AmbientLight", "AmbientSound", "Note", "Drawing", "Tile", "Token", "Region"];
 
@@ -103,6 +114,55 @@ export const ORDER = ["Wall", "AmbientLight", "AmbientSound", "Note", "Drawing",
 const C = (key, data) => data ? game.i18n.format(`SAGA.Jump.centre.${key}`, data) : game.i18n.localize(`SAGA.Jump.centre.${key}`);
 const isShip = t => (t.actor?.type === "vehicle") && !t.flags?.[ID]?.thing;
 
+/** The last shift this GM made, while it can be taken back: { scene, dx, dy, steps: [[layer, the step it left in that layer's history]] }. */
+let last = null;
+const stepsNow = () => (last?.steps ?? []).map(([layer, step]) => [step, layer.history.at(-1)]);
+
+/**
+ * Write a shift. `back`: it takes an earlier one back, and leaves nothing in the histories.
+ * @returns {Promise<[object, object][]>} for each layer written to, the step that is now the newest in its history
+ */
+async function write(scene, dx, dy, { back = false } = {}) {
+  const g = scene.grid.size, { updates, flags } = shiftScene(scene.toObject(), dx, dy, g), steps = [];
+  const options = { animate: false, sagaPushed: true, sagaShift: true, ...(back ? { isUndo: true, sagaWhole: true } : {}) };
+  // (First what the scene keeps itself: whoever sits at a console is then still beside it when their token is looked at.)
+  if ( flags ) await scene.update(flags, options);
+  for ( const kind of ORDER ) {
+    const list = updates[kind];
+    if ( !list ) continue;
+    // A token is set down in its new place: no path, no walls in its way, no cost, no ruler.
+    const how = (kind === "Token") ? { movement: Object.fromEntries(list.map(u => [u._id, { waypoints: [{ x: u.x, y: u.y, action: "displace" }], method: back ? "undo" : "api", autoRotate: false, showRuler: false, constrainOptions: { ignoreWalls: true, ignoreCost: true } }])) } : {};
+    await scene.updateEmbeddedDocuments(kind, list, { ...options, ...how });
+    const layer = (!back && (canvas.scene === scene)) ? canvas.getLayerByEmbeddedName(kind) : null, step = layer?.history.at(-1);
+    if ( !step || (step.type !== "update") || !step.data.every(d => list.some(u => u._id === d._id)) ) continue;
+    // Undone with Foundry's own undo, the tokens are set back the same way: that is no move either.
+    if ( kind === "Token" ) Object.assign(step.options, { sagaPushed: true, sagaShift: true });
+    steps.push([layer, step]);
+  }
+  // Whoever is in a fight here began their turn somewhere: that place has shifted too.
+  for ( const combat of game.combats ) {
+    const turns = shiftTurns(combat.combatants.filter(c => (c.sceneId ?? combat.scene?.id) === scene.id).map(c => c.toObject()), dx, dy);
+    if ( turns.length ) await combat.updateEmbeddedDocuments("Combatant", turns, options);
+  }
+  return steps;
+}
+
+/** Ctrl+Z: the last shift is taken back whole, if it is still the last thing done. False: the key is not ours. */
+export function undoShift() {
+  if ( !game.user.isGM || !last || !canvas?.ready || (canvas.scene?.id !== last.scene) ) return false;
+  if ( !stillLast(stepsNow()) ) { last = null; return false; }
+  const { dx, dy, steps } = last, scene = canvas.scene;
+  last = null;
+  for ( const [layer] of steps ) layer.history.pop();
+  write(scene, -dx, -dy, { back: true }).then(() => ui.notifications.info(C("undone")));
+  return true;
+}
+
+/** A client is told where the ship now is: it turns its view there, if it looks at that scene. */
+function lookAt({ scene, x, y } = {}) {
+  if ( canvas?.ready && (canvas.scene?.id === scene) && Number.isFinite(x) && Number.isFinite(y) ) canvas.animatePan({ x, y, duration: 600 });
+}
+
 /** Shift everything on a scene so that this token sits in the middle. GM only. */
 export async function centreOn(token) {
   const scene = token?.parent;
@@ -111,25 +171,13 @@ export async function centreOn(token) {
   const g = scene.grid.size, r = scene.dimensions.sceneRect, rect = { x: r.x, y: r.y, width: r.width, height: r.height };
   const src = token._source, { dx, dy } = shiftFor({ x: src.x, y: src.y, width: src.width, height: src.height }, g, rect);
   if ( !dx && !dy ) { ui.notifications.info(C("already", { name: token.name })); return false; }
-  const data = scene.toObject(), { updates, flags } = shiftScene(data, dx, dy, g);
-  const options = { animate: false, sagaPushed: true, sagaShift: true };
-  // (First what the scene keeps itself: whoever sits at a console is then still beside it when their token is looked at.)
-  if ( flags ) await scene.update(flags, options);
-  for ( const kind of ORDER ) {
-    const list = updates[kind];
-    if ( !list ) continue;
-    // A token is set down in its new place: no path, no walls in its way, no cost, no ruler.
-    const how = (kind === "Token") ? { movement: Object.fromEntries(list.map(u => [u._id, { waypoints: [{ x: u.x, y: u.y, action: "displace" }], method: "api", autoRotate: false, showRuler: false, constrainOptions: { ignoreWalls: true, ignoreCost: true } }])) } : {};
-    await scene.updateEmbeddedDocuments(kind, list, { ...options, ...how });
-    // Undone with Foundry's own undo, the tokens are set back the same way: that is no move either.
-    const step = (kind === "Token") && (canvas.scene === scene) ? canvas.tokens.history.at(-1) : null;
-    if ( step && (step.type === "update") && step.data.every(d => list.some(u => u._id === d._id)) ) Object.assign(step.options, { sagaPushed: true, sagaShift: true });
-  }
-  // Whoever is in a fight here began their turn somewhere: that place has shifted too.
-  for ( const combat of game.combats ) {
-    const turns = shiftTurns(combat.combatants.filter(c => (c.sceneId ?? combat.scene?.id) === scene.id).map(c => c.toObject()), dx, dy);
-    if ( turns.length ) await combat.updateEmbeddedDocuments("Combatant", turns, options);
-  }
+  const data = scene.toObject(), view = { scene: scene.id, x: src.x + dx + (src.width * g / 2), y: src.y + dy + (src.height * g / 2) };
+  last = null;
+  const steps = await write(scene, dx, dy);
+  if ( steps.length ) last = { scene: scene.id, dx, dy, steps };
+  // Everybody who looks at this scene turns to the ship.
+  game.socket.emit(`system.${ID}`, { op: "centreView", data: view });
+  lookAt(view);
   const off = strays(data.tokens.filter(t => !t.flags?.[ID]?.thing), dx, dy, g, rect);
   ui.notifications[off ? "warn" : "info"](C(off ? "doneStrays" : "done", { name: token.name, n: off }));
   return true;
@@ -153,12 +201,15 @@ export async function openCentre() {
 export function registerCentre() {
   // A shift that is undone: where a turn began goes back with its token.
   Hooks.on("moveToken", (token, movement, options, user) => {
-    if ( ((user?.id ?? user) !== game.user.id) || !options?.isUndo || !options.sagaShift ) return;
+    if ( ((user?.id ?? user) !== game.user.id) || !options?.isUndo || !options.sagaShift || options.sagaWhole ) return;
     const dx = movement.destination.x - movement.origin.x, dy = movement.destination.y - movement.origin.y;
     for ( const combat of game.combats ) {
       const turns = shiftTurns(combat.combatants.filter(c => (c.tokenId === token.id) && ((c.sceneId ?? combat.scene?.id) === token.parent.id)).map(c => c.toObject()), dx, dy);
       if ( turns.length ) combat.updateEmbeddedDocuments("Combatant", turns);
     }
   });
+  // Ctrl+Z, before Foundry's own: only while a shift is the last thing done.
+  game.keybindings.register(ID, "undoCentre", { name: "SAGA.Jump.centre.undoKey", uneditable: [{ key: "KeyZ", modifiers: ["Control"] }], restricted: true, precedence: CONST.KEYBINDING_PRECEDENCE.PRIORITY, onDown: () => undoShift() });
+  Hooks.once("ready", () => game.socket.on(`system.${ID}`, ({ op, data } = {}) => { if ( op === "centreView" ) lookAt(data); }));
   addTool("sagaCentre", { title: "SAGA.Jump.centre.title", icon: "fa-solid fa-arrows-to-dot", open: () => openCentre(), gm: true });
 }

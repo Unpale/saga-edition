@@ -32,7 +32,11 @@
         "statuses": [
           "concealed"
         ],
-        "needsState": "prone"
+        "needsState": "prone",
+        "endsWhen": [
+          "moves",
+          "stands"
+        ]
       }
     ],
     "grantedSkills": [],

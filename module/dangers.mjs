@@ -236,6 +236,8 @@ function within(region, p, token) {
   return false;
 }
 const middle = token => { const s = spaceOf(token); return { x: s.x + s.w / 2, y: s.y + s.h / 2 }; };
+/** The hazards of the zones a token is in that are switched on, by name. */
+export const hazardNamesAt = token => zonesOf(token?.parent).filter(r => zoneData(r).on && (zoneData(r).does === "hazard") && within(r, middle(token), token)).flatMap(r => zoneData(r).hazards ?? []);
 const inside = (scene, region) => scene.tokens.filter(t => t.actor && within(region, middle(t), t));
 
 /** The hazards of a trap room, at the station's level. */

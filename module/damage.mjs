@@ -170,7 +170,8 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
       content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Damage.delayed", { name: actor.name, amount, effect: delay.name }))}</p>` });
   }
   // How the creature stood before this: what undoing the damage puts back.
-  const before = { actor: actor.uuid, hp: s.hp.value, temp: s.hp.temp ?? 0, condition: s.condition, downAt: s.downAt ?? null, wakeTries: s.wakeTries ?? 0, downBy: s.downBy ?? "",
+  // (Its defenses too: a check made in answer to this damage is set against what they were.)
+  const before = { actor: actor.uuid, defenses: Object.fromEntries(["reflex", "fortitude", "will"].map(k => [k, s.defenses?.[k]?.total ?? null])), hp: s.hp.value, temp: s.hp.temp ?? 0, condition: s.condition, downAt: s.downAt ?? null, wakeTries: s.wakeTries ?? 0, downBy: s.downBy ?? "",
     ...(isUnit(actor) ? { unit: { lost: s.unit.lost, disbanded: s.unit.disbanded, persistent: s.conditionPersistent } } : {}),
     statuses: ["prone", "unconscious", "dead"].filter(id => actor.statuses.has(id)), shield: s.shield ? { item: s.shield.item ?? null, rating: s.shield.own ?? s.shield.rating, effects: (s.shield.effects ?? []).map(id => [id, actor.effects.get(id)?.flags?.["saga-edition"]?.shieldNow ?? 0]) } : null };
   // The threshold the hit is measured against: what it was before the hit changed anything.

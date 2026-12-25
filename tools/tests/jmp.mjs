@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 globalThis.foundry ??= { utils: {}, applications: { api: {} } }; globalThis.Hooks ??= { on() {}, once() {} };
 const src = file => readFileSync(new URL(`../../module/${file}`, import.meta.url), "utf8");
 // (The backdrops' own module is another's work and need not be here: these two are read without it.)
-const load = async (file, drop) => import(`data:text/javascript;base64,${Buffer.from(src(file).replace(drop, "").replace(/import \{ addTool \} from "\.\/toolbar\.mjs";/, "const addTool = () => {};")).toString("base64")}`);
-const { shiftFor, shiftShape, shiftScene, shiftTurns, strays, ORDER } = await import("../../module/centre.mjs");
+const load = async (file, drop) => import(`data:text/javascript;base64,${Buffer.from(src(file).replace(drop, "").replace(/import \{ addTool \} from "\.\/toolbar\.mjs";/, "const addTool = () => {};").replace('import { hear } from "./sounds.mjs";', "const hear = () => {};").replace('import { GAIN } from "./backdrop-parts.mjs";', 'const GAIN = "";')).toString("base64")}`);
+const { shiftFor, shiftShape, shiftScene, shiftTurns, stillLast, strays, ORDER } = await import("../../module/centre.mjs");
 const { TIMES, CALM, moment, drawnOut, scatter, looksOf } = await load("jump.mjs", 'import * as backdrops from "./backdrop.mjs";');
 const { seeded, tube, weave, shade, streak, DEEP, THREADS } = await load("backdrop-hyperspace.mjs", 'import { registerBackdrop } from "./backdrop.mjs";');
 let pass = 0, fails = 0;
@@ -38,6 +38,9 @@ const back = shiftScene({ tokens: out.updates.Token.map(t => ({ ...t, width: 1, 
 eq("shifted back, everything is where it was", [back.updates.Token.map(t => [t.x, t.y]), back.updates.Wall[0].c], [[[0, 0], [500, 500]], [0, 0, 100, 0]]);
 eq("tokens left wholly off the map are counted", [strays(scene.tokens, 0, 0, g, rect), strays(scene.tokens, 300, 200, g, rect), strays(scene.tokens, 5000, 0, g, rect)], [1, 0, 2]);
 eq("where a turn began shifts with the map; an entry without one is left alone", shiftTurns([{ _id: "a", flags: { "saga-edition": { turnFrom: { x: 2600, y: 1700 }, moved: true } } }, { _id: "b", flags: {} }, { _id: "c" }], -1300, -900), [{ _id: "a", "flags.saga-edition.turnFrom": { x: 1300, y: 800 } }]);
+{ const a = { type: "update" }, b = { type: "update" }, other = { type: "create" };
+  eq("one Ctrl+Z takes a shift back only while it is the last thing done on every layer it wrote to", [stillLast([[a, a], [b, b]]), stillLast([[a, a], [b, other]]), stillLast([[a, undefined]]), stillLast([]), stillLast([[undefined, undefined]])], [true, false, false, false, false]); }
+eq("the jump has a sound of its own to choose, and falls back on the one for a ship's jump", [/hyperspace: \{\}, jump: \{/.test(readFileSync(new URL("../../module/config.mjs", import.meta.url), "utf8")), /hear\(\["jump", "hyperspace"\]\)/.test(src("jump.mjs")), typeof JSON.parse(readFileSync(new URL("../../lang/en.json", import.meta.url), "utf8")).SAGA.Sound.moment.jump], [true, true, "string"]);
 
 /* The jump */
 const ages = Array.from({ length: 3600 }, (_, i) => i - 100), at = ages.map(a => moment(a));
@@ -70,6 +73,7 @@ eq("colours run from the first stop to the last", [shade(DEEP, -1), shade(DEEP, 
 eq("never plain white but at its very brightest", DEEP.slice(0, -1).every(([, r, , b]) => b > r + 20), true);
 const s = { angle: 0, every: 2, from: 0, long: 0.2 }, path = Array.from({ length: 200 }, (_, i) => streak(s, i * 0.01, 30, 1000));
 eq("a streak flies outward, quickening and growing, and comes again", [path.every((p, i) => !i || ((p.r > path[i - 1].r) && (p.length > path[i - 1].length) && ((p.r - path[i - 1].r) >= (path[Math.max(1, i - 1)].r - path[Math.max(0, i - 2)].r)))), Math.round(path[0].r), Math.round(streak(s, 2, 30, 1000).r), path.every(p => (p.alpha >= 0) && (p.alpha <= 1)), path[0].alpha], [true, 30, 30, true, 0]);
+eq("the tunnel takes the scene's brightness itself, over the whole picture", [/gain: true, make/.test(src("backdrop-hyperspace.mjs")), /gained\(c\.rgb, uGainAll\) \* cool/.test(src("backdrop-hyperspace.mjs"))], [true, true]);
 
 /* Wired in */
 const lang = JSON.parse(readFileSync(new URL("../../lang/en.json", import.meta.url), "utf8")).SAGA.Jump, used = [...src("jump.mjs").matchAll(/\bJ\("([\w.]+)"/g)].map(m => m[1]), usedC = [...src("centre.mjs").matchAll(/\bC\((?:off \? )?"([\w.]+)"(?: : "([\w.]+)")?/g)].flatMap(m => [m[1], m[2]].filter(Boolean));

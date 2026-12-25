@@ -5,8 +5,8 @@
  *     { id, token: uuid, actor: uuid (only of one whose token is linked to it), name, img, met: where they were met, hidden, last: { attitude, toward } }
  *     name, img and last are what was known when their token or actor was deleted; while it is there, they are read from it.
  *
- * How somebody feels about the party is the attitude of module/attitude.mjs, read as the page is drawn. This page is the one place where
- * players see it. The window is contacts-window.mjs.
+ * How somebody feels about the party is the attitude of module/attitude.mjs, read as the page is drawn, and shown to the GM alone.
+ * The window is contacts-window.mjs.
  */
 import { attitudeOf } from "./attitude.mjs";
 import { captionOf } from "./caption.mjs";
@@ -26,6 +26,10 @@ export const withoutContact = (list, id) => list.filter(c => c.id !== id);
 export const changedContact = (list, id, change) => list.map(c => (c.id === id) ? { ...c, ...change } : c);
 /** What a user sees of it: the GM everybody, players those not kept from them. */
 export const shownContacts = (list, gm) => gm ? list : list.filter(c => !c.hidden);
+
+const plainly = text => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+/** Whether somebody is found by what is searched for: every word of it is in their name or in where they were met. */
+export const foundBy = ({ name, met }, query) => { const text = plainly(`${name ?? ""} ${met ?? ""}`); return plainly(query).split(/\s+/).every(word => text.includes(word)); };
 
 /**
  * How somebody feels about the party: [{ attitude, names }], what they feel toward everyone first (names null), then whoever they feel

@@ -977,7 +977,7 @@
         "effects": [
           {
             "label": "",
-            "applies": "allies",
+            "applies": "target",
             "duration": "encounter",
             "steps": 0,
             "tempHp": "",
@@ -996,7 +996,11 @@
                 "type": "equipment"
               }
             ],
-            "action": ""
+            "action": "",
+            "within": 1,
+            "targetNeeds": [
+              "living"
+            ]
           }
         ],
         "grantedSkills": [],

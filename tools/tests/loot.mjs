@@ -47,7 +47,7 @@ eq("in a pack", (d => [d.system.carry, d.system.container])(L.takenData(was, { i
 eq("no field is made up", Object.keys(L.takenData({ system: { cost: 1 } }, { id: "u" }).system), ["cost"]);
 
 const pile = (licence, more = {}) => ({ type: "weapon", name: "Frag Grenade", system: { stackable: true, carry: "carried", container: "", licence, ...more }, flags: {} });
-eq("onto a pile", [L.joins(pile("none"), pile("none")), L.joins(pile("held"), pile("none")), L.joins(pile(""), pile("held")), L.joins(pile("", { carry: "dropped" }), pile("")), L.joins(pile("", { container: "p" }), pile(""))], [true, false, true, false, false]);
+eq("onto a pile", [L.joins(pile("none"), pile("none")), L.joins(pile("held"), pile("none")), L.joins(pile(""), pile("held")), L.joins(pile("", { carry: "dropped" }), pile("")), L.joins(pile("", { container: "p" }), pile(""))], [true, false, false, false, false]);
 eq("a stack stays licensed", [S.stacksWith(pile("held"), pile("none")), S.stacksWith(pile("none"), pile("none"))], [false, true]);
 
 // What a fight leaves on those who were not in its order.
@@ -58,6 +58,23 @@ eq("left behind", L.leftBehind(fx, "c"), ["1", "2"]);
 const spent = (system, def = {}) => E.itemSpent({ system: { limit: "encounter", used: true, ...system } }, def);
 eq("used up", [spent({}), spent({ used: false }), spent({ limit: "" })], [true, false, false]);
 eq("paid for already, or apart", [spent({}, { needsEffect: "Rage" }), spent({}, { setsItemUses: true }), spent({ shieldRating: 10 }), spent({ modifiers: [{ per: "item" }] }, { uses: "1" }), spent({ modifiers: [] }, { uses: "1" })], [false, false, false, false, true]);
+
+// A licence is a person's.
+const C = await load("licence.mjs"), Shop = await load("shop.mjs"), { SAGA } = await load("config.mjs");
+const at = (licence, holder, o) => { const r = C.licenceAt({ licence, holder }, o); return [r.licence, r.holder]; };
+eq("handed over", [at("held", "", { to: "B", from: "A" }), at("", "", { to: "B", from: "A" }), at("none", "", { to: "B", from: "A" })], [["none", ""], ["none", ""], ["none", ""]]);
+eq("put away", [at("held", "", { from: "A" }), at("held", "A", { stored: true }), at("", "", {})], [["held", "A"], ["held", "A"], ["", ""]]);
+eq("taken out again", [at("held", "A", { to: "A", stored: true }), at("held", "A", { to: "B", stored: true }), at("", "A", { to: "B", stored: true }), at("none", "A", { to: "A", stored: true })], [["held", ""], ["none", ""], ["none", ""], ["none", ""]]);
+eq("nobody known", [at("held", "", { to: "A", stored: true }), at("", "", { to: "A", stored: true }), at("held", "", { to: "A" })], [["none", ""], ["", ""], ["held", ""]]);
+eq("alike", [L.sameLicence({ system: { licence: "held" }, flags: { "saga-edition": { holder: "A" } } }, { system: { licence: "held" }, flags: { "saga-edition": { holder: "B" } } }), L.sameLicence({ system: { licence: "none" }, flags: { "saga-edition": { holder: "A" } } }, { system: { licence: "none" } }), L.sameLicence({ system: {} }, { system: { licence: "" } })], [false, true, true]);
+// Getting one: the table, and what a check comes to.
+const priced = (type, av, cost, more = {}) => ({ type, name: "x", system: { availability: new Set(av), cost, licence: "none", ...more } });
+eq("what it takes", ["licensed", "restricted", "military", "illegal"].map(r => { const w = C.needFor(priced("weapon", [r], 1000)); return [w.fee, w.dc, w.days]; }), [[50, 10, 1], [100, 15, 2], [200, 20, 5], [500, 25, 10]]);
+eq("for each of a stack, and for none", [C.needFor(priced("weapon", ["military", "rare"], 200, { stackable: true, quantity: 4 })).fee, C.needFor(priced("weapon", ["rare"], 200))], [160, null]);
+eq("judged", [C.judged(20, 20, "bribe"), C.judged(16, 20, "bribe"), C.judged(15, 20, "identity"), C.judged(2, 20, "apply")], [{ ok: true, alarm: false }, { ok: false, alarm: false }, { ok: false, alarm: true }, { ok: false, alarm: false }]);
+eq("black market", ["licensed", "restricted", "military", "illegal", ""].map(licence => Shop.priceFor({ list: 100, licence, law: "black" })).map(p => [p.price, p.fee]), [[200, 0], [300, 0], [400, 0], [500, 0], [100, 0]]);
+const buys = async licence => (await Shop.goodsOf([{ n: 1, licence, product: { name: "x", price: 1, av: ["military"] } }])).items[0].system.licence;
+eq("bought", [await buys("held"), await buys("none"), await buys("")], ["held", "none", ""]);
 
 console.log(bad ? `${bad} of ${n} FAILED` : `all ${n} pass`);
 process.exitCode = bad ? 1 : 0;

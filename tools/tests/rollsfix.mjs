@@ -42,5 +42,23 @@ const weapon = (name, system) => ({ id: name, name, flags: {}, system: { tags: [
   const club = weaponNumbers(actorWith(feats, { proficient: ["simple weapons"], rules: ["exoticAlike"] }), weapon("Club", { group: "Simple Weapons" }), {});
   eq("a weapon that is not exotic gains nothing", club.attack, 10);
 }
+// What a creature makes of its cover: cover.more 5 takes cover for improved and stops there; cover.max is a step up, as far as total.
+{
+  const { coverMade } = await import(pathToFileURL(path.join(sys, "module/rolls.mjs")));
+  const them = totals => ({ system: { modifiers: { totals } } }), lv = (level, totals) => { const c = coverMade({ level }, them(totals)); return `${c.level}${c.more ? `+${c.more}` : ""}`; };
+  eq("nothing of its own", lv("cover", {}), "cover");
+  eq("more: cover to improved", lv("cover", { "cover.more": 5 }), "improved");
+  eq("more: improved stays", lv("improved", { "cover.more": 5 }), "improved");
+  eq("more: a small amount is added", lv("cover", { "cover.more": 2 }), "cover+2");
+  eq("max: cover to improved", lv("cover", { "cover.max": 1 }), "improved");
+  eq("max: improved to total", lv("improved", { "cover.max": 1 }), "total");
+  eq("max: no cover, none made", lv("none", { "cover.max": 1 }), "none");
+}
+// A reroll of the whole damage is no part of a weapon's numbers or notes.
+{
+  const a = actorWith([{ name: "Again", system: { modifiers: [line("damage.melee", 0, "", { kind: "reroll", keep: "better", condition: "Again" })] } }], { proficient: ["simple weapons"] });
+  const w = weaponNumbers(a, weapon("Club", { group: "Simple Weapons" }), {});
+  eq("reroll line: no note", w.damageNotes.length, 0);
+}
 console.log(`${pass} pass ${fail} fail`);
 process.exit(fail ? 1 : 0);

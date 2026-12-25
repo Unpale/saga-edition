@@ -29,8 +29,8 @@
         "text": "Hunkered down: your cover is one step better (cover to improved, improved to total).",
         "modifiers": [
           {
-            "target": "cover.more",
-            "value": 5
+            "target": "cover.max",
+            "value": 1
           }
         ],
         "action": ""

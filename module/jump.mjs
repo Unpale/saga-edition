@@ -14,6 +14,7 @@
  */
 import { addTool } from "./toolbar.mjs";
 import * as backdrops from "./backdrop.mjs";
+import { hear } from "./sounds.mjs";
 
 const ID = "saga-edition";
 
@@ -25,6 +26,8 @@ const ID = "saga-edition";
 export const TIMES = { gather: 350, stretch: 1650, blind: 1950, hidden: 2400, clear: 2800, settle: 3150, end: 3400 };
 /** How long after the GM's click it begins: time for the word to reach everyone. */
 export const LEAD = 400;
+/** Whoever hears of a jump later than this after it began sees what is left of it without its sound. */
+export const LATE = 600;
 /** For people who ask for less movement and no flashes: the map dims, and is shown again. */
 export const CALM = { down: 700, hidden: 2400, end: 3200 };
 
@@ -150,6 +153,9 @@ function shown({ scene, at } = {}) {
   running?.stop();
   const screen = canvas.app.renderer.screen, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   running = play(canvas.overlay, () => ({ width: screen.width, height: screen.height }), () => game.time.serverTime - at, { calm, ticker: canvas.app.ticker });
+  // Its sound, if the GM chose one (Sound Effects: its own, else the one for a ship's jump), as it begins; whoever comes in late hears none.
+  const until = at - game.time.serverTime;
+  if ( until > -LATE ) setTimeout(() => hear(["jump", "hyperspace"]), Math.max(0, until));
 }
 
 /** The scene gets the look it has after the jump; how the look it had was set up is kept for a jump back. */

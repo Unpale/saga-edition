@@ -26,7 +26,12 @@
         "flatFooted": true,
         "uses": "max(1, floor(@classLevel / 2))",
         "usesPer": "encounter",
-        "text": "Denied its Dexterity bonus to Reflex Defense against {source}."
+        "text": "Denied its Dexterity bonus to Reflex Defense against {source}.",
+        "within": 1,
+        "targetNeeds": [
+          "darkSide",
+          "enemy"
+        ]
       }
     ],
     "grantedSkills": [],

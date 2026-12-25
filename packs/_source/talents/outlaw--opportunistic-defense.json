@@ -40,7 +40,8 @@
         ],
         "action": "reaction",
         "trigger": "hurt",
-        "asks": true
+        "asks": true,
+        "spendsUse": "Uncanny Instincts"
       }
     ],
     "grantedSkills": [],

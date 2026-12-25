@@ -15,6 +15,7 @@ eq("-5 for every 10 squares, at starship scale only", [0, 9, 10, 19, 20, 35].map
 eq("none on a character-scale map", S.rangePenalty(40, "character"), 0);
 eq("the range step is the rules table's", S.rangePenalty(10, "starship", { perSquares: 5, penalty: -5 }), -10);
 eq("DC by size", ["colossal", "gargantuan", "huge", "large", "colossalCruiser"].map(size => S.detectNeed({ size }).need), [-15, -10, -5, 0, -15]);
+eq("a Medium craft is found as a Large one", S.detectNeed({ size: "medium" }).need, 0);
 eq("every size of vehicle has a DC and a Stealth modifier", Object.keys(SAGA.vehicleSizes).filter(k => !(k in S.SENSOR_RULES.sizeDc) || !(k in S.SENSOR_RULES.stealth.size)), []);
 eq("hiding: its Stealth check, not its size", S.detectNeed({ size: "colossal", hiding: 22 }), { need: 22, opposed: true, parts: [{ key: "stealth", value: 22 }] });
 eq("a sensor mask adds 10 either way", [S.detectNeed({ size: "gargantuan", harder: 10 }).need, S.detectNeed({ size: "gargantuan", hiding: 18, harder: 10 }).need], [0, 28]);
@@ -97,6 +98,31 @@ eq("written with its sign", [D.deltaText(-35), D.deltaText(5)], ["\u221235", "+5
 eq("my own station; the GM has none marked", [D.isMine("Actor.a", ["Actor.a", "Actor.b"]), D.isMine("Actor.c", ["Actor.a"]), D.isMine("", ["Actor.a"]), D.isMine("Actor.a", ["Actor.a"], true)], [true, false, false, false]);
 const sheetWords = ["shields", "bonusHp", "setup", "yours", "on", "off", "profile", "make", "makeTip", "unknownMake", "unknownMakeTip", "hiding", "hidingTip", "hidingState", "stepsDown", "stepsUp"];
 eq("every word of the sheet's is in the language file", sheetWords.filter(k => typeof word(`Bridge.sheet.${k}`) !== "string"), []);
+
+/* ---- Round 2: obstacles, clogged sensors, Vehicle Sneak, a station's sensors, sight for the crew ---- */
+eq("obstacles: cover or concealment -5, total -10", [S.obstaclePenalty(), S.obstaclePenalty("cover"), S.obstaclePenalty("improved"), S.obstaclePenalty("none", "concealment"), S.obstaclePenalty("total"), S.obstaclePenalty("cover", "total")], [0, -5, -5, -5, -10, -10]);
+eq("a dust cloud shortens the step: the shortest counts, never longer than the usual", [S.rangeStep([]).perSquares, S.rangeStep([5]).perSquares, S.rangeStep([5, 1, 2]).perSquares, S.rangeStep([40]).perSquares, S.rangeStep([0]).perSquares], [10, 5, 1, 10, 10]);
+eq("25 squares in a minor, moderate and major cloud", [5, 2, 1].map(n => S.rangePenalty(25, "starship", S.rangeStep([n]))), [-25, -60, -125]);
+for ( const [g, n] of [["minor", 5], ["moderate", 2], ["major", 1]] ) eq(`the ${g} dust cloud says its step in a field`, json(`hazards/uncharted-dust-cloud-${g}.json`).system.modifiers.filter(m => m.target === "sensorStep").map(m => m.value), [n]);
+eq("two sizes smaller", [S.smallerSize("colossal", 2), S.smallerSize("gargantuan", 2), S.smallerSize("large", 2), S.smallerSize("colossalFrigate", 2)], ["huge", "large", "medium", "gargantuan"]);
+eq("Vehicle Sneak: a Colossal craft hides as a Huge one", S.stealthParts({ size: "colossal", dex: 0, sneak: true }), { bonus: -10, parts: [{ key: "sizeSneak", value: -10 }] });
+eq("the talent has its rule", [json("talents/hyperspace-explorer--vehicle-sneak.json").system.rules, SAGA.rules.includes?.("vehicleSneak") ?? ("vehicleSneak" in SAGA.rules)], [["vehicleSneak"], true]);
+eq("a station's sensors by its challenge level", [1, 4, 5, 8, 9, 12, 13, 16, 17, 20, 25, 0].map(S.precisionOf), [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 1]);
+const crowd = [{ droid: false, kind: "Human", hp: 30, max: 40, carried: ["Blaster Pistol"] }, { droid: false, kind: "Human", hp: 12, max: 12, carried: [] }, { droid: false, kind: "Rodian", hp: 20, max: 20, carried: [] }, { droid: true, kind: "Astromech", hp: 15, max: 15, carried: ["Tool Kit"] }];
+const keys = cl => S.stationReadout({ cl, beings: crowd, alarm: 2, faults: 1 }).rows.map(r => r.key);
+eq("low: alarms and faults only", [keys(3), S.stationReadout({ cl: 3, beings: crowd, alarm: 2, faults: 1 }).rows.map(r => r.value)], [["alarm", "faults"], [2, 1]]);
+eq("moderate: whether there is life, not how much", [keys(6), S.stationReadout({ cl: 6, beings: crowd }).rows.at(-1).value, S.stationReadout({ cl: 6, beings: [crowd[3]] }).rows.at(-1).value], [["alarm", "faults", "life"], true, false]);
+eq("medium: how many lifeforms, and whether droids", [keys(10), S.stationReadout({ cl: 10, beings: crowd }).rows.slice(-2).map(r => r.value)], [["alarm", "faults", "lifeforms", "droidsPresent"], [3, true]]);
+eq("heavy: species and droid models", S.stationReadout({ cl: 14, beings: crowd }).rows.slice(-2).map(r => r.value), [[{ name: "Human", n: 2 }, { name: "Rodian", n: 1 }], [{ name: "Astromech", n: 1 }]]);
+eq("exact: the health of each lifeform and what it carries, no droid", [keys(18).at(-1), S.stationReadout({ cl: 18, beings: crowd }).rows.at(-1).value.length, S.stationReadout({ cl: 18, beings: crowd }).rows.at(-1).value[0]], ["each", 3, { kind: "Human", hp: 30, max: 40, carried: ["Blaster Pistol"] }]);
+const station = draw({ kind: "station", ship: "Security Desk", name: "Deck 3", level: "heavy", rows: S.stationReadout({ cl: 14, beings: crowd, alarm: 0 }).rows }, false).html;
+eq("its card", [station.includes("Heavy Precision"), station.includes("Human ×2, Rodian"), station.includes("Astromech"), station.includes("Blaster Pistol")], [true, true, true, false]);
+eq("sight for a crew of players: given, taken back, and a GM's own left alone", [S.sightChange({ manned: true, enabled: false }), S.sightChange({ manned: true, enabled: true }), S.sightChange({ manned: false, enabled: true, given: true }), S.sightChange({ manned: false, enabled: true, given: false }), S.sightChange({ manned: false, enabled: false, given: true })], ["on", null, "off", null, null]);
+const X = await load("module/slicing.mjs"), desk = o => ({ able: Object.keys(X.COMMANDS), attitude: 3, doors: [], files: [], ...o });
+eq("reading the sensors takes a Friendly computer and no check", [X.weigh("/sensors", desk()).mode, X.weigh("/sensors", desk()).check, X.weigh("/sensors", desk({ attitude: 2 })).say], ["read", undefined, "no"]);
+eq("shutting them down: Helpful, and a Moderate check", [X.weigh("/sensors off", desk()).say, X.weigh("/sensors off", desk({ attitude: 4 })).dc, X.weigh("shut down the sensors", desk({ attitude: 4, able: ["sensors", "close"] })).mode], ["no", "moderate", "off"]);
+eq("masking and false readings: Friendly, an order", [X.weigh("/sensors mask", desk()).mode, X.weigh("/sensors false", desk()).changes, X.weigh("/sensors mask", desk()).check, X.weigh("/sensors mask", desk({ operator: true })).check], ["mask", true, undefined, "order"]);
+eq("off, they read nothing", [X.weigh("/sensors", desk({ sensorsOff: true })).say, X.weigh("/sensors on", desk({ attitude: 4, sensorsOff: true })).mode], ["none", "on"]);
 
 console.log(`${pass} pass ${fail} fail`);
 process.exit(fail ? 1 : 0);

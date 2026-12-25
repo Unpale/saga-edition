@@ -82,6 +82,26 @@ t(same(X.changedPicks(P, "0", { table: "", id: "" }), [{ table: "", id: "" }]) &
 t(/galaxy\.mjs"\)\)\.astrogate\(vehicle, crew, view, \{ skill \}\)/.test(read("module/vehicle.mjs")), "the ship's sheet plots a jump the chart's way");
 for ( const s of X.GALAXY.severities ) t(typeof JSON.parse(read("lang/en.json")).SAGA.Galaxy.severity[s] === "string", `words severity ${s}`);
 
+// What a bad course does to the ship it disables: the mishap table, by its rows' own fields.
+const MT = JSON.parse(read("packs/_source/tables/hyperspace-mishaps.json")), M = MT.results.map(r => ({ id: r._id, name: r.name, range: r.range, ...r.flags["saga-edition"].mishap }));
+t(MT.name === X.GALAXY.mishap.table && MT.formula === "1d20" && /^saga[0-9a-f]{12}$/.test(MT._id) && new Set(MT.results.map(r => r._id)).size === 5, "the mishap table is a table like the others");
+for ( let n = 1; n <= 20; n++ ) t(M.filter(r => (n >= r.range[0]) && (n <= r.range[1])).length === 1, `one mishap for ${n}`);
+t(same([1, 5, 6, 10, 11, 15, 16, 19, 20].map(n => X.entryAt(M, n).does + (X.entryAt(M, n).target ?? "") + (X.entryAt(M, n).amount ?? "")), ["modifierskill.useComputer-5", "modifierskill.useComputer-5", "modifierarmor-5", "modifierarmor-5", "damage10", "damage10", "hyperdrive", "hyperdrive", "twice"]), "what each row does, as the rule has it");
+t(same(await X.drawMishaps(M, dice([12])), [{ table: "mishap", id: X.entryAt(M, 12).id }]), "one mishap");
+t(same((await X.drawMishaps(M, dice([20, 3, 17]))).map(p => X.hazardOf({ mishap: M }, p).does), ["modifier", "hyperdrive"]), "a 20 brings two");
+t((await X.drawMishaps(M, () => 20)).length === 0 && (await X.drawMishaps([], () => 5)).length === 0, "nothing without end, nothing from no table");
+t(X.mishapHurt(150, 10) === 15 && X.mishapHurt(155, 10) === 16 && X.mishapHurt(0, 10) === 0, "a tenth of its hit points");
+t(X.driveInUse([{ id: "a", cls: 2 }, { id: "b", cls: 15 }, { id: "c", cls: 0 }]).id === "a" && X.driveInUse([{ id: "a", cls: 2, gone: true }, { id: "b", cls: 15 }]).id === "b" && X.driveInUse([{ id: "c", cls: 0 }]) === null, "the hyperdrive in use, then its backup");
+
+// A viewer's view of the chart.
+const z = X.zoomAbout({ k: 1, x: 0, y: 0 }, 2, { x: 100, y: -50 });
+t(same(z, { k: 2, x: -100, y: 50 }), "zoomed about a point, what was under it stays under it");
+const z2 = X.zoomAbout(z, 4, { x: 100, y: -50 });
+t(((100 - z2.x) / z2.k) === 100 && ((-50 - z2.y) / z2.k) === -50, "and again from a view that is moved");
+t(same(X.zoomAbout(z2, 0.5, { x: 30, y: 30 }), { k: 1, x: 0, y: 0 }) && X.zoomAbout(z, 99, { x: 0, y: 0 }).k === 8, "no smaller than the whole chart, no closer than eight times");
+t(same(X.panWithin({ k: 1, x: 40, y: 40 }, { w: 800, h: 500 }, { w: 800, h: 600 }), { k: 1, x: 0, y: 0 }), "the whole chart does not move");
+t(same(X.panWithin({ k: 2, x: 5000, y: -5000 }, { w: 800, h: 500 }, { w: 800, h: 600 }), { k: 2, x: 600, y: -350 }) && same(X.panWithin({ k: 2, x: 10, y: -20 }, { w: 800, h: 500 }, { w: 800, h: 600 }), { k: 2, x: 10, y: -20 }), "a view cannot be pushed off the chart");
+
 // Every word it asks for is there, and what it leans on in the rest of the system.
 const lang = JSON.parse(read("lang/en.json")).SAGA, word = (root, key) => key.split(".").reduce((o, k) => o?.[k], root);
 for ( const f of ["module/galaxy.mjs", "module/galaxy-window.mjs"] ) {

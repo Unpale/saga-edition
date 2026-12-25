@@ -1,0 +1,122 @@
+{
+  "_id": "saga7b1d5e0c9a41",
+  "name": "Hyperspace Mishaps",
+  "img": "icons/svg/hazard.svg",
+  "formula": "1d20",
+  "replacement": true,
+  "displayRoll": true,
+  "description": "<p>For a starship disabled by a badly plotted hyperspace course: what the course did to it.</p>",
+  "results": [
+    {
+      "_id": "saga7b1d5e0c9a42",
+      "type": "text",
+      "name": "Supernova",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Supernova: radiation overloads the ship's computers. Use Computer checks aboard take -5 until the ship has no persistent condition left.</p>",
+      "weight": 1,
+      "range": [
+        1,
+        5
+      ],
+      "drawn": false,
+      "flags": {
+        "saga-edition": {
+          "mishap": {
+            "does": "modifier",
+            "target": "skill.useComputer",
+            "amount": -5
+          }
+        }
+      }
+    },
+    {
+      "_id": "saga7b1d5e0c9a43",
+      "type": "text",
+      "name": "Black hole",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Black hole: its pull warps the hull. The ship's armor bonus is 5 lower until the ship has no persistent condition left.</p>",
+      "weight": 1,
+      "range": [
+        6,
+        10
+      ],
+      "drawn": false,
+      "flags": {
+        "saga-edition": {
+          "mishap": {
+            "does": "modifier",
+            "target": "armor",
+            "amount": -5
+          }
+        }
+      }
+    },
+    {
+      "_id": "saga7b1d5e0c9a44",
+      "type": "text",
+      "name": "Gas giant",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Gas giant: a near miss corrodes the hull plating. The ship takes further damage equal to 10% of its total hit points.</p>",
+      "weight": 1,
+      "range": [
+        11,
+        15
+      ],
+      "drawn": false,
+      "flags": {
+        "saga-edition": {
+          "mishap": {
+            "does": "damage",
+            "amount": 10
+          }
+        }
+      }
+    },
+    {
+      "_id": "saga7b1d5e0c9a45",
+      "type": "text",
+      "name": "Star cluster",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Star cluster: the strain burns out the hyperdrive. The ship's hyperdrive is destroyed.</p>",
+      "weight": 1,
+      "range": [
+        16,
+        19
+      ],
+      "drawn": false,
+      "flags": {
+        "saga-edition": {
+          "mishap": {
+            "does": "hyperdrive"
+          }
+        }
+      }
+    },
+    {
+      "_id": "saga7b1d5e0c9a46",
+      "type": "text",
+      "name": "Two mishaps",
+      "img": "icons/svg/hazard.svg",
+      "description": "<p>Two mishaps: roll twice more on this table.</p>",
+      "weight": 1,
+      "range": [
+        20,
+        20
+      ],
+      "drawn": false,
+      "flags": {
+        "saga-edition": {
+          "mishap": {
+            "does": "twice"
+          }
+        }
+      }
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

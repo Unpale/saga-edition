@@ -13,6 +13,7 @@ import { placeOf, besideMaster } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
 import { crewOf, masterOf } from "./leading.mjs";
 import { relay } from "./relay.mjs";
+import { tokenIn } from "./standing.mjs";
 
 const ID = "saga-edition";
 const H = (key, data) => data ? game.i18n.format(`SAGA.Hud.${key}`, data) : game.i18n.localize(`SAGA.Hud.${key}`);
@@ -88,7 +89,8 @@ function offerFrom(message, o, index, how) {
 /* -------------------------------------------- */
 
 /** A creature's token; for one aboard a vehicle, the vehicle's. */
-const tokenOf = actor => actor?.token ?? actor?.getActiveTokens?.(false, true)[0] ?? safe(actor?.flags?.[ID]?.vehicle)?.getActiveTokens?.(false, true)[0] ?? null;
+// (From the world's documents, whichever scene is in view: see standing.mjs.)
+const tokenOf = actor => tokenIn(actor) ?? tokenIn(safe(actor?.flags?.[ID]?.vehicle));
 const safe = uuid => { try { return uuid ? fromUuidSync(uuid) : null; } catch { return null; } };
 /** A creature's mount, when it rides a living one. */
 const steedOf = actor => safe(actor?.flags?.[ID]?.mount);
@@ -300,7 +302,8 @@ function forApprentice(message, them) {
 /** The scene something happened on: its speaker's, or that of whoever did it or had it done to them. Null: not known. */
 function sceneOf(message, at) {
   const f = message.flags?.[ID] ?? {}, by = safe(f.roll?.actor ?? f.moved?.actor ?? f.turnEnded?.actor ?? f.dealt?.opts?.from);
-  return game.scenes.get(message.speaker?.scene) ?? at?.token?.parent ?? by?.token?.parent ?? tokenOf(at)?.parent ?? tokenOf(by)?.parent ?? null;
+  // (A speaker with no token names the scene its maker had in view, which says nothing of where it happened.)
+  return (message.speaker?.token ? game.scenes.get(message.speaker.scene) : null) ?? tokenOf(at)?.parent ?? tokenOf(by)?.parent ?? null;
 }
 
 /**
@@ -310,7 +313,19 @@ function sceneOf(message, at) {
 export const recentAmong = (index, count, timestamp, since, fighting) => (index >= 0) && ((count - index <= 20) || (fighting && (timestamp > since) && (count - index <= 300)));
 const recent = message => { const all = game.messages.contents; return recentAmong(all.indexOf(message), all.length, message.timestamp, since, game.combats.some(c => c.started)); };
 
-function answersBy(message) {
+/**
+ * What was offered on cards of their own because of the damage a message tells of: for a note of damage, the offers set off by it;
+ * for an attack's card, those set off by the damage it dealt (Negate Energy, and whatever else waits on being hurt). Listed with the
+ * message's own answers, so that they are found where the attack is. [{ message, at, o }] with `o` as offerFrom takes it.
+ */
+function setOffBy(message) {
+  const f = message.flags?.[ID] ?? {}, late = game.messages.contents.slice(-80);
+  const notes = f.undo ? [message.id] : (f.roll?.verdict?.kind === "attack") ? late.filter(m => m.flags?.[ID]?.undo && !m.flags[ID].undone && (m.flags[ID].dealt?.opts?.message === message.id)).map(m => m.id) : [];
+  if ( !notes.length ) return [];
+  return late.flatMap(m => { const t = m.flags?.[ID]?.triggers; return (t?.note && notes.includes(t.note)) ? t.list.map((o, at) => o.done ? null : { message: m, at, o: { actor: t.actor, other: t.other, ...o } }).filter(Boolean) : []; });
+}
+
+function answersBy(message, { linked = false } = {}) {
   const r = message.flags?.[ID]?.roll, f = message.flags?.[ID] ?? {}, out = [];
   if ( !answerable(message) || !(message.moment || recent(message)) ) return out;
   const at = aimedRoll(r) ? struckBy(r) : f.undo ? fromUuidSync(f.undo.actor) : null;
@@ -319,11 +334,14 @@ function answersBy(message) {
   const near = game.combats.filter(c => c.started).flatMap(c => c.combatants.filter(x => !where || !x.token || (x.token.parent === where)).map(x => x.actor)).flatMap(a => (a?.type === "vehicle") ? [a, ...crewOf(a)] : [a]);
   const guard = forApprentice(message, at), seen = new Set([at, guard?.master, ...inAreaOf(r), ...(at?.type === "vehicle" ? crewOf(at) : []), ...near].filter(runs));
   const card = (r?.verdict?.kind === "attack") ? cardOffers(message, { spent: true, old: true }).filter(o => o.answer) : [];
+  const later = linked ? setOffBy(message) : [];
+  for ( const a of later.map(x => safe(x.o.actor)).filter(runs) ) seen.add(a);
   for ( const actor of seen ) {
     if ( (actor !== at) && (actor.statuses?.has("dead") || actor.system.helpless) && !happened(message, actor).kinds.includes("down") ) continue;
     const own = card.map((o, i) => (o.actor === actor.uuid) ? offerFrom(message, o, i, "card") : null).filter(Boolean);
     // (What the card offers of itself is not listed a second time for the item that names it.)
-    const all = [...((guard?.master === actor) ? [guard.offer] : []), ...own, ...itemAnswers(message, actor).filter(a => !own.some(o => o.short === a.short))].sort((a, b) => a.gone - b.gone);
+    const set = later.filter(x => x.o.actor === actor.uuid).map(x => offerFrom(x.message, x.o, x.at, "trigger")).filter(Boolean);
+    const all = [...((guard?.master === actor) ? [guard.offer] : []), ...own, ...set, ...itemAnswers(message, actor).filter(a => !own.some(o => o.short === a.short))].sort((a, b) => a.gone - b.gone);
     if ( all.length ) out.push({ actor, offers: all });
   }
   return out;
@@ -331,7 +349,7 @@ function answersBy(message) {
 
 /** All of them in one list. Where more than one of this user's could answer, each says whose it is. */
 export function answersOn(message) {
-  const by = answersBy(message);
+  const by = answersBy(message, { linked: true });
   return by.flatMap(x => (by.length > 1) ? x.offers.map(o => ({ ...o, label: `${x.actor.name}: ${o.label}` })) : x.offers);
 }
 
@@ -421,7 +439,7 @@ export function anyTime(actor) {
 const plain = html => String(html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
 
 async function takeAnyTime(id) {
-  const [, actorId, a, b] = id.split(":"), actor = game.actors.get(actorId) ?? [...canvas.tokens?.placeables ?? []].map(t => t.actor).find(x => x?.id === actorId);
+  const [, actorId, a, b] = id.split(":"), actor = game.actors.get(actorId) ?? game.combats.filter(c => c.started).flatMap(c => c.combatants.map(e => e.actor)).find(x => x?.id === actorId) ?? [...canvas.tokens?.placeables ?? []].map(t => t.actor).find(x => x?.id === actorId);
   if ( !actor ) return;
   if ( a === "u" ) { const { promptCheck } = await import("./rolls.mjs"), use = findUse(b, actor), skill = [...(use?.skills ?? [])].find(k => actor.system.skills?.[k]); return (use && skill) ? rollUse(actor, skill, use, { prompt: promptCheck }) : null; }
   const item = actor.items.get(a);

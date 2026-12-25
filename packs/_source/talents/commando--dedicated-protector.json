@@ -39,7 +39,12 @@
             "nearOnly": "giver"
           }
         ],
-        "action": "free"
+        "action": "free",
+        "within": 6,
+        "targetNeeds": [
+          "ally"
+        ],
+        "oncePerTarget": true
       }
     ],
     "grantedSkills": [],

@@ -1997,10 +1997,12 @@ Still by hand, because the rule leaves it so or gives no numbers: droids and veh
 - **Contacts** (`contacts.mjs`, `contacts-window.mjs`, `styles/contacts.css`). World setting `contacts` ({ list }), written by the GM's client. A contact holds the token's uuid, and the actor's when
   the token is linked: an unlinked token is a person of its own, with its own attitude. Name, portrait and attitude are read live (`contactView`); when the token, its scene or
   the actor is deleted, the active GM's client puts what was last known in `name`, `img` and `last`. `feelings` sums up `attitudeOf` toward everyone and toward each player's
-  character. Added by the button on a token's HUD (not for the players' own characters, nor for vehicles). Hook `saga.contactsChanged`.
-- **Mission briefing** (`briefing.mjs`, `briefing-window.mjs`, `styles/briefing.css`). World setting `briefing` ({ shown, img, marks }): its `onChange` is what reaches every client, and whoever joins later
+  character. Shown to the GM alone (`cardHTML`). Added by the button on a token's HUD (not for the players' own characters, nor for vehicles). The
+  search (`foundBy`) goes by name and place and only hides cards, so typing is not interrupted. Hook `saga.contactsChanged`.
+- **Mission briefing** (`briefing.mjs`, `briefing-window.mjs`, `styles/briefing.css`). World setting `briefing` ({ shown, img, marks, kept }): its `onChange` is what reaches every client, and whoever joins later
   finds it as it stands. `shown` is a new id each time it is put up, so a player who closed theirs is not shown it again by the next marker (`followed`). Places are 0 to 1 of the
-  picture. `drawTable` and `handleTable` need nothing of Foundry but its translations; the picture becomes light in one SVG filter (`LIGHT`). Another picture clears the markers.
+  picture. `drawTable` and `handleTable` need nothing of Foundry but its translations; the picture becomes light in one SVG filter (`LIGHT`). Each picture has its own markers: `turnTo` puts
+  the one in view away in `kept` (by path, the `KEEP` latest) and brings the other with its own.
 ## Looting and the end of a fight
 
 Files: `module/loot-rules.mjs` (all the rules, no Foundry), `module/loot.mjs` (window, relay, token, menu), `module/aftermath.mjs` (after a fight), `styles/loot.css`,
@@ -2019,8 +2021,17 @@ own the taker (or `mayUse` the vehicle: it goes to its main hold, without the cr
 
 **Licences**: weapons, armor and equipment have `system.licence`: `""` not recorded, `"held"`, `"none"`. Only what has a rating (`ratingOf`) needs one. A licence is
 for the one object it was bought for: whatever needs one arrives as `"none"` when looted, whoever takes it and whatever else they hold (`licenceTaken`). A vendor who asks licence
-fees hands over `"held"`. The sheets show "Unlicensed" (`unlicensed`), the item's sheet has the field.
-An unlicensed stack does not merge with another.
+fees hands over `"held"`, one on the black market `"none"`. The sheets show "Unlicensed" (`unlicensed`), the item's sheet has the field.
+Only what stands alike lies on one pile (`sameLicence`).
+
+**A licence is a person's** (`module/licence.mjs`): one `preCreateItem` hook judges every item made on an actor, before stacks.mjs looks at it (`registerStacks` registers it). `licenceAt` is the rule:
+with another person the item is `"none"`; in a hold or at the workstation it keeps its state and the flag `holder` (the uuid of who had it), so given back to them it is as it was. Whose it was is found by
+`_stats.createdTime`, type and name (`sourceOf`); code that knows it calls `settleLicence(data, to, from)` and passes `sagaLicence: true` (cargo.mjs). Code that deletes an item and makes it again
+later for someone must put `holder` on the data itself. New goods (compendium, shop, workshop) have no source and stay as they are.
+
+**Getting one**: the "Unlicensed" button on the row (`data-licence`) opens `licence-window.mjs`. `SAGA.shop.licences` holds the fee, DC and days for each rating, the vendors' table too. `applyFor` rolls through
+`promptCheck`, pays through the ledger, waits for rerolls (`settle`), sets `"held"` at once and tells the GM (relay `licenceNote`) with the clock's button for the days; nothing counts them down.
+Another skill for the application is a modifier with `useSkill` and `skillUse: "licence-<rating>"` (Friends in Low Places). `market.less` with `onlyFor` counts for those ratings alone.
 
 **What the end of a fight does** (`deleteCombat`), by file:
 
@@ -2115,9 +2126,23 @@ roll the plain check they always did.
   it stands (`totalOf`), and drawn again when that card changes: a reroll or a Force Point on the check changes what the scan found. The number to
   reach and its parts are shown to the GM alone; a search shows everyone the four boxes, filled as far as the result goes.
 - **Readings of the rules.** A better sensor package, jammers and what hides a craft count on Use Sensors, not on Search Starship (which the rule gives the
-  range penalty alone). Powered down is counted on the number to reach, not taken off the check, so the roller is not told. A Medium craft's DC is a
-  Medium target's (5). Not built: an obstacle's penalty, and a dust cloud's shorter range step (the GM changes `SAGA.vehicleRules.sensors` or reads the
-  card's total).
+  range penalty alone). Powered down is counted on the number to reach, not taken off the check, so the roller is not told. A Medium craft is found as a
+  Large one is (DC 0): the owner's ruling, the table ends at Large.
+- **Obstacles** between the two craft take off Use Sensors as cover and concealment take off noticing anything: -5, or -10 when total (`obstaclePenalty`;
+  `obstaclesBetween` reads `coverForTokens` and the map's concealing regions, never light). **Clogged sensors**: a modifier on `sensorStep` (the three
+  Uncharted Dust Clouds: 5, 2, 1) is the squares for each -5 in place of 10; `sensorSteps` reads it from the effects on the craft and on whoever works
+  the sensors, and from the hazards of the switched-on trap zones the craft's token is in (`hazardNamesAt` in dangers.mjs); the shortest counts (`rangeStep`).
+  **Vehicle Sneak** is the rule `vehicleSneak`: its pilot hides the craft as one two sizes smaller (`smallerSize`, `SENSOR_RULES.sneakSizes`).
+- **A station's sensors** are read at a security desk or the main computer with `/sensors` (module/slicing.mjs, consoles.mjs): Friendly, no check. What they
+  show goes by the station's challenge level (`SENSOR_RULES.station`, `stationReadout`): alarms and faults; from 5 whether there is life; from 9 how many
+  lifeforms and whether droids; from 13 species and droid models (a droid's model is its actor's name); from 17 each lifeform's health and what it carries.
+  `stationScan` reads the scene's tokens (not those the GM hides, not the dead); it is written on the console's screen and posted as a card
+  (`flags.saga-edition.scan.kind = "station"`). `/sensors off` takes a Helpful computer and a Moderate check and sets the station's `sensors: false`
+  (then nothing is read; the GM is told); `/sensors on` puts them back; `/sensors mask` and `/sensors false` are orders the GM is told of and judges.
+- **Sight for the crew** (`crewSight`, `sightChange`): while a player's character sits in a station, the craft's tokens have sight
+  (`flags.saga-edition.sightGiven` marks sight given this way) and the players, who are lent the craft, see through them; when the last leaves, it goes
+  off again. A token whose sight the GM set is left alone; a craft with no player aboard is never given sight. Done by the active GM's client when the
+  stations change and when a token of the craft is made. A character who moves from one craft straight to another gives back what the first lent.
 - The words of the two new station actions live under `SAGA.Bridge.elsewhere` and are copied to `SAGA.Vehicle.act` and `actTip` at `i18nInit`.
 
 **The sheet as the crew's display** (`module/sheets/vehicle-display.mjs`, `styles/crew-display.css`, the vehicle templates). What a crew reads off the sheet
@@ -2158,6 +2183,14 @@ wears the look of the sheets. A setting of each computer, "Foundry in the System
 - **Parts**, by STYLE.md: a window's buttons are bracket chips, its footer's submit button is the primary button, legends and dividers
   are headings, fields and tick boxes are the sheet's; the map's buttons are sunken keys, amber when on; a notice has its kind in a bar and
   a mark; the pause mark is two slow arcs (Foundry's own picture is left out, another picture set in its place is kept).
+- **Stripes and corners.** Tables in the system's own windows that `saga.css` never styled keep Foundry's alternating rows (the two
+  `--table-row-color-*` variables are put back for `.application.saga, .saga-dialog`); every window, the system's included, has 3 px corners.
+- **The join page.** The one thing Foundry takes from a system there is a picture: `"background"` in `system.json`. Foundry's server gives
+  it to every world of the system that has no background of its own (`World#_initialize`: `this.background = this.background || this.system?.background`),
+  draws it behind the join page (at half strength, over black), and the setup screen uses it as the cover of the system's tile and of such
+  worlds' tiles (`getCover`). The picture is `icons/join-background.svg`, a star chart drawn by `node tools/join-background.mjs` (fixed seed;
+  `--check` compares the file with what the script draws; the test does the same). A world's own background, and its join theme
+  ("minimal" hides Foundry's emblem and headings), are set in the world's configuration and are the GM's.
 - **Out of reach.** The join, setup and licence pages load neither the system's styles nor its code. Foundry 14 has no loading bar of its
   own any more (`#loading` is empty markup); loading shows as a progress notice, which is styled.
 - **To test.** `node tools/tests/theme.mjs "$PWD"`. In the game: Configure Settings, the system's tab, untick and tick
@@ -2193,9 +2226,15 @@ region is offered unticked.
 
 **A bad course.** Failed twice, the ship's step and damage are applied by whoever may change the ship (else by the GM's client, from the card's
 `galaxy.kind: "mishap"` flag; `mishapChanges`, `disabledBy`). Everyone sees only that the jump went wrong. If it disabled the ship, the GM's
-client rolls the space travel hazard tables of the Tables compendium (`drawHazards`: a d20 for how bad, a d20 on that table, two more on a 20) and
-whispers the result to the GMs alone (`hazardCard`): each hazard with "Change" (any entry of the three tables from the search window, or "Nothing
-happens"), "One more", and "Tell the Players", which posts what is left for everyone. Nothing of a hazard is applied by itself.
+client rolls the table "Hyperspace Mishaps" (`drawMishaps`: a d20, the row marked "twice" brings two more) and whispers the result to the GMs alone
+(`hazardCard("mishap", ship)`): each row with "Change" (another row from the search window, or "Nothing happens") and "Apply to the Ship", then
+"One more", "Tell the Players" (posts what is left for everyone) and "What Is Out There". Nothing is applied unless the GM presses it. What a row
+does is in its own fields (`flags.saga-edition.mishap` on the table's result: `does` "modifier" with `target` and `amount`, "damage" with a
+percentage, "hyperdrive", "twice"): a modifier becomes an effect on the ship flagged `untilMended`, taken off by itself when the ship's
+`conditionPersistent` is cleared; damage goes through `applyDamageTo`; the hyperdrive in use is flagged `out: { until: "destroyed" }` as upkeep.mjs
+does. The table is `packs/_source/tables/hyperspace-mishaps.json`; while the built compendium does not have it, the rows are read from that file.
+The space travel hazards are the GM's help for a ship limping through ordinary space: `hazardCard("space")` (a d20 for how bad, a d20 on that
+table, two more on a 20), from "What Is Out There" in GM Tools or on the mishap card, with the same Change / One more / Tell the Players.
 
 **Data.** World setting `galaxy`: `{ map: { img, w, h }, worlds: [{ id, name, x, y (0 to 1 on the picture), region, img, gravity, atmosphere,
 climate, hazard: { uuid, name } | null }], at, ship (a vehicle's uuid), course: { from, to, state: "plotted" | "jump", days, late, lost, started } | null,
@@ -2207,6 +2246,12 @@ Scene flags: `world` (a world's id), `gravityOwn` (a gravity of its own was chos
 that reads a scene's gravity needs no change, and `syncScenes` follows a world's record when it is edited. The hazard of a world's air (a hazard
 item chosen in the world's record) attacks whoever starts a turn in a scene on that world, through `hazardAttack`, as a trap room's hazard does,
 unless the scene is "Sealed off from the air outside". Atmosphere and climate as words are told on the card and do nothing else.
+
+**The view.** Each viewer has a view of their own (`view` on the window: `k` times the size that fits, moved by `x`, `y`; never kept in the world): the wheel or a
+pinch zooms about the pointer (`zoomAbout`), a drag on the chart moves it (`panWithin` keeps it on the chart), and three keys at the chart's foot go closer,
+farther and back to the whole chart. The picture is made larger, not scaled, so the marks, their names and the lines keep their size (`--k` on `.plate`).
+A click that does not move marks a world (in "Mark a World") or picks one; a drag that starts on a mark moves that world in cartography and the view
+otherwise.
 
 **To test.** `node tools/tests/galaxy.mjs "$PWD"`. In the game: open Star Chart as GM, choose a picture, mark two worlds (one with low gravity and
 Toxic Atmosphere as its air), choose the party's ship, mark "The Party Is Here" on the first, set course for the second, plot the jump, use the
@@ -2282,6 +2327,22 @@ The handles are faint rings in `canvas.controls`, the only things that take the 
 for a sun far outside moves without a jump. While dragging, the look is rebuilt locally a few times a second with the place as
 it stands (`draw(over)`); on release there is one `setBackdrop`. A look with the same seed keeps its clock through a redraw.
 The sums are `handlesOf`, `movedValue`, `moveHandle`, `shownAt`, `hasHandles`, tested in `bkd.mjs`.
+
+**Brighter than made.** `brightness` now runs from 10 to 200. A look that says `gain: true` in its definition is handed `gain`
+(1 = as made) among what `make` gets and builds itself that bright, so it costs nothing while it runs; every look of the system
+does, through one place: `Stage.layer` works `gained()` into each shader's output (`withGain`, `GAIN`, `gainOf` in
+`backdrop-parts.mjs`; a texture shown as a plain sprite takes it in `bake(..., { gain: true })`). Above 1 the faint parts gain
+most and nothing passes white, so bright is not washed out. A look without `gain: true` can only be dimmed, by the black veil
+(`brightnessFor`). The preview and the still picture are built the same way, so they follow.
+
+**Global light.** A space scene is lit everywhere: when an update gives a scene its first backdrop (none to any look) and its
+global illumination is off, `preUpdateScene` switches it on in that same update and tells the GM once (`changedKind`, `lightsOn`).
+It is never switched off, and nothing happens when the GM turns it off afterwards.
+
+**Sandstorm and falling ash** (`module/weather.mjs`, registered from `registerBackdrops`). Two entries added to Foundry's own
+`CONFIG.weatherEffects` (`sagaSandstorm`, `sagaAsh`), so they are picked in the scene's configuration where rain and snow are.
+Each is one shader on Foundry's `AbstractWeatherShader`, drawn by its `WeatherShaderEffect` with the screen blend like Foundry's
+own, so roofs and weather-free regions cut them out the same way. `weatherEntries` is the list itself, checked in `bkd.mjs`.
 ## Hyperspace: the tunnel, the jump, and centring the map on a ship
 
 Three things for scenes in space, each in a file of its own. Tests: `tools/tests/jmp.mjs`.
@@ -2291,6 +2352,8 @@ no options. `tube` lays a cloth of streaks on rings that each grow by the same s
 as it nears, as in a tunnel; `weave` is the cloud the cloth is made of (it meets itself at every edge, from the scene's seed); a second, thinner
 cloth runs faster over it, `streak` flies single lights past, and a pale glow stands far ahead. Everything is worked out from the time alone:
 the still picture is the moment nought. The colours are the two lists `DEEP` and `THREADS`; how fast it streams is the fourth number of each `layer(...)`.
+It takes the scene's brightness itself (`gain: true`): its parts are lights added to one another, so the gain is one filter over the finished
+picture (`BRIGHT`, with `gained` of `backdrop-parts.mjs`); dimmed, its whites are cooled so that they do not stand grey against the blue.
 
 **The jump** (`module/jump.mjs`): GM Tools > Hyperspace Jump opens a small window with one choice, After the Jump (the looks that are
 registered, or "As It Is Now"), and the button Jump. What is most likely wanted is already chosen: from anywhere into the tunnel, out of the
@@ -2322,7 +2385,53 @@ then the right one).
 - A region with a behaviour of Foundry's own that fires when a token enters or leaves may fire during a shift: tokens and regions are
   written one after the other. The system's own regions have no such behaviour.
 - Hexes are refused. A background picture of the scene is not shifted: this is for maps in open space.
+- Afterwards every client that looks at the scene turns its view to the ship: the system's socket, `op: "centreView"` with the scene and the
+  ship's middle; `lookAt` pans there (a page in a background tab pans when it comes to the front).
+- One Ctrl+Z takes a whole centring back, whatever layer is open. `centreOn` remembers (in memory, on the GM's client that did it) the step it
+  left in the history of each layer; the keybinding `undoCentre` (Ctrl+Z, GM only, before Foundry's own) calls `undoShift`: while each of
+  those steps is still the newest of its layer (`stillLast`) it drops them from the histories and writes the opposite shift with `isUndo`
+  (nothing new in the histories), `sagaPushed`, `sagaShift` and `sagaWhole`: tokens, every other kind, the scene's flags and `turnFrom`.
+  Otherwise it answers false and the key is Foundry's as ever, as is the next Ctrl+Z after a centring was taken back.
+- The jump's sound: the moment `jump` in `SAGA.sounds.ships` ("Hyperspace Jump from GM Tools" in Sound Effects). Each client that shows a
+  jump calls `hear(["jump", "hyperspace"])` as it begins, so with no file of its own it uses the one chosen for a ship's jump, and with
+  neither it is silent; a client that comes in more than `LATE` milliseconds after the start plays none.
 
 To try it: a scene with a few ships, a missile in flight, a hazard region, a light and a drawing, one ship near the edge, a started
 fight. Centre on that ship: everything keeps its place relative to it, nobody has moved (no move action taken, no attack of opportunity
 offered, no mine set off), the missile is still on its target. Then the jump, with a player's client open beside the GM's.
+
+## Round 2
+
+**Skill uses and modifiers (fixer C).** Modifier kind `rerollKeeps` (config `SAGA.modifierKinds`, read in `rollOptions`): gives no reroll, and turns every reroll of that target that would keep the second result into one that keeps the better (Forest Stalker, Hunter's Instincts, Perfect Intuition, Perfect Swimmer, Flawless Pilot). Modifier field `notGroups` (data/item.mjs; `barred()` in modifiers.mjs): the line never counts and is never offered with a weapon of those groups, a group that takes in another included (Sniper Shot: heavy weapons). A use's `effectKinds` are among the tags of its roll (skilluse.mjs `useForDialog`), so `onlyFor: ["fear"]` finds the skill uses that are fear effects (Dreadful Countenance; Intimidate by its name). Rows of a use that hold by themselves (`auto`, `autoHolds` in skilluse.mjs) know three more: `movedOverSpeed` and `movedOverDouble` read the squares moved this turn from `turnContext` (turn.mjs) against the speed in a fight and are the player's to tick outside one (Sneak); `askUnlessItem:<name>` is asked of everyone but the owner of that item, for whom the row does not exist (Disable Device's +5 DC to leave no trace, with Traceless Tampering). Tests: tools/tests/fixc.mjs.
+
+**Effects: in place of, on whom, until when** (`effects.mjs`, `forcepoints.mjs`). Four fields on an effect, on the item sheet with the
+other effect fields: `takesPlaceOf` (a name: an item's, an effect's, or the label after the item's name) makes `applyTo` end what the
+same giver put on that creature by that name, as if it had not been (`inPlaceOf`); `targetNeeds` (`flanked`, `darkSide`, `living`,
+`ally`, `enemy`) is tested in `useEffect` beside the reach (`within`) of an effect with applies "target": a player is refused, the GM
+warned (`targetLacks`); `endsWhen` (`moves`, `stands`) ends the effect from `onTokenMove` and when the Prone status comes off
+(`endingWhen`); `alsoTarget`, with `nearOther`, gives the effect to the creature the others are near as well, while it still stands
+(`stillStands`). One thing taken "in place of" the use of another is `spendsUse` naming that other (Confounding Attack and Opportunistic
+Defense take Uncanny Instincts' use of the round). A line an item adds to another's effect (`addTo`) takes the near-limit of that effect's
+own line for the same number and type (`joinedLines`). The modifier target `force.darkMost` (Dark Side Manipulation): under the optional
+rule `darkSideTemptation`, when the dark side is called on with a Force Point, `rollForceBonus` asks whether that Force Point's own die
+counts as the most it can show (`darkMostOf`); the item's own limit counts it, and the die the dark side adds is rolled as always.
+
+**Attacks, charges and cover (rolls.mjs, turn.mjs).** A damage card offers "Reroll the damage: X" for a modifier of kind `reroll` on
+`damage.*` (`keep` better/second, counted by `per`/`max`): `rerollDamage` rolls `damage.again.formula` once more, the result that stands
+goes into `damage.total` and the area's shares (`damage.rerolled` keeps the line). The circumstance `provokedByMove` (in
+`SAGA.modifierWhen` and `SAGA.attackKeys`) is set by `detectSituation` when the target's combatant flag `provoked` (written by
+threat.mjs when its movement let somebody strike) names the attacker this turn; a defender's line with `when` and no `confirm` counts by
+itself and is shown on the card (Mobility: `when: ["opportunity", "provokedByMove"]`). The attack's `weaponNames` are passed to the
+target's defense lines as well. After a charge's attack `endTurn(actor, "charge", { may })` (turn.mjs, pure part `turnOver`) empties the
+turn and sets `actions.over = { why, may }`: `takeAction` then warns, and refuses a player, any kind of action not in `may`; the rule
+`chargeGoesOn` (Deft Charge) leaves what was left as swift actions. A charge that moved under 2 squares, over its speed or not in a
+straight line (`straightStretch` over the token's movement history) is said, never refused. The modifier target `cover.max` (Hunker
+Down) is one step of cover up to total (`coverMade`, which also holds the `cover.more` rule: improved at most); an attack on total
+cover warns, and refuses a player, before anything is paid. An option that added attacks at a `multiattack` penalty leaves the effect
+"Trading precision for speed" (that penalty on `attack.all`, as a `multiattack` line, until the start of the next turn). A modifier's
+`minTotal` (item data model, modifier row of the sheet) makes an `ignore.*` line hold only if the attack roll comes to that much: read
+from the item's own line by `rollCheck` (`minOf`), kept for areas as `area.ignoresIf`. Aid given from the attack window is told to the
+helper's enemies as `foeCheck` with the tags `aid-another` / `Aid Another`; the effect it gives carries `helpOf` (the card's id) and
+`applyToCard` takes it back when the card's total falls under the Reflex Defense of 10 (`roll.helpUndone`).
+
+**Fixer D (triggers, answers, damage, grapple, the fight on the screen).** `module/standing.mjs` (`tokenIn`, `fightOf`, `pickToken`): where a creature stands and which fight it is in, from the world documents and never from the canvas; `triggers.mjs`, `reactions.mjs`, `attacks.mjs` and `grapple.mjs` find tokens and fights through it, so what the GM client settles (what damage sets off, offers on movement, allies checks, answers under a card) comes out the same whichever scene that client has in view. Pointing at a place on the map (`pickPlace`, a push) still needs the scene in view and says so (`SAGA.Trigger.needsView`); line of sight (`cover.mjs`) counts as clear without the canvas. `reactions.mjs` `setOffBy`: the answers under an attack card and under the note of its damage also list what that damage set off on cards of their own (Negate Energy). `grapple.mjs` `grappleLines`: lines for `attack.melee` that ask for `grapple` count on every grapple check (Expert Grappler). A damage note keeps the three defenses as they stood (`undo.defenses`); a use granted in answer to that damage is set against the defense from before it (`SAGA.Trigger.asTheyStood`), and a granted use that names its own `reach` is made on the creature its user has targeted. New effect fields: `tellsGm` (a line whispered to the GMs, `{name}` and `{other}`; `gmLine`) and `seizes` (set off by an attack that landed: one thing the target holds or wears goes into its user hand; `seize`, `seizable`). New circumstance `dealerAlly` on `allyDrop` / `foeDrop` (whoever dealt it is on the side of the one told). `hud.mjs`: when the action bar has no room for all its keys (`overfull`, measured once it is drawn), the keys that are no action of the turn go on a second, smaller bar below it (`.you.second` in `styles/hud.css`); a line of answers names 3, 2 or 1 by the room (`shownIn`) and keeps the rest behind its "more" key. Tests: `tools/tests/round2d.mjs`.

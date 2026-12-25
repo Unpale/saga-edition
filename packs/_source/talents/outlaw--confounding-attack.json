@@ -30,7 +30,8 @@
         "action": "reaction",
         "grants": "attack",
         "uses": "1",
-        "usesKey": "confounding"
+        "usesKey": "confounding",
+        "spendsUse": "Uncanny Instincts"
       },
       {
         "label": "in place of the Uncanny Instincts move",
@@ -43,7 +44,8 @@
         "action": "reaction",
         "grants": "attack",
         "uses": "1",
-        "usesKey": "confounding"
+        "usesKey": "confounding",
+        "spendsUse": "Uncanny Instincts"
       },
       {
         "label": "Change places with it",

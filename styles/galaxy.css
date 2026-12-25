@@ -6,7 +6,7 @@
 /* The projection */
 .saga-galaxy .chart { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 16px; container-type: size; overflow: hidden;
   background: radial-gradient(ellipse at 50% 40%, #121b27, #0a0f16 75%); }
-.saga-galaxy .plate { --holo: var(--saga-cyan); position: relative; flex: none; width: min(100cqw, 100cqh * var(--r, 1.6)); background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--holo) 8%, transparent), transparent 70%), #0b1017;
+.saga-galaxy .plate { --holo: var(--saga-cyan); --k: 1; position: relative; flex: none; width: calc(min(100cqw, 100cqh * var(--r, 1.6)) * var(--k)); background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--holo) 8%, transparent), transparent 70%), #0b1017;
   outline: 1px solid color-mix(in srgb, var(--holo) 32%, transparent); outline-offset: 3px; user-select: none; }
 .saga-galaxy .plate.adding { cursor: crosshair; }
 .saga-galaxy .plate .sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: 0.74; filter: saturate(0.55) contrast(1.05); pointer-events: none; }
@@ -15,8 +15,9 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--holo) 14%, transparent); }
 .saga-galaxy .plate .lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
 .saga-galaxy .lines path, .saga-galaxy .lines circle { fill: none; vector-effect: non-scaling-stroke; }
-.saga-galaxy .lines pattern path { stroke: color-mix(in srgb, var(--holo) 9%, transparent); stroke-width: 0.7; }
-.saga-galaxy .lines #saga-galaxy-grid > path { stroke: color-mix(in srgb, var(--holo) 22%, transparent); stroke-width: 0.9; }
+.saga-galaxy .lines pattern path { stroke: color-mix(in srgb, var(--holo) 9%, transparent); stroke-width: calc(0.7px / var(--k)); }
+.saga-galaxy .lines #saga-galaxy-grid > path { stroke: color-mix(in srgb, var(--holo) 22%, transparent); stroke-width: calc(0.9px / var(--k)); }
+.saga-galaxy .lines .craft { transform: scale(calc(1 / var(--k))); }
 .saga-galaxy .lines .range circle { stroke: color-mix(in srgb, var(--saga-amber) 34%, transparent); stroke-width: 1; stroke-dasharray: 2 7; }
 .saga-galaxy .lines .range path { stroke: color-mix(in srgb, var(--saga-amber) 18%, transparent); stroke-width: 1; }
 .saga-galaxy .lines .ticks { stroke: color-mix(in srgb, var(--holo) 55%, transparent); stroke-width: 1; }
@@ -27,9 +28,14 @@
 .saga-galaxy .lines .route.lost { stroke: var(--saga-alert); stroke-dasharray: 2 8; animation: none; }
 .saga-galaxy .lines .craft path { stroke: var(--holo); stroke-width: 1.5; opacity: 0.8; }
 .saga-galaxy .lines .craft .hull { fill: #eafcff; stroke: none; opacity: 1; }
-.saga-galaxy .plate .stamp { position: absolute; padding: 2px 6px; background: rgba(11, 16, 23, 0.72); font-family: var(--saga-display); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--saga-cyan); pointer-events: none; }
-.saga-galaxy .plate .stamp.tl { left: 8px; top: 8px; }
-.saga-galaxy .plate .stamp.br { right: 8px; bottom: 8px; color: var(--saga-dim); }
+.saga-galaxy .chart .stamp { position: absolute; padding: 2px 6px; background: rgba(11, 16, 23, 0.72); font-family: var(--saga-display); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--saga-cyan); pointer-events: none; }
+.saga-galaxy .chart .stamp.tl { left: 12px; top: 12px; z-index: 2; }
+.saga-galaxy .chart .stamp.br { right: 12px; bottom: 12px; z-index: 2; color: var(--saga-dim); }
+/* The view: closer, farther, the whole chart again. The chart is dragged to move it. */
+.saga-galaxy .chart { cursor: grab; touch-action: none; }
+.saga-galaxy .chart.panning { cursor: grabbing; }
+.saga-galaxy .chart .zoom { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 4px; z-index: 2; }
+.application.saga.saga-galaxy.saga-galaxy.saga-galaxy .window-content .chart .zoom button { width: 26px; min-height: 26px; padding: 0; font-size: 11px; }
 
 /* A world's mark: a ring uncharted by the party, a diamond where it has been, amber where it is, a turning ring where it is bound. */
 .application.saga.saga-galaxy.saga-galaxy.saga-galaxy .window-content .chart .plate button.world,
@@ -179,7 +185,6 @@
   #saga-arrival.going { transition: none; }
 }
 .application.saga.saga-galaxy .window-content button.saga-chip.on { border-color: var(--saga-amber); background: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); color: #ffe2b0; box-shadow: inset 3px 0 0 var(--saga-amber); }
-.saga-galaxy .chart:has(.tools) { padding-top: 50px; }
 .saga-galaxy .deck > * { flex: none; }
 .saga-galaxy .deck { padding-bottom: 0; }
 .saga-galaxy .deck footer { position: sticky; bottom: 0; z-index: 1; padding: 12px 0 16px; background: linear-gradient(transparent, var(--saga-hull) 10px); }
@@ -189,5 +194,8 @@
 /* A ship lost on the way: the GM's own card */
 .saga-galaxy-card .hazard { margin: 0 0 6px; padding: 6px 8px; border: 1px solid var(--saga-line, #36435a); border-left: 2px solid var(--saga-alert, #f07a66); background: var(--saga-well, #10161f); }
 .saga-galaxy-card .hazard .text p { margin: 0 0 5px; }
-.saga-galaxy-card.lost > button { margin: 0 6px 0 0; }
+.saga-galaxy-card.lost > button { margin: 0 6px 6px 0; }
+.saga-galaxy-card .hazard button { margin: 0 6px 0 0; }
+.saga-galaxy-card .hazard .done { font-size: 11px; color: var(--saga-ok, #5fb3a1); }
+.saga-galaxy-card .hazard .done::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 6px; background: currentColor; transform: rotate(45deg) translateY(-1px); }
 .saga-scene-world { display: contents; }

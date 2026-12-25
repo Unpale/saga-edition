@@ -60,5 +60,14 @@ eq("listed with no layer", sys.styles.filter(s => (s.src ?? s) === "styles/theme
 eq("words", [typeof lang.SAGA.Theme.name, typeof lang.SAGA.Theme.hint], ["string", "string"]);
 const src = fs.readFileSync(`${root}/module/theme.mjs`, "utf8");
 eq("the class the stylesheet waits for", [T.THEME_CLASS, /scope: "client"/.test(src), /default: true/.test(src)], ["saga-theme", true, true]);
+// The system's own windows keep their striped rows; every window has the tighter corners.
+eq("stripes kept in the system's windows", /:is\(\.application\.saga, \.saga-dialog\) \{[^}]*--table-row-color-even: rgba\(255, 255, 255, 0\.1\)/.test(css), true);
+eq("corners", /body\.saga-theme :is\(\.application, \.window-app\) \{ border-radius: 3px; \}/.test(css), true);
+// The join page's background: the one thing Foundry takes from a system there. Drawn by tools/join-background.mjs and by nothing else.
+const J = await import(pathToFileURL(`${root}/tools/join-background.mjs`)), drawn = J.joinBackground();
+eq("the system names its background", sys.background, "systems/saga-edition/icons/join-background.svg");
+eq("the file is what the script draws", fs.readFileSync(`${root}/icons/join-background.svg`, "utf8") === drawn, true);
+eq("the same every time", J.joinBackground() === drawn, true);
+eq("nothing fetched, no text, no script", [/href|url\((?!#)|<image|<text|<script|font/.test(drawn), drawn.startsWith("<svg xmlns=")], [false, true]);
 console.log(`${pass} pass, ${fail} fail`);
 if ( fail ) process.exit(1);

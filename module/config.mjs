@@ -102,7 +102,7 @@ SAGA.rules = ["oneMove", "reductionLikeArmor", "leadsByExample", "squadronTactic
   // Keeping the Dexterity bonus when flat-footed or struck by the unseen; not flanked by anyone; whoever one flanks, or stands by with two
   // allies, is flat-footed to one; cover that keeps all of an area's damage off; a second wind at any hit points, or more than one in a fight;
   // the damage threshold from Will Defense when that is the better; difficult ground at no cost; a swift action more in a surprise round.
-  "uncannyDodge", "noFlank", "flankersFlat", "crowdFlat", "areaCover", "secondWindAnytime", "secondWindRepeat", "willThreshold", "surefooted", "surprisingQuick", "rangedDisarm",
+  "uncannyDodge", "noFlank", "flankersFlat", "crowdFlat", "chargeGoesOn", "areaCover", "secondWindAnytime", "secondWindRepeat", "willThreshold", "surefooted", "surprisingQuick", "rangedDisarm",
   // Grappling feats: what a grapple won may be turned into.
   "pin", "crush", "trip", "throw",
   // Starship Tactics: each time it is taken, 1 + Wisdom modifier starship maneuvers.
@@ -118,7 +118,7 @@ SAGA.rules = ["oneMove", "reductionLikeArmor", "leadsByExample", "squadronTactic
   "greatShot", "dogfightGunner", "gunneryTraining", "starshipWeapons", "starshipRaider", "overcharge", "fastAttack", "systemHit", "cripplingHit", "preservingShot", "heavyHitter", "tripleCrit", "tacticalGenius",
   // Flying: see the talents and feats of these names.
   "fullThrottle", "juke", "runInterference", "vehicularEvasion", "elusiveDogfighter", "keepItTogether", "masterDefender", "rollOut", "shuntDamage", "closeScrape", "clip", "intentionalCrash", "punchThrough", "smallTarget",
-  "escortPilot", "concentrateFire", "flawlessPilot", "unifiedSquadron", "missilesMiss", "vehicularSurge", "hyperspacePilot", "hyperspaceForce",
+  "escortPilot", "concentrateFire", "flawlessPilot", "unifiedSquadron", "missilesMiss", "vehicularSurge", "hyperspacePilot", "hyperspaceForce", "vehicleSneak",
   // The rest of the crew: a better aid, quicker and surer work on power and shields, damage traded for shields, a commander's hand on a capital ship.
   "adeptAssistant", "quickSystems", "surePower", "shieldSurge", "legendaryCommander", "combinedFire",
   // Force Point Recovery: at the end of an encounter, one Force Point spent during it comes back.
@@ -152,13 +152,15 @@ SAGA.challenge = { successes: [5, 8, 11], failures: 3, aidDc: 10, aid: 2, aidMos
  * try at access goes (module/slicing.mjs). doors: which it controls when the GM has not said. able: the commands it knows. jams: shot, its doors stay as they are.
  */
 const CONSOLE_ALL = ["help", "access", "watch", "find", "download", "activate", "open", "close", "lock", "cameras", "lights", "alarm", "message", "who", "cover", "bye"];
+/** A station's sensors are worked from its security control rooms, and from the main computer over them. */
+const CONSOLE_SENSORS = CONSOLE_ALL.flatMap(c => (c === "activate") ? ["sensors", c] : [c]);
 SAGA.consoles = {
   panel: { start: 1, how: "medium", way: "single", doors: "nearest", jams: true, able: ["help", "access", "activate", "open", "close", "lock", "bye"] },
   terminal: { start: 2, how: "medium", way: "steps", doors: "none", able: ["help", "access", "find", "download", "activate", "message", "who", "cover", "bye"] },
-  security: { start: 1, how: "moderate", way: "once", doors: "all", able: CONSOLE_ALL },
+  security: { start: 1, how: "moderate", way: "once", doors: "all", able: CONSOLE_SENSORS },
   detention: { start: 1, how: "medium", way: "once", doors: "near", able: CONSOLE_ALL },
   hangar: { start: 1, how: "medium", way: "once", doors: "near", able: CONSOLE_ALL.filter(c => !["cameras", "watch"].includes(c)) },
-  main: { start: 0, how: "hard", way: "steps", doors: "all", able: CONSOLE_ALL },
+  main: { start: 0, how: "hard", way: "steps", doors: "all", able: CONSOLE_SENSORS },
   // Not talked to, but looked through from the others.
   camera: { start: 1, how: "medium", doors: "none", device: true, able: [] },
   // Nor these: a beam across a passage, and what the power comes from.
@@ -185,7 +187,7 @@ SAGA.sounds = {
   force: { power: {}, darkPower: {}, forcePoint: {}, destinyPoint: {} },
   harm: { hurt: { gap: 800 }, shield: { gap: 800 }, condition: { gap: 800 }, down: { gap: 800 }, killed: { gap: 800 }, healed: { gap: 800 }, secondWind: {} },
   explosives: { chargeSet: { gap: 800 }, tick: { gap: 800 }, explosion: { gap: 600 }, trap: { gap: 800 }, wallBroken: { gap: 800 } },
-  ships: { shipLaser: {}, shipTurbolaser: {}, shipBlaster: {}, shipIon: {}, shipMissile: {}, missileLock: { gap: 800, preset: "systems/saga-edition/sounds/missile-lock.wav" }, shipTractor: {}, shipShields: { gap: 800 }, shipHurt: { gap: 800 }, systemOut: { gap: 800 }, shipDestroyed: { gap: 800 }, hyperspace: {} },
+  ships: { shipLaser: {}, shipTurbolaser: {}, shipBlaster: {}, shipIon: {}, shipMissile: {}, missileLock: { gap: 800, preset: "systems/saga-edition/sounds/missile-lock.wav" }, shipTractor: {}, shipShields: { gap: 800 }, shipHurt: { gap: 800 }, systemOut: { gap: 800 }, shipDestroyed: { gap: 800 }, hyperspace: {}, jump: { gap: 2000 } },
   stations: { alarm: { gap: 2000 }, granted: {}, denied: {}, computer: {}, spotted: { gm: true }, lockOpened: { preset: "sounds/lock.wav" }, activated: {}, wipe: {} },
   table: { natural20: {}, natural1: {}, timeUp: { preset: "sounds/drums.wav" }, won: {}, lost: {}, levelUp: { gap: 2000 }, credits: { gap: 2000 } }
 };
@@ -326,7 +328,9 @@ SAGA.modifierKinds = ["", "reroll", "rollTwice", "take10", "take20", "minDie", "
   // An untrained skill used as if trained (the value: what is added).
   "untrained",
   // On damage: one die of the roll rolled again (chosen, or the lowest), the new result standing.
-  "rerollDie", "rerollLowest"];
+  "rerollDie", "rerollLowest",
+  // No reroll of its own: on every reroll of this the better result stands.
+  "rerollKeeps"];
 /** What sets an effect off by itself: see triggers.mjs. */
 // (useSuccess, useFailure: a skill use. power…: a Force power of its owner's; powered: one aimed at its owner. resisted: an attack or a
 // check that failed against a defense of its owner's. ally…: one on its side, near enough.)
@@ -361,11 +365,11 @@ SAGA.effectRegains = ["", "power", "allPowers", "forcePoint", "lastingPoint", "s
 /** How freely a piece of gear can be bought and owned. Any of these may apply together ("restricted, rare"). */
 SAGA.availabilities = ["licensed", "restricted", "military", "illegal", "rare"];
 /** Shops: the DC to haggle by how the vendor feels (none: they will not), what a won haggle leaves of a price, and for
- *  each licence its fee (a share of the list price) and what the black market multiplies the price by. */
+ *  each licence its fee (a share of the list price), what the black market multiplies the price by, and the check and the days to get one (licence.mjs). */
 SAGA.shop = {
   haggleDc: { unfriendly: 30, indifferent: 25, friendly: 20, helpful: 15 },
   haggled: 0.5,
-  licences: { licensed: { fee: 0.05, black: 2 }, restricted: { fee: 0.1, black: 3 }, military: { fee: 0.2, black: 4 }, illegal: { fee: 0.5, black: 5 } }
+  licences: { licensed: { fee: 0.05, black: 2, dc: 10, days: 1 }, restricted: { fee: 0.1, black: 3, dc: 15, days: 2 }, military: { fee: 0.2, black: 4, dc: 20, days: 5 }, illegal: { fee: 0.5, black: 5, dc: 25, days: 10 } }
 };
 /** The types of damage. Damage reduction can be bypassed by some of them. */
 // ("force" is what a Force power's damage is: nothing deals it but a power.)
@@ -429,10 +433,10 @@ SAGA.actions = ["", "fullRound", "standard", "move", "swift", "reaction", "free"
  *   melee, ranged, unarmed, lightsaber, exotic, light, oneHanded, twoHanded (held in two hands),
  *   doubleWeapon, ion, and the damage it deals: energy, bludgeoning, piercing, slashing
  */
-SAGA.modifierWhen = ["movedTwo", "awayTwo", "awayThree", "hitBefore", "hitBeforeMelee", "hitBeforeRanged", "firstHit", "beatsFortitude", "softCover", "natural1", "natural20", "damagedByMe", "notProficient", "selfBuilt", "attuned", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
+SAGA.modifierWhen = ["movedTwo", "awayTwo", "awayThree", "hitBefore", "hitBeforeMelee", "hitBeforeRanged", "firstHit", "beatsFortitude", "softCover", "natural1", "natural20", "damagedByMe", "dealerAlly", "notProficient", "selfBuilt", "attuned", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
   "pointBlank", "beyondPointBlank", "adjacent", "cover", "flanking", "targetFlatFooted", "targetProne", "targetHelpless", "targetDroid", "targetVehicle", "targetForce", "targetNotActed", "firstOnTarget", "targetNotAttacked", "targetUnaware", "surpriseRound", "intoMelee",
   "allyAdjacent", "allyNearTarget", "allyBoth", "followerArmed", "noAllyCloser", "shortOrCloser",
-  "targetNotAttackedMe", "targetNotAttackedLately", "targetDamagedLately", "targetDamagedByAlly", "targetDamagedAlly", "missedTargetLately",
+  "targetNotAttackedMe", "targetNotAttackedLately", "targetDamagedLately", "targetDamagedByAlly", "targetDamagedAlly", "missedTargetLately", "provokedByMove",
   "moved", "notMoved", "targetNotMoved", "targetConcealed", "targetTotalConcealment", "concealedFromTarget", "targetGrappled", "targetConditionDown", "targetHurt", "targetHalfHp", "targetLarger", "targetSmaller", "targetHuge", "targetDarkSide",
   // The target is a thing (a door, a wall, a console); the attacker is at half its hit points or fewer, below half, flanked.
   "sameArea", "autofireEased", "darkSidePower", "targetObject", "meHalfHp", "meBelowHalf", "meFlanked", "targetFlanksMe",
@@ -456,7 +460,7 @@ SAGA.whenUndecided = ["intoMelee", "aim", "autofire", "stun", "area", "twoWeapon
  */
 SAGA.attackKeys = ["melee", "ranged", "unarmed", "natural", "lightsaber", "exotic", "light", "oneHanded", "twoHanded", "doubleWeapon", "ion",
   "energy", "bludgeoning", "piercing", "slashing", "aim", "autofire", "stun", "area", "thrown", "thrownWeapon", "improvised", "twoWeapons",
-  "charge", "fullAttack", "opportunity", "grapple", "disarm", "pointBlank", "beyondPointBlank", "shortOrCloser", "adjacent", "flanking", "cover", "intoMelee"];
+  "charge", "fullAttack", "opportunity", "grapple", "disarm", "pointBlank", "beyondPointBlank", "shortOrCloser", "adjacent", "flanking", "cover", "intoMelee", "provokedByMove"];
 /**
  * Kinds of effect a defense can be better or worse against. A defense modifier that lists some counts
  * only against a check or attack of one of those kinds.
@@ -852,7 +856,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // Speeds of other kinds, and what adds to one a creature has.
   "moves.fly", "moves.swim", "moves.climb", "moves.burrow", "moves.flyMore", "moves.swimMore", "moves.climbMore", "moves.burrowMore",
   // Cover one has counts for so much more; concealment and cover cost a Perception check nothing within so many squares.
-  "cover.more", "notice.within",
+  "cover.more", "cover.max", "notice.within",
   // The reach one threatens with a ranged weapon; aiming provokes nothing; a weapon not in hand drawn as part of the attack.
   "threat.ranged", "aim.safe", "attack.draws",
   // A damage roll at its most; a die more after stun damage is halved; bonuses of a type left out of the defense a check is set against.
@@ -871,6 +875,8 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   "force.reserve",
   // A Force Point spent on a roll of these kinds (onlyFor) is not counted toward the one a round.
   "force.uncounted",
+  // Calling on the dark side for one more die with a Force Point (the optional rule): that Force Point's own die counts as the most it can show.
+  "force.darkMost",
   // The whole of an attack's damage, so many times over (2, or 0.5).
   "damage.times",
   // Steps an unarmed strike's die is larger.

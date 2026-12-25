@@ -9,7 +9,7 @@
 import { wentSomewhere } from "./ground.mjs";
 import { canPayForce } from "./darksite.mjs";
 import { evalFormula, formulaData, readyDice } from "./formula.mjs";
-import { armedInSight } from "./cover.mjs";
+import { armedInSight, flankedBy } from "./cover.mjs";
 import { collectModifiers, rollModifiers, actionFor } from "./modifiers.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { markTurn } from "./events.mjs";
@@ -151,6 +151,13 @@ export function configureEffects() {
     if ( (userId !== game.user.id) || (item.type !== "armor") || !("attuned" in (changed.system ?? {})) || !(item.parent instanceof foundry.documents.Actor) ) return;
     if ( changed.system.attuned ) item.setFlag(ID, "attunedTo", item.parent.uuid); else if ( item.getFlag(ID, "attunedTo") ) item.unsetFlag(ID, "attunedTo");
   });
+  // What lasts only while its carrier stays down: over when it stands up from prone. (When it moves: see onTokenMove.)
+  Hooks.on("deleteActiveEffect", effect => {
+    const them = effect.parent;
+    if ( !effect.statuses?.has?.("prone") || !game.users.activeGM?.isSelf || !(them instanceof foundry.documents.Actor) || them.statuses?.has("prone") ) return;
+    const gone = endingWhen(them.effects, "stands").map(e => e.id);
+    if ( gone.length ) them.deleteEmbeddedDocuments("ActiveEffect", gone);
+  });
   Hooks.on("combatStart", onCombatStart);
   Hooks.on("updateCombat", onCombatAdvance);
   Hooks.on("moveToken", onTokenMove);
@@ -163,6 +170,15 @@ const plain = modifier => JSON.parse(JSON.stringify(modifier, (key, value) => (v
 /** Build the Active Effect for one effect definition of an item, as used by `source`. */
 /** A formula with dice in it: its variables filled in, its dice left to be rolled. */
 const fillDice = (formula, data) => String(formula ?? "").replace(/@([a-zA-Z][\w.]*)/g, (all, path) => { const v = path.split(".").reduce((o, k) => o?.[k], data); return Number.isFinite(v) ? String(v) : "0"; });
+
+/**
+ * The lines of an effect with those other items of its user add to it (addTo). A bonus that holds only near somebody ("while within 6
+ * squares of its giver") is one bonus: a line added to the same number, of the same type, holds only there as well.
+ */
+export function joinedLines(own, added) {
+  return [...own, ...added.map(m => { const like = (m.nearSquares > 0) ? null : own.find(o => (o.nearSquares > 0) && (o.target === m.target) && ((o.type ?? "") === (m.type ?? "")));
+    return like ? { ...plain(m), nearSquares: like.nearSquares, nearWho: like.nearWho ?? "", nearOnly: like.nearOnly ?? "" } : m; })];
+}
 
 export function effectData(item, def, source, { amount = 0, target = "", vars = {} } = {}) {
   // (What its user adds to the help they give, for a use that is help.)
@@ -187,7 +203,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
   def = {
     ...def,
     text: [def.text, ...extras.map(e => e.text)].filter(Boolean).join(" "),
-    modifiers: [...(def.modifiers ?? []), ...extras.flatMap(e => e.modifiers ?? [])]
+    modifiers: joinedLines(def.modifiers ?? [], extras.flatMap(e => e.modifiers ?? []))
   };
   // Its user's own modifier for whichever skill its carrier rolls, where that is the better one.
   if ( def.lendsSkills ) def = { ...def, modifiers: [...def.modifiers, ...Object.keys(SAGA.skills).filter(k => k !== "useTheForce").map(k => ({ target: `skill.${k}`, value: 0, formula: `max(0, @skills.${k} - @recipient.skills.${k})`, condition: game.i18n.format("SAGA.Effect.lentSkill", { name: source.name }), type: "" }))] };
@@ -222,6 +238,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       // The kinds of effect it is (a power's descriptors among them), for what ends effects of a kind.
       kinds: [...new Set([...(def.strikeKinds ?? []), ...((item.type === "forcePower") ? (SAGA.effectKinds ?? []).filter(k => [...(item.system?.descriptors ?? [])].some(d => String(d).toLowerCase().replace(/[^a-z]/g, "") === k.toLowerCase())) : [])])],
       rerollsInitiative: (item.type === "skillUse") ? (def.rerollsInitiative ?? "") : "", tempAtHalf: !!def.tempHalf, noEscape: !!def.noEscape, attackProvokes: !!def.attackProvokes, holdsUpTo: def.holdsUpTo ?? 0, wardsWeapon: def.wardsWeapon ?? 0, locksWeapons: [...(def.locksWeapons ?? [])], turnDamageDown: def.turnDamageDown ? readyDice(def.turnDamageDown, numbers) : "", turnDamageDownType: def.turnDamageDownType ?? "", bottomStatus: def.bottomStatus ?? "", harmLess: def.thresholdLess ?? 0, bottomAttitude: def.bottomAttitude ?? "",
+      takesPlaceOf: def.takesPlaceOf ?? "", endsWhen: [...(def.endsWhen ?? [])],
       persistent: !!def.persistent || (!!def.stepsAfter && (useMore(source, item, "stepsPersistent") > 0)), endsWhenChosen: !!def.endsWhenChosen, nextDamage: def.nextDamage ?? "", endsWhenHurt: !!def.endsWhenHurt, proneAfter: !!def.proneAfter, endsWhenStruck: !!def.endsWhenStruck, allConcealed: def.allConcealed ?? "", barsAnswers: [...(def.barsAnswers ?? [])], powerSteps: def.powerSteps ?? 0, givesConcealment: !!def.givesConcealment, givesTotalConcealment: !!def.givesTotalConcealment, concealsAlso: def.concealsAlso ?? "", noOpportunityOn: !!def.noOpportunityOn, noOpportunityBeside: !!def.noOpportunityBeside, bars: def.noAttackOn ? { on: def.noAttackOn, within: def.noAttackWithin ?? 0, still: !!def.stillOpportunity, coverFrees: !!def.coverFrees } : null, endsWhenTried: def.endsWhenTried ?? "", losesEverywhere: [...(def.losesEverywhere ?? [])], endsAtTop: !!def.endsAtTop, endsAtFullHp: !!def.endsAtFullHp, costsSwift: def.costsSwift ?? "", turnTempHp: def.turnTempHp ? Math.max(0, Math.floor(evalFormula(def.turnTempHp, numbers))) : 0, givesTo, turnHealMost: def.turnHealMost ? Math.floor(evalFormula(def.turnHealMost, numbers)) : 0, attackSteps: def.attackSteps ?? 0, blocksUse: !!def.blocksUse, allowsAgain: def.allowsAgain ?? "", freesGrapple: !!def.freesGrapple, delaysDamage: !!def.delaysDamage, shieldMax: def.shieldRating ?? 0, shieldNow: def.shieldRating ?? 0, prone: !!def.prone, removes: [...(def.removes ?? [])], clearsPersistent: !!def.clearsPersistent, endsHazards: [...(def.endsHazards ?? [])], heal: def.heal ? { formula: def.heal, data: numbers } : null, anchor: def.anchor ?? "",
       atMargin: def.atMargin ?? null,
       // Given by a check result of at least this much (a Force power's).
@@ -366,6 +383,11 @@ async function applyTo(actor, data, steps, keep, tempHp = null, { released = fal
   if ( (steps < 0) && data.flags?.[ID]?.fromActor ) Hooks.callAll("saga.struck", actor, data.flags[ID].fromActor, data.origin ?? "");
   // What gives a mark up takes that mark off the creature.
   const f = data.flags?.[ID] ?? {};
+  // Taken in place of something the same giver put there: that goes. (As if it had not been: nothing it does on ending happens.)
+  if ( f.takesPlaceOf && keep ) {
+    const gone = inPlaceOf(actor.effects, f.takesPlaceOf, f.fromActor).map(e => e.id);
+    if ( gone.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", gone, { sagaRenewed: true, sagaTaken: true, sagaKeep: true });
+  }
   // Brought to the bottom of the track by it: another attitude, one step short of falling unconscious.
   // (The step short of unconscious is the rule's; the attitude is the GM's, told privately.)
   if ( f.bottomAttitude && (steps < 0) && ("attitude" in actor.system) && (actor.system.condition >= CONFIG.SAGA.conditionTrack.length - 1) ) {
@@ -454,6 +476,13 @@ async function applyTo(actor, data, steps, keep, tempHp = null, { released = fal
 /** The newest note to the GM, not yet acted on and no older than a minute, that one creature should change its attitude toward one character (or everyone: ""). */
 export const pendingAttitude = (messages, them, toward, now, within = 60000) => [...(messages ?? [])].reverse().find(m => { const n = m.flags?.[ID]?.attitudeNote;
   return !!n && !n.done && (n.them === them) && ((n.toward ?? "") === toward) && ((now - (m.timestamp ?? 0)) <= within); }) ?? null;
+
+/** The effects a creature carries from one giver that go by a name: an item's, an effect's own, or the label after the item's name. */
+export const inPlaceOf = (effects, name, giver) => { const want = String(name ?? "").trim().toLowerCase();
+  return !want ? [] : [...(effects ?? [])].filter(e => { const f = e.flags?.[ID]; return !!f && (f.fromActor === giver) && [f.of, e.name, String(e.name ?? "").split(": ").slice(1).join(": ")].some(n => String(n ?? "").trim().toLowerCase() === want); }); };
+
+/** What a creature an effect is aimed at is not, of what the effect asks of it (targetNeeds). `facts`: { flanked, darkSide, living, ally, enemy }. */
+export const targetLacks = (needs, facts) => [...(needs ?? [])].filter(key => !facts?.[key]);
 
 /** What is left of a creature's bonus hit points when the effect that gave so many ends. */
 export const tempLeft = (temp, given) => Math.max(0, (temp ?? 0) - Math.max(0, given ?? 0));
@@ -641,6 +670,9 @@ export function usesOf(actor, item, index) {
 /** Those of the tokens aimed at that are not of the side an effect is for ("allies": its user's side; "enemies": any other). With no side known, none. */
 export const wrongSide = (aimed, side, applies) => ((side === undefined) || (side === null)) ? [] : aimed.filter(t => { const theirs = (t.document ?? t).disposition; return (theirs !== undefined) && ((applies === "allies") !== (theirs === side)); });
 
+/** Whether a creature is still up: not dead, not out, with hit points left. */
+export const stillStands = actor => !!actor && !actor.statuses?.has?.("dead") && !actor.statuses?.has?.("unconscious") && !actor.system?.helpless && ((actor.system?.hp?.value ?? 1) > 0);
+
 /** What kind of thing an actor is, for what is given to one kind only. */
 export const kindOf = actor => (actor.type === "vehicle") ? "vehicle" : (actor.system.hasDroidSystems || actor.system.noConstitution || actor.system.rules?.has?.("repairedOnly")) ? "droid" : "living";
 
@@ -751,6 +783,18 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   }
   // Near enough, in sight, trained as it asks. (What something set off is given whoever did that.)
   if ( !free && !trigger && (def.applies === "target") && ((def.within > 0) || def.inSight || def.onlyTrained) && !(await import("./minddeeds.mjs")).mayReach(actor, item, def, (tokens ?? [...game.user.targets]).filter(t => t.actor && (t.actor !== actor))) ) return;
+  // What the creature it goes on must be: flanked by its user, touched by the dark side, living, of one side. A player is refused, the GM told.
+  if ( !free && !trigger && (def.applies === "target") && [...(def.targetNeeds ?? [])].length ) {
+    const me = actor.token ?? actor.getActiveTokens?.(false, true)[0] ?? null;
+    let short = false;
+    for ( const t of (tokens ?? [...game.user.targets]).filter(t => t.actor && (t.actor !== actor)) ) {
+      const doc = t.document ?? t, same = me ? (doc.disposition === me.disposition) : null;
+      const lacks = targetLacks(def.targetNeeds, { flanked: !!me && !!doc?.parent && flankedBy(me, doc), darkSide: (t.actor.system.darkSide ?? 0) >= 1, living: kindOf(t.actor) === "living", ally: same !== false, enemy: same !== true });
+      for ( const key of lacks ) ui.notifications.warn(`${item.name}: ${game.i18n.format(`SAGA.Effect.targetNot.${key}`, { name: t.name ?? doc.name, user: actor.name })}`);
+      short ||= lacks.length > 0;
+    }
+    if ( short && !game.user.isGM ) return false;
+  }
   // Set off by one creature and going on another: the ally it was about, or one pointed at. Called off, nothing is used.
   if ( def.landsOn && trigger ) {
     const about = (def.landsOn === "about") ? fromUuidSync(vars.about ?? "") : null, got = (def.landsOn === "about") ? null : await pickTarget(actor, def.label ? `${item.name}: ${def.label}` : item.name);
@@ -851,6 +895,8 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     around = (await import("./triggers.mjs")).nearTo((def.nearOther && tokens?.[0]?.actor) ? tokens[0].actor : actor, far, def.applies);
     // (Those near another creature: its user is not one of them, unless it says so.)
     if ( def.nearOther && tokens?.[0]?.actor && !def.alsoSelf ) around = around.filter(t => t.actor !== actor);
+    // (And that creature itself, where it says so, while it still stands.)
+    if ( def.nearOther && def.alsoTarget && tokens?.[0]?.actor && stillStands(tokens[0].actor) && !around.some(t => t.actor === tokens[0].actor) ) around = [tokens[0], ...around];
     // (What holds only while its giver is near reaches as much farther.)
     if ( far > def.within ) def = { ...def, modifiers: [...(def.modifiers ?? [])].map(m => (m.nearOnly === "giver") ? { ...plain(m), nearSquares: m.nearSquares + far - def.within } : m) };
   }
@@ -1572,6 +1618,9 @@ async function movementBack(entry, token) {
   if ( !raw && entry.getFlag(ID, "moved") ) await entry.unsetFlag(ID, "moved");
 }
 
+/** The effects a creature carries that are over when it does this ("moves", "stands"). */
+export const endingWhen = (effects, what) => [...(effects ?? [])].filter(e => [...(e.flags?.[ID]?.endsWhen ?? [])].includes(what));
+
 /** A token moves on its own turn: remembered until its next turn starts, for whatever depends on having moved. */
 async function onTokenMove(token, movement, options) {
   // (Pushed or carried somewhere, a creature has not moved.)
@@ -1582,6 +1631,8 @@ async function onTokenMove(token, movement, options) {
     if ( fight?.combatant?.tokenId === token.id ) await movementBack(fight.combatant, token);
     return;
   }
+  // What lasted only while it stayed where it was is over.
+  { const gone = endingWhen(token.actor?.effects, "moves").map(e => e.id); if ( gone.length ) await token.actor.deleteEmbeddedDocuments("ActiveEffect", gone); }
   // (The fight it is in, whichever one the GM has open.)
   const leads = token.actor ? leaderOf(token.actor) : null, fight = [game.combat, ...game.combats].find(c => c?.started && c.combatants.some(x => (x.tokenId === token.id) || (leads && (x.actor === leads)))) ?? null;
   const now = fight?.combatant ?? null;

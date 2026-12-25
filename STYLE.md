@@ -84,7 +84,7 @@ People play over voice: a player's screen never asks them to type what they have
 
 **Location caption** (`#saga-caption`). One line in the display face over the lower part of the map for a few seconds: no box, only a close dark edge and a soft shade.
 
-**Contacts** (`.saga-contacts`). A card for each person: portrait, name, where they were met. An attitude is five small steps from Hostile to Helpful with theirs lit, in
+**Contacts** (`.saga-contacts`). A card for each person: portrait, name, where they were met. The GM's cards also say how they feel about the party: five small steps from Hostile to Helpful with theirs lit, in
 the tones of the console's attitudes (alert, dim, text, cyan, amber), always with its word.
 
 **Holographic table** (`.saga-briefing`). A picture as blue light over a dark table: its dark parts let the table through, its outlines are brighter, fine scan lines, a rare
@@ -253,6 +253,9 @@ over any map. None of it is used in windows, sheets or chat cards.
 - **Every piece has a grip** (six dots): drag, arrow keys, Home or a double-click to put it back.
 - **Reactions that wait for no moment** sit behind one "Reactions" key on the bar and open in the same panel as the many answers,
   under "Any time". A reaction tied to a moment is never listed there as well.
+- **No room is no reason to cut.** When the action bar cannot hold all its keys, those that are no action of the turn drop to a second,
+  smaller bar under it (same plate, 28px high, 12px words); a line of answers names as many as fit (3, 2 or 1) and keeps the rest behind
+  its "more" key, which opens the box with all of them.
 - Text is 11px or more, over a dark face of its own, never straight on the map without a shadow.
 - Under `prefers-reduced-motion` nothing moves.
 

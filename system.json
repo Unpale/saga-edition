@@ -3,6 +3,7 @@
   "title": "Star Wars Saga Edition",
   "description": "A from-scratch system for the Star Wars Roleplaying Game, Saga Edition. Game rules and game content (classes, talents, feats, items); no setting lore.",
   "version": "0.48.0",
+  "background": "systems/saga-edition/icons/join-background.svg",
   "compatibility": {
     "minimum": "14",
     "verified": "14"

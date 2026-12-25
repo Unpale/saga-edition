@@ -36,10 +36,10 @@
     "lasts": 0,
     "modifiers": [
       {
-        "target": "skill.useComputer",
-        "value": 0,
+        "target": "sensorStep",
+        "value": 5,
         "type": "",
-        "condition": "Use Sensors: -5 for every 5 squares to the target, instead of every 10",
+        "condition": "",
         "group": "",
         "useSkill": ""
       }

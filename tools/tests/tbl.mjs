@@ -34,7 +34,12 @@ eq("all have their own, and they do not", C.feelings("indifferent", [p("K", "hos
 const view = { id: "1", name: "<A>", img: "a.png", met: "Dock", hidden: false, feels: C.feelings("indifferent", [p("K", "friendly"), p("J", "indifferent")]), actor: {} };
 eq("a player's card has nothing to press or type in", /<(button|input|select|textarea)/.test(CW.cardHTML(view, false)), false);
 eq("the GM's has", ["data-met", "data-hide", "data-remove", "data-sheet"].map(k => CW.cardHTML(view, true).includes(k)), [true, true, true, true]);
-eq("names are text", [CW.cardHTML(view, false).includes("<A>"), CW.cardHTML(view, false).includes("&lt;A&gt;"), CW.cardHTML(view, false).includes("toward K")], [false, true, true]);
+eq("names are text", [CW.cardHTML(view, false).includes("<A>"), CW.cardHTML(view, false).includes("&lt;A&gt;"), CW.cardHTML(view, true).includes("<A>")], [false, true, false]);
+eq("only the GM reads how they feel", [false, true].map(gm => [CW.cardHTML(view, gm).includes("toward K"), CW.cardHTML(view, gm).includes("Indifferent"), CW.cardHTML(view, gm).includes("feels")]), [[false, false, false], [true, true, true]]);
+const met = { name: "Zoë the Dealer", met: "The Docking Bay, Late Evening" };
+eq("found by name, by place, by both, whatever the case and accents", ["", "  ", "zoe", "DOCKING", "dealer bay", "evening zoë"].map(q => C.foundBy(met, q)), [true, true, true, true, true, true]);
+eq("not found", ["guard", "dealer market"].map(q => C.foundBy(met, q)), [false, false]);
+eq("met nowhere yet", [C.foundBy({ name: "A" }, "a"), C.foundBy({ name: "A" }, "undefined")], [true, false]);
 
 // Mission briefing
 let marks = B.placeMark([], { id: "a", x: 0.25, y: 0.5 });
@@ -45,6 +50,17 @@ eq("moved", B.moveMark(marks, "a", 0.9, 1.4)[0], { id: "a", n: 1, kind: "", x: 0
 const less = B.dropMark(marks, "b");
 eq("one off, the others keep their numbers", less.map(m => m.n), [1, 3]);
 eq("the next takes the free number", B.placeMark(less, { id: "d", x: 0, y: 0 }).at(-1).n, 2);
+let b = { shown: "x", img: "a", marks: [1], kept: [] };
+const turn = img => { b = { ...b, ...B.turnTo(b, img) }; return [b.img, b.marks, b.kept.map(p => p.img)]; };
+eq("another picture has none of its markers", turn("b"), ["b", [], ["a"]]);
+b.marks = [2, 3];
+eq("the first has its own again, and is in view, not put away", turn("a"), ["a", [1], ["b"]]);
+eq("the same one, or none, changes nothing", [B.turnTo(b, "a"), B.turnTo(b, "")], [{}, {}]);
+b.marks = [];
+eq("one without markers takes no room", turn("b"), ["b", [2, 3], []]);
+eq("what was kept before there was a list", B.turnTo({ shown: "", img: "a", marks: [1] }, "b"), { img: "b", marks: [], kept: [{ img: "a", marks: [1] }] });
+for ( let i = 0; i < 40; i++ ) { turn(`p${i}`); b.marks = [i]; }
+eq("the oldest are forgotten", [b.kept.length, b.kept[0].img, b.kept.at(-1).img], [B.KEEP, `p${39 - B.KEEP}`, "p38"]);
 eq("what a change means", [B.followed("x", ""), B.followed("x", "x"), B.followed("y", "x"), B.followed("", "x"), B.followed("", "")], ["open", "draw", "open", "close", "draw"]);
 eq("every kind has a sign of its own", new Set(["", ...B.KINDS].map(BW.signSVG)).size, 5);
 

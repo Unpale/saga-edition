@@ -22,8 +22,9 @@ import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { startFor, EFFECT_DURATIONS } from "./effects.mjs";
 import { takeAction } from "./turn.mjs";
-import { actionFor } from "./modifiers.mjs";
+import { actionFor, rollModifiers } from "./modifiers.mjs";
 import { bareDamage } from "./unarmed.mjs";
+import { tokenIn } from "./standing.mjs";
 
 const ID = "saga-edition";
 const G = (key, data) => data ? game.i18n.format(`SAGA.Grapple.${key}`, data) : game.i18n.localize(`SAGA.Grapple.${key}`);
@@ -38,6 +39,17 @@ const signed = n => `${n >= 0 ? "+" : "−"}${Math.abs(n)}`;
 export function grappleModifier({ bab = 0, str = 0, dex = 0, size = "medium", bonus = 0 }) {
   return bab + Math.max(str, dex) + (SAGA.grappleSize[size] ?? 0) + bonus;
 }
+
+/**
+ * What a creature has for grapple attacks (its lines for melee attacks that ask for a grapple) counts on every grapple check
+ * as well: the opposed check, breaking a grab, a pull, a shove. As lines for a card: [{ value, label }], none when there is nothing.
+ */
+export function grappleLines(reminders) {
+  const mine = [...(reminders ?? [])].filter(r => (r.target === "attack.melee") && [...(r.when ?? [])].includes("grapple"));
+  const bonus = mine.length ? rollModifiers(mine, ["attack.melee"], "", { when: ["grapple", "melee", "unarmed"] }).bonus : 0;
+  return bonus ? [{ value: bonus, label: [...new Set(mine.map(r => r.source))].join(", ") }] : [];
+}
+const grappleBonus = actor => grappleLines(actor?.system?.modifiers?.reminders).reduce((n, l) => n + l.value, 0);
 
 /** Whether a creature of one size may grab or grapple one of another: up to one size category larger. */
 export function mayHold(size, theirs, more = 0) {
@@ -66,10 +78,10 @@ const holdOf = effect => effect.flags?.[ID]?.hold ?? null;
 /** The effects by which a creature is held. */
 export const holdsOn = actor => (actor?.effects ?? []).filter(e => holdOf(e));
 /** The tokens of this scene a creature holds. */
-export function heldBy(actor, scene = canvas?.scene) {
+export function heldBy(actor, scene = tokenIn(actor)?.parent ?? canvas?.scene) {
   return (scene?.tokens ?? []).filter(t => t.actor && holdsOn(t.actor).some(e => holdOf(e).by === actor.uuid));
 }
-const tokenOf = actor => actor?.token ?? actor?.getActiveTokens?.()[0]?.document ?? null;
+const tokenOf = actor => tokenIn(actor);
 const where = token => ({ scene: token.parent.id, token: token.id });
 
 /** The effect that holds: its statuses, what it takes off attacks, and who holds. */
@@ -222,10 +234,10 @@ export async function grapple(actor, { free = false, held = false, token = null,
   const { weaponNumbers, rollContext, promptCheck } = await import("./rolls.mjs");
   const staff = rules.has("wanShenGrapple") ? (actor.itemTypes?.weapon ?? []).find(w => (w.system.carry === "held") && /wan-?shen/i.test(w.name)) : null;
   const staffBonus = staff ? weaponNumbers(actor, staff, rollContext(actor)).attack : null;
-  const plain = actor.system.grapple?.total ?? 0, theirs = target.actor.system.grapple?.total ?? 0;
+  const plain = actor.system.grapple?.total ?? 0, theirs = (target.actor.system.grapple?.total ?? 0) + grappleBonus(target.actor);
   // Latched on already: so much more against it.
   const latched = target.actor.effects.some(e => e.flags?.[ID]?.latchedBy === actor.uuid) ? (actor.system.modifiers?.totals?.["grapple.latched"] ?? 0) : 0;
-  const mine = plain + latched + bonus;
+  const mine = plain + latched + bonus + grappleBonus(actor);
   const label = o => o.weapon ? G("option.weapon", { name: o.weapon.name, damage: o.weapon.system.damage }) : G(`option.${o.id}`);
   const picked = forced ? { option: forced, damage: crush } : await foundry.applications.api.DialogV2.prompt({
     window: { title: G("title", { name: target.name }), icon: "fa-solid fa-hand-fist" }, classes: ["saga", "saga-roll-window"], position: { width: 440 }, rejectClose: false,
@@ -256,7 +268,7 @@ export async function grapple(actor, { free = false, held = false, token = null,
   if ( kind && round ) await actor.setFlag(ID, "grappleUsed", { round, kind });
   // The defender's check is its own: a card it may spend a Force Point on or reroll, and the outcome follows it.
   // The attacker's check: a card of its own, so a Force Point, a reroll or a bonus for the moment counts.
-  const fixed = [...(latched ? [{ value: latched, label: G("latchedBonus") }] : []), ...(bonus ? [{ value: bonus, label: G("given") }] : [])];
+  const fixed = [...(latched ? [{ value: latched, label: G("latchedBonus") }] : []), ...(bonus ? [{ value: bonus, label: G("given") }] : []), ...grappleLines(actor.system.modifiers?.reminders)];
   const card = await promptCheck(actor, { mod: asStaff ? staffBonus : plain, flavor: G("checkFlavor", { name: target.name }) + (asStaff ? ` (${staff.name})` : ""), targets: ["grapple"], fast: !!forced,
     use: { free: true, when: ["grapple"], tags: ["grapple", ...(kind ? [kind] : [])], resolve: () => ({ fixed, notes: both ? [G("pinAndTrip")] : [], dc: null, outcome: null, gains: null }) } });
   if ( !card ) return;
@@ -284,7 +296,7 @@ async function resist(message, { fast = false } = {}) {
   // Steadier against being tripped (Sluissi).
   const steady = ["trip", "tripThrow"].includes(ask.option) ? (actor.system.modifiers?.totals?.["grapple.versusTrip"] ?? 0) : 0;
   const card = await promptCheck(actor, { mod: actor.system.grapple?.total ?? 0, flavor: G("resistFlavor", { name: fromUuidSync(ask.attacker)?.name ?? "" }), targets: ["grapple"], fast,
-    use: { free: true, when: ["grapple"], tags: ["grapple", "resist"], resolve: () => ({ fixed: steady ? [{ value: steady, label: G("versusTrip") }] : [], notes: [G("toBeat", { n: ask.attack })], dc: null, outcome: null, gains: null }) } });
+    use: { free: true, when: ["grapple"], tags: ["grapple", "resist"], resolve: () => ({ fixed: [...(steady ? [{ value: steady, label: G("versusTrip") }] : []), ...grappleLines(actor.system.modifiers?.reminders)], notes: [G("toBeat", { n: ask.attack })], dc: null, outcome: null, gains: null }) } });
   if ( !card ) return;
   await card.update({ [`flags.${ID}.grappleAnswer`]: message.id });
   return relay("settleGrapple", { ask: message.id, defense: card.flags?.[ID]?.roll?.total ?? 0 });
@@ -380,9 +392,9 @@ export async function breakGrab(actor) {
     if ( !holdOf(e).opposed ) { cleared.push(e); continue; }
     const by = fromUuidSync(holdOf(e).by);
     const mine = await promptCheck(actor, { mod: actor.system.grapple?.total ?? 0, flavor: G("breakFlavor", { name: holdOf(e).byName }), targets: ["grapple"],
-      use: { free: true, when: ["grapple"], tags: ["grapple", "break free"], resolve: () => ({ fixed: [], notes: [], dc: null, outcome: null, gains: null }) } });
+      use: { free: true, when: ["grapple"], tags: ["grapple", "break free"], resolve: () => ({ fixed: grappleLines(actor.system.modifiers?.reminders), notes: [], dc: null, outcome: null, gains: null }) } });
     if ( !mine ) return;
-    const theirs = await new foundry.dice.Roll("1d20 + @mod", { mod: by?.system.grapple?.total ?? 0 }).evaluate();
+    const theirs = await new foundry.dice.Roll("1d20 + @mod", { mod: (by?.system.grapple?.total ?? 0) + grappleBonus(by) }).evaluate();
     await theirs.toMessage({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: by }), flavor: escape(G("holdsOnFlavor", { name: actor.name })) });
     ((mine.flags?.[ID]?.roll?.total ?? 0) > theirs.total ? cleared : held).push(e);
   }
@@ -412,8 +424,8 @@ export const freeTrip = (actor, token, bonus = 0) => token?.actor ? grapple(acto
 export async function pull(actor, token, squares = 0, { strength = false, into = false } = {}) {
   const doc = token?.document ?? token, them = doc?.actor, mine = tokenOf(actor);
   if ( !them || !mine || (mine.parent !== doc.parent) ) return;
-  const a = await new foundry.dice.Roll("1d20 + @mod", { mod: actor.system.grapple?.total ?? 0 }).evaluate();
-  const d = await new foundry.dice.Roll("1d20 + @mod", { mod: (strength ? (them.system.abilities?.str?.mod ?? 0) : (them.system.grapple?.total ?? 0)) + (them.system.modifiers?.totals?.["grapple.versusPull"] ?? 0) }).evaluate();
+  const a = await new foundry.dice.Roll("1d20 + @mod", { mod: (actor.system.grapple?.total ?? 0) + grappleBonus(actor) }).evaluate();
+  const d = await new foundry.dice.Roll("1d20 + @mod", { mod: (strength ? (them.system.abilities?.str?.mod ?? 0) : ((them.system.grapple?.total ?? 0) + grappleBonus(them))) + (them.system.modifiers?.totals?.["grapple.versusPull"] ?? 0) }).evaluate();
   const won = a.total >= d.total, g = doc.parent.grid.size;
   if ( won ) {
     const dx = Math.sign(mine.x - doc.x), dy = Math.sign(mine.y - doc.y);
@@ -442,9 +454,9 @@ export async function shove(actor, token, per = 5) {
   if ( !them || !mine || (mine.parent !== doc.parent) ) return;
   const { promptCheck } = await import("./rolls.mjs");
   const card = await promptCheck(actor, { mod: actor.system.grapple?.total ?? 0, flavor: G("shoveFlavor", { name: doc.name }), targets: ["grapple"],
-    use: { free: true, when: ["grapple"], tags: ["grapple", "shove"], resolve: () => ({ fixed: [], notes: [], dc: null, outcome: null, gains: null }) } });
+    use: { free: true, when: ["grapple"], tags: ["grapple", "shove"], resolve: () => ({ fixed: grappleLines(actor.system.modifiers?.reminders), notes: [], dc: null, outcome: null, gains: null }) } });
   if ( !card ) return;
-  const a = card.flags?.[ID]?.roll?.total ?? 0, d = await new foundry.dice.Roll("1d20 + @mod", { mod: them.system.grapple?.total ?? 0 }).evaluate();
+  const a = card.flags?.[ID]?.roll?.total ?? 0, d = await new foundry.dice.Roll("1d20 + @mod", { mod: (them.system.grapple?.total ?? 0) + grappleBonus(them) }).evaluate();
   const n = (a >= d.total) ? Math.floor((a - d.total) / per) : 0, g = doc.parent.grid.size;
   if ( n > 0 ) {
     const dx = Math.sign(doc.x - mine.x), dy = Math.sign(doc.y - mine.y);

@@ -114,6 +114,27 @@ float ridged3d(vec3 p){ float s = 0.0, a = 0.5; for ( int i = 0; i < 6; i++ ) { 
 vec3 grain(vec2 at){ return vec3((hash21(at) + hash21(at + 71.7) - 1.0) / 255.0); }
 `;
 
+/* ---------- Brightness ---------- */
+
+/**
+ * How a colour is made brighter or dimmer, as shader text: `gained(colour, gain)`. Below 1 it is a plain dimming. Above 1 the
+ * faint parts gain the most and nothing passes white, so a bright backdrop is not a washed-out one and the stars keep their colours.
+ * `gainOf` is the same sum for one number, for tests and for looks that work in JavaScript.
+ */
+export const GAIN = `
+vec3 gained(vec3 c, float g){ return g > 1.0 ? c * g / (1.0 + (g - 1.0) * min(c, vec3(4.0))) : c * g; }`;
+export function gainOf(value, gain) {
+  return gain > 1 ? value * gain / (1 + (gain - 1) * Math.min(value, 4)) : value * gain;
+}
+
+/** A shader's text with the look's brightness worked into what it puts out: the one place every layer of every look passes. */
+export function withGain(frag) {
+  if ( !/void\s+main\s*\(\s*\)/.test(frag) || frag.includes("uGainAll") ) return frag;
+  return `${frag.replace(/void\s+main\s*\(\s*\)/, "void mainAsMade()")}
+uniform float uGainAll;${GAIN}
+void main(){ mainAsMade(); gl_FragColor.rgb = gained(gl_FragColor.rgb, uGainAll); }`;
+}
+
 /* ---------- The stage a look is built on ---------- */
 
 function quad(PIXI, width, height) {
@@ -128,8 +149,8 @@ function quad(PIXI, width, height) {
  * A look's `make` ends with `return stage.done()`.
  */
 export class Stage {
-  constructor({ width, height, seed, options, PIXI, renderer }) {
-    Object.assign(this, { width, height, seed, options: options ?? {}, PIXI, renderer });
+  constructor({ width, height, seed, options, PIXI, renderer, gain = 1 }) {
+    Object.assign(this, { width, height, seed, options: options ?? {}, PIXI, renderer, gain: Number(gain) || 1 });
     this.short = Math.min(width, height);
     this.view = new PIXI.Container();
     this.timed = [];     // shaders that are given the time
@@ -143,7 +164,7 @@ export class Stage {
   /** A rectangle drawn by a fragment shader. `uTime`, `uSize` and `uPx` (map pixels to one screen pixel) are filled in. */
   layer(frag, uniforms = {}, { width = this.width, height = this.height, blend = null, timed = true, vert = VERT, geometry = null } = {}) {
     const PIXI = this.PIXI;
-    const shader = PIXI.Shader.from(vert, frag, { uSize: [width, height], uTime: 0, uPx: 1, ...uniforms });
+    const shader = PIXI.Shader.from(vert, withGain(frag), { uSize: [width, height], uTime: 0, uPx: 1, uGainAll: this.gain, ...uniforms });
     const mesh = new PIXI.Mesh(geometry ?? quad(PIXI, width, height), shader);
     shader.update = () => {
       const m = mesh.worldTransform;
@@ -164,14 +185,15 @@ export class Stage {
   }
 
   /** Draw a shader once into a texture. Without a renderer (no map yet) the texture stays empty. */
-  bake(frag, uniforms, width, height, { repeat = false, mipmap = false, into = null, at = null, clear = true } = {}) {
+  bake(frag, uniforms, width, height, { repeat = false, mipmap = false, into = null, at = null, clear = true, gain = false } = {}) {
     const PIXI = this.PIXI;
     const rt = into ?? PIXI.RenderTexture.create({ width, height, resolution: 1, scaleMode: PIXI.SCALE_MODES.LINEAR,
       wrapMode: repeat ? PIXI.WRAP_MODES.REPEAT : PIXI.WRAP_MODES.CLAMP, mipmap: mipmap ? PIXI.MIPMAP_MODES.ON : PIXI.MIPMAP_MODES.OFF });
     if ( !into ) this.trash.push(rt);
     if ( !this.renderer ) return rt;
     const w = at?.width ?? width, h = at?.height ?? height;
-    const shader = PIXI.Shader.from(VERT, frag, { uSize: [w, h], uTime: 0, uPx: 1, ...uniforms });
+    // A texture shown by a layer gets its brightness there; one shown as a plain sprite (`gain`) gets it here.
+    const shader = PIXI.Shader.from(VERT, gain ? withGain(frag) : frag, { uSize: [w, h], uTime: 0, uPx: 1, uGainAll: this.gain, ...uniforms });
     const mesh = new PIXI.Mesh(quad(PIXI, w, h), shader);
     if ( at ) mesh.position.set(at.x, at.y);
     this.renderer.render(mesh, { renderTexture: rt, clear });
@@ -191,6 +213,9 @@ export class Stage {
     hold.scale.set(scale); hold.position.set(-x * scale, -y * scale);
     object.children?.forEach?.(c => { c.fixedPx = 1 / scale; });
     object.fixedPx = 1 / scale;
+    // The layer that shows this picture brightens it; it is taken as made, or it would be brightened twice.
+    const asMade = o => { if ( o.shader?.uniforms && ("uGainAll" in o.shader.uniforms) ) o.shader.uniforms.uGainAll = 1; o.children?.forEach?.(asMade); };
+    asMade(object);
     this.renderer.render(hold, { renderTexture: rt, clear: true });
     hold.removeChild(object);
     hold.destroy();

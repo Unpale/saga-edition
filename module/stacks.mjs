@@ -5,6 +5,9 @@
  * Adding one more of something already carried raises the count of the line that is there.
  */
 
+import { sameLicence } from "./loot-rules.mjs";
+import { registerLicences } from "./licence.mjs";
+
 /** What can be a stack: equipment, and weapons that are thrown. */
 export const STACKING = ["equipment", "weapon"];
 
@@ -49,7 +52,7 @@ export async function returnOne(item) {
 /** One of a stack is on the floor: a line of its own on the sheet, marked dropped, with any others already there. */
 export async function dropOne(item, n = 1) {
   const actor = item.parent;
-  const there = actor.items.find(i => (i !== item) && (i.type === item.type) && (i.system.carry === "dropped") && (i.name.trim().toLowerCase() === item.name.trim().toLowerCase()));
+  const there = actor.items.find(i => (i !== item) && (i.type === item.type) && (i.system.carry === "dropped") && (i.name.trim().toLowerCase() === item.name.trim().toLowerCase()) && sameLicence(i, item));
   if ( there ) return there.update({ "system.quantity": (there.system.quantity ?? 0) + n });
   const data = item.toObject(); delete data._id; data.system.quantity = n; data.system.carry = "dropped";
   return actor.createEmbeddedDocuments("Item", [data]);
@@ -61,8 +64,8 @@ export function stacksWith(existing, incoming) {
     && (existing.name.trim().toLowerCase() === incoming.name.trim().toLowerCase())
     // (What lies on the floor is a line of its own.)
     && ((existing.system?.carry === "dropped") === (incoming.system?.carry === "dropped"))
-    // (Nor does what is carried without a licence join what is not.)
-    && ((existing.system?.licence === "none") === (incoming.system?.licence === "none"));
+    // (A licence is for one object: only what stands alike lies together.)
+    && sameLicence(existing, incoming);
 }
 
 /** A count changed by a step, never under nothing. */
@@ -82,6 +85,8 @@ export function changesUseOnly(changes, count, joined = false) {
 }
 
 export function registerStacks() {
+  // What becomes of a licence as a thing changes hands is settled first: it decides which line a thing joins.
+  registerLicences();
   Hooks.on("preUpdateItem", (item, changes, options, userId) => {
     if ( !item.parent || !item.system?.useOnly || game.users.get(userId)?.isGM || !changesUseOnly(changes, item.system.quantity ?? 0, !!options?.sagaStack) ) return;
     ui.notifications.warn(game.i18n.format("SAGA.Item.useOnlyRefused", { name: item.name }));

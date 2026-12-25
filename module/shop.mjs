@@ -290,6 +290,9 @@ export function waiveFees(actor, lines) {
   return used;
 }
 
+/** What a character knows how to take off the black market's multiplier: for anything, or (a modifier's `onlyFor`) for one rating. */
+const marketLess = (actor, licence) => actor ? (actor.system.modifiers?.totals?.["market.less"] ?? 0) + rollModifiers(actor.system.modifiers?.reminders ?? [], ["market.less"], "", { tags: [licence] }).bonus : 0;
+
 /** The price of a product for a character at a vendor. */
 export function costTo(actor, v, product, size = "") {
   if ( v.issue ) { const price = (v.issue.free && / armor$/.test(product.shelf)) ? 0 : Math.round(product.price * (product.sizes?.[size || product.size] ?? 1)); return { was: price, full: price, price, fee: 0 }; }
@@ -297,7 +300,7 @@ export function costTo(actor, v, product, size = "") {
   // What the buyer knows whom to ask for: so much per cent off, by whether the goods are hard to come by.
   const plain = ["", "licensed"].includes(licenceOf(product.av)) && !(product.av ?? []).includes("rare");
   const cheaper = actor ? (actor.system.modifiers?.totals?.["shop.less"] ?? 0) + rollModifiers(actor.system.modifiers?.reminders ?? [], ["shop.less"], "", { when: ["atVendor", ...(plain ? ["openGoods"] : [])] }).bonus : 0;
-  const favor = favorAt(actor, v.id), out = priceFor({ list: product.price, price: s?.price ?? null, times: product.sizes?.[size || product.size] ?? 1, licence: licenceOf(product.av), law: v.law, less: actor?.system?.modifiers?.totals?.["market.less"] ?? 0, discount: v.discount + favor.discount + cheaper, won: !!(actor && bargainOf(actor, v, product.key)?.ok) });
+  const favor = favorAt(actor, v.id), out = priceFor({ list: product.price, price: s?.price ?? null, times: product.sizes?.[size || product.size] ?? 1, licence: licenceOf(product.av), law: v.law, less: marketLess(actor, licenceOf(product.av)), discount: v.discount + favor.discount + cheaper, won: !!(actor && bargainOf(actor, v, product.key)?.ok) });
   if ( favor.free.includes(licenceOf(product.av)) ) out.fee = 0;
   return out;
 }
@@ -332,8 +335,12 @@ export async function goodsOf(lines) {
   const items = [], crafts = [], whole = [];
   for ( const l of lines ) {
     if ( l.product.service ) continue;
-    // Bought with its licence: the thing says so.
-    const permit = d => { if ( l.licensed && OBJECTS.includes(d.type) && (d.type !== "upgrade") && licenceOf([...(d.system.availability ?? [])]) ) d.system.licence = "held"; return d; };
+    // Bought with its licence, or without one on the black market: the thing says so. (A licence somebody else had for it is theirs.)
+    const permit = d => {
+      if ( d.flags?.[ID]?.holder ) delete d.flags[ID].holder;
+      if ( OBJECTS.includes(d.type) && (d.type !== "upgrade") && licenceOf([...(d.system.availability ?? [])]) ) d.system.licence = l.licence ?? "";
+      return d;
+    };
     // One kept whole is handed over as it stands, upgrades and all.
     if ( l.product.data ) {
       for ( let i = 0; i < l.n; i++ ) {
@@ -369,7 +376,7 @@ export async function checkout(actor, v, cart) {
   if ( total > have ) { ui.notifications.warn(T("tooDear", { total: cr(total), have: cr(have) })); return false; }
   // A droid or a ship is a sheet of its own, which a player may need the GM's client for.
   if ( lines.some(l => l.product.actor) && !game.user.can("ACTOR_CREATE") && !game.users.activeGM ) { ui.notifications.warn(T("needsGM")); return false; }
-  const goods = await goodsOf(lines.map(l => ({ ...l, licensed: v.law === "fee" })));
+  const goods = await goodsOf(lines.map(l => ({ ...l, licence: { fee: "held", black: "none" }[v.law] ?? "" })));
   if ( !goods ) return false;
   const { items, crafts, whole } = goods;
   const only = lines.filter(l => l.product.one).map(l => l.product.key);

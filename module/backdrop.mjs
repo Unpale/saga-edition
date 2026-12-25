@@ -22,6 +22,7 @@
  */
 import { registerLooks } from "./backdrop-looks.mjs";
 import { addTool } from "./toolbar.mjs";
+import { registerWeather } from "./weather.mjs";
 
 const ID = "saga-edition";
 const B = (key, data) => data ? game.i18n.format(`SAGA.Backdrop.${key}`, data) : game.i18n.localize(`SAGA.Backdrop.${key}`);
@@ -53,10 +54,19 @@ export function cleanBackdrop(raw) {
   return { kind, seed, options: (raw?.options && (typeof raw.options === "object")) ? { ...raw.options } : {}, brightness: brightnessOf(raw?.brightness) };
 }
 
-/** How bright the whole backdrop is shown, in hundredths: 100 as it was made, down to 10. Dimmer scenery leaves the tokens easier to read. */
+/** How bright the whole backdrop is shown, in hundredths: 100 as it was made, down to 10, up to 200. Dimmer scenery leaves the tokens easier to read. */
 export function brightnessOf(value) {
   const n = (value === "" || value === null || value === undefined) ? NaN : Number(value);
-  return Number.isFinite(n) ? Math.min(100, Math.max(10, Math.round(n))) : 100;
+  return Number.isFinite(n) ? Math.min(200, Math.max(10, Math.round(n))) : 100;
+}
+
+/**
+ * How a brightness reaches the picture. A look that says `gain: true` is handed `gain` (1 = as made) and builds itself that
+ * bright, which costs nothing while it runs. Any other look can only be dimmed, by a black veil over it (`veil`, 0 = none).
+ */
+export function brightnessFor(def, brightness) {
+  const gain = brightnessOf(brightness) / 100;
+  return def?.gain ? { gain, veil: 0 } : { gain: 1, veil: Math.max(0, 1 - gain) };
 }
 
 /** A scene's backdrop: `{ kind, seed, options, brightness }`; `kind: ""` is none. */
@@ -132,12 +142,26 @@ export function hasHandles(data) {
   return !!def && handlesOf(def, optionsFor(def, options), 1, 1).length > 0;
 }
 
+/** The look an update gives a scene, however the update was written; undefined when it does not say. */
+export function changedKind(changed) {
+  const key = `flags.${ID}.backdrop`, whole = changed?.[key] ?? changed?.flags?.[ID]?.backdrop;
+  return changed?.[`${key}.kind`] ?? whole?.kind ?? whole?.value?.kind;
+}
+
+/** Whether an update must switch the global light on: the scene had no backdrop, gets one, and would be left unlit. */
+export function lightsOn(kindBefore, kindAfter, lit) {
+  return !kindBefore && !!kindAfter && REGISTRY.has(kindAfter) && !lit;
+}
+
 /** Build a backdrop's picture. Null when there is none to build. */
 export function makeBackdrop(data, { width, height, PIXI, renderer = null }) {
-  const { kind, seed, options } = cleanBackdrop(data), def = REGISTRY.get(kind);
+  const { kind, seed, options, brightness } = cleanBackdrop(data), def = REGISTRY.get(kind);
   if ( !def ) return null;
-  const made = def.make({ width, height, seed, options: optionsFor(def, options), PIXI, renderer });
-  return made?.view ? made : null;
+  const { gain, veil } = brightnessFor(def, brightness);
+  const made = def.make({ width, height, seed, options: optionsFor(def, options), PIXI, renderer, gain });
+  if ( !made?.view ) return null;
+  made.veil = veil;
+  return made;
 }
 
 /** The moment a still picture shows: far enough in for everything to be on its way. */
@@ -192,7 +216,7 @@ function draw(over = null) {
   const edge = new PIXI.Graphics().beginFill(0xffffff, 1).drawRect(0, 0, rect.width, rect.height).endFill();
   // The brightness is a veil of black over the whole of it, so it works for any look.
   const veil = new PIXI.Graphics().beginFill(0x000000, 1).drawRect(0, 0, rect.width, rect.height).endFill();
-  veil.alpha = 1 - data.brightness / 100;
+  veil.alpha = made.veil ?? 0;
   holder.addChild(made.view, edge, veil);
   made.view.mask = edge;
   // Below the scene's own picture, the tiles and the tokens; the grid is drawn over all of those.
@@ -376,7 +400,7 @@ function tabHTML(scene, active) {
         <input type="number" step="1" name="${NAME}.seed" value="${data.seed}">
         <button type="button" data-backdrop-reseed>${escape(B("reseed"))}</button></div></div>
       <div class="form-group"><label>${escape(B("brightness"))}</label><div class="form-fields">
-        <range-picker name="${NAME}.brightness" min="10" max="100" step="5" value="${data.brightness}"></range-picker></div></div>
+        <range-picker name="${NAME}.brightness" min="10" max="200" step="5" value="${data.brightness}"></range-picker></div></div>
       <canvas class="saga-backdrop-preview" width="560" height="315"></canvas>
     </fieldset>
     <div data-backdrop-options>${def ? optionsHTML(def, optionsFor(def, data.options)) : ""}</div>
@@ -422,7 +446,7 @@ function preview(section, scene) {
     texture = PIXI.RenderTexture.create({ width: target.width, height: target.height, resolution: 1 });
     renderer.render(hold, { renderTexture: texture, clear: true });
     ctx.drawImage(renderer.extract.canvas(texture), 0, 0, target.width, target.height);
-    ctx.fillStyle = `rgba(0, 0, 0, ${1 - data.brightness / 100})`; ctx.fillRect(0, 0, target.width, target.height);
+    if ( made.veil ) { ctx.fillStyle = `rgba(0, 0, 0, ${made.veil})`; ctx.fillRect(0, 0, target.width, target.height); }
     hold.removeChild(made.view); hold.destroy();
   } catch ( err ) { console.error("Saga Edition | The backdrop's preview could not be drawn.", err); }
   finally { try { made?.destroy?.(); made?.view?.destroy?.({ children: true }); } catch ( err ) { /* already gone */ } texture?.destroy(true); }
@@ -466,6 +490,7 @@ function onRenderSceneConfig(app, element) {
 
 export function registerBackdrops() {
   registerLooks(registerBackdrop);
+  registerWeather();
   game.settings.register(ID, "backdropStill", { name: "SAGA.Backdrop.still.name", hint: "SAGA.Backdrop.still.hint", scope: "client", config: true, type: Boolean, default: false, onChange: () => draw() });
   addTool("sagaBackdropMove", { title: "SAGA.Backdrop.move.title", icon: "fa-solid fa-arrows-up-down-left-right", gm: true, when: () => !!canvas?.scene && hasHandles(backdropOf(canvas.scene)), open: () => toggleMoving() });
   Hooks.on("canvasReady", () => { draw(); offerMoving(); });
@@ -473,6 +498,13 @@ export function registerBackdrops() {
   Hooks.on("updateScene", (scene, changed) => {
     if ( !scene.isView || !foundry.utils.hasProperty(changed, `flags.${ID}.backdrop`) ) return;
     draw(); offerMoving();
+  });
+  // A space scene is lit everywhere: giving a scene its first backdrop switches its global light on, in the same update.
+  Hooks.on("preUpdateScene", (scene, changed, options, userId) => {
+    if ( userId !== game.user.id ) return;
+    if ( !lightsOn(backdropOf(scene).kind, changedKind(changed), foundry.utils.getProperty(changed, "environment.globalLight.enabled") ?? scene.environment?.globalLight?.enabled) ) return;
+    foundry.utils.setProperty(changed, "environment.globalLight.enabled", true);
+    ui.notifications.info(B("lit"));
   });
   Hooks.on("canvasPan", () => {
     const zoom = canvas.stage?.scale?.x ?? 1;

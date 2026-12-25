@@ -4,7 +4,7 @@
  * confirms the arrival and, in cartography, chooses the picture and marks the worlds; the players watch, and whoever
  * astrogates plots the jump. What it all means is in galaxy.mjs.
  */
-import { GALAXY, stateNow, save, worldOf, withWorld, withoutWorld, courseTo, visitsOf, dayOf, progress, shipOf, daysText, factsOf, astrogators, plotJump, confirmArrival, syncScenes, cleanWorld } from "./galaxy.mjs";
+import { GALAXY, stateNow, save, worldOf, withWorld, withoutWorld, courseTo, visitsOf, dayOf, progress, shipOf, daysText, factsOf, astrogators, plotJump, confirmArrival, syncScenes, cleanWorld, zoomAbout, panWithin } from "./galaxy.mjs";
 
 const ID = "saga-edition";
 const G = (key, data) => data ? game.i18n.format(`SAGA.Galaxy.${key}`, data) : game.i18n.localize(`SAGA.Galaxy.${key}`);
@@ -31,7 +31,7 @@ function plateHTML(data, ui, now) {
   let craft = "";
   if ( from && dest && (gone !== null) ) {
     const x = (from.x + (dest.x - from.x) * gone) * W, y = (from.y + (dest.y - from.y) * gone) * H, turn = Math.atan2((dest.y - from.y) * H, (dest.x - from.x) * W) * 180 / Math.PI;
-    craft = `<g class="craft" transform="translate(${Math.round(x * 10) / 10} ${Math.round(y * 10) / 10}) rotate(${Math.round(turn)})"><path d="M-46 0 L-10 0" /><path class="hull" d="M9 0 L-7 -5.5 L-3 0 L-7 5.5 Z" /></g>`;
+    craft = `<g transform="translate(${Math.round(x * 10) / 10} ${Math.round(y * 10) / 10}) rotate(${Math.round(turn)})"><g class="craft"><path d="M-46 0 L-10 0" /><path class="hull" d="M9 0 L-7 -5.5 L-3 0 L-7 5.5 Z" /></g></g>`;
   }
   const marks = data.worlds.map(w => {
     const days = visitsOf(data, w.id).map(dayOf), here = (w.id === data.at) && (course?.state !== "jump");
@@ -53,8 +53,9 @@ function plateHTML(data, ui, now) {
     </svg>
     <div class="scan" aria-hidden="true"></div>
     ${marks}
-    <span class="stamp tl">${esc(G("day", { n: dayOf(now) }))}</span>${data.worlds.length ? `<span class="stamp br">${esc(G((data.worlds.length === 1) ? "chartedOne" : "charted", { n: data.worlds.length }))}</span>` : ""}
-  </div>`;
+  </div>
+  <span class="stamp tl">${esc(G("day", { n: dayOf(now) }))}</span>${data.worlds.length ? `<span class="stamp br">${esc(G((data.worlds.length === 1) ? "chartedOne" : "charted", { n: data.worlds.length }))}</span>` : ""}
+  <div class="zoom"><button type="button" data-act="zoomOut" aria-label="${esc(G("zoom.out"))}" data-tooltip="${esc(G("zoom.out"))}"><i class="fa-solid fa-minus" inert></i></button><button type="button" data-act="zoomIn" aria-label="${esc(G("zoom.in"))}" data-tooltip="${esc(G("zoom.in"))}"><i class="fa-solid fa-plus" inert></i></button><button type="button" data-act="fit" aria-label="${esc(G("zoom.fit"))}" data-tooltip="${esc(G("zoom.fit"))}"><i class="fa-solid fa-expand" inert></i></button></div>`;
 }
 
 /** The whole window. `env`: gm, mayPlot (this user may plot the jump), now (the world's clock), ship (its name), drive (its hyperdrive's class). */
@@ -125,6 +126,9 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
 
   ui = { sel: "", out: "", edit: false, adding: false };
 
+  /** This viewer's own view of the chart: how many times the size that fits, and how far it is moved (galaxy.mjs zoomAbout). */
+  view = { k: 1, x: 0, y: 0 };
+
   get title() { return G("title"); }
 
   /** @override */
@@ -143,6 +147,37 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     content.innerHTML = result;
     content.onclick = event => this.#click(event);
     content.onpointerdown = event => this.#grab(event);
+    // The wheel, or a pinch on a touchpad, zooms about the pointer.
+    content.onwheel = event => {
+      const chart = event.target.closest(".chart");
+      if ( !chart ) return;
+      event.preventDefault();
+      this.#zoom(this.view.k * Math.exp(-event.deltaY * (event.ctrlKey ? 0.01 : 0.0015)), event);
+    };
+    this.#show();
+  }
+
+  /** The view put on the chart as it is drawn now. */
+  #show(view = this.view) {
+    const chart = this.element?.querySelector(".chart"), plate = chart?.querySelector(".plate");
+    if ( !plate ) return;
+    plate.style.setProperty("--k", 1);
+    const fit = { w: plate.offsetWidth, h: plate.offsetHeight }, room = { w: chart.clientWidth, h: chart.clientHeight };
+    this.view = panWithin(view, fit, room);
+    plate.style.setProperty("--k", this.view.k);
+    plate.style.transform = `translate(${Math.round(this.view.x)}px, ${Math.round(this.view.y)}px)`;
+    chart.querySelector('[data-act="fit"]').disabled = this.view.k <= 1;
+    chart.querySelector('[data-act="zoomOut"]').disabled = this.view.k <= 1;
+    chart.querySelector('[data-act="zoomIn"]').disabled = this.view.k >= 8;
+  }
+
+  /** Zoom to a size about where a pointer is (about the middle with none). */
+  #zoom(to, event = null) {
+    // (The picture is centred in the chart's inside, which its padding may put off the middle of its box.)
+    const chart = this.element.querySelector(".chart"), box = chart.getBoundingClientRect(), pad = getComputedStyle(chart), n = key => parseFloat(pad[key]) || 0;
+    const middle = { x: box.left + n("paddingLeft") + ((box.width - n("paddingLeft") - n("paddingRight")) / 2), y: box.top + n("paddingTop") + ((box.height - n("paddingTop") - n("paddingBottom")) / 2) };
+    const p = event ? { x: event.clientX - middle.x, y: event.clientY - middle.y } : { x: 0, y: 0 };
+    this.#show(zoomAbout(this.view, to, p));
   }
 
   async #click(event) {
@@ -158,6 +193,9 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     if ( b.dataset.world ) { ui.sel = b.dataset.world; return this.render(); }
     const data = stateNow(), sel = worldOf(data, ui.sel);
     switch ( b.dataset.act ) {
+      case "zoomIn": return this.#zoom(this.view.k * 1.5);
+      case "zoomOut": return this.#zoom(this.view.k / 1.5);
+      case "fit": return this.#show({ k: 1, x: 0, y: 0 });
       case "edit": ui.edit = !ui.edit; ui.adding = false; return this.render();
       case "add": ui.adding = !ui.adding; return this.render();
       case "chart": return new foundry.applications.apps.FilePicker.implementation({ type: "image", current: data.map.img, callback: path => {
@@ -182,10 +220,47 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     }
   }
 
+  /** Two fingers on the chart: pinching zooms about the point between them. */
+  #touches = new Map();
+
+  /** A drag on the chart moves the view; in cartography a drag that starts on a world's mark moves that world instead. */
+  #pan(event) {
+    const chart = event.target.closest(".chart");
+    if ( !chart || event.target.closest(".tools, .zoom") ) return;
+    const touches = this.#touches, from = { ...this.view }, start = { x: event.clientX, y: event.clientY };
+    touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    let moved = false, spread = 0;
+    const move = ev => {
+      if ( !touches.has(ev.pointerId) ) return;
+      touches.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      if ( touches.size >= 2 ) {
+        const [a, b] = [...touches.values()], now = Math.hypot(a.x - b.x, a.y - b.y);
+        if ( spread && now ) this.#zoom(this.view.k * (now / spread), { clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2 });
+        spread = now; moved = true;
+        return;
+      }
+      if ( spread ) return;
+      if ( !moved && (Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < 4) ) return;
+      moved = true;
+      chart.classList.add("panning");
+      this.#show({ k: from.k, x: from.x + (ev.clientX - start.x), y: from.y + (ev.clientY - start.y) });
+    };
+    const up = ev => {
+      touches.delete(ev.pointerId);
+      if ( ev.pointerId !== event.pointerId ) return;
+      for ( const type of ["pointermove", "pointerup", "pointercancel"] ) window.removeEventListener(type, (type === "pointermove") ? move : up);
+      chart.classList.remove("panning");
+      // (The click that ends a drag neither marks a world nor picks one.)
+      if ( moved ) { this.dragged = true; setTimeout(() => { this.dragged = false; }, 0); }
+    };
+    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+  }
+
   /** In cartography a world is moved by dragging its mark. */
   #grab(event) {
     const mark = event.target.closest("button[data-world]"), plate = event.target.closest(".plate");
-    if ( !this.ui.edit || this.ui.adding || !mark || !plate || (event.button !== 0) ) return;
+    if ( event.button !== 0 ) return;
+    if ( !this.ui.edit || this.ui.adding || !mark || !plate ) return this.#pan(event);
     const box = plate.getBoundingClientRect(), start = { x: event.clientX, y: event.clientY };
     let moved = false;
     const at = ev => ({ x: Math.min(1, Math.max(0, (ev.clientX - box.left) / box.width)), y: Math.min(1, Math.max(0, (ev.clientY - box.top) / box.height)) });

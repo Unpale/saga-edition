@@ -38,7 +38,8 @@
       {
         "label": "Leave no trace of tampering",
         "value": 5,
-        "to": "dc"
+        "to": "dc",
+        "auto": "askUnlessItem:traceless tampering"
       }
     ],
     "take10": true,
