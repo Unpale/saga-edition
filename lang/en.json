@@ -5560,7 +5560,9 @@
       "failed": "failed",
       "notDone": "could not be done: look at the bench",
       "gone": "no longer there",
-      "builtLine": "{made} of {n} hours made, {built} built"
+      "builtLine": "{made} of {n} hours made, {built} built",
+      "pageMonth": "The Month",
+      "pageWork": "Work by Day"
     },
     "Creature": {
       "lit": "{name} is in the light: two persistent steps down the condition track.",
@@ -13439,7 +13441,10 @@
       "weekdayName": "Name of day {n}",
       "sum": "{n} days",
       "save": "Set the Date",
-      "yearOf": "Year {n}"
+      "yearOf": "Year {n}",
+      "monthOf": "Month {n}",
+      "earlier": "The month before",
+      "later": "The month after"
     }
   }
 }

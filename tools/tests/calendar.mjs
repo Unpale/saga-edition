@@ -1,6 +1,6 @@
 // The date: counted from one known day, forward and back. Run: node tools/tests/calendar.mjs
 globalThis.foundry = { utils: { escapeHTML: s => s } }; globalThis.game = {}; globalThis.Hooks = {};
-const { cleanCalendar, dateOf, dateWords, yearLength, BLANK, YEAR_DAYS } = await import("../../module/calendar.mjs");
+const { cleanCalendar, dateOf, dateWords, yearLength, monthPage, BLANK, YEAR_DAYS } = await import("../../module/calendar.mjs");
 let pass = 0, fail = 0;
 const is = (what, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); ok ? pass++ : fail++; if ( !ok ) console.log("FAIL", what, JSON.stringify(got), "wanted", JSON.stringify(want)); };
 const cal = cleanCalendar({});
@@ -26,4 +26,9 @@ is("long: an unnamed weekday is left out", dateWords(dateOf(46, set), set, { lon
 is("a day past its month is pulled in", cleanCalendar({ month: 3, day: 31 }).day, 30);
 is("bad lengths fall back", cleanCalendar({ lengths: ["x", 0, 28] }).lengths.slice(0, 3), [31, 1, 28]);
 is("the blank is not changed", BLANK.lengths[0], 31);
+is("this month's page", monthPage(40, cal), { year: 1, month: 2, first: 32, length: 31, lead: 3 });
+is("the month after", monthPage(40, cal, 1), { year: 1, month: 3, first: 63, length: 30, lead: 6 });
+is("the month before", monthPage(40, cal, -1), { year: 1, month: 1, first: 1, length: 31, lead: 0 });
+is("back over the year's start", monthPage(40, cal, -2), { year: 0, month: 12, first: -29, length: 30, lead: 5 });
+is("on over the year's end", monthPage(360, cal, 1), { year: 2, month: 1, first: 369, length: 31, lead: 4 });
 console.log(`${pass} pass, ${fail} fail`); if ( fail ) process.exit(1);

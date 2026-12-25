@@ -46,6 +46,18 @@ export function dateOf(n, cal) {
   return { year: cal.year + years, month, day: rest + 1, weekday: mod(cal.weekday - 1 + off, 7) + 1 };
 }
 
+/**
+ * A month as a page: the one `off` months after (or before) the month the clock's day `n` is in.
+ * @returns {{year: number, month: number, first: number, length: number, lead: number}} first: the clock's day of its 1st; lead: the days of the week before that 1st
+ */
+export function monthPage(n, cal, off = 0) {
+  const d = dateOf(n, cal);
+  let first = Math.floor(Number(n) || 1) - (d.day - 1), month = d.month, year = d.year;
+  for ( let i = 0; i < off; i++ ) { first += cal.lengths[month - 1]; month++; if ( month > 12 ) { month = 1; year++; } }
+  for ( let i = 0; i > off; i-- ) { month--; if ( month < 1 ) { month = 12; year--; } first -= cal.lengths[month - 1]; }
+  return { year, month, first, length: cal.lengths[month - 1], lead: dateOf(first, cal).weekday - 1 };
+}
+
 /** A date in words. Short: day/month, "21/03". Long: the day of the week before it, the year and the era after. */
 export function dateWords(date, cal, { long = false } = {}) {
   const two = n => String(n).padStart(2, "0"), short = `${two(date.day)}/${two(date.month)}`;

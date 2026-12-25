@@ -18,7 +18,7 @@
  *     The GM may also open a period of days with a name: a hyperspace jump, a week in port.
  */
 import { addTool } from "./toolbar.mjs";
-import { dayWord, calendar, dateOf, dateWords } from "./calendar.mjs";
+import { dayWord, calendar, dateOf, dateWords, monthPage } from "./calendar.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 
@@ -309,6 +309,10 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
 
   get title() { return D("title"); }
 
+  /** The month page is up, in place of the days of work; and how many months from today's it has been turned. */
+  month = false;
+  monthOff = 0;
+
   /** @override */
   async _renderHTML() {
     const state = stateNow(), day = state.day, gm = game.user.isGM;
@@ -362,15 +366,33 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
         <button type="button" class="activity" data-activity="${actor.id}"><i class="fa-solid fa-calendar-plus" inert></i> ${escape(D("activity"))}</button>
         ${rows.length ? `<ul>${rows.join("")}</ul>` : ""}</div>`;
     });
+    // The month as a page: seven days to a row, today marked, the period's days, and what ends on each day.
+    const monthHTML = () => {
+      const pg = monthPage(day, cal, this.monthOff), cells = [];
+      for ( let i = 0; i < pg.lead; i++ ) cells.push(`<td class="out"></td>`);
+      for ( let i = 0; i < pg.length; i++ ) {
+        const d = pg.first + i, ends = state.jobs.filter(j => j.end === d);
+        cells.push(`<td class="${[(d === day) ? "today" : "", (d < day) ? "past" : "", inPeriod(d) ? "period" : ""].filter(Boolean).join(" ")}"><b>${i + 1}</b>${ends.slice(0, 2).map(j => `<small>${escape(j.label)}</small>`).join("")}${(ends.length > 2) ? `<small class="more">+${ends.length - 2}</small>` : ""}</td>`);
+      }
+      while ( cells.length % 7 ) cells.push(`<td class="out"></td>`);
+      const rows = []; for ( let i = 0; i < cells.length; i += 7 ) rows.push(`<tr>${cells.slice(i, i + 7).join("")}</tr>`);
+      const C = (key, data) => data ? game.i18n.format(`SAGA.Calendar.${key}`, data) : game.i18n.localize(`SAGA.Calendar.${key}`);
+      return `<div class="cal-month"><header><button type="button" data-month="-1" aria-label="${escape(C("earlier"))}" data-tooltip="${escape(C("earlier"))}"><i class="fa-solid fa-chevron-left" inert></i></button>
+        <h3>${escape([C("monthOf", { n: pg.month }), C("yearOf", { n: pg.year }), cal.era].filter(Boolean).join(" · "))}</h3>
+        <button type="button" data-month="1" aria-label="${escape(C("later"))}" data-tooltip="${escape(C("later"))}"><i class="fa-solid fa-chevron-right" inert></i></button>
+        ${this.monthOff ? `<button type="button" class="back" data-month="0">${escape(D("today"))}</button>` : ""}</header>
+        <table>${cal.weekdays.some(Boolean) ? `<thead><tr>${cal.weekdays.map(w => `<th>${escape(w)}</th>`).join("")}</tr></thead>` : ""}<tbody>${rows.join("")}</tbody></table></div>`;
+    };
     const logged = state.log?.[0];
     return `<div class="saga-cal">
       <header class="cal-top"><div class="day${cal.on ? " dated" : ""}"><small>${escape(cal.on ? (over(day) || D("today")) : D("dayShort"))}</small><b>${escape(stamp(day))}</b>${cal.on ? `<span class="year">${escape([game.i18n.format("SAGA.Calendar.yearOf", { n: dated(day).year }), cal.era].filter(Boolean).join(" "))}</span>` : ""}</div>
         <div class="period">${state.period ? `<strong>${escape(state.period.label)}</strong><span>${escape(D("periodOf", { n: day - state.period.from + 1, of: state.period.to - state.period.from + 1 }))}</span>` : ""}</div>
+        ${cal.on ? `<button type="button" class="page" data-page><i class="fa-solid ${this.month ? "fa-bars-progress" : "fa-calendar-days"}" inert></i> ${escape(D(this.month ? "pageWork" : "pageMonth"))}</button>` : ""}
         ${gm ? `<div class="tools">
           <button type="button" data-period data-tooltip="${escape(D("periodTip"))}"><i class="fa-solid fa-flag" inert></i> ${escape(D(state.period ? "periodEnd" : "periodOpen"))}</button>
           <button type="button" data-skip data-tooltip="${escape(D("skipTip"))}"><i class="fa-solid fa-forward-fast" inert></i> ${escape(D("skip"))}</button>
           <button type="button" class="primary" data-next data-tooltip="${escape(D("nextTip"))}"><i class="fa-solid fa-forward-step" inert></i> ${escape(D("next"))}</button></div>` : ""}</header>
-      ${grid}
+      ${(cal.on && this.month) ? monthHTML() : grid}
       <div class="cal-body">
         <div class="cal-main">
           <section><h3>${escape(D("dueHead"))}</h3>${due.map(card).join("") || `<p class="none">${escape(D("dueNone"))}</p>`}</section>
@@ -397,6 +419,8 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
       if ( actor && j && locked(j) && !hasRoom(stateNow(), j, who, cap()) ) return ui.notifications.warn(D("noHours", { name: actor.name }));
       if ( actor && j ) return relay("downtime", { action: "join", id, helper: who, name: actor.name, trained: !!actor.system.skills?.[j.skill || "mechanics"]?.trained });
     }
+    if ( at("[data-page]") ) { this.month = !this.month; this.monthOff = 0; return this.render(); }
+    if ( at("[data-month]") ) { const by = Number(at("[data-month]").dataset.month); this.monthOff = by ? this.monthOff + by : 0; return this.render(); }
     if ( at("[data-activity]") ) return addActivity(game.actors.get(at("[data-activity]").dataset.activity));
     if ( at("[data-sheet]") ) { const sheet = game.actors.get(at("[data-sheet]").dataset.sheet)?.sheet; await sheet?.render({ force: true }); try { sheet?.changeTab("crafting", "primary"); } catch { /* the sheet opens where it was */ } return; }
     if ( at("[data-leave]") ) return relay("downtime", { action: "leave", id: at("[data-leave]").dataset.leave, helper: at("[data-leave]").dataset.who });

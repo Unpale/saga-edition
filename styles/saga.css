@@ -4492,3 +4492,22 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-calendar-setup h4 .sum.off { color: var(--saga-warn, #e2a33c); opacity: 1; }
 .saga-cal .cal-top .day .year { font-size: 10px; letter-spacing: 0.08em; color: var(--saga-amber, #e8b04a); opacity: .85; margin-top: 4px; white-space: nowrap; }
 .saga-cal .cal-grid th small:empty::before { content: "\00a0"; }
+
+/* The Calendar window's month page: seven days to a row. */
+.saga-cal .cal-top .page { flex: none; }
+.saga-cal .cal-month { flex: none; max-height: 46%; overflow: auto; padding: 10px 16px 12px; border-bottom: 1px solid var(--saga-line, #36435a); background: var(--saga-well, #10161f); }
+.saga-cal .cal-month header { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.saga-cal .cal-month header h3 { margin: 0; border: 0; font-family: var(--saga-display); font-size: 14px; font-weight: normal; letter-spacing: 0.12em; text-transform: uppercase; min-width: 220px; text-align: center; }
+.saga-cal .cal-month header button { flex: none; width: auto; min-width: 30px; }
+.saga-cal .cal-month header .back { margin-left: auto; }
+.saga-cal .cal-month table { width: 100%; margin: 0; border: 0; border-collapse: collapse; table-layout: fixed; background: none; }
+.saga-cal .cal-month th { padding: 4px; border: 0; background: none; font-size: 9px; font-weight: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--saga-dim, #93a0b4); text-align: left; }
+.saga-cal .cal-month td { height: 44px; padding: 4px 6px; border: 1px solid var(--saga-line, #36435a); vertical-align: top; background: none; overflow: hidden; }
+.saga-cal .cal-month td.out { border-color: transparent; }
+.saga-cal .cal-month td b { display: block; font-family: var(--saga-display); font-size: 13px; font-weight: normal; line-height: 1; }
+.saga-cal .cal-month td.past b { opacity: .45; }
+.saga-cal .cal-month td.today { border-color: var(--saga-amber, #e8b04a); background: rgba(232, 176, 74, 0.08); }
+.saga-cal .cal-month td.today b { color: var(--saga-amber, #e8b04a); }
+.saga-cal .cal-month td.period { box-shadow: inset 0 2px 0 rgba(120, 160, 220, 0.55); }
+.saga-cal .cal-month td small { display: block; margin-top: 3px; font-size: 10px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--saga-cyan, #7fd4e8); }
+.saga-cal .cal-month tr, .saga-cal .cal-month tbody tr:nth-child(even) { background: none; }
