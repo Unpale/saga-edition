@@ -731,9 +731,10 @@
           {
             "target": "skill.useComputer",
             "value": 5,
-            "condition": "to astrogate",
+            "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "skillUse": "use-computer-astrogate"
           },
           {
             "target": "skill.useComputer",

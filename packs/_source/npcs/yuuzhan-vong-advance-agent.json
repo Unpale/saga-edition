@@ -1192,7 +1192,10 @@
         ],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "tags": [
+          "biotech"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1266,7 +1269,10 @@
         "description": "<p>Gives a Yuuzhan Vong a +5 equipment bonus on Deception checks to pass as a Human. Putting it on or taking it off is a full-round action and moves the wearer -3 steps on the condition track; those steps recover normally.</p>",
         "stackable": false,
         "size": "fine",
-        "wear": "body"
+        "wear": "body",
+        "tags": [
+          "biotech"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1360,7 +1366,10 @@
         "form": "",
         "stackable": false,
         "quantity": 1,
-        "plural": "Thud Bugs"
+        "plural": "Thud Bugs",
+        "tags": [
+          "biotech"
+        ]
       },
       "effects": [],
       "folder": null,

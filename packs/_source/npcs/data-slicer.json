@@ -1367,21 +1367,15 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.useComputer",
-            "value": 0,
-            "condition": "Credit Chip: Will Defense 15, starts hostile; failing by 5 or more destroys it. Falsifying its account or value is against Will Defense 30 (hostile)",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
         "description": "<p>Holds credits or draws on a linked account. Storage device with Intelligence 10, Will Defense 15, starting attitude hostile; once friendly you can draw on its account, and failing to improve access by 5 or more destroys it. Altering its account or value means beating a bank computer (Will Defense 30, hostile): failure destroys the chip, and failure by 5 or more also gets you traced.</p>",
         "stackable": true,
         "size": "fine",
-        "plural": "Credit Chips"
+        "plural": "Credit Chips",
+        "holdsCredits": true,
+        "creditsWill": 15
       },
       "effects": [],
       "folder": null,
