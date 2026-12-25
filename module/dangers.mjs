@@ -135,9 +135,9 @@ async function judge(message, again = false) {
   const scene = game.scenes.get(sceneId), token = scene?.tokens.get(tokenId), name = token?.name ?? message.speaker?.alias ?? "", before = failed.get(message.id);
   if ( !scene ) return;
   const con = consoleOf(scene, id), dc = (kind === "camera") ? dcOf(scene, con?.pans ? "hard" : "moderate") : (kind === "wire") ? wireDc(scene, con) : (kind === "cut") ? dcOf(scene, con?.off ? "moderate" : "medium")
-    : (kind === "unwire") ? dcOf(scene, "easy") : (kind === "force") ? SAGA.forceUnpowered : (kind === "zone") ? (await zoneHazards(scene, zoneOf(scene, id)))[Number(i)]?.system.skills.find(s => s.avoids)?.dc : NaN;
+    : (kind === "unnode") ? dcOf(scene, SAGA.consoles.node.cut) : (kind === "unwire") ? dcOf(scene, "easy") : (kind === "force") ? SAGA.forceUnpowered : (kind === "zone") ? (await zoneHazards(scene, zoneOf(scene, id)))[Number(i)]?.system.skills.find(s => s.avoids)?.dc : NaN;
   // (Gone since: sprung by another, or taken down.)
-  if ( !con && ["camera", "wire", "cut", "unwire"].includes(kind) ) return;
+  if ( !con && ["camera", "wire", "cut", "unwire", "unnode"].includes(kind) ) return;
   if ( !Number.isFinite(dc) ) return;
   const ok = r.total >= dc;
   if ( ok ) failed.delete(message.id); else failed.set(message.id, { total: r.total, alarm: before?.alarm ?? false });
@@ -148,6 +148,14 @@ async function judge(message, again = false) {
   }
   if ( !ok && before ) return;
   if ( kind === "cut" ) return ok ? changeConsole(scene, id, c => { c.off = !c.off; }) : toAll(D("cutFailed", { name, what: con.name }));
+  // A room's sensor nodes: their power cut, its sensors are down at once; tampering that fails sets off the sensor alarm.
+  if ( kind === "unnode" ) {
+    if ( ok ) { if ( before?.alarm && (stationOf(scene).alarm?.id === before.alarm) ) await silenceAlarm(scene); await changeConsole(scene, id, c => { c.off = true; }); await toGM(D("nodeCutGM", { name, what: con.name })); return toAll(D("nodeCut", { name })); }
+    const had = stationOf(scene).alarm?.id;
+    await toAll(D("cutFailed", { name, what: con.name })); await toGM(D("nodeAlarm", { name, what: con.name })); await soundAlarm(scene, SAGA.camera.alarm);
+    const now = stationOf(scene).alarm?.id; if ( now && (now !== had) && !had ) failed.get(message.id).alarm = now;
+    return;
+  }
   if ( kind === "unwire" ) return ok ? (con.snare ? deleteConsole(scene, id) : changeConsole(scene, id, c => { c.broken = "cut"; })).then(() => toAll(D(con.snare ? "snareCut" : "wireCut", { name }), con.snare ? D("snareTitle") : "")) : toAll(D("cutFailed", { name, what: con.name }));
   if ( kind === "force" ) { if ( ok ) await scene.walls.get(id)?.update({ ds: CONST.WALL_DOOR_STATES.OPEN }, { sagaConsole: true }); return toAll(D(ok ? "forced" : "notForced", { name })); }
   if ( ok ) return post(`<p>${esc(D((kind === "wire") && con?.snare ? "slipped.snare" : `slipped.${kind}`, { name }))}</p>`, { actor: token?.actor, by: con?.snare ? D("snareTitle") : "" });
@@ -315,6 +323,8 @@ async function searched(message, r) {
     const t = Math.max(0, Math.min(1, ((from.x - c.x) * (c.to.x - c.x) + (from.y - c.y) * (c.to.y - c.y)) / (((c.to.x - c.x) ** 2 + (c.to.y - c.y) ** 2) || 1)));
     if ( seen({ x: c.x + (c.to.x - c.x) * t, y: c.y + (c.to.y - c.y) * t }, c.snare ? c.snare.dc : dcOf(scene, "medium")) ) { await changeConsole(scene, c.id, x => { x.found = true; }); found.push(D("found.wire")); }
   }
+  // (The sensor nodes of a room are little more than receptors in its walls.)
+  for ( const c of consolesOf(scene) ) if ( (c.kind === "node") && !c.found && !c.broken && seen({ x: c.x, y: c.y }, dcOf(scene, SAGA.consoles.node.find)) ) { await changeConsole(scene, c.id, x => { x.found = true; }); found.push(D("found.node")); }
   for ( const { region, centre, hazard } of hiddenCharges(scene) ) if ( seen(centre, hazard.system.skills?.find(s => s.skill === "perception")?.dc ?? dcOf(scene, "hard")) ) { await revealCharge(region); found.push(region.name); }
   for ( const region of zonesOf(scene) ) if ( !zoneData(region).seen && (zoneData(region).does === "hazard") ) {
     const p = middleOf(region), s = region.shapes[0], close = { x: Math.max(s.x, Math.min(from.x, s.x + (s.width ?? 0))), y: Math.max(s.y, Math.min(from.y, s.y + (s.height ?? 0))) }, dcs = (await zoneHazards(scene, region)).flatMap(h => h.system.skills.filter(x => x.skill === "perception").map(x => x.dc));
@@ -365,6 +375,13 @@ export async function atDevice(scene, con) {
   const near = (con.kind === "wire") ? through({ x: spaceOf(token).x - scene.grid.size, y: spaceOf(token).y - scene.grid.size, w: spaceOf(token).w + 2 * scene.grid.size, h: spaceOf(token).h + 2 * scene.grid.size }, [con.x, con.y, con.to.x, con.to.y], 0) : besideConsole(scene, con, token);
   if ( !near ) return ui.notifications.warn(K("tooFar", { name: con.name }));
   if ( con.snare && fromUuidSync(con.snare.actor)?.isOwner ) return takeDown(scene, con);
+  if ( con.kind === "node" ) {
+    if ( con.off ) return ui.notifications.info(D("nodeIsOff"));
+    const go = await foundry.applications.api.DialogV2.wait({ window: { title: con.name }, classes: ["saga", "saga-roll-window"], position: { width: 380 }, rejectClose: false, content: `<p>${esc(D("nodeIs"))}</p>`,
+      buttons: [{ action: "go", label: D("cutNode"), icon: "fa-solid fa-plug-circle-xmark" }] });
+    if ( (go !== "go") || !(await (await import("./turn.mjs")).takeAction(actor, "standard", { what: con.name })) ) return;
+    return rollCheck(actor, "mechanics", `danger:${scene.id}:unnode:${con.id}:${token.id}`, con.name);
+  }
   const wire = con.kind === "wire", what = wire ? (con.snare ? "cutSnare" : "cutWire") : con.off ? "restore" : "cut";
   const go = await foundry.applications.api.DialogV2.wait({ window: { title: con.name }, classes: ["saga", "saga-roll-window"], position: { width: 380 }, rejectClose: false, content: `<p>${esc(D(con.snare ? "snareIs" : wire ? "wireIs" : con.off ? "boxOff" : "boxOn"))}</p>`,
     buttons: [{ action: "go", label: D(what), icon: `fa-solid ${wire ? "fa-scissors" : "fa-plug-circle-bolt"}` }] });

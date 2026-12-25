@@ -4,6 +4,7 @@
  * data/item.mjs), and each is done once its price is paid (giveBesides in triggers.mjs calls doDeed).
  */
 import { SAGA } from "./config.mjs";
+import { tokenIn } from "./standing.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { ATTACK_DEEDS, doAttackDeed } from "./attacks.mjs";
 import { evalFormula, formulaData, readyDice } from "./formula.mjs";
@@ -26,7 +27,7 @@ const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 export const DEEDS = ["blastDamage", "hurtsNear", "redirects", "grazes", "duel", "startsFight", "takesWeapon", "turnsInto", "setsHazard", "tramples", "extendsPower", "banksAim", "lowerTier", "leads", "buildsWeapon", "makesItem", "laysWire", "sharesTalent", "placesCover", "failsWeapon", "packBomb", ...SKILL_DEEDS, ...ATTACK_DEEDS];
 export const isDeed = def => DEEDS.some(key => !!def?.[key]);
 
-const tokenOf = actor => actor?.token ?? actor?.getActiveTokens?.(false, true)[0] ?? null;
+const tokenOf = actor => tokenIn(actor);
 const numbersOf = (actor, item, more = {}) => ({ ...formulaData({ system: actor.system, classes: actor.itemTypes?.class ?? [], talents: actor.itemTypes?.talent ?? [], feats: actor.itemTypes?.feat ?? [], tree: item?.system?.tree,
   ownLevel: (item?.type === "class") ? item.system.levels : null }), ...more });
 /** What something of an actor's adds to a number, for things that go by certain names. */

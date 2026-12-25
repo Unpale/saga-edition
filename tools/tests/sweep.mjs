@@ -76,6 +76,20 @@ eq("a kind of it still does", SU.missingItems(owner([["equipment", "Comlink, Sho
 eq("used up: none left", SU.missingItems(owner([["equipment", "Medpac", 0]]), aid), ["Medpac"]);
 eq("one left", SU.missingItems(owner([["equipment", "Medpac", 1]]), aid), []);
 
+// A charge's +2 is a competence bonus: with another competence bonus on the same roll the better alone counts.
+const charging = lines => M.rollModifiers(M.collectModifiers([...core, ...lines]).reminders, ["attack.melee", "attack.all"], "", { when: ["melee", "charge"], skipPlain: true }).bonus;
+eq("a charge: +2", charging([]), 2);
+eq("with +1 competence on melee attacks: still +2", charging([item("Drill", [{ target: "attack.melee", value: 1, type: "competence", when: ["melee"] }])]), 2);
+eq("with an untyped +1: +3", charging([item("Zeal", [{ target: "attack.melee", value: 1, when: ["melee"] }])]), 3);
+eq("no charge, no bonus", M.rollModifiers(M.collectModifiers(core).reminders, ["attack.melee"], "", { when: ["melee"], skipPlain: true }).bonus, 0);
+
+// What is on a craft for every check aboard: only effects flagged so, only the skill asked about.
+const FL = await load("fleet");
+const fx = (name, more, modifiers) => ({ name, active: true, flags: { "saga-edition": { modifiers, ...more } } });
+const hulk = { effects: [fx("Supernova", { aboard: true }, [{ target: "skill.useComputer", value: -5 }]), fx("Black hole", { aboard: true }, [{ target: "armor", value: -5 }]), fx("Tactic", {}, [{ target: "skill.useComputer", value: 2 }])] };
+eq("Use Computer aboard", FL.aboardLines(hulk, ["skill.useComputer", "skill.all"]), [{ value: -5, label: "Supernova" }]);
+eq("another skill aboard", FL.aboardLines(hulk, ["skill.pilot", "skill.all"]), []);
+
 //END
 console.log(`${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

@@ -91,11 +91,20 @@ export async function takeBack(actor, given, sources, tokens) {
  * Work out what a use's roll comes to and put it in place. `first` is false when the total changed afterwards.
  * What was settled before the roll is kept on the card: flags.useResult { use, targets, given, base }.
  */
+/**
+ * A creature a use was made on, from where it was noted ({ scene, token }): its token on the canvas, or, on a client that has another
+ * scene in view, the same shape made of its document (as triggers.mjs aimAt), so that what is settled there comes out the same.
+ */
+export function standingAt(where) {
+  const doc = where ? game.scenes.get(where.scene)?.tokens.get(where.token) : null;
+  return doc ? (doc.object ?? { actor: doc.actor, document: doc, id: doc.id, name: doc.name }) : null;
+}
+
 export async function settleUse(actor, message, total, first = true) {
   const ctx = foundry.utils.deepClone(message.flags?.[ID]?.useResult);
   const item = ctx?.use ? await fromUuid(ctx.use) : null;
   if ( !item || !actor?.isOwner ) return;
-  const tokens = (ctx.targets ?? []).map(t => game.scenes.get(t.scene)?.tokens.get(t.token)?.object).filter(t => t?.actor);
+  const tokens = (ctx.targets ?? []).map(t => standingAt(t)).filter(t => t?.actor);
   if ( !first ) await takeBack(actor, ctx.given, new Set([item.uuid]), tokens);
   ctx.given ??= {};
   const v = message.flags?.[ID]?.roll?.verdict;
@@ -105,7 +114,7 @@ export async function settleUse(actor, message, total, first = true) {
   const forCall = !!message.flags?.[ID]?.roll?.call;
   const waits = (item.system.against === "opposed") && item.system.opposedSkill && tokens.length && !forCall;
   // (Made for a friend, what it gives is theirs.)
-  const shield = ctx.shield ? game.scenes.get(ctx.shield.scene)?.tokens.get(ctx.shield.token)?.object : null;
+  const shield = ctx.shield ? standingAt(ctx.shield) : null;
   const success = (waits || (against === null)) ? null : (!!v.sure || (total >= against));
   // (Damage it stopped of an attack on its user just before; and dice rolled once for everyone it is made on.)
   const { lastHurt } = await import("./allies.mjs"), once = { negated: (ctx.negated ??= lastHurt(actor)), dice: (ctx.dice ??= {}) };
@@ -230,7 +239,7 @@ export async function answerOpposed(call, roll) {
   if ( !o || !game.users.activeGM?.isSelf ) return;
   const roller = fromUuidSync(o.actor), origin = game.messages.get(o.message);
   const where = (o.tokens ?? []).find(t => t.actor === roll.actor);
-  const token = where ? game.scenes.get(where.scene)?.tokens.get(where.token)?.object : null;
+  const token = where ? standingAt(where) : null;
   const ctx = origin?.flags?.[ID]?.useResult;
   const item = ctx?.use ? await fromUuid(ctx.use) : null;
   if ( !roller || !token || !item ) return;

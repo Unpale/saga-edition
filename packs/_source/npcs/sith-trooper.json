@@ -404,7 +404,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per encounter, as a reaction when you reduce a target to 0 hit points or exceed its damage threshold, all enemies within 6 squares of it take -2 to all defenses until the end of your next turn. Mind-affecting.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+        "description": "<p>Once per encounter, as a reaction when you reduce a target to 0 hit points or exceed its damage threshold, all enemies within 6 squares of it take -2 to all defenses until the end of your next turn. Mind-affecting.</p><p><em>Shown on the chat card when it triggers. Its use is tracked on the Feats tab.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "reaction",

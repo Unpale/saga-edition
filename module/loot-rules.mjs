@@ -64,8 +64,11 @@ export const ratingOf = item => { const own = list((typeof item?.system?.availab
 /** How a thing stands once it is taken: its licence was for whoever had it, so one that needs a licence is carried without. */
 export const licenceTaken = item => (ratingOf(item) && ("licence" in item.system)) ? "none" : "";
 
+/** An application that waits for its day (licence.mjs), to tell two of them apart. */
+const dueKey = item => { const due = flagsOf(item).licenceDue; return due ? `${due.at} ${!!due.ok}` : ""; };
+
 /** Whether two of a kind stand alike, so that they may lie on one pile: the same licence, and got by the same person where they are put away. */
-export const sameLicence = (a, b) => ((a?.system?.licence ?? "") === (b?.system?.licence ?? "")) && ((a?.system?.licence === "none") || ((flagsOf(a).holder ?? "") === (flagsOf(b).holder ?? "")));
+export const sameLicence = (a, b) => ((a?.system?.licence ?? "") === (b?.system?.licence ?? "")) && (dueKey(a) === dueKey(b)) && (((a?.system?.licence === "none") && !dueKey(a)) || ((flagsOf(a).holder ?? "") === (flagsOf(b).holder ?? "")));
 
 /** Whether a thing is carried without the licence it needs. */
 export const unlicensed = item => (item?.system?.licence === "none") && !!ratingOf(item);
@@ -97,7 +100,7 @@ export function takenData(data, { id, fittedTo = "", container = "", n = null, l
   if ( n !== null ) set("quantity", n);
   if ( line && s.history?.length ) s.history = withEntry(s.history, line);
   const own = { ...(out.flags?.[ID] ?? {}) };
-  for ( const key of ["hold", "holder", "lock", "primed", "primedShot", "givenBy"] ) delete own[key];
+  for ( const key of ["hold", "holder", "licenceDue", "lock", "primed", "primedShot", "givenBy"] ) delete own[key];
   if ( hold !== null ) own.hold = hold;
   out.flags = { ...(out.flags ?? {}), [ID]: own };
   return out;

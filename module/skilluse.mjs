@@ -25,6 +25,8 @@ import { placeOf } from "./near.mjs";
 import { evalFormula, formulaData } from "./formula.mjs";
 import { mountOf } from "./riding.mjs";
 import { vehicleOf } from "./leading.mjs";
+import { tokenIn } from "./standing.mjs";
+import { aboardLines } from "./fleet.mjs";
 import { turnContext } from "./turn.mjs";
 
 import { attitudeOf } from "./attitude.mjs";
@@ -255,7 +257,7 @@ const helpedSurely = (them, skill) => !!them && (((them.system.modifiers?.totals
 
 /** Where a check is made, as far as anything asks: aboard a starship (the scene is marked so, or its maker is in one). */
 export function whereFacts(actor) {
-  const scene = actor?.token?.parent ?? actor?.getActiveTokens?.(false, true)?.find(t => t.parent === globalThis.canvas?.scene)?.parent, craft = actor ? vehicleOf(actor) : null;
+  const scene = tokenIn(actor)?.parent, craft = actor ? vehicleOf(actor) : null;
   return (scene?.flags?.[ID]?.aboardStarship || (craft && SAGA.vehicleKinds?.[craft.system?.kind]?.starship)) ? ["aboardStarship"] : [];
 }
 
@@ -273,7 +275,7 @@ export function factsAbout(actor, them, skill) {
   out.push(...classKeys(them));
   if ( t.rules?.has("forceSensitivity") ) out.push("targetForce");
   if ( t.helpless ) out.push("targetHelpless");
-  const a = actor.token ?? actor.getActiveTokens?.(false, true)[0], b = them.token ?? them.getActiveTokens?.(false, true)[0];
+  const a = tokenIn(actor), b = tokenIn(them);
   if ( a && b && (a.parent === b.parent) && (squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) <= 1) ) out.push("adjacent");
   if ( a && b && (a.parent === b.parent) && (a.disposition !== b.disposition) ) out.push("unwilling");
   if ( a && b && (a.parent === b.parent) && (concealmentForTokens(b, a).level !== "none") ) out.push("concealedFromTarget");
@@ -282,7 +284,7 @@ export function factsAbout(actor, them, skill) {
 
 /** The latest attack a use answers: one on its maker or, where the use is for that, on a friend beside them. */
 export function attackOn(actor, use = null) {
-  const tokenFor = a => a?.token ?? a?.getActiveTokens?.(false, true)[0], mine = tokenFor(actor);
+  const tokenFor = a => tokenIn(a), mine = tokenFor(actor);
   const beside = uuid => { const t = tokenFor(fromUuidSync(uuid));
     return !!(mine && t && (t.parent === mine.parent) && (t.disposition === mine.disposition) && (squaresApart(placeOf(mine), placeOf(t), mine.parent.grid.size) <= 1)); };
   // (An attack on an area names nobody: it is on whoever has a line among those it caught.)
@@ -306,7 +308,7 @@ function targetFacts(actor, use, them) {
   const out = [], asks = use.reach || use.targetKind || use.attitudeAtLeast || use.inSight || use.needsHold;
   if ( asks && (!them || (them === actor)) ) out.push(U("noTarget"));
   else if ( asks ) {
-    const a = actor.token ?? actor.getActiveTokens?.(false, true)[0], b = them.token ?? them.getActiveTokens?.(false, true)[0];
+    const a = tokenIn(actor), b = tokenIn(them);
     const apart = (a && b && (a.parent === b.parent)) ? squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) : null;
     if ( use.reach && (apart !== null) && (apart > use.reach) ) out.push(U("beyondReach", { n: apart, reach: use.reach }));
     // In line of sight: no wall that blocks sight between the two.
@@ -655,8 +657,10 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   const known = asked ?? { when: factsAbout(actor, them, { trained: !!trainedNow }) };
   // Rolled as another skill in this one's place: whatever lets a check of this skill be rolled again does so for that check.
   const carried = (rolled !== skill) ? rollOptions(actor.system.modifiers?.reminders ?? [], [`skill.${skill}`], "", { when: known.when ?? [], tags: [...useTags, skill.toLowerCase()] }).rerolls : [];
+  // Aboard a craft: what is on it for every such check aboard counts here as it does at a station.
+  const ship = vehicleOf(actor), shipLines = ship ? aboardLines(ship, [`skill.${rolled}`, "skill.all"]) : [];
   const message = await prompt(actor, { mod: by.total + (lent?.value ?? 0), flavor: use ? `${label}: ${use.name}` : label, targets: [`skill.${rolled}`, "skill.all", ...((skill === "initiative") && (rolled !== skill) ? ["initiative"] : [])], untrained: !trainedNow, fast, optionTargets: ((rolled !== skill) && keeps) ? [`skill.${skill}`] : [],
-    use: carried.length ? { ...known, resolve: picked => { const r = known.resolve?.(picked) ?? {}; return { ...r, rerolls: [...(r.rerolls ?? []), ...carried] }; } } : known });
+    use: (carried.length || shipLines.length) ? { ...known, resolve: picked => { const r = known.resolve?.(picked) ?? {}; return { ...r, rerolls: [...(r.rerolls ?? []), ...carried], fixed: [...(r.fixed ?? []), ...shipLines] }; } } : known });
   if ( message && lent ) await markUsed(actor, [lent]);
   if ( message ) await asked?.done();
   if ( message && use?.spendsPower && actor.isOwner ) await unspentPower(actor, use.spendsPower)?.update({ "system.spent": true });
@@ -681,7 +685,7 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
     }
     // What its result does.
     // Set against an attack made on the user: who made it, so that what the use does about that attack is for their damage alone.
-    const struck = answered, shield = ally ? (ally.token ?? ally.getActiveTokens?.(false, true)[0]) : null;
+    const struck = answered, shield = ally ? tokenIn(ally) : null;
     // (The attack it answers: whatever follows from that, a shot sent on or a word to its maker, reads it there. A name given already stands.)
     if ( struck && !message.flags?.[ID]?.answers ) message.sagaAnswers = struck.id;
     await message.update({ ...((struck && !message.flags?.[ID]?.answers) ? { [`flags.${ID}.answers`]: struck.id } : {}), [`flags.${ID}.useResult`]: { use: use.uuid, key: use.key, skill: rolled, ...(use.openTo ? { openTo: use.openTo } : {}), attacker: struck?.flags[ID].roll.actor ?? "", ...(shield ? { shield: { scene: shield.parent.id, token: shield.id } } : {}), targets: (asked?.widened() ? [...game.user.targets].filter(token => token.actor) : aimed).map(token => ({ scene: token.document.parent.id, token: token.id })) } });

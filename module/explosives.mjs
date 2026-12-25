@@ -177,6 +177,8 @@ async function takeGear(uuid, n) {
   if ( !item?.parent ) return null;
   const o = item.toObject(), left = (item.system.quantity ?? 1) - n;
   delete o._id; if ( "quantity" in o.system ) o.system.quantity = n; if ( "container" in o.system ) o.system.container = "";
+  // (Laid down, it remembers whose it was: taken up by somebody else it has no licence, as anything put away: licence.mjs.)
+  o.flags = { ...(o.flags ?? {}), [ID]: { ...(o.flags?.[ID] ?? {}), holder: item.parent.uuid } };
   if ( item.system.stackable ) await item.update({ "system.quantity": Math.max(0, left) }); else await item.delete();
   return o;
 }

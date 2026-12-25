@@ -100,7 +100,8 @@ const sheetWords = ["shields", "bonusHp", "setup", "yours", "on", "off", "profil
 eq("every word of the sheet's is in the language file", sheetWords.filter(k => typeof word(`Bridge.sheet.${k}`) !== "string"), []);
 
 /* ---- Round 2: obstacles, clogged sensors, Vehicle Sneak, a station's sensors, sight for the crew ---- */
-eq("obstacles: cover or concealment -5, total -10", [S.obstaclePenalty(), S.obstaclePenalty("cover"), S.obstaclePenalty("improved"), S.obstaclePenalty("none", "concealment"), S.obstaclePenalty("total"), S.obstaclePenalty("cover", "total")], [0, -5, -5, -5, -10, -10]);
+eq("obstacles: what the map shows in the way, and no number of its own", [S.obstacleSeen(), S.obstacleSeen("cover"), S.obstacleSeen("improved"), S.obstacleSeen("none", "concealment"), S.obstacleSeen("total"), S.obstacleSeen("cover", "total")], ["", "partly", "partly", "partly", "wholly", "wholly"]);
+eq("the penalty for them is chosen: none, -5 or -10, and none until chosen", [S.obstacleChoice("-5"), S.obstacleChoice(-10), S.obstacleChoice("0"), S.obstacleChoice(undefined), S.obstacleChoice("-7")], [-5, -10, 0, 0, 0]);
 eq("a dust cloud shortens the step: the shortest counts, never longer than the usual", [S.rangeStep([]).perSquares, S.rangeStep([5]).perSquares, S.rangeStep([5, 1, 2]).perSquares, S.rangeStep([40]).perSquares, S.rangeStep([0]).perSquares], [10, 5, 1, 10, 10]);
 eq("25 squares in a minor, moderate and major cloud", [5, 2, 1].map(n => S.rangePenalty(25, "starship", S.rangeStep([n]))), [-25, -60, -125]);
 for ( const [g, n] of [["minor", 5], ["moderate", 2], ["major", 1]] ) eq(`the ${g} dust cloud says its step in a field`, json(`hazards/uncharted-dust-cloud-${g}.json`).system.modifiers.filter(m => m.target === "sensorStep").map(m => m.value), [n]);
@@ -111,8 +112,9 @@ eq("a station's sensors by its challenge level", [1, 4, 5, 8, 9, 12, 13, 16, 17,
 const crowd = [{ droid: false, kind: "Human", hp: 30, max: 40, carried: ["Blaster Pistol"] }, { droid: false, kind: "Human", hp: 12, max: 12, carried: [] }, { droid: false, kind: "Rodian", hp: 20, max: 20, carried: [] }, { droid: true, kind: "Astromech", hp: 15, max: 15, carried: ["Tool Kit"] }];
 const keys = cl => S.stationReadout({ cl, beings: crowd, alarm: 2, faults: 1 }).rows.map(r => r.key);
 eq("low: alarms and faults only", [keys(3), S.stationReadout({ cl: 3, beings: crowd, alarm: 2, faults: 1 }).rows.map(r => r.value)], [["alarm", "faults"], [2, 1]]);
-eq("moderate: whether there is life, not how much", [keys(6), S.stationReadout({ cl: 6, beings: crowd }).rows.at(-1).value, S.stationReadout({ cl: 6, beings: [crowd[3]] }).rows.at(-1).value], [["alarm", "faults", "life"], true, false]);
-eq("medium: how many lifeforms, and whether droids", [keys(10), S.stationReadout({ cl: 10, beings: crowd }).rows.slice(-2).map(r => r.value)], [["alarm", "faults", "lifeforms", "droidsPresent"], [3, true]]);
+const row = (cl, key, more = {}) => S.stationReadout({ cl, beings: crowd, ...more }).rows.find(r => r.key === key)?.value;
+eq("moderate: whether there is life, not how much, and the conditions there", [keys(6), row(6, "life"), S.stationReadout({ cl: 6, beings: [crowd[3]] }).rows.find(r => r.key === "life").value, row(6, "conditions", { conditions: { gravity: "zero", hazards: ["Gas"] } })], [["alarm", "faults", "life", "conditions"], true, false, { gravity: "zero", hazards: ["Gas"] }]);
+eq("medium: how many lifeforms, whether droids, and weapons fire", [keys(10), row(10, "lifeforms"), row(10, "droidsPresent"), row(10, "fire"), row(10, "fire", { fire: 3 }), row(6, "fire")], [["alarm", "faults", "conditions", "fire", "lifeforms", "droidsPresent"], 3, true, null, 3, undefined]);
 eq("heavy: species and droid models", S.stationReadout({ cl: 14, beings: crowd }).rows.slice(-2).map(r => r.value), [[{ name: "Human", n: 2 }, { name: "Rodian", n: 1 }], [{ name: "Astromech", n: 1 }]]);
 eq("exact: the health of each lifeform and what it carries, no droid", [keys(18).at(-1), S.stationReadout({ cl: 18, beings: crowd }).rows.at(-1).value.length, S.stationReadout({ cl: 18, beings: crowd }).rows.at(-1).value[0]], ["each", 3, { kind: "Human", hp: 30, max: 40, carried: ["Blaster Pistol"] }]);
 const station = draw({ kind: "station", ship: "Security Desk", name: "Deck 3", level: "heavy", rows: S.stationReadout({ cl: 14, beings: crowd, alarm: 0 }).rows }, false).html;
@@ -124,5 +126,8 @@ eq("shutting them down: Helpful, and a Moderate check", [X.weigh("/sensors off",
 eq("masking and false readings: Friendly, an order", [X.weigh("/sensors mask", desk()).mode, X.weigh("/sensors false", desk()).changes, X.weigh("/sensors mask", desk()).check, X.weigh("/sensors mask", desk({ operator: true })).check], ["mask", true, undefined, "order"]);
 eq("off, they read nothing", [X.weigh("/sensors", desk({ sensorsOff: true })).say, X.weigh("/sensors on", desk({ attitude: 4, sensorsOff: true })).mode], ["none", "on"]);
 
+eq("a station's card says what the map knows of the conditions, and leaves the rest to the GM", [draw({ kind: "station", ship: "Desk", name: "Deck", level: "medium", rows: S.stationReadout({ cl: 10, beings: crowd, conditions: { gravity: "zero", hazards: ["Gas Leak"] } }).rows }, false).html].map(h => [h.includes("Zero gravity"), h.includes("Active: Gas Leak"), h.includes("the GM says")]).flat(), [true, true, true]);
+eq("a sweep's card says what was chosen for obstacles", [draw({ ...sweep, obstacles: -5 }, false).html.includes("Obstacles, as chosen: \u22125"), draw({ ...sweep, obstacles: 0 }, false).html.includes("no penalty chosen"), draw(sweep, false).html.includes("Obstacles")], [true, true, false]);
+eq("sensor nodes: found on a Heroic check, cut on a Hard one", [SAGA.consoles.node.find, SAGA.consoles.node.cut, SAGA.consoles.node.device], ["heroic", "hard", true]);
 console.log(`${pass} pass ${fail} fail`);
 process.exit(fail ? 1 : 0);

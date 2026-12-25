@@ -2030,7 +2030,9 @@ with another person the item is `"none"`; in a hold or at the workstation it kee
 later for someone must put `holder` on the data itself. New goods (compendium, shop, workshop) have no source and stay as they are.
 
 **Getting one**: the "Unlicensed" button on the row (`data-licence`) opens `licence-window.mjs`. `SAGA.shop.licences` holds the fee, DC and days for each rating, the vendors' table too. `applyFor` rolls through
-`promptCheck`, pays through the ledger, waits for rerolls (`settle`), sets `"held"` at once and tells the GM (relay `licenceNote`) with the clock's button for the days; nothing counts them down.
+`promptCheck`, pays through the ledger, waits for rerolls (`settle`), writes the flag `licenceDue` `{ at, ok }` (a moment of the world's clock) and tells the GM (relay `licenceNote`) with the clock's button for the days.
+**On its way**: until `at` the item is `"none"` for everything and its sheets show the countdown (`dueText`, `showDue`). Whenever `updateWorldTime` fires, and when the world starts, the active GM's client sets what is due to
+`"held"` (`settleAllDue`); a sheet opened late does it for its own items (`settleDue`). Refused, `at` is when a new application may be filed: before it a player is refused, the GM warned. With another person the flag goes, in storage it stays.
 Another skill for the application is a modifier with `useSkill` and `skillUse: "licence-<rating>"` (Friends in Low Places). `market.less` with `onlyFor` counts for those ratings alone.
 
 **What the end of a fight does** (`deleteCombat`), by file:
@@ -2128,8 +2130,10 @@ roll the plain check they always did.
 - **Readings of the rules.** A better sensor package, jammers and what hides a craft count on Use Sensors, not on Search Starship (which the rule gives the
   range penalty alone). Powered down is counted on the number to reach, not taken off the check, so the roller is not told. A Medium craft is found as a
   Large one is (DC 0): the owner's ruling, the table ends at Large.
-- **Obstacles** between the two craft take off Use Sensors as cover and concealment take off noticing anything: -5, or -10 when total (`obstaclePenalty`;
-  `obstaclesBetween` reads `coverForTokens` and the map's concealing regions, never light). **Clogged sensors**: a modifier on `sensorStep` (the three
+- **Obstacles**: the rule gives them a penalty and no number, so none is ever applied by itself. When the map shows something between the two craft
+  (`obstaclesBetween`: `coverForTokens` and the map's concealing regions, never light; `obstacleSeen`), Use Sensors asks before the roll which
+  penalty the GM sets (`SENSOR_RULES.obstacles.choices`: none, -5, -10; closing the question calls the scan off); the check's line and the card
+  (`scan.obstacles`) say what was chosen. **Clogged sensors**: a modifier on `sensorStep` (the three
   Uncharted Dust Clouds: 5, 2, 1) is the squares for each -5 in place of 10; `sensorSteps` reads it from the effects on the craft and on whoever works
   the sensors, and from the hazards of the switched-on trap zones the craft's token is in (`hazardNamesAt` in dangers.mjs); the shortest counts (`rangeStep`).
   **Vehicle Sneak** is the rule `vehicleSneak`: its pilot hides the craft as one two sizes smaller (`smallerSize`, `SENSOR_RULES.sneakSizes`).
@@ -2139,6 +2143,16 @@ roll the plain check they always did.
   `stationScan` reads the scene's tokens (not those the GM hides, not the dead); it is written on the console's screen and posted as a card
   (`flags.saga-edition.scan.kind = "station"`). `/sensors off` takes a Helpful computer and a Moderate check and sets the station's `sensors: false`
   (then nothing is read; the GM is told); `/sensors on` puts them back; `/sensors mask` and `/sensors false` are orders the GM is told of and judges.
+  Past Low, a reading also has the conditions the map knows (the scene's gravity, the hazards of trap rooms that are on; air and temperature are
+  left to the GM in words) and, from Medium, weapons fire: the attacks rolled in the map's fight in this round and the last (with no fight, the GM says).
+  The main computer keeps `/sensors` because the module has it reach everything a security desk does (`doors: "all"`, every file); the rule's own
+  place for it is the security control room.
+- **Sensor nodes** are a device among the consoles (kind `node`, `SAGA.consoles.node`: `find: "heroic"`, `cut: "hard"`; fields `found`, `off`,
+  `room`: a region's id, or "" for the whole map), set by the GM from the Station panel. Players do not see them until a Search finds them
+  (`searched` in dangers.mjs, at the station's Heroic DC). Clicked once found (`atDevice`): "Disconnect the power", a Mechanics check judged as
+  `danger:<scene>:unnode:<id>:<token>` at the Hard DC. A success sets `off`: a reading shows nobody in that room (`stationScan`'s `dark`), or nothing
+  at all for nodes of the whole map; the GM is told. A failure sounds the alarm (`soundAlarm`, as a camera's) and tells the GM; raised to a success
+  afterwards, that alarm is called off.
 - **Sight for the crew** (`crewSight`, `sightChange`): while a player's character sits in a station, the craft's tokens have sight
   (`flags.saga-edition.sightGiven` marks sight given this way) and the players, who are lent the craft, see through them; when the last leaves, it goes
   off again. A token whose sight the GM set is left alone; a craft with no player aboard is never given sight. Done by the active GM's client when the
@@ -2435,3 +2449,5 @@ helper's enemies as `foeCheck` with the tags `aid-another` / `Aid Another`; the 
 `applyToCard` takes it back when the card's total falls under the Reflex Defense of 10 (`roll.helpUndone`).
 
 **Fixer D (triggers, answers, damage, grapple, the fight on the screen).** `module/standing.mjs` (`tokenIn`, `fightOf`, `pickToken`): where a creature stands and which fight it is in, from the world documents and never from the canvas; `triggers.mjs`, `reactions.mjs`, `attacks.mjs` and `grapple.mjs` find tokens and fights through it, so what the GM client settles (what damage sets off, offers on movement, allies checks, answers under a card) comes out the same whichever scene that client has in view. Pointing at a place on the map (`pickPlace`, a push) still needs the scene in view and says so (`SAGA.Trigger.needsView`); line of sight (`cover.mjs`) counts as clear without the canvas. `reactions.mjs` `setOffBy`: the answers under an attack card and under the note of its damage also list what that damage set off on cards of their own (Negate Energy). `grapple.mjs` `grappleLines`: lines for `attack.melee` that ask for `grapple` count on every grapple check (Expert Grappler). A damage note keeps the three defenses as they stood (`undo.defenses`); a use granted in answer to that damage is set against the defense from before it (`SAGA.Trigger.asTheyStood`), and a granted use that names its own `reach` is made on the creature its user has targeted. New effect fields: `tellsGm` (a line whispered to the GMs, `{name}` and `{other}`; `gmLine`) and `seizes` (set off by an attack that landed: one thing the target holds or wears goes into its user hand; `seize`, `seizable`). New circumstance `dealerAlly` on `allyDrop` / `foeDrop` (whoever dealt it is on the side of the one told). `hud.mjs`: when the action bar has no room for all its keys (`overfull`, measured once it is drawn), the keys that are no action of the turn go on a second, smaller bar below it (`.you.second` in `styles/hud.css`); a line of answers names 3, 2 or 1 by the room (`shownIn`) and keeps the rest behind its "more" key. Tests: `tools/tests/round2d.mjs`.
+
+**The sweep after round 2.** `useresults.mjs` `standingAt({ scene, token })` and `standing.mjs` `tokenIn` in `deeds.mjs`, `effects.mjs`, `near.mjs`, `skilluse.mjs`, `threat.mjs`, `allies.mjs`: an opposed answer, a use's reach and sight, marks, and bonuses for who stands near (`registerNear` now works out again every scene that was touched) come out the same whichever scene the GM's client views. `effects.mjs` `momentOf(per, actor)` dates a use counted per round or turn by the creature's own fight; `spendsUse` with none left refuses a player and only warns the GM. A charge's +2 is a core rule (`SAGA.coreRules`, type competence, when `charge`), and any charge ends the turn it is made in when that is the charger's own, one at no action too (`rolls.mjs` finishAttack; `turn.mjs` `endTurn` finds no turn otherwise). `vehicle.mjs` `vehicleView` reads a modifier `armor` on the craft; a craft effect flagged `aboard` counts its skill lines for every such check of those aboard, from their own sheet too (`fleet.mjs` `aboardLines`, `skilluse.mjs` rollUse). `explosives.mjs` `takeGear` writes the `holder` flag, so a charge taken up by somebody else has no licence. `galaxy.mjs` reads the Hyperspace Mishaps table from the Tables compendium alone. The modifier editor has an input for `notGroups`.

@@ -224,6 +224,15 @@ export function craftTotals(vehicle) {
   return totals;
 }
 
+/**
+ * What is on a craft and counts for every check of those aboard, whichever sheet it is rolled from (an effect flagged `aboard`:
+ * "Use Computer checks aboard take -5"): lines { value, label } for a roll's fixed adjustments. A check made at a station has them
+ * already, through craftRoll.
+ */
+export function aboardLines(vehicle, targets) {
+  return effectsOn(vehicle).filter(e => e.flags[ID].aboard).flatMap(e => (e.flags[ID].modifiers ?? []).filter(m => targets.includes(m.target) && m.value).map(m => ({ value: m.value, label: e.name })));
+}
+
 /** What the craft adds to one roll made from it, beyond its plain totals: { bonus, dice, notes }. */
 export function craftRoll(vehicle, targets, { when = [], against = [], tags = [], group = "" } = {}) {
   return rollModifiers(collected(vehicle).reminders, targets, group, { when, against, tags: tags.map(t => t.toLowerCase()), skipPlain: true });

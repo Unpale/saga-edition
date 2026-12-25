@@ -4,6 +4,7 @@
  * And small things that go by who carries whose effect: the ally linked to somebody, swift actions put into one thing turn after turn.
  */
 import { squaresApart } from "./threat.mjs";
+import { tokenIn } from "./standing.mjs";
 import { placeOf } from "./near.mjs";
 import { evalFormula, formulaData } from "./formula.mjs";
 import { relay } from "./relay.mjs";
@@ -56,14 +57,14 @@ export async function squadFor(actor, kind, most, title) {
 
 /** The creature on a friend's scene that carries an effect of this item, put there by this actor. */
 export function linkedTo(actor, item) {
-  const mine = actor?.token ?? actor?.getActiveTokens?.(false, true)[0];
+  const mine = tokenIn(actor);
   return (mine?.parent?.tokens ?? []).find(t => t.actor && (t.actor !== actor) && !t.actor.statuses?.has("dead")
     && t.actor.effects.some(e => e.active && (e.flags?.[ID]?.of === item.name) && (e.flags[ID].fromActor === actor.uuid)))?.actor ?? null;
 }
 
 /** Every enemy beside the creature that carries this item's mark moves so many squares straight away from it. */
 export async function pushAround(actor, item, squares, kinds = []) {
-  const about = linkedTo(actor, item), doc = about?.token ?? about?.getActiveTokens?.(false, true)[0];
+  const about = linkedTo(actor, item), doc = tokenIn(about);
   if ( !doc ) return ui.notifications.warn(A("noneMarked", { what: item.name }));
   const { roomBehind } = await import("./contest.mjs"), { immuneTo, immunitiesAgainst } = await import("./immunity.mjs"), g = doc.parent.grid.size, at = { x: doc.x + (doc.width * g / 2), y: doc.y + (doc.height * g / 2) };
   for ( const t of doc.parent.tokens ) {

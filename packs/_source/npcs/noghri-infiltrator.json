@@ -1072,10 +1072,11 @@
             "useSkill": "",
             "type": "dodge",
             "when": [
-              "opportunity"
+              "opportunity",
+              "provokedByMove"
             ],
             "action": "",
-            "confirm": true,
+            "confirm": false,
             "state": [],
             "dice": 0
           }
@@ -1084,7 +1085,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain a +5 dodge bonus to Reflex Defense against Attacks of Opportunity provoked by moving out of or into a threatened area.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain a +5 dodge bonus to Reflex Defense against Attacks of Opportunity provoked by moving out of or into a threatened area.</p><p><em>Applied automatically.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

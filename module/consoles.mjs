@@ -321,8 +321,10 @@ async function carryOut(scene, con, actor, raw, roll) {
     what = (w.mode === "read") ? "" : w.mode;
     if ( w.mode === "read" ) {
       // What the station's sensors show of this map, as exact as its challenge level makes them: on the screen, and as a card.
-      const { stationScan } = await import("./scan.mjs"), st = stationOf(scene);
-      const scan = stationScan(scene, { cl: st.cl, alarm: st.alarm?.level ?? 0, faults: consolesOf(scene).filter(x => x.broken || powerless(scene, x)).length, console: con.name });
+      const { stationScan } = await import("./scan.mjs"), st = stationOf(scene), dead = consolesOf(scene).filter(x => (x.kind === "node") && (x.off || x.broken || powerless(scene, x)));
+      // (Nodes that read the whole map, without power: nothing is read at all.)
+      if ( dead.some(x => !x.room) ) { say(con, "none"); return void note(con, K("feed.sensorsDead")); }
+      const scan = stationScan(scene, { dark: dead.map(x => x.room), cl: st.cl, alarm: st.alarm?.level ?? 0, faults: consolesOf(scene).filter(x => x.broken || powerless(scene, x)).length, console: con.name });
       say(con, "find", { x: K("sensors.readings") });
       talk.log.push({ k: "file", w: K("sensors.readings"), t: scan.text });
       await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: con.name }, content: `<p>${esc(K("sensors.readings"))}</p>`, flags: { [ID]: { scan: scan.card } } });
@@ -562,6 +564,7 @@ function picture(con, s) {
   if ( con.kind === "camera" ) return cameraPicture(con, s);
   if ( con.kind === "wire" ) return wirePicture(con, s);
   if ( con.kind === "power" ) return powerPicture(con, s);
+  if ( con.kind === "node" ) return nodePicture(con, s);
   const g = new PIXI.Graphics(), tone = con.broken ? ALERT : CYAN, panel = con.kind === "panel", w = panel ? s * 0.62 : s, h = panel ? s : s * 0.8;
   g.lineStyle(Math.max(1.5, s * 0.05), con.broken ? ALERT : EDGE, 1).beginFill(HULL, 0.95).drawRoundedRect(-w / 2, -h / 2, w, h, s * 0.08).endFill();
   g.lineStyle(0).beginFill(WELL).drawRect(-w * 0.38, -h * 0.36, w * 0.76, h * (panel ? 0.36 : 0.5)).endFill();
@@ -592,6 +595,15 @@ function wirePicture(con, s) {
   g.lineStyle(0).beginFill(con.broken ? EDGE : ALERT).drawCircle(0, 0, s * 0.08).endFill();
   return g;
 }
+/** A sensor node: a small receptor plate set in the wall, its eye lit while it reads. */
+function nodePicture(con, s) {
+  const g = new PIXI.Graphics(), dead = con.broken || con.off;
+  g.lineStyle(Math.max(1.5, s * 0.05), con.broken ? ALERT : EDGE, 1).beginFill(HULL, 0.95).drawRoundedRect(-s * 0.3, -s * 0.2, s * 0.6, s * 0.4, s * 0.05).endFill();
+  g.lineStyle(Math.max(1, s * 0.03), dead ? EDGE : CYAN, 0.9).drawCircle(0, 0, s * 0.11);
+  g.lineStyle(0).beginFill(dead ? EDGE : CYAN).drawCircle(0, 0, s * 0.045).endFill();
+  for ( const x of [-0.22, 0.22] ) g.beginFill(EDGE).drawRect(s * x - s * 0.02, -s * 0.12, s * 0.04, s * 0.24).endFill();
+  return g;
+}
 /** A box with a bolt on it: lit while it feeds. */
 function powerPicture(con, s) {
   const g = new PIXI.Graphics(), dead = con.broken || con.off;
@@ -610,7 +622,7 @@ export function drawConsoles() {
   const watched = watchedFrom(scene)?.talk.watch;
   for ( const con of consolesOf(scene).filter(here) ) {
     // (A tripwire nobody found is the GM's to see.)
-    if ( (con.kind === "wire") && !con.found && !con.broken && !game.user.isGM ) continue;
+    if ( ["wire", "node"].includes(con.kind) && !con.found && !con.broken && !game.user.isGM ) continue;
     if ( (con.kind === "camera") && game.user.isGM && (linesShown || (watched === con.id)) ) {
       const eye = eyeOf(scene, con), a = (con.dir ?? 90) * Math.PI / 180, half = SAGA.camera.angle * Math.PI / 360;
       links.lineStyle(Math.max(2, s * 0.04), CYAN, 0.8).beginFill(CYAN, 0.12).moveTo(eye.x, eye.y).arc(eye.x, eye.y, seesOf(con) * scene.grid.size, a - half, a + half).lineTo(eye.x, eye.y).endFill();
@@ -690,7 +702,7 @@ export async function placeConsole(kind) {
   if ( !p || (canvas.scene !== scene) ) return;
   const aims = ["camera", "wire"].includes(kind), at = aims ? await pickPoint(K((kind === "wire") ? "wireHint" : "aimHint")) : null;
   if ( aims && !at ) return;
-  const own = (kind === "wire") ? { to: { x: Math.round(at.x), y: Math.round(at.y) }, sets: "alarm", beams: 0, found: false, anyone: false, hurt: 0 } : (kind === "power") ? { whole: false, off: false, out: null } : at ? { spots: "alarm", pans: false, name: K("cameraN", { n: consolesOf(scene).filter(c => c.kind === kind).length + 1 }), dir: wayTo(p, at), sees: SAGA.camera.sees, night: false, hurt: 0 } : {};
+  const own = (kind === "wire") ? { to: { x: Math.round(at.x), y: Math.round(at.y) }, sets: "alarm", beams: 0, found: false, anyone: false, hurt: 0 } : (kind === "power") ? { whole: false, off: false, out: null } : (kind === "node") ? { found: false, off: false, room: "" } : at ? { spots: "alarm", pans: false, name: K("cameraN", { n: consolesOf(scene).filter(c => c.kind === kind).length + 1 }), dir: wayTo(p, at), sees: SAGA.camera.sees, night: false, hurt: 0 } : {};
   const id = foundry.utils.randomID();
   await scene.update({ [`flags.${ID}.consoles.${id}`]: { id, kind, name: K(`kind.${kind}`), x: Math.round(p.x), y: Math.round(p.y), level: canvas.level?.id ?? null, voice: pick(Object.keys(VOICES)), access: 1, how: "", start: null, doors: null,
     files: [], switches: [], attitudes: {}, locked: false, broken: "", cameras: true, dark: null, operator: null, users: [], talk: null, feed: [], ...own } });
@@ -704,7 +716,7 @@ export const consoleThing = {
   at(scene, p, within) {
     const half = sizeOf(scene) * 0.6;
     let best = null;
-    for ( const con of consolesOf(scene).filter(c => here(c) && !c.broken && ((c.kind !== "wire") || c.found || game.user.isGM)) ) {
+    for ( const con of consolesOf(scene).filter(c => here(c) && !c.broken && (!["wire", "node"].includes(c.kind) || c.found || game.user.isGM)) ) {
       const d = Math.max(0, Math.abs(p.x - con.x) - half, Math.abs(p.y - con.y) - half);
       // (Right on it, it comes before the wall it hangs on.)
       if ( (d <= within) && (!best || (d < best.d)) ) best = { kind: "console", id: con.id, i: 0, d: d ? d : -1, spots: [squareOf(scene, con)] };

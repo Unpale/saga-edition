@@ -40,7 +40,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Whenever you reroll an Initiative check, keep the better result, even if you have several reroll abilities.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Whenever you reroll an Initiative check, keep the better result, even if you have several reroll abilities.</p><p><em>Applied automatically.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -3947,6 +3947,7 @@
       "helplessTarget": "Target is helpless",
       "prone": "Prone",
       "intoMelee": "Shooting into a melee",
+      "charge": "Charge",
       "disarmTwoHanded": "Weapon held in more than one hand",
       "selfBuilt": "Self-built lightsaber, attuned"
     },
@@ -8158,6 +8159,12 @@
       "cut": "Cut the power",
       "restore": "Bring the power back",
       "cutWire": "Cut its power",
+      "nodeIs": "Sensor nodes, set into the walls. Their power can be cut; a slip sets off the alarm.",
+      "nodeIsOff": "These sensor nodes have no power.",
+      "cutNode": "Disconnect the power",
+      "nodeCut": "{name} cuts the power to the sensor nodes: the sensors here are down.",
+      "nodeCutGM": "{name} has shut down {what}: the station's sensors read nothing there until someone of the crew notices.",
+      "nodeAlarm": "{name} slipped while tampering with {what}: a sensor alarm.",
       "sets": {
         "alarm": "The alarm",
         "tell": "Something else: tell the GM"
@@ -8165,7 +8172,8 @@
       "finds": "{name} finds something hidden: {what}.",
       "found": {
         "door": "a secret door",
-        "wire": "a tripwire"
+        "wire": "a tripwire",
+        "node": "the sensor nodes"
       },
       "crushed": "Caught in the door",
       "crushedEffect": "Pinned until the door opens.",
@@ -8198,7 +8206,8 @@
         "main": "Main computer",
         "camera": "Camera",
         "wire": "Tripwire",
-        "power": "Power box"
+        "power": "Power box",
+        "node": "Sensor nodes"
       },
       "attitude": {
         "0": "Hostile",
@@ -8320,6 +8329,7 @@
         "camerasOn": "{name}: the cameras are on.",
         "sensorsOff": "{name} has shut the station's sensors down: nobody is seen moving there until one of the crew notices they are off.",
         "sensorsOn": "{name} has put the station's sensors back on.",
+        "sensorsDead": "The sensor nodes have no power: nothing is read.",
         "sensorsMask": "{name} masks the sensor readings: what they show passes for an anomaly. Say what comes of it.",
         "sensorsFalse": "{name} makes the sensors show something that is not there. Say where, and what comes of it.",
         "message": "{name} sends from the {from}: {text}",
@@ -8350,6 +8360,9 @@
       "feedsNear": "What is within {n} squares",
       "feedsAll": "The whole map",
       "powerOn": "On",
+      "wholeMap": "The whole map",
+      "nodeOn": "Reading",
+      "nodeOff": "No power",
       "powerOff": "Cut",
       "fixed": "Stays still",
       "turning": "Turns from side to side",
@@ -8365,6 +8378,7 @@
         "beams": "Beams",
         "anyone": "Set off by",
         "found": "The players know of it",
+        "room": "They read",
         "whole": "Feeds",
         "off": "Power",
         "name": "Name",
@@ -11012,7 +11026,12 @@
         "bribe": "{name} tried to bribe an official for a licence: {item}. It takes {time}, and the application is on public record.",
         "identity": "{name} applied for a licence under a false identity: {item}. It takes {time}, and the application is on public record."
       },
-      "alarm": "The local authorities are alerted."
+      "alarm": "The local authorities are alerted.",
+      "due": {
+        "coming": "Licence in {time}",
+        "refused": "Refused, retry in {time}"
+      },
+      "notYet": "{name}: the last application was refused. A new one can be filed in {time}."
     },
     "Loot": {
       "spoils": "Spoils",
@@ -11137,10 +11156,16 @@
           "range": "{squares} squares away: {penalty}",
           "near": "{squares} squares away",
           "clogged": "Sensors clogged: −5 for every {n} squares",
-          "obstacles": "Obstacles in the way: {penalty}",
-          "blocked": "Wholly behind obstacles: {penalty}"
+          "obstacles": "Obstacles, as chosen: {penalty}",
+          "obstaclesNone": "Obstacles in the way: no penalty chosen"
         },
         "pickTarget": "Target the ship to read first.",
+        "obstacles": {
+          "partly": "Something stands between the ship and {name}.",
+          "wholly": "{name} is wholly behind something.",
+          "ask": "The rules give obstacles a penalty without a number: the GM says which.",
+          "none": "No penalty"
+        },
         "noSensors": "{name} has no working sensors.",
         "refuse": {
           "tried": "{name} was read on its approach already: another search takes a move action.",
@@ -11187,7 +11212,9 @@
           "lifeforms": "Lifeforms",
           "droidsPresent": "Droids",
           "species": "Species",
-          "models": "Droid models"
+          "models": "Droid models",
+          "conditions": "Conditions",
+          "fire": "Weapons fire"
         },
         "none": "None",
         "present": "Present",
@@ -11196,7 +11223,11 @@
         "times": "{name} ×{n}",
         "each": "{kind}: {hp} of {max} hit points",
         "carries": "Carries {list}",
-        "nothing": "nothing"
+        "nothing": "nothing",
+        "askGM": "the GM says",
+        "restAskGM": "Air and temperature: the GM says",
+        "hazards": "Active: {list}",
+        "fireSeen": "{n} attacks in the last two rounds"
       },
       "elsewhere": {
         "Vehicle": {

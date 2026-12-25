@@ -280,7 +280,8 @@ export function vehicleView(vehicle, { solo = false } = {}) {
   const pilot = crewNumbers(vehicle, occupantOf(vehicle, "pilot"));
   const systems = systemsOf(vehicle);
   // Armor fitted adds to the armor the vehicle was built with: the best of what is fitted counts.
-  const armor = s.armor + Math.max(0, ...systems.map(item => item.system.armorBonus ?? 0));
+  // (And what is on it changes that: a modifier `armor`, as a hull warped by a black hole.)
+  const armor = s.armor + Math.max(0, ...systems.map(item => item.system.armorBonus ?? 0)) + (mods.armor ?? 0);
   // Held by a tractor beam of something its own size or bigger, it cannot move and loses its Dexterity bonus.
   const holder = lookup(s.state.heldBy);
   const sizes = Object.keys(SAGA.vehicleSizes);
@@ -630,9 +631,10 @@ export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra
     const ask = !quiet && (o.bonuses.length || o.take10.length || o.take20.length || o.twice.some(x => !x.tied));
     message = await promptCheck(actor, { mod: bonus, flavor, targets, fast: !ask, use: { tags, when, craft, notice: false, free: true, resolve: () => ({ dc: (dc === null) ? null : { value: dc }, notes: said }) } });
     if ( !message?.flags ) return null;
-    // Flawless Pilot: whatever lets them roll a Pilot check again, the better result stands.
+    // Flawless Pilot: whatever lets them roll a Pilot check again, the better result stands. (The talent says so itself now, with a line
+    // of kind rerollKeeps; this is kept for a copy of it taken before that, which has the rule key alone.)
     const again = message.flags[ID]?.roll?.check;
-    if ( again?.rerolls?.length && (skill === "pilot") && crew.has("flawlessPilot") ) await message.update({ [`flags.${ID}.roll.check.rerolls`]: again.rerolls.map(r => ({ ...r, keep: "better" })) });
+    if ( again?.rerolls?.some(r => r.keep !== "better") && (skill === "pilot") && crew.has("flawlessPilot") ) await message.update({ [`flags.${ID}.roll.check.rerolls`]: again.rerolls.map(r => ({ ...r, keep: "better" })) });
   }
   else {
     const roll = await new foundry.dice.Roll("1d20 + @bonus", { bonus }).evaluate();

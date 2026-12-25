@@ -337,7 +337,7 @@ export async function goodsOf(lines) {
     if ( l.product.service ) continue;
     // Bought with its licence, or without one on the black market: the thing says so. (A licence somebody else had for it is theirs.)
     const permit = d => {
-      if ( d.flags?.[ID]?.holder ) delete d.flags[ID].holder;
+      if ( d.flags?.[ID] ) { delete d.flags[ID].holder; delete d.flags[ID].licenceDue; }
       if ( OBJECTS.includes(d.type) && (d.type !== "upgrade") && licenceOf([...(d.system.availability ?? [])]) ) d.system.licence = l.licence ?? "";
       return d;
     };

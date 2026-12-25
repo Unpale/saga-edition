@@ -306,12 +306,25 @@
           {
             "target": "market.less",
             "value": 1,
-            "condition": ""
+            "condition": "",
+            "onlyFor": [
+              "restricted",
+              "military"
+            ]
           },
           {
-            "target": "skill.gatherInformation",
+            "target": "skill.knowledgeBureaucracy",
             "value": 0,
-            "condition": "may replace Knowledge (Bureaucracy) to acquire a licence for Restricted or Military items"
+            "condition": "",
+            "useSkill": "gatherInformation",
+            "skillUse": "licence-restricted"
+          },
+          {
+            "target": "skill.knowledgeBureaucracy",
+            "value": 0,
+            "condition": "",
+            "useSkill": "gatherInformation",
+            "skillUse": "licence-military"
           }
         ],
         "effects": [],

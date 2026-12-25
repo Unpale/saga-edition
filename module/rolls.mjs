@@ -797,7 +797,6 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     // (A grab said in this window is an unarmed attack at its penalty; one begun as a grab brings its own.)
     const grabbing = (q["sit.grapple"] && !props.includes("grapple")) ? Math.min(0, SAGA.grabPenalty + (mods.totals?.["grab.ease"] ?? 0)) : 0;
     const baseFixed = [...(q["sit.maim"] ? [{ value: SAGA.maimPenalty, label: game.i18n.localize("SAGA.Situation.maimed") }] : []),
-      ...(q["sit.charge"] ? [{ value: SAGA.charge.attack, label: game.i18n.localize("SAGA.Situation.short.charge") }] : []),
       ...(grabbing ? [{ value: grabbing, label: game.i18n.localize("SAGA.Situation.short.grapple") }] : [])];
     // What the deed this attack is part of says of it (a grab's penalty, that it deals no damage).
     const deed = use?.resolve ? (use.resolve(q) ?? {}) : {};
@@ -1224,7 +1223,9 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     if ( hasty.length && last ) await applyRuleEffect(actor, { name: game.i18n.localize("SAGA.Situation.hasty"), text: game.i18n.localize("SAGA.Situation.hastyText"),
       modifiers: [{ target: "attack.all", value: hasty.reduce((sum, m) => sum + m.value, 0), formula: "", type: "multiattack", condition: "", group: "", useSkill: "", whenAny: ["melee", "ranged"] }], duration: "round" });
     // A charge resolved: no further actions this turn, but for one who goes on after it (swift actions; reactions and free actions take none).
-    if ( q["sit.charge"] && last && !use?.free ) await endTurn(actor, "charge", { may: actor.system.rules?.has("chargeGoesOn") ? ["swift"] : [] });
+    // (One made at no action too, where it is made on the charger's own turn: what gives it changes what it costs, not what follows it.
+    // Made on somebody else's turn, as an ally sent in by a reaction, there is no turn of its own to end: endTurn finds none.)
+    if ( q["sit.charge"] && last ) await endTurn(actor, "charge", { may: actor.system.rules?.has("chargeGoesOn") ? ["swift"] : [] });
     return last;
   };
 
@@ -1344,7 +1345,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
   return rollCheck(actor, { mod, flavor, targets, ...pass, area, stun: firing.stun, choices: {
     fixed: [...(firing.autofire ? [picked.brace ? { value: SAGA.bracedPenalty, label: game.i18n.localize("SAGA.Area.braced") } : { value: SAGA.autofirePenalty, label: game.i18n.localize("SAGA.Area.autofire") }] : []),
       ...(picked["sit.maim"] ? [{ value: SAGA.maimPenalty, label: game.i18n.localize("SAGA.Situation.maimed") }] : []),
-      ...(picked["sit.charge"] ? [{ value: SAGA.charge.attack, label: game.i18n.localize("SAGA.Situation.charge") }] : []), ...reach.fixed,
+      ...reach.fixed,
       ...(notice ? noticeFixed(picked.notice, picked.notice === notice.level ? notice.why : "") : []), ...(usePicked?.fixed ?? [])],
     dc: usePicked?.dc ?? null, outcome: usePicked?.outcome ?? null, gains: usePicked?.gains ?? null, call: use?.call ?? null, private: !!use?.private, power: use?.power ?? null, tags, useKey: use?.key ?? "",
     charged: !!picked["sit.charge"],

@@ -19,6 +19,7 @@ import { wentSomewhere, placesLeft } from "./ground.mjs";
 import { SAGA } from "./config.mjs";
 import { spaceOf, sameFloor } from "./cover.mjs";
 import { entryFor, leaderOf } from "./leading.mjs";
+import { tokenIn } from "./standing.mjs";
 
 const ID = "saga-edition";
 
@@ -182,7 +183,7 @@ export async function onTokenLeft(token, movement) {
 /** Something that lets the guard down was done in a threatened square. `why`: aim, load, pickUp, retrieve, unarmed. */
 export async function onDistracted(actor, why) {
   const entry = entryOf(actor);
-  const token = (entry?.actor === actor) ? entry.token : actor.getActiveTokens(false, true)[0];
+  const token = (entry?.actor === actor) ? entry.token : tokenIn(actor);
   if ( !entry || !token ) return;
   return notice(token, threateners(token), T(`did.${why}`, { name: token.name }));
 }

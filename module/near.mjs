@@ -10,6 +10,7 @@ import { spaceOf, sameFloor, throughRect, wallCoverKind } from "./cover.mjs";
 import { squaresApart } from "./threat.mjs";
 import { masterOf, levelsOf, vehicleOf } from "./leading.mjs";
 import { SAGA } from "./config.mjs";
+import { tokenIn } from "./standing.mjs";
 
 /**
  * How many of those that stand about count for one modifier.
@@ -36,7 +37,7 @@ const inSquad = (t, leader) => { if ( t.actor?.uuid === leader ) return true; le
 /** The counter for one actor: (modifier, item) => number, or null when there is no map to measure on. */
 export function nearOf(actor) {
   if ( busy || !actor || !globalThis.canvas?.ready ) return null;
-  const token = actor.token ?? actor.getActiveTokens?.(false, true)[0];
+  const token = tokenIn(actor);
   const scene = token?.parent;
   if ( !scene?.tokens ) return null;
   let others = null;
@@ -68,7 +69,7 @@ export function guardOf(actor) {
 export function besideMaster(actor, squares) {
   const master = masterOf(actor);
   if ( !master || !globalThis.canvas?.ready ) return false;
-  const token = actor.token ?? actor.getActiveTokens?.(false, true)[0], scene = token?.parent;
+  const token = tokenIn(actor), scene = token?.parent;
   return !!scene?.tokens?.some(t => t.actorLink && (t.actorId === master.id) && sameFloor(token, t) && (squaresApart(placeOf(token), placeOf(t), scene.grid.size) <= squares));
 }
 
@@ -76,7 +77,7 @@ export function besideMaster(actor, squares) {
 export const wallWatched = actor => [...(actor?.items ?? [])].some(i => (i.system?.modifiers ?? []).some(m => [...(m.state ?? []), ...(m.stateAny ?? [])].includes("besideWall")));
 
 /** Whether a creature stands next to a wall, a closed door or a low barrier on its scene. */
-export function besideWall(actor, token = actor?.token ?? actor?.getActiveTokens?.(false, true)[0]) {
+export function besideWall(actor, token = tokenIn(actor)) {
   const scene = token?.parent;
   if ( !scene?.walls?.size ) return false;
   const g = scene.grid.size, p = placeOf(token), half = g / 2, box = { x: p.x - half + 1, y: p.y - half + 1, w: p.w + g - 2, h: p.h + g - 2 };
@@ -85,7 +86,7 @@ export function besideWall(actor, token = actor?.token ?? actor?.getActiveTokens
 
 /** What allies lend an attack on a creature they stand next to, however far off the attacker is: { value, label }, one of a name. */
 export function besideNotes(actor, target, when = []) {
-  const at = t => t?.token ?? t?.getActiveTokens?.(false, true)[0], me = at(actor), them = at(target), scene = me?.parent;
+  const at = t => tokenIn(t), me = at(actor), them = at(target), scene = me?.parent;
   if ( !scene || (them?.parent !== scene) ) return [];
   const wanted = ["attack.all", when.includes("melee") ? "attack.melee" : "attack.ranged"], names = new Map();
   for ( const t of scene.tokens ) {
@@ -116,13 +117,16 @@ export function foeNotes(from, on) {
 /** Called once, at init: whoever such a modifier touches is worked out again when somebody moves. */
 export function registerNear() {
   let soon = null;
-  const again = () => { clearTimeout(soon); soon = setTimeout(() => {
-    for ( const actor of new Set((canvas?.scene?.tokens ?? []).map(t => t.actor).filter(a => a?.system?.hasNear)) ) {
+  const stirred = new Set();
+  const again = doc => { if ( doc?.parent?.tokens ) stirred.add(doc.parent); clearTimeout(soon); soon = setTimeout(() => {
+    // (On every scene that was touched since: a creature on a scene this client does not view is worked out again too.)
+    const scenes = new Set([canvas?.scene, ...stirred].filter(Boolean)); stirred.clear();
+    for ( const actor of new Set([...scenes].flatMap(s => [...s.tokens]).map(t => t.actor).filter(a => a?.system?.hasNear)) ) {
       const was = JSON.stringify([actor.system.modifiers?.totals, actor.system.dr]);
       actor.reset();
       if ( JSON.stringify([actor.system.modifiers?.totals, actor.system.dr]) !== was ) for ( const app of Object.values(actor.apps ?? {}) ) app.render();
     }
   }, 120); };
-  Hooks.on("updateToken", (token, changed) => { if ( ["x", "y", "disposition", "hidden"].some(k => k in changed) ) again(); });
+  Hooks.on("updateToken", (token, changed) => { if ( ["x", "y", "disposition", "hidden"].some(k => k in changed) ) again(token); });
   for ( const hook of ["createWall", "updateWall", "deleteWall", "createToken", "deleteToken", "canvasReady"] ) Hooks.on(hook, again);
 }

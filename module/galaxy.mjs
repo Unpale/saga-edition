@@ -45,7 +45,7 @@ export const GALAXY = {
   severities: ["Minor", "Moderate", "Major"], twice: 20, twiceDeep: 3,
   // What a bad course does to the ship it disables: a table of the Tables compendium (its source file, until the compendium is rebuilt with it).
   // A row's fields say what it does: does "modifier" (target, amount), "damage" (amount: a percentage of its hit points), "hyperdrive", "twice".
-  mishap: { table: "Hyperspace Mishaps", file: "hyperspace-mishaps" }
+  mishap: { table: "Hyperspace Mishaps" }
 };
 
 /* -------------------------------------------- */
@@ -340,14 +340,12 @@ const HAZARDS = "Space Travel Hazards";
 const rowsOf = results => results.map(r => ({ id: r.id ?? r._id, name: r.name, text: r.description, range: [...r.range], ...(r.flags?.[ID]?.mishap ?? {}) }));
 /**
  * The tables of the Tables compendium a lost ship's cards draw on, as plain lists: { mishap, severity, Minor, Moderate, Major }.
- * A table that is not in the built compendium yet is read from its source file.
+ * (Each row of the mishap table says what it does in its own flags, flags.saga-edition.mishap: does, target, amount.)
  */
 async function hazardTables() {
   const pack = game.packs.get(`${ID}.tables`), docs = pack ? await pack.getDocuments() : [];
   const rows = name => { const t = docs.find(d => d.name === name); return t ? rowsOf(t.results.contents) : null; };
-  let mishap = rows(GALAXY.mishap.table);
-  if ( !mishap ) try { mishap = rowsOf((await (await fetch(foundry.utils.getRoute(`systems/${ID}/packs/_source/tables/${GALAXY.mishap.file}.json`))).json()).results); } catch { mishap = []; }
-  return { mishap, severity: rows(HAZARDS) ?? [], ...Object.fromEntries(GALAXY.severities.map(s => [s, rows(`${HAZARDS} (${s})`) ?? []])) };
+  return { mishap: rows(GALAXY.mishap.table) ?? [], severity: rows(HAZARDS) ?? [], ...Object.fromEntries(GALAXY.severities.map(s => [s, rows(`${HAZARDS} (${s})`) ?? []])) };
 }
 
 /** The card's inside: each row with its keys, and the keys of the card. `of`: "mishap" (what the bad course did) or "space" (what is out there). */
@@ -374,8 +372,9 @@ export async function hazardCard(of, ship = null) {
 async function applyMishap(ship, row) {
   if ( row.does === "modifier" ) {
     // It lasts until the ship has no persistent condition left: taken off then by itself (registerGalaxy), or by hand.
+    // (What it does to a skill is for every such check aboard, from a character's own sheet too: `aboard`.)
     const { craftEffect, putOn } = await import("./fleet.mjs");
-    return putOn(ship, await craftEffect({ name: row.name, text: row.text, modifiers: [{ target: row.target, value: row.amount }], lasts: "manual", from: ship, more: { untilMended: true } }));
+    return putOn(ship, await craftEffect({ name: row.name, text: row.text, modifiers: [{ target: row.target, value: row.amount }], lasts: "manual", from: ship, more: { untilMended: true, aboard: true } }));
   }
   if ( row.does === "damage" ) return (await import("./damage.mjs")).applyDamageTo(ship, mishapHurt(ship.system.hp.max, row.amount), { ignoreDR: true, ignoreShield: true, noThreshold: true });
   if ( row.does === "hyperdrive" ) {

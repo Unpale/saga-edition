@@ -20,6 +20,7 @@ import { applyDamageTo } from "./damage.mjs";
 import { remindTurn } from "./remind.mjs";
 import { SAGA } from "./config.mjs";
 import { leaderOf, followersOf, fighters, entryFor, ledOf, tokenOn, groupOn, vehicleOf, crewOf } from "./leading.mjs";
+import { tokenIn } from "./standing.mjs";
 import { craftToken } from "./fleet.mjs";
 import { isDeed } from "./deeds.mjs";
 import { attitudeSteps, goesOn, underAll } from "./powerfields.mjs";
@@ -270,7 +271,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       // What it does each turn of whoever it is on, and the action it costs them.
       turnDamage: def.turnDamage ? readyDice(def.turnDamage, numbers) : "", turnHeal: def.turnHeal ? fillDice(def.turnHeal, numbers) : "", turnWhen: def.turnWhen ?? "start", turnDamageType: def.turnDamageType ?? "", losesAction: def.losesAction ?? "", blocksActions: [...(def.blocksActions ?? [])],
       // Whose side gave it: what counts for "your allies" against the one carrying it goes by this.
-      side: String((craftToken(vehicleOf(source)) ?? source.token ?? source.getActiveTokens?.(false, true)[0])?.disposition ?? ""),
+      side: String((craftToken(vehicleOf(source)) ?? tokenIn(source))?.disposition ?? ""),
       // What gives a mark up is not itself a mark.
       mark: def.endsMark ? "" : (def.marksAs || item.name), noMark: def.letsGo ? (def.marksAs || item.name) : "",
       // Whose side it sits on, what uses it up, and what it does to the one carrying it.
@@ -540,7 +541,7 @@ export async function endSpentEffects(actor, kind, marks = [], { keep = false, r
   if ( keep ) return carried;
   const mine = ending.map(e => e.id);
   // Those it was put on together lose it together.
-  for ( const e of ending.filter(x => flag(x).endsTogether) ) for ( const them of new Set([...game.actors, ...(canvas?.scene?.tokens.map(t => t.actor) ?? [])]) ) {
+  for ( const e of ending.filter(x => flag(x).endsTogether) ) for ( const them of new Set([...game.actors, ...((tokenIn(actor)?.parent ?? globalThis.canvas?.scene)?.tokens.map(t => t.actor) ?? [])]) ) {
     const ids = (them && (them !== actor)) ? them.effects.filter(x => (x.origin === e.origin) && (flag(x).fromActor === flag(e).fromActor) && flag(x).endsTogether).map(x => x.id) : [];
     if ( ids.length ) await relay("endEffects", { actor: them.uuid, ids });
   }
@@ -654,7 +655,8 @@ export async function setTrade(actor, trade, amount) {
 }
 
 /** This round, or this turn, of the fight under way. */
-const momentOf = per => game.combat?.started ? (per === "round" ? `${game.combat.id}.${game.combat.round}` : `${game.combat.id}.${game.combat.round}.${game.combat.turn}`) : `${Date.now()}`;
+// (The fight is the creature's own: the one on screen is not to be had for a moment after any change to a fight.)
+const momentOf = (per, actor = null) => { const c = fightOf(actor) ?? (game.combat?.started ? game.combat : null); return c ? (per === "round" ? `${c.id}.${c.round}` : `${c.id}.${c.round}.${c.turn}`) : `${Date.now()}`; };
 
 /** How often one of an item's effects may still be used: null when it is not counted. */
 export function usesOf(actor, item, index) {
@@ -663,7 +665,7 @@ export function usesOf(actor, item, index) {
   const max = Math.max(0, Math.floor(evalFormula(def.uses, sourceData(actor, item))));
   const key = def.usesKey || `e${index}`, had = item.getFlag(ID, `uses.${key}`);
   // Counted by the round or the turn: what was used in another one does not matter. (Out of a fight there are none.)
-  const used = (!had || (["round", "turn"].includes(def.usesPer) && (had.at !== momentOf(def.usesPer)))) ? 0 : (had.n ?? 0);
+  const used = (!had || (["round", "turn"].includes(def.usesPer) && (had.at !== momentOf(def.usesPer, actor)))) ? 0 : (had.n ?? 0);
   return { key, max, used, left: max - used };
 }
 
@@ -785,7 +787,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   if ( !free && !trigger && (def.applies === "target") && ((def.within > 0) || def.inSight || def.onlyTrained) && !(await import("./minddeeds.mjs")).mayReach(actor, item, def, (tokens ?? [...game.user.targets]).filter(t => t.actor && (t.actor !== actor))) ) return;
   // What the creature it goes on must be: flanked by its user, touched by the dark side, living, of one side. A player is refused, the GM told.
   if ( !free && !trigger && (def.applies === "target") && [...(def.targetNeeds ?? [])].length ) {
-    const me = actor.token ?? actor.getActiveTokens?.(false, true)[0] ?? null;
+    const me = tokenIn(actor);
     let short = false;
     for ( const t of (tokens ?? [...game.user.targets]).filter(t => t.actor && (t.actor !== actor)) ) {
       const doc = t.document ?? t, same = me ? (doc.disposition === me.disposition) : null;
@@ -798,7 +800,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   // Set off by one creature and going on another: the ally it was about, or one pointed at. Called off, nothing is used.
   if ( def.landsOn && trigger ) {
     const about = (def.landsOn === "about") ? fromUuidSync(vars.about ?? "") : null, got = (def.landsOn === "about") ? null : await pickTarget(actor, def.label ? `${item.name}: ${def.label}` : item.name);
-    const doc = about?.token ?? about?.getActiveTokens?.(false, true)[0], me = actor.token ?? actor.getActiveTokens?.(false, true)[0];
+    const doc = tokenIn(about), me = tokenIn(actor);
     if ( !about && !got ) return;
     if ( got && me && ((def.landsOn === "ally") !== (got.document.disposition === me.disposition)) ) ui.notifications.warn(game.i18n.format((def.landsOn === "ally") ? "SAGA.Effect.notAlly" : "SAGA.Effect.notFoe", { name: got.name }));
     tokens = about ? [{ actor: about, document: doc, id: doc?.id ?? "", name: doc?.name ?? about.name }] : [got];
@@ -862,7 +864,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   }
   // It goes on what its user rides.
   if ( def.onMount ) {
-    const { mountOf } = await import("./riding.mjs"), mount = tokenOn(mountOf(actor), globalThis.canvas?.scene);
+    const { mountOf } = await import("./riding.mjs"), mount = tokenOn(mountOf(actor), tokenIn(actor)?.parent ?? globalThis.canvas?.scene);
     if ( !mount ) return ui.notifications.warn(game.i18n.format("SAGA.Effect.noMount", { name: actor.name }));
     def = { ...def, applies: "target" }; tokens = [mount.object ?? mount];
   }
@@ -903,7 +905,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   let aimedAt = (around ?? tokens ?? [...game.user.targets]).filter(token => token.actor);
   // For allies, or for enemies, and aimed by hand: one of the other side is not among them. A player's is left out; the GM is told.
   if ( !around && !tokens && !free && ["allies", "enemies"].includes(def.applies) ) {
-    const me = actor.token ?? actor.getActiveTokens?.(false, true)[0], wrong = wrongSide(aimedAt, me?.disposition, def.applies);
+    const me = tokenIn(actor), wrong = wrongSide(aimedAt, me?.disposition, def.applies);
     for ( const t of wrong ) ui.notifications.warn(game.i18n.format((def.applies === "allies") ? "SAGA.Effect.notAlly" : "SAGA.Effect.notFoe", { name: t.name }));
     if ( wrong.length && !game.user.isGM ) { aimedAt = aimedAt.filter(t => !wrong.includes(t)); if ( !aimedAt.length ) return false; }
   }
@@ -940,8 +942,10 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   // It takes one of the uses of something else its user has, by name (a rage).
   if ( def.spendsUse && !free ) {
     const want = def.spendsUse.trim().toLowerCase(), it = actor.items.map(i => ({ i, at: (i.system.effects ?? []).findIndex(e => e.uses && ([i.name, e.label].some(x => String(x ?? "").trim().toLowerCase() === want))) })).find(x => x.at >= 0), count = it ? usesOf(actor, it.i, it.at) : null;
-    if ( !count || (count.left < 1) ) return ui.notifications.warn(game.i18n.format("SAGA.Effect.usedUp", { name: def.spendsUse }));
-    await it.i.setFlag(ID, `uses.${count.key}`, { n: count.used + 1, per: it.i.system.effects[it.at].usesPer || "encounter", at: momentOf(it.i.system.effects[it.at].usesPer) });
+    // (None left: a player is refused, the GM is told and may go on.)
+    const none = !count || (count.left < 1);
+    if ( none ) { ui.notifications.warn(game.i18n.format("SAGA.Effect.usedUp", { name: def.spendsUse })); if ( !game.user.isGM ) return; }
+    if ( !none ) await it.i.setFlag(ID, `uses.${count.key}`, { n: count.used + 1, per: it.i.system.effects[it.at].usesPer || "encounter", at: momentOf(it.i.system.effects[it.at].usesPer, actor) });
   }
   // What followers are worth to it: how many hold a ranged weapon and see the creature aimed at.
   const counted = (def.modifiers ?? []).some(m => String(m.formula).includes("@followersArmed"));
@@ -1040,7 +1044,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     await (await import("./example.mjs")).noteUse(actor, item);
     // (Its amount is its item's uses from now on: set after the item's own use is counted.)
     if ( def.setsItemUses && amount ) await item.update({ "system.maxUses": amount, "system.usedCount": 0, "system.used": false, [`flags.${ID}.ritual`]: true });
-    if ( count ) await item.setFlag(ID, `uses.${count.key}`, { n: count.used + 1, per: def.usesPer || "encounter", at: momentOf(def.usesPer) });
+    if ( count ) await item.setFlag(ID, `uses.${count.key}`, { n: count.used + 1, per: def.usesPer || "encounter", at: momentOf(def.usesPer, actor) });
     await spendLoad(actor, item);
     if ( def.oncePerTarget ) await item.update(Object.fromEntries(aimedAt.map(t => [`flags.${ID}.uses.${onceKey(t.actor)}`, { n: 1, per: def.usesPer || "encounter" }])));
     if ( failed ) return false;
@@ -1112,7 +1116,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     if ( given ) given[key] = { steps: had.steps + steps, heal: had.heal + heal, hurt: had.hurt + hurt, healed: (had.healed ?? 0) + Math.min(heal, room), harm: (had.harm ?? 0) + harm, attitude: (had.attitude ?? 0) + turn };
     return { steps, hurt, data: (def.heal || harm || turn) ? foundry.utils.mergeObject(data, { flags: { [ID]: { heal: heal ? { formula: String(heal), data: {} } : null, harm, attitude: turn } } }, { inplace: false }) : data };
   };
-  if ( def.followersToo ) for ( const a of followersOf(actor) ) if ( tokenOn(a, globalThis.canvas?.scene) && !a.statuses.has("dead") ) await applyTo(a, data, def.steps, keep, tempHp);
+  if ( def.followersToo ) for ( const a of followersOf(actor) ) if ( tokenOn(a, tokenIn(actor)?.parent ?? globalThis.canvas?.scene) && !a.statuses.has("dead") ) await applyTo(a, data, def.steps, keep, tempHp);
   if ( def.letsGo ) for ( const h of marksHeld(actor, def.marksAs || item.name) ) await relay("endEffects", { actor: h.actor.uuid, ids: [h.e.id] });
   if ( def.applies === "self" ) { const own = await share(actor), made = await applyTo(actor, own.data, own.steps, keep, tempHp); if ( after ) await after(); return made; }
 
@@ -1198,7 +1202,8 @@ function offerPaid(actor, item, data, targets) {
 /** Everyone in view who carries a mark of this creature's: { actor, e }. */
 export function marksHeld(actor, mark) {
   const out = [];
-  for ( const t of (globalThis.canvas?.scene?.tokens ?? []) ) for ( const e of (t.actor?.effects ?? []) ) {
+  // (On the scene the creature itself stands on, which need not be the one in view.)
+  for ( const t of ((tokenIn(actor)?.parent ?? globalThis.canvas?.scene)?.tokens ?? []) ) for ( const e of (t.actor?.effects ?? []) ) {
     const f = e.flags?.[ID];
     if ( (f?.mark === mark) && (f.fromActor === actor.uuid) && (f.applies === "target") ) out.push({ actor: t.actor, e });
   }

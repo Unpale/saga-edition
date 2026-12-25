@@ -1222,33 +1222,14 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.stealth",
-            "value": 10,
-            "condition": "the vehicle is of Colossal size or smaller: counts as two sizes smaller",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
-            "skillUse": "pilot-starship-stealth"
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "grantedSkills": [],
         "grantsFeats": [],
-        "rules": [],
-        "description": "<p>Treat a vehicle you pilot as two size categories smaller for Stealth checks.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "rules": [
+          "vehicleSneak"
+        ],
+        "description": "<p>Treat a vehicle you pilot as two size categories smaller for Stealth checks.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,

@@ -165,7 +165,9 @@ SAGA.consoles = {
   camera: { start: 1, how: "medium", doors: "none", device: true, able: [] },
   // Nor these: a beam across a passage, and what the power comes from.
   wire: { start: 1, how: "medium", doors: "none", device: true, able: [] },
-  power: { start: 1, how: "medium", doors: "none", device: true, able: [] }
+  power: { start: 1, how: "medium", doors: "none", device: true, able: [] },
+  // The sensor nodes of a room: hidden in its walls until somebody finds them (find), and shut down by cutting their power (cut); tampering that fails is an alarm.
+  node: { start: 1, how: "hard", doors: "none", device: true, able: [], find: "heroic", cut: "hard" }
 };
 /** A camera: how far it sees in squares, how wide in degrees, its hit points. */
 SAGA.camera = { sees: 6, angle: 90, hp: 3, alarm: 2 };
@@ -685,6 +687,8 @@ SAGA.coreRules = [
 ];
 /** A charge: the bonus on the attack, and what it costs the charger's Reflex Defense until their next turn. */
 SAGA.charge = { attack: 2, reflex: -2 };
+// ("+2 competence bonus on your attack roll": a bonus like any other, so it does not add to another competence bonus on the same roll.)
+SAGA.coreRules.push({ name: "SAGA.Core.charge", modifiers: [{ target: "attack.melee", value: SAGA.charge.attack, type: "competence", when: ["charge"] }] });
 /** Fighting defensively: the dodge bonus to Reflex Defense, what it is for someone trained in Acrobatics, and the penalty on attacks; and with no attacks made at all. */
 SAGA.fightDefensively = { attacks: { reflex: 2, trained: 5, attack: -5 }, noAttacks: { reflex: 5, trained: 10, attack: 0 } };
 

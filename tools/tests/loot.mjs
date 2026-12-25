@@ -72,6 +72,13 @@ const priced = (type, av, cost, more = {}) => ({ type, name: "x", system: { avai
 eq("what it takes", ["licensed", "restricted", "military", "illegal"].map(r => { const w = C.needFor(priced("weapon", [r], 1000)); return [w.fee, w.dc, w.days]; }), [[50, 10, 1], [100, 15, 2], [200, 20, 5], [500, 25, 10]]);
 eq("for each of a stack, and for none", [C.needFor(priced("weapon", ["military", "rare"], 200, { stackable: true, quantity: 4 })).fee, C.needFor(priced("weapon", ["rare"], 200))], [160, null]);
 eq("judged", [C.judged(20, 20, "bribe"), C.judged(16, 20, "bribe"), C.judged(15, 20, "identity"), C.judged(2, 20, "apply")], [{ ok: true, alarm: false }, { ok: false, alarm: false }, { ok: false, alarm: true }, { ok: false, alarm: false }]);
+// On its way: by the world's clock.
+const D = 86400, waits = (at, ok, licence = "none") => ({ ...priced("weapon", ["military"], 200), system: { ...priced("weapon", ["military"], 200).system, licence }, flags: { "saga-edition": { licenceDue: { at, ok } } } });
+eq("countdown", [C.dueAt(waits(5 * D, true), 3 * D), C.dueAt(waits(5 * D, true), 5 * D), C.dueAt(waits(5 * D, false), 3 * D), C.dueAt(waits(5 * D, false), 5 * D), C.dueAt(waits(5 * D, true, "held"), 0)], [{ state: "coming", left: 2 * D }, { state: "here", left: 0 }, { state: "refused", left: 2 * D }, null, null]);
+eq("to the hour, then to the minute", [2 * D, D + 1, D, 3601, 1].map(C.roundedUp), [2 * D, D + 3600, D, 3660, 60]);
+eq("unlicensed till then", L.unlicensed(waits(5 * D, true)), true);
+eq("on its way, handed over or put away", [C.licenceAt({ licence: "none" }, { to: "B", from: "A" }).lost, C.licenceAt({ licence: "none", holder: "A" }, { to: "A", stored: true }).lost, C.licenceAt({ licence: "none" }, { from: "A" }).lost], [true, undefined, undefined]);
+eq("lies apart", [L.sameLicence(waits(5, true), waits(5, true)), L.sameLicence(waits(5, true), waits(6, true)), L.sameLicence(waits(5, true), priced("weapon", ["military"], 200))], [true, false, false]);
 eq("black market", ["licensed", "restricted", "military", "illegal", ""].map(licence => Shop.priceFor({ list: 100, licence, law: "black" })).map(p => [p.price, p.fee]), [[200, 0], [300, 0], [400, 0], [500, 0], [100, 0]]);
 const buys = async licence => (await Shop.goodsOf([{ n: 1, licence, product: { name: "x", price: 1, av: ["military"] } }])).items[0].system.licence;
 eq("bought", [await buys("held"), await buys("none"), await buys("")], ["held", "none", ""]);

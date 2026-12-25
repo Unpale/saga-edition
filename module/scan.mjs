@@ -40,8 +40,8 @@ export const SENSOR_RULES = {
   search: [{ dc: 10, finds: ["size", "shields"] }, { dc: 15, finds: ["make", "weapons"] }],
   // A craft may be read as a reaction the first time it comes this near.
   approach: 30,
-  // What stands between the two craft takes off the check as it does off noticing anything: cover or concealment, and total cover or concealment.
-  obstacles: { partial: -5, total: -10 },
+  // Obstacles "can impose penalties": the rule names no number. What may be chosen when the map shows something in the way; nothing counts until someone chooses.
+  obstacles: { choices: [0, -5, -10] },
   // Vehicle Sneak: the craft counts as so many sizes smaller for hiding.
   sneakSizes: 2,
   // A battlestation's sensors: how exact they are by its challenge level. Each takes in all before it.
@@ -59,11 +59,13 @@ export function rangePenalty(squares, scale, rule = SAGA.vehicleRules?.sensors ?
   return Math.floor(squares / rule.perSquares) * rule.penalty || 0;
 }
 
-/** What obstacles between the two craft take off the check: by the cover ("none", "cover", "improved", "total") and concealment ("none", "concealment", "total") the target has. */
-export function obstaclePenalty(cover = "none", concealment = "none") {
-  if ( (cover === "total") || (concealment === "total") ) return SENSOR_RULES.obstacles.total;
-  return ((cover !== "none") || (concealment !== "none")) ? SENSOR_RULES.obstacles.partial : 0;
+/** How much stands between two craft, by the cover ("none", "cover", "improved", "total") and concealment ("none", "concealment", "total") the map gives the second: "", "partly" or "wholly". */
+export function obstacleSeen(cover = "none", concealment = "none") {
+  if ( (cover === "total") || (concealment === "total") ) return "wholly";
+  return ((cover !== "none") || (concealment !== "none")) ? "partly" : "";
 }
+/** The penalty chosen for obstacles: one of the choices, or none. */
+export const obstacleChoice = picked => SENSOR_RULES.obstacles.choices.includes(Number(picked)) ? Number(picked) : 0;
 
 /**
  * The squares for each step of the range penalty: the usual, or the shortest of what clogs the sensors (a dust cloud's `sensorStep`).
@@ -92,13 +94,16 @@ export const precisionOf = cl => Math.max(1, SENSOR_RULES.station.filter(p => cl
  * @param {number} [o.faults]    Systems out of order or without power
  * @returns {{level: number, key: string, rows: {key: string, value: any}[]}}
  */
-export function stationReadout({ cl, beings = [], alarm = 0, faults = 0 }) {
+export function stationReadout({ cl, beings = [], alarm = 0, faults = 0, conditions = null, fire = null }) {
   const level = precisionOf(cl), rows = [], living = beings.filter(b => !b.droid), droids = beings.filter(b => b.droid);
   const tally = list => Object.entries(list.reduce((all, b) => ({ ...all, [b.kind || "?"]: (all[b.kind || "?"] ?? 0) + 1 }), {})).map(([name, n]) => ({ name, n })).sort((a, b) => a.name.localeCompare(b.name));
   // Low: power failures, malfunctions, local alarms.
   rows.push({ key: "alarm", value: alarm }, { key: "faults", value: faults });
   // Moderate: whether there is life. Medium: how many, and whether there are droids.
   if ( level === 2 ) rows.push({ key: "life", value: living.length > 0 });
+  // (Moderate: the conditions there, as far as the map says them. Medium: weapons fire, where a fight keeps count; null: the GM says.)
+  if ( level >= 2 ) rows.push({ key: "conditions", value: conditions ?? { gravity: "", hazards: [] } });
+  if ( level >= 3 ) rows.push({ key: "fire", value: fire });
   if ( level >= 3 ) rows.push({ key: "lifeforms", value: living.length });
   if ( level === 3 ) rows.push({ key: "droidsPresent", value: droids.length > 0 });
   // Heavy: which species, which droid models. Exact: their health, and what they carry.
@@ -222,8 +227,17 @@ export async function sensorAct(vehicle, crew, act, { role = "", skill = "useCom
   const step = rangeStep(await sensorSteps(vehicle, mine, crew.actor)), range = rangePenalty(squares, scale, step), lines = [];
   if ( squares !== null ) lines.push(range ? B("line.range", { squares, penalty: signed(range) }) : B("line.near", { squares }));
   if ( (squares !== null) && (step.perSquares < (SAGA.vehicleRules?.sensors?.perSquares ?? 10)) ) lines.push(B("line.clogged", { n: step.perSquares }));
-  const blocked = (!search && mine && (mine.parent === target.parent)) ? obstaclesBetween(mine, target) : 0;
-  if ( blocked ) lines.push(B((blocked === SENSOR_RULES.obstacles.total) ? "line.blocked" : "line.obstacles", { penalty: signed(blocked) }));
+  // Something in the way: the rule gives obstacles a penalty and no number, so it is asked for, and none counts unless chosen.
+  const way = (!search && mine && (mine.parent === target.parent)) ? obstaclesBetween(mine, target) : "";
+  let blocked = 0;
+  if ( way ) {
+    const picked = await foundry.applications.api.DialogV2.wait({ window: { title: `${label}: ${target.name}`, icon: "fa-solid fa-satellite-dish" }, classes: ["saga", "saga-roll-window"], position: { width: 400 }, rejectClose: false,
+      content: `<p>${escape(B(`obstacles.${way}`, { name: target.name }))}</p><p class="hint">${escape(B("obstacles.ask"))}</p>`,
+      buttons: SENSOR_RULES.obstacles.choices.map((n, i) => ({ action: `p${i}`, label: n ? signed(n) : B("obstacles.none"), default: !n, callback: () => String(n) })) });
+    if ( picked === null || picked === undefined ) return null;
+    blocked = obstacleChoice(picked);
+    lines.push(blocked ? B("line.obstacles", { penalty: signed(blocked) }) : B("line.obstaclesNone"));
+  }
   // As it comes near for the first time, reading it takes no action; after that it takes a move action.
   if ( act === "identifyShip" ) {
     const fight = game.combat?.started ? game.combat.id : "", was = vehicle.flags?.[ID]?.identified ?? {}, tried = (was.fight === fight) ? (was.ids ?? []) : [];
@@ -238,7 +252,7 @@ export async function sensorAct(vehicle, crew, act, { role = "", skill = "useCom
     use: search ? SENSOR_RULES.uses.search : SENSOR_RULES.uses.detect, tags: [search ? "Search starship" : "Use sensors"], against: [them.uuid] });
   if ( !r?.message ) return null;
   await Msg().create({ speaker: Msg().getSpeaker({ actor: vehicle }), content: `<p>${escape(B(search ? "title.search" : "title.detect"))}: ${escape(target.name)}</p>`,
-    flags: { [ID]: { scan: { ...scan, roll: r.message.id, total: r.total, ship: vehicle.name, name: target.name, finds: search ? tellsOf(them, view) : null } } } });
+    flags: { [ID]: { scan: { ...scan, roll: r.message.id, total: r.total, obstacles: way ? blocked : null, ship: vehicle.name, name: target.name, finds: search ? tellsOf(them, view) : null } } } });
   return r;
 }
 
@@ -257,8 +271,9 @@ async function sensorSteps(vehicle, token, operator = null) {
 function obstaclesBetween(from, to) {
   const grid = from.parent.grid.size, rect = t => ({ x: t.x, y: t.y, w: (t.width ?? 1) * grid, h: (t.height ?? 1) * grid });
   const cover = MAP.coverForTokens?.(from, to)?.level ?? "none";
+  // (How much is in the way: "", "partly", "wholly".)
   const hidden = MAP.concealmentBetween ? MAP.concealmentBetween({ attacker: rect(from), target: rect(to), grid, zones: MAP.concealmentZones(from.parent, to.elevation ?? 0) }).level : "none";
-  return obstaclePenalty(cover, hidden);
+  return obstacleSeen(cover, hidden);
 }
 /** (Read once the game is up: the map's own rules for cover and concealment.) */
 const MAP = {};
@@ -286,14 +301,20 @@ async function hide(vehicle, crew, label) {
  * What a station's sensors show of its map now, for the console that reads them: the card's data, and the same as plain lines for the console's screen.
  * Whoever the GM keeps hidden on the map is not read. The dead are no lifeforms.
  */
-export function stationScan(scene, { cl, alarm = 0, faults = 0, console: desk = "" } = {}) {
-  const beings = scene.tokens.filter(t => t.actor && !t.hidden && !t.flags?.[ID]?.thing && ["character", "npc"].includes(t.actor.type) && !t.actor.statuses?.has("dead")).map(t => {
+export function stationScan(scene, { cl, alarm = 0, faults = 0, console: desk = "", dark = [] } = {}) {
+  // (A room whose sensor nodes have no power shows nothing of who is in it.)
+  const blind = dark.map(id => scene.regions.get(id)).filter(Boolean), g = scene.grid.size, unseen = t => blind.some(r => r.testPoint({ x: t.x + (t.width * g) / 2, y: t.y + (t.height * g) / 2, elevation: t.elevation ?? 0 }));
+  // The conditions the map knows: its gravity, and the hazards of its rooms that are switched on. Weapons fire: attacks rolled on this map in its fight, this round or the last.
+  const zones = scene.regions.filter(r => r.flags?.[ID]?.danger?.on && (r.flags[ID].danger.does === "hazard") && !blind.includes(r)).flatMap(r => r.flags[ID].danger.hazards ?? []);
+  const fight = game.combats?.find(c => c.started && (c.scene === scene)) ?? null, rounds = fight ? [`${fight.id}.${fight.round}`, `${fight.id}.${fight.round - 1}`] : [];
+  const fire = fight ? game.messages.filter(m => { const r = m.flags?.[ID]?.roll; return r && (r.critRange !== null) && (r.critRange !== undefined) && rounds.includes(r.round); }).length : null;
+  const beings = scene.tokens.filter(t => !unseen(t) && t.actor && !t.hidden && !t.flags?.[ID]?.thing && ["character", "npc"].includes(t.actor.type) && !t.actor.statuses?.has("dead")).map(t => {
     const s = t.actor.system;
     // (A droid has no species: its model is what its actor is called.)
     return { droid: !!s.hasDroidSystems, kind: s.speciesName || (s.hasDroidSystems ? t.actor.name : ""), hp: s.hp?.value ?? 0, max: s.hp?.max ?? 0,
       carried: t.actor.items.filter(i => ["weapon", "armor", "equipment"].includes(i.type) && !i.system.natural).map(i => i.name) };
   });
-  const read = stationReadout({ cl, beings, alarm, faults }), card = { kind: "station", ship: desk, name: scene.navName || scene.name, level: read.key, rows: read.rows };
+  const read = stationReadout({ cl, beings, alarm, faults, fire, conditions: { gravity: scene.flags?.[ID]?.gravity || "normal", hazards: [...new Set(zones)] } }), card = { kind: "station", ship: desk, name: scene.navName || scene.name, level: read.key, rows: read.rows };
   return { card, text: stationLines(card).map(l => l.label ? `${l.label}: ${l.value}` : l.value).join("\n") };
 }
 
@@ -306,6 +327,8 @@ function stationLines(card) {
     if ( r.key === "alarm" ) return [{ label, value: r.value ? T("alarmLevel", { n: r.value }) : T("none"), cell: true }];
     if ( ["life", "droidsPresent"].includes(r.key) ) return [{ label, value: T(r.value ? "present" : "none"), cell: true }];
     if ( ["faults", "lifeforms"].includes(r.key) ) return [{ label, value: String(r.value), cell: true }];
+    if ( r.key === "fire" ) return [{ label, value: (r.value === null) ? T("askGM") : r.value ? T("fireSeen", { n: r.value }) : T("none") }];
+    if ( r.key === "conditions" ) return [{ label, value: [r.value.gravity ? game.i18n.localize(`SAGA.Gravity.${r.value.gravity}`) : "", r.value.hazards.length ? T("hazards", { list: r.value.hazards.join(", ") }) : "", T("restAskGM")].filter(Boolean).join(". ") }];
     if ( ["species", "models"].includes(r.key) ) return [{ label, value: tally(r.value) }];
     return r.value.map(b => ({ label: "", value: `${T("each", { kind: (b.kind === "?") ? T("unknown") : b.kind, hp: b.hp, max: b.max })}. ${T("carries", { list: b.carried.length ? b.carried.join(", ") : T("nothing") })}.` }));
   });
@@ -336,13 +359,14 @@ export function drawScan(message, html) {
   const cells = !search ? "" : `<div class="sc-cells saga-scan-cells">
     ${cell("size", game.i18n.localize(`SAGA.Vehicle.sizes.${f.size}`))}${cell("shields", B(f.shields ? "shields.up" : "shields.down"))}
     ${cell("make", f.unknown ? B("unknownMake") : f.make)}${cell("weapons", f.weapons)}</div>`;
+  const chosen = (scan.obstacles === null || scan.obstacles === undefined) ? "" : `<p class="saga-scan-next">${escape(scan.obstacles ? B("line.obstacles", { penalty: signed(scan.obstacles) }) : B("line.obstaclesNone"))}</p>`;
   const more = search ? (read.next ? `<p class="saga-scan-next">${escape(B("nextAt", { dc: read.next }))}</p>` : "") : "";
   // The number to reach, and what it is made of: the GM's alone.
   const working = (game.user.isGM && !search) ? `<details class="sc-more"><summary>${escape(B("working", { total, need: scan.need }))}</summary><p class="sc-tags">${scan.parts.map(p => `<span>${escape(B(`part.${p.key}`))} ${(p.key === "stealth") ? p.value : signed(p.value)}</span>`).join("")}</p></details>` : "";
   html.classList.remove("saga-note-message"); html.classList.add("saga-card-message");
   body.innerHTML = `<div class="saga-card saga-scan"><header class="sc-head"><b>${escape(B(search ? "title.search" : "title.detect"))}</b><small>${escape(scan.ship ?? "")}</small></header>
     <p class="sc-verdict ${read.good ? "good" : "bad"}"><b>${escape(B(`verdict.${read.verdict}`))}</b><span>${escape(scan.name ?? "")}</span><small>${total}</small></p>
-    ${cells}${more}${working}</div>`;
+    ${cells}${more}${chosen}${working}</div>`;
 }
 
 /** The characters of players in a craft's stations. */
