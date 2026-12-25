@@ -5,7 +5,7 @@ const src = file => readFileSync(new URL(`../../module/${file}`, import.meta.url
 // (The backdrops' own module is another's work and need not be here: these two are read without it.)
 const load = async (file, drop) => import(`data:text/javascript;base64,${Buffer.from(src(file).replace(drop, "").replace(/import \{ addTool \} from "\.\/toolbar\.mjs";/, "const addTool = () => {};").replace('import { hear } from "./sounds.mjs";', "const hear = () => {};").replace('import { relay, onRelay } from "./relay.mjs";', "const relay = () => {}, onRelay = () => {};").replace('import { captionWaits, captionText, showCaption } from "./caption.mjs";', "const captionWaits = () => {}, captionText = () => '', showCaption = () => {};").replace('import { GAIN } from "./backdrop-parts.mjs";', 'const GAIN = "";')).toString("base64")}`);
 const { shiftFor, shiftShape, shiftScene, shiftTurns, stillLast, strays, ORDER } = await import("../../module/centre.mjs");
-const { TIMES, CALM, WAIT, moment, arrival, drawnOut, scatter, goes, ours, suggest, tunnelOf } = await load("jump.mjs", 'import * as backdrops from "./backdrop.mjs";');
+const { TIMES, CALM, WAIT, moment, arrival, drawnOut, scatter, goes, ours, suggest, tunnelOf, addEntries } = await load("jump.mjs", 'import * as backdrops from "./backdrop.mjs";');
 const { seeded, tube, weave, shade, streak, DEEP, THREADS } = await load("backdrop-hyperspace.mjs", 'import { registerBackdrop } from "./backdrop.mjs";');
 let pass = 0, fails = 0;
 const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); ok ? pass++ : fails++; console.log(ok ? "pass" : "FAIL", name, ok ? "" : `got ${JSON.stringify(got)}`); };
@@ -73,6 +73,12 @@ eq("a plotted jump takes the party along for the chart's ship, or with no ship o
 eq("every plot passes one place, and jumps from there", [(src("galaxy.mjs").match(/\.plotted\(ship\)/g) ?? []).length, /await spend\(\);\n[^\n]*\n\s*\(await import\("\.\/jump\.mjs"\)\)\.plotted\(ship\);/.test(src("galaxy.mjs"))], [1, true]);
 const Cap = await import("../../module/caption.mjs");
 eq("the day and the time before a caption", [Cap.withTime("Mos Eisley Spaceport", (13 * 86400) + (8 * 3600) + (30 * 60) + 59), Cap.withTime("Dock", 0), Cap.withTime("", 86400 + 3600), Cap.withTime("Dock", null), Cap.withTime("Dock", 5 * 86400, "Tag {day}")], ["Day 14 · 08:30 · Mos Eisley Spaceport", "Day 1 · 00:00 · Dock", "Day 2 · 01:00", "Dock", "Tag 6 · 00:00 · Dock"]);
+{ const sc = { a: { active: true }, b: {}, ship: { flags: { "saga-edition": { jumpTunnel: true } } } }, of = li => sc[li.id] ?? null;
+  const menu = addEntries([{ label: "SCENE.View" }, { label: "SCENE.Activate" }, { label: "SCENE.Configure" }], of, { isGM: () => true }), [there, into] = menu.filter(i => i.sagaJump);
+  eq("a scene's menu: Hyperspace There right after Activate, once", [menu.map(i => i.label), addEntries(menu, of).length], [["SCENE.View", "SCENE.Activate", "SAGA.Jump.there", "SAGA.Jump.into", "SCENE.Configure"], 5]);
+  eq("not on the active scene; Into Hyperspace on the ship in hyperspace; nothing on a row that is no scene", [["a", "b", "ship", "x"].map(id => there.visible({ id })), ["a", "b", "ship", "x"].map(id => into.visible({ id }))], [[false, true, false, false], [false, false, true, false]]);
+  const pl = addEntries([{ label: "SCENE.View" }], of, { isGM: () => false }).filter(i => i.sagaJump);
+  eq("never for a player; without Activate in the menu it goes last", [pl.map(i => ["a", "b", "ship"].map(id => i.visible({ id }))).flat().some(Boolean), addEntries([{ label: "SCENE.View" }], of, { isGM: () => true }).map(i => i.label)], [false, ["SCENE.View", "SAGA.Jump.there", "SAGA.Jump.into"]]); }
 
 /* The tunnel */
 const r1 = seeded(7), r2 = seeded(7), r3 = seeded("7"), r4 = seeded(8), run = r => Array.from({ length: 5 }, () => r());

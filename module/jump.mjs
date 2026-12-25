@@ -272,12 +272,13 @@ function shown(data = {}) {
  * @param {string[]} [o.only]        only these users go, wherever they look (for trying it out)
  */
 export async function jump(from, to, { everyone = true, only = null } = {}) {
-  if ( !game.user.isGM || !from || !to || (from === to) ) return;
+  // (With everyone brought, where it starts from matters only for the way back: there may be no such scene.)
+  if ( !game.user.isGM || !to || (from === to) || (!from && !everyone) ) return;
   // Everybody has the destination's pictures by the time the light covers the map.
   game.scenes.preload(to.id, { broadcast: true });
-  if ( to.flags?.[ID]?.jumpFrom !== from.id ) await to.setFlag(ID, "jumpFrom", from.id);
+  if ( from && (to.flags?.[ID]?.jumpFrom !== from.id) ) await to.setFlag(ID, "jumpFrom", from.id);
   if ( Array.isArray(only) ) everyone = false;
-  const data = { from: from.id, to: to.id, everyone: !!everyone, ...(Array.isArray(only) ? { only } : {}), at: game.time.serverTime + LEAD };
+  const data = { from: from?.id ?? "", to: to.id, everyone: !!everyone, ...(Array.isArray(only) ? { only } : {}), at: game.time.serverTime + LEAD };
   game.socket.emit(`system.${ID}`, { op: "jump", data });
   shown(data);
   // The party travels: the destination is the scene of play from the moment nobody sees the change. (One that is active already: all are called to it.)
@@ -325,6 +326,30 @@ async function away({ ship } = {}) {
   return true;
 }
 
+/**
+ * "Hyperspace There", from a scene's own menu: everyone jumps to that scene from wherever they are, and it becomes the active one.
+ * (flags.saga-edition.jumpTest.only on the scene, for trying it out: only those users go.)
+ */
+export function jumpThere(to) {
+  if ( !game.user.isGM || !to || to.active ) return;
+  const from = [game.scenes.active, canvas?.scene].find(s => s && (s !== to)) ?? null;
+  return jump(from, to, { everyone: true, only: to.flags?.[ID]?.jumpTest?.only ?? null });
+}
+
+/**
+ * The entries in a scene's menu, put after "Activate": "Hyperspace There", or "Into Hyperspace" on the scene that is the ship in hyperspace.
+ * @param {object[]} items   the menu's entries, changed in place
+ * @param {(li: HTMLElement) => object|null} sceneOf   the scene of the row that was clicked
+ */
+export function addEntries(items, sceneOf, { isGM = () => game.user.isGM } = {}) {
+  if ( items.some(i => i.sagaJump) ) return items;
+  const offered = (li, ship) => { const s = sceneOf(li); return isGM() && !!s && !s.active && (!!s.flags?.[ID]?.jumpTunnel === ship); };
+  const entry = (label, ship) => ({ label, icon: "fa-solid fa-shuttle-space", sagaJump: true, visible: li => offered(li, ship), onClick: (event, li) => jumpThere(sceneOf(li)) });
+  const at = items.findIndex(i => i.label === "SCENE.Activate");
+  items.splice((at < 0) ? items.length : at + 1, 0, entry("SAGA.Jump.there", false), entry("SAGA.Jump.into", true));
+  return items;
+}
+
 /** The GM's window: where to, who goes, and the button. On a scene in hyperspace it is the way out. */
 export async function openJump() {
   const from = canvas?.scene;
@@ -362,6 +387,8 @@ export async function openJump() {
 export function registerJump() {
   addTool("sagaJump", { title: "SAGA.Jump.title", icon: "fa-solid fa-shuttle-space", open: () => openJump(), gm: true });
   onRelay("jumpAway", away);
+  // A scene's own menu, in the Scenes sidebar (rows carry the scene as entryId) and on the navigation bar (as sceneId; not on a level of one): Foundry asks for both by this one hook.
+  Hooks.on("getSceneContextOptions", (app, items) => { addEntries(items, li => li?.dataset?.levelId ? null : game.scenes.get(li?.dataset?.entryId ?? li?.dataset?.sceneId) ?? null); });
   // The ship in hyperspace: a tick in a scene's settings, under the location caption.
   Hooks.on("renderSceneConfig", (app, html) => {
     const root = (html instanceof HTMLElement) ? html : html?.[0], tab = root?.querySelector('.tab[data-tab="basics"]') ?? root?.querySelector("form") ?? root;

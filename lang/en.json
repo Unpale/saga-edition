@@ -12106,6 +12106,7 @@
       "title": "Hyperspace Jump",
       "where": "Destination",
       "leave": "Leave Hyperspace",
+      "there": "Hyperspace There",
       "plotted": "A plotted jump starts by itself.",
       "ship": "The ship in hyperspace",
       "shipLegend": "Hyperspace",
