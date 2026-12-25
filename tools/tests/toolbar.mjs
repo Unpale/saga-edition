@@ -25,5 +25,10 @@ const calls = fs.readdirSync(`${root}/module`).filter(f => f.endsWith(".mjs") &&
 eq("every tool names its part", calls.filter(([, g]) => !g || !T.GROUPS.includes(g)), []);
 eq("a caption for every part", T.GROUPS.filter(g => typeof lang.group?.[g] !== "string"), []);
 eq("words", [typeof lang.find, typeof lang.gm, typeof lang.party], ["string", "string", "string"]);
+// A short list is one menu; a long one is a button for each part.
+eq("a short list is one menu", T.menusFor(false).map(m => [m.name, m.title, m.tools.length]), [["saga", "SAGA.Toolbar.party", 3]]);
+for ( let i = 0; i < 9; i++ ) T.addTool(`zzMany${i}`, { group: (i < 5) ? "space" : "scene", title: "x", icon: "x", open: () => {} });
+eq("a long list is a button for each part", T.menusFor(false).map(m => [m.name, m.title, m.tools.length]),
+  [["saga-session", "SAGA.Toolbar.group.session", 1], ["saga-encounter", "SAGA.Toolbar.group.encounter", 1], ["saga-space", "SAGA.Toolbar.group.space", 5], ["saga-scene", "SAGA.Toolbar.group.scene", 4], ["saga-more", "SAGA.Toolbar.group.more", 1]]);
 console.log(`${pass} pass, ${fail} fail`);
 if ( fail ) process.exit(1);
