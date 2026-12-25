@@ -56,6 +56,35 @@ export const GALAXY = {
 
 export const blank = () => ({ map: { img: "", w: 16, h: 10 }, worlds: [], at: "", ship: "", course: null, visits: [], journeys: [] });
 
+/** Where a world's name can stand about its mark, in the order the GM turns it. */
+export const NAME_SIDES = ["right", "below", "left", "above"];
+export const turnedName = (w, shared = 0) => NAME_SIDES[(NAME_SIDES.indexOf(w.side || (((w.x > 0.8) !== ((shared % 2) === 1)) ? "left" : "right")) + 1) % NAME_SIDES.length];
+
+/** The box a name takes on one side of its mark (the mark is 18 wide; cx, cy its middle). */
+export const nameBox = (m, side) => (side === "left") ? { x: m.cx - 12 - m.w, y: m.cy - (m.h / 2), w: m.w, h: m.h } : (side === "below") ? { x: m.cx - (m.w / 2), y: m.cy + 9, w: m.w, h: m.h }
+  : (side === "above") ? { x: m.cx - (m.w / 2), y: m.cy - 9 - m.h, w: m.w, h: m.h } : { x: m.cx + 12, y: m.cy - (m.h / 2), w: m.w, h: m.h };
+const boxesMeet = (a, b) => (a.x < b.x + b.w) && (b.x < a.x + a.w) && (a.y < b.y + b.h) && (b.y < a.y + a.h);
+/**
+ * Where each name stands so that none lies over another or over another world's mark, as far as that can be had.
+ * marks: [{ cx, cy, w, h (0 wide: no name shown), fixed (a side the GM turned it to), first (the side it has by itself), rank (lower is placed sooner) }].
+ * A name the GM turned keeps its side; the others take the first free side of theirs, right, left, below, above, and the least crowded one where none is free.
+ */
+export function placeNames(marks) {
+  const dots = marks.map(m => ({ x: m.cx - 6, y: m.cy - 6, w: 12, h: 12 })), taken = [], out = marks.map(m => m.fixed || m.first || "right");
+  const order = marks.map((m, i) => i).filter(i => marks[i].w > 0).sort((a, b) => (!!marks[b].fixed - !!marks[a].fixed) || ((marks[a].rank ?? 0) - (marks[b].rank ?? 0)) || (a - b));
+  for ( const i of order ) {
+    const m = marks[i], tries = m.fixed ? [m.fixed] : [...new Set([m.first || "right", "right", "left", "below", "above"])];
+    let best = tries[0], least = Infinity;
+    for ( const side of tries ) {
+      const box = nameBox(m, side), hits = taken.filter(t => boxesMeet(box, t)).length + dots.filter((d, j) => (j !== i) && boxesMeet(box, d)).length;
+      if ( hits < least ) { least = hits; best = side; }
+      if ( !hits ) break;
+    }
+    out[i] = best; taken.push(nameBox(m, best));
+  }
+  return out;
+}
+
 /** A world as it is kept. */
 export function cleanWorld(w = {}, g = GALAXY) {
   const one = (list, v, first) => list.includes(v) ? v : first, unit = n => Math.min(1, Math.max(0, Number(n) || 0));
@@ -64,6 +93,8 @@ export function cleanWorld(w = {}, g = GALAXY) {
     hazard: w.hazard?.uuid ? { uuid: String(w.hazard.uuid), name: String(w.hazard.name ?? "") } : null,
     // The known world it was taken from (worlds.mjs), so a scene on it can offer that world's planet.
     known: String(w.known ?? ""),
+    // Where its name stands about its mark on the chart, when the GM turned it ("" lets the chart choose).
+    side: NAME_SIDES.includes(w.side) ? w.side : "",
     // The major hyperlanes it lies on, where the GM said so (navdata.mjs; a known world's are read off its square otherwise).
     lanes: (Array.isArray(w.lanes) ? w.lanes : []).map(String).filter(Boolean) };
 }

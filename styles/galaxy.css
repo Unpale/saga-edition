@@ -43,6 +43,9 @@
   position: absolute; display: flex; align-items: center; gap: 3px; width: auto; height: auto; min-height: 0; margin: 0; padding: 2px 4px 2px 0; border: 0; border-radius: 0; background: none; box-shadow: none;
   transform: translate(-9px, -50%); color: var(--saga-dim); font-family: var(--saga-body); font-size: 11px; font-weight: 400; letter-spacing: 0.02em; line-height: 1.15; text-align: left; cursor: pointer; z-index: 1; }
 .saga-galaxy .plate button.world.left, .saga-galaxy .plate button.world.left:hover:not(:disabled) { flex-direction: row-reverse; padding: 2px 0 2px 4px; transform: translate(calc(-100% + 9px), -50%) !important; text-align: right; }
+.saga-galaxy .plate button.world.below, .saga-galaxy .plate button.world.below:hover:not(:disabled) { flex-direction: column; gap: 0; padding: 0; transform: translate(-50%, -9px) !important; text-align: center; }
+.saga-galaxy .plate button.world.above, .saga-galaxy .plate button.world.above:hover:not(:disabled) { flex-direction: column-reverse; gap: 0; padding: 0; transform: translate(-50%, calc(-100% + 9px)) !important; text-align: center; }
+.saga-galaxy .world:is(.below, .above) .lbl { align-items: center; }
 .saga-galaxy .plate.editing button.world { cursor: grab; }
 .saga-galaxy .world .mark { position: relative; flex: none; width: 18px; height: 18px; }
 .saga-galaxy .world .mark::before { content: ""; position: absolute; inset: 5px; box-sizing: border-box; border: 1.5px solid color-mix(in srgb, var(--saga-cyan) 80%, transparent); border-radius: 50%; }

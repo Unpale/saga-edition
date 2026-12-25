@@ -4,7 +4,7 @@
  * confirms the arrival and, in cartography, chooses the picture and marks the worlds; the players watch, and whoever
  * astrogates plots the jump. What it all means is in galaxy.mjs.
  */
-import { GALAXY, stateNow, save, worldOf, withWorld, withoutWorld, courseTo, visitsOf, dayOf, progress, shipOf, daysText, factsOf, astrogators, plotJump, confirmArrival, syncScenes, cleanWorld, zoomAbout, panWithin } from "./galaxy.mjs";
+import { GALAXY, stateNow, save, worldOf, withWorld, withoutWorld, courseTo, visitsOf, dayOf, progress, shipOf, daysText, factsOf, astrogators, plotJump, confirmArrival, syncScenes, cleanWorld, zoomAbout, panWithin, turnedName, placeNames } from "./galaxy.mjs";
 
 import { LANES } from "./galaxy-grid.mjs";
 import { lanesOf } from "./navdata.mjs";
@@ -44,9 +44,9 @@ function plateHTML(data, ui, now) {
   const marks = data.worlds.map((w, at) => {
     const shared = data.worlds.slice(0, at).filter(o => (Math.abs(o.x - w.x) < 0.003) && (Math.abs(o.y - w.y) < 0.003)).length;
     const days = visitsOf(data, w.id).map(dayOf), here = (w.id === data.at) && (course?.state !== "jump");
-    const cls = ["world", here ? "here" : "", (dest?.id === w.id) ? "dest" : "", days.length ? "seen" : "", (ui.sel === w.id) ? "sel" : "", ((w.x > 0.8) !== ((shared % 2) === 1)) ? "left" : "", markTier(w)].filter(Boolean).join(" ");
+    const cls = ["world", here ? "here" : "", (dest?.id === w.id) ? "dest" : "", days.length ? "seen" : "", (ui.sel === w.id) ? "sel" : "", w.side ? ((w.side === "right") ? "" : w.side) : ((w.x > 0.8) !== ((shared % 2) === 1)) ? "left" : "", markTier(w)].filter(Boolean).join(" ");
     const said = [w.name, here ? G("here") : "", (dest?.id === w.id) ? G("destination") : "", days.length ? G("arrivedDay", { n: days.at(-1) }) : ""].filter(Boolean).join(", ");
-    return `<button type="button" class="${cls}" style="left:${pct(w.x)};top:${pct(w.y)}" data-world="${esc(w.id)}" aria-label="${esc(said)}" aria-pressed="${ui.sel === w.id}"><i class="mark" inert></i><span class="lbl"${(shared > 1) ? ` style="translate:0 ${Math.floor(shared / 2) * 20}px"` : ""}><span class="n">${esc(w.name)}</span>${days.length ? `<small>${esc(G("day", { n: days.at(-1) }))}</small>` : ""}</span></button>`;
+    return `<button type="button" class="${cls}" style="left:${pct(w.x)};top:${pct(w.y)}" data-world="${esc(w.id)}" data-side="${w.side ?? ""}" aria-label="${esc(said)}" aria-pressed="${ui.sel === w.id}"><i class="mark" inert></i><span class="lbl"><span class="n">${esc(w.name)}</span>${days.length ? `<small>${esc(G("day", { n: days.at(-1) }))}</small>` : ""}</span></button>`;
   }).join("");
   return `<div class="plate ${ground.kind}${ui.adding ? " adding" : ""}${ui.edit ? " editing" : ""}" style="aspect-ratio:${W} / ${H};--r:${Math.round((W / H) * 1000) / 1000}">
     ${data.map.img ? `<img class="sky" src="${esc(data.map.img)}" alt="" draggable="false">` : ""}
@@ -109,7 +109,7 @@ export function chartHTML(data, ui, env) {
       ${(gm && sel.hazard) ? `<div class="saga-known"><span>${esc(G("airIs", { hazard: sel.hazard.name }))}</span></div>` : ""}
       ${days.length ? `<div class="saga-known">${days.map((n, i) => `<span>${esc(G(i ? "day" : "arrivedDay", { n }))}</span>`).join("")}</div>` : `<p class="hint">${esc(G("unvisited"))}</p>`}
       ${(recourse || gm) ? `<div class="chips">${recourse ? `<button type="button" class="saga-chip" data-act="course"><span>${esc(G("setCourse", { name: sel.name }))}</span></button>` : ""}
-        ${gm ? `<button type="button" class="saga-chip${shownPoints().includes(sel.name) ? " on" : ""}" data-act="sysPointSel" aria-pressed="${shownPoints().includes(sel.name)}"><span>${esc(G("sys.point"))}</span></button>` : ""}
+        ${gm ? `<button type="button" class="saga-chip${shownPoints().includes(sel.name) ? " on" : ""}" data-act="sysPointSel" aria-pressed="${shownPoints().includes(sel.name)}"><span>${esc(G("sys.point"))}</span></button><button type="button" class="saga-chip" data-act="turnName" data-tooltip="${esc(G("sys.turnKey"))}"><span>${esc(G("sys.turn"))}</span></button>` : ""}
         ${(gm && ui.edit) ? `<button type="button" class="saga-chip" data-act="world"><span>${esc(G("edit.world"))}</span></button>${(away && !jumping) ? `<button type="button" class="saga-chip" data-act="here"><span>${esc(G("edit.here"))}</span></button>` : ""}` : ""}</div>` : ""}`;
   }
   else if ( !data.worlds.length ) survey = `<p class="hint">${esc(G(gm ? "emptyGM" : "empty"))}</p>`;
@@ -165,6 +165,12 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     this.element.onkeydown = event => {
       if ( event.target.closest("input, textarea, select") || event.ctrlKey || event.metaKey || event.altKey ) return;
       const to = ["+", "="].includes(event.key) ? this.view.k * 1.5 : ["-", "_"].includes(event.key) ? this.view.k / 1.5 : (event.key === "0") ? 1 : null;
+      // Z turns the name of the world under the pointer, or of the one picked, about its mark (the GM).
+      if ( (event.key.toLowerCase() === "z") && game.user.isGM ) {
+        const id = this.element.querySelector("button[data-world]:hover")?.dataset.world ?? this.ui.sel;
+        if ( id ) { event.preventDefault(); event.stopPropagation(); this.#turn(id); }
+        return;
+      }
       if ( to === null ) return;
       event.preventDefault(); event.stopPropagation();
       this.#zoom(to);
@@ -176,6 +182,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
       event.preventDefault();
       this.#zoom(this.view.k * Math.exp(-event.deltaY * (event.ctrlKey ? 0.01 : 0.0015)), event);
     };
+    this.namesAt = null;
     this.#show();
     systemsDrawn(this);
   }
@@ -197,7 +204,19 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     chart.querySelector('[data-act="fit"]').disabled = this.view.k <= 1;
     chart.querySelector('[data-act="zoomOut"]').disabled = this.view.k <= 1;
     chart.querySelector('[data-act="zoomIn"]').disabled = this.view.k >= ZOOM_MAX;
+    if ( this.namesAt !== this.view.k ) this.#names();
     drawSystems(this);
+  }
+
+  /** The names step out of each other's way: worked out anew whenever the chart is drawn or its size changes. */
+  #names() {
+    const plate = this.element?.querySelector(".plate"); if ( !plate ) return;
+    this.namesAt = this.view.k;
+    const W = plate.offsetWidth, H = plate.offsetHeight, all = [...plate.querySelectorAll("button[data-world]")];
+    const marks = all.map(b => { const l = b.querySelector(".lbl"), c = b.classList;
+      return { cx: (parseFloat(b.style.left) / 100) * W, cy: (parseFloat(b.style.top) / 100) * H, w: l.offsetWidth, h: l.offsetHeight, fixed: b.dataset.side, first: (parseFloat(b.style.left) > 80) ? "left" : "right",
+        rank: c.contains("here") ? 0 : c.contains("dest") ? 1 : c.contains("sel") ? 2 : c.contains("seen") ? 3 : c.contains("t2") ? 6 : c.contains("t1") ? 5 : 4 }; });
+    placeNames(marks).forEach((side, i) => { for ( const s of ["left", "below", "above"] ) all[i].classList.toggle(s, s === side); });
   }
 
   /** Zoom to a size about where a pointer is (about the middle with none). */
@@ -237,6 +256,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
         img.src = path;
       } }).render({ force: true });
       case "sysPointSel": return sel ? pointWorld(sel.id) : null;
+      case "turnName": return sel ? this.#turn(sel.id) : null;
       case "world": return sel ? this.#world(sel, false) : null;
       case "here": return sel ? save({ ...data, at: sel.id, course: null }) : null;
       case "ship": return this.#ship(data);
@@ -287,6 +307,14 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
       if ( moved ) { this.dragged = true; setTimeout(() => { this.dragged = false; }, 0); }
     };
     window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+  }
+
+  /** A world's name goes a quarter round its mark: right, below, left, above. */
+  #turn(id) {
+    const data = stateNow(), at = data.worlds.findIndex(w => w.id === id), w = data.worlds[at];
+    if ( !w || !game.user.isGM ) return null;
+    const shared = data.worlds.slice(0, at).filter(o => (Math.abs(o.x - w.x) < 0.003) && (Math.abs(o.y - w.y) < 0.003)).length;
+    return save(withWorld(data, { ...w, side: turnedName(w, shared) }));
   }
 
   /** In cartography a world is moved by dragging its mark. */

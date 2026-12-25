@@ -12998,6 +12998,8 @@
         "course": "Set Course",
         "point": "Point It Out",
         "unpoint": "Stop Pointing It Out",
+        "turn": "Turn Its Name",
+        "turnKey": "Z, over a world",
         "shut": "Close",
         "offChart": "Not on the chart.",
         "offChartApprox": "Not on the chart. Its place inside its square is approximate.",

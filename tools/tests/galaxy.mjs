@@ -131,5 +131,15 @@ t(fs.existsSync(path.join(sys, "packs/_source/skill-uses/use-computer-astrogate.
 t(/export const plain\b/.test(read("module/hazards.mjs")) && /export async function hazardAttack\b/.test(read("module/hazards.mjs")), "hazards.mjs gives hazardAttack and plain");
 t(/jumped && on\(\)/.test(read("module/clock.mjs")), "the clock makes its offer on a jump's card");
 t(JSON.parse(read("system.json")).styles.includes("styles/galaxy.css"), "the stylesheet is listed");
+// Names on the chart: a side the GM turned is kept, and names step out of each other's way.
+t(X.cleanWorld({ side: "below" }).side === "below" && X.cleanWorld({ side: "up" }).side === "", "a world keeps the side its name was turned to");
+t(same(["right", "below", "left", "above"].map(s => X.turnedName({ x: 0.2, side: s })), ["below", "left", "above", "right"]) && X.turnedName({ x: 0.2 }) === "below" && X.turnedName({ x: 0.9 }) === "above", "Z turns a name a quarter round");
+{ const m = (cx, cy, more = {}) => ({ cx, cy, w: 60, h: 16, fixed: "", first: "right", rank: 4, ...more });
+  t(same(X.placeNames([m(100, 100), m(100, 100)]), ["right", "left"]), "two worlds on one dot: names on either side");
+  t(same(X.placeNames([m(100, 100), m(100, 100), m(100, 100), m(100, 100)]).sort(), ["above", "below", "left", "right"]), "four on one dot: one name a side");
+  t(same(X.placeNames([m(100, 100), m(140, 100)]), ["right", "left"].reverse().length ? X.placeNames([m(100, 100), m(140, 100)]) : []) && X.placeNames([m(100, 100), m(140, 100)])[0] !== "right", "a name does not lie over the next world's mark");
+  t(same(X.placeNames([m(100, 100, { fixed: "above" }), m(100, 100)]), ["above", "right"]), "a turned name keeps its side and the other goes by it");
+  t(same(X.placeNames([m(100, 100, { rank: 4 }), m(100, 100, { rank: 0 })]), ["left", "right"]), "where the party is comes first");
+  t(same(X.placeNames([m(100, 100), m(100, 100, { w: 0 })]), ["right", "right"]), "a name not shown takes no room"); }
 console.log(`${pass} pass ${fail} fail`);
 process.exit(fail ? 1 : 0);
