@@ -17,6 +17,7 @@
  */
 
 import { addTool } from "./toolbar.mjs";
+import { dayWord } from "./calendar.mjs";
 import { SAGA } from "./config.mjs";
 import { creditText } from "./config.mjs";
 import { downtimeOn, stateNow, loadOn, schedule } from "./downtime.mjs";
@@ -803,7 +804,7 @@ class Workstation extends foundry.applications.api.ApplicationV2 {
       const rule = (step.kind === "fit") ? (await fromUuid(step.uuid))?.system.needsRule : "";
       const warnings = [YARD.has(step.kind) ? yardRefusal(p, step, actorOf(p), crafter) : "", (rule && crafter && !crafter.system.rules?.has(rule)) ? S("needsFeat", { name: step.name, rule: game.i18n.localize(`SAGA.Rule.${rule}`) }) : "", (price > t.free) ? S("short", { step: labelOf(step), price: cr(price), free: cr(Math.max(0, t.free)) }) : "", (need && !need.noCheck && !crafter) ? S("noCrafter") : "", (SAGA.station.kit.includes(step.kind) && !W.system.toolKit) ? S("noKit") : ""].filter(Boolean);
       lines.push(`<li class="now"><div class="what"><strong>${label}</strong><small>${escape(sub)}</small>
-        ${step.roll ? `<small class="wait">${escape(step.roll.totals ? S("waitingMany", { n: step.roll.totals.length, day: step.roll.ready - 1 }) : step.roll.plain ? S("waitingPlain", { day: step.roll.ready - 1 }) : S("waiting", { total: step.roll.total, day: step.roll.ready - 1 }))}</small>` : ""}
+        ${step.roll ? `<small class="wait">${escape(step.roll.totals ? S("waitingMany", { n: step.roll.totals.length, day: dayWord(step.roll.ready - 1) }) : step.roll.plain ? S("waitingPlain", { day: dayWord(step.roll.ready - 1) }) : S("waiting", { total: step.roll.total, day: dayWord(step.roll.ready - 1) }))}</small>` : ""}
         ${warnings.map(w => `<small class="warn"><i class="fa-solid fa-triangle-exclamation" inert></i> ${escape(w)}</small>`).join("")}</div>
         <div class="go">${buttons}${["buy", "build"].includes(step.kind) || step.roll ? "" : `<a role="button" tabindex="0" data-drop-step="${step.id}" data-tooltip="${escape(S("dropStep"))}" aria-label="${escape(S("dropStep"))}"><i class="fa-solid fa-xmark" inert></i></a>`}</div></li>`);
     }
@@ -833,7 +834,7 @@ class Workstation extends foundry.applications.api.ApplicationV2 {
         if ( step.kind === "build" ) about = true;
         const c = clock(busy, today(), hours, SAGA.station.perDay); busy = c.busy; ready = Math.max(ready, c.ready);
       }
-      if ( ready ) when = S(about ? "readyAbout" : "ready", { day: ready });
+      if ( ready ) when = S(about ? "readyAbout" : "ready", { day: dayWord(ready) });
     }
     return `<header><a role="button" tabindex="0" class="name" data-open-item="${escape(p.item)}" data-tooltip="${escape(S("openItem", { name: item?.name ?? p.name }))}">${escape(item?.name ?? p.name)}</a><span class="by">${escape(p.by)}</span><span class="grow"></span>
         ${when ? `<span class="when">${escape(when)}</span>` : ""}
@@ -862,7 +863,7 @@ class Workstation extends foundry.applications.api.ApplicationV2 {
       return `<a role="button" tabindex="0" class="proj${(q.id === this.at) && (this.tab === "projects") ? " on" : ""}" data-show="${q.id}"><strong>${escape(subjectOf(W, q)?.name ?? q.name)}</strong><small>${escape(names[i])} · ${escape(where)}</small></a>`;
     }).join("");
     const main = (this.tab === "done") ? `<header><span class="name">${escape(S("completed", { n: st.done.length }))}</span></header>
-        ${st.done.map(d => `<details class="was"><summary><img src="${escape(d.img)}" alt=""><strong>${escape(d.name)}</strong><small>${escape(S("doneLine", { who: d.who, day: d.day, cost: cr(d.cost) }))}</small></summary><ul>${(d.log ?? []).map(e => `<li><small>${e.day}</small> ${escape(e.text)}</li>`).join("")}</ul></details>`).join("") || `<p class="hint">${escape(S("noneDone"))}</p>`}`
+        ${st.done.map(d => `<details class="was"><summary><img src="${escape(d.img)}" alt=""><strong>${escape(d.name)}</strong><small>${escape(S("doneLine", { who: d.who, day: dayWord(d.day), cost: cr(d.cost) }))}</small></summary><ul>${(d.log ?? []).map(e => `<li><small>${e.day}</small> ${escape(e.text)}</li>`).join("")}</ul></details>`).join("") || `<p class="hint">${escape(S("noneDone"))}</p>`}`
       : p ? await this.#project(W, p, st) : `<p class="hint none">${escape(S("empty"))}</p>`;
     const tile = item => {
       const f = item.flags?.[ID] ?? {}, parts = partsOf(item).map(u => u.name), each = scrapOf(item);

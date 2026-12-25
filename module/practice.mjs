@@ -12,6 +12,7 @@
  * waits for the next day; without it, it is made at once. Nothing here is Mechanics.
  */
 import { SAGA, creditText } from "./config.mjs";
+import { dayWord } from "./calendar.mjs";
 import { masterOf } from "./leading.mjs";
 import { downtimeOn, stateNow } from "./downtime.mjs";
 import { promptCheck } from "./rolls.mjs";
@@ -71,7 +72,7 @@ export function practiceContext(actor) {
   const sensitive = !!actor.system.rules?.has("forceSensitivity"), lacks = lacksText(actor), tracked = downtimeOn();
   const work = workOf(actor).map(w => {
     const early = tracked && (w.ready > today());
-    return { ...w, title: P(`under.${w.kind}`, { name: w.name, old: w.fromName }), tags: [...(w.dc ? [P("dc", { dc: w.dc })] : []), ...w.parts.map(p => p.name), ...(early ? [P("readyDay", { day: w.ready })] : [])], button: P(w.tries ? "again" : "finish"), early: early && !game.user.isGM };
+    return { ...w, title: P(`under.${w.kind}`, { name: w.name, old: w.fromName }), tags: [...(w.dc ? [P("dc", { dc: w.dc })] : []), ...w.parts.map(p => p.name), ...(early ? [P("readyDay", { day: dayWord(w.ready) })] : [])], button: P(w.tries ? "again" : "finish"), early: early && !game.user.isGM };
   });
   return { build: sensitive, lacks, barred: !!lacks && !game.user.isGM, grow: sensitive && hasGrower(actor), work, attune: (actor.itemTypes.weapon ?? []).filter(i => mayAttune(actor, i)).map(i => ({ id: i.id, name: i.name, action: inherits(actor, i) ? "" : "fullRound" })) };
 }
@@ -83,14 +84,14 @@ async function begin(actor, work) {
   const w = { id: foundry.utils.randomID(), tries: 0, ready: today() + 1, ...work };
   await save(actor, [...workOf(actor), w]);
   if ( !downtimeOn() ) return finishWork(actor, w.id);
-  return say(actor, P("begun", { name: w.name, day: w.ready, hours: SAGA.saber.hours }));
+  return say(actor, P("begun", { name: w.name, day: dayWord(w.ready), hours: SAGA.saber.hours }));
 }
 
 /** The check at the end of the 24 hours. */
 export async function finishWork(actor, id) {
   const w = workOf(actor).find(x => x.id === id);
   if ( !actor?.isOwner || !w ) return;
-  if ( downtimeOn() && (w.ready > today()) ) { ui.notifications.warn(P("tooSoon", { name: w.name, day: w.ready })); if ( !game.user.isGM ) return; }
+  if ( downtimeOn() && (w.ready > today()) ) { ui.notifications.warn(P("tooSoon", { name: w.name, day: dayWord(w.ready) })); if ( !game.user.isGM ) return; }
   // (A study needs no check: only its days.)
   if ( w.kind === "study" ) { if ( await finishStudy(actor, w) ) await save(actor, workOf(actor).filter(x => x.id !== id)); return; }
   const skill = actor.system.skills.useTheForce, title = P(`roll.${w.kind}`, { name: w.name });

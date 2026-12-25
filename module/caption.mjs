@@ -10,6 +10,7 @@
  * Players have it whenever a scene comes up for them (activated for all, brought there, or gone there by themselves). The GM, who looks
  * through scenes while preparing them, has it only for the active one.
  */
+import { dayWord } from "./calendar.mjs";
 const ID = "saga-edition";
 
 /** What a scene says about itself: its caption, or "". */
@@ -30,7 +31,7 @@ export function withTime(text, seconds, day = "Day {day}") {
 /** What is shown for a scene now: its caption, with the day and time where the scene asks for them and the clock is in use. */
 export function captionText(scene) {
   const text = captionOf(scene), timed = !!scene?.flags?.[ID]?.captionTime && !!game.settings.get(ID, "gameClock");
-  return timed ? withTime(text, game.time.worldTime, game.i18n.localize("SAGA.Caption.day")) : text;
+  return timed ? withTime(text, game.time.worldTime, dayWord(Math.floor(Math.max(0, game.time.worldTime) / 86400) + 1, true)) : text;
 }
 
 /** A scene whose line is kept back: something else (a jump's arrival) shows it when it is done. "": none. */

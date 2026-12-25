@@ -1,4 +1,5 @@
 import { sheetView } from "../organizations.mjs";
+import { dayWord } from "../calendar.mjs";
 import { powerMix } from "../mindfields.mjs";
 import { ScrollingSheet } from "./scrolling.mjs";
 import { SAGA, hpMode } from "../config.mjs";
@@ -582,7 +583,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       kinds: Object.fromEntries(SAGA.creatureSenses.map(kind => [kind, game.i18n.localize(`SAGA.Sense.${kind}`)])),
       line: sensed.map(s => s.text).join(", ")
     };
-    context.downtime = downtimeOn() ? { day: stateNow().day, period: stateNow().period?.label ?? "" } : null;
+    context.downtime = downtimeOn() ? { day: dayWord(stateNow().day, true), period: stateNow().period?.label ?? "" } : null;
     // What a class itself lets its character do to a creature (an assassin's mark): a button for each.
     context.classUses = this.actor.itemTypes.class.flatMap(c => (c.system.effects ?? []).map((effect, index) => ({ id: c.id, index, addTo: effect.addTo || ((effect.alongside || effect.withItem || effect.snare || effect.atResult || (effect.atMargin !== null && effect.atMargin !== undefined) || (effect.cost && !PAID_ON_USE.has("class")) || effect.trigger || (effect.onWay > 0) || effect.optional || effect.setAction || effect.setMaintain || effect.setArea || effect.areaTimes || effect.damageTimes || effect.checkBonus || effect.defensePenalty || effect.afterHits || (effect.inZone && !effect.placesZone && !effect.endsZone)) ? "*" : ""),
       label: (effect.label || c.name) + (usesOf(this.actor, c, index) ? ` ${usesOf(this.actor, c, index).left}/${usesOf(this.actor, c, index).max}` : ""), locked: (effect.fromLevel > 0) && ((c.system.levels ?? 0) < effect.fromLevel), tooltip: `${c.name}: ${game.i18n.localize(`SAGA.Effect.applies.${effect.applies}`)}, ${game.i18n.localize(`SAGA.Effect.duration.${effect.duration}`)}` })).filter(e => !e.addTo && !e.locked));

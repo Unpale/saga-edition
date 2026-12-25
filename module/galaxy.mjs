@@ -23,6 +23,7 @@
  * Everything is in one world setting, "galaxy": { map: { img, w, h }, worlds: [], at, ship, course, visits: [], journeys: [] }.
  */
 import { addTool } from "./toolbar.mjs";
+import { dayWord } from "./calendar.mjs";
 import { SAGA } from "./config.mjs";
 
 const ID = "saga-edition";
@@ -552,7 +553,7 @@ export async function confirmArrival(id) {
     if ( data.course?.mapped && (id === data.course.to) ) await ship.createEmbeddedDocuments("Item", [nav.cardItem({ from: worldOf(data, from), to: world, age: "day", source: "mapped" })]); } }
   return Msg().create({ speaker: { alias: G("arrival.title") }, flags: { [ID]: { galaxy: { kind: "arrival", world, day: dayOf(now) } } },
     content: `<div class="saga-galaxy-card arrival">${world.img ? `<img src="${esc(world.img)}" alt="">` : ""}<p class="name">${esc(world.name)}</p>
-      <p class="made">${esc([world.region ? G(`region.${world.region}`) : "", G("day", { n: dayOf(now) })].filter(Boolean).join(" · "))}</p>
+      <p class="made">${esc([world.region ? G(`region.${world.region}`) : "", G("day", { n: dayWord(dayOf(now), true) })].filter(Boolean).join(" · "))}</p>
       <div class="facts">${["gravity", "atmosphere", "climate"].map(k => `<div><b>${esc(facts[k])}</b><span>${esc(G(`fact.${k}`))}</span></div>`).join("")}</div></div>` });
 }
 

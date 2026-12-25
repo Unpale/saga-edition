@@ -57,6 +57,7 @@ import { registerCopies } from "./module/copies.mjs";
 import { registerDowntime } from "./module/downtime.mjs";
 import { registerTime } from "./module/time.mjs";
 import { registerClock } from "./module/clock.mjs";
+import { registerCalendar } from "./module/calendar.mjs";
 import { registerBombs } from "./module/bombs.mjs";
 import { registerHazards } from "./module/hazards.mjs";
 import { registerGrapple } from "./module/grapple.mjs";
@@ -240,6 +241,7 @@ Hooks.once("init", () => {
   registerCopies();
   registerDowntime();
   registerTime();
+  registerCalendar();
   registerClock();
   registerBombs();
   registerHazards();

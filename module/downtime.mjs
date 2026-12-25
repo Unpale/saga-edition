@@ -18,6 +18,7 @@
  *     The GM may also open a period of days with a name: a hyperspace jump, a week in port.
  */
 import { addTool } from "./toolbar.mjs";
+import { dayWord } from "./calendar.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 
@@ -260,7 +261,7 @@ export async function advance() {
   try { const { rechargeStores } = await import("./running.mjs"); await rechargeStores(); } catch (err) { console.error(err); }
   const row = l => `<li><strong>${escape(l.who)}</strong>: ${escape(l.label)}${l.checks ? ` – ${escape(l.totals.map((t, i) => `${t}${l.aid[i] ? `+${l.aid[i]}` : ""}`).join(", "))}${l.dc > 0 ? ` ${escape(D("against", { dc: l.dc }))}` : ""}` : ""}. <em>${escape(l.outcome)}</em>
     ${l.helpers.length ? `<br><small>${escape(D("helpedBy", { names: l.helpers.map(h => `${h.name} (${h.totals.join(", ")})`).join("; ") }))}</small>` : ""}${l.rolledFor.length ? `<br><small>${escape(D("rolledFor", { names: l.rolledFor.join(", ") }))}</small>` : ""}</li>`;
-  await foundry.documents.ChatMessage.implementation.create({ content: `<div class="saga-receipt"><p class="head"><i class="fa-solid fa-calendar-day" inert></i> <strong>${escape(D("dayEnds", { day }))}</strong></p>
+  await foundry.documents.ChatMessage.implementation.create({ content: `<div class="saga-receipt"><p class="head"><i class="fa-solid fa-calendar-day" inert></i> <strong>${escape(D("dayEnds", { day: dayWord(day, true) }))}</strong></p>
     ${lines.length ? `<ul class="downtime-lines">${lines.map(row).join("")}</ul>` : `<p>${escape(D("quiet"))}</p>`}${over ? `<p class="foot">${escape(D("periodOver", { label }))}</p>` : ""}</div>` });
   return lines;
 }
@@ -336,13 +337,13 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
         const rolled = !!job.rolls?.[who], actor = fromUuidSync(who), can = checks && dueNow && !rolled && !!actor?.isOwner, help = who !== job.actor;
         const status = rolled ? `<span class="in" data-tooltip="${escape(D("lockedTip"))}"><i class="fa-solid fa-lock" inert></i> ${escape(job.rolls[who].totals.join(", "))}</span>`
           : can ? `<button type="button" class="go" data-roll="${job.id}" data-who="${escape(who)}"><i class="fa-solid fa-dice-d20" inert></i> ${escape(D(help ? "rollAid" : "roll"))}</button>`
-          : `<span class="wait">${escape(!checks ? D("noCheck") : D(dueNow ? "toRoll" : "notYet", { day: job.end }))}</span>`;
+          : `<span class="wait">${escape(!checks ? D("noCheck") : D(dueNow ? "toRoll" : "notYet", { day: dayWord(job.end) }))}</span>`;
         return `<li><span class="who">${escape(nameOf(job, who))}${help ? ` <small>${escape(D("helper"))}</small>` : ""}</span>${status}
           ${help && !rolled && (actor?.isOwner || gm) ? `<a class="x" data-leave="${job.id}" data-who="${escape(who)}" data-tooltip="${escape(D("leave"))}"><i class="fa-solid fa-xmark" inert></i></a>` : '<span class="x"></span>'}</li>`;
       }).join("");
       const canHelp = mine.filter(a => a.isOwner && !crewOf(job).includes(a.uuid));
       const facts = [job.actorName, checks ? ((job.dc > 0) ? D("factCheck", { skill: skillWord(job), dc: job.dc }) : skillWord(job)) : D("noCheck"), hoursWord(jobHours(job)), (job.checks > 1) ? D("checks", { n: job.checks }) : "", job.shared ? D("shared") : ""].filter(Boolean);
-      return `<article class="job${dueNow ? " due" : ""}"><header><h4>${escape(job.label)}</h4><span class="when">${escape(D(dueNow ? "dueToday" : "dueDay", { day: job.end }))}</span>
+      return `<article class="job${dueNow ? " due" : ""}"><header><h4>${escape(job.label)}</h4><span class="when">${escape(D(dueNow ? "dueToday" : "dueDay", { day: dayWord(job.end) }))}</span>
           ${(owner || gm) && (!locked(job) || gm) ? `<a class="x" data-cancel="${job.id}" data-tooltip="${escape(D("cancel"))}"><i class="fa-solid fa-trash" inert></i></a>` : ""}</header>
         <p class="facts">${facts.map(escape).join(" · ")}</p>
         <ul class="crew">${crew}</ul>
@@ -371,7 +372,7 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
         <div class="cal-main">
           <section><h3>${escape(D("dueHead"))}</h3>${due.map(card).join("") || `<p class="none">${escape(D("dueNone"))}</p>`}</section>
           ${ahead.length ? `<section><h3>${escape(D("aheadHead"))}</h3>${ahead.map(card).join("")}</section>` : ""}
-          ${logged?.lines?.length ? `<section class="log"><h3>${escape(D("logHead", { day: logged.day }))}</h3><ul>${logged.lines.map(l => `<li><strong>${escape(l.who)}</strong> ${escape(l.label)} <em>${escape(l.outcome)}</em></li>`).join("")}</ul></section>` : ""}
+          ${logged?.lines?.length ? `<section class="log"><h3>${escape(D("logHead", { day: dayWord(logged.day, true) }))}</h3><ul>${logged.lines.map(l => `<li><strong>${escape(l.who)}</strong> ${escape(l.label)} <em>${escape(l.outcome)}</em></li>`).join("")}</ul></section>` : ""}
         </div>
         <aside class="cal-add"><h3>${escape(D("addHead"))}</h3><p class="hint">${escape(D("addHint", { cap: cap() }))}</p>${adders.join("") || `<p class="none">${escape(D("noCharacter"))}</p>`}</aside>
       </div></div>`;

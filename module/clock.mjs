@@ -12,6 +12,7 @@
 import { sfx, tickDown } from "./sounds.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
+import { dayWord } from "./calendar.mjs";
 
 const ID = "saga-edition";
 const C = (key, data) => data ? game.i18n.format(`SAGA.Clock.${key}`, data) : game.i18n.localize(`SAGA.Clock.${key}`);
@@ -231,7 +232,7 @@ function place() {
 
 function clockLine() {
   const p = partsOf(shownTime()), fight = game.combats?.find(c => c.started);
-  const label = fight ? `<span class="tag">${escape(C("round", { n: fight.round }))}</span>` : `<span class="tag">${escape(C("day", { n: p.day }))}</span>`;
+  const label = fight ? `<span class="tag">${escape(C("round", { n: fight.round }))}</span>` : `<span class="tag">${escape(dayWord(p.day, true))}</span>`;
   return `${label}<span class="time">${pad(p.h)}:${pad(p.m)}</span><span class="secs">:${pad(p.s)}</span>`;
 }
 
@@ -317,6 +318,7 @@ export function registerClock() {
   onRelay("bankTime", bankTime);
   onRelay("clockNote", clockNote);
   Hooks.once("ready", build);
+  Hooks.on("saga-edition.calendar", () => render());
   Hooks.on("updateWorldTime", () => { heard = Date.now(); lastCommit = Date.now(); render(); countdownsDue(); calendarCatchUp(); });
   // The calendar starts on the clock's day: what was on it moves with it.
   Hooks.once("ready", async () => { if ( game.users.activeGM?.isSelf ) (await import("./downtime.mjs")).alignTo(partsOf(game.time.worldTime).day); });

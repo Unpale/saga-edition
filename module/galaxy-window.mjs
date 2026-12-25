@@ -5,6 +5,7 @@
  * astrogates plots the jump. What it all means is in galaxy.mjs.
  */
 import { GALAXY, stateNow, save, worldOf, withWorld, withoutWorld, courseTo, visitsOf, dayOf, progress, shipOf, daysText, factsOf, astrogators, plotJump, confirmArrival, syncScenes, cleanWorld, zoomAbout, panWithin, turnedName, placeNames } from "./galaxy.mjs";
+import { dayWord } from "./calendar.mjs";
 
 import { LANES } from "./galaxy-grid.mjs";
 import { lanesOf } from "./navdata.mjs";
@@ -45,7 +46,7 @@ function plateHTML(data, ui, now) {
     const shared = data.worlds.slice(0, at).filter(o => (Math.abs(o.x - w.x) < 0.003) && (Math.abs(o.y - w.y) < 0.003)).length;
     const days = visitsOf(data, w.id).map(dayOf), here = (w.id === data.at) && (course?.state !== "jump");
     const cls = ["world", here ? "here" : "", (dest?.id === w.id) ? "dest" : "", days.length ? "seen" : "", (ui.sel === w.id) ? "sel" : "", w.side ? ((w.side === "right") ? "" : w.side) : ((w.x > 0.8) !== ((shared % 2) === 1)) ? "left" : "", markTier(w)].filter(Boolean).join(" ");
-    const said = [w.name, here ? G("here") : "", (dest?.id === w.id) ? G("destination") : "", days.length ? G("arrivedDay", { n: days.at(-1) }) : ""].filter(Boolean).join(", ");
+    const said = [w.name, here ? G("here") : "", (dest?.id === w.id) ? G("destination") : "", days.length ? G("arrivedDay", { n: dayWord(days.at(-1), true) }) : ""].filter(Boolean).join(", ");
     return `<button type="button" class="${cls}" style="left:${pct(w.x)};top:${pct(w.y)}" data-world="${esc(w.id)}" data-side="${w.side ?? ""}" aria-label="${esc(said)}" aria-pressed="${ui.sel === w.id}"><i class="mark" inert></i><span class="lbl"><span class="n">${esc(w.name)}</span>${days.length ? `<small>${esc(G("day", { n: days.at(-1) }))}</small>` : ""}</span></button>`;
   }).join("");
   return `<div class="plate ${ground.kind}${ui.adding ? " adding" : ""}${ui.edit ? " editing" : ""}" style="aspect-ratio:${W} / ${H};--r:${Math.round((W / H) * 1000) / 1000}">
@@ -64,7 +65,7 @@ function plateHTML(data, ui, now) {
     <div class="scan" aria-hidden="true"></div>
     ${marks}
   </div>
-  <span class="stamp tl">${esc(G("day", { n: dayOf(now) }))}</span>${data.worlds.length ? `<span class="stamp br">${esc(G((data.worlds.length === 1) ? "chartedOne" : "charted", { n: data.worlds.length }))}</span>` : ""}
+  <span class="stamp tl">${esc(G("day", { n: dayWord(dayOf(now), true) }))}</span>${data.worlds.length ? `<span class="stamp br">${esc(G((data.worlds.length === 1) ? "chartedOne" : "charted", { n: data.worlds.length }))}</span>` : ""}
   <div class="zoom"><button type="button" data-act="zoomOut" aria-label="${esc(G("zoom.out"))}" data-tooltip="${esc(G("zoom.out"))}"><i class="fa-solid fa-minus" inert></i></button><button type="button" data-act="zoomIn" aria-label="${esc(G("zoom.in"))}" data-tooltip="${esc(G("zoom.in"))}"><i class="fa-solid fa-plus" inert></i></button><button type="button" data-act="fit" aria-label="${esc(G("zoom.fit"))}" data-tooltip="${esc(G("zoom.fit"))}"><i class="fa-solid fa-expand" inert></i></button>${groundView(data, ui)}</div>`;
 }
 
@@ -78,7 +79,7 @@ export function chartHTML(data, ui, env) {
   // Where the party is.
   const last = at ? (visitsOf(data, at.id).at(-1) ?? null) : null;
   const position = jumping ? `<div class="name${course.lost ? " none" : ""}">${esc(G(course.lost ? "nowhere" : "inHyperspace"))}</div><div class="sub">${esc(G("bound", { name: dest?.name ?? "" }))}</div>`
-    : at ? `<div class="name">${esc(at.name)}</div><div class="sub">${esc([region(at), (last === null) ? "" : G("arrivedDay", { n: dayOf(last) })].filter(Boolean).join(" · "))}</div>`
+    : at ? `<div class="name">${esc(at.name)}</div><div class="sub">${esc([region(at), (last === null) ? "" : G("arrivedDay", { n: dayWord(dayOf(last), true) })].filter(Boolean).join(" · "))}</div>`
       : `<div class="name none">${esc(G("nowhere"))}</div>`;
 
   // The course.
@@ -107,7 +108,7 @@ export function chartHTML(data, ui, env) {
       <div class="wname"><span>${esc(sel.name)}</span>${region(sel) ? `<span class="tag">${esc(region(sel))}</span>` : ""}</div>
       <div class="facts">${tile(facts.gravity, G("fact.gravity"))}${tile(facts.atmosphere, G("fact.atmosphere"))}${tile(facts.climate, G("fact.climate"))}</div>
       ${(gm && sel.hazard) ? `<div class="saga-known"><span>${esc(G("airIs", { hazard: sel.hazard.name }))}</span></div>` : ""}
-      ${days.length ? `<div class="saga-known">${days.map((n, i) => `<span>${esc(G(i ? "day" : "arrivedDay", { n }))}</span>`).join("")}</div>` : `<p class="hint">${esc(G("unvisited"))}</p>`}
+      ${days.length ? `<div class="saga-known">${days.map((n, i) => `<span>${esc(G(i ? "day" : "arrivedDay", { n: dayWord(n, true) }))}</span>`).join("")}</div>` : `<p class="hint">${esc(G("unvisited"))}</p>`}
       ${(recourse || gm) ? `<div class="chips">${recourse ? `<button type="button" class="saga-chip" data-act="course"><span>${esc(G("setCourse", { name: sel.name }))}</span></button>` : ""}
         ${gm ? `<button type="button" class="saga-chip${shownPoints().includes(sel.name) ? " on" : ""}" data-act="sysPointSel" aria-pressed="${shownPoints().includes(sel.name)}"><span>${esc(G("sys.point"))}</span></button><button type="button" class="saga-chip" data-act="turnName" data-tooltip="${esc(G("sys.turnKey"))}"><span>${esc(G("sys.turn"))}</span></button>` : ""}
         ${(gm && ui.edit) ? `<button type="button" class="saga-chip" data-act="world"><span>${esc(G("edit.world"))}</span></button>${(away && !jumping) ? `<button type="button" class="saga-chip" data-act="here"><span>${esc(G("edit.here"))}</span></button>` : ""}` : ""}</div>` : ""}`;
@@ -441,7 +442,7 @@ export function arrivalHTML(world, day) {
   const facts = factsOf(world);
   return `<div class="card">${world.img ? `<div class="vista"><img src="${esc(world.img)}" alt=""></div>` : ""}
     <div class="body"><span class="cap">${esc(G("arrival.title"))}</span><div class="name">${esc(world.name)}</div>
-      <div class="sub">${esc([world.region ? G(`region.${world.region}`) : "", G("day", { n: day })].filter(Boolean).join(" · "))}</div>
+      <div class="sub">${esc([world.region ? G(`region.${world.region}`) : "", G("day", { n: dayWord(day, true) })].filter(Boolean).join(" · "))}</div>
       <div class="facts">${["gravity", "atmosphere", "climate"].map(k => `<div class="fact"><b>${esc(facts[k])}</b><span>${esc(G(`fact.${k}`))}</span></div>`).join("")}</div></div>
     <button type="button" class="shut" aria-label="${esc(G("arrival.close"))}"><i class="fa-solid fa-xmark" inert></i></button></div>`;
 }

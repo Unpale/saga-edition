@@ -6,6 +6,7 @@
  */
 import { addTool } from "./toolbar.mjs";
 import { SAGA } from "./config.mjs";
+import { dayWord } from "./calendar.mjs";
 
 const ID = "saga-edition";
 const DAY = 86400, HOUR = 3600;
@@ -16,7 +17,7 @@ const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
 export function clockText(seconds) {
   const day = Math.floor(seconds / DAY) + 1, rest = ((seconds % DAY) + DAY) % DAY;
   const hh = String(Math.floor(rest / HOUR)).padStart(2, "0"), mm = String(Math.floor((rest % HOUR) / 60)).padStart(2, "0");
-  return T("clock", { day, time: `${hh}:${mm}` });
+  return T("clock", { day: dayWord(day, true, true), time: `${hh}:${mm}` });
 }
 
 /** Seconds from now to the next morning (SAGA.morningHour), always ahead. */

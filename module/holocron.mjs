@@ -14,6 +14,7 @@
  * study, "holocronWork" for one being made. The figures are SAGA.holocron.
  */
 import { SAGA } from "./config.mjs";
+import { dayWord } from "./calendar.mjs";
 import { pickFrom } from "./picker.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { tokenOn } from "./leading.mjs";
@@ -151,7 +152,7 @@ async function study(actor, item) {
   const work = { id: foundry.utils.randomID(), kind: "study", name: to.name, img: to.img, tries: 0, parts: [], from: old.id, fromName: old.name, to: to.id, days: h.days, ready: (stateNow().day ?? 1) + h.days };
   if ( !downtimeOn() ) return finishStudy(actor, work);
   await actor.setFlag(ID, "forceWork", [...(actor.getFlag(ID, "forceWork") ?? []), work]);
-  return say(actor, H("begun", { name: actor.name, old: old.name, new: to.name, days: h.days, day: work.ready }));
+  return say(actor, H("begun", { name: actor.name, old: old.name, new: to.name, days: h.days, day: dayWord(work.ready) }));
 }
 
 /** The days of study are over: the new one stands exactly where the old one stood, in the level history too. */

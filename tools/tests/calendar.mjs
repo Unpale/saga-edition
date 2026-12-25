@@ -1,0 +1,28 @@
+// The date: counted from one known day, forward and back. Run: node tools/tests/calendar.mjs
+globalThis.foundry = { utils: { escapeHTML: s => s } }; globalThis.game = {}; globalThis.Hooks = {};
+const { cleanCalendar, dateOf, dateWords, yearLength, BLANK, YEAR_DAYS } = await import("../../module/calendar.mjs");
+let pass = 0, fail = 0;
+const is = (what, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); ok ? pass++ : fail++; if ( !ok ) console.log("FAIL", what, JSON.stringify(got), "wanted", JSON.stringify(want)); };
+const cal = cleanCalendar({});
+is("a year is 368 days", yearLength(cal), YEAR_DAYS);
+is("twelve months", cal.lengths.length, 12);
+is("day one", dateOf(1, cal), { year: 1, month: 1, day: 1, weekday: 1 });
+is("end of the first month", dateOf(31, cal), { year: 1, month: 1, day: 31, weekday: 3 });
+is("into the second", dateOf(32, cal), { year: 1, month: 2, day: 1, weekday: 4 });
+is("last day of the year", dateOf(368, cal), { year: 1, month: 12, day: 30, weekday: 4 });
+is("the new year", dateOf(369, cal), { year: 2, month: 1, day: 1, weekday: 5 });
+is("the eighth day is the first of the week again", dateOf(8, cal).weekday, 1);
+const set = cleanCalendar({ at: 47, year: 19, down: true, era: "BBY", month: 12, day: 29, weekday: 7, months: ["", "", "", "", "", "", "", "", "", "", "", "Twelfth"], weekdays: ["One", "", "", "", "", "", "Seven"] });
+is("the day it was set", dateOf(47, set), { year: 19, month: 12, day: 29, weekday: 7 });
+is("two days on: years count down", dateOf(49, set), { year: 18, month: 1, day: 1, weekday: 2 });
+is("before it was set", dateOf(46, set), { year: 19, month: 12, day: 28, weekday: 6 });
+is("a year before: one more, counting down", dateOf(47 - 368, set), { year: 20, month: 12, day: 29, weekday: 3 });
+is("back over a year's start", dateOf(1, cleanCalendar({ at: 3, year: 5, month: 1, day: 2 })), { year: 4, month: 12, day: 30, weekday: 6 });
+is("no month name: year:month:day", dateWords({ year: 13, month: 3, day: 21, weekday: 2 }, cal), "13:3:21");
+is("a named month", dateWords(dateOf(47, set), set), "29 Twelfth 19");
+is("long: weekday and era", dateWords(dateOf(47, set), set, { long: true }), "Seven, 29 Twelfth 19 BBY");
+is("long: an unnamed weekday is left out", dateWords(dateOf(46, set), set, { long: true }), "28 Twelfth 19 BBY");
+is("a day past its month is pulled in", cleanCalendar({ month: 3, day: 31 }).day, 30);
+is("bad lengths fall back", cleanCalendar({ lengths: ["x", 0, 28] }).lengths.slice(0, 3), [31, 1, 28]);
+is("the blank is not changed", BLANK.lengths[0], 31);
+console.log(`${pass} pass, ${fail} fail`); if ( fail ) process.exit(1);
