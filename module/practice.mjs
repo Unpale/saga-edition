@@ -18,6 +18,7 @@ import { promptCheck } from "./rolls.mjs";
 import { settle, fitUpgrade, unfitWords } from "./upgrades.mjs";
 import { changeCredits } from "./ledger.mjs";
 import { mayAttune, inherits, bladeOf } from "./blades.mjs";
+import { saberPicture, schematicFor } from "./schematics.mjs";
 import { pickFrom } from "./picker.mjs";
 import { finishStudy } from "./holocron.mjs";
 
@@ -175,8 +176,8 @@ class SaberWindow extends foundry.applications.api.ApplicationV2 {
     const swatch = color => `<i class="swatch" style="--blade:${color}" inert></i>`;
     const have = actor.system.credits ?? 0, mod = actor.system.skills.useTheForce.total;
     const warnings = [lacksText(actor), !p.crystal ? P("needCrystal") : "", (p.cost > have) ? P("short", { cost: cr(p.cost), have: cr(have) }) : ""].filter(Boolean);
-    const length = { small: 42, medium: 62, large: 78 }[p.kind.system.size] ?? 62, twin = !!p.kind.system.damage2;
-    return `<div class="hilt" style="--blade:${blade.color};--long:${twin ? length / 2 : length}%">${twin ? "<b class='left'></b>" : ""}<span></span><b></b></div>
+    // The hilt as the workshop draws that kind, its blade lit once a crystal is chosen, the crystal in its chamber, a module for each accessory.
+    return `<div class="hilt" style="--blade:${blade.color}">${saberPicture({ kind: schematicFor(p.kind), lit: !!p.crystal, crystal: !!p.crystal, parts: p.parts.length })}</div>
       <h4>${escape(P("kind"))}</h4>
       <select name="kind">${this.kinds.map(k => `<option value="${escape(k.uuid)}" ${k === p.kind ? "selected" : ""}>${escape(P("kindLine", { name: k.name, dc: k.system.buildDc, cost: cr(k.system.buildCost) }))}</option>`).join("")}</select>
       <h4>${escape(P("crystal"))}</h4>

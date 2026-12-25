@@ -2,7 +2,8 @@
  * Space backdrops: the looks that come with the system, each put together from the pieces in backdrop-parts.mjs.
  * A look is scenery only: nothing here touches a game rule. Every number that shapes a look comes from the scene's seed.
  */
-import { Stage, NOISE, stars, cloud, sun, planet, swarm, points, flashes, rockAtlas, hardwareAtlas, driftAt, lightFrom, rgbOf, textureSize, WORLD_KINDS } from "./backdrop-parts.mjs";
+import { Stage, NOISE, stars, cloud, sun, planet, rings, swarm, points, flashes, rockAtlas, hardwareAtlas, driftAt, lightFrom, rgbOf, textureSize, turnAngle, rng, seedOf, WORLD_KINDS } from "./backdrop-parts.mjs";
+import { knownWorld, recipeOf } from "./worlds.mjs";
 
 const T = key => `SAGA.Backdrop.${key}`;
 const TAU = Math.PI * 2;
@@ -13,14 +14,19 @@ const TAU = Math.PI * 2;
 export function worldFields(d = {}) {
   const world = T("heading.world"), suns = T("heading.suns"), place = { type: "range", min: -300, max: 400, step: 1 };
   return [
+    { key: "world", type: "world", label: T("field.world"), initial: "", group: world },
     { key: "picture", type: "image", label: T("field.picture"), initial: "", group: world },
     { key: "kind", type: "choice", label: T("field.kind"), initial: d.kind ?? "ocean", choices: Object.fromEntries(WORLD_KINDS.map(k => [k, T(`kind.${k}`)])), group: world, when: { key: "picture", is: "" } },
+    { key: "planetSeed", type: "seed", label: T("field.planetSeed"), initial: 0, group: world, when: { key: "picture", is: "" } },
+    { key: "spin", type: "choice", label: T("field.spin"), initial: d.spin ?? "slow", choices: { off: T("spin.off"), slow: T("spin.slow"), faster: T("spin.faster") }, group: world, when: { key: "picture", is: "" } },
     { key: "size", type: "range", min: 2, max: 600, step: 1, label: T("field.size"), initial: d.size ?? 45, group: world },
     { key: "x", ...place, label: T("field.x"), initial: d.x ?? 60, group: world },
     { key: "y", ...place, label: T("field.y"), initial: d.y ?? 55, group: world },
     { key: "air", type: "bool", label: T("field.air"), initial: d.air ?? true, group: world },
     { key: "airTint", type: "tint", label: T("field.airTint"), initial: d.airTint ?? "#6aa8ff", group: world, when: { key: "air", is: true } },
     { key: "clouds", type: "bool", label: T("field.clouds"), initial: d.clouds ?? true, group: world },
+    { key: "rings", type: "bool", label: T("field.rings"), initial: d.rings ?? false, group: world },
+    { key: "moons", type: "range", min: 0, max: 4, step: 1, label: T("field.moons"), initial: d.moons ?? 0, group: world },
     { key: "suns", type: "choice", label: T("field.suns"), initial: String(d.suns ?? 1), choices: { 1: T("suns.one"), 2: T("suns.two") }, group: suns },
     { key: "sun1x", ...place, label: T("field.sun1x"), initial: d.sun1x ?? -20, group: suns },
     { key: "sun1y", ...place, label: T("field.sun1y"), initial: d.sun1y ?? 10, group: suns },
@@ -61,11 +67,54 @@ function addSuns(stage, suns, { radius = stage.short * 0.012, power = 1 } = {}) 
   });
 }
 
+/**
+ * What `planet` is handed for the world of a look, out of the look's settings. A known world brings its recipe (as long as
+ * the kind is still the recipe's own), its seed and the length of its day; `also` holds its rings and the body it is seen against.
+ */
+export function worldParams(o, world, suns) {
+  const known = knownWorld(o.world), recipe = (known && !o.picture) ? recipeOf(known) : null, same = !!recipe && (recipe.kind === o.kind);
+  const { rings: ringed = null, parent = null, like, clouds, air, airTint, cloudCover, ...own } = same ? recipe : {};
+  return { ...world, picture: o.picture, kind: o.kind, recipe: own, seed: Number(o.planetSeed) || null, air: o.air, airTint: rgbOf(o.airTint, [0.45, 0.65, 1]),
+    clouds: o.clouds ? (cloudCover || true) : 0, spin: o.spin ?? "slow", dayHours: known?.day ?? 24, suns, also: { rings: ringed, parent } };
+}
+
+/** The moons of a world: small bodies going slowly round it on a tipped path, behind it for half of the way. */
+function addMoons(stage, system, at, count, { seed, suns, spin }) {
+  const r = rng(seed, "moons"), reach = Math.min(at.radius, stage.short * 0.22), lie = r.range(-0.5, 0.5), moons = [];
+  for ( let i = 0; i < count; i++ ) {
+    const far = at.radius + reach * (0.7 + 0.75 * i + r.range(0, 0.4)), size = Math.max(3, reach * r.range(0.045, 0.11));
+    const mesh = planet(stage, { x: at.x, y: at.y, radius: size, kind: r.chance(0.25) ? "ice" : "rocky", seed: seed * 31 + i + 1, suns, spin: "off", ambient: 0.01 });
+    moons.push({ mesh, far, start: r.range(0, Math.PI * 2), seconds: (spin === "off") ? 0 : (spin === "faster" ? 240 : 900) * (1 + i * 0.8) * r.range(0.8, 1.3) });
+    system.addChild(mesh);
+  }
+  const clock = () => globalThis.game?.time?.serverTime ?? Date.now(), c = Math.cos(lie), s = Math.sin(lie);
+  return () => { const now = clock(); for ( const m of moons ) {
+    const a = turnAngle(now, m.seconds, m.start), px = Math.cos(a) * m.far, py = Math.sin(a) * m.far * 0.3;
+    m.mesh.position.set(at.x + px * c - py * s, at.y + px * s + py * c);
+    m.mesh.zIndex = Math.sin(a) < 0 ? -1 : 1;
+  } };
+}
+
 function addWorld(stage, o, more = {}) {
-  const { world, suns } = worldOf(o, stage.width, stage.height);
+  const { world, suns, reach } = worldOf(o, stage.width, stage.height);
   if ( !more.noSuns ) addSuns(stage, suns, more.sun);
-  const mesh = planet(stage, { ...world, picture: o.picture, kind: o.kind, air: o.air, airTint: rgbOf(o.airTint, [0.45, 0.65, 1]), clouds: o.clouds, suns, ...more.planet });
-  stage.add(mesh);
+  const params = { ...worldParams(o, world, suns), ...more.planet }, also = params.also ?? {};
+  params.seed ??= seedOf(stage.seed, "planet");       // a scene from before planets had seeds of their own
+  // The larger body a moon is seen against stands behind everything else of the world.
+  if ( also.parent && !o.picture ) {
+    const { size = 4, dx = 3, dy = -2, kind, ...recipe } = also.parent, at = { x: world.x + dx * world.radius, y: world.y + dy * world.radius };
+    stage.add(planet(stage, { ...at, radius: world.radius * size, kind, recipe, seed: params.seed + 7, spin: params.spin, suns: suns.map(s => ({ ...s, dir: lightFrom(at, s, reach) })), airThick: 0.02 }));
+  }
+  const ringed = o.rings ? rings(stage, { ...world, ...(also.rings ?? {}), suns, seed: params.seed }) : null;
+  if ( ringed ) stage.add(ringed.back);
+  const system = new stage.PIXI.Container(); system.sortableChildren = true;
+  if ( also.parent && !o.picture ) params.airThick = Math.min(params.airThick ?? 0.06, 0.03);   // seen against a bright body, its air must not ring it
+  const mesh = planet(stage, params);
+  system.addChild(mesh);
+  const orbit = (Number(o.moons) > 0) ? addMoons(stage, system, world, Math.min(4, Number(o.moons)), { seed: params.seed, suns, spin: params.spin }) : null;
+  orbit?.();
+  stage.add({ view: system, tick: () => { for ( const c of system.children ) c.tick?.(); orbit?.(); } });
+  if ( ringed ) stage.add(ringed.front);
   return { world, suns, mesh };
 }
 
@@ -117,28 +166,6 @@ void main(){
   float body = dens * (0.85 + 0.15 * (fbm(p * 6.0 + uSeed) * 0.5 + 0.5));
   vec3 col = uBody * body * (0.4 + 0.6 * (fbm(p * 5.0 + uSeed + 3.0) * 0.5 + 0.5)) + uRim * rim * (0.35 + 0.65 * (fbm3(p * 11.0 + uSeed) * 0.5 + 0.5));
   gl_FragColor = vec4(col + grain(gl_FragCoord.xy) * step(0.003, dens + rim), clamp(body * 1.1, 0.0, 0.97));
-}`;
-
-const RING = `${NOISE}
-varying vec2 vUv;
-uniform vec2 uSize, uCentre; uniform float uTime, uPx, uR, uSquash, uInner, uOuter, uAngle, uFront, uSeed, uFlow; uniform vec3 uL, uTintA, uTintB, uSun;
-float n1(float x){ float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(hash21(vec2(i, uSeed)), hash21(vec2(i + 1.0, uSeed)), f); }
-void main(){
-  vec2 p = rot(-uAngle) * (vUv * uSize - uCentre) / uR, q = vec2(p.x, p.y / uSquash); float r = length(q);
-  if ( r < uInner || r > uOuter || (uFront > 0.5 && p.y < 0.0) ) discard;
-  float t = (r - uInner) / (uOuter - uInner);
-  float b = 0.55 * n1(t * 9.0) + 0.3 * n1(t * 31.0 + 7.0) + 0.15 * n1(t * 113.0 + 3.0);
-  float gap = smoothstep(0.34, 0.42, n1(t * 6.0 + 40.0)) * (1.0 - 0.85 * smoothstep(0.02, 0.0, abs(t - 0.62)));
-  float dens = clamp((0.25 + 1.1 * b) * gap, 0.0, 1.0) * smoothstep(0.0, 0.03, t) * smoothstep(1.0, 0.9, t);
-  float a = atan(q.y, q.x) + uFlow * uTime / (r * sqrt(r));
-  float fine = 0.82 + (0.3 * gnoise(vec2(a * r * 2.5, r * 110.0)) + 0.12 * gnoise(vec2(a * r * 9.0, r * 47.0))) * smoothstep(3.0, 1.0, uPx);
-  vec2 lq = normalize(vec2(uL.x, uL.y / uSquash) + vec2(1e-5)); lq = rot(-uAngle) * lq;
-  float behind = dot(q, -lq), off = abs(q.x * lq.y - q.y * lq.x);
-  float shadow = smoothstep(0.0, 0.15, behind) * smoothstep(1.1, 0.86, off);
-  float glow = 0.35 + 0.65 * max(0.0, 0.5 + 0.5 * dot(normalize(q), lq));
-  vec3 col = mix(uTintA, uTintB, n1(t * 17.0 + 90.0)) * uSun * dens * fine * glow * (1.0 - 0.94 * shadow);
-  float alpha = clamp(dens * 0.85, 0.0, 0.9);
-  gl_FragColor = vec4(col * alpha + grain(gl_FragCoord.xy) * alpha, alpha);
 }`;
 
 const LENS = `${NOISE}
@@ -388,7 +415,7 @@ const LOOKS = {
     return stage.done();
   } },
 
-  gasGiant: { group: "huge", fields: worldFields({ kind: "gas", size: 300, x: 72, y: 142, sun1x: 250, sun1y: 60, sun1z: -4, airTint: "#e8b98a", clouds: false }), make(ctx) {
+  gasGiant: { group: "huge", fields: worldFields({ kind: "gas", size: 300, x: 72, y: 142, sun1x: 250, sun1y: 60, sun1z: 14, airTint: "#e8b98a", clouds: false }), make(ctx) {
     const stage = new Stage(ctx), r = stage.rand("giant"), S = stage.short, W = stage.width, H = stage.height;
     stage.add(stars(stage, { density: 0.26, bright: 0.8 }));
     const { world, suns } = addWorld(stage, ctx.options, { planet: { airThick: 0.014, limb: 0.5, bands: 15 } });
@@ -404,16 +431,15 @@ const LOOKS = {
     return stage.done();
   } },
 
-  ringPlane: { group: "huge", fields: worldFields({ kind: "gas", size: 105, x: 14, y: 12, sun1x: 240, sun1y: -40, sun1z: 30, airTint: "#e2c79b", clouds: false }), make(ctx) {
+  ringPlane: { group: "huge", fields: worldFields({ kind: "gas", rings: true, size: 105, x: 14, y: 12, sun1x: 240, sun1y: -40, sun1z: 30, airTint: "#e2c79b", clouds: false }), make(ctx) {
     const stage = new Stage(ctx), r = stage.rand("ring"), S = stage.short, o = ctx.options;
     stage.add(stars(stage, { density: 0.26, bright: 0.8 }));
     const { world, suns } = worldOf(o, stage.width, stage.height);
     addSuns(stage, suns);
-    const angle = r.range(0.42, 0.62), uniforms = { uCentre: [world.x, world.y], uR: world.radius, uSquash: 0.3, uInner: 1.22, uOuter: 2.9 + r.range(0, 0.5), uAngle: angle, uSeed: r.range(0, 90), uFlow: 0.02,
-      uL: suns[0].dir, uSun: suns[0].tint, uTintA: [0.78, 0.70, 0.58], uTintB: [0.52, 0.5, 0.5] };
-    stage.add(stage.layer(RING, { ...uniforms, uFront: 0 }));
-    stage.add(planet(stage, { ...world, picture: o.picture, kind: o.kind, air: o.air, airTint: rgbOf(o.airTint), clouds: o.clouds, suns, airThick: 0.02, bands: 7 }));
-    stage.add(stage.layer(RING, { ...uniforms, uFront: 1 }));
+    const angle = r.range(0.42, 0.62), ringed = o.rings ? rings(stage, { ...world, inner: 1.22, outer: 2.9 + r.range(0, 0.5), angle, suns }) : null;
+    if ( ringed ) stage.add(ringed.back);
+    stage.add(planet(stage, { ...worldParams(o, world, suns), airThick: 0.02, bands: 7 }));
+    if ( ringed ) stage.add(ringed.front);
     // Ice and rock of the ring itself, streaming past close by.
     const ice = q => { const v = q.range(0.55, 0.95); return q.chance(0.7) ? [v * 0.92, v * 0.97, v] : [v * 0.6, v * 0.55, v * 0.5]; };
     rockField(stage, rockAtlas(stage), { suns, heading: angle + Math.PI, tint: ice, count: 0.8, speed: 2.2, sizes: [[4, 9], [10, 24], [30, 70]], gloss: 0.25, shine: 20 });
@@ -739,7 +765,7 @@ const LOOKS = {
     stage.add(cloud(stage, { salt: "glow", shape: { ...bridge, width: bridge.width * 2.2 }, scale: 3, lo: 0.2, hi: 1.0, gain: 0.16, c0: [0.2, 0.1, 0.05], c1: [0.5, 0.25, 0.12], c2: [0.9, 0.6, 0.35], c3: [0.4, 0.2, 0.4], most: 1024, flow: 1 }));
     stage.add(cloud(stage, { salt: "bridge", shape: bridge, scale: 6.0, warp: 0.8, ridge: 0.6, lo: 0.22, hi: 1.0, sharp: 1.5, gain: 0.5, hue: 0.4, edge: 0.3, cut: 0.6,
       c0: [0.5, 0.18, 0.06], c1: [1.0, 0.55, 0.2], c2: [1.0, 0.92, 0.75], c3: [0.8, 0.4, 0.5], flow: 2.5 }));
-    stage.add(planet(stage, { ...world, picture: o.picture, kind: o.kind, air: o.air, airTint: rgbOf(o.airTint), clouds: o.clouds, suns }));
+    stage.add(planet(stage, worldParams(o, world, suns)));
     stage.add(planet(stage, { ...twin, kind: r.pick(["desert", "rocky", "ice"]), suns: light, salt: "twin" }));
     return stage.done();
   } }

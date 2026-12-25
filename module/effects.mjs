@@ -1665,6 +1665,10 @@ async function onCombatStart(combat) {
     // (Caught by it, some have an answer: a Force Point, to act all the same.)
     const { fire } = await import("./triggers.mjs");
     for ( const c of turns ) if ( c.actor && (c.getFlag(ID, "aware") === false) ) await fire(c.actor, "surprised");
+    // (Whoever rolled Initiative before it was known that the fight opens with a surprise round is told of it now: what of theirs
+    // waits for Initiative in a surprise round could not have been offered at the roll.)
+    const { tell } = await import("./triggers.mjs");
+    for ( const c of turns ) if ( c.actor && (c.initiative !== null) && (c.getFlag(ID, "aware") !== false) ) await tell(c.actor, null, ["initiative"], { when: ["surpriseRound"], only: def => [...(def.triggerWhen ?? [])].includes("surpriseRound") });
   }
   // The one whose turn opens the fight has acted. (When that is not the first in the order, the move to
   // their turn says so by itself.)

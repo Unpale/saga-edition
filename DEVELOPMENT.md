@@ -2261,6 +2261,31 @@ that reads a scene's gravity needs no change, and `syncScenes` follows a world's
 item chosen in the world's record) attacks whoever starts a turn in a scene on that world, through `hazardAttack`, as a trap room's hazard does,
 unless the scene is "Sealed off from the air outside". Atmosphere and climate as words are told on the card and do nothing else.
 
+**The ground.** What the worlds are marked on (`module/galaxy-chart.mjs`, `styles/galaxy-chart.css`; the arithmetic and data in `module/galaxy-grid.mjs`, tests
+`tools/tests/galaxygrid.mjs`). With no picture (`map.img` empty) the galaxy is drawn by code: a haze of stars from a fixed seed (`stars`, painted once on a canvas),
+the regions as bands about the middle with the uncharted side as a wedge to the west (`LAYOUT`), the standard grid lettered across and numbered down, the
+major hyperlanes (`LANES`: the squares their worlds lie in; `lanePath` orders them along the line they follow from their known start, `eased` and
+`smoothPath` draw one line), and every known world of worlds-data.mjs that has a square (`SQUARES`, joined by name) as a faint dot until it is marked.
+Worlds sharing a square are spread in it, the best known in the middle (`spread`). A wider view names less (`data-tier` on `.plate`, `LAYOUT.known`).
+A place on the grid is counted in squares from the corner of A-1; a frame `{ ox, oy, sx, sy }` puts the grid on a picture (`toPicture`, `toGrid`). The
+drawn galaxy has the frame of the whole grid; a picture of the GM's own gets one from "Line Up the Grid" (two crossings clicked, then named by letter and
+number: `frameFrom`), kept as `map.grid`, with `map.showGrid` for the grid over it. Where there is a frame, a known world picked in a world's record goes
+to its square by itself (`spotFor`), "Place the Known Worlds" marks all that are not marked yet (`withKnownWorlds`), and the hyperlanes can be shown
+(`map.lanes`; on by itself over the drawn galaxy, off over a picture). Hyperlanes have no effect in the rules and none here; the course is a straight line.
+A picture not lined up works as before. Until the game is started anew the new stylesheet is added by `groundStyle`.
+
+**Navigation data and ships' papers** (`module/navdata.mjs`, `module/ship-licences.mjs`, tests `tools/tests/navdata.mjs`; their header comments give the rules). A datacard is an
+equipment item with `flags.saga-edition.nav = { a, b, aName, bName, at, age0, source }`; its age is `age0` days plus the clock since `at` (`cardAge`). `astrogate` plots
+with the freshest of the cards aboard (the ship's own items and those of whoever sits at its stations: `cardsAboard`) and the ship's own journeys (`flags.navOwn`, written by
+`confirmArrival` through `journeyDone`; the chart's journeys for the party's ship): `dataFor`, `freshest`. Another step than that data gives warns; a player is refused. With no
+course set on the chart there is no pair of worlds and the step is still chosen freely. A vendor has `navSource` (port, guild, bribe), `navWorld`, `nav: [{ w, age, price }]` and
+`authority`, set in the window "Navigation Data on Offer" (`openStock`, a key in the vendor's set-up): destinations are added one by search or in bulk (a hyperlane, a region,
+the visited, all) and each shows the rules' age and price (`suggested`, `offerOf`), which the GM may change; what the rules say a source does not have is marked. In the shop
+the vendor gets the lines "Navigation Data" (`openCounter`, `buyData`: spaceport control wants `papersFor` to be empty, a bribe takes the Gather Information check) and, for
+an authority, "Ship's Papers" (`openPapers`). A world's record has "Lies on" (`lanes`); a known world's lanes are read off its square (`lanesOf`). Papers are flags:
+`papers.captain` on a person, `papers.operating` and `papers.arms` on a ship (`paperState`: none, coming, refused, held, forged; `fileFor`, `forge`). The hook
+`saga.consoleNavData` ({ actor, vendor }) opens the counter at no price: nothing calls it yet.
+
 **The view.** Each viewer has a view of their own (`view` on the window: `k` times the size that fits, moved by `x`, `y`; never kept in the world): the wheel or a
 pinch zooms about the pointer (`zoomAbout`), a drag on the chart moves it (`panWithin` keeps it on the chart), and three keys at the chart's foot go closer,
 farther and back to the whole chart. The picture is made larger, not scaled, so the marks, their names and the lines keep their size (`--k` on `.plate`).
@@ -2352,6 +2377,33 @@ most and nothing passes white, so bright is not washed out. A look without `gain
 **Global light.** A space scene is lit everywhere: when an update gives a scene its first backdrop (none to any look) and its
 global illumination is off, `preUpdateScene` switches it on in that same update and tells the GM once (`changedKind`, `lightsOn`).
 It is never switched off, and nothing happens when the GM turns it off afterwards.
+
+**Planets from a seed, turning.** A coded planet is made from a seed of its own, apart from the scene's (`planetPlan(recipe, seed)`
+in `backdrop-parts.mjs`: every number the seed decides, so the same seed and recipe give the same world on every client and
+in every scene; the look's field `planetSeed`, with a button for another). Its surface is drawn once as a map of the whole
+sphere (longitude by latitude, the noise taken in three dimensions: no seam, nothing gathering at the poles), with a second,
+smaller map of heights for the shading of relief. The shader on its one quad finds, for each pixel of the disc, the point of
+the surface under it (`uTurn`, from `turnMatrix(tilt, lean, angle)`) and looks it up; the light stays where the suns put it
+while the surface turns beneath. The angle comes from the clock everybody shares (`game.time.serverTime`; `turnAngle`), never
+from a client's own start, so all see the same face. One turn takes `turnSeconds(spin, dayHours)`: 1500 s when slow, 360 s
+when faster, scaled by the world's length of day (field `spin`: off, slow, faster). Clouds are a shell with their own rate; a
+giant's bands slide a little against one another except at its great storm; moons (`moons`, up to four) go round on a tipped
+path, behind the world for half the way; `rings` adds rings (`rings()` in parts, which Ring Plane uses too). Two more kinds:
+`city` and `lava` (their glow is the map's fourth channel, as the towns of worlds with seas are). The GM's own picture still
+does not turn. The still-picture setting freezes all of it. Close up, a world far larger than the map is softer than it was
+when only its visible part was drawn: the price of turning.
+
+**Known worlds** (`module/worlds-data.mjs`, `module/worlds.mjs`). `WORLDS` is plain data, one object per world, keyed by `slug`:
+the facts of its rulebook entry (region, climate and its words, gravity, moons, hours of day, days of year), its suns and its
+air, a fixed `seed`, and for most a `look` chosen by hand (`like`: an archetype of `ARCHETYPES`, and what it changes: colours
+a to d, sea level, cloud cover and colour, lights, `rings`, `parent`: the larger body a moon is seen against). A world without
+a look gets its archetype from its climate words (`archetypeFor`). `recipeOf(world)` is the recipe for `planet`; `presetOf(world)`
+the settings a pick puts into a look's fields; `chartFacts(world)` what the star chart's record is filled with; `worldChoices`
+the list a scene is offered (its own world first, then those on the chart, then the rest). In the Backdrop tab the field
+"Which world" (type `world`) opens the search; the pick sets kind, air, clouds, suns, moons, rings and the world's seed, all
+still adjustable, and the recipe's colours hold as long as the kind is still the recipe's own (`worldParams`). In the star
+chart, a world's record has "Known world", which fills name, region, gravity, atmosphere and climate and keeps `known` (the
+slug) on the record. No picture is shipped or looked up: a GM who wants their own picks it with the file picker as for any world.
 
 **Sandstorm and falling ash** (`module/weather.mjs`, registered from `registerBackdrops`). Two entries added to Foundry's own
 `CONFIG.weatherEffects` (`sagaSandstorm`, `sagaAsh`), so they are picked in the scene's configuration where rain and snow are.
@@ -2459,3 +2511,8 @@ a drawing that is enlarged to fill the stage has its lines thinned to match. `sc
 size, `ranged`, `lightsaber`, `damage2`, `reach`, `single`/`autofire`, `ammoType`, `damageType`, the armor's `armorType`. `at` is six points,
 one per socket in the sockets' order (top left, top right, bottom right, bottom left, bottom middle, top middle). `workshop.mjs` and
 `yard.mjs` only import them. Test: `tools/tests/schematics.mjs` (every compendium item gets a drawing; every drawing is in use).
+The picture of Lightsaber Construction (`practice.mjs`, `SaberWindow`) is `saberPicture({ kind, lit, crystal, parts })` from the same file: the hilt
+of that kind (`schematicFor` of the chosen kind) from the same part-maker, the crystal in its chamber and the blade in the blade's colour
+(`--blade` on `.saga-saber .hilt`), the blade lit only once a crystal is chosen (a dashed outline before), a module under the grip per accessory.
+
+**The retest after the rebuild.** `triggers.mjs` `settle` takes `only` (told again to what asks for one reason alone) and `effects.mjs` `onCombatStart` tells `initiative` with `surpriseRound` to the aware who rolled before the fight opened (Bad Feeling, Forward Patrol). A withdrawal and a provoked attack are measured from the squares the mover left (`threat.mjs` `nearestLeft`; `eventFrom` takes `distance`). `dangers.mjs` `searched` finds the searcher with `tokenIn`, on any scene. `gunnery.mjs` stamps an overcharged weapon and counts shots by the craft's own fight (`standing.mjs` `fightOf`). A given action `tradeMoveNext` (Action Exchange): a standard action in place of the move action on their next turn (`turn.mjs` `owe` with a negative count, `takeSlot`; the `giveAction` relay takes `costs`). Last Resort's reroll says `SAGA.Challenge.retried`.

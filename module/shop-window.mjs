@@ -2,6 +2,7 @@
  * The shops' two windows: the market, where the players choose a vendor and fill a bill, and the GM's workbench,
  * where vendors and packs of stock are made. What they show and do is in shop.mjs.
  */
+import { shopLines, shopAct, stockKey } from "./navdata.mjs";
 import { SAGA } from "./config.mjs";
 import { STARSHIPS } from "./organization-data.mjs";
 import { T, escape, cr, products, productOf, vendors, vendor, changeVendors, changeVendor, blankVendor, packs, packStock, savePack, dropPack, withStock, filtered, drawn, licenceOf, priceFor, costTo, waiveFees, forSale,
@@ -124,7 +125,7 @@ class Market extends ShopWindow {
       <div class="sh-cols">
         <aside class="keeper scrolls" data-keep="keeper"><img src="${escape(v.img)}" alt="">${v.keeper ? `<strong>${escape(v.keeper)}</strong>` : ""}<p>${escape(v.text)}</p>
           ${mayHaggle(v) ? `<p class="mood ${v.mood}">${escape(T(`mood.${v.mood}`))}</p>` : v.issue ? "" : `<p class="mood">${escape(T("noHaggling"))}</p>`}
-          <nav>${[["", T("everything"), wares.length], ...shelves.map(s => [s, s, wares.filter(p => p.shelf === s).length])].map(([k, label, n]) => `<button type="button" class="line${this.shelf === k ? " on" : ""}" data-do="shelf" data-k="${escape(k)}"><span>${escape(label)}</span><small>${n}</small></button>`).join("")}</nav></aside>
+          <nav>${[["", T("everything"), wares.length], ...shelves.map(s => [s, s, wares.filter(p => p.shelf === s).length])].map(([k, label, n]) => `<button type="button" class="line${this.shelf === k ? " on" : ""}" data-do="shelf" data-k="${escape(k)}"><span>${escape(label)}</span><small>${n}</small></button>`).join("")}${shopLines(v)}</nav></aside>
         <section class="wares"><div class="seek"><input type="search" data-f="find" value="${escape(this.find)}" placeholder="${escape(T("search"))}" autocomplete="off"></div><ul class="scrolls" data-keep="wares">${this.#rows(v, wares, actor)}</ul></section>
         <aside class="slip">${this.#bill(v, all, actor)}</aside>
       </div></div>`;
@@ -175,6 +176,7 @@ class Market extends ShopWindow {
 
   async act(what, { k }) {
     const v = this.vendor, all = await products(), actor = this.actor;
+    if ( v && await shopAct(what, v, actor, this) ) return;
     switch ( what ) {
       case "enter": Object.assign(this, { at: k, shelf: "", find: "", open: "" }); break;
       case "leave": this.at = ""; break;
@@ -301,6 +303,7 @@ class Workbench extends ShopWindow {
         ${dc === null ? "" : `${set("vs", [["dc", T("vsDc", { dc })], ["skill", T("vsSkill")]], v.vs)}${v.vs === "skill" ? `<label class="side">${escape(T("theirBonus"))}<input type="number" data-f="skill" value="${v.skill}"></label>` : ""}`}` : ""}
       ${deals.length ? `<ul class="deals">${deals.flatMap(a => haggledBy(a).filter(x => x.v === v.id).map(x => `<li class="${x.ok ? "good" : "bad"}"><span>${escape(a.name)} · ${escape(x.name)}</span><b>${escape(T(x.ok ? "halfPrice" : "noDeal"))}</b><button type="button" data-do="clear" data-k="${escape(x.k)}" data-a="${a.id}" aria-label="${escape(T("clearOne"))}" data-tooltip="${escape(T("clearOne"))}"><i class="fa-solid fa-rotate-left" inert></i></button></li>`)).join("")}</ul><button type="button" data-do="clear">${escape(T("clearAll"))}</button>` : ""}
       <h3>${escape(T("licences"))}</h3>${set("law", ["fee", "black", "none"].map(k => [k, T(`law.${k}`)]), v.law)}
+      ${stockKey(v)}
       <div class="ends"><button type="button" data-do="preview">${escape(T("preview"))}</button><button type="button" data-do="asPack">${escape(T("asPack"))}</button><button type="button" data-do="copy">${escape(T("copy"))}</button><button type="button" data-do="delete">${escape(T("delete"))}</button></div>`;
   }
 
@@ -417,6 +420,7 @@ class Workbench extends ShopWindow {
       case "set": return this.edit(v => { v[d.f] = (d.f === "haggles") ? !!k : k; });
       case "face": return new foundry.applications.apps.FilePicker.implementation({ type: "image", current: h.img, callback: path => this.edit(v => { v.img = path; }) }).render({ force: true });
       case "clear": return clearHaggling(h, k ? { actor: game.actors.get(d.a), key: k } : {});
+      case "navStock": return shopAct(what, h, null, this);
       case "preview": return openMarket({ vendor: h.id });
     }
   }

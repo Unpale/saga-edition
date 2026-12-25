@@ -874,6 +874,7 @@
       "ran": "Ran",
       "noMove": "{name} moved with no move action left this turn.",
       "moved": "Moved",
+      "traded": "Traded for another action",
       "cell": {
         "standard": "Standard",
         "move": "Move",
@@ -2873,6 +2874,7 @@
       "poisonDamage": "Blade poison: damage",
       "poisonDc": "Blade poison: DC to cure",
       "givesBoth": "Standard and move",
+      "givesTrade": "A standard action in place of their move action, on their next turn",
       "takesLinked": "half of it is taken by the linked ally",
       "nearOnlySquad": "others of the same squad",
       "nearOnlyMinion": "one's own minions",
@@ -7230,6 +7232,7 @@
       "force": "Push through: {cost}",
       "mend": "Take a failure back instead",
       "retry": "{name}: roll that check again",
+      "retried": "{source}: rolled again, {second} against {first}, and the better stands.",
       "how": {
         "easy": "Easy",
         "medium": "Medium",
@@ -11246,6 +11249,111 @@
       "name": "Foundry in the System's Look",
       "hint": "The sidebar, the chat, the hotbar, the tools beside the map and every other window wear the look of the sheets. Only on this computer."
     },
+    "Nav": {
+      "title": "Navigation Data",
+      "stockTitle": "Navigation Data on Offer",
+      "stockKey": "Destinations on offer: {n}",
+      "none": "No data aboard for this route",
+      "ownData": "The ship's own data: {age}",
+      "cardData": "{name}: {age}",
+      "cardName": "Datacard: {a} to {b}",
+      "cardText": "Astrogation data for travelling between {a} and {b}. From: {source}.",
+      "source": {
+        "title": "What This Vendor Is",
+        "port": "Spaceport control",
+        "guild": "Navigators' Guild",
+        "bribe": "A bribed official",
+        "own": "Own journey"
+      },
+      "authority": "Files ships' papers",
+      "home": "On which world",
+      "homeScene": "{name} (the scene's world)",
+      "pickWorld": "Choose a world",
+      "destinations": "Destinations",
+      "add": {
+        "one": "Add a World",
+        "visited": "All Visited",
+        "all": "Every Charted World"
+      },
+      "col": {
+        "world": "To",
+        "age": "Age of the data",
+        "price": "Price"
+      },
+      "byRule": "rule",
+      "remove": "Take it off",
+      "removeAll": "Take Them All Off",
+      "againstRule": "By the rules {source} has no data for this region: it is here by your own doing.",
+      "whenAvailable": "By the rules only when available.",
+      "emptyStock": "Nothing is on offer here until you add it.",
+      "noSource": "Say first what this vendor is.",
+      "from": "Data for journeys from {name}",
+      "needsPapers": "captain's licence and operating licence needed",
+      "needsCheck": "Gather Information DC {dc}",
+      "nothing": "No navigation data is on offer here.",
+      "buy": "Buy",
+      "bought": "The datacard is yours.",
+      "buyer": "{name} pays ({have}).",
+      "bribeCheck": "A word with the right official: data for {name}",
+      "bribeNote": "On a success the bribe is {price}.",
+      "bribeShort": "{total} against DC {dc}: nobody will deal.",
+      "warn": {
+        "noHome": "This vendor is on no world of the star chart yet.",
+        "papers": "Spaceport control wants to see: {what}."
+      }
+    },
+    "Papers": {
+      "title": "Ship's Papers",
+      "titleOf": "Ship's Papers: {name}",
+      "captain": "Captain",
+      "kind": {
+        "captain": "Captain's Accredited License",
+        "operating": "Ship's Operating License",
+        "arms": "Arms Load-Out Permit"
+      },
+      "what": {
+        "captain": "Certifies that the captain can fly and run the ship.",
+        "operating": "The ship's make, origin, transponder codes and owner on record.",
+        "arms": "Registers the ship's weapons."
+      },
+      "ofPerson": "Held by {name}.",
+      "ofShip": "Held by {name}.",
+      "state": {
+        "none": "None",
+        "coming": "Arrives in {time}",
+        "refused": "Refused: again in {time}",
+        "held": "Held",
+        "forged": "Forged (Deception {n})"
+      },
+      "noArms": "No weapon aboard needs registering.",
+      "uncovered": "Weapons fitted since that are not on it: {n}.",
+      "experience": "Ten years among starships",
+      "expediter": "Expediter's fee, {fee} more",
+      "file": "File for It",
+      "fileAt": "Filed at a spaceport authority",
+      "forge": "Forge It",
+      "noCaptain": "You play nobody who could be the captain.",
+      "noShip": "No ship: take a station aboard one first.",
+      "check": "Filing for the {paper}",
+      "takes": "Fee {fee}; {time}.",
+      "feeFor": "Fee: {paper}",
+      "shortBy": "{total} against DC {dc}",
+      "granted": "The {paper} is granted. It arrives in {time}.",
+      "refused": "The {paper} is refused. A new application is taken in {time}.",
+      "told": "{name} has filed for the {paper}: {time}.",
+      "forgeCheck": "Forging the {paper}",
+      "forgeNote": "The result is what a close look at the forgery is set against.",
+      "fault": {
+        "out": "Out of order",
+        "illegal": "Illegal systems"
+      },
+      "warn": {
+        "refused": "It was refused: no new application is taken yet.",
+        "needs": "First needed: {what}.",
+        "inspection": "The ship would not pass inspection. {what}",
+        "short": "The fee is {fee}."
+      }
+    },
     "Galaxy": {
       "title": "Star Chart",
       "menu": "Open Cartography",
@@ -11263,6 +11371,23 @@
       "arrivedDay": "Arrived Day {n}",
       "charted": "{n} worlds charted",
       "chartedOne": "1 world charted",
+      "grid": {
+        "first": "Click a crossing of the grid on your picture.",
+        "second": "Now a second crossing, in another column and another row.",
+        "drawn": "The Drawn Galaxy",
+        "lineUp": "Line Up the Grid",
+        "show": "Grid",
+        "lanes": "Hyperlanes",
+        "placeAll": "Place the Known Worlds",
+        "placed": "{n} known worlds placed at their squares.",
+        "placedNone": "Every known world with a square on this chart is placed already.",
+        "letter": "Letter",
+        "number": "Number",
+        "cornerOne": "First: top left corner of",
+        "cornerTwo": "Second: top left corner of",
+        "set": "Line it up",
+        "bad": "Those two crossings do not fit this picture: they need different letters and numbers, in the order they lie on it."
+      },
       "zoom": {
         "in": "Closer",
         "out": "Farther",
@@ -11346,6 +11471,7 @@
       "plot": {
         "title": "Astrogation: {name}",
         "button": "Plot the Jump",
+        "notYourData": "The data aboard gives: {has}.",
         "who": "Astrogator",
         "data": "Astrogation Data",
         "conditions": "At the Console",
@@ -11394,6 +11520,10 @@
       },
       "field": {
         "name": "Name",
+        "known": "Known world",
+        "lanes": "Lies on",
+        "chooseKnown": "Take it from the known worlds",
+        "knownSearch": "A world's name",
         "region": "Region",
         "picture": "Picture",
         "choosePicture": "Choose a picture",
@@ -11466,8 +11596,13 @@
         "suns": "Its Suns"
       },
       "field": {
+        "world": "Which world",
         "picture": "Picture of the world",
         "kind": "Kind of world",
+        "planetSeed": "The world's own seed",
+        "spin": "It turns",
+        "rings": "Rings",
+        "moons": "Moons",
         "size": "Size (% of the map's height)",
         "x": "From the left (%)",
         "y": "From the top (%)",
@@ -11490,7 +11625,21 @@
         "ice": "Ice",
         "ocean": "Ocean",
         "jungle": "Jungle",
-        "gas": "Gas giant"
+        "gas": "Gas giant",
+        "city": "City world",
+        "lava": "Lava"
+      },
+      "spin": {
+        "off": "Not at all",
+        "slow": "Slowly",
+        "faster": "Faster"
+      },
+      "chooseWorld": "Choose a known world",
+      "noWorld": "No known world",
+      "worldSearch": "A world's name",
+      "worldFrom": {
+        "scene": "This scene's world",
+        "chart": "On the star chart"
       },
       "suns": {
         "one": "One",

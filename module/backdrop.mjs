@@ -23,6 +23,7 @@
 import { registerLooks } from "./backdrop-looks.mjs";
 import { addTool } from "./toolbar.mjs";
 import { registerWeather } from "./weather.mjs";
+import { knownWorld, presetOf, worldChoices } from "./worlds.mjs";
 
 const ID = "saga-edition";
 const B = (key, data) => data ? game.i18n.format(`SAGA.Backdrop.${key}`, data) : game.i18n.localize(`SAGA.Backdrop.${key}`);
@@ -81,6 +82,8 @@ export function backdropOf(scene) {
  *   tint    a colour, "#rrggbb"
  *   image   a picture file, chosen with the file picker
  *   choice  one of `choices`: `{ value: "<i18n key>" }`
+ *   seed    a whole number with a button for another; 0 (nothing stored) is filled with a fresh one when the tab is opened
+ *   world   one of the known worlds (worlds.mjs), chosen by search; choosing one sets the other fields of the look from it
  * `group` is the i18n key of the heading it stands under; `when: { key, is }` shows it only while another field has that value.
  */
 
@@ -97,6 +100,7 @@ export function optionsFor(def, raw = {}) {
     else if ( f.type === "bool" ) out[f.key] = (v === undefined || v === null) ? !!f.initial : (v === true || v === "true" || v === 1 || v === "on");
     else if ( f.type === "tint" ) out[f.key] = /^#[0-9a-f]{6}$/i.test(String(v ?? "")) ? String(v).toLowerCase() : (f.initial ?? "#ffffff");
     else if ( f.type === "choice" ) out[f.key] = Object.keys(f.choices ?? {}).includes(String(v)) ? String(v) : String(f.initial ?? Object.keys(f.choices ?? {})[0] ?? "");
+    else if ( f.type === "seed" ) { const n = Math.trunc(Number(v)); out[f.key] = (Number.isFinite(n) && (n > 0)) ? n : 0; }
     else out[f.key] = (typeof v === "string") ? v : (f.initial ?? "");
   }
   return out;
@@ -368,6 +372,12 @@ function fieldHTML(f, value) {
   else if ( f.type === "tint" ) input = `<color-picker name="${name}" value="${escape(value)}"></color-picker>`;
   else if ( f.type === "image" ) input = `<file-picker type="image" name="${name}" value="${escape(value)}"></file-picker>`;
   else if ( f.type === "choice" ) input = `<select name="${name}">${Object.entries(f.choices).map(([k, l]) => `<option value="${escape(k)}" ${String(value) === k ? "selected" : ""}>${escape(game.i18n.localize(l))}</option>`).join("")}</select>`;
+  else if ( f.type === "seed" ) input = `<input type="number" step="1" min="1" name="${name}" value="${Number(value) || (1 + Math.floor(Math.random() * 999999))}"><button type="button" data-backdrop-reroll="${escape(f.key)}">${escape(B("reseed"))}</button>`;
+  else if ( f.type === "world" ) {
+    const known = knownWorld(value);
+    input = `<input type="hidden" name="${name}" value="${escape(known ? value : "")}"><button type="button" data-backdrop-world>${escape(known?.name ?? B("chooseWorld"))}</button>
+      <button type="button" data-backdrop-noworld aria-label="${escape(B("noWorld"))}" data-tooltip="${escape(B("noWorld"))}"${known ? "" : " hidden"}><i class="fa-solid fa-xmark" inert></i></button>`;
+  }
   else input = `<input type="text" name="${name}" value="${escape(value)}">`;
   return `<div class="form-group" data-field="${escape(f.key)}"><label>${label}</label><div class="form-fields">${input}</div></div>`;
 }
@@ -480,9 +490,30 @@ function onRenderSceneConfig(app, element) {
     }
     refresh();
   });
-  section.addEventListener("click", event => {
-    if ( !event.target.closest("[data-backdrop-reseed]") ) return;
-    section.querySelector(`[name="${NAME}.seed"]`).value = Math.floor(Math.random() * 100000);
+  const field = key => section.querySelector(`[name="${NAME}.options.${key}"]`);
+  const put = (key, value) => { const el = field(key); if ( !el ) return; if ( el.type === "checkbox" ) el.checked = !!value; else el.value = value; };
+  const showWorld = slug => {
+    const known = knownWorld(slug), pick = section.querySelector("[data-backdrop-world]"), none = section.querySelector("[data-backdrop-noworld]");
+    if ( pick ) pick.textContent = known?.name ?? B("chooseWorld");
+    if ( none ) none.hidden = !known;
+  };
+  section.addEventListener("click", async event => {
+    const reroll = event.target.closest("[data-backdrop-reroll]");
+    if ( event.target.closest("[data-backdrop-reseed]") ) section.querySelector(`[name="${NAME}.seed"]`).value = Math.floor(Math.random() * 100000);
+    else if ( reroll ) put(reroll.dataset.backdropReroll, 1 + Math.floor(Math.random() * 999999));
+    else if ( event.target.closest("[data-backdrop-noworld]") ) { put("world", ""); showWorld(""); }
+    else if ( event.target.closest("[data-backdrop-world]") ) {
+      // The known worlds, the one this scene is on and those on the star chart first; choosing one sets the look's other fields.
+      const [{ pickFrom }, galaxy] = await Promise.all([import("./picker.mjs"), import("./galaxy.mjs").catch(() => null)]);
+      const chart = galaxy?.stateNow?.() ?? { worlds: [] }, here = galaxy?.worldOf?.(chart, scene.flags?.[ID]?.world) ?? null;
+      const list = worldChoices({ sceneWorld: here, chart: chart.worlds }).map(w => ({ id: w.slug, name: w.name, img: "icons/svg/sun.svg",
+        words: [w.first ? B(`worldFrom.${w.first}`) : "", w.region ? game.i18n.localize(`SAGA.Galaxy.region.${w.region}`) : ""].filter(Boolean).join(" · ") }));
+      const got = await pickFrom(list, { title: B("field.world"), placeholder: B("worldSearch") });
+      if ( !got ) return;
+      for ( const [key, value] of Object.entries(presetOf(knownWorld(got.id))) ) put(key, value);
+      showWorld(got.id);
+    }
+    else return;
     refresh();
   });
   refresh();

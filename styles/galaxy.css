@@ -199,3 +199,35 @@
 .saga-galaxy-card .hazard .done { font-size: 11px; color: var(--saga-ok, #5fb3a1); }
 .saga-galaxy-card .hazard .done::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 6px; background: currentColor; transform: rotate(45deg) translateY(-1px); }
 .saga-scene-world { display: contents; }
+
+/* ---------- Navigation data and ships' papers (module/navdata.mjs, module/ship-licences.mjs): ordinary parts ---------- */
+.saga-nav .window-content, .saga-papers .window-content { padding: 14px 16px 16px; overflow-y: auto; }
+.saga-nav .nav-head { margin: 0 0 10px; padding: 9px 12px; border: 1px solid var(--saga-line); border-left: 2px solid var(--saga-cyan); background: var(--saga-well); }
+.saga-nav .nav-head .name { font-family: var(--saga-display); font-size: 15px; letter-spacing: 0.05em; }
+.saga-nav .nav-head .sub { margin-top: 5px; font-size: 11px; color: var(--saga-dim); }
+.saga-nav .nav-list { margin: 0; padding: 0; list-style: none; }
+.saga-nav .nav-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto 84px auto; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--saga-line); font-size: 13px; }
+.saga-nav .nav-list .n small, .saga-nav .nav-table td small { display: block; font-size: 11px; color: var(--saga-dim); }
+.saga-nav .nav-list b { text-align: right; font-family: var(--saga-display); font-weight: 400; font-size: 13px; color: var(--saga-cyan); }
+.saga-nav .tag, .saga-papers .tag { padding: 1px 6px; border: 1px solid var(--saga-edge); font-size: 11px; color: var(--saga-dim); white-space: nowrap; }
+.saga-papers .tag.warn, .saga-nav small.warn, .saga-papers .hint.warn { color: var(--saga-alert); border-color: var(--saga-alert); }
+.saga-nav .shiprow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 2px; font-size: 12px; color: var(--saga-dim); }
+.saga-nav .nav-table { width: 100%; margin: 6px 0 8px; border-collapse: collapse; font-size: 13px; }
+.saga-nav .nav-table th { padding: 3px 6px 3px 0; border-bottom: 1px solid var(--saga-line); font-size: 11px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; color: var(--saga-dim); }
+.saga-nav .nav-table td { padding: 4px 6px 4px 0; border-bottom: 1px solid var(--saga-line); vertical-align: middle; background: none; }
+.saga-nav .nav-table select { width: 100%; }
+.saga-nav .nav-table input[type="number"] { width: 78px; text-align: right; }
+.application.saga.saga-nav .window-content .nav-table td button { width: 26px; min-height: 26px; padding: 0; }
+.saga-papers .paper { margin: 0 0 10px; padding: 9px 12px 8px; border: 1px solid var(--saga-line); border-left: 2px solid var(--saga-edge); background: var(--saga-well); }
+.saga-papers .paper:is(.held, .forged) { border-left-color: var(--saga-ok); }
+.saga-papers .paper .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.saga-papers .paper .hint { margin: 4px 0 6px; }
+.saga-papers .paper .saga-known, .saga-papers .paper .chips { margin: 6px 0 0; }
+.saga-navcard { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 0 0 6px; padding: 6px 10px; border-left: 2px solid var(--saga-cyan, #6ad3e6); background: var(--saga-well, #10161f); font-size: 12px; color: var(--saga-text, #e9e4d4); }
+.saga-navcard b { margin-left: auto; font-weight: 600; color: var(--saga-cyan, #6ad3e6); }
+.saga-papers-line { margin: 0 0 8px; }
+.saga-papers-line .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.saga.sheet .saga-papers-line button.tag { cursor: pointer; }
+.saga-galaxy-record .form-fields .chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.application.saga:is(.saga-nav, .saga-papers) .window-content button.saga-chip.on { border-color: var(--saga-amber); background: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); color: #ffe2b0; box-shadow: inset 3px 0 0 var(--saga-amber); }
+.saga-nav .nav-table th:nth-child(2) { width: 220px; }

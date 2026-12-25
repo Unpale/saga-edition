@@ -3,10 +3,10 @@ import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 const root = process.argv[2];
 const at = file => pathToFileURL(`${root}/module/${file}`);
-const { seedOf, rng, rgbOf, lightFrom, textureSize, driftAt, WORLD_KINDS, gainOf, withGain } = await import(at("backdrop-parts.mjs"));
+const { seedOf, rng, rgbOf, lightFrom, textureSize, driftAt, WORLD_KINDS, gainOf, withGain, planetPlan, turnSeconds, turnAngle, turnMatrix } = await import(at("backdrop-parts.mjs"));
 globalThis.Hooks ??= { on() {} };
 const { registerBackdrop, backdrops, cleanBackdrop, backdropOf, optionsFor, fieldShown, makeBackdrop, GROUPS, brightnessOf, brightnessFor, changedKind, lightsOn, handlesOf, movedValue, moveHandle, shownAt, hasHandles } = await import(at("backdrop.mjs"));
-const { registerLooks, worldFields, worldOf, worldHandles } = await import(at("backdrop-looks.mjs"));
+const { registerLooks, worldFields, worldOf, worldHandles, worldParams } = await import(at("backdrop-looks.mjs"));
 let pass = 0, fail = 0;
 const eq = (n, a, b) => { if ( JSON.stringify(a) === JSON.stringify(b) ) pass++; else { fail++; console.log("FAIL", n, JSON.stringify(a), "want", JSON.stringify(b)); } };
 const near = (n, a, b, by = 1e-6) => eq(n, a.map((v, i) => Math.abs(v - b[i]) < by), a.map(() => true));
@@ -71,7 +71,7 @@ const w = worldOf(o, 4000, 3000);
 eq("the world's place and size", w.world, { x: 2000, y: 1500, radius: 750 });
 eq("one sun unless two are asked for", [w.suns.length, worldOf({ ...o, suns: "2" }, 4000, 3000).suns.length], [1, 2]);
 near("its light from the left", w.suns[0].dir, [-1, 0, 0]);
-eq("kinds of world made by code", WORLD_KINDS, ["rocky", "desert", "ice", "ocean", "jungle", "gas"]);
+eq("kinds of world made by code", WORLD_KINDS, ["rocky", "desert", "ice", "ocean", "jungle", "gas", "city", "lava"]);
 eq("the second sun's settings only with two suns", worldFields().filter(f => f.when?.key === "suns").map(f => f.key), ["sun2x", "sun2y", "sun2z", "sun2Tint"]);
 eq("the kind only without a picture", fieldShown(worldFields().find(f => f.key === "kind"), { picture: "a.webp" }), false);
 
@@ -123,5 +123,51 @@ eq("light on: none to a look, unlit", [lightsOn("", "comet", false), lightsOn(""
 const { weatherEntries } = await import(at("weather.mjs"));
 const wx = weatherEntries({ effectClass: 1, SandShader: 2, AshShader: 3, blendMode: 4 });
 eq("sandstorm and falling ash", Object.values(wx).map(e => [e.id, typeof worded(e.label), e.effects.length, e.effects[0].shaderClass]), [["sagaSandstorm", "string", 1, 2], ["sagaAsh", "string", 1, 3]]);
+
+// A coded world from its own seed: the same seed and recipe, the same world; another seed, another.
+const planA = planetPlan({ kind: "ocean", sea: 0.6 }, 4711), planB = planetPlan({ kind: "ocean", sea: 0.6 }, 4711), planC = planetPlan({ kind: "ocean", sea: 0.6 }, 4712);
+eq("same seed and recipe, same world", planA, planB);
+eq("another seed, another world", [JSON.stringify(planA) !== JSON.stringify(planC), planA.kind === planC.kind], [true, true]);
+eq("another recipe, another world", JSON.stringify(planetPlan({ kind: "desert" }, 4711)) !== JSON.stringify(planA), true);
+eq("the recipe's kind by name, the plan's by number", [planetPlan({ kind: "lava" }, 1).kind, planetPlan({ kind: "lava" }, 1).name, planetPlan({ kind: "nonsense" }, 1).name], [7, "lava", "rocky"]);
+eq("a recipe's colours are the plan's, a little varied", planetPlan({ kind: "desert", a: [0.5, 0.5, 0.5] }, 3).a.every(v => Math.abs(v - 0.5) < 0.06), true);
+// Turning: by the shared clock, slower for a long day, not at all when off.
+eq("one turn in seconds", [turnSeconds("off", 24), turnSeconds("slow", 24), turnSeconds("faster", 24), turnSeconds("slow", 12), turnSeconds("slow", 500), turnSeconds("slow", 1)], [0, 1500, 360, 750, 4500, 525]);
+near("the angle at a moment", [turnAngle(0, 1500), turnAngle(375000, 1500), turnAngle(1500000, 1500), turnAngle(99999, 0, 1.25)], [0, Math.PI / 2, 0, 1.25]);
+const M = turnMatrix(0.3, -0.2, 1.1), col = i => M.slice(i * 3, i * 3 + 3), dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+near("a turn keeps lengths and angles", [dot3(col(0), col(0)), dot3(col(1), col(1)), dot3(col(2), col(2)), dot3(col(0), col(1)), dot3(col(0), col(2)), dot3(col(1), col(2))], [1, 1, 1, 0, 0, 0]);
+near("no tilt, no turn: the surface as it is seen", turnMatrix(0, 0, 0), [1, 0, 0, 0, 1, 0, 0, 0, 1]);
+eq("turning moves the surface", JSON.stringify(turnMatrix(0.3, 0, 0)) !== JSON.stringify(turnMatrix(0.3, 0, 0.5)), true);
+
+// The known worlds: every one has its facts, and they fit the star chart.
+const { WORLDS } = await import(at("worlds-data.mjs"));
+const { knownWorlds, knownWorld, slugOf, recipeOf, presetOf, chartFacts, worldChoices, archetypeFor, ARCHETYPES } = await import(at("worlds.mjs"));
+globalThis.foundry ??= { utils: {} };
+const { GALAXY, cleanWorld } = await import(at("galaxy.mjs"));
+eq("about a hundred worlds", WORLDS.length > 100, true);
+eq("every world has its fields", WORLDS.filter(w => !(w.name && w.slug && Number.isInteger(w.seed) && (w.seed > 0) && Array.isArray(w.climateWords) && Number.isInteger(w.moons) && (w.moons >= 0) && [1, 2, 3].includes(w.suns)
+  && ((w.day === null) || (w.day > 0)) && ((w.year === null) || (w.year > 0)))).map(w => w.name), []);
+eq("slugs are unique and plain", [new Set(WORLDS.map(w => w.slug)).size, WORLDS.filter(w => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(w.slug) || (slugOf(w.name) !== w.slug)).map(w => w.name)], [WORLDS.length, []]);
+eq("regions, gravity, air and climate are the star chart's own", WORLDS.filter(w => !((w.region === "") || (w.region in GALAXY.regions)) || !GALAXY.gravity.includes(w.gravity) || !GALAXY.atmosphere.includes(w.atmosphere) || !GALAXY.climate.includes(w.climate)).map(w => w.name), []);
+eq("nothing but facts and looks", [...new Set(WORLDS.flatMap(w => Object.keys(w)))].sort(), ["atmosphere", "climate", "climateWords", "day", "gravity", "look", "moons", "name", "region", "seed", "slug", "suns", "year"]);
+eq("looks name archetypes that exist", WORLDS.filter(w => w.look && !(w.look.like in ARCHETYPES)).map(w => w.name), []);
+eq("every recipe is a kind the planets know", WORLDS.filter(w => !WORLD_KINDS.includes(recipeOf(w).kind) || (recipeOf(w).parent && !WORLD_KINDS.includes(recipeOf(w).parent.kind))).map(w => w.name), []);
+eq("the archetype from the climate words", [archetypeFor(["arid"]), archetypeFor(["temperate", "urban"]), archetypeFor(["volcanic"]), archetypeFor(["temperate", "swamps"]), archetypeFor(["frozen"]), archetypeFor([]), archetypeFor(["toxic", "barren"])], ["desert", "city", "lava", "swamp", "ice", "temperate", "toxic"]);
+const tat = knownWorld("tatooine"), cor = knownWorld("coruscant"), end = knownWorld("the-forest-moon-of-endor");
+eq("a desert world under twin suns", [recipeOf(tat).kind, tat.suns, presetOf(tat).suns, presetOf(tat).moons, tat.climate, tat.region], ["desert", 2, "2", 3, "arid", "outerRim"]);
+eq("a city world lit at night", [recipeOf(cor).kind, recipeOf(cor).lights > 1, presetOf(cor).kind], ["city", true, "city"]);
+eq("a forest moon before its giant", [recipeOf(end).kind, recipeOf(end).parent.kind], ["jungle", "gas"]);
+eq("a known world keeps its own seed", [presetOf(tat).planetSeed, presetOf(tat).world, presetOf(tat).picture], [tat.seed, "tatooine", ""]);
+eq("a preset speaks the look's own fields", Object.keys(presetOf(tat)).filter(k => !worldFields().some(f => f.key === k)), []);
+eq("what the star chart is given", chartFacts(tat), { name: "Tatooine", region: "outerRim", gravity: "normal", atmosphere: "breathable", climate: "arid", known: "tatooine" });
+eq("the chart keeps which known world it is", [cleanWorld({ id: "a", ...chartFacts(tat) }).known, cleanWorld({ id: "b", name: "Mine" }).known], ["tatooine", ""]);
+const offered = worldChoices({ sceneWorld: { known: "naboo" }, chart: [{ known: "kamino" }, { known: "" }, { known: "naboo" }] });
+eq("this scene's world first, then the chart's, then the rest", [offered.slice(0, 3).map(w => [w.slug, w.first]), offered.length], [[["naboo", "scene"], ["kamino", "chart"], [knownWorlds().find(w => !["naboo", "kamino"].includes(w.slug)).slug, ""]], WORLDS.length]);
+// What the planet is handed: the known world's recipe while the kind is still its own.
+const fieldsOf = { fields: worldFields() }, picked = optionsFor(fieldsOf, presetOf(tat)), handed2 = worldParams(picked, { x: 0, y: 0, radius: 100 }, []);
+eq("the recipe, the seed and the day go to the planet", [handed2.kind, handed2.seed, handed2.dayHours, !!handed2.recipe.a, handed2.spin], ["desert", tat.seed, tat.day, true, "slow"]);
+eq("another kind chosen by hand drops the recipe", Object.keys(worldParams({ ...picked, kind: "ice" }, { x: 0, y: 0, radius: 100 }, []).recipe), []);
+eq("a picture chosen by hand drops it too", Object.keys(worldParams({ ...picked, picture: "a.webp" }, { x: 0, y: 0, radius: 100 }, []).recipe), []);
+eq("a seed field: a whole number, 0 when nothing is stored", [optionsFor(fieldsOf, { planetSeed: "42.9" }).planetSeed, optionsFor(fieldsOf, {}).planetSeed, optionsFor(fieldsOf, { planetSeed: -3 }).planetSeed], [42, 0, 0]);
 console.log(`${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

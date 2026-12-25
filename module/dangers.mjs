@@ -14,6 +14,7 @@
 
 import { sfx } from "./sounds.mjs";
 import { SAGA } from "./config.mjs";
+import { tokenIn } from "./standing.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { K, consolesOf, consoleOf, changeConsole, deleteConsole, dcOf, stationOf, soundAlarm, silenceAlarm, pickPoint, switchLights, besideConsole, sitter, toGM, toAll } from "./consoles.mjs";
 import { camerasOf, eyeOf, seesOf } from "./cameras.mjs";
@@ -310,7 +311,7 @@ export async function placeZone() {
 /** A Search made: what is hidden close by and was found by it. A quick look round reaches farther, at the use's own penalty. */
 const looked = new Map();
 async function searched(message, r) {
-  const actor = await fromUuid(r.actor), token = actor?.token ?? game.scenes.active?.tokens.find(t => t.actorId === actor?.id) ?? null, scene = token?.parent;
+  const actor = await fromUuid(r.actor), token = tokenIn(actor), scene = token?.parent;
   if ( !scene || !(r.total > (looked.get(message.id) ?? -Infinity)) ) return;
   looked.set(message.id, r.total); if ( looked.size > 30 ) looked.delete(looked.keys().next().value);
   const g = scene.grid.size, space = spaceOf(token), from = middle(token), found = [];

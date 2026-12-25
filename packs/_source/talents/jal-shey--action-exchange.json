@@ -29,7 +29,7 @@
         "asks": true,
         "grantTo": "ally",
         "within": 6,
-        "givesAction": "standardNext"
+        "givesAction": "tradeMoveNext"
       }
     ],
     "grantedSkills": [],

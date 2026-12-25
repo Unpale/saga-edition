@@ -286,9 +286,16 @@ export async function giveExtra(entry, slot) {
 }
 
 /** An action given to someone on their next turn: kept on their place in the order until that turn begins. */
-export async function owe(entry, slot) {
+export async function owe(entry, slot, n = 1, why = "") {
   const had = entry.getFlag(ID, "owedActions") ?? {};
-  return entry.setFlag(ID, "owedActions", { ...had, [slot]: (had[slot] ?? 0) + 1 });
+  // (Fewer than none: an action of that turn is what the one given costs, traded away for it.)
+  return entry.setFlag(ID, "owedActions", { ...had, [slot]: (had[slot] ?? 0) + n, ...((n < 0) && why ? { why } : {}) });
+}
+
+/** An action of this turn is given up for another: gone from what is left, and marked with what took it. */
+export async function takeSlot(entry, slot, why = "") {
+  const pool = poolOf(entry);
+  return entry.setFlag(ID, "actions", { ...pool, [slot]: Math.max(0, (pool[slot] ?? 0) - 1), lost: { ...pool.lost, [slot]: why || game.i18n.localize("SAGA.Turn.traded") } });
 }
 
 /** A turn begins: its actions are all there again. */
@@ -297,7 +304,7 @@ export async function beginTurnActions(combat) {
   if ( entry ) await entry.update({ [`flags.${ID}.actions`]: new foundry.data.operators.ForcedReplacement(freshActions({ surprise: !!combat.getFlag(ID, "surprise"), quick: !!entry.actor?.system.rules?.has("surprisingQuick") })) });
   // Actions given to it for this turn by someone else (Trust): added now, and the promise kept no longer.
   const owed = entry?.getFlag(ID, "owedActions");
-  if ( owed ) { for ( const [slot, n] of Object.entries(owed) ) for ( let i = 0; i < n; i++ ) await giveExtra(entry, slot); await entry.unsetFlag(ID, "owedActions"); }
+  if ( owed ) { for ( const [slot, n] of Object.entries(owed) ) { if ( slot === "why" ) continue; for ( let i = 0; i < n; i++ ) await giveExtra(entry, slot); for ( let i = 0; i > n; i-- ) await takeSlot(entry, slot, owed.why ?? ""); } await entry.unsetFlag(ID, "owedActions"); }
   // A vehicle's crew start its turn afresh as well.
   if ( entry?.getFlag(ID, "crew") ) await entry.unsetFlag(ID, "crew");
   if ( entry?.getFlag(ID, "led") ) await entry.unsetFlag(ID, "led");

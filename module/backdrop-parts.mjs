@@ -459,15 +459,18 @@ export function sun(stage, { radius = 40, tint = [1, 0.95, 0.85], power = 1, rea
 /* ---------- A world ---------- */
 
 /**
- * A world made by code, drawn once into a picture of its disc. One shader for each kind, so that none is larger than it must be:
- * 0 rock, 1 desert, 2 ice, 3 sea and land, 4 jungle, 5 a giant of gas.
+ * A world made by code, drawn once as a map of its whole sphere (longitude across, latitude down), so that it can turn.
+ * The seed's noise is taken in three dimensions at each point of the sphere: no seam, nothing gathering at the poles.
+ * One shader for each kind, so that none is larger than it must be:
+ * 0 rock, 1 desert, 2 ice, 3 sea and land, 4 jungle, 5 a giant of gas, 6 a world covered by one city, 7 a world of lava.
+ * `heights` makes the second map instead: how high the ground stands, for the shading of its relief under a moving sun.
  */
-const worldBake = kind => `#define KIND ${kind}
+const worldBake = (kind, heights = 0) => `#define KIND ${kind}
+#define HEIGHTS ${heights}
 ${NOISE}
 varying vec2 vUv;
-uniform vec4 uRect; uniform vec3 uSeed, uA, uB, uC, uD, uL; uniform float uTilt, uSea, uBands, uCaps, uRelief, uOct, uFine;
-uniform vec4 uStorm; uniform vec3 uBreak;
-vec3 turn(vec3 n){ n.xy = rot(uTilt) * n.xy; n.yz = rot(0.35) * n.yz; return n; }
+uniform vec3 uSeed, uA, uB, uC, uD; uniform float uSea, uBands, uCaps, uOct, uFine;
+uniform vec4 uStorm, uBreak;
 /* as fine as the size of the world on the map asks for */
 float land(vec3 p){ float s = 0.0, a = 0.5; for ( int i = 0; i < 12; i++ ) { if ( float(i) >= uOct ) break; s += a * vnoise3(p); p = p.yzx * 2.02 + vec3(13.1, 7.7, 21.3); a *= 0.5; } return s; }
 #if KIND == 0
@@ -491,28 +494,46 @@ float height(vec3 q){ return land(q * 2.0 + uSeed) + 0.22 * ridged3d(q * 5.0 + u
 float height(vec3 q){ return land(q * 1.8 + uSeed) - 0.25 * pow(ridged3d(q * 3.0 + uSeed), 3.0); }
 #elif KIND < 5
 float height(vec3 q){ return land(q * 1.7 + uSeed); }
+#elif KIND == 6
+float height(vec3 q){ return 0.5 + 0.25 * vnoise3(q * 60.0 * uFine + uSeed) * smoothstep(0.3, 0.6, land(q * 3.0 + uSeed)); }
+#elif KIND == 7
+float height(vec3 q){ return land(q * 2.2 + uSeed) - 0.3 * pow(ridged3d(q * 4.0 + uSeed), 4.0); }
+#else
+float height(vec3 q){ return 0.5; }
 #endif
 void main(){
-  vec2 p = (uRect.xy + vUv * uRect.zw) * 2.0 - 1.0;
-  float r = length(p); if ( r > 0.999 ) p *= 0.999 / r;
-  vec3 n = vec3(p, sqrt(max(0.0, 1.0 - dot(p, p)))), q = turn(n);
-  vec3 col; float lights = 0.0, alpha = 1.0, lat = q.y;
-#if KIND < 5
-  float h = height(q), relief = 0.0;
-  if ( uRelief > 0.0 ) {
-    vec3 t = normalize(uL - n * dot(uL, n) + vec3(1e-4));
-    relief = (height(turn(normalize(n + t * 0.012 / uFine))) - h) * uRelief * uFine;
-  }
-#endif
+  float lon = (vUv.x - 0.5) * 6.2831853, lat = (vUv.y - 0.5) * 3.14159265;
+  vec3 q = vec3(cos(lat) * sin(lon), sin(lat), cos(lat) * cos(lon));
+  vec3 col = vec3(0.0); float lights = 0.0, alpha = 1.0;
+  float h = height(q);
+#if HEIGHTS == 1
+  #if KIND == 3 || KIND == 4
+  h = max(h, uSea);                                   /* the sea lies flat */
+  #endif
+  gl_FragColor = vec4(vec3(clamp(h, 0.0, 1.0)), 1.0);
+#else
 #if KIND == 0
   col = mix(uA, uB, smoothstep(0.3, 0.72, h));
   col = mix(col, uC, 0.55 * smoothstep(0.52, 0.4, fbm3d(q * 1.1 + uSeed + 5.0)));
   col *= 0.9 + 0.2 * vnoise3(q * 40.0 * uFine);
+  if ( uBreak.w > 0.0 ) {
+    /* a body broken open: one side torn away along a ragged line, deep cracks running in from the wound */
+    float w = land(q * 2.3 + uSeed + 3.0) - 0.5;
+    float here = dot(q, uBreak.xyz) + 0.9 * w + 0.12 * (vnoise3(q * 9.0 + uSeed) - 0.5);
+    float edge = 0.62 - 0.6 * uBreak.w;
+    alpha = smoothstep(edge + 0.012, edge - 0.012, here);
+    float near = smoothstep(edge - 0.5, edge, here);
+    float vein = 1.0 - abs(vnoise3(q * 4.5 + 2.0 * w + uSeed) * 2.0 - 1.0);
+    float crack = smoothstep(1.0 - 0.16 * near * near, 1.0 - 0.04 * near * near, vein) * near;
+    alpha *= 1.0 - smoothstep(0.6, 1.0, crack) * step(0.3, near);
+    col *= 1.0 - 0.85 * crack;
+    col *= 1.0 - 0.5 * smoothstep(edge - 0.10, edge, here);
+  }
 #elif KIND == 1
   col = mix(uA, uB, smoothstep(0.35, 0.8, h));
   col = mix(col, uC, 0.7 * smoothstep(0.55, 0.75, fbm3d(q * 1.4 + uSeed + 9.0)));
-  col = mix(col, uD, 0.5 * smoothstep(0.6, 0.9, ridged3d(q * 9.0 + uSeed)));
-  col = mix(col, vec3(0.92, 0.9, 0.86), uCaps * smoothstep(0.86, 0.95, abs(lat) + 0.08 * (h - 0.5)));
+  col = mix(col, uD, 0.26 * smoothstep(0.6, 0.9, ridged3d(q * 9.0 + uSeed)));
+  col = mix(col, vec3(0.92, 0.9, 0.86), uCaps * smoothstep(0.86, 0.95, abs(q.y) + 0.08 * (h - 0.5)));
 #elif KIND == 2
   col = mix(uA, uB, smoothstep(0.3, 0.75, h));
   float crack = pow(ridged3d(q * 3.0 + uSeed), 5.0) + 0.6 * pow(ridged3d(q * 8.0 + uSeed + 3.0), 6.0);
@@ -520,29 +541,27 @@ void main(){
   col = mix(col, uD, 0.35 * smoothstep(0.5, 0.7, fbm3d(q * 1.2 + uSeed + 4.0)));
 #elif KIND < 5
   float shore = 0.004 / uFine, ground_ = smoothstep(uSea - shore, uSea + shore, h), deep = smoothstep(uSea - 0.22, uSea, h);
-  vec3 sea = mix(uA * 0.45, uA, deep) + uA * 0.5 * smoothstep(uSea - 0.03, uSea, h);
-  float dry = fbm3d(q * 2.6 + uSeed + 13.0) + (KIND == 3 ? 0.25 * (1.0 - abs(lat)) - 0.1 : -0.12);
+  vec3 sea = mix(uA * 0.45, uA, deep) + uA * (KIND == 3 ? 0.5 : 0.15) * smoothstep(uSea - 0.03, uSea, h);
+  float dry = fbm3d(q * 2.6 + uSeed + 13.0) + (KIND == 3 ? 0.25 * (1.0 - abs(q.y)) - 0.1 : -0.12);
   vec3 ground = mix(uB, uC, smoothstep(0.42, 0.66, dry));
   ground = mix(ground, uD, smoothstep(uSea + 0.16, uSea + 0.3, h));
   ground *= 0.82 + 0.36 * vnoise3(q * 30.0 * uFine);
   col = mix(sea, ground, ground_);
-  float ice = smoothstep(0.80, 0.86, abs(lat) + 0.12 * (fbm3d(q * 4.0 + uSeed) - 0.5)) * uCaps;
+  float ice = smoothstep(0.80, 0.86, abs(q.y) + 0.12 * (fbm3d(q * 4.0 + uSeed) - 0.5)) * uCaps;
   col = mix(col, vec3(0.93, 0.95, 0.97), ice);
   /* towns: clusters of small lights near the coasts and in the lowlands */
   float region = smoothstep(0.52, 0.66, fbm3d(q * 3.1 + uSeed + 31.0));
   float town = smoothstep(0.62, 0.8, vnoise3(q * 60.0 * uFine + uSeed)) * smoothstep(0.45, 0.9, vnoise3(q * 210.0 * uFine));
   lights = region * (town + 0.16 * vnoise3(q * 24.0 * uFine + uSeed)) * ground_ * (1.0 - ice) * (1.0 - smoothstep(uSea + 0.10, uSea + 0.2, h));
-  relief *= ground_;
-#else
-  /* a giant of gas: bands, eddies, one great storm; the storm is given by where it shows on the disc */
-  vec2 sp = uStorm.xy; vec3 sq = turn(vec3(sp, sqrt(max(0.0, 1.0 - dot(sp, sp)))));
-  vec3 s = q; float lon0 = atan(sq.x, sq.z);
-  vec2 away = vec2(atan(s.x, s.z) - lon0, s.y - sq.y);
+#elif KIND == 5
+  /* a giant of gas: bands, eddies, one great storm */
+  vec3 s = q; float lon0 = uStorm.x;
+  vec2 away = vec2(mod(lon - lon0 + 3.14159265, 6.2831853) - 3.14159265, s.y - uStorm.y);
   float e = length(away / vec2(uStorm.z * 1.7, uStorm.z));
   float inStorm = exp(-e * e * 1.2) * uStorm.w;
   away = rot(inStorm * 4.5) * away;
-  s.y = clamp(sq.y + away.y, -1.0, 1.0); float lon = lon0 + away.x, across = sqrt(max(0.0, 1.0 - s.y * s.y));
-  s.x = sin(lon) * across; s.z = cos(lon) * across;       /* by place, not by longitude: nothing gathers at the poles */
+  s.y = clamp(uStorm.y + away.y, -1.0, 1.0); float lonS = lon0 + away.x, across = sqrt(max(0.0, 1.0 - s.y * s.y));
+  s.x = sin(lonS) * across; s.z = cos(lonS) * across;       /* by place, not by longitude: nothing gathers at the poles */
   float wave = fbm3d(vec3(s.x * 1.4, s.y * 5.0, s.z * 1.4) + uSeed);
   float y = s.y + 0.04 * (wave - 0.5) + 0.010 * sin(s.x * 9.0 + s.y * 40.0);
   float band = fbm3d(vec3(0.0, y * uBands, 0.0) + uSeed * 3.0);
@@ -551,29 +570,30 @@ void main(){
   float curl = land(vec3(s.x * 22.0 + 9.0 * eddy, y * 70.0 + 3.0 * wave, s.z * 22.0) + uSeed);
   float v = clamp((band - 0.5) * 3.2 + 0.5 + 0.30 * (fine - 0.5) + 0.34 * (eddy - 0.5) + 0.2 * (curl - 0.5), 0.0, 1.0);
   col = v < 0.33 ? mix(uA, uB, v / 0.33) : v < 0.66 ? mix(uB, uC, (v - 0.33) / 0.33) : mix(uC, uD, (v - 0.66) / 0.34);
-  col = mix(col, mix(uA, vec3(0.75, 0.38, 0.25), 0.55), inStorm * (0.55 + 0.45 * eddy));
+  col = mix(col, mix(uA, uD, 0.35) * vec3(1.15, 0.8, 0.7), inStorm * (0.55 + 0.45 * eddy));
   col *= 1.0 - 0.25 * uStorm.w * smoothstep(0.5, 1.0, e) * (1.0 - smoothstep(1.0, 1.5, e));
   col = mix(col, col * vec3(0.72, 0.78, 0.9), smoothstep(0.7, 1.0, abs(s.y)));
+#elif KIND == 6
+  /* one city from pole to pole: grey districts cut by darker canyons, every one of them lit at night */
+  float district = land(q * 3.0 + uSeed), block = vnoise3(q * 70.0 * uFine + uSeed), fine = vnoise3(q * 240.0 * uFine);
+  float canyon = pow(ridged3d(q * 7.0 + uSeed), 5.0);
+  col = mix(uA, uB, smoothstep(0.3, 0.7, district)) * (0.82 + 0.36 * block);
+  col = mix(col, uC, 0.6 * canyon);
+  col = mix(col, uD, 0.25 * smoothstep(0.6, 0.8, land(q * 1.3 + uSeed + 9.0)));
+  float web = smoothstep(0.25, 0.75, district) * (0.30 + 0.70 * smoothstep(0.35, 0.8, block)) * (0.55 + 0.45 * fine);
+  float artery = pow(ridged3d(q * 12.0 * sqrt(uFine) + uSeed + 4.0), 7.0);
+  lights = clamp(web * 0.85 + artery * 0.9 + canyon * 0.5, 0.0, 1.0);
+#else
+  /* a crust of dark rock over fire: glowing cracks, and seas of lava in the low ground */
+  float cracks = pow(ridged3d(q * 4.0 + uSeed), 7.0) + 0.5 * pow(ridged3d(q * 11.0 + uSeed + 2.0), 8.0);
+  float seas = smoothstep(0.64, 0.74, land(q * 1.6 + uSeed + 7.0));
+  lights = clamp(cracks * 1.3 + seas * (0.55 + 0.45 * vnoise3(q * 9.0 + uSeed)), 0.0, 1.0);
+  col = mix(uA, uB, smoothstep(0.3, 0.75, h)) * (0.85 + 0.3 * vnoise3(q * 40.0 * uFine));
+  col = mix(col, uC, 0.3 * lights);
+  col = mix(col, uD, 0.3 * smoothstep(0.6, 0.85, land(q * 5.0 + uSeed + 11.0)));
 #endif
-#if KIND < 5
-  col *= 1.0 + clamp(relief * 14.0, -0.45, 0.6);
+  gl_FragColor = vec4(col * alpha, (KIND == 3 || KIND == 4 || KIND >= 6) ? lights : alpha);
 #endif
-#if KIND == 0
-  if ( uBreak.z > 0.0 ) {
-    /* a body broken open: one side torn away along a ragged line, deep cracks running in from the wound */
-    vec2 w = vec2(fbm3(p * 2.3 + uSeed.xy), fbm3(p * 2.3 + uSeed.yz + 5.0));
-    float here = dot(p, uBreak.xy) + 0.45 * w.x + 0.12 * fbm3(p * 9.0 + uSeed.xy);
-    float edge = 0.62 - 0.6 * uBreak.z;
-    alpha = smoothstep(edge + 0.012, edge - 0.012, here);
-    float near = smoothstep(edge - 0.5, edge, here);
-    float vein = 1.0 - abs(gnoise(p * 2.4 + 1.2 * w + uSeed.xy));
-    float crack = smoothstep(1.0 - 0.16 * near * near, 1.0 - 0.04 * near * near, vein) * near;
-    alpha *= 1.0 - smoothstep(0.6, 1.0, crack) * step(0.3, near);
-    col *= 1.0 - 0.85 * crack;
-    col *= 1.0 - 0.5 * smoothstep(edge - 0.10, edge, here);
-  }
-#endif
-  gl_FragColor = vec4(col * alpha, (KIND == 3 || KIND == 4) ? lights : alpha);
 }`;
 
 const CLOUD_SKIN = `${NOISE}
@@ -588,19 +608,36 @@ void main(){
 
 const WORLD = `${NOISE}
 varying vec2 vUv;
-uniform sampler2D uTex, uSkin;
-uniform vec4 uTexRect; uniform vec3 uL1, uC1, uL2, uC2, uAirTint;
-uniform float uTime, uPx, uR, uPad, uPicture, uAir, uAirThick, uClouds, uCloudSpeed, uLights, uAmbient, uReady, uLimb;
+uniform sampler2D uTex, uHigh, uSkin;
+uniform mat3 uTurn, uCloudTurn;
+uniform vec4 uTexRect; uniform vec3 uL1, uC1, uL2, uC2, uAirTint, uCloudTint, uGlowTint, uShear;
+uniform float uTime, uPx, uR, uPad, uPicture, uCutout, uAir, uAirThick, uClouds, uLights, uGlowDay, uAmbient, uReady, uLimb, uRelief, uDetail;
 float lit(float d, float wrap){ return clamp((d + wrap) / (1.0 + wrap), 0.0, 1.0); }
+vec2 mapOf(vec3 s){ return vec2(atan(s.x, s.z) / 6.2831853 + 0.5, asin(clamp(s.y, -1.0, 1.0)) / 3.14159265 + 0.5); }
 void main(){
   vec2 p = (vUv * 2.0 - 1.0) * uPad; float r = length(p), aa = 1.5 * uPx / uR;
   vec3 col = vec3(0.0); float cover = 0.0;
   float wrap = mix(0.03, 0.2, uAir);
   if ( r < 1.0 ) {
-    float z = sqrt(1.0 - r * r); vec3 n = vec3(p, z);
-    vec4 t = texture2D(uTex, (p * 0.5 + 0.5 - uTexRect.xy) / uTexRect.zw);
-    cover = mix(1.0, t.a, uPicture) * smoothstep(1.0, 1.0 - aa, r) * uReady;
-    vec3 ground = uPicture > 0.5 ? t.rgb / max(t.a, 0.001) : t.rgb;
+    float z = sqrt(1.0 - r * r); vec3 n = vec3(p, z), ground; float glow = 0.0, relief = 0.0;
+    if ( uPicture > 0.5 ) {
+      /* the GM's flat picture: it does not turn */
+      vec4 t = texture2D(uTex, (p * 0.5 + 0.5 - uTexRect.xy) / uTexRect.zw);
+      cover = t.a; ground = t.rgb / max(t.a, 0.001);
+    } else {
+      /* the surface turns beneath the light: the point of the sphere under this pixel, then its place on the map */
+      vec3 s = uTurn * n; vec2 uv = mapOf(s);
+      /* a giant's bands slide past one another, except where its great storm sits */
+      uv.x += uShear.x * sin(s.y * uShear.y) * smoothstep(0.5, 1.6, abs(s.y - uShear.z) / 0.16);
+      vec4 t = texture2D(uTex, uv);
+      cover = mix(1.0, t.a, uCutout); ground = uCutout > 0.5 ? t.rgb / max(t.a, 0.001) : t.rgb; glow = (1.0 - uCutout) * t.a;
+      ground *= 1.0 + uDetail * ((texture2D(uSkin, uv * vec2(48.0, 24.0)).r - 0.55) * 0.6 + (texture2D(uSkin, uv * vec2(12.0, 6.0)).r - 0.55) * 0.4);
+      if ( uRelief > 0.0 ) {
+        vec3 toSun = normalize(uL1 - n * dot(uL1, n) + vec3(1e-4));
+        relief = (texture2D(uHigh, mapOf(uTurn * normalize(n + toSun * 0.02))).r - texture2D(uHigh, uv).r) * uRelief;
+      }
+    }
+    cover *= smoothstep(1.0, 1.0 - aa, r) * uReady;
     float d1 = dot(n, uL1), d2 = dot(n, uL2);
     vec3 warm = vec3(1.0, 0.5, 0.26);
     vec3 day = uC1 * lit(d1, wrap) * mix(vec3(1.0), warm, uAir * 0.55 * exp(-d1 * d1 / 0.01))
@@ -609,14 +646,20 @@ void main(){
     float daylight = clamp(dot(day, vec3(0.4)), 0.0, 1.0);
     float sky = 0.0;
     if ( uClouds > 0.0 ) {
-      vec2 cuv = vec2(atan(n.x, n.z) / 3.14159 * 0.9 + uTime * uCloudSpeed, asin(clamp(n.y, -1.0, 1.0)) / 3.14159 * 1.1);
-      float c = texture2D(uSkin, cuv).r, c2 = texture2D(uSkin, cuv * 2.3 + vec2(0.31 - uTime * uCloudSpeed * 0.6, 0.17)).r;
-      sky = smoothstep(0.50, 0.78, c * 0.72 + c2 * 0.36) * uClouds;
+      /* the clouds are a shell of their own, turning at their own rate */
+      vec3 cs = uCloudTurn * n; vec2 cuv = mapOf(cs) * vec2(4.0, 2.0);
+      float c = texture2D(uSkin, cuv).r, c2 = texture2D(uSkin, cuv * 2.0 + vec2(0.31, 0.17)).r;
+      /* near the shell's poles the map would draw the clouds together into a star: there they are laid flat instead */
+      float polar = smoothstep(0.62, 0.86, abs(cs.y));
+      if ( polar > 0.0 ) { vec2 flat_ = cs.xz * 1.1 + 0.37; c = mix(c, texture2D(uSkin, flat_).r, polar); c2 = mix(c2, texture2D(uSkin, flat_ * 2.0 + vec2(0.31, 0.17)).r, polar); }
+      float thin = mix(0.86, 0.34, uClouds);
+      sky = smoothstep(thin, thin + 0.28, c * 0.72 + c2 * 0.36) * min(1.0, uClouds * 2.0 + 0.3);
     }
-    vec3 lightsOn = vec3(1.0, 0.6, 0.26) * (uPicture > 0.5 ? 0.0 : t.a) * uLights * (1.0 - smoothstep(0.02, 0.22, daylight)) * (1.0 - 0.85 * sky);
-    ground = mix(ground, vec3(0.94, 0.95, 0.97), sky);
+    vec3 glowing = uGlowTint * glow * uLights * mix(1.0 - smoothstep(0.02, 0.22, daylight), 1.0, uGlowDay) * (1.0 - 0.85 * sky);
+    ground *= 1.0 + clamp(relief * 12.0, -0.45, 0.6);
+    ground = mix(ground, uCloudTint, sky);
     float limb = mix(1.0, 0.45 + 0.55 * pow(z, 0.45), uLimb);
-    col = ground * (day * limb + uAmbient) + lightsOn;
+    col = ground * (day * limb + uAmbient) + glowing;
     if ( uAir > 0.0 ) {
       vec3 airLight = uC1 * smoothstep(-0.28, 0.45, d1) + uC2 * smoothstep(-0.28, 0.45, d2);
       float fres = pow(1.0 - z, 2.6);
@@ -635,18 +678,66 @@ void main(){
   gl_FragColor = vec4(col * cover + halo + grain(gl_FragCoord.xy) * step(0.001, cover + halo.b + halo.r), cover);
 }`;
 
-/** The colours of the kinds of world made by code, each varied a little by the seed. */
+/**
+ * The kinds of world made by code: their four colours and what goes with them. A recipe may change any of it.
+ * `cloudCover` 0..1 is how much of the sky is cloud; `lights` how bright the glow of the night side (towns) or of the fire (lava,
+ * with `glowDay` it shows by day as well); `relief` how strongly the ground's shape is shaded.
+ */
 const KINDS = {
-  rocky: { kind: 0, a: [0.20, 0.19, 0.18], b: [0.52, 0.49, 0.45], c: [0.11, 0.105, 0.10], d: [0.6, 0.58, 0.55], relief: 1, air: false, clouds: false },
-  desert: { kind: 1, a: [0.50, 0.30, 0.16], b: [0.80, 0.62, 0.38], c: [0.42, 0.20, 0.11], d: [0.24, 0.13, 0.08], relief: 0.8, caps: 1, air: true, airTint: [0.95, 0.62, 0.4], clouds: false },
+  rocky: { kind: 0, a: [0.20, 0.19, 0.18], b: [0.52, 0.49, 0.45], c: [0.11, 0.105, 0.10], d: [0.6, 0.58, 0.55], relief: 0.7, air: false, clouds: false },
+  desert: { kind: 1, a: [0.50, 0.30, 0.16], b: [0.80, 0.62, 0.38], c: [0.42, 0.20, 0.11], d: [0.24, 0.13, 0.08], relief: 0.32, caps: 1, air: true, airTint: [0.95, 0.62, 0.4], clouds: false },
   ice: { kind: 2, a: [0.62, 0.72, 0.82], b: [0.93, 0.96, 0.98], c: [0.16, 0.34, 0.52], d: [0.45, 0.66, 0.8], relief: 0.6, air: true, airTint: [0.6, 0.8, 1], clouds: false },
   ocean: { kind: 3, a: [0.03, 0.17, 0.42], b: [0.16, 0.36, 0.14], c: [0.52, 0.44, 0.26], d: [0.42, 0.36, 0.3], sea: 0.56, caps: 1, relief: 0.5, air: true, airTint: [0.35, 0.6, 1], clouds: true, lights: 1 },
   jungle: { kind: 4, a: [0.04, 0.22, 0.26], b: [0.07, 0.25, 0.08], c: [0.2, 0.36, 0.1], d: [0.28, 0.26, 0.16], sea: 0.44, caps: 0, relief: 0.5, air: true, airTint: [0.45, 0.8, 0.75], clouds: true, lights: 0.6 },
-  gas: { kind: 5, a: [0.42, 0.27, 0.16], b: [0.74, 0.58, 0.40], c: [0.88, 0.80, 0.66], d: [0.60, 0.45, 0.34], bands: 5.5, air: true, airTint: [0.9, 0.75, 0.55], clouds: false }
+  gas: { kind: 5, a: [0.42, 0.27, 0.16], b: [0.74, 0.58, 0.40], c: [0.88, 0.80, 0.66], d: [0.60, 0.45, 0.34], bands: 5.5, air: true, airTint: [0.9, 0.75, 0.55], clouds: false },
+  city: { kind: 6, a: [0.26, 0.27, 0.30], b: [0.46, 0.45, 0.44], c: [0.12, 0.12, 0.14], d: [0.5, 0.42, 0.34], relief: 0.3, air: true, airTint: [0.6, 0.7, 0.9], clouds: true, cloudCover: 0.3, lights: 1.7, glowTint: [1, 0.74, 0.42] },
+  lava: { kind: 7, a: [0.05, 0.04, 0.04], b: [0.17, 0.12, 0.10], c: [0.55, 0.13, 0.03], d: [0.10, 0.08, 0.08], relief: 0.7, air: true, airTint: [1, 0.42, 0.16], clouds: true, cloudCover: 0.25, cloudTint: [0.2, 0.17, 0.16], lights: 1.05, glowTint: [1, 0.36, 0.06], glowDay: 1 }
 };
 export const WORLD_KINDS = Object.keys(KINDS);
 
+/** How long a world takes for one turn on the screen, in seconds: slow, or faster; a world with a short day turns quicker. */
+export const SPINS = { off: 0, slow: 1500, faster: 360 };
+export function turnSeconds(spin, dayHours = 24) {
+  const base = SPINS[spin] ?? 0;
+  return base ? base * Math.min(3, Math.max(0.35, (Number(dayHours) || 24) / 24)) : 0;
+}
+
+/** How far a world has turned at a moment of the shared clock (milliseconds), in radians. The same for everybody who looks. */
+export function turnAngle(clockMs, seconds, offset = 0) {
+  if ( !seconds ) return offset;
+  return offset + (((clockMs / 1000) % seconds) / seconds) * Math.PI * 2;
+}
+
+/**
+ * From a point on the disc as it is seen to the point of the world's own surface under it: nine numbers, column by column.
+ * The world turns by `angle` about its axis; the axis leans by `tilt` to the side and by `lean` towards whoever looks.
+ */
+export function turnMatrix(tilt, lean, angle) {
+  const cz = Math.cos(-tilt), sz = Math.sin(-tilt), cx = Math.cos(-lean), sx = Math.sin(-lean), cy = Math.cos(-angle), sy = Math.sin(-angle);
+  const Z = [cz, -sz, 0, sz, cz, 0, 0, 0, 1], X = [1, 0, 0, 0, cx, -sx, 0, sx, cx], Y = [cy, 0, sy, 0, 1, 0, -sy, 0, cy];   // row by row
+  const mul = (a, b) => [0, 1, 2].flatMap(i => [0, 1, 2].map(j => a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j]));
+  const m = mul(Y, mul(X, Z));
+  return [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]];
+}
+
 function shade(colour, r, by = 0.07) { return colour.map(v => Math.max(0, Math.min(1, v * (1 + r.range(-by, by)) + r.range(-by, by) * 0.25))); }
+
+/**
+ * Everything about a coded world that its seed decides, as plain numbers: the same seed and recipe give the same world, on
+ * every computer and in every scene; another seed gives another. `recipe` is a kind and whatever it changes of that kind.
+ */
+export function planetPlan(recipe = {}, seed = 1) {
+  const name = KINDS[recipe.kind] ? recipe.kind : "rocky", r = rng(seed, "world"), look = { ...KINDS[name], ...recipe, kind: KINDS[name].kind };
+  const plan = { kind: look.kind, name, seed3: [r.range(0, 60), r.range(0, 60), r.range(0, 60)],
+    a: shade(look.a, r), b: shade(look.b, r), c: shade(look.c, r), d: shade(look.d, r),
+    sea: (look.sea ?? 0.5) + r.range(-0.03, 0.03), bands: look.bands ?? 5, caps: look.caps ?? 0, relief: look.relief ?? 0,
+    tilt: look.tilt ?? r.range(-0.45, 0.45), lean: look.lean ?? r.range(-0.3, 0.3), start: r.range(0, Math.PI * 2),
+    storm: [r.range(-3, 3), r.range(0.12, 0.4) * r.sign(), r.range(0.1, 0.16), ((look.kind === 5) && (look.storm !== false)) ? 1 : 0],
+    skin: [r.range(0, 40), r.range(0, 40)], cloudStart: r.range(0, Math.PI * 2), cloudRate: r.range(1.12, 1.3), shear: r.range(5, 9),
+    air: !!look.air, airTint: look.airTint ?? [0.5, 0.7, 1], clouds: look.clouds ? (look.cloudCover ?? 0.5) : 0, cloudTint: look.cloudTint ?? [0.94, 0.95, 0.97],
+    lights: look.lights ?? 0, glowTint: look.glowTint ?? [1, 0.6, 0.26], glowDay: look.glowDay ?? 0 };
+  return plan;
+}
 
 /** A picture the GM chose, as a texture. The address is given as Foundry stores it. */
 function pictureOf(PIXI, src) {
@@ -655,44 +746,57 @@ function pictureOf(PIXI, src) {
   return PIXI.Texture.from(url);
 }
 
+/** The clock everybody shares: the server's time in the game, this computer's elsewhere. */
+const sharedClock = () => globalThis.game?.time?.serverTime ?? Date.now();
+
 /**
  * A world's disc: `radius` in pixels, lit by one or two suns (`suns`: `[{ dir: [x, y, z], tint: [r, g, b] }]`).
- * `picture` is the GM's flat picture of it; without one it is made by code as `kind` (see WORLD_KINDS), with `palette`
- * to change its four colours, `storm` for a giant's great storm, `broken` for a body that has burst.
- * The air glows on the lit edge and reddens where day ends; the clouds drift; the night side shows its towns.
+ * `picture` is the GM's flat picture of it, which does not turn. Without one it is made by code from a seed of its own
+ * (`seed`; see planetPlan) as `kind` (see WORLD_KINDS) with whatever `recipe` changes of that kind, and it turns: `spin` is
+ * "off", "slow" or "faster", `dayHours` the length of its day. `air`, `airTint` and `clouds` (yes or no, or how much of the
+ * sky from 0 to 1) overrule the recipe when given. `broken` is a body that has burst.
+ * The air glows on the lit edge and reddens where day ends; the clouds turn at their own rate; the night side shows its towns.
  */
-export function planet(stage, { radius = 300, x = 0, y = 0, picture = "", kind = "rocky", suns = [], air = null, airTint = null, airThick = 0.06, clouds = null, cloudSpeed = 0.0012,
-  ambient = 0.012, lights = null, limb = 0.6, palette = null, storm = true, broken = null, bands = null, tilt = null, most = 1024, salt = "planet", ready = 1 } = {}) {
-  const PIXI = stage.PIXI, r = stage.rand(salt), look = { ...(KINDS[kind] ?? KINDS.rocky), ...(palette ?? {}) };
-  const useAir = picture ? !!air : (air ?? look.air), useClouds = picture ? !!clouds : (clouds ?? look.clouds);
+export function planet(stage, { radius = 300, x = 0, y = 0, picture = "", kind = "rocky", recipe = null, seed = null, suns = [], air = null, airTint = null, airThick = 0.06, clouds = null,
+  spin = "slow", dayHours = 24, ambient = 0.012, lights = null, limb = 0.6, palette = null, storm = true, broken = null, bands = null, tilt = null, salt = "planet", ready = 1 } = {}) {
+  const PIXI = stage.PIXI;
+  const plan = planetPlan({ kind, ...(recipe ?? {}), ...(palette ?? {}), ...(bands ? { bands } : {}), ...((tilt !== null) ? { tilt } : {}), ...(storm ? {} : { storm: false }) }, seed ?? seedOf(stage.seed, salt));
+  const useAir = picture ? !!air : (air ?? plan.air);
+  const cover = (clouds === null || clouds === undefined) ? (picture ? 0 : plan.clouds) : (clouds === true ? (plan.clouds || 0.5) : (Number(clouds) || 0));
   const pad = 1 + (useAir ? airThick * 1.05 : 0.01), size = radius * 2 * pad;
   const light = i => suns[i]?.dir ?? [0, 0, 0], shine = i => suns[i]?.tint ?? [0, 0, 0];
-  // Only the part of the disc that is on the map is made, so a world far larger than the map keeps its detail.
-  const left = (x - radius), top = (y - radius), d = radius * 2;
-  const x0 = Math.max(0, Math.min(1, (0 - left) / d)), x1 = Math.max(0, Math.min(1, (stage.width - left) / d));
-  const y0 = Math.max(0, Math.min(1, (0 - top) / d)), y1 = Math.max(0, Math.min(1, (stage.height - top) / d));
-  let rect = [0, 0, 1, 1], texture, uPicture = 0;
-  if ( picture ) {
-    texture = pictureOf(PIXI, picture); uPicture = 1;
-  } else {
-    if ( (x1 > x0) && (y1 > y0) && (radius * 2 > most * 1.5) ) rect = [x0, y0, x1 - x0, y1 - y0];
-    const [tw, th] = textureSize(rect[2] * d, rect[3] * d, radius * 2 > most * 1.5 ? 2048 : most);
-    // The great storm is put where it can be seen: in the part of the disc that is on the map.
-    const sx = rect[0] + rect[2] * r.range(0.3, 0.7), sy = rect[1] + rect[3] * r.range(0.3, 0.7);
-    let stormAt = [sx * 2 - 1, sy * 2 - 1, r.range(0.1, 0.16) * Math.max(0.3, Math.min(1, Math.hypot(rect[2], rect[3]))), (look.kind === 5 && storm) ? 1 : 0];
-    const off = Math.hypot(stormAt[0], stormAt[1]); if ( off > 0.8 ) { stormAt[0] *= 0.8 / off; stormAt[1] *= 0.8 / off; }
-    const fine = Math.max(1, radius / 700);
-    texture = stage.bake(worldBake(look.kind), { uOct: Math.max(6, Math.min(12, Math.round(Math.log2(Math.max(64, radius) / 6)))), uFine: fine, uRect: rect, uSeed: [r.range(0, 60), r.range(0, 60), r.range(0, 60)], uTilt: tilt ?? r.range(-0.5, 0.5),
-      uA: shade(look.a, r), uB: shade(look.b, r), uC: shade(look.c, r), uD: shade(look.d, r), uL: light(0), uSea: (look.sea ?? 0.5) + r.range(-0.03, 0.03), uBands: bands ?? look.bands ?? 5,
-      uCaps: look.caps ?? 0, uRelief: look.relief ?? 0, uStorm: stormAt, uBreak: broken ? [Math.cos(broken.angle), Math.sin(broken.angle), broken.amount ?? 0.7] : [1, 0, 0] }, tw, th);
-    if ( broken ) uPicture = 1;
+  let texture, heights = PIXI.Texture.WHITE, uPicture = 0;
+  if ( picture ) { texture = pictureOf(PIXI, picture); uPicture = 1; }
+  else {
+    // The whole sphere as one map; larger for a world that fills the map.
+    const tw = radius > 900 ? 4096 : radius > 200 ? 2048 : 1024, fine = Math.max(1, radius / 700);
+    const uniforms = { uOct: Math.max(6, Math.min(12, Math.round(Math.log2(Math.max(64, radius) / 6)))), uFine: fine, uSeed: plan.seed3,
+      uA: plan.a, uB: plan.b, uC: plan.c, uD: plan.d, uSea: plan.sea, uBands: plan.bands, uCaps: plan.caps, uStorm: plan.storm,
+      uBreak: broken ? [Math.cos(broken.angle), Math.sin(broken.angle), 0.25, broken.amount ?? 0.7] : [1, 0, 0, 0] };
+    texture = stage.bake(worldBake(plan.kind, 0), uniforms, tw, tw / 2, { repeat: true });
+    if ( plan.relief > 0 ) heights = stage.bake(worldBake(plan.kind, 1), uniforms, tw / 2, tw / 4, { repeat: true });
   }
-  const skin = useClouds ? stage.bake(CLOUD_SKIN, { uSeed: [r.range(0, 40), r.range(0, 40)] }, 512, 512, { repeat: true }) : PIXI.Texture.WHITE;
-  const mesh = stage.layer(WORLD, { uTex: texture, uSkin: skin, uTexRect: rect, uR: radius, uPad: pad, uPicture, uL1: light(0), uC1: shine(0), uL2: light(1), uC2: shine(1),
-    uAir: useAir ? 1 : 0, uAirTint: airTint ?? look.airTint ?? [0.5, 0.7, 1], uAirThick: airThick, uClouds: useClouds ? 1 : 0, uCloudSpeed: cloudSpeed,
-    uLights: picture ? 0 : (lights ?? look.lights ?? 0), uAmbient: ambient, uReady: ready, uLimb: limb }, { width: size, height: size });
+  const skin = (picture && !cover) ? PIXI.Texture.WHITE : stage.bake(CLOUD_SKIN, { uSeed: plan.skin }, 512, 512, { repeat: true });
+  const turning = (!picture && !broken) ? turnSeconds(spin, dayHours) : 0;
+  const mesh = stage.layer(WORLD, { uTex: texture, uHigh: heights, uSkin: skin, uTexRect: [0, 0, 1, 1], uR: radius, uPad: pad, uPicture, uCutout: (!picture && broken) ? 1 : 0,
+    uTurn: new Float32Array(turnMatrix(plan.tilt, plan.lean, plan.start)), uCloudTurn: new Float32Array(turnMatrix(plan.tilt, plan.lean, plan.cloudStart)), uShear: [0, plan.shear, plan.storm[3] ? plan.storm[1] : 9],
+    uL1: light(0), uC1: shine(0), uL2: light(1), uC2: shine(1), uAir: useAir ? 1 : 0, uAirTint: airTint ?? plan.airTint, uAirThick: airThick,
+    uClouds: cover, uCloudTint: plan.cloudTint, uLights: picture ? 0 : (lights ?? plan.lights), uGlowTint: plan.glowTint, uGlowDay: plan.glowDay,
+    uAmbient: ambient, uReady: ready, uLimb: limb, uRelief: (picture || heights === PIXI.Texture.WHITE) ? 0 : plan.relief, uDetail: picture ? 0 : Math.min(0.7, 0.16 * Math.max(0, radius / 700 - 0.4)) },
+  { width: size, height: size });
   mesh.pivot.set(size / 2, size / 2);
   mesh.position.set(x, y);
+  mesh.plan = plan;
+  if ( !picture ) {
+    // The surface turns beneath the light by the clock everybody shares, so all see the same face at the same moment.
+    mesh.tick = () => {
+      const now = sharedClock(), u = mesh.shader?.uniforms; if ( !u ) return;
+      u.uTurn = new Float32Array(turnMatrix(plan.tilt, plan.lean, turnAngle(now, turning, plan.start)));
+      u.uCloudTurn = new Float32Array(turnMatrix(plan.tilt, plan.lean, turnAngle(now, turning ? turning / plan.cloudRate : ((cover && spin !== "off") ? 2400 : 0), plan.cloudStart)));
+      u.uShear = [(turning && (plan.kind === 5)) ? 0.025 * Math.sin(turnAngle(now, turning * 2.3)) : 0, plan.shear, plan.storm[3] ? plan.storm[1] : 9];
+    };
+    mesh.tick();
+  }
   if ( picture ) {
     // A picture that is not square shows its middle; until it has loaded there is nothing to show.
     const fit = () => {
@@ -708,6 +812,39 @@ export function planet(stage, { radius = 300, x = 0, y = 0, picture = "", kind =
     }
   }
   return mesh;
+}
+
+const RING = `${NOISE}
+varying vec2 vUv;
+uniform vec2 uSize, uCentre; uniform float uTime, uPx, uR, uSquash, uInner, uOuter, uAngle, uFront, uSeed, uFlow, uDense; uniform vec3 uL, uTintA, uTintB, uSun;
+float n1(float x){ float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(hash21(vec2(i, uSeed)), hash21(vec2(i + 1.0, uSeed)), f); }
+void main(){
+  vec2 p = rot(-uAngle) * (vUv * uSize - uCentre) / uR, q = vec2(p.x, p.y / uSquash); float r = length(q);
+  if ( r < uInner || r > uOuter || (uFront > 0.5 && p.y < 0.0) ) discard;
+  float t = (r - uInner) / (uOuter - uInner);
+  float b = 0.55 * n1(t * 9.0) + 0.3 * n1(t * 31.0 + 7.0) + 0.15 * n1(t * 113.0 + 3.0);
+  float gap = smoothstep(0.34, 0.42, n1(t * 6.0 + 40.0)) * (1.0 - 0.85 * smoothstep(0.02, 0.0, abs(t - 0.62)));
+  float dens = clamp((0.25 + 1.1 * b) * gap, 0.0, 1.0) * smoothstep(0.0, 0.03, t) * smoothstep(1.0, 0.9, t) * uDense;
+  float a = atan(q.y, q.x) + uFlow * uTime / (r * sqrt(r));
+  float fine = 0.82 + (0.3 * gnoise(vec2(a * r * 2.5, r * 110.0)) + 0.12 * gnoise(vec2(a * r * 9.0, r * 47.0))) * smoothstep(3.0, 1.0, uPx);
+  vec2 lq = normalize(vec2(uL.x, uL.y / uSquash) + vec2(1e-5)); lq = rot(-uAngle) * lq;
+  float behind = dot(q, -lq), off = abs(q.x * lq.y - q.y * lq.x);
+  float shadow = smoothstep(0.0, 0.15, behind) * smoothstep(1.1, 0.86, off);
+  float glow = 0.35 + 0.65 * max(0.0, 0.5 + 0.5 * dot(normalize(q), lq));
+  vec3 col = mix(uTintA, uTintB, n1(t * 17.0 + 90.0)) * uSun * dens * fine * glow * (1.0 - 0.94 * shadow);
+  float alpha = clamp(dens * 0.85, 0.0, 0.9);
+  gl_FragColor = vec4(col * alpha + grain(gl_FragCoord.xy) * alpha, alpha);
+}`;
+
+/**
+ * Rings about a world at `x`, `y` of `radius`: two layers, `back` to be put on the stage before the world and `front` after it.
+ * `inner` and `outer` in radii of the world, `squash` how far they are tipped towards whoever looks, `angle` how they lie.
+ */
+export function rings(stage, { x, y, radius, inner = 1.25, outer = 2.4, squash = 0.3, angle = 0.4, tintA = [0.78, 0.70, 0.58], tintB = [0.52, 0.5, 0.5], dense = 1, suns = [], seed = null, flow = 0.02 } = {}) {
+  const r = rng(seed ?? stage.seed, "rings");
+  const uniforms = { uCentre: [x, y], uR: radius, uSquash: squash, uInner: inner, uOuter: outer, uAngle: angle, uSeed: r.range(0, 90), uFlow: flow, uDense: dense,
+    uL: suns[0]?.dir ?? [1, 0, 0], uSun: suns[0]?.tint ?? [1, 1, 1], uTintA: tintA, uTintB: tintB };
+  return { back: stage.layer(RING, { ...uniforms, uFront: 0 }), front: stage.layer(RING, { ...uniforms, uFront: 1 }) };
 }
 
 /* ---------- Things adrift ---------- */

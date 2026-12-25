@@ -59,7 +59,11 @@ export function cleanWorld(w = {}, g = GALAXY) {
   const one = (list, v, first) => list.includes(v) ? v : first, unit = n => Math.min(1, Math.max(0, Number(n) || 0));
   return { id: String(w.id ?? ""), name: String(w.name ?? "").trim(), x: unit(w.x), y: unit(w.y), region: (w.region in g.regions) ? w.region : "", img: String(w.img ?? ""),
     gravity: one(g.gravity, w.gravity, "normal"), atmosphere: one(g.atmosphere, w.atmosphere, "breathable"), climate: one(g.climate, w.climate, "temperate"),
-    hazard: w.hazard?.uuid ? { uuid: String(w.hazard.uuid), name: String(w.hazard.name ?? "") } : null };
+    hazard: w.hazard?.uuid ? { uuid: String(w.hazard.uuid), name: String(w.hazard.name ?? "") } : null,
+    // The known world it was taken from (worlds.mjs), so a scene on it can offer that world's planet.
+    known: String(w.known ?? ""),
+    // The major hyperlanes it lies on, where the GM said so (navdata.mjs; a known world's are read off its square otherwise).
+    lanes: (Array.isArray(w.lanes) ? w.lanes : []).map(String).filter(Boolean) };
 }
 
 export const worldOf = (data, id) => (data?.worlds ?? []).find(w => w.id === id) ?? null;
@@ -275,13 +279,15 @@ export async function astrogate(ship, crew, view, { skill = "useComputer", who =
   // The course set on the chart, where this is the party's ship: it says where from, where to and how old its own data is.
   const course = ((data.ship === ship.uuid) && (data.course?.state === "plotted")) ? data.course : null;
   const from = course ? worldOf(data, course.from) : null, to = course ? worldOf(data, course.to) : null;
-  const own = (from && to) ? ownDataAge(data.journeys, from.id, to.id, now) : null, tangle = course ? (!!from && throughTangle(from, to)) : null;
-  const known = [...((own === null) ? [] : [G("plot.own", { age: G(`age.${ageOf(own)}`) })]), ...(to?.region ? [G("plot.port", { region: G(`region.${to.region}`), age: G(`age.${GALAXY.regions[to.region]}`) })] : [])];
+  // The data it is plotted from: the freshest of the ship's own and the datacards aboard (navdata.mjs); with none, the hardest step.
+  const { dataFor, dataText } = await import("./navdata.mjs"), found = (from && to) ? dataFor(ship, from.id, to.id, (data.ship === ship.uuid) ? data.journeys : []) : null, has = course ? (found?.band ?? "none") : "day";
+  const tangle = course ? (!!from && throughTangle(from, to)) : null;
+  const known = (from && to) ? [dataText(found)] : [];
   const read = form => { const o = new foundry.applications.ux.FormDataExtended(form).object; return { ...o, cut: Number(o.cut) || 0, tangle: (tangle !== false) && !!o.tangle }; };
   const picked = await foundry.applications.api.DialogV2.prompt({ window: { title: to ? G("plot.title", { name: to.name }) : V("act.astrogate"), icon: "fa-solid fa-route" }, classes: ["saga", "saga-attack", "saga-roll-window", "saga-galaxy-plot"], position: { width: 540 }, rejectClose: false,
     content: `<div class="saga-attack-body">
       ${(who.length > 1) ? `<h4>${esc(G("plot.who"))}</h4><div class="chips set">${who.map((x, i) => chip("who", x.name, { radio: true, value: x.uuid, on: !i })).join("")}</div>` : ""}
-      <h4>${esc(G("plot.data"))}</h4><div class="chips set">${GALAXY.ages.map(x => chip("age", G(`age.${x.id}`), { radio: true, value: x.id, on: x.id === ((own === null) ? "day" : ageOf(own)), small: `DC ${x.dc}` })).join("")}</div>
+      <h4>${esc(G("plot.data"))}</h4><div class="chips set">${GALAXY.ages.map(x => chip("age", G(`age.${x.id}`), { radio: true, value: x.id, on: x.id === has, small: `DC ${x.dc}` })).join("")}</div>
       ${known.length ? `<div class="saga-known">${known.map(k => `<span>${esc(k)}</span>`).join("")}</div>` : ""}
       <h4>${esc(G("plot.conditions"))}</h4><div class="chips">${chip("navicomputer", G("plot.navicomputer"), { on: true, small: `${signed(a.navicomputer)} / ${signed(a.noNavicomputer)}` })}${chip("holonet", G("plot.holonet"), { on: true, small: `0 / ${signed(a.noHolonet)}` })}${chip("rushed", G("plot.rushed"), { small: signed(a.rushed) })}${(tangle !== false) ? chip("tangle", G("plot.tangle"), { on: !!tangle, small: `DC +${GALAXY.tangle.dc}` }) : ""}</div>
       <h4>${esc(G("plot.pace"))}</h4><div class="chips"><span class="saga-chip step"><span>${esc(G("plot.cut"))} <small>DC +${GALAXY.cut.dc}</small></span><button type="button" data-step="-1" aria-label="${esc(G("plot.less"))}">−</button><input type="number" name="cut" min="0" max="9" step="1" value="0" aria-label="${esc(G("plot.cut"))}"><button type="button" data-step="1" aria-label="${esc(G("plot.more"))}">+</button></span>${chip("slow", G("plot.slow"), { small: signed(GALAXY.slow.bonus) })}</div>
@@ -303,6 +309,8 @@ export async function astrogate(ship, crew, view, { skill = "useComputer", who =
     },
     ok: { label: G("plot.button"), icon: "fa-solid fa-route", callback: (event, button) => read(button.form) } });
   if ( !picked ) return;
+  // Another step than the data aboard gives: a player is refused, the GM is told and may go on.
+  if ( from && to && (picked.age !== has) ) { ui.notifications.warn(G("plot.notYourData", { has: G(`age.${has}`) })); if ( !game.user.isGM ) return; }
   const p = plotting(picked, a);
   if ( crewOf ) crew = crewOf(who.find(x => x.uuid === picked.who) ?? who[0] ?? null);
   const check = { skill, extra: p.mod, dc: p.dc, role: "systemOperator", use: "use-computer-astrogate", tags: ["Astrogate"], computer: true };
@@ -420,6 +428,8 @@ export async function confirmArrival(id) {
   if ( !game.user.isGM || !world ) return;
   const now = game.time.worldTime, facts = factsOf(world);
   await save(arrive(data, id, now));
+  // The ship has its own data for the journey it just made, dated now.
+  { const ship = shipOf(data), from = data.course?.from ?? data.at; if ( ship && from ) (await import("./navdata.mjs")).journeyDone(ship, from, id); }
   return Msg().create({ speaker: { alias: G("arrival.title") }, flags: { [ID]: { galaxy: { kind: "arrival", world, day: dayOf(now) } } },
     content: `<div class="saga-galaxy-card arrival">${world.img ? `<img src="${esc(world.img)}" alt="">` : ""}<p class="name">${esc(world.name)}</p>
       <p class="made">${esc([world.region ? G(`region.${world.region}`) : "", G("day", { n: dayOf(now) })].filter(Boolean).join(" · "))}</p>
@@ -432,6 +442,8 @@ export async function confirmArrival(id) {
 
 export function registerGalaxy() {
   SAGA.galaxy = GALAXY;
+  import("./navdata.mjs").then(m => m.registerNav());
+  import("./ship-licences.mjs").then(m => m.registerPapers());
   const win = () => import("./galaxy-window.mjs");
   game.settings.register(ID, "galaxy", { scope: "world", config: false, type: Object, default: blank(), onChange: () => win().then(m => m.redraw()) });
   addTool("sagaGalaxy", { title: "SAGA.Galaxy.title", icon: "fa-solid fa-route", open: () => win().then(m => m.openGalaxy()) });

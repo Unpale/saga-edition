@@ -1,0 +1,36 @@
+/* ---------- The ground of the star chart: the galaxy drawn by code, and the grid over a picture (module/galaxy-chart.mjs) ----------
+   The same projection as the rest of the chart: thin lines that keep their width at every size, names that keep theirs. */
+:root { --saga-galaxy-chart: 1; }
+.saga-galaxy .plate:is(.drawn, .lined) .lines :is(.grid, .ticks) { display: none; }
+.saga-galaxy .plate .haze { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: calc(0.72 / (1 + ((var(--k) - 1) * 0.7))); pointer-events: none; }
+.saga-galaxy .plate .ground { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.saga-galaxy .ground :is(path, ellipse) { fill: none; vector-effect: non-scaling-stroke; pointer-events: none; }
+.saga-galaxy .ground .sq { stroke: color-mix(in srgb, var(--saga-cyan) 10%, transparent); stroke-width: 1; }
+.saga-galaxy .plate.lined .ground .sq { stroke: color-mix(in srgb, var(--saga-cyan) 26%, transparent); }
+.saga-galaxy .ground .band { stroke: color-mix(in srgb, var(--saga-cyan) 26%, transparent); stroke-width: 1; }
+.saga-galaxy .ground .band.last, .saga-galaxy .ground .band.edge { stroke-dasharray: 2 6; }
+.saga-galaxy .ground .lane { stroke: color-mix(in srgb, var(--saga-text) 46%, transparent); stroke-width: 1.3; stroke-linecap: round; }
+.saga-galaxy .ground .lane-hit { stroke: transparent; stroke-width: 12; pointer-events: stroke; }
+.saga-galaxy .ground .lane:has(+ .lane-hit:hover) { stroke: var(--saga-text); stroke-width: 1.8; }
+.saga-galaxy .plate .ground-words { position: absolute; inset: 0; overflow: hidden; pointer-events: none; font-size: 11px; line-height: 1.15; white-space: nowrap; }
+.saga-galaxy .ground-words > * { position: absolute; }
+.saga-galaxy .ground-words .gl { font-family: var(--saga-display); letter-spacing: 0.08em; color: color-mix(in srgb, var(--saga-cyan) 62%, #0b1017); }
+.saga-galaxy .ground-words .gl.t { top: 3px; transform: translateX(-50%); }
+.saga-galaxy .ground-words .gl.b { bottom: 3px; transform: translateX(-50%); }
+.saga-galaxy .ground-words .gl.l { left: 5px; transform: translateY(-50%); }
+.saga-galaxy .ground-words .gl.r { right: 5px; transform: translateY(-50%); }
+.saga-galaxy .ground-words .rl { transform: translate(-50%, -50%); font-family: var(--saga-display); letter-spacing: 0.2em; text-transform: uppercase; color: color-mix(in srgb, var(--saga-cyan) 55%, var(--saga-dim)); text-shadow: 0 0 4px #0b1017, 0 0 2px #0b1017; }
+.saga-galaxy .ground-words .ll { transform: translate(-50%, -150%); padding: 0 4px; background: rgba(11, 16, 23, 0.6); color: var(--saga-text); font-style: italic; }
+.saga-galaxy .ground-words .gw { display: flex; align-items: center; gap: 4px; transform: translate(-3px, -50%); color: var(--saga-dim); text-shadow: 0 1px 2px #0b1017, 0 0 3px #0b1017; }
+.saga-galaxy .ground-words .gw.left { flex-direction: row-reverse; transform: translate(calc(-100% + 3px), -50%); }
+.saga-galaxy .ground-words .gw i { flex: none; box-sizing: border-box; width: 6px; height: 6px; border: 1px solid color-mix(in srgb, var(--saga-dim) 80%, transparent); border-radius: 50%; }
+.saga-galaxy .ground-words .gw.t0 i { border-color: var(--saga-dim); background: color-mix(in srgb, var(--saga-dim) 35%, transparent); }
+/* A wider view names less. */
+.saga-galaxy .plate:not([data-tier="1"], [data-tier="2"]) .ground-words :is(.rl, .ll).t1, .saga-galaxy .plate:not([data-tier="1"], [data-tier="2"]) .ground-words .gw:is(.t1, .t2) .n,
+.saga-galaxy .plate:not([data-tier="2"]) .ground-words .gw.t2 .n { display: none; }
+/* Lining the grid up: where the GM has pointed. */
+.saga-galaxy .plate .pin { position: absolute; width: 17px; height: 17px; transform: translate(-50%, -50%); pointer-events: none; z-index: 2;
+  background: linear-gradient(var(--saga-amber), var(--saga-amber)) center / 100% 1px no-repeat, linear-gradient(var(--saga-amber), var(--saga-amber)) center / 1px 100% no-repeat; }
+.saga-galaxy .chart .tools.more { top: 46px; }
+/* A marked world that few know is named from a closer view, unless the party has been there, is there, is bound there, or it is picked. */
+.saga-galaxy .plate:not([data-tier="1"], [data-tier="2"]) button.world:is(.t1, .t2):not(.seen, .here, .dest, .sel) .lbl, .saga-galaxy .plate:not([data-tier="2"]) button.world.t2:not(.seen, .here, .dest, .sel) .lbl { display: none; }

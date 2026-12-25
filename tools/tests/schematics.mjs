@@ -32,5 +32,21 @@ eq("every item has one", got.filter(([, k]) => !S.SCHEMATICS[k]).map(([name]) =>
 eq("the kinds are all in use", kinds.filter(k => !got.some(([, x]) => x === k)), []);
 // The yard.
 eq("a drawing for each kind of craft", [...new Set([...Object.values(S.YARD_KIND), "speeder", "droid"])].filter(k => !S.YARD_ART[k]), []);
+// The picture of Lightsaber Construction.
+const pic = o => S.saberPicture(o), count = (t, re) => (t.match(re) ?? []).length;
+eq("a picture for each hilt", ["saber", "saberShort", "saberDouble", "saberPike", "nothing"].map(kind => /^<svg viewBox="0 0 600 96"/.test(pic({ kind })) && !/NaN|undefined/.test(pic({ kind }))), [true, true, true, true, true]);
+eq("lit only with a crystal", [/class="blade lit"/.test(pic({ kind: "saber", lit: true })), /class="blade unlit"/.test(pic({ kind: "saber" })), /class="core"/.test(pic({ kind: "saber" }))], [true, true, false]);
+eq("one blade, or two", [count(pic({ kind: "saber", lit: true }), /class="core"/g), count(pic({ kind: "saberDouble", lit: true }), /class="core"/g)], [1, 2]);
+eq("the crystal in its chamber", [count(pic({ kind: "saber", crystal: true }), /class="crystal"/g), count(pic({ kind: "saber" }), /class="crystal"/g)], [1, 0]);
+const plain = pic({ kind: "saber" }).length;
+eq("a module for each accessory, three at most", [1, 2, 3, 9].map(parts => pic({ kind: "saber", parts }).length > plain) .concat(pic({ kind: "saber", parts: 9 }) === pic({ kind: "saber", parts: 3 })), [true, true, true, true, true]);
+// Proportions: a blade is some three and three quarter hilts long and as thick as the emitter's bore; it is never drawn short to fit.
+const cores = kind => [...pic({ kind, lit: true }).matchAll(/class="core" x="([-\d.]+)" y="[\d.]+" width="([\d.]+)" height="([\d.]+)"/g)].map(m => ({ x: +m[1], w: +m[2], h: +m[3] }));
+eq("single blades stay on the field", ["saber", "saberShort", "saberPike"].filter(kind => cores(kind).some(c => (c.x < 0) || (c.x + c.w > 600))), []);
+eq("the blade against its hilt", [S.bladeRatio("saber") >= 3.5 && S.bladeRatio("saber") <= 4, cores("saber")[0].w / (250 * 0.46) >= 3.5, S.bladeRatio("saberShort") < S.bladeRatio("saber"), S.bladeRatio("saberPike") < S.bladeRatio("saberShort")], [true, true, true, true]);
+eq("a bar, not a line", ["saber", "saberShort", "saberDouble", "saberPike"].filter(kind => cores(kind).some(c => c.h < 7)), []);
+eq("a double hilt's blades run off the picture and fade", [cores("saberDouble").length, cores("saberDouble").some(c => c.x < 0), cores("saberDouble").some(c => c.x + c.w > 600), /mask="url\(#saga-saber-edges\)"/.test(pic({ kind: "saberDouble", lit: true })), /mask=/.test(pic({ kind: "saber", lit: true }))], [2, true, true, true, false]);
+eq("unlit, the same bar in outline", (pic({ kind: "saber" }).match(/<rect x="[\d.]+" y="[\d.]+" width="[\d.]+" height="([\d.]+)"/) ?? [])[1] === String(cores("saber")[0].h), true);
+eq("the workshop's drawings are untouched by it", S.SCHEMATICS.saber.art.includes("crystal"), false);
 console.log(`${pass} pass, ${fail} fail`);
 if ( fail ) process.exit(1);

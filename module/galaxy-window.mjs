@@ -6,6 +6,10 @@
  */
 import { GALAXY, stateNow, save, worldOf, withWorld, withoutWorld, courseTo, visitsOf, dayOf, progress, shipOf, daysText, factsOf, astrogators, plotJump, confirmArrival, syncScenes, cleanWorld, zoomAbout, panWithin } from "./galaxy.mjs";
 
+import { LANES } from "./galaxy-grid.mjs";
+import { lanesOf } from "./navdata.mjs";
+import { groundOf, groundHTML, groundTools, groundAct, groundClick, groundStyle, spotFor, markTier } from "./galaxy-chart.mjs";
+
 const ID = "saga-edition";
 const G = (key, data) => data ? game.i18n.format(`SAGA.Galaxy.${key}`, data) : game.i18n.localize(`SAGA.Galaxy.${key}`);
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
@@ -17,7 +21,7 @@ const pct = n => `${Math.round(n * 10000) / 100}%`;
 
 /** The projection: the picture, the grid, the trail, the course, and a mark for each world. */
 function plateHTML(data, ui, now) {
-  const W = 1000, H = Math.max(200, Math.round(1000 * ((data.map.h || 10) / (data.map.w || 16))));
+  const ground = groundOf(data), W = 1000, H = Math.max(200, Math.round(1000 / ground.ratio));
   const at = worldOf(data, data.at), course = data.course, dest = course ? worldOf(data, course.to) : null, from = course ? worldOf(data, course.from) : null;
   const p = w => `${Math.round(w.x * W * 10) / 10} ${Math.round(w.y * H * 10) / 10}`;
   const seen = new Set(), trail = [];
@@ -35,12 +39,13 @@ function plateHTML(data, ui, now) {
   }
   const marks = data.worlds.map(w => {
     const days = visitsOf(data, w.id).map(dayOf), here = (w.id === data.at) && (course?.state !== "jump");
-    const cls = ["world", here ? "here" : "", (dest?.id === w.id) ? "dest" : "", days.length ? "seen" : "", (ui.sel === w.id) ? "sel" : "", (w.x > 0.8) ? "left" : ""].filter(Boolean).join(" ");
+    const cls = ["world", here ? "here" : "", (dest?.id === w.id) ? "dest" : "", days.length ? "seen" : "", (ui.sel === w.id) ? "sel" : "", (w.x > 0.8) ? "left" : "", markTier(w)].filter(Boolean).join(" ");
     const said = [w.name, here ? G("here") : "", (dest?.id === w.id) ? G("destination") : "", days.length ? G("arrivedDay", { n: days.at(-1) }) : ""].filter(Boolean).join(", ");
     return `<button type="button" class="${cls}" style="left:${pct(w.x)};top:${pct(w.y)}" data-world="${esc(w.id)}" aria-label="${esc(said)}" aria-pressed="${ui.sel === w.id}"><i class="mark" inert></i><span class="lbl"><span class="n">${esc(w.name)}</span>${days.length ? `<small>${esc(G("day", { n: days.at(-1) }))}</small>` : ""}</span></button>`;
   }).join("");
-  return `<div class="plate${ui.adding ? " adding" : ""}${ui.edit ? " editing" : ""}" style="aspect-ratio:${W} / ${H};--r:${Math.round((W / H) * 1000) / 1000}">
+  return `<div class="plate ${ground.kind}${ui.adding ? " adding" : ""}${ui.edit ? " editing" : ""}" style="aspect-ratio:${W} / ${H};--r:${Math.round((W / H) * 1000) / 1000}">
     ${data.map.img ? `<img class="sky" src="${esc(data.map.img)}" alt="" draggable="false">` : ""}
+    ${groundHTML(data, ui)}
     <svg class="lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
       <defs><pattern id="saga-galaxy-fine" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0 L0 0 L0 25" /></pattern>
         <pattern id="saga-galaxy-grid" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#saga-galaxy-fine)" /><path d="M100 0 L0 0 L0 100" /></pattern></defs>
@@ -112,7 +117,7 @@ export function chartHTML(data, ui, env) {
     <button type="button" class="saga-chip${ui.edit ? " on" : ""}" data-act="edit" aria-pressed="${!!ui.edit}"><span><i class="fa-solid fa-compass-drafting" inert></i> ${esc(G("edit.title"))}</span></button></div>` : "";
 
   return `<div class="galaxy${data.map.img ? "" : " bare"}">
-    <div class="chart">${plateHTML(data, ui, now)}${tools}${ui.adding ? `<p class="prompt">${esc(G("edit.where"))}</p>` : ""}</div>
+    <div class="chart">${plateHTML(data, ui, now)}${tools}${gm ? groundTools(data, ui) : ""}${ui.adding ? `<p class="prompt">${esc(G("edit.where"))}</p>` : ""}</div>
     <aside class="deck"><div class="pos"><span class="cap">${esc(G("position"))}</span>${position}</div>${ship}${leg}${survey}${main ? `<footer>${main}</footer>` : ""}</aside>
   </div>`;
 }
@@ -144,6 +149,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
 
   /** @override */
   _replaceHTML(result, content) {
+    groundStyle();
     content.innerHTML = result;
     content.onclick = event => this.#click(event);
     content.onpointerdown = event => this.#grab(event);
@@ -165,6 +171,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     const fit = { w: plate.offsetWidth, h: plate.offsetHeight }, room = { w: chart.clientWidth, h: chart.clientHeight };
     this.view = panWithin(view, fit, room);
     plate.style.setProperty("--k", this.view.k);
+    plate.dataset.tier = (this.view.k < 1.7) ? 0 : (this.view.k < 3.4) ? 1 : 2;
     plate.style.transform = `translate(${Math.round(this.view.x)}px, ${Math.round(this.view.y)}px)`;
     chart.querySelector('[data-act="fit"]').disabled = this.view.k <= 1;
     chart.querySelector('[data-act="zoomOut"]').disabled = this.view.k <= 1;
@@ -183,6 +190,8 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
   async #click(event) {
     const plate = event.target.closest(".plate"), b = event.target.closest("button"), ui = this.ui;
     if ( this.dragged ) { this.dragged = false; return; }
+    if ( await groundClick(this, event) ) return;
+    if ( await groundAct(this, b?.dataset.act) ) return;
     // A new world, where the GM points.
     if ( ui.adding && plate && !b?.dataset.act ) {
       const box = plate.getBoundingClientRect();
@@ -293,21 +302,31 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     const select = (name, list, now, word) => `<select name="${name}">${list.map(k => `<option value="${esc(k)}"${(k === now) ? " selected" : ""}>${esc(word(k))}</option>`).join("")}</select>`;
     const row = (label, field) => `<div class="form-group"><label>${esc(label)}</label><div class="form-fields">${field}</div></div>`;
     const tail = path => decodeURIComponent(String(path).split("/").pop() ?? "");
-    let img = world.img, hazard = world.hazard;
+    let img = world.img, hazard = world.hazard, known = world.known ?? "";
     const done = await foundry.applications.api.DialogV2.wait({ window: { title: fresh ? G("edit.newWorld") : world.name, icon: "fa-solid fa-globe" }, classes: ["saga", "saga-attack", "saga-galaxy-world"], position: { width: 460 }, rejectClose: false,
       content: `<div class="saga-galaxy-record">
+        ${row(G("field.known"), `<button type="button" data-known>${esc(G("field.chooseKnown"))}</button>`)}
         ${row(G("field.name"), `<input type="text" name="name" value="${esc(world.name)}" autocomplete="off" autofocus>`)}
         ${row(G("field.region"), select("region", ["", ...Object.keys(GALAXY.regions)], world.region, k => k ? G(`region.${k}`) : G("region.none")))}
         ${row(G("field.picture"), `<button type="button" data-img></button><button type="button" data-noimg aria-label="${esc(G("field.noPicture"))}" data-tooltip="${esc(G("field.noPicture"))}"><i class="fa-solid fa-xmark" inert></i></button>`)}
         ${row(G("fact.gravity"), select("gravity", GALAXY.gravity, world.gravity, k => game.i18n.localize(`SAGA.Gravity.${k}`)))}
         ${row(G("fact.atmosphere"), select("atmosphere", GALAXY.atmosphere, world.atmosphere, k => G(`atmosphere.${k}`)))}
         ${row(G("field.hazard"), `<button type="button" data-hazard></button><button type="button" data-nohazard aria-label="${esc(G("field.noHazard"))}" data-tooltip="${esc(G("field.noHazard"))}"><i class="fa-solid fa-xmark" inert></i></button>`)}
-        ${row(G("fact.climate"), select("climate", GALAXY.climate, world.climate, k => G(`climate.${k}`)))}</div>`,
+        ${row(G("fact.climate"), select("climate", GALAXY.climate, world.climate, k => G(`climate.${k}`)))}
+        ${row(G("field.lanes"), `<div class="chips">${LANES.map(l => `<label class="saga-chip"><input type="checkbox" name="lane.${l.id}"${lanesOf(world).includes(l.id) ? " checked" : ""}><span>${esc(l.name)}</span></label>`).join("")}</div>`)}</div>`,
       render: (event, dialog) => {
         const root = dialog.element, q = s => root.querySelector(s);
         const show = () => { q("[data-img]").textContent = img ? tail(img) : G("field.choosePicture"); q("[data-noimg]").hidden = !img; q("[data-hazard]").textContent = hazard?.name ?? G("field.chooseHazard"); q("[data-nohazard]").hidden = !hazard; };
         q("[data-img]").addEventListener("click", () => new foundry.applications.apps.FilePicker.implementation({ type: "image", current: img, callback: path => { img = path; show(); } }).render({ force: true }));
         q("[data-noimg]").addEventListener("click", () => { img = ""; show(); });
+        // A known world fills the record in; every field can still be changed, and the GM still says where it lies.
+        q("[data-known]").addEventListener("click", async () => {
+          const [{ pickFrom }, { knownWorlds, knownWorld, chartFacts }] = await Promise.all([import("./picker.mjs"), import("./worlds.mjs")]);
+          const got = await pickFrom(knownWorlds().map(w => ({ id: w.slug, name: w.name, img: "icons/svg/sun.svg", words: w.region ? G(`region.${w.region}`) : "" })), { title: G("field.known"), placeholder: G("field.knownSearch") });
+          if ( !got ) return;
+          const facts = chartFacts(knownWorld(got.id)); known = facts.known;
+          for ( const key of ["name", "region", "gravity", "atmosphere", "climate"] ) { const el = q(`[name="${key}"]`); if ( el ) el.value = facts[key] ?? ""; }
+        });
         q("[data-nohazard]").addEventListener("click", () => { hazard = null; show(); });
         q("[data-hazard]").addEventListener("click", async () => {
           const { pickFrom } = await import("./picker.mjs"), pack = game.packs.get(`${ID}.hazards`), index = pack ? await pack.getIndex({ fields: ["system.kinds", "system.cl"] }) : [];
@@ -324,7 +343,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     if ( !done ) return this.render();
     const data = stateNow();
     if ( done === "delete" ) { this.ui.sel = ""; return save(withoutWorld(data, world.id)); }
-    const next = withWorld(data, { ...world, ...done, name: String(done.name ?? "").trim() || G("edit.newWorld"), img, hazard });
+    const next = withWorld(data, { ...world, ...done, name: String(done.name ?? "").trim() || G("edit.newWorld"), img, hazard, known, lanes: LANES.filter(l => done[`lane.${l.id}`]).map(l => l.id), ...spotFor(data, known, world) });
     this.ui.sel = world.id;
     await save(next);
     return syncScenes(next);

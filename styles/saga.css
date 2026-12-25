@@ -3957,13 +3957,14 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga.sheet .practice-sub { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
 .saga.sheet .practice-sub .add:not(.browse) { margin-left: auto; }
 
-/* Lightsaber Construction: the blade as it would be, above the choices. */
-.saga-saber .hilt { display: flex; align-items: center; justify-content: flex-start; height: 54px; padding: 0 20px; background: var(--saga-well); }
-.saga-saber .hilt:has(.left) { justify-content: center; }
-.saga-saber .hilt span { flex: none; width: 74px; height: 13px; border-radius: 2px; background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(0, 0, 0, 0.45) 7px 9px) 18px 0 / 36px 100% no-repeat, linear-gradient(#aab4c2, #59647a 55%, #333c4b); }
-.saga-saber .hilt b { width: var(--long); height: 6px; border-radius: 0 6px 6px 0; background: #fff; box-shadow: 0 0 4px 2px var(--blade), 0 0 14px 3px color-mix(in srgb, var(--blade) 60%, transparent); transition: width 0.25s ease-out, box-shadow 0.25s; }
-.saga-saber .hilt b.left { border-radius: 6px 0 0 6px; }
-@media (prefers-reduced-motion: reduce) { .saga-saber .hilt b { transition: none; } }
+/* Lightsaber Construction: the hilt being built, drawn as the workshop draws one (module/schematics.mjs), with the blade as it would be. */
+.saga-saber .hilt { height: 96px; padding: 0 6px; border: 1px solid var(--saga-line); background: repeating-linear-gradient(0deg, transparent 0 15px, rgba(143, 216, 234, 0.07) 15px 16px), repeating-linear-gradient(90deg, transparent 0 15px, rgba(143, 216, 234, 0.07) 15px 16px), #0d2b3d; }
+.saga-saber .hilt svg { display: block; width: 100%; height: 100%; }
+.saga-saber .hilt .art { fill: rgba(143, 216, 234, 0.06); stroke: #8fd8ea; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.saga-saber .hilt .art .crystal { fill: var(--blade); stroke: #fff; }
+.saga-saber .hilt .blade.lit .halo { fill: var(--blade); opacity: 0.35; filter: blur(4px); }
+.saga-saber .hilt .blade.lit .core { fill: #fff; filter: drop-shadow(0 0 2px var(--blade)) drop-shadow(0 0 5px var(--blade)); }
+.saga-saber .hilt .blade.unlit rect { fill: none; stroke: #8fd8ea; stroke-width: 0.8; stroke-dasharray: 4 4; opacity: 0.55; }
 .saga-saber .window-content select[name=kind] { width: 100%; }
 .saga-saber h4 small { font-family: var(--saga-body); letter-spacing: 0; color: var(--saga-cyan); }
 .saga-saber .swatch { width: 14px; height: 4px; border-radius: 2px; background: #fff; box-shadow: 0 0 4px 2px var(--blade); }

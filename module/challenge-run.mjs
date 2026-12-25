@@ -151,7 +151,7 @@ async function remedy(run, how) {
   if ( how.key !== "retry" ) return relay("challengeRemedy", { id: last.id, key: how.key });
   const r = game.messages.get(last.roll)?.flags?.[ID]?.roll, die = await new foundry.dice.Roll("1d20").evaluate(), first = r?.natural ?? 0;
   await relay("challengeRemedy", { id: last.id, key: "retriedBy", by: how.by });
-  return relay("changeRoll", { message: last.roll, gift: { amount: Math.max(0, die.total - first), natural: Math.max(die.total, first), line: game.i18n.format("SAGA.Trigger.madeReroll", { source: how.label, first, second: die.total }), source: how.label } });
+  return relay("changeRoll", { message: last.roll, gift: { amount: Math.max(0, die.total - first), natural: Math.max(die.total, first), line: T("retried", { source: how.label, first, second: die.total }), source: how.label } });
 }
 
 /** The opposition has its go: a check against the challenge's own DC. */

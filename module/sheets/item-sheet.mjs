@@ -563,7 +563,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         regains: Object.fromEntries(SAGA.effectRegains.map(k => [k, L(`SAGA.Trigger.back.${k || "none"}`)])),
         grantTo: { "": E("grantSelf"), ally: E("grantAlly"), allies: E("grantAllies"), follower: E("grantFollower"), other: E("grantOther") }, turnWhen: { start: E("turnBegins"), end: E("turnEnds") },
         someAction: { "": "\u2014", standard: L("SAGA.Action.standard"), move: L("SAGA.Action.move"), swift: L("SAGA.Action.swift") },
-        givenAction: { "": "\u2014", ...Object.fromEntries(["standard", "move", "swift"].flatMap(k => [[k, L(`SAGA.Action.${k}`)], [`${k}Next`, game.i18n.format("SAGA.Edit.onTheirTurn", { action: L(`SAGA.Action.${k}`) })]])), standardMove: E("givesBoth") },
+        givenAction: { "": "\u2014", ...Object.fromEntries(["standard", "move", "swift"].flatMap(k => [[k, L(`SAGA.Action.${k}`)], [`${k}Next`, game.i18n.format("SAGA.Edit.onTheirTurn", { action: L(`SAGA.Action.${k}`) })]])), standardMove: E("givesBoth"), tradeMoveNext: E("givesTrade") },
         lendsPower: { "": E("lendsNo"), ally: E("lendsAlly"), fromAlly: E("lendsFrom") },
         shapes: Object.fromEntries(["", "reach", "targets", "line", "cone", "coneAway", "single"].map(k => [k, E(`shapes.${k || "none"}`)])),
         takesFor: { "": E("takesNone"), all: E("takesAll"), half: E("takesHalf"), some: E("takesSome"), linked: E("takesLinked") },

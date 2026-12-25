@@ -25,7 +25,7 @@ import { reworkDamage } from "./damage.mjs";
 import { placeOf } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
 import { evalFormula, formulaData, readyDice } from "./formula.mjs";
-import { turnOf, giveExtra, owe } from "./turn.mjs";
+import { turnOf, giveExtra, owe, takeSlot } from "./turn.mjs";
 import { largerDice } from "./traits.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 import { isDeed, doDeed, followersBeside } from "./deeds.mjs";
@@ -211,10 +211,11 @@ function eventOf(message, owner, other, keys) {
 }
 
 /** What has been told of by words alone (a use, a power, a turn): an event with no attack behind it. */
-function eventFrom(owner, other, keys, { tags = [], versus = "", when = [], total = 0, damage = 0, dc = 0, message = "", from = null, skill = "", power = "" } = {}) {
+function eventFrom(owner, other, keys, { tags = [], versus = "", when = [], total = 0, damage = 0, dc = 0, message = "", from = null, skill = "", power = "", distance = undefined } = {}) {
   const a = tokenOf(owner), b = tokenOf(other), order = Object.keys(SAGA.sizes);
   return { keys: new Set(keys), whom: other ?? null, when, damage, dc, total, message, from, skill, power, ownDefenses: Object.fromEntries(Object.entries(owner?.system?.defenses ?? {}).map(([k, d]) => [k, d?.total ?? 0])), levelDiff: (other?.system.level ?? 0) - (owner.system.level ?? 0), group: "", tags, versus, weapon: "", sizeDiff: other ? order.indexOf(other.system.size) - order.indexOf(owner.system.size) : 0,
-    distance: (a && b && (a.parent === b.parent)) ? squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) : null,
+    // (`distance`: said by whoever tells it, where the other has already gone from the place that counts: it left a square.)
+    distance: (distance !== undefined) ? distance : (a && b && (a.parent === b.parent)) ? squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) : null,
     beats: { fortitude: total >= (other?.system.defenses?.fortitude?.total ?? Infinity), will: total >= (other?.system.defenses?.will?.total ?? Infinity),
       // (With the size bonus a larger creature has to it; and its damage threshold.)
       fortitudeSize: total >= (other?.system.defenses?.fortitude?.total ?? Infinity) + (SAGA.powerSizeBonus?.[other?.system.size] ?? 0), threshold: total >= (other?.system.threshold?.total ?? Infinity) }, ...aboutOther(other) };
@@ -257,12 +258,13 @@ const forItem = (vars, item) => ({ ...vars, paid: (typeof vars?.paid === "object
 export const standsFirm = (ev, steady) => (steady > 0) && (ev.defense > 0) && (ev.natural !== 20) && ((ev.total - steady) < ev.defense);
 
 /** Let what was set off take its course: what is no choice happens, the rest goes on a card with its buttons. */
-async function settle(actor, other, ev, { note = "", attacker = null } = {}) {
+async function settle(actor, other, ev, { note = "", attacker = null, only = null } = {}) {
   if ( !actor?.items ) return;
   // Nobody to strike back at (a fall, a trap): no attack is offered. And nothing lifts up again what the hit brought down.
   // (What answers damage needs the note of it. One brought down can only answer that.)
   const full = def => (def.holdsUpTo > 0) && other && !roomLeft(def.holdsUpTo, other.system.size, heldUnder(actor, other, def));
-  let all = answering(actor, ev).filter(x => !full(x.def) || void ui.notifications.info(T("noRoom", { name: actor.name, other: other.name }))).filter(x => (!answersDamage(x.def) || note) &&  (other || !["attack", "meleeAttack", "rangedAttack"].includes(x.def.grants) || ["secondWind", "useSuccess"].includes(x.def.trigger)) && !(ev.keys.has("drop") && (x.def.applies === "target") && (x.def.steps > 0)));
+  // (`only`: told again for a narrower reason, to what asks for that reason alone.)
+  let all = answering(actor, ev).filter(x => !only || only(x.def)).filter(x => !full(x.def) || void ui.notifications.info(T("noRoom", { name: actor.name, other: other.name }))).filter(x => (!answersDamage(x.def) || note) &&  (other || !["attack", "meleeAttack", "rangedAttack"].includes(x.def.grants) || ["secondWind", "useSuccess"].includes(x.def.trigger)) && !(ev.keys.has("drop") && (x.def.applies === "target") && (x.def.steps > 0)));
   // What hangs on the target's Grapple check: one is rolled for it, for all of them.
   if ( other && all.some(x => x.def.rollsGrapple) ) {
     const beat = await (await import("./duel.mjs")).beatsGrapple(other, ev.total ?? 0, all.find(x => x.def.rollsGrapple).item.name);
@@ -629,7 +631,9 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
     return;
   }
   if ( note && answersDamage(def) ) await answerDamage(actor, item, def, note, vars);
-  if ( def.givesAction ) await relay("giveAction", { actor: actor.uuid, kinds: (def.givesAction === "standardMove") ? ["standard", "move"] : [def.givesAction.replace(/Next$/, "")], later: def.givesAction.endsWith("Next") });
+  // ("tradeMoveNext": on their next turn a standard action in place of the move action, not besides it.)
+  if ( def.givesAction === "tradeMoveNext" ) await relay("giveAction", { actor: actor.uuid, kinds: ["standard"], later: true, costs: "move", why: name });
+  else if ( def.givesAction ) await relay("giveAction", { actor: actor.uuid, kinds: (def.givesAction === "standardMove") ? ["standard", "move"] : [def.givesAction.replace(/Next$/, "")], later: def.givesAction.endsWith("Next") });
   if ( def.restoresShield ) {
     // (The shield that is up, or one worn down to nothing: worn armor, or a droid's own generator.)
     const shield = actor.items.get(actor.system.shield?.item ?? "") ?? [...(actor.itemTypes.armor ?? []), ...(actor.itemTypes.droidSystem ?? [])].find(a => (a.system.shieldRating > 0) && a.system.active);
@@ -1259,7 +1263,7 @@ export function registerTriggers() {
   // Given now: on their own turn it is added to what they have left; on another's it is lent, and the order shows them
   // acting beside whoever is (Impel Ally). Given for their next turn: kept until it begins (Trust).
   onRelay("loseForce", async ({ actor }) => { const a = fromUuidSync(actor), have = a?.system.forcePoints?.value ?? 0; if ( have > 0 ) await a.update({ "system.forcePoints.value": have - 1 }); });
-  onRelay("giveAction", async ({ actor, kind = "", kinds = [kind], later = false }) => { const who = fromUuidSync(actor), entry = turnOf(who) ?? fightOf(who)?.getCombatantsByActor?.(who)?.[0]; if ( !entry ) return; for ( const kind of kinds ) { if ( later && (entry.parent?.combatant !== entry) ) await owe(entry, kind); else await giveExtra(entry, kind); } });
+  onRelay("giveAction", async ({ actor, kind = "", kinds = [kind], later = false, costs = "", why = "" }) => { const who = fromUuidSync(actor), entry = turnOf(who) ?? fightOf(who)?.getCombatantsByActor?.(who)?.[0]; if ( !entry ) return; const waits = later && (entry.parent?.combatant !== entry); for ( const kind of kinds ) { if ( waits ) await owe(entry, kind); else await giveExtra(entry, kind); } if ( costs ) { if ( waits ) await owe(entry, costs, -1, why); else await takeSlot(entry, costs, why); } });
   onRelay("tellCheck", async ({ actor, others, keys, about }) => { const a = fromUuidSync(actor); for ( const u of (others?.length ? others : [null]) ) await tell(a, u ? fromUuidSync(u) : null, keys, about); });
   // Each turn: what it begins or ends for whoever's it is, for their enemies near, and what runs on from turn to turn.
   Hooks.on("preUpdateCombatant", (entry, changed, options) => { if ( ("initiative" in changed) && (entry.initiative === null) && (changed.initiative !== null) ) options.sagaFirst = true; });

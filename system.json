@@ -25,6 +25,7 @@
       "layer": null
     },
     "styles/galaxy.css",
+    "styles/galaxy-chart.css",
     "styles/backdrop.css"
   ],
   "languages": [

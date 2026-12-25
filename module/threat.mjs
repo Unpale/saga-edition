@@ -176,7 +176,7 @@ export async function onTokenLeft(token, movement) {
   if ( !by.length ) return;
   await entry.setFlag(ID, "provoked", { stamp, ids: [...already, ...by.map(key)], at });
   // Friends of those it provoked may have an answer of their own.
-  import("./triggers.mjs").then(async T => { for ( const t of token.parent.tokens ) if ( t.actor && !by.includes(t) && (t.disposition !== token.disposition) && !t.hidden && !t.actor.system.helpless && t.actor.items.some(i => (i.system.effects ?? []).some(e => e.trigger === "foeProvokesAlly")) ) await T.tell(t.actor, token.actor, ["foeProvokesAlly"]); });
+  import("./triggers.mjs").then(async T => { for ( const t of token.parent.tokens ) if ( t.actor && !by.includes(t) && (t.disposition !== token.disposition) && !t.hidden && !t.actor.system.helpless && t.actor.items.some(i => (i.system.effects ?? []).some(e => e.trigger === "foeProvokesAlly")) ) await T.tell(t.actor, token.actor, ["foeProvokesAlly"], { distance: nearestLeft(t, token, movement) }); });
   return notice(token, by, T("moved", { name: token.name }));
 }
 
@@ -219,7 +219,13 @@ export async function useOpportunity(actor, weapon) {
 async function withdrew(token, movement) {
   if ( !placesLeft(token, movement).some(left => threateners(token, left).length) ) return;
   const { tell } = await import("./triggers.mjs");
-  for ( const t of token.parent.tokens ) if ( t.actor && (t.disposition !== token.disposition) && !t.hidden && !t.actor.system.helpless && t.actor.items.some(i => (i.system.effects ?? []).some(e => e.trigger === "foeWithdraws")) ) await tell(t.actor, token.actor, ["foeWithdraws"]);
+  for ( const t of token.parent.tokens ) if ( t.actor && (t.disposition !== token.disposition) && !t.hidden && !t.actor.system.helpless && t.actor.items.some(i => (i.system.effects ?? []).some(e => e.trigger === "foeWithdraws")) ) await tell(t.actor, token.actor, ["foeWithdraws"], { distance: nearestLeft(t, token, movement) });
+}
+
+/** How near a creature was to another that has just moved: from the squares the mover left, not from where it stands now. */
+function nearestLeft(t, token, movement) {
+  const g = token.parent.grid.size, mine = spaceOf(t);
+  return Math.min(...placesLeft(token, movement).map(left => squaresApart(mine, left, g)));
 }
 
 /** Whether a creature keeps those beside it from withdrawing: with a weapon of the group it was chosen for in hand, where one was chosen. */

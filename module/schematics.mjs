@@ -13,13 +13,15 @@ const n = v => Math.round(v * 10) / 10;
 /** The three line weights, as drawn on the field. A drawing that is enlarged divides them (thin), so every drawing has the same lines. */
 const WEIGHT = { outline: 1.6, detail: 0.9, hair: 0.5 };
 let thin = 1;
+/** A drawing made to be shown small leaves its hairlines out and has fewer, bolder parts. */
+let bold = false;
 const sw = w => n(WEIGHT[w] / thin);
 /** Outline: a strong line and a faint face. */
 const O = d => `<path d="${d}"${thin === 1 ? "" : ` stroke-width="${sw("outline")}"`}/>`;
 /** Detail: a finer line, no face. */
 const D = d => `<path d="${d}" fill="none" stroke-width="${sw("detail")}"/>`;
 /** Hairline: hatching, ribs, panel lines. */
-const H = d => `<path d="${d}" fill="none" stroke-width="${sw("hair")}" opacity="0.7"/>`;
+const H = d => bold ? "" : `<path d="${d}" fill="none" stroke-width="${sw("hair")}" opacity="0.7"/>`;
 /** A hole through the thing: the field shows. */
 const K = d => `<path d="${d}" fill="${FIELD}" stroke-width="${sw("detail")}"/>`;
 const circle = (x, y, r, kind = "d") => `<circle cx="${n(x)}" cy="${n(y)}" r="${r}"${kind === "o" ? (thin === 1 ? "" : ` stroke-width="${sw("outline")}"`) : kind === "k" ? ` fill="${FIELD}" stroke-width="${sw("detail")}"` : kind === "h" ? ` fill="none" stroke-width="${sw("hair")}" opacity="0.7"` : ` fill="none" stroke-width="${sw("detail")}"`}/>`;
@@ -172,8 +174,10 @@ function cannon() {
  * @param {number} [p.r=13]        Half its thickness.
  * @param {boolean} [p.double]     An emitter at each end.
  * @param {number} [p.shaft=0]     Length of a plain shaft between grip and pommel (a pike).
+ * @param {boolean} [p.crystal]    A crystal seated in the chamber behind the emitter (marked "crystal" for the one who colours it).
+ * @param {number} [p.clamps=0]    Accessories fitted under the grip, as small clamped modules.
  */
-function saber({ length, r = 13, double = false, shaft = 0 }) {
+function saber({ length, r = 13, double = false, shaft = 0, crystal = false, clamps = 0 }) {
   const out = [], y = 112, x0 = 200 - length / 2, x1 = 200 + length / 2;
   // One emitter with its shroud, drawn at the left end and turned for the right one.
   const emitter = x => [O(`M${x} ${y - r - 5}l10 3h14v${2 * r + 4}h-14l-10 3z`), K(`M${x} ${y - r + 1}l7 2v${2 * r - 6}l-7 2z`), D(`M${x + 16} ${y - r - 2}v${2 * r + 4}`), H(ribs(x + 18, y - r - 2, 6, 2 * r + 4, 2)),
@@ -184,9 +188,13 @@ function saber({ length, r = 13, double = false, shaft = 0 }) {
   // The body: a control section with its stud plate, then the grip with raised ribs.
   const ctl = Math.min(body * 0.3, 58), gripX = bodyStart + ctl + (double ? (body - ctl) * 0.12 : 6), gripW = (double ? body - 2 * ctl - (body - ctl) * 0.12 + ctl * 0.5 : body - ctl - 12);
   out.push(O(box(bodyStart, y - r, body, 2 * r)), H(`M${bodyStart} ${y - r + 3.5}h${n(body)}M${bodyStart} ${y + r - 3.5}h${n(body)}`));
-  out.push(O(plate(bodyStart + 6, y - r - 6, ctl - 12, 8, 2)), circle(bodyStart + ctl * 0.34, y - r - 2, 2), circle(bodyStart + ctl * 0.62, y - r - 2, 2), K(box(bodyStart + 8, y - 3, ctl - 18, 6)), H(ribs(bodyStart + 11, y - 3, ctl - 24, 6, 3)));
+  out.push(O(plate(bodyStart + 6, y - r - 6, ctl - 12, 8, 2)), circle(bodyStart + ctl * 0.34, y - r - 2, 2), circle(bodyStart + ctl * 0.62, y - r - 2, 2), K(box(bodyStart + 8, y - 3, ctl - 18, 6)), crystal ? "" : H(ribs(bodyStart + 11, y - 3, ctl - 24, 6, 3)));
+  // The crystal in its chamber: a cut stone between two seats.
+  if ( crystal ) { const cx = bodyStart + 8 + (ctl - 18) / 2; out.push(`<path class="crystal" d="M${n(cx - 7)} ${y}l4 -3h6l4 3l-4 3h-6z" stroke-width="${sw("hair")}"/>`, H(`M${n(bodyStart + 8)} ${y}h${n((ctl - 18) / 2 - 7)}M${n(cx + 7)} ${y}h${n((ctl - 18) / 2 - 7)}`)); }
   out.push(D(`M${n(bodyStart + ctl)} ${y - r}v${2 * r}`));
-  for ( let x = gripX; x < gripX + gripW - 7; x += 13 ) out.push(O(box(x, y - r - 3, 7, 2 * r + 6)), H(`M${n(x + 3.5)} ${y - r - 3}v${2 * r + 6}`));
+  for ( let i = 0; i < clamps; i++ ) { const mx = gripX + gripW - 22 - i * 26; out.push(O(plate(mx, y + r + 3, 18, 8, 2)), D(`M${n(mx + 4)} ${y + r + 3}v-3M${n(mx + 14)} ${y + r + 3}v-3`), circle(mx + 9, y + r + 7, 1.5)); }
+  const rib = bold ? 11 : 7, pitch = bold ? 22 : 13;
+  for ( let x = gripX; x < gripX + gripW - rib; x += pitch ) out.push(O(box(x, y - r - 3, rib, 2 * r + 6)), H(`M${n(x + rib / 2)} ${y - r - 3}v${2 * r + 6}`));
   if ( double ) out.push(D(`M${n(end - ctl * 0.5)} ${y - r}v${2 * r}`), circle(end - ctl * 0.25, y, 3), K(box(end - ctl * 0.42, y + r - 9, 8, 4)));
   else {
     // A pike's shaft, then the pommel: a stepped cap with vents and a belt ring.
@@ -199,6 +207,54 @@ function saber({ length, r = 13, double = false, shaft = 0 }) {
     : [[x0 + 12, y - r - 2], [end + shaft + 18, y - r + 2], [end + shaft + 6, y + r + 12], [x0 + 32, y + r - 4], [gripX + gripW * 0.5, y + r + 3], [bodyStart + ctl * 0.5, y - r - 6]];
   return { art: out.join(""), at };
 }
+
+/**
+ * The hilts the construction window can show, by the workshop's name for each: its build, how large it is drawn (k), and how long a blade
+ * it carries, in hilt lengths. A hilt is some 25 to 30 cm and a blade a metre or more: about three and three quarter hilts. A short
+ * lightsaber's blade is shorter; a pike is mostly haft, with a blade about as long again as its haft and a half; a double hilt is twice
+ * a hilt and its two full blades do not fit the picture, so they run off its edges and fade there.
+ */
+const HILTS = {
+  saber: { hilt: { length: 250 }, k: 0.46, blade: 3.75 },
+  saberShort: { hilt: { length: 184, r: 11 }, k: 0.46, blade: 3.1 },
+  saberDouble: { hilt: { length: 336, r: 12, double: true }, k: 0.4, blade: 0 },
+  saberPike: { hilt: { length: 340, r: 10, shaft: 96 }, k: 0.46, blade: 1.9 }
+};
+
+/**
+ * The picture of Lightsaber Construction: the hilt being built, in the workshop's hand but with fewer, bolder parts (it is small beside
+ * its blade), with its blade. A 600 x 96 field; the hilt lies at the left with its emitter to the right (a double one in the middle).
+ * The blade is a bar of light as thick as the emitter's bore. It is lit only when there is a crystal to light it; otherwise its place
+ * is a dashed outline. The crystal sits in its chamber, and each accessory chosen is a module under the grip.
+ * Colour is the caller's: the blade and the crystal take it from the style (classes "blade lit", "blade unlit", "crystal").
+ * @param {object} p
+ * @param {"saber"|"saberShort"|"saberDouble"|"saberPike"} p.kind  As schematicFor names the hilt.
+ * @param {boolean} [p.lit]      A crystal is chosen: the blade burns.
+ * @param {boolean} [p.crystal]  Show the crystal in its chamber.
+ * @param {number} [p.parts=0]   Accessories chosen.
+ * @returns {string}             An <svg> element.
+ */
+export function saberPicture({ kind, lit = false, crystal = false, parts = 0 } = {}) {
+  const spec = HILTS[kind] ?? HILTS.saber, k = spec.k, y = 46, L = spec.hilt.length * k, double = !!spec.hilt.double, left = 20;
+  thin = k * 1.35; bold = true;
+  const hilt = saber({ ...spec.hilt, crystal, clamps: Math.max(0, Math.min(3, Math.floor(parts))) });
+  thin = 1; bold = false;
+  // The part-maker draws about (200, 112) with the emitter to the left: a double hilt is set in the middle, a single one is turned to point right.
+  const place = double ? `translate(${n(300 - 200 * k)} ${n(y - 112 * k)}) scale(${k})` : `translate(${n(left + L / 2 + 200 * k)} ${n(y - 112 * k)}) scale(${-k} ${k})`;
+  // As thick as the emitter's bore.
+  const bore = Math.max(7, n((2 * (spec.hilt.r ?? 13) - 6) * k)), fades = double;
+  const tips = double ? [[300 + L / 2 - 3, 1], [300 - L / 2 + 3, -1]] : [[left + L - 3, 1]];
+  const reach = double ? 300 - L / 2 + 12 : Math.min(spec.blade * L, 600 - left - L - 10);
+  const blades = tips.map(([x, way]) => { const x1 = n(Math.min(x, x + way * reach)), w = n(reach);
+    return lit ? `<rect class="halo" x="${x1}" y="${n(y - bore)}" width="${w}" height="${2 * bore}" rx="${bore}"/><rect class="core" x="${x1}" y="${n(y - bore / 2)}" width="${w}" height="${bore}" rx="${n(bore / 2)}"/>`
+      : `<rect x="${x1}" y="${n(y - bore / 2)}" width="${w}" height="${bore}" rx="${n(bore / 2)}"/>`; }).join("");
+  // Blades too long for the picture fade out at its edges.
+  const fade = fades ? `<defs><linearGradient id="saga-saber-fade"><stop offset="0" stop-color="#000"/><stop offset="0.1" stop-color="#fff"/><stop offset="0.9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="saga-saber-edges" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="96"><rect width="600" height="96" fill="url(#saga-saber-fade)"/></mask></defs>` : "";
+  return `<svg viewBox="0 0 600 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${fade}<g class="blade ${lit ? "lit" : "unlit"}"${fades ? ` mask="url(#saga-saber-edges)"` : ""}>${blades}</g><g class="art" transform="${place}">${hilt.art}</g></svg>`;
+}
+
+/** How many of its hilt's lengths a kind's blade is drawn (0: it runs off the picture). For the tests. */
+export const bladeRatio = kind => HILTS[kind]?.blade ?? HILTS.saber.blade;
 
 /* -------------------------------------------- */
 /*  Blades, hafts and clubs                     */

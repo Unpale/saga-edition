@@ -638,7 +638,7 @@ export const automation = () => ({
     // An action it costs whoever it is on, on their next turn; and one it gives at once.
     losesAction: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "standard", "move", "swift"] }),
     // "...Next": on the receiver's next turn rather than at once.
-    givesAction: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "standard", "move", "swift", "standardNext", "moveNext", "swiftNext", "standardMove"] }),
+    givesAction: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "standard", "move", "swift", "standardNext", "moveNext", "swiftNext", "standardMove", "tradeMoveNext"] }),
     // Actions whoever it is on cannot take for as long as it lasts. ("Only a swift action": standard and move.)
     blocksActions: new f.SetField(new f.StringField({ choices: ["standard", "move", "swift"] })),
     // Answering damage that was dealt (see damage.mjs): it is taken back and dealt again, less so much, times so much, with

@@ -17,6 +17,7 @@ import { takeAction } from "./turn.mjs";
 import { rollCheck, rollContext } from "./rolls.mjs";
 import { areaOutcome, shareRows, groupDice } from "./area.mjs";
 import { spendItemUse, markUsed } from "./effects.mjs";
+import { fightOf } from "./standing.mjs";
 import { undoDamage, applyDamageTo } from "./damage.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { paintLine, paintBlock } from "./paint.mjs";
@@ -128,7 +129,8 @@ export function shotNumbers(vehicle, weapon, wv, target, how = {}) {
 
 /** Whether an overcharged weapon is still spent: it has not yet gone a full round without firing. */
 function overcharged(weapon) {
-  const was = weapon.flags?.[ID]?.overcharged, combat = game.combat?.started ? game.combat : null;
+  // (The craft's own fight: the one on screen is not to be had for a moment after any change to a fight.)
+  const was = weapon.flags?.[ID]?.overcharged, combat = fightOf(weapon.parent) ?? (game.combat?.started ? game.combat : null);
   return !!(was && combat && (was.combat === combat.id) && ((combat.round - was.round) <= 1));
 }
 
@@ -278,7 +280,8 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   // One more of its weapons has fired this round.
   if ( !again ) await noteFired(weapon, 1);
   // (Fired while drained, it stays so: it must go a full round without firing.)
-  if ( !again && (picked.overcharge || overcharged(weapon)) && game.combat?.started ) await weapon.setFlag(ID, "overcharged", { combat: game.combat.id, round: game.combat.round });
+  const fightNow = fightOf(vehicle) ?? (game.combat?.started ? game.combat : null);
+  if ( !again && (picked.overcharge || overcharged(weapon)) && fightNow ) await weapon.setFlag(ID, "overcharged", { combat: fightNow.id, round: fightNow.round });
   const trade = assault ? (vehicle.flags?.[ID]?.assault ?? 0) : 0;
   const how = { band: Number(picked.band) || 0, guns: Math.max(1, Math.min(wv.guns, Number(picked.guns) || 1)), capital: !!picked.capital, autofire: (!!picked.autofire || burst || !!strike?.spreads) && !squares, burst, overcharge: !!picked.overcharge,
     line: squares?.length ?? 0, spread: !!picked.spread, again, sources: ticked.map(o => o.source), strike, attack: strike?.attack ?? 0, aid, helped: helped.value, distance, full: extra > 0,
@@ -296,7 +299,7 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
 
 /** A weapon of a system has fired once more this round. */
 export async function noteFired(weapon, n) {
-  const combat = game.combat?.started ? game.combat : null;
+  const combat = fightOf(weapon.parent) ?? (game.combat?.started ? game.combat : null);
   if ( !combat ) return;
   const was = weapon.flags?.[ID]?.fired, so = ((was?.combat === combat.id) && (was.round === combat.round)) ? was.n : 0;
   return weapon.setFlag(ID, "fired", { combat: combat.id, round: combat.round, n: so + n });
