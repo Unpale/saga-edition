@@ -401,7 +401,7 @@ function onRenderTileConfig(app, element) {
 
 /** Called at init, from registerThings in objects.mjs. */
 export function registerFreeObjects() {
-  addTool("sagaObjects", { group: "scene", title: "SAGA.Object.tool", icon: "fa-solid fa-cube", gm: true, when: () => !!canvas?.scene, open: () => openObjects() });
+  addTool("sagaObjects", { group: "scene", title: "SAGA.Object.tool", icon: "saga-art saga-art-objects", gm: true, when: () => !!canvas?.scene, open: () => openObjects() });
   Hooks.on("renderTileConfig", onRenderTileConfig);
   const mine = () => !!game.users.activeGM?.isSelf;
   Hooks.on("createChatMessage", message => { if ( mine() ) judgeObjectUse(message); });

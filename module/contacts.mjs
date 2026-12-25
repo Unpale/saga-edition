@@ -82,7 +82,7 @@ export function registerContacts() {
   let soon = null;
   const again = () => { clearTimeout(soon); soon = setTimeout(() => Hooks.callAll("saga.contactsChanged"), 40); };
   game.settings.register(ID, "contacts", { scope: "world", config: false, type: Object, default: { list: [] }, onChange: () => { again(); ui.controls?.render({ reset: true }); if ( canvas.hud?.token?.rendered ) canvas.hud.token.render(); } });
-  addTool("sagaContacts", { group: "session", title: "SAGA.Contacts.title", icon: "fa-solid fa-address-book", open: () => openContacts(), when: () => game.user.isGM || shownContacts(contacts(), false).length > 0 });
+  addTool("sagaContacts", { group: "session", title: "SAGA.Contacts.title", icon: "saga-art saga-art-contacts", open: () => openContacts(), when: () => game.user.isGM || shownContacts(contacts(), false).length > 0 });
 
   // On the token: one click puts them on the page; for one who is there already it opens the page.
   Hooks.on("renderTokenHUD", (hud, html) => {

@@ -242,7 +242,7 @@ const refresh = foundry.utils.debounce?.(() => {
 export function registerLoot() {
   registerChips();
   onRelay("lootTake", onTake);
-  addTool("sagaLoot", { group: "encounter", title: "SAGA.Loot.spoils", icon: "fa-solid fa-box-open", open: () => openSpoils() });
+  addTool("sagaLoot", { group: "encounter", title: "SAGA.Loot.spoils", icon: "saga-art saga-art-loot", open: () => openSpoils() });
   for ( const hook of ["createItem", "updateItem", "deleteItem", "updateActor", "createActiveEffect", "deleteActiveEffect", "updateToken", "deleteToken", "canvasReady"] ) Hooks.on(hook, () => refresh());
   // A player's double-click on a dead enemy opens what it was carrying, in place of a sheet that is not theirs.
   const Base = CONFIG.Token.objectClass, theirs = token => !game.user.isGM && !token.actor?.isOwner && mayLoot(token.actor);

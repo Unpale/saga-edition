@@ -2,7 +2,7 @@
  * The system's own menu in the toolbar on the left: "GM Tools" for the GM, "Party Tools" for the players. Whatever opens a window
  * goes in here, never among the token controls.
  *
- *     addTool("sagaTime", { group: "downtime", title: "SAGA.Time.title", icon: "fa-solid fa-clock", open: () => openTime(), gm: true })
+ *     addTool("sagaTime", { group: "downtime", title: "SAGA.Time.title", icon: "saga-art saga-art-time", open: () => openTime(), gm: true })
  *         group: which part of the menu it stands in (GROUPS; one that names none goes under "more")
  *         gm: only the GM has it; when: asked each time the toolbar is made, false leaves it out
  *
@@ -118,7 +118,7 @@ export function registerToolbar() {
     // Tokens are picked and moved as ever while it is open: it has the token layer's own way of selecting.
     const tools = select ? { select: { ...select, order: 0 } } : {};
     mine.forEach(([name, t], i) => { tools[name] = { name, title: t.title, icon: t.icon, order: i + 1, button: true, visible: true, onChange: () => t.open() }; });
-    controls[MENU] = { name: MENU, title: game.user.isGM ? "SAGA.Toolbar.gm" : "SAGA.Toolbar.party", icon: game.user.isGM ? "fa-solid fa-toolbox" : "fa-solid fa-people-group", order: 90, visible: true, activeTool: select ? "select" : null, tools,
+    controls[MENU] = { name: MENU, title: game.user.isGM ? "SAGA.Toolbar.gm" : "SAGA.Toolbar.party", icon: game.user.isGM ? "saga-art saga-art-gm-tools" : "saga-art saga-art-party-tools", order: 90, visible: true, activeTool: select ? "select" : null, tools,
       onChange: (event, active) => {
         if ( !active || !canvas.ready || canvas.tokens.active ) return;
         // The token layer brings its own menu along: this one is put back.

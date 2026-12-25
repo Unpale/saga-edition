@@ -478,5 +478,5 @@ export async function openNpcPaste(text = "") {
 }
 
 export function registerNpcPaste() {
-  addTool("sagaNpcPaste", { group: "encounter", title: "SAGA.NpcPaste.title", icon: "fa-solid fa-file-import", gm: true, open: () => openNpcPaste() });
+  addTool("sagaNpcPaste", { group: "encounter", title: "SAGA.NpcPaste.title", icon: "saga-art saga-art-npc-paste", gm: true, open: () => openNpcPaste() });
 }

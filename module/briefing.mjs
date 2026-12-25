@@ -148,5 +148,5 @@ export function registerBriefing() {
     return ok;
   });
   for ( const hook of ["createJournalEntry", "updateJournalEntry", "deleteJournalEntry"] ) Hooks.on(hook, async entry => { if ( game.user.isGM && entry.getFlag(ID, "briefing") ) (await windows()).drawBriefing(); });
-  addTool("sagaBriefing", { group: "session", title: "SAGA.Briefing.title", icon: "fa-solid fa-map-location-dot", open: async () => (await windows()).openBriefing({ own: true }), when: () => game.user.isGM || !!onScreen().shown });
+  addTool("sagaBriefing", { group: "session", title: "SAGA.Briefing.title", icon: "saga-art saga-art-briefing", open: async () => (await windows()).openBriefing({ own: true }), when: () => game.user.isGM || !!onScreen().shown });
 }

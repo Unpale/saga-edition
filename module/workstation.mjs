@@ -989,7 +989,7 @@ export function registerWorkstation() {
     const items = [...game.items, ...game.actors.contents.flatMap(a => [...a.items])].filter(i => i.system?.madeBy === actor.uuid);
     for ( const i of items ) if ( i.system.madeByName !== actor.name ) await i.update({ "system.madeByName": actor.name });
   });
-  addTool("sagaWorkstation", { group: "downtime", title: "SAGA.Station.title", icon: "fa-solid fa-screwdriver-wrench", open: () => openWorkstation() });
+  addTool("sagaWorkstation", { group: "downtime", title: "SAGA.Station.title", icon: "saga-art saga-art-workstation", open: () => openWorkstation() });
   onRelay("stationActor", async data => (await foundry.documents.Actor.implementation.create(data))?.id ?? false);
   Hooks.once("ready", async () => {
     // There is one, made by the GM the first time, and everyone owns it.

@@ -662,7 +662,7 @@ export function registerBackdrops() {
   game.settings.register(ID, "backdropPhotos", { name: "SAGA.Backdrop.photos.name", hint: "SAGA.Backdrop.photos.hint", scope: "world", config: true, type: Boolean, default: true, onChange: () => draw() });
   game.settings.registerMenu(ID, "backdropCredits", { name: "SAGA.Backdrop.credits.title", label: "SAGA.Backdrop.credits.menu", hint: "SAGA.Backdrop.credits.hint", icon: "fa-solid fa-camera", type: creditsWindow(), restricted: false });
   game.settings.register(ID, "backdropStill", { name: "SAGA.Backdrop.still.name", hint: "SAGA.Backdrop.still.hint", scope: "client", config: true, type: Boolean, default: false, onChange: () => draw() });
-  addTool("sagaBackdropMove", { group: "scene", title: "SAGA.Backdrop.move.title", icon: "fa-solid fa-arrows-up-down-left-right", gm: true, when: () => !!canvas?.scene && !!backdropOf(canvas.scene).kind, open: () => toggleMoving() });
+  addTool("sagaBackdropMove", { group: "scene", title: "SAGA.Backdrop.move.title", icon: "saga-art saga-art-backdrop-move", gm: true, when: () => !!canvas?.scene && !!backdropOf(canvas.scene).kind, open: () => toggleMoving() });
   Hooks.on("canvasReady", () => { draw(); offerMoving(); });
   Hooks.on("canvasTearDown", () => { if ( moving ) endMoving(); clear(); });
   Hooks.on("updateScene", (scene, changed) => {

@@ -230,6 +230,6 @@ export function registerSession() {
     if ( r.shown && (r.shown > seen) && (Date.now() - r.shown < LATE) ) { game.settings.set(ID, "sessionSeen", r.shown); openBriefing(); }
   });
 
-  addTool("sagaSessionBegin", { group: "session", title: "SAGA.Session.beginTool", icon: "fa-solid fa-play", gm: true, open: () => openSetup() });
-  addTool("sagaSession", { group: "session", title: "SAGA.Session.title", icon: "fa-solid fa-tower-broadcast", open: () => openBriefing() });
+  addTool("sagaSessionBegin", { group: "session", title: "SAGA.Session.beginTool", icon: "saga-art saga-art-session-begin", gm: true, open: () => openSetup() });
+  addTool("sagaSession", { group: "session", title: "SAGA.Session.title", icon: "saga-art saga-art-session", open: () => openBriefing() });
 }

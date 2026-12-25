@@ -4446,3 +4446,35 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-roll-dialog.saga-attack.saga-surprise { display: block; }
 .saga-roll-dialog.saga-attack.saga-surprise h4 { margin: 8px 0 6px; }
 .saga-roll-dialog.saga-attack.saga-surprise h4:first-child { margin-top: 0; }
+
+/* ---------- The tools menu's own icons (icons/tools, written by tools/build/gen-tool-icons.mjs): each a mask, so it takes the button's colour. ---------- */
+#scene-controls button.saga-art::before { content: ""; display: inline-block; flex: none; width: 1.25em; height: 1.25em; background: currentColor; -webkit-mask: var(--art) center / contain no-repeat; mask: var(--art) center / contain no-repeat; }
+#scene-controls .saga-tools button.tool.saga-art::before { width: 18px; height: 18px; margin: 0 6px; }
+#scene-controls .saga-tools button.tool.saga-art:hover::before { background: var(--color-warm-1, #ee9b3a); }
+.saga-art-session-begin { --art: url("../icons/tools/session-begin.svg"); }
+.saga-art-session { --art: url("../icons/tools/session.svg"); }
+.saga-art-briefing { --art: url("../icons/tools/briefing.svg"); }
+.saga-art-contacts { --art: url("../icons/tools/contacts.svg"); }
+.saga-art-org { --art: url("../icons/tools/org.svg"); }
+.saga-art-ideas { --art: url("../icons/tools/ideas.svg"); }
+.saga-art-encounter { --art: url("../icons/tools/encounter.svg"); }
+.saga-art-call { --art: url("../icons/tools/call.svg"); }
+.saga-art-challenge { --art: url("../icons/tools/challenge.svg"); }
+.saga-art-loot { --art: url("../icons/tools/loot.svg"); }
+.saga-art-npc-paste { --art: url("../icons/tools/npc-paste.svg"); }
+.saga-art-dice { --art: url("../icons/tools/dice.svg"); }
+.saga-art-time { --art: url("../icons/tools/time.svg"); }
+.saga-art-calendar { --art: url("../icons/tools/calendar.svg"); }
+.saga-art-shop { --art: url("../icons/tools/shop.svg"); }
+.saga-art-workstation { --art: url("../icons/tools/workstation.svg"); }
+.saga-art-gamble { --art: url("../icons/tools/gamble.svg"); }
+.saga-art-chips { --art: url("../icons/tools/chips.svg"); }
+.saga-art-galaxy { --art: url("../icons/tools/galaxy.svg"); }
+.saga-art-jump { --art: url("../icons/tools/jump.svg"); }
+.saga-art-space-hazard { --art: url("../icons/tools/space-hazard.svg"); }
+.saga-art-centre { --art: url("../icons/tools/centre.svg"); }
+.saga-art-consoles { --art: url("../icons/tools/consoles.svg"); }
+.saga-art-objects { --art: url("../icons/tools/objects.svg"); }
+.saga-art-backdrop-move { --art: url("../icons/tools/backdrop-move.svg"); }
+.saga-art-gm-tools { --art: url("../icons/tools/gm-tools.svg"); }
+.saga-art-party-tools { --art: url("../icons/tools/party-tools.svg"); }

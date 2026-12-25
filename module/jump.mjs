@@ -385,7 +385,7 @@ export async function openJump() {
 
 /** Called at init. */
 export function registerJump() {
-  addTool("sagaJump", { group: "space", title: "SAGA.Jump.title", icon: "fa-solid fa-shuttle-space", open: () => openJump(), gm: true });
+  addTool("sagaJump", { group: "space", title: "SAGA.Jump.title", icon: "saga-art saga-art-jump", open: () => openJump(), gm: true });
   onRelay("jumpAway", away);
   // A scene's own menu, in the Scenes sidebar (rows carry the scene as entryId) and on the navigation bar (as sceneId; not on a level of one): Foundry asks for both by this one hook.
   Hooks.on("getSceneContextOptions", (app, items) => { addEntries(items, li => li?.dataset?.levelId ? null : game.scenes.get(li?.dataset?.entryId ?? li?.dataset?.sceneId) ?? null); });

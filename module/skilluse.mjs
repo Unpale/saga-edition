@@ -1158,5 +1158,5 @@ export function registerSkillUses() {
   Hooks.on("createChatMessage", answered);
   // (A check named as the answer only once it was made: a pilot's, for the craft.)
   Hooks.on("updateChatMessage", (message, changed) => { if ( changed.flags?.[ID]?.roll?.call ) answered(message); });
-  addTool("sagaCallCheck", { group: "encounter", title: "SAGA.SkillUse.call.title", icon: "fa-solid fa-bullhorn", gm: true, open: () => openUsePanel(null) });
+  addTool("sagaCallCheck", { group: "encounter", title: "SAGA.SkillUse.call.title", icon: "saga-art saga-art-call", gm: true, open: () => openUsePanel(null) });
 }

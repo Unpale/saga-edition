@@ -100,5 +100,5 @@ export async function passTime(how, actors, clears = new Set()) {
 
 /** The button: in the GM Tools menu. */
 export function registerTime() {
-  addTool("sagaTime", { group: "downtime", title: "SAGA.Time.title", icon: "fa-solid fa-clock", gm: true, open: () => openTime() });
+  addTool("sagaTime", { group: "downtime", title: "SAGA.Time.title", icon: "saga-art saga-art-time", gm: true, open: () => openTime() });
 }

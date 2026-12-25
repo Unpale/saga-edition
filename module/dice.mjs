@@ -91,5 +91,5 @@ export function registerDice() {
     note(changes.rolls.slice(message.rolls?.length ?? 0).map(r => { try { return (typeof r === "string") ? foundry.dice.Roll.fromJSON(r) : r?.dice ? r : foundry.dice.Roll.fromData(r); } catch { return null; } }));
   });
   Hooks.on("updateUser", (user, changed) => { if ( app?.rendered && changed.flags?.[ID] ) app.render(); });
-  addTool("sagaDice", { group: "encounter", title: "SAGA.Dice.title", icon: "fa-solid fa-dice-d20", open: () => openDice() });
+  addTool("sagaDice", { group: "encounter", title: "SAGA.Dice.title", icon: "saga-art saga-art-dice", open: () => openDice() });
 }

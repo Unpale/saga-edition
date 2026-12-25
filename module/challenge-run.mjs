@@ -353,5 +353,5 @@ export function registerRuns() {
   Hooks.on("createChatMessage", async m => { await count(m); if ( game.user.isGM && m.flags?.[ID]?.roll ) panel?.render(); });
   Hooks.on("updateChatMessage", count);
   Hooks.once("ready", async () => { numbers = (await import("./rolls.mjs")).weaponNumbers; follow(); });
-  addTool("sagaChallengeNow", { group: "encounter", title: "SAGA.Challenge.now", icon: "fa-solid fa-mountain-sun", when: seen, open: () => openChallenge() });
+  addTool("sagaChallengeNow", { group: "encounter", title: "SAGA.Challenge.now", icon: "saga-art saga-art-challenge", when: seen, open: () => openChallenge() });
 }

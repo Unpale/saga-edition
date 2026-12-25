@@ -567,8 +567,8 @@ export function registerGalaxy() {
   const win = () => import("./galaxy-window.mjs");
   game.settings.register(ID, "holonetOpen", { name: "SAGA.Galaxy.holonetOpen", hint: "SAGA.Galaxy.holonetOpenHint", scope: "world", config: true, type: Boolean, default: true });
   game.settings.register(ID, "galaxy", { scope: "world", config: false, type: Object, default: blank(), onChange: () => win().then(m => m.redraw()) });
-  addTool("sagaGalaxy", { group: "space", title: "SAGA.Galaxy.title", icon: "fa-solid fa-route", open: () => win().then(m => m.openGalaxy()) });
-  addTool("sagaSpaceHazard", { group: "space", title: "SAGA.Galaxy.hazard.title.space", icon: "fa-solid fa-meteor", gm: true, open: () => hazardCard("space") });
+  addTool("sagaGalaxy", { group: "space", title: "SAGA.Galaxy.title", icon: "saga-art saga-art-galaxy", open: () => win().then(m => m.openGalaxy()) });
+  addTool("sagaSpaceHazard", { group: "space", title: "SAGA.Galaxy.hazard.title.space", icon: "saga-art saga-art-space-hazard", gm: true, open: () => hazardCard("space") });
   // What a mishap put on a ship "until all persistent conditions are removed" goes when the ship has none left.
   Hooks.on("updateActor", async (actor, changed) => {
     if ( !isGM() || (changed.system?.conditionPersistent !== false) ) return;

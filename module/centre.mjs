@@ -211,5 +211,5 @@ export function registerCentre() {
   // Ctrl+Z, before Foundry's own: only while a shift is the last thing done.
   game.keybindings.register(ID, "undoCentre", { name: "SAGA.Jump.centre.undoKey", uneditable: [{ key: "KeyZ", modifiers: ["Control"] }], restricted: true, precedence: CONST.KEYBINDING_PRECEDENCE.PRIORITY, onDown: () => undoShift() });
   Hooks.once("ready", () => game.socket.on(`system.${ID}`, ({ op, data } = {}) => { if ( op === "centreView" ) lookAt(data); }));
-  addTool("sagaCentre", { group: "space", title: "SAGA.Jump.centre.title", icon: "fa-solid fa-arrows-to-dot", open: () => openCentre(), gm: true });
+  addTool("sagaCentre", { group: "space", title: "SAGA.Jump.centre.title", icon: "saga-art saga-art-centre", open: () => openCentre(), gm: true });
 }

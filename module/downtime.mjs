@@ -514,5 +514,5 @@ export function registerDowntime() {
   }));
 
   // A button for it in the system's menu, for a GM with no sheet open.
-  addTool("sagaDowntime", { group: "downtime", title: "SAGA.Downtime.title", icon: "fa-solid fa-calendar-days", when: downtimeOn, open: () => openDowntime() });
+  addTool("sagaDowntime", { group: "downtime", title: "SAGA.Downtime.title", icon: "saga-art saga-art-calendar", when: downtimeOn, open: () => openDowntime() });
 }

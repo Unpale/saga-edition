@@ -804,5 +804,5 @@ export function registerConsoles() {
     ui.notifications.info(K("doorStuck"));
     if ( !game.user.isGM ) return false;
   });
-  addTool("sagaConsoles", { group: "scene", title: "SAGA.Console.station", icon: "fa-solid fa-server", gm: true, open: () => import("./station.mjs").then(m => m.openStation()) });
+  addTool("sagaConsoles", { group: "scene", title: "SAGA.Console.station", icon: "saga-art saga-art-consoles", gm: true, open: () => import("./station.mjs").then(m => m.openStation()) });
 }
