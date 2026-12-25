@@ -33,15 +33,19 @@
         "skill": "perception",
         "dc": 15,
         "requires": "",
-        "text": "The pilot about to enter its square notices it (the mine hides at Stealth +5, taken here as 10 on its die) and may pick another square.",
-        "ends": false
+        "text": "As a reaction, the pilot about to enter its square notices it (DC 10 + the mine's Stealth bonus of +5) and may pick another square.",
+        "ends": false,
+        "avoids": true,
+        "station": "pilot"
       },
       {
         "skill": "useComputer",
         "dc": 15,
         "requires": "",
-        "text": "The system operator notices it the same way.",
-        "ends": false
+        "text": "As a reaction, the system operator notices it the same way.",
+        "ends": false,
+        "avoids": true,
+        "station": "systemOperator"
       }
     ],
     "special": "",
@@ -55,6 +59,7 @@
     "trigger": "A ship enters its square: an area attack on every ship there.",
     "reactsTo": [
       "vehicle"
-    ]
+    ],
+    "commandAction": "standard"
   }
 }

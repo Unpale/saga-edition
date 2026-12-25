@@ -13,7 +13,8 @@ import { coverAboard } from "./vehicle.mjs";
 import { againstMe, under, pilotOf } from "./fleet.mjs";
 import { bareDamage } from "./unarmed.mjs";
 import { SAGA } from "./config.mjs";
-import { classKeys, rollModifiers, rollOptions, critThreshold, critMargin, collectModifiers, forceDiceFor, actionFor, forceInsteadOf, deflectionLost } from "./modifiers.mjs";
+import { unfamiliarLine } from "./biotech.mjs";
+import { barredBy, classKeys, rollModifiers, rollOptions, critThreshold, critMargin, collectModifiers, forceDiceFor, actionFor, forceInsteadOf, deflectionLost } from "./modifiers.mjs";
 import { relay } from "./relay.mjs";
 import { mergePaid } from "./mindfields.mjs";
 import { useEffect, tradesFor, setTrade, isSpent as optionSpent, markUsed, applyRuleEffect, flatFootedTo, endSpentEffects, bearsOn, applyGains } from "./effects.mjs";
@@ -659,6 +660,11 @@ const extraOf = (use, picked) => (use?.versusExtra || picked?.versusMore) ? them
 export async function promptCheck(actor, { mod, flavor, targets, fast = false, untrained = false, attack = null, use = null, optionTargets = [] }) {
   // (Kept from noticing somebody: no such check on them.)
   if ( targets.includes("skill.perception") && (await import("./minddeeds.mjs")).mayNotNotice(actor, targets, use?.call ?? null) ) return null;
+  // Something of theirs rules the skill out (a rage): a player is refused, the GM is told and may go on. (A named use has asked already: skilluse.mjs.)
+  const ruledOut = (attack || use?.barAsked) ? null : targets.filter(t => t.startsWith("skill.") && (t !== "skill.all")).map(t => ({ skill: t.slice(6), by: barredBy(actor.system.modifiers?.reminders, t.slice(6), use?.tags ?? []) })).find(x => x.by);
+  if ( ruledOut ) { ui.notifications.warn(game.i18n.format("SAGA.SkillUse.barredSkill", { name: actor.name, skill: game.i18n.localize(`SAGA.Skill.${ruledOut.skill}`), source: ruledOut.by.source })); if ( !game.user.isGM ) return null; }
+  // A skill check made with biotech its user is not trained for (biotech.mjs): what it takes off, said on the roll.
+  const unfamiliar = sources => attack ? [] : unfamiliarLine(actor, { targets, needs: use?.needs ?? [], useKey: use?.key ?? "", sources });
   const mods = attack?.item ? { ...actor.system.modifiers, reminders: linesFor(actor, attack.item, !!attack.asClub, attack.group ?? "") } : actor.system.modifiers;
   // What is already known about the attack when the dialog opens: the weapon, and where the target is.
   const early = attack ? detectRange(actor, attack.item, attack.thrown) : null;
@@ -710,7 +716,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     // An attack is a standard action of the turn.
     if ( attack && !use?.free && !(await takeAction(actor, "standard", { what: flavor, attack: true })) ) return null;
     // A use of a skill takes the action it says, with its usual difficulty.
-    if ( use?.action && !(await takeAction(actor, use.action, { times: use.optionOf?.({})?.actionTimes ?? use.actionTimes ?? 1, what: flavor, targets })) ) return null;
+    if ( use?.action && !(await takeAction(actor, use.action, { times: use.optionOf?.({})?.actionTimes ?? use.actionTimes ?? 1, what: flavor, targets, named: use?.named ?? "" })) ) return null;
     if ( use?.costsForce && !(await spendForcePoint(actor, { item: use.payer })) ) return null;
     const plainUse = use?.resolve ? use.resolve({}) : null;
     // Rolled at once, with no dialog. A burst or splash weapon is still an area attack; autofire needs the dialog.
@@ -731,7 +737,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
         distance: placedDistance(actor, area) ?? range?.distance ?? null, weaponNames: attack?.names ?? [], allies: situation?.allies ?? null,
         twoWeaponPenalty: twoOn ? SAGA.twoWeaponPenalty : 0,
         when: attack ? [...circumstances({ ranged: attack.kind === "ranged", band: reach.band, melee, range, cover: area ? [] : covers, firing, area, props, situation, twoWeapons: twoOn }), ...(use?.kind ? [use.kind] : [])] : (use?.when ?? []),
-        fixed: [...(plainUse?.fixed ?? []), ...(firing.autofire ? [{ value: SAGA.autofirePenalty, label: game.i18n.localize("SAGA.Area.autofire") }] : []), ...reach.fixed] } });
+        fixed: [...(plainUse?.fixed ?? []), ...(firing.autofire ? [{ value: SAGA.autofirePenalty, label: game.i18n.localize("SAGA.Area.autofire") }] : []), ...reach.fixed, ...unfamiliar([])] } });
   }
 
   // What was already used this encounter or today is shown, but cannot be picked.
@@ -1348,7 +1354,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
   }
   // A use of a skill takes the action it says.
   const useAction = use?.actionOf ? use.actionOf(picked) : use?.action, otherway = use?.optionOf?.(picked) ?? null;
-  if ( useAction && !(await takeAction(actor, useAction, { times: otherway ? (otherway.actionTimes ?? 1) : (use?.actionTimes ?? 1), what: flavor, charge: !!use?.chargeOf?.(picked) })) ) return null;
+  if ( useAction && !(await takeAction(actor, useAction, { times: otherway ? (otherway.actionTimes ?? 1) : (use?.actionTimes ?? 1), what: flavor, charge: !!use?.chargeOf?.(picked), named: use?.named ?? "" })) ) return null;
   if ( use?.costsForce && !(await spendForcePoint(actor, { item: use.payer })) ) return null;
   if ( otherway?.per ) await markUsed(actor, [otherway]);
   await use?.remember?.(picked);
@@ -1381,7 +1387,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     fixed: [...(firing.autofire ? [picked.brace ? { value: SAGA.bracedPenalty, label: game.i18n.localize("SAGA.Area.braced") } : { value: SAGA.autofirePenalty, label: game.i18n.localize("SAGA.Area.autofire") }] : []),
       ...(picked["sit.maim"] ? [{ value: SAGA.maimPenalty, label: game.i18n.localize("SAGA.Situation.maimed") }] : []),
       ...reach.fixed,
-      ...(notice ? noticeFixed(picked.notice, picked.notice === notice.level ? notice.why : "") : []), ...(usePicked?.fixed ?? [])],
+      ...(notice ? noticeFixed(picked.notice, picked.notice === notice.level ? notice.why : "") : []), ...(usePicked?.fixed ?? []), ...unfamiliar([...bonuses, ...notes].map(o => o.source))],
     dc: usePicked?.dc ?? null, outcome: usePicked?.outcome ?? null, gains: usePicked?.gains ?? null, call: use?.call ?? null, private: !!use?.private, power: use?.power ?? null, tags, useKey: use?.key ?? "",
     charged: !!picked["sit.charge"],
     maim: !!picked["sit.maim"],

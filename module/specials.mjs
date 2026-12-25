@@ -15,7 +15,7 @@
  */
 import { SAGA } from "./config.mjs";
 import { collectModifiers, rollModifiers } from "./modifiers.mjs";
-import { takeAction } from "./turn.mjs";
+import { takeAction, spendAction, freshActions } from "./turn.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { fightOf } from "./standing.mjs";
 import { paintBlock } from "./paint.mjs";
@@ -57,6 +57,26 @@ export function ownBurst(w, band, trained = false) {
   if ( !(b?.bands > 0) || !w.autofire || (band >= b.bands) ) return null;
   return { attack: trained ? b.trained : b.attack, dice: b.dice };
 }
+
+/** Whether a burst the one firing has of their own adds no dice with this weapon at that range: beyond the reach of the weapon's own burst, where the weapon says so. */
+export const burstPlain = (w, band) => !!w?.burstOwn?.farPlain && (w.burstOwn.bands > 0) && (band >= w.burstOwn.bands);
+
+/** What changing a craft's mode costs (set up to fire, or under way again): null where its statistics give no action for it. */
+export const modeCost = s => (s?.firingMode && s.firingAction) ? { kind: s.firingAction, times: Math.max(1, s.firingTimes ?? 1) } : null;
+
+/**
+ * One press of the mode key: what is paid now, how many are paid with it, and whether the change is made. Actions that all fit in one turn are
+ * paid together; those that do not (two full-round actions) are paid one a turn. `done`: how many were paid on earlier turns.
+ */
+export function modeStep(cost, done = 0) {
+  if ( !cost ) return { pay: null, n: 0, changed: true };
+  if ( (cost.kind === "fullRound") ? (cost.times <= 1) : spendAction(freshActions(), cost.kind, cost.times).ok ) return { pay: { ...cost }, n: cost.times, changed: true };
+  const n = Math.min(cost.times - 1, Math.max(0, done)) + 1;
+  return { pay: { kind: cost.kind, times: 1 }, n, changed: n >= cost.times };
+}
+
+/** Whether a turn's work on the mode was already done this round of this fight (for a seat nobody sits in: no character's actions say so). */
+export const modeWorked = (work, fight) => !!work && !!fight && (work.fight === fight.id) && (work.round === fight.round);
 
 /** What boring into a hull has come to: so much of a grapple check gets past the damage reduction, and the hull gives once the sum is over its threshold. */
 export function boredSoFar(total, result, { dr = 0, threshold = 0 } = {}) {

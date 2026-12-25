@@ -33,6 +33,33 @@
             "group": "",
             "useSkill": "",
             "type": "rage"
+          },
+          {
+            "target": "skill.mechanics",
+            "value": 0,
+            "kind": "barred",
+            "type": "rage",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.stealth",
+            "value": 0,
+            "kind": "barred",
+            "type": "rage",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useTheForce",
+            "value": 0,
+            "kind": "barred",
+            "type": "rage",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
           }
         ],
         "cost": "destinyPoint"

@@ -537,6 +537,8 @@ export const automation = () => ({
     sacrifices: new f.BooleanField(),
     // Its user may act in the surprise round though caught by surprise.
     actsSurprised: new f.BooleanField(),
+    // ... but for these things alone, by name (a Force power): anything else in that round a player is refused (combat.mjs surprisedOnly). Empty: for anything.
+    actsOnlyFor: new f.SetField(new f.StringField()),
     // An attack that missed deals half its damage all the same.
     halfOnMiss: new f.BooleanField(),
     // The thrown weapon that lies where it fell is back in its user's hand.
@@ -1067,6 +1069,8 @@ export const automation = () => ({
     tether: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     tetherSpeed: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     tetherRopes: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    // What the line lifts, in kilograms (0: not given).
+    tetherLifts: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0 }),
     // Used, it brings a minion: a nonheroic character from the compendium up to this level (a formula).
     bringsMinion: new f.StringField({ required: true, blank: true }),
     // The power it lets its user use goes off as it is: nothing chosen for it.
@@ -1911,6 +1915,8 @@ export class HazardData extends BaseItemData {
       // What sets a mine off (none named: anything that comes), and whether it tells friend from foe: not for the side of whoever set it.
       reactsTo: new f.SetField(new f.StringField({ choices: { creature: "SAGA.Hazard.reacts.creature", droid: "SAGA.Hazard.reacts.droid", vehicle: "SAGA.Hazard.reacts.vehicle" } }), { label: "SAGA.Hazard.field.reactsTo" }),
       sparesSetter: new f.BooleanField({ label: "SAGA.Hazard.field.sparesSetter" }),
+      // A mine whoever laid it sets off by command: the action that takes (none: it cannot be).
+      commandAction: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.commandAction", choices: Object.fromEntries(["", "swift", "move", "standard", "fullRound"].map(key => [key, `SAGA.Action.${key || "none"}`])) }),
       // A mine set off by a line of light: how many squares away that line may end (0: it has none). One that is programmed when it is set: the Use Computer check for it (0: it is not).
       beam: int("SAGA.Hazard.field.beam", 0, { min: 0 }),
       programDc: int("SAGA.Hazard.field.programDc", 0, { min: 0 }),
@@ -1986,6 +1992,8 @@ export class HazardData extends BaseItemData {
         ends: new f.BooleanField(),
         // Made as it strikes, it keeps it from happening at all (a trap room asks for it first).
         avoids: new f.BooleanField(),
+        // Aboard a craft that comes to it, the check is whoever has this station's (none named: its pilot's); a craft without that station has no such check.
+        station: new f.StringField({ required: true, blank: true, initial: "", choices: Object.fromEntries(SAGA.crewRoles.map(key => [key, `SAGA.Vehicle.roles.${key}`])) }),
         // The key of a skill use this is (holding one's breath): the button opens that use, with its own DC and results.
         use: new f.StringField({ required: true, blank: true, initial: "" })
       })),

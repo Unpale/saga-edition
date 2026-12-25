@@ -20,7 +20,7 @@
     "steps": 0,
     "persistent": false,
     "prone": false,
-    "effect": "Rages for 5 rounds + its Constitution modifier. It cannot use skills that need patience or concentration, such as Mechanics, Stealth or Use the Force.",
+    "effect": "Rages for 5 rounds + its Constitution modifier.",
     "missEffect": "",
     "recurs": "",
     "recurrence": "",
@@ -52,6 +52,33 @@
       {
         "target": "damage.melee",
         "value": 2,
+        "type": "rage",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.mechanics",
+        "value": 0,
+        "kind": "barred",
+        "type": "rage",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "kind": "barred",
+        "type": "rage",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": 0,
+        "kind": "barred",
         "type": "rage",
         "condition": "",
         "group": "",

@@ -71,11 +71,15 @@ export function orgKinds(them) {
 
 /**
  * Whether something of a character's rules out rolling a skill at all (kind "barred"): the line that does, or null. One for
- * certain uses alone (onlyFor) rules out those.
+ * certain uses alone (onlyFor) rules out those. A line of the kind "unbarred" takes a bar away again.
  */
 export function barredBy(reminders, skill, tags = []) {
-  const low = tags.map(t => String(t).toLowerCase());
-  return (reminders ?? []).find(r => (r.kind === "barred") && [`skill.${skill}`, "skill.all"].includes(r.target) && (!r.onlyFor?.length || r.onlyFor.some(t => low.includes(t)))) ?? null;
+  const low = tags.map(t => String(t).trim().toLowerCase()), targets = [`skill.${skill}`, "skill.all"];
+  // What lifts a bar (kind "unbarred"): one of its own bonus type, and, where the line names items ("under"), one an effect of those put.
+  const lifts = (reminders ?? []).filter(r => (r.kind === "unbarred") && targets.includes(r.target));
+  const lifted = bar => lifts.some(u => (!u.type || (u.type === bar.type)) && (!u.under?.length || u.under.includes(bar.of)));
+  // (What an effect bars never rules out the check that puts that effect there: the rage a power starts begins after its own check.)
+  return (reminders ?? []).find(r => (r.kind === "barred") && targets.includes(r.target) && (!r.onlyFor?.length || r.onlyFor.some(t => low.includes(t))) && !(r.lasting && low.includes(r.of)) && !lifted(r)) ?? null;
 }
 
 /** The classes a creature has levels in, as circumstances of a roll made on it ("class:jedi"). */
@@ -177,7 +181,7 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
       // Where this modifier lives and how often it may be used. "span" is the period that ends its
       // uses: its own, or the item's when it shares the item's uses.
       const link = {
-        item: itemId, index, kind: modifier.kind ?? "", keep: modifier.keep ?? "second", rerollBonus: modifier.rerollBonus ?? 0, forceBack: !!modifier.forceBack, rerollSkill: modifier.rerollSkill ?? "", perTarget: !!modifier.perTarget, holdingGroup: String(modifier.holdingGroup ?? "").trim().toLowerCase(),
+        item: itemId, index, of: String(item.of ?? item.name ?? "").trim().toLowerCase(), lasting: item.of !== undefined, under: [...(modifier.under ?? [])].map(n => String(n).trim().toLowerCase()).filter(Boolean), kind: modifier.kind ?? "", keep: modifier.keep ?? "second", rerollBonus: modifier.rerollBonus ?? 0, forceBack: !!modifier.forceBack, rerollSkill: modifier.rerollSkill ?? "", perTarget: !!modifier.perTarget, holdingGroup: String(modifier.holdingGroup ?? "").trim().toLowerCase(),
         notSpecies: [...(modifier.notSpecies ?? [])].map(name => `species:${name.trim().toLowerCase()}`),
         dropCompetence: !!modifier.dropCompetence, dieFrom: modifier.dieFrom ?? 0, dieTo: modifier.dieTo ?? 0, dieAs: modifier.dieAs ?? 0,
         beyond: modifier.beyond ?? 0, inLight: modifier.inLight ?? "", until: modifier.until ?? "",
@@ -390,7 +394,7 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
   for ( const r of reminders ) {
     if ( !targets.includes(r.target) || (leaves.length && (r.value > 0) && leaves.includes(r.type)) ) continue;
     // (What it does to a Force Point's dice is no part of the roll itself.)
-    if ( ["forceAdds", "forcePlus", "forceStep", "forceReroll", "forceInstead", "quicker", "asTwenty", "asTen", "fixed", "rerollDie", "rerollLowest", "untrained", "barred"].includes(r.kind) ) continue;
+    if ( ["forceAdds", "forcePlus", "forceStep", "forceReroll", "forceInstead", "quicker", "asTwenty", "asTen", "fixed", "rerollDie", "rerollLowest", "untrained", "barred", "unbarred"].includes(r.kind) ) continue;
     if ( r.skillUse && !when.includes(r.skillUse) ) continue;
     if ( r.group && !(weaponGroup && sameGroup(r.group, weaponGroup)) ) continue;
     if ( barred(r, weaponGroup) ) continue;
@@ -663,7 +667,7 @@ export function rollOptions(reminders, targets, weaponGroup = "", { when = [], u
       // (Opens a skill to one untrained: asked before the roll, see untrainedWays in skilluse.mjs.)
       case "untrained": break;
       // (Rules the roll out before it is made: see barredBy.)
-      case "barred": break;
+      case "barred": case "unbarred": break;
       case "asTwenty": out.rerolls.push({ ...use, keep: "twenty", least: r.value || 20 }); break;
       case "fixed": out.fixed.push({ ...use, value: r.value }); break;
       // (Offered where what the use takes is chosen; on an attack, as a choice that makes another option cost less.)

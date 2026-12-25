@@ -29,7 +29,9 @@
     "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
-    "rules": [],
+    "rules": [
+      "biotechAdept"
+    ],
     "description": "<p>When you miss with a thrown Razor Bug or Thud Bug, it returns to your hand immediately.</p>",
     "maxUses": 1,
     "usedCount": 0,

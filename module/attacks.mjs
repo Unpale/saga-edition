@@ -138,10 +138,12 @@ export function travelOf(entry) {
 }
 
 /** Caught by surprise, and in it all the same: a place in the surprise round. */
-async function joinSurprise(actor) {
+async function joinSurprise(actor, only = []) {
   const combat = game.combats.find(c => c.started && c.getFlag(ID, "surprise") && c.combatants.some(x => x.actor === actor)), entry = combat?.combatants.find(x => x.actor === actor);
   if ( !entry || (entry.getFlag(ID, "aware") !== false) ) return;
   await entry.setFlag(ID, "aware", true);
+  // (Let in for some things alone, by the effect's own list: combat.mjs surprisedOnly reads them, turn.mjs asks.)
+  if ( only.length ) await entry.setFlag(ID, "only", only);
   if ( entry.initiative === null ) await combat.rollInitiative([entry.id]);
   await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${esc(A("acts", { name: actor.name }))}</p>` });
 }
@@ -163,7 +165,7 @@ async function halfAnyway(item, other, vars) {
 
 /** Do whichever of these an effect says. */
 export async function doAttackDeed(actor, item, def, other, vars) {
-  if ( def.actsSurprised ) await relay("joinSurprise", { actor: actor.uuid });
+  if ( def.actsSurprised ) await relay("joinSurprise", { actor: actor.uuid, only: [...(def.actsOnlyFor ?? [])].map(n => String(n).trim()).filter(Boolean) });
   if ( def.recallsWeapon ) await recall(actor);
   if ( def.halfOnMiss ) await halfAnyway(item, other, vars);
 }
@@ -190,7 +192,7 @@ async function endTried(by, struck, attack) {
 
 /** Called once, at init. */
 export function registerAttacks() {
-  onRelay("joinSurprise", ({ actor }) => { const a = fromUuidSync(actor); return a ? joinSurprise(a) : null; });
+  onRelay("joinSurprise", ({ actor, only }) => { const a = fromUuidSync(actor); return a ? joinSurprise(a, only ?? []) : null; });
   Hooks.on("createChatMessage", async message => {
     const r = message.flags?.[ID]?.roll;
     if ( !game.users.activeGM?.isSelf || !r?.actor || r.initiative ) return;

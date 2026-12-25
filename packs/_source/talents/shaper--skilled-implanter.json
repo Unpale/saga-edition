@@ -19,7 +19,8 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [
-      "gentleImplants"
+      "gentleImplants",
+      "biotechAdept"
     ],
     "description": "<p>When you install a bio-implant with Biotech Surgery, the implant's attack bonus against the recipient's Fortitude Defense is halved.</p>",
     "maxUses": 1,

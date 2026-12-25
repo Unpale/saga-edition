@@ -106,10 +106,12 @@
         "label": "Fire the tether",
         "applies": "self",
         "duration": "manual",
-        "text": "Ascension mode. The dart holds at a point up to 30 squares away; the line pulls its user up, or lets them slide down, 12 squares a round.",
+        "text": "Ascension mode. Firing the dart is a standard action: it holds at a point up to 30 squares away. Riding the line up, or sliding down it, is a move action: 12 squares a round.",
         "tether": 30,
         "tetherSpeed": 12,
-        "tetherRopes": 2
+        "tetherRopes": 2,
+        "action": "standard",
+        "tetherLifts": 720
       }
     ],
     "rules": [],

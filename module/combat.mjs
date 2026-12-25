@@ -1,7 +1,8 @@
 /**
  * The combat sequence.
  *
- *   1. The GM says who is aware of their opponents when the fight starts. If some are and some are not,
+ *   1. Who is aware of their opponents when the fight starts is worked out (surprise.mjs: those in hiding make Stealth
+ *      checks, the others Perception) and the GM may set anyone by hand. If some are and some are not,
  *      there is a surprise round: everyone starts flat-footed, only the aware act, in initiative order,
  *      and each takes a single standard, move or swift action.
  *   2. Whoever has not made an Initiative check makes one, and the regular rounds begin. With no
@@ -92,35 +93,25 @@ const makeCombatClass = () => class SagaCombat extends foundry.documents.Combat 
   }
 
   /**
-   * The fight begins: the GM says who is aware of their opponents.
+   * The fight begins: the GM says who lies in wait, and the checks say who is aware of their opponents.
    * @override
    */
   async startCombat() {
     const everyone = this.combatants.contents;
     let aware = everyone.map(() => true);
     if ( game.user.isGM && (everyone.length > 1) ) {
-      const content = `<div class="saga-roll-dialog"><p class="hint">${escape(L("awareHint"))}</p>
-        ${everyone.map(c => `<label class="saga-tick"><input type="checkbox" name="aware.${c.id}" checked><span>${escape(c.name)}</span></label>`).join("")}
-        <button type="button" data-saga-surprise>${escape(L("askPerception"))}</button></div>`;
-      const picked = await foundry.applications.api.DialogV2.prompt({
-        window: { title: L("awareTitle"), icon: "fa-solid fa-eye" }, classes: ["saga", "saga-roll-window"], position: { width: 380 }, content,
-        ok: { label: L("begin"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object },
-        // Who is aware may be decided by Perception checks: everyone is asked for one.
-        render: (event, dialog) => dialog.element.querySelector("[data-saga-surprise]")?.addEventListener("click", async e => {
-          e.currentTarget.disabled = true;
-          const { postCall } = await import("./skilluse.mjs");
-          return postCall({ skill: "perception", use: "perception-avoid-surprise", dc: null, actors: everyone.map(c => c.actor).filter(Boolean) });
-        }),
-        rejectClose: false
-      });
+      // Who lies in wait, the checks that decide who notices whom, and the GM's own word on any of them (surprise.mjs).
+      const picked = await (await import("./surprise.mjs")).askAwareness(this);
       if ( !picked ) return this; // called off
-      aware = everyone.map(c => !!picked[`aware.${c.id}`]);
+      aware = everyone.map(c => picked.get(c.id) !== false);
     }
     const surprise = hasSurpriseRound(aware);
-    await this.updateEmbeddedDocuments("Combatant", everyone.map((c, i) => ({ _id: c.id, [`flags.${ID}.aware`]: surprise ? aware[i] : true, [`flags.${ID}.acted`]: false, [`flags.${ID}.actions`]: new foundry.data.operators.ForcedDeletion() })));
+    await this.updateEmbeddedDocuments("Combatant", everyone.map((c, i) => ({ _id: c.id, [`flags.${ID}.aware`]: surprise ? aware[i] : true, [`flags.${ID}.acted`]: false, [`flags.${ID}.actions`]: new foundry.data.operators.ForcedDeletion(), [`flags.${ID}.only`]: new foundry.data.operators.ForcedDeletion() })));
     await this.setFlag(ID, "surprise", surprise);
     // Those who act now make their Initiative checks: the opponents' are rolled, the players are asked for theirs.
     await this.#callForInitiative(everyone.filter((c, i) => !surprise || aware[i]));
+    // The fight opens on the turn of the first who is aware: no turn begins for somebody caught unaware (who would stop being flat-footed by it).
+    if ( surprise ) Hooks.once("combatStart", (combat, start) => { const first = (combat === this) ? nextAwareTurn(this.turns.map(isAware), -1) : null; if ( first !== null ) start.turn = first; });
     await super.startCombat();
     if ( surprise ) {
       await say(`<p><strong>${escape(L("surpriseStart"))}</strong></p><p>${escape(L("surpriseRules"))}</p>
@@ -205,6 +196,8 @@ const makeCombatClass = () => class SagaCombat extends foundry.documents.Combat 
   /** The surprise round is over: everyone who has no Initiative check makes one, and the first regular round begins. */
   async endSurpriseRound() {
     await this.setFlag(ID, "surprise", false);
+    const limited = this.combatants.filter(c => c.getFlag(ID, "only"));
+    if ( limited.length ) await this.updateEmbeddedDocuments("Combatant", limited.map(c => ({ _id: c.id, [`flags.${ID}.only`]: new foundry.data.operators.ForcedDeletion() })));
     await this.#callForInitiative(this.combatants.contents);
     await say(`<p><strong>${escape(L("surpriseOver"))}</strong></p>`);
     // The next round, as Foundry begins one: with its turn events, and effects that end then ending.
@@ -251,6 +244,8 @@ export function configureCombat() {
   CONFIG.Combat.documentClass = makeCombatClass();
   Hooks.on("renderCombatTracker", onRenderTracker);
   Hooks.on("preCreateCombatant", keepOut);
+  // A check the GM's client rolls for the window that opens a fight is the GM's alone to see.
+  Hooks.on("preCreateChatMessage", message => { if ( String(message.flags?.[ID]?.roll?.call ?? "").startsWith("surprise:") ) message.updateSource({ blind: true, whisper: game.users.filter(u => u.isGM).map(u => u.id) }); });
   Hooks.on("updateCombatant", (entry, changed) => { if ( "initiative" in changed ) entry.parent?.springTrap?.(); });
 }
 
@@ -265,4 +260,22 @@ export function unawareNow(combat, actor) {
   if ( !combat?.surprise ) return false;
   const entry = entryFor(combat, actor);
   return !!entry && !isAware(entry);
+}
+
+/**
+ * Caught by surprise and acting all the same, but for one thing alone (an effect's `actsSurprised` with what it is for):
+ * the names of what the combatant may do in this surprise round, lower case; empty when nothing limits them.
+ * Whoever lets a surprised creature into the round writes them on its combatant (flag `only`); they go when the round is over.
+ */
+export function surprisedOnly(combat, actor) {
+  if ( !combat?.surprise ) return [];
+  return [...(entryFor(combat, actor)?.getFlag(ID, "only") ?? [])].map(name => String(name).trim().toLowerCase()).filter(Boolean);
+}
+
+/** Whether what a combatant is about to do in the surprise round is something they may do there. */
+export function allowedSurprised(combat, actor, what) {
+  const only = surprisedOnly(combat, actor);
+  const doing = String(what ?? "").trim().toLowerCase();
+  // (What is done is named by its item, and by "item: the part of it" where an item does several things.)
+  return !only.length || only.some(name => (doing === name) || doing.startsWith(`${name}:`));
 }

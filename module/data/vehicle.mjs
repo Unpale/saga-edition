@@ -91,6 +91,10 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
       battlefield: new f.BooleanField({ label: "SAGA.Vehicle.battlefield" }),
       // A weapon platform with a firing mode: set up to fire it cannot move, and under way its weapons cannot fire (state.firing).
       firingMode: new f.BooleanField({ label: "SAGA.Vehicle.firingMode" }),
+      // What changing between the two costs: so many of an action (none: its statistics give no action, and the key costs nothing). Those that do not
+      // fit in one turn are paid a turn at a time; until the last is paid the craft is in neither mode (the flag `modeWork`).
+      firingAction: choice("SAGA.Vehicle.firingAction", ["", "swift", "move", "standard", "fullRound"], "SAGA.Action"),
+      firingTimes: int("SAGA.Vehicle.firingTimes", 1, { min: 1 }),
       // Damage of these kinds is doubled against it (ion vulnerability). What it is immune to; flown by a droid brain, it is immune as a droid is.
       weakTo: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.damageTypes.map(key => [key, `SAGA.DamageType.${key}`])) }), { label: "SAGA.Vehicle.weakTo" }),
       immunities: new f.SetField(new f.StringField({ choices: Object.fromEntries(Object.keys(SAGA.immunities).map(key => [key, `SAGA.Immune.name.${key}`])) }), { label: "SAGA.Vehicle.immunities" }),
@@ -233,7 +237,9 @@ export class VehicleSystemData extends BaseItemData {
       scaleOnly: choice("SAGA.VehicleSystem.scaleOnly", ["", "character", "starship"], "SAGA.VehicleSystem.scales"),
       // A burst of its own, for whoever fires it: out to so many range bands (0: none; 2: point-blank and short), this on the attack, so many dice more;
       // and what the attack takes instead for one who has a burst of their own.
-      burstOwn: new f.SchemaField({ bands: int("SAGA.VehicleSystem.burstBands", 0, { min: 0, max: 4 }), attack: int("SAGA.VehicleSystem.burstAttack"), dice: int("SAGA.VehicleSystem.burstDice", 0, { min: 0 }), trained: int("SAGA.VehicleSystem.burstTrained") }),
+      burstOwn: new f.SchemaField({ bands: int("SAGA.VehicleSystem.burstBands", 0, { min: 0, max: 4 }), attack: int("SAGA.VehicleSystem.burstAttack"), dice: int("SAGA.VehicleSystem.burstDice", 0, { min: 0 }), trained: int("SAGA.VehicleSystem.burstTrained"),
+        // Beyond that range a burst the one firing has of their own (the feat) adds no dice with this weapon.
+        farPlain: new f.BooleanField({ label: "SAGA.VehicleSystem.burstFarPlain" }) }),
       // It bores into a ship: a hit on one alongside fastens the craft to it; after that it is a grapple check, dealt as damage past the shields, until the hull gives.
       bores: new f.BooleanField({ label: "SAGA.VehicleSystem.bores" }),
       // Using it takes the craft's shields and its other weapons until its pilot's next turn.
@@ -244,6 +250,8 @@ export class VehicleSystemData extends BaseItemData {
       // A launcher that lays mines: the hazard a mine is (its uuid), put down on the map as it is fired; the action that takes.
       lays: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.VehicleSystem.lays" }),
       laysAction: choice("SAGA.VehicleSystem.laysAction", ["swift", "standard"], "SAGA.Action", "swift"),
+      // Its mines are made to pass over ships of its own side (their IFF codes): the mine's own `sparesSetter`, for every mine it lays.
+      laysSparing: new f.BooleanField({ label: "SAGA.VehicleSystem.laysSparing" }),
       // Fitted after the craft was built, it adds this share (per cent) to its hit points, or to its speed at character scale (in atmosphere).
       // Of several, the best counts.
       hpPercent: int("SAGA.VehicleSystem.hpPercent", 0, { min: 0 }),

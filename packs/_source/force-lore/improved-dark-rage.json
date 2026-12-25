@@ -19,13 +19,16 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.useTheForce",
+        "target": "skill.all",
         "value": 0,
-        "condition": "Improved Dark Rage: Dark Rage does not bar skills or tasks needing patience and concentration; may be activated in the surprise round even if surprised",
+        "kind": "unbarred",
+        "type": "rage",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "onlyFor": [
-          "Dark Rage"
+        "under": [
+          "Dark Rage",
+          "Unleashed Dark Rage"
         ]
       }
     ],
@@ -37,7 +40,10 @@
         "trigger": "surprised",
         "actsSurprised": true,
         "asks": true,
-        "text": "Dark Rage alone in the surprise round."
+        "text": "",
+        "actsOnlyFor": [
+          "Dark Rage"
+        ]
       }
     ],
     "action": "",

@@ -35,7 +35,10 @@
         "used": 0,
         "when": [],
         "action": "",
-        "skillUse": "perception-avoid-surprise"
+        "skillUse": "perception-avoid-surprise",
+        "onlyFor": [
+          "perception-avoid-surprise"
+        ]
       }
     ],
     "effects": [],

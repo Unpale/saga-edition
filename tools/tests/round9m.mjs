@@ -31,7 +31,7 @@ eq("tumbling", use("acrobatics-tumble").successRules, ["noOpportunity", "tumblin
 eq("opposed uses that tell", ["perception-notice-targets", "perception-sense-deception", "use-computer-use-sensors"].map(n => use(n).learns), ["gm", "gm", "gm"]);
 eq("DCs the game knows", [use("endurance-never-surrender").dcFrom, use("pilot-fly-casual").against, use("pilot-fly-casual").opposedSkill, use("treat-injury-biotech-repair").dcs.map(r => r.dc), use("treat-injury-long-term-care").against, use("use-the-force-wild-sense").against],
   ["damage", "opposed", "perception", [15, 20, 25], "result", "result"]);
-eq("DCs the GM names", ["knowledge-modify-poison", "mechanics-refit-antiquated-vehicle-or-weapon", "perception-avoid-surprise"].map(n => use(n).against), ["gm", "gm", "gm"]);
+eq("DCs the GM names", ["knowledge-modify-poison", "mechanics-refit-antiquated-vehicle-or-weapon", "perception-avoid-surprise"].map(n => use(n).against), ["gm", "gm", "opposed"]);
 // Aid Another.
 eq("Utai: only beside the one helped", doc("species/utai").modifiers.find(m => m.target === "use.sure").when, ["adjacent"]);
 eq("Rapport and Coordinate are one kind of bonus to the help given", [doc("feats/rapport").modifiers.find(m => m.target === "aid.given").type, doc("talents/leadership--coordinate").effects[0].modifiers[0].type, (doc("feats/rapport").effects ?? []).length], ["insight", "insight", 0]);

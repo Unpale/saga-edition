@@ -14,7 +14,7 @@ import { collectModifiers, rollModifiers, actionFor } from "./modifiers.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { markTurn } from "./events.mjs";
 import { announceSurpriseTurn, nextAwareTurn } from "./combat.mjs";
-import { takeAction, takeMovement, takeFollowerMovement, beginTurnActions, tracking, noted, SLOTS } from "./turn.mjs";
+import { takeAction, takeMovement, movedPaid, takeFollowerMovement, beginTurnActions, tracking, noted, SLOTS } from "./turn.mjs";
 import { beginTurnWaiting } from "./waiting.mjs";
 import { applyDamageTo } from "./damage.mjs";
 import { remindTurn } from "./remind.mjs";
@@ -1806,7 +1806,7 @@ async function onTokenMove(token, movement, options) {
   const mover = now ? fight.combatants.find(c => c.tokenId === token.id) : null;
   if ( mover && (mover.getFlag(ID, "movedRound") !== fight.round) ) await mover.setFlag(ID, "movedRound", fight.round);
   // Moving on their own turn is a move action.
-  if ( now && (now.tokenId === token.id) ) await takeMovement(now, movement);
+  if ( now && (now.tokenId === token.id) ) await (options?.sagaPaid ? movedPaid(now, movement) : takeMovement(now, movement));
   // So is a follower's, on its leader's.
   else if ( now && token.actor && (leaderOf(token.actor) === now.actor) ) await takeFollowerMovement(token, movement);
 }
@@ -1882,5 +1882,5 @@ export function amountOf(actor, name) {
 
 export function effectSources(actor) {
   return (actor?.effects ?? []).filter(effect => effect.active && effect.flags?.[ID]?.modifiers?.length)
-    .map(effect => ({ name: effect.name, giver: effect.flags[ID].fromActor ?? "", system: { modifiers: effect.flags[ID].modifiers } }));
+    .map(effect => ({ name: effect.name, of: effect.flags[ID].of ?? "", giver: effect.flags[ID].fromActor ?? "", system: { modifiers: effect.flags[ID].modifiers } }));
 }

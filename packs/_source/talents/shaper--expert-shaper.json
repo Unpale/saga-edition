@@ -38,7 +38,9 @@
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
+    "rules": [
+      "biotechAdept"
+    ],
     "description": "<p>Reroll Treat Injury checks to repair or modify biotech objects; the reroll stands.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
     "maxUses": 1,
     "usedCount": 0,

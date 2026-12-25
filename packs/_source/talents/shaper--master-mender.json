@@ -33,7 +33,9 @@
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
+    "rules": [
+      "biotechAdept"
+    ],
     "description": "<p>A biotech device you temporarily mend moves +4 steps on the condition track. At the end of the scene it moves only -3 steps, and is disabled only if that takes it to -5.</p>",
     "maxUses": 1,
     "usedCount": 0,

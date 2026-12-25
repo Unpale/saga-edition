@@ -58,7 +58,9 @@
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
+    "rules": [
+      "biotechAdept"
+    ],
     "description": "<p>Reroll Knowledge (Life Sciences) checks, and Treat Injury checks for biotech repair; the reroll stands.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
     "maxUses": 1,
     "usedCount": 0,

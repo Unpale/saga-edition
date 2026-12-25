@@ -421,7 +421,8 @@
         "languages": "Yuuzhan Vong",
         "rules": [
           "forceInvisible",
-          "noForcePoints"
+          "noForcePoints",
+          "biotechAdept"
         ],
         "grantsFeats": [],
         "requirements": "",
@@ -434,28 +435,6 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [
-          {
-            "target": "attack.all",
-            "value": 5,
-            "condition": "",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
-            "weaponNames": [
-              "biotech training"
-            ]
-          },
           {
             "target": "skill.useTheForce",
             "value": 0,
@@ -549,7 +528,9 @@
         "effects": [],
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
-        "rules": [],
+        "rules": [
+          "biotechAdept"
+        ],
         "description": "<p>Modify one biotech device, armor, weapon or vehicle at a time to gain one trait. Pay a tenth of its cost or 1,000 credits, whichever is more, work a day per 1,000 credits, then make a DC 20 Mechanics check (no Take 10 or 20); failure loses the credits. Only others with this feat can assist. One device holds only one benefit, and the same benefit is never applied twice.</p>",
         "maxUses": 1,
         "usedCount": 0,
@@ -589,7 +570,8 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [
-          "biotechSurgery"
+          "biotechSurgery",
+          "biotechAdept"
         ],
         "description": "<p>Install a bio-implant on a living being with 1 hour of surgery and a DC 20 Treat Injury check; on a failure, try again after another hour. -5 on yourself. With Surgical Expertise it takes 10 minutes.</p>",
         "maxUses": 1,
@@ -886,7 +868,9 @@
         "effects": [],
         "grantedSkills": [],
         "grantsFeats": [],
-        "rules": [],
+        "rules": [
+          "biotechAdept"
+        ],
         "description": "<p>Reroll Treat Injury checks to repair or modify biotech objects; the reroll stands.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
         "maxUses": 1,
         "usedCount": 0,

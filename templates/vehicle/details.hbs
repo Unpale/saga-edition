@@ -45,6 +45,8 @@
     <label>{{localize "SAGA.Vehicle.computerFriendly"}} <input type="checkbox" name="system.computerFriendly" {{checked system.computerFriendly}}></label>
     <label>{{localize "SAGA.Vehicle.battlefield"}} <input type="checkbox" name="system.battlefield" {{checked system.battlefield}}></label>
     <label>{{localize "SAGA.Vehicle.firingMode"}} <input type="checkbox" name="system.firingMode" {{checked system.firingMode}}></label>
+    {{#if system.firingMode}}<label>{{localize "SAGA.Vehicle.firingAction"}} <select name="system.firingAction">{{selectOptions firingActions selected=system.firingAction localize=true}}</select></label>
+    {{#if system.firingAction}}<label>{{localize "SAGA.Vehicle.firingTimes"}} <input type="number" name="system.firingTimes" value="{{system.firingTimes}}" min="1" step="1"></label>{{/if}}{{/if}}
     <label>{{localize "SAGA.Vehicle.droidBrain"}} <input type="checkbox" name="system.droidBrain" {{checked system.droidBrain}}></label>
     <label>{{localize "SAGA.Vehicle.ramDamage"}} <input type="text" name="system.ramDamage" value="{{system.ramDamage}}" placeholder="–"></label>
     <label>{{localize "SAGA.Vehicle.ramTogether"}} <input type="number" name="system.ramTogether" value="{{system.ramTogether}}" min="0"></label>

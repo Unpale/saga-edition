@@ -656,7 +656,7 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
   const against = answered ? [P("rebukeAgainst", { name: game.messages.get(answered.message.id)?.flags?.[ID]?.power?.name ?? "", total: answered.message.flags[ID].power.ctx?.reflected?.dc ?? answered.message.flags[ID].roll?.total ?? 0 })] : [];
   const message = await promptCheck(actor, { mod: actor.system.skills.useTheForce.total, flavor: `${item.name} (${game.i18n.localize("TYPES.Item.forcePower")}${maintain ? `, ${P("maintained")}` : ""})`,
     targets: ["skill.useTheForce", "skill.all"],
-    use: { action: actionFor(stays), actionOf: picked => actionFor(pickOf(picked)), chargeOf: picked => pickOf(picked).some(o => o.def.atCharge), versus: s.versus || "", kinds, take20: false, power: item.uuid, html: html + asks,
+    use: { named: item.name, action: actionFor(stays), actionOf: picked => actionFor(pickOf(picked)), chargeOf: picked => pickOf(picked).some(o => o.def.atCharge), versus: s.versus || "", kinds, take20: false, power: item.uuid, html: html + asks,
       // What is added to a creature's defense against this use: for its size where the power says so, less what the chosen option takes off.
       versusExtra: them => (s.sizeBonus ? (SAGA.powerSizeBonus[them.system.size] ?? 0) : 0) + guardOf(s, 0) + bought.reduce((n, o) => n + penaltyFor(them, actor, o.def), 0),
       tags: [item.name, "force power", ...desc, ...(s.tags ?? [])],

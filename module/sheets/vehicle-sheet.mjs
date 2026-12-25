@@ -94,6 +94,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     context.sizes = choices(Object.keys(SAGA.vehicleSizes), "SAGA.Vehicle.sizes");
     context.scales = choices(["character", "starship"], "SAGA.Vehicle.scales");
     context.covers = choices(Object.keys(SAGA.crewCover), "SAGA.Vehicle.covers");
+    context.firingActions = { "": "SAGA.Vehicle.firingFree", ...choices(["swift", "move", "standard", "fullRound"], "SAGA.Action") };
     context.stationCovers = { "": V("covers.same"), ...choices(Object.keys(SAGA.crewCover), "SAGA.Vehicle.covers") };
     context.qualities = choices(Object.keys(SAGA.crewQuality), "SAGA.Vehicle.qualities");
     context.roles = choices(SAGA.crewRoles, "SAGA.Vehicle.roles");

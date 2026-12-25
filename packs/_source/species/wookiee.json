@@ -113,7 +113,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "No Mechanics, Stealth, Use the Force or other patient skills. The condition it leaves lasts until 10 minutes of rest.",
+        "text": "The condition it leaves lasts until 10 minutes of rest.",
         "modifiers": [
           {
             "target": "attack.melee",
@@ -130,6 +130,33 @@
             "group": "",
             "useSkill": "",
             "type": "rage"
+          },
+          {
+            "target": "skill.mechanics",
+            "value": 0,
+            "kind": "barred",
+            "type": "rage",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.stealth",
+            "value": 0,
+            "kind": "barred",
+            "type": "rage",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useTheForce",
+            "value": 0,
+            "kind": "barred",
+            "type": "rage",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
           }
         ],
         "action": "swift",

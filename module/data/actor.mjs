@@ -501,7 +501,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       // Where the dark side is strong, its powers come easier to the dark.
       ...(dark ? [{ name: globalThis.game?.i18n?.localize(`SAGA.DarkSite.${this.darkSite}`) ?? this.darkSite, system: { modifiers: [{ target: "skill.useTheForce", value: dark, onlyFor: ["darkSide"] }] } }] : []),
       // The rules of combat that are plain bonuses and penalties: see SAGA.coreRules.
-      ...SAGA.coreRules.map(rule => ({ name: globalThis.game?.i18n?.localize(rule.name) ?? rule.name, system: { modifiers: rule.modifiers } }))];
+      ...SAGA.coreRules.filter(rule => !(rule.spares && this.rules.has(rule.spares))).map(rule => ({ name: globalThis.game?.i18n?.localize(rule.name) ?? rule.name, system: { modifiers: rule.modifiers } }))];
     const gather = () => collectModifiers(adding, resolve, { states, trained: trainedIn, scores: Object.fromEntries(Object.entries(this.abilities).map(([key, ability]) => [key, ability.value])),
       // An enemy craft's effect that robs those near it of their morale and insight bonuses.
       near: nearOf(this.parent),

@@ -20,7 +20,7 @@
  */
 import { SAGA } from "./config.mjs";
 import { rollModifiers, rollOptions } from "./modifiers.mjs";
-import { takeAction } from "./turn.mjs";
+import { takeAction, needAction } from "./turn.mjs";
 import { promptCheck, rerollCheck, forceOnCard } from "./rolls.mjs";
 import { isSpent, spendItemUse, fightOf, aidGiven } from "./effects.mjs";
 import { craftTotals, craftRoll, craftRules, craftWhen, craftToken, around, wingmates, sizeRank, under, fittedNumbers, holdsFire, tacticOn, tacticOptions, startTactic, stopTactic, tacticsAtTurn, clearSquares, putOn, craftEffect, plainText } from "./fleet.mjs";
@@ -30,7 +30,7 @@ import { fireWeapon, rollShotDamage, tractorGrapple, secondPass, openBroadside, 
 import { armed, isRefit } from "./refit.mjs";
 import { dogfight, useManeuver } from "./maneuvers.mjs";
 import { isUnit, isTroops, troopView, troopWeapon, troopStation, unitAct, lend, bombard, unitOrders } from "./battalion.mjs";
-import { crewLines, crewRules, boostChoice, setFireZone, ramOwn, breakSnare, noRestore, noSprint, hyperTimes, shieldShare } from "./specials.mjs";
+import { modeCost, modeStep, modeWorked, crewLines, crewRules, boostChoice, setFireZone, ramOwn, breakSnare, noRestore, noSprint, hyperTimes, shieldShare } from "./specials.mjs";
 
 const ID = "saga-edition";
 const R = () => SAGA.vehicleRules;
@@ -332,7 +332,7 @@ export function vehicleView(vehicle, { solo = false } = {}) {
   const warded = [...vehicle.effects].filter(e => !e.disabled && ((e.flags?.[ID]?.shieldNow ?? 0) > 0));
   const fromEffects = warded.reduce((n, e) => n + e.flags[ID].shieldNow, 0);
   const byEffects = (fromEffects > ((raised?.system.shieldCurrent > 0) ? rating : 0)) ? { effects: warded.map(e => e.id), name: warded[0].name, rating: fromEffects, angled: "", against: [] } : null;
-  const stuck = held || (s.firingMode && s.state.firing) || [...vehicle.effects].some(e => e.active && (e.flags?.[ID]?.engines === "out"));
+  const stuck = held || (s.firingMode && (s.state.firing || !!vehicle.flags?.[ID]?.modeWork)) || [...vehicle.effects].some(e => e.active && (e.flags?.[ID]?.engines === "out"));
   // (Atmospheric thrusters add their share at character scale, where a craft flies in atmosphere; nothing among the stars.)
   const full = (starship ? Math.max(s.speed.starship, ...systems.map(item => item.system.driveSpeed ?? 0)) : withPercent(s.speed.character, bestPercent(systems, "speedPercent"))), less = starship ? (mods.speedStarship ?? 0) : (mods.speed ?? 0);
   // (Slowed, a craft keeps at least a square of its speed.)
@@ -399,7 +399,7 @@ export function weaponView(vehicle, weapon, view = vehicleView(vehicle), from = 
   const shots = shotsLeft(weapon);
   const held = holdsFire(vehicle), mayOne = (vehicle.flags?.[ID]?.holdFire !== "spent") && occupantOf(vehicle, "commander")?.system.rules?.has("combinedFire");
   const reeling = [...vehicle.effects].some(e => e.active && e.flags?.[ID]?.noFire);
-  const blocked = (isOut(weapon) || isDisabled(vehicle, "weapon", weapon.id)) ? "out" : (s.firingMode && !s.state.firing) ? "notFiring" : (w.scaleOnly && (w.scaleOnly !== s.scale)) ? "wrongScale" : reeling ? "reeling" : (held && !mayOne) ? "holdFire" : (pilotWeapon && s.state.dogfight && (s.state.shotDue !== "swift")) ? "dogfight" : view.disabled ? "disabled" : !s.state.powered ? "unpowered" : s.state.allOut ? "allOut" : (counted && (w.ammoLeft < w.least)) ? "empty" : (shots === 0) ? "allFired" : "";
+  const blocked = (isOut(weapon) || isDisabled(vehicle, "weapon", weapon.id)) ? "out" : (s.firingMode && vehicle.flags?.[ID]?.modeWork) ? "changing" : (s.firingMode && !s.state.firing) ? "notFiring" : (w.scaleOnly && (w.scaleOnly !== s.scale)) ? "wrongScale" : reeling ? "reeling" : (held && !mayOne) ? "holdFire" : (pilotWeapon && s.state.dogfight && (s.state.shotDue !== "swift")) ? "dogfight" : view.disabled ? "disabled" : !s.state.powered ? "unpowered" : s.state.allOut ? "allOut" : (counted && (w.ammoLeft < w.least)) ? "empty" : (shots === 0) ? "allFired" : "";
   const bonus = Math.floor((view.legend ? Math.max(view.legend, view.pilot.level, gunner.level) : view.pilot.level) / 2) + w.damageBonus + (view.mods["damage.ranged"] ?? 0) + (view.mods["damage.all"] ?? 0);
   return {
     id: weapon.id, name: weapon.name, img: weapon.img, station, gunner, pilotWeapon, attack, blocked, counted, bonus, proficient,
@@ -517,6 +517,7 @@ export function stationView(vehicle, station, view = vehicleView(vehicle), { own
     costLabel: ["reaction", "free"].includes(a.kind) ? V(`cost.${a.kind}`) : `${times > 1 ? `${times} × ` : ""}${game.i18n.localize(`SAGA.Action.${a.kind}`)}`
   }; });
   // (The bay action costs what the bay asks: two move actions, or two full-round actions for a concealed one.)
+  for ( const a of actions ) if ( a.id === "firingMode" ) { const c = modeCost(s), work = vehicle.flags?.[ID]?.modeWork; if ( c ) Object.assign(a, { cost: c.kind, times: c.times, costLabel: `${c.times > 1 ? `${c.times} × ` : ""}${game.i18n.localize(`SAGA.Action.${c.kind}`)}${work ? ` (${work.n}/${c.times})` : ""}` }); }
   for ( const a of actions ) if ( a.id === "bay" ) { const b = bayCost(vehicle); if ( b ) Object.assign(a, { cost: b.kind, times: b.times, costLabel: `${b.times} × ${game.i18n.localize(`SAGA.Action.${b.kind}`)}` }); }
   const weapons = systemsOf(vehicle).filter(item => (item.system.category === "weapon") && !isRefit(item.system) && firesFrom(vehicle, item, station))
     .map(item => { const w = weaponView(vehicle, item, view, station); return { ...w, attackText: signed(w.attack.total), blockedText: w.blocked ? V(`blocked.${w.blocked}`) : "",
@@ -843,6 +844,7 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
   if ( ["move", "allOut", "attackRun", "ram"].includes(act) ) {
     if ( view.disabled || !s.state.powered ) return ui.notifications.warn(V(view.disabled ? "blocked.disabled" : "blocked.unpowered"));
     if ( view.held ) return ui.notifications.warn(V("blocked.held", { name: view.holder.name }));
+    if ( s.firingMode && vehicle.flags?.[ID]?.modeWork ) return ui.notifications.warn(V("blocked.changing"));
     if ( s.firingMode && s.state.firing ) return ui.notifications.warn(V("blocked.firing"));
     // (An unreliable craft's engines out; something that has snared it: a Pilot check before it moves.)
     if ( ["allOut", "attackRun"].includes(act) && noSprint(vehicle) ) return ui.notifications.warn(V("refuse.noSprint"));
@@ -885,9 +887,22 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
       await state({ fullStop: !s.state.fullStop });
       return say(vehicle, V(s.state.fullStop ? "did.underWay" : "did.fullStop", { name: vehicle.name }));
     // Set up to fire, it stays where it is; under way again, its weapons are silent.
-    case "firingMode":
-      await state({ firing: !s.state.firing });
+    // What the change costs is the craft's own field: none, and the key costs nothing. Until the last of several is paid it is in neither mode.
+    case "firingMode": {
+      const cost = modeCost(s), work = vehicle.flags?.[ID]?.modeWork ?? null, step = modeStep(cost, work?.n ?? 0), fight = fightOf(vehicle) ?? (inFight ? game.combat : null);
+      if ( step.pay ) {
+        const what = `${label} (${vehicle.name})`;
+        if ( crew.actor ) { if ( !(await needAction(crew.actor, step.pay.kind, { times: step.pay.times, what, deed: `vehicle:${act}` })) ) return; }
+        // (A seat nobody sits in has no actions to count: one turn's work in a round.)
+        else if ( modeWorked(work, fight) ) { ui.notifications.warn(V("refuse.modeWorked", { name: vehicle.name })); if ( !game.user.isGM ) return; }
+      }
+      if ( !step.changed ) {
+        await vehicle.setFlag(ID, "modeWork", { n: step.n, fight: fight?.id ?? "", round: fight?.round ?? 0 });
+        return say(vehicle, V(s.state.firing ? "did.modeWorkOff" : "did.modeWorkOn", { name: vehicle.name, n: step.n, of: cost.times, action: game.i18n.localize(`SAGA.Action.${cost.kind}`) }));
+      }
+      await vehicle.update({ "system.state.firing": !s.state.firing, [`flags.${ID}.-=modeWork`]: null });
       return say(vehicle, V(s.state.firing ? "did.underWayMode" : "did.firingMode", { name: vehicle.name }));
+    }
     case "power":
       await state({ powered: !s.state.powered });
       return say(vehicle, V(s.state.powered ? "did.poweredDown" : "did.poweredUp", { name: vehicle.name }));

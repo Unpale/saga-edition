@@ -419,14 +419,15 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   const adjust = every.filter(a => a.holds === null), sure = every.filter(a => a.holds === true);
   const rowNow = dcRows.findIndex(r => autoHolds(r.auto, actor, them) === true);
   // A difficulty that is the GM's to name is the GM's to type: a player rolls and the GM judges it, or asks for the check with its DC.
-  const gmNames = !!use && (use.against === "gm") && !given && !game.user.isGM;
+  // (Asked for with what it is set against, a fight opening: the window that asked judges it, and no difficulty is named or typed.)
+  const gmNames = !!use && (use.against === "gm") && !given && !game.user.isGM && !call?.against;
   // The damage just taken, where that is the DC.
   const hurtDc = (use?.dcFrom === "damage") ? lastHurt(actor) : 0;
   // Climbing where gravity is not the usual; and a jump's running start, known from the turn's movement in a fight (null: its maker says).
   const gravity = (use?.gravityClimb && ["low", "high"].includes(gravityAt(actor))) ? gravityAt(actor) : "";
   const leaps = (use?.leapPer > 0), ranUp = !leaps ? true : (!(use.leapRunUp > 0) || (change("runUp") === 1)) ? true : (() => { const t = turnContext(actor); return t ? (t.moved >= use.leapRunUp) : null; })();
   let lastLeap = null;
-  const asksDc = use && !given && (worked === null) && !gmNames && (["dc", "gm"].includes(use.against) || (use.dcFrom === "attack"));
+  const asksDc = use && !given && (worked === null) && !gmNames && !call?.against && (["dc", "gm"].includes(use.against) || (use.dcFrom === "attack"));
   const offered = lastAttack ? lastAttack.flags[ID].roll.total + harderBy(lastAttack, use) : hurtDc ? hurtDc : hazardDc ? hazardDc : heldDc ? heldDc : (!dcRows.length && use?.dc) ? use.dc : "";
   const signed = n => `${n >= 0 ? "+" : "−"}${Math.abs(n)}`;
   if ( guarded ) facts.push(U(actor.system.rules?.has("shieldsAllies") ? "forAlly" : "forAllyForce", { name: guarded.name }));
@@ -441,6 +442,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   if ( times ) facts.push(U("repeatedFact", { penalty: signed(use.repeatPenalty * times), times }));
   if ( worked !== null ) facts.push(U("dcIs", { dc: worked }));
   if ( gmNames ) facts.push(U("gmNames"));
+  if ( call?.against ) facts.push(call.against.charAt(0).toUpperCase() + call.against.slice(1));
   if ( gravity ) facts.push(U(`gravity.${gravity}`));
   if ( leaps && (use.leapRunUp > 0) && (ranUp !== null) ) facts.push(U(ranUp ? "runUpYes" : "runUpNo", { n: use.leapRunUp }));
   if ( hazardDc ) facts.push(U("dcHazard", { names: borne.map(h => h.name).join(", "), dc: hazardDc }));
@@ -522,7 +524,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
       return (tag !== last) ? actor.setFlag(ID, `useActions.${use.key}`, tag) : null;
     }, take10: use ? use.take10 !== false : true, take20: use ? (use.take20 !== false) && !change("noTake20") : true,
     // (One with a DC of its own is set against no defense: false. Null leaves it to what is usual for the skill.)
-    versus: (use?.against === "defense") ? use.defense : (use?.against === "dc") ? false : null, kinds: use ? [...(use.effectKinds ?? [])] : [], html, call: call?.id ?? null,
+    versus: (use?.against === "defense") ? use.defense : (use?.against === "dc") ? false : null, kinds: use ? [...(use.effectKinds ?? [])] : [], html, call: call?.id ?? null, ...(call?.against ? { notice: false } : {}),
     resolve: (picked = {}) => {
       const ticked = [...adjust.filter(a => picked[`use.adjust.${a.i}`]).map(a => a.i), ...sure.map(a => a.i)];
       const d = use ? useDifficulty(theirDcs.length ? { ...use, dcs: dcRows } : use, { row: (worked !== null) ? "" : (picked["use.row"] ?? ((rowNow >= 0) ? String(rowNow) : "")), typed: (worked !== null) ? worked : (picked["use.typed"] ?? (asksDc ? offered : "")), adjust: ticked }) : { dc: null, label: "", check: [] };
@@ -763,7 +765,8 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   // Aboard a craft: what is on it for every such check aboard counts here as it does at a station.
   const ship = vehicleOf(actor), shipLines = ship ? aboardLines(ship, [`skill.${rolled}`, "skill.all"]) : [];
   const message = await prompt(actor, { mod: by.total + (lent?.value ?? 0), flavor: use ? `${label}: ${use.name}` : label, targets: [`skill.${rolled}`, "skill.all", ...((skill === "initiative") && (rolled !== skill) ? ["initiative"] : [])], untrained: !trainedNow, fast, optionTargets: ((rolled !== skill) && keeps) ? [`skill.${skill}`] : [],
-    use: (carried.length || shipLines.length) ? { ...known, resolve: picked => { const r = known.resolve?.(picked) ?? {}; return { ...r, rerolls: [...(r.rerolls ?? []), ...carried], fixed: [...(r.fixed ?? []), ...shipLines] }; } } : known });
+    // (barAsked: what rules the skill out was looked at above, unless another skill is rolled in its place. needs: the things the use is made with, for biotech.mjs.)
+    use: { ...((carried.length || shipLines.length) ? { ...known, resolve: picked => { const r = known.resolve?.(picked) ?? {}; return { ...r, rerolls: [...(r.rerolls ?? []), ...carried], fixed: [...(r.fixed ?? []), ...shipLines] }; } } : known), barAsked: rolled === skill, needs: use ? [...(use.needs ?? []), ...(use.consumes ?? [])] : [] } });
   if ( message && lent ) await markUsed(actor, [lent]);
   if ( message ) await asked?.done();
   if ( message && use?.spendsPower && actor.isOwner ) await unspentPower(actor, use.spendsPower)?.update({ "system.spent": true });
@@ -1064,13 +1067,13 @@ export async function answererOf(actor) {
 }
 
 /** Post the request: a card with a Roll button for each character. (Asked of a craft, it is its pilot who rolls, as the craft's pilot.) */
-export async function postCall({ skill, alt = "", use = "", dc = null, hidden = false, actors, opposes = null, on = "" }) {
+export async function postCall({ skill, alt = "", use = "", dc = null, hidden = false, actors, opposes = null, on = "", against = "" }) {
   const found = use ? findUse(use) : null, asked = [];
   for ( const a of actors ) { const who = await answererOf(a); asked.push((who !== a) ? { uuid: who.uuid, name: `${who.name} (${a.name})`, craft: a.uuid } : { uuid: a.uuid, name: a.name }); }
   return foundry.documents.ChatMessage.implementation.create({
     speaker: { alias: U("call.speaker") },
     content: `<div class="saga-call"></div>`,
-    flags: { [ID]: { call: { skill, alt, use, useName: found?.name ?? "", dc, hidden, opposes, on, actors: asked } } }
+    flags: { [ID]: { call: { skill, alt, use, useName: found?.name ?? "", dc, hidden, opposes, on, against, actors: asked } } }
   });
 }
 
@@ -1094,7 +1097,7 @@ function renderCall(message, html) {
   const skillName = key => game.i18n.localize(`SAGA.Skill.${key}`);
   const title = `${skillName(call.skill)}${call.alt ? ` ${U("call.or")} ${skillName(call.alt)}` : ""}${call.useName ? `: ${call.useName}` : ""}`;
   // With no DC the rolls are set against each other: the highest is marked.
-  const seen = [...results.values()].filter(n => n !== null), best = (call.dc === null && seen.length > 1) ? Math.max(...seen) : null;
+  const seen = [...results.values()].filter(n => n !== null), best = (call.dc === null && !call.against && seen.length > 1) ? Math.max(...seen) : null;
   const rows = call.actors.map(a => {
     const total = results.get(a.uuid);
     const actor = fromUuidSync(a.uuid);
@@ -1107,7 +1110,7 @@ function renderCall(message, html) {
   }).join("");
   html.classList.remove("saga-note-message");
   html.classList.add("saga-card-message");
-  box.innerHTML = `<div class="saga-card"><header class="sc-head"><b>${escape(title)}</b>${seesDc ? `<small>${escape(U("call.dcIs", { dc: call.dc }))}${call.hidden ? ` (${escape(U("call.secret"))})` : ""}</small>` : ""}</header>
+  box.innerHTML = `<div class="saga-card"><header class="sc-head"><b>${escape(title)}</b>${seesDc ? `<small>${escape(U("call.dcIs", { dc: call.dc }))}${call.hidden ? ` (${escape(U("call.secret"))})` : ""}</small>` : call.against ? `<small>${escape(call.against)}</small>` : ""}</header>
     <div class="sc-rows">${rows}</div></div>`;
   for ( const button of box.querySelectorAll("[data-saga-call-roll]") ) button.addEventListener("click", async event => {
     const actor = fromUuidSync(button.dataset.sagaCallRoll);
@@ -1129,7 +1132,7 @@ function renderCall(message, html) {
     }
     // (Help asked for by whoever is helped, a talent of theirs: it is given as a reaction, at no action of the helper's turn.)
     const asked = (call.use && (skill === call.skill)) ? findUse(call.use, actor) : null;
-    return rollUse(actor, skill, (asked && whom) ? { ...asked, action: "reaction" } : asked, { prompt: promptCheck, fast: event.shiftKey, call: { id: message.id, dc: call.dc, hidden: call.hidden } });
+    return rollUse(actor, skill, (asked && whom) ? { ...asked, action: "reaction" } : asked, { prompt: promptCheck, fast: event.shiftKey, call: { id: message.id, dc: call.dc, hidden: call.hidden, against: call.against || "" } });
   });
 }
 

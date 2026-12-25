@@ -111,6 +111,8 @@ SAGA.rules = ["cannotBeAided", "arctic", "iceGrip", "trackDoublesWill", "natural
   "starshipTactics",
   // Implants and surgery: no drawbacks from a brain implant; able to install cybernetics or bio-implants; twice the natural healing.
   "implantTraining", "cyberneticSurgery", "biotechSurgery", "doubleNaturalHealing",
+  // At home with biotech: none of the -5 for a device that takes training (the tag "biotech training").
+  "biotechAdept",
   // (Round 9, U) Mind-affecting Force powers reach droids; every target has total concealment from it; rides a beast it has charmed; a bonded mount
   // shares its senses with its rider (on the mount, from an effect); climbing (no Dexterity bonus to Reflex Defense), and keeping it all the same.
   "droidMinds", "allConcealedTotal", "ridesCharmed", "attackRunAnyLine", "sharesSenses", "climbing", "keepsDexClimbing",
@@ -354,6 +356,8 @@ SAGA.modifierKinds = ["", "reroll", "rollTwice", "take10", "take20", "minDie", "
   "untrained",
   // The skill (or the uses the line is for) cannot be rolled at all by whoever has this.
   "barred",
+  // ... and what lifts such a bar: one of the same bonus type (a rage's), put by an effect of one of the items its "under" names (empty: any).
+  "unbarred",
   // On damage: one die of the roll rolled again (chosen, or the lowest), the new result standing.
   "rerollDie", "rerollLowest",
   // No reroll of its own: on every reroll of this the better result stands.
@@ -702,6 +706,8 @@ SAGA.holocron = {
   keepers: { jedi: "Compendium.saga-edition.npcs.Actor.sagaNkeeperJedi1", sith: "Compendium.saga-edition.npcs.Actor.sagaNkeeperSith1" }
 };
 
+/** A tether (module/tether.mjs): firing its dart is firing the weapon, unless its effect names another action; riding the line is movement. */
+SAGA.tether = { fire: "standard", ride: "move" };
 SAGA.carryActions = { draw: "move", holster: "move", stow: "move", retrieve: "move", pickUp: "move", handle: "move", drop: "swift", quickDraw: "swift" };
 
 /**
@@ -724,8 +730,9 @@ SAGA.coreRules = [
   { name: "SAGA.Core.disarmTwoHanded", modifiers: [{ target: "attack.all", value: -5, when: ["disarm", "targetTwoHanded"] }] },
   // A lightsaber its wielder built and is attuned to: +1 on its attacks, unless its crystal gives something of its own instead.
   { name: "SAGA.Core.selfBuilt", modifiers: [{ target: "attack.all", value: 1, when: ["attuned", "lightsaber"] }] },
-  // A biotech device that takes training (a weapon carrying the tag "biotech training"): -5 on attacks with it. Who is at home with biotech has a +5 with the same weapons.
-  { name: "SAGA.Core.biotech", modifiers: [{ target: "attack.all", value: -5, weaponNames: ["biotech training"] }] }
+  // A biotech device that takes training (one carrying the tag "biotech training", the GM's mark): -5 on attacks with it, for whoever is not at home with biotech.
+  // (`spares`: a rule of the character's that takes the whole line away. The same -5 on a skill check made with such a device: biotech.mjs.)
+  { name: "SAGA.Core.biotech", spares: "biotechAdept", modifiers: [{ target: "attack.all", value: -5, weaponNames: ["biotech training"] }] }
 ];
 /** A charge: the bonus on the attack, and what it costs the charger's Reflex Defense until their next turn. */
 SAGA.charge = { attack: 2, reflex: -2 };

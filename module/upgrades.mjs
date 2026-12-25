@@ -435,13 +435,15 @@ const fittedTo = (actor, host) => (actor.itemTypes.upgrade ?? []).filter(u => u.
  * The upgrades that count now, as sources of modifiers: each fitted one whose item is in use. A weapon's
  * upgrade has its attack, damage and critical modifiers tied to that one weapon.
  */
+const heldOnly = m => [...(m.holding ?? [])].includes("@host");
 export function upgradeSources(actor, inUse) {
   const out = [];
   for ( const u of (actor?.itemTypes?.upgrade ?? []) ) {
     const host = actor.items.get(u.system.fittedTo);
     if ( !host || !inUse(host) || u.system.off ) continue;
     // (A line of a part may exist only on an item of some sizes, and may read a figure of the item it is on: "@host.fortitude".)
-    const lines = (u.system.modifiers ?? []).filter(m => fitsHostSize(m, host.system)).map(m => String(m.formula ?? "").includes("@host.") ? { ...m, formula: hostNumbers(m.formula, host.system) } : m);
+    // (... and may hold only while the item it is on is in hand: "@host" among the weapons its `holding` names. A Krath weapon is one wielded, not one carried.)
+    const lines = (u.system.modifiers ?? []).filter(m => fitsHostSize(m, host.system) && !(heldOnly(m) && (host.system.carry !== "held"))).map(m => String(m.formula ?? "").includes("@host.") ? { ...m, formula: hostNumbers(m.formula, host.system) } : m).map(m => heldOnly(m) ? { ...m, holding: new Set([...m.holding].filter(n => n !== "@host")) } : m);
     if ( host.type !== "weapon" ) { out.push((lines.length === (u.system.modifiers ?? []).length) && lines.every((m, i) => m === u.system.modifiers[i]) ? u : { id: u.id, name: u.name, type: u.type, system: Object.create(u.system, { modifiers: { value: lines } }) }); continue; }
     // (One that works in another form of the weapon than the one it is in counts for nothing now.)
     if ( u._source?.system?.inForm && !workingParts(host).includes(u) ) continue;

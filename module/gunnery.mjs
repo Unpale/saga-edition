@@ -25,7 +25,7 @@ import { isUnit, unitDistance, sameSquare, waiting } from "./battalion.mjs";
 import { craftToken, craftWhen, craftRoll, craftCrit, againstMe, around, under, wingmates, biggerDice, tierAt, change, putOn, craftEffect, holdsFire, onSquares, spaceIn, apart, reaches, markSquares, craftRules, underFocus, tacticOn, temptersOf } from "./fleet.mjs";
 import { holdLock, isMissile, quarryOf, flyBy, course, aloft } from "./missiles.mjs";
 import { armed, isRefit, switched, shotsWith, linkWords } from "./refit.mjs";
-import { crewKnows, crewLines, crewItem, ownBurst, inZone, boredInto, boreOn, fasten, snare, mayAim, drainPower } from "./specials.mjs";
+import { crewKnows, crewLines, crewItem, ownBurst, burstPlain, inZone, boredInto, boreOn, fasten, snare, mayAim, drainPower } from "./specials.mjs";
 import { weaponGroupOf as groupOf, groupDamage, vehicleView, weaponView, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName, firesFrom } from "./vehicle.mjs";
 
 const ID = "saga-edition";
@@ -142,9 +142,13 @@ export function shotNumbers(vehicle, weapon, wv, target, how = {}) {
   // (A living craft's dovin basal made stronger: a die more with it, the weapon that only wears shields down.)
   // (And where its pilot's swift choice is its strength: state.boost.)
   const dovin = (((vehicle.flags?.[ID]?.trait === "dovinDamage") && (w.wearsShield > 0)) ? (SAGA.yard?.biotech?.dovin?.dice ?? 1) : 0) + (((vehicle.system.state?.boost === "dice") && (w.wearsShield > 0)) ? (vehicle.system.boostDice ?? 0) : 0);
-  const dice = own.dice + craft.dice + exposed.dice + (how.dice ?? 0) + (how.aid?.dice ?? 0) + dovin + (how.ownBurst?.dice ?? 0) + (zoned ? (vehicle.system.zoneDice ?? 0) : 0) - (drained ? 1 : 0);
+  // (A burst of the firer's own, with a weapon whose burst is for close range and farther than that: what that burst adds in dice does not count.)
+  const kept = how.plainBurst?.length ? new Set([...sources].filter(name => !how.plainBurst.includes(name))) : null;
+  const bare = (kept && lines.length) ? rollModifiers(lines, ["damage.ranged"], group, { ...(actor ? rollContext(actor) : {}), against, when, sources: kept, riders: kept, weaponNames: names, distance: how.distance ?? null, craft: kind, skipPlain: !!actor }) : null;
+  const lost = bare ? own.dice - bare.dice : 0;
+  const dice = own.dice - lost + craft.dice + exposed.dice + (how.dice ?? 0) + (how.aid?.dice ?? 0) + dovin + (how.ownBurst?.dice ?? 0) + (zoned ? (vehicle.system.zoneDice ?? 0) : 0) - (drained ? 1 : 0);
   return { when, fixed, lessDR: goesPast("ignore.dr"), lessThreshold: goesPast("ignore.threshold"), ranged: SAGA.vehicleRangePenalties[paid] ?? 0, names, joins, sources: [...sources], craft: kind, group, dice, damage: own.bonus + (actor?.system.modifiers.totals["damage.ranged"] ?? 0) + craft.bonus + exposed.damage,
-    notes: [...own.notes, ...craft.notes, ...(drained ? [V("fire.drained")] : [])], critRange: Math.min(exposed.critRange, craftCrit(vehicle, group)) };
+    notes: [...(bare ?? own).notes, ...craft.notes, ...(drained ? [V("fire.drained")] : []), ...(kept ? [V("fire.burstPlain", { band: V(`band.${BANDS[Math.min(BANDS.length, w.burstOwn.bands) - 1]}`) })] : [])], critRange: Math.min(exposed.critRange, craftCrit(vehicle, group)) };
 }
 
 /**
@@ -301,6 +305,8 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   if ( picked.burstOwn && !mineBurst ) { ui.notifications.warn(V("fire.burstFar")); return null; }
   const ticked = [...options.values()].filter((o, i) => picked[`option.${i}`] && !(mineBurst && bursts(o)));
   const burst = ticked.some(bursts) || !!mineBurst, extra = ticked.reduce((sum, o) => sum + (o.attacks ?? 0), 0);
+  // (Farther than the weapon's own burst reaches, a burst of the gunner's own adds no dice with it: the weapon's field.)
+  const plainBurst = (!mineBurst && burstPlain(w, Number(picked.band) || 0)) ? ticked.filter(bursts).map(o => o.source) : [];
   // Its settings (autofire, a fire-link): changing one is a swift action. A burst or a strafing run is autofire.
   const settings = (again || strike) ? {} : switched(w, { ...picked, autofire: picked.autofire || (mayStrafe && picked.strafe) || (burst && w.autofireOn) });
   const uses = shotsWith(weapon, settings);
@@ -340,7 +346,7 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   if ( !again && (picked.overcharge || overcharged(weapon)) && fightNow ) await weapon.setFlag(ID, "overcharged", { combat: fightNow.id, round: fightNow.round });
   const trade = assault ? (vehicle.flags?.[ID]?.assault ?? 0) : 0;
   const how = { band: Number(picked.band) || 0, guns: Math.max(1, Math.min(wv.guns, Number(picked.guns) || 1)), capital: !!picked.capital, autofire: (!!picked.autofire || burst || !!strike?.spreads) && !squares, burst, overcharge: !!picked.overcharge, pierce: !!picked.pierce,
-    line: squares?.length ?? 0, spread: !!picked.spread, again, sources: ticked.map(o => o.source), ownBurst: mineBurst, strike, attack: strike?.attack ?? 0, aid, helped: helped.value, distance, full: extra > 0,
+    line: squares?.length ?? 0, spread: !!picked.spread, again, sources: ticked.map(o => o.source), ownBurst: mineBurst, plainBurst, strike, attack: strike?.attack ?? 0, aid, helped: helped.value, distance, full: extra > 0,
     dice: (strike?.dice ?? 0) + (picked.overcharge ? 1 : 0), other: (Number(picked.other) || 0) - trade };
   const struck = squares ? mine.parent.tokens.filter(t => (t !== mine) && t.actor && !t.hidden && (reflexOf(t.actor) !== null) && onSquares(spaceIn(t), squares))
     // Among battalions an area is one square: everything in it on the ground, or in the air, as what is aimed at is.
@@ -515,12 +521,13 @@ export async function layMine(vehicle, weapon, view = vehicleView(vehicle), from
   if ( !canvas?.ready ) return null;
   if ( wv.counted && (w.ammoLeft < 1) ) { ui.notifications.warn(V("fire.tooFew", { left: w.ammoLeft, uses: 1, what: w.ammoType || weapon.name })); return null; }
   const { placeHazard, plain } = await import("./hazards.mjs"), h = plain(hazard);
+  if ( w.laysSparing ) h.system.sparesSetter = true;
   const area = await placeHazard({ ...h.system, area: h.system.area || "square" }, "");
   if ( !area ) return null;
   const who = g.actor ?? (from ? (await import("./maneuvers.mjs")).seatOf(vehicle, from) : null);
   if ( who && !(await takeAction(who, w.laysAction || "swift", { what: `${weapon.name} (${vehicle.name})` })) ) return null;
   const id = await relay("explosiveLay", { scene: canvas.scene.id, item: "", count: 1, detonator: "", by: "own", explosive: { hazard: h, area, centre: area.centre ?? area.origin, by: "own", seconds: 0, count: 1, level: canvas.level?.id ?? "",
-    state: "armed", end: null, dc: SAGA.charges.disarm, setDc: 0, setter: g.actor?.uuid ?? vehicle.uuid, setterName: vehicle.name, safe: false, breach: false, ground: "", place: { times: 1, ignoreDR: false }, seen: craftToken(vehicle)?.disposition === CONST.TOKEN_DISPOSITIONS.FRIENDLY } });
+    state: "armed", end: null, dc: SAGA.charges.disarm, setDc: 0, setter: g.actor?.uuid ?? vehicle.uuid, setterName: vehicle.name, side: craftToken(vehicle)?.disposition ?? null, safe: false, breach: false, ground: "", place: { times: 1, ignoreDR: false }, seen: craftToken(vehicle)?.disposition === CONST.TOKEN_DISPOSITIONS.FRIENDLY } });
   if ( typeof id !== "string" ) return null;
   if ( wv.counted ) await weapon.update({ "system.ammoLeft": Math.max(0, w.ammoLeft - 1) });
   await noteFired(weapon, 1);

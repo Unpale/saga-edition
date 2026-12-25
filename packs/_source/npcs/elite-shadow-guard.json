@@ -2122,7 +2122,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "+2 rage bonus on melee attack and melee damage rolls until the end of your turn. No skills or tasks needing patience or concentration.",
+            "text": "+2 rage bonus on melee attack and melee damage rolls until the end of your turn.",
             "modifiers": [
               {
                 "target": "attack.melee",
@@ -2139,6 +2139,33 @@
                 "group": "",
                 "useSkill": "",
                 "type": "rage"
+              },
+              {
+                "target": "skill.mechanics",
+                "value": 0,
+                "kind": "barred",
+                "type": "rage",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              },
+              {
+                "target": "skill.stealth",
+                "value": 0,
+                "kind": "barred",
+                "type": "rage",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              },
+              {
+                "target": "skill.useTheForce",
+                "value": 0,
+                "kind": "barred",
+                "type": "rage",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
               }
             ],
             "atResult": 15
@@ -2153,7 +2180,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "+4 rage bonus on melee attack and melee damage rolls until the end of your turn. No skills or tasks needing patience or concentration.",
+            "text": "+4 rage bonus on melee attack and melee damage rolls until the end of your turn.",
             "modifiers": [
               {
                 "target": "attack.melee",
@@ -2170,6 +2197,33 @@
                 "group": "",
                 "useSkill": "",
                 "type": "rage"
+              },
+              {
+                "target": "skill.mechanics",
+                "value": 0,
+                "kind": "barred",
+                "type": "rage",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              },
+              {
+                "target": "skill.stealth",
+                "value": 0,
+                "kind": "barred",
+                "type": "rage",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              },
+              {
+                "target": "skill.useTheForce",
+                "value": 0,
+                "kind": "barred",
+                "type": "rage",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
               }
             ],
             "atResult": 20
@@ -2184,7 +2238,7 @@
             "rollTarget": "",
             "group": "",
             "addTo": "",
-            "text": "+6 rage bonus on melee attack and melee damage rolls until the end of your turn. No skills or tasks needing patience or concentration.",
+            "text": "+6 rage bonus on melee attack and melee damage rolls until the end of your turn.",
             "modifiers": [
               {
                 "target": "attack.melee",
@@ -2201,6 +2255,33 @@
                 "group": "",
                 "useSkill": "",
                 "type": "rage"
+              },
+              {
+                "target": "skill.mechanics",
+                "value": 0,
+                "kind": "barred",
+                "type": "rage",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              },
+              {
+                "target": "skill.stealth",
+                "value": 0,
+                "kind": "barred",
+                "type": "rage",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              },
+              {
+                "target": "skill.useTheForce",
+                "value": 0,
+                "kind": "barred",
+                "type": "rage",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
               }
             ],
             "atResult": 25
@@ -2210,7 +2291,7 @@
             "duration": "encounter",
             "cost": "forcePoint",
             "label": "Force Point: until the end of the encounter",
-            "text": "Raging until the end of the encounter. No skills or tasks needing patience or concentration.",
+            "text": "Raging until the end of the encounter.",
             "modifiers": [
               {
                 "target": "attack.melee",
@@ -2223,6 +2304,33 @@
                 "value": 0,
                 "formula": "min(6, 2 * floor((@total - 10) / 5))",
                 "type": "rage"
+              },
+              {
+                "target": "skill.mechanics",
+                "value": 0,
+                "kind": "barred",
+                "type": "rage",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              },
+              {
+                "target": "skill.stealth",
+                "value": 0,
+                "kind": "barred",
+                "type": "rage",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
+              },
+              {
+                "target": "skill.useTheForce",
+                "value": 0,
+                "kind": "barred",
+                "type": "rage",
+                "condition": "",
+                "group": "",
+                "useSkill": ""
               }
             ]
           }

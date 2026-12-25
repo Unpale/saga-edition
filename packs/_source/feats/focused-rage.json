@@ -20,33 +20,52 @@
     "modifiers": [
       {
         "target": "skill.all",
-        "value": -5,
-        "condition": "skills that need patience and concentration (normally barred)",
+        "value": 0,
+        "kind": "unbarred",
+        "type": "rage",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
         "state": [
           "raging"
-        ],
-        "confirm": true
+        ]
+      },
+      {
+        "target": "skill.mechanics",
+        "value": -5,
+        "condition": "Focused Rage",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "raging"
+        ]
+      },
+      {
+        "target": "skill.stealth",
+        "value": -5,
+        "condition": "Focused Rage",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "raging"
+        ]
+      },
+      {
+        "target": "skill.useTheForce",
+        "value": -5,
+        "condition": "Focused Rage",
+        "group": "",
+        "useSkill": "",
+        "state": [
+          "raging"
+        ]
       }
     ],
     "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>While raging, you can use skills that need patience and concentration, such as Mechanics, Stealth or Use the Force, at -5.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While raging, you can use skills that need patience and concentration, such as Mechanics, Stealth or Use the Force, at -5.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

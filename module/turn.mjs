@@ -270,6 +270,23 @@ const poolOf = entry => entry.getFlag(ID, "actions") ?? freshActions({ surprise:
 /** Whether the actions of a turn are counted at all: the GM's setting. */
 export const tracking = () => SAGA.options?.actionTracking !== false;
 
+/** Whether an action of this kind is still there to take, on the turn that is this actor's now. Out of a fight, off their turn, or with nothing counted: yes. */
+export function actionLeft(actor, kind, times = 1) {
+  const entry = turnOf(actor);
+  return (!tracking() || !entry) ? true : spendAction(poolOf(entry), kind, times).ok;
+}
+
+/** An action that has to be there to take: with none left a player is refused, the GM is warned and may go on (it is then taken as `takeAction` takes it). */
+export async function needAction(actor, kind, { times = 1, what = "", deed = "" } = {}) {
+  if ( !["standard", "move", "swift", "fullRound"].includes(kind) ) return true;
+  if ( !actionLeft(actor, kind, times) ) {
+    const name = game.i18n.localize(`SAGA.Action.${kind}`);
+    ui.notifications.warn(game.i18n.format("SAGA.Turn.lacks", { name: actor.name, action: (times > 1) ? `${times} × ${name}` : name, what: what || actor.name }));
+    if ( !game.user.isGM ) return false;
+  }
+  return takeAction(actor, kind, { times, what, deed });
+}
+
 /** The actions a creature cannot take now, and what keeps it from them: { slot: why }. */
 export function blockedFor(actor) {
   const out = {};
@@ -373,7 +390,7 @@ export async function shareDeed(actor, deed) {
  * @param {string} [o.deed]   What sort of thing it is, where a leader and followers do it together on one action (see leading.mjs)
  * @returns {Promise<boolean>} Always true: callers go on. (Kept as an answer so that one could ever call it off.)
  */
-export async function takeAction(actor, kind, { times = 1, what = "", charge = false, deed = "", attack = false, targets = [] } = {}) {
+export async function takeAction(actor, kind, { times = 1, what = "", charge = false, deed = "", attack = false, targets = [], named = "" } = {}) {
   // Pinned, a creature takes no action until its holder's next turn begins.
   if ( actor?.statuses?.has("pinned") && ["standard", "move", "swift", "fullRound"].includes(kind) ) {
     ui.notifications.warn(game.i18n.format(game.user.isGM ? "SAGA.Grapple.pinnedGM" : "SAGA.Grapple.pinnedNo", { name: actor.name }));
@@ -397,6 +414,12 @@ export async function takeAction(actor, kind, { times = 1, what = "", charge = f
   // A follower does only what followers can be told to do.
   if ( entry.follower && !mayOrder(kind, deed) ) ui.notifications.info(game.i18n.format("SAGA.Follower.notAnOrder", { what: what || actor.name, leader: entry.leader.name }));
   const had = poolOf(entry);
+  // (`named`: the item whose use this is, where `what` says more than its name: a Force power's check.)
+  // (Round 10, C) In the surprise round though surprised, and for one thing alone (combat.mjs surprisedOnly): a player is refused anything else, the GM is told and may go on.
+  if ( entry.parent?.getFlag?.(ID, "surprise") && entry.getFlag?.(ID, "only") && !(await import("./combat.mjs")).allowedSurprised(entry.parent, actor, named || what) ) {
+    ui.notifications.warn(game.i18n.format("SAGA.Combat.onlyThis", { name: actor.name, only: [...entry.getFlag(ID, "only")].join(", ") }));
+    if ( !game.user.isGM ) return false;
+  }
   // The turn is over for it (a charge was resolved): a player is refused, the GM is told and may go on.
   if ( had.over && !(had.over.may ?? []).includes(kind) ) {
     ui.notifications.warn(game.i18n.format(`SAGA.Turn.over.${had.over.why}`, { name: actor.name }));
@@ -470,6 +493,13 @@ export function squaresMoved(token, movement, before = 0) {
   const cost = history.reduce((sum, waypoint) => sum + (Number.isFinite(waypoint.cost) ? waypoint.cost : 0), 0);
   if ( cost > 0 ) return Math.round(cost / scene.grid.distance);
   return movement ? before + squaresOf(token, movement) : before;
+}
+
+/** The token whose turn it is was moved by something that paid for itself (a ride along a line): its squares are known, and no move action is charged for them. Run by the GM's client. */
+export async function movedPaid(entry, movement = null) {
+  if ( !tracking() ) return;
+  const pool = poolOf(entry), was = pool.raw ?? pool.moved ?? 0, raw = squaresMoved(entry.token, movement, was);
+  return entry.setFlag(ID, "actions", { ...pool, raw, gifted: (pool.gifted ?? 0) + Math.max(0, raw - was), moving: false });
 }
 
 /** The token whose turn it is moved. Run by the GM's client. */

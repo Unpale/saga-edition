@@ -22,7 +22,7 @@ Things decided on but not built yet.
 
 - **Conditional skill modifiers.** Still a choice in the roll window, because nothing on the table holds the fact (20 lines on 13 items): Screech (whether the check needs concentration), Surface Camouflage (whether the scene is out in a desert: scenes and regions carry no kind of ground), Alien Appearance, Faulty System and Paranoid (the quirk's moment, the GM's call), Communication Scanner's +5 (that the message came through it), Xcalq Stealth Pack (whose computer system it is), Croke (which species a piece of gear was made for), Signature Item (which item an opposed check is made with), Electrum Detail (what the listener knows), Stygian-Triprismatic armor (whether the searcher uses sensors), and aboard a craft Hardpoint (-10 with more loaded arrays than the ship's cost modifier: neither number is a field of the craft), Personalized Controls (whom a station was fitted to), Tactical Fire: Battle Standard (inside its area). Poor Vision, Visual Impairment and Audio Glitch are a choice only on Notice Targets and Avoid Surprise.
 - **Rules of gear and talents that stay the GM's call** (the rest of the 51 lines taken off the skills in round 9 are fields now: `tools/authoring/gen-cond-skill-3.mjs`). Force Veil (sensed only within 10 km: no distance in kilometres is held anywhere). Burst Transfer's doubled Binary data (no rule gives an amount of data a round; its half time on Access Information is a field). Watch This (nothing calls a collision for flying through a capital ship's space, so there is nothing to waive). Improved Attack Run (nobody's attack run is checked for a straight line; the card says which rule the pilot flies by). Commander's Prerogative (that turn must use Share Talent or a talent of three trees: what was used in a turn is not recorded; the effect's text says it). Informer's half time (whether conditions are favorable). Droid Socket (the pilot's leave; repairs at the GM's discretion). Anti-Boarding Systems (its doors, turrets and cameras are things the GM puts on a deck map; the craft has the switch). The disguised transponder's two checks before fitting and the IFF transponder without codes (ordinary uses the GM calls for; a forged code is no object).
-- **DCs the rules do not give.** Modify Poison, Refit Antiquated Vehicle or Weapon and Avoid Surprise have no difficulty in their text: the GM names it (on the request for the check, or by rolling it for the character); a player is shown no box to type one in. Question for the owner: should Avoid Surprise be set against the Stealth of the other side by itself when a fight opens (Core Rulebook, Perception, Avoid Surprise; wiki: Perception) — today the GM ticks who is aware in the window that opens the fight.
+- **DCs the rules do not give.** Modify Poison and Refit Antiquated Vehicle or Weapon have no difficulty in their text: the GM names it (on the request for the check, or by rolling it for the character); a player is shown no box to type one in.
 - **Aid Another.** Long-Range Spotter does not check that the ally helped can hear and understand the spotter (the 50 squares are measured). A droid of a command station's pool with no comlink or Remote Processor is said so when it is picked, not refused.
 
 ## NPCs and creatures
@@ -46,20 +46,13 @@ Things decided on but not built yet.
   (no size two above is printed). By the owner's ruling nothing counts minutes, hours or days or the air a mask holds: such a hazard stays on
   the creature with the GM's "comes back now". A trap room's ground (difficult, or flowing one way) is worked out by the active GM's page when
   the room's hazards change; "arctic" and "grip on ice" are rules a creature or its gear is given (no pack entry carries them yet).
-- **Biotech that takes training.** The -5 for using biotech one is not at home with is a rule of its own (a weapon carrying the tag
-  "biotech training"; Yuuzhan Vong are spared it). A ruling is wanted: which devices carry it, and which feats and talents spare their
-  owner. Legacy Era Campaign Guide, Biotech General Template (wiki page "Biotech General Template"): "some Biotech devices may rely on
-  natural power supplies or require specialized training ... Those without such knowledge must apply a -5 penalty to any skill checks or
-  attacks made when using unfamiliar Biotech devices." Today no item of the packs carries the tag, so nobody takes the penalty, and a
-  skill check made with such a device is not touched.
 - **A Bantha Rush in zero gravity.** The rules call it easier and give no number (Core Rulebook, Gravity; wiki page "Gravity"), so nothing
   is added. All else of `tools/authoring/worded-left.md` applies itself now.
 
 ## Weapons and ammunition
 
-- **The tether of the Ascension Gun and the Heavy Variable Blaster.** Fired at a point up to 30 squares away, ridden 12 squares at a time, let go
-  (`module/tether.mjs`). Needs a ruling: the rules give the line's speed (12 squares a round) and no action for firing the dart in Ascension mode
-  or for riding the line; today neither takes an action of the turn. The 720 kg the line lifts is not set against what its rider weighs.
+- **What a tether lifts.** A character has no weight of their own on record: the 720 kg an Ascension Gun's line lifts (`tetherLifts`) is set
+  against what its rider carries alone. The Heavy Variable Blaster's line has no figure (0: nothing is checked).
 
 ## Gear
 
@@ -94,21 +87,13 @@ Things decided on but not built yet.
 
 ## Droids
 
-- **For the owner.** Overprotective's origin is not in the quirk table: it is read as software. A space or gravity mine "has Stealth +5"
-  (Starships of the Galaxy, wiki "Space Mines"): the mines in the compendium are found at DC 15 (the mine taking 10 on its die); say if
-  it should be an opposed roll each time.
+- **For the owner.** Overprotective's origin is not in the quirk table: it is read as software.
 - **Stock droid models.** What a block names that has no rules of its own stays in the droid's notes: the loose tools of a tool kit
   (circular saw, arc welder), one-off weapons given as "as X with Y". The LON-29's block gives base attack +7 where the Officer's rules give +8.
 
 ## Vehicles
 
-- **For the owner.** A craft with a firing mode (AV-7 Antivehicle Cannon, MPTL-2a): the statistics give the two modes and no action for
-  changing between them (wiki "AV-7 Antivehicle Cannon"). Today the pilot's or gunner's Firing mode key costs no action: say what it should cost.
 - **Atmospheric thrusters** add their share at character scale, taken as "in atmosphere"; a fight at character scale in space counts them too.
-- **For the owner.** The A519 Invader's twin laser cannons (Legacy Era Campaign Guide, wiki "A519 Invader Close Support Starfighter"): anyone may
-  fire a burst with them at point-blank or short range, and one who has Burst Fire does so at -2. The page goes on: "Pilots with Burst Fire can
-  also use it for attacks at greater Ranges, but do not benefit from the additional damage indicated below." Today a pilot with the feat fires
-  the feat's own burst beyond short range as with any weapon (-5, two dice more): say if that burst should add no dice there.
 - **A craft's own crew** (the feats and talents its statistics give its crew: "What its own crew knows" on the Crew tab). At a seat nobody
   sits in they count for a shot's numbers, more attacks, a burst, the critical multiplier and what the damage ignores. What such a crew has
   as a check of its own (the 181st's Battle Analysis) and a reroll after the dice (Dark Squadron's Assured Attack) come only with a
@@ -117,8 +102,6 @@ Things decided on but not built yet.
 
 ## The Force
 
-- **Force techniques and secrets.** Improved Dark Rage: Dark Rage bars "skills and tasks that need patience or concentration" and nothing
-  says which skills those are, so neither the bar nor the technique that lifts it is enforced (a ruling is wanted: which skills).
 - **Lightsaber-form powers.** Rising Whirlwind's two attacks are not held to two different targets. High Ground Defense knows difficult
   terrain and a low object only as a region of the map that costs more to cross; a low object nobody marked is the GM's to allow.
 - **Networked Mind and the like.** The network holds only while droid and commander each carry a working comlink and neither is jammed.
@@ -145,14 +128,7 @@ only another spelling, and the personal gear of named characters.
   rule also has it move down a condition track of its own, with penalties to its wearer's Reflex Defense alone (Knights of the Old Republic
   Campaign Guide; wiki "Bronzium Cast Armor Template"). The system keeps no condition track for an item.
 - **A natural 1 that is rerolled.** A blade put out or a weapon left not working by a natural 1 stays so when a reroll replaces the die.
-- **For the owner.** (1) An Arkanian weapon "used with an ability that consumes more than one shot in a round (such as Rapid Shot or Double
-  Attack)" overheats (wiki "Arkanian General Template"): the system counts the shots that leave it in one turn, autofire among them, and not an
-  attack of opportunity later in the round. Should it count the whole round, or leave autofire out? (2) A trapped grip burns whoever lit the
-  blade "at the start of each of their turns until it is disarmed" (Jedi Academy Training Manual; wiki "Trapped Grip"): the system goes on
-  until the trap is disarmed, also after the blade is switched off or the weapon let go; the GM ends the effect by hand. Should letting go end
-  it? (3) Confusing a Baktoid droid (Scavenger's Guide to Droids; wiki "Baktoid Combat Automata") names no action: the use counts none.
-  Which action is it? (4) A Krath weapon counts its bearer's Dark Side Score as 1 higher while it is carried on the body; the rule says
-  "wielding". (5) A Pressure Grip does nothing of its own here: every blade goes out as it leaves the hand unless a Blade Lock holds it.
+- **A Pressure Grip** does nothing of its own here: every blade goes out as it leaves the hand unless a Blade Lock holds it.
 - **Maintenance of advanced, refitted and prototype craft** by the week and the month is a note on the template, by the ruling on long
   time-tracking.
 

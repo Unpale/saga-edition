@@ -55,7 +55,7 @@ const run = (notes, items = [], o = {}) => { const j = { name: o.name ?? "Test C
 let j = run("<p>Attack options: Double Attack (Heavy Weapons), Vehicle Focus (Starfighters), Triple Crit, Burst Fire.</p><p>Special actions: Battle Analysis.</p>", [wpn("Laser Cannons")]);
 eq("the crew's feats, with what is chosen for them", [j.system.crewFeats.map(e => `${e.name}:${e.chosen}`), j.system.notes], [["Double Attack:Heavy Weapons", "Vehicle Focus:starfighter", "Triple Crit:Heavy Weapons", "Burst Fire:", "Battle Analysis:"], ""]);
 j = run("<p>Attack options: Burst Fire (Laser Cannons, Twin).</p>", [wpn("Laser Cannons, Twin", { autofire: true })]);
-eq("a burst named for a weapon of the craft is the weapon's own", [j.items[0].system.burstOwn, j.system.crewFeats ?? null, j.system.notes], [{ bands: 2, attack: -5, dice: 2, trained: -2 }, null, ""]);
+eq("a burst named for a weapon of the craft is the weapon's own", [j.items[0].system.burstOwn, j.system.crewFeats ?? null, j.system.notes], [{ bands: 2, attack: -5, dice: 2, trained: -2, farPlain: true }, null, ""]);
 j = run("<p>Attack options: Harpoon Gun.</p>", [wpn("Harpoon Gun", { modifiers: [{ target: "attack.ranged", value: 0, condition: "Harpoon Gun: walkers only. On a hit ..." }] })]);
 eq("a harpoon snares walkers, and its line of words is gone", [j.items[0].system.snares, j.items[0].system.onlyAgainst, j.items[0].system.modifiers, j.system.notes], [true, ["walker"], [], ""]);
 j = run("<p>Plasma Beam Cutter: range not given.</p><p>Special actions: Plasma Beam Cutter.</p>", [wpn("Plasma Beam Cutter", { tractor: true })]);

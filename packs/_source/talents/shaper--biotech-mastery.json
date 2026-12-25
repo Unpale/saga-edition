@@ -49,7 +49,9 @@
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
+    "rules": [
+      "biotechAdept"
+    ],
     "description": "<p>Modifying biotech with Biotech Specialist takes half the time and half the cost. You can take 10 on the Mechanics check even when distracted or threatened, but never take 20.</p>",
     "maxUses": 1,
     "usedCount": 0,

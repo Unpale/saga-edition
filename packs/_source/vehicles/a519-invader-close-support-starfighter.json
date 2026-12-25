@@ -96,7 +96,8 @@
           "bands": 2,
           "attack": -5,
           "dice": 2,
-          "trained": -2
+          "trained": -2,
+          "farPlain": true
         }
       },
       "effects": [],

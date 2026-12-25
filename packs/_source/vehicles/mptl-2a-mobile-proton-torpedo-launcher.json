@@ -79,7 +79,9 @@
     "notes": "",
     "maker": "Loratus Manufacturing",
     "firingMode": true,
-    "battlefield": true
+    "battlefield": true,
+    "firingAction": "fullRound",
+    "firingTimes": 2
   },
   "prototypeToken": {
     "name": "MPTL-2a Mobile Proton Torpedo Launcher",

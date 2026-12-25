@@ -51,7 +51,9 @@
     ],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
+    "rules": [
+      "biotechAdept"
+    ],
     "description": "<p>When you hit with an amphistaff, thud bug or razor bug and the roll also beats the target's Will Defense, it is flat-footed against you until the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
     "maxUses": 1,
     "usedCount": 0,

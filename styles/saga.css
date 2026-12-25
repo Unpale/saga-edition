@@ -4432,3 +4432,17 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-roll-dialog.saga-object-form:not(.saga-attack) .form-group > label { margin: 0; }
 .saga-roll-dialog.saga-object-form:not(.saga-attack) .form-group .hint { grid-column: 2; margin: 0; }
 .saga-roll-dialog.saga-object-form:not(.saga-attack) .form-group.stacked { align-items: start; }
+
+/* Who is aware as a fight opens (module/surprise.mjs): a row for each combatant, what decided it under its name. */
+.saga-surprise .sp-rows { display: flex; flex-direction: column; gap: 6px; max-height: 52vh; overflow-y: auto; }
+.saga-surprise .sp-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 2px 8px; padding: 4px 6px; background: var(--saga-panel); border: 1px solid var(--saga-line); }
+.saga-surprise .sp-name { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 13px; }
+.saga-surprise .sp-name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saga-surprise .sp-name small { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--saga-dim); }
+.saga-surprise .sp-why { grid-column: 1 / -1; margin: 0; min-height: 14px; font-size: 11px; color: var(--saga-cyan); }
+.saga-surprise .sp-why.waiting { color: var(--saga-alert); }
+.saga-surprise .sp-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.saga-surprise .sp-outcome { margin: 0; font-size: 12px; color: var(--saga-text); }
+.saga-roll-dialog.saga-attack.saga-surprise { display: block; }
+.saga-roll-dialog.saga-attack.saga-surprise h4 { margin: 8px 0 6px; }
+.saga-roll-dialog.saga-attack.saga-surprise h4:first-child { margin-top: 0; }

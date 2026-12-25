@@ -10,6 +10,7 @@
  *   place    what the care in placing it does to the structure it lies against: { times, ignoreDR }
  *   gear     the items it was made of, given back when it is picked up; seen: whether the players know of it
  *   beam     a laser mine's line: { from, to, squares }: the square it lies in, the middle of the square its beam ends at, every square of the line
+ *   side     the side (a token disposition) of the craft a launcher laid it from
  *   program  what a mine that is programmed was told to react to: { within, sizes, least, dc, ok }; ok once the check to program it was made
  *
  * A player's client asks and rolls; the GM's client puts things down, judges the checks and does the explosions. Which gear is a timer or a
@@ -323,7 +324,7 @@ function timersDue() {
 async function fire({ scene, id }, user) {
   const region = game.scenes.get(scene)?.regions.get(id), x = dataOf(region);
   if ( !x || (x.state !== "armed") ) return false;
-  if ( !user.isGM && !((x.by === "trigger") && (await fromUuid(x.setter))?.testUserPermission(user, "OWNER")) ) return false;
+  if ( !user.isGM && !(((x.by === "trigger") || ((x.by === "own") && x.hazard.system.commandAction)) && (await fromUuid(x.setter))?.testUserPermission(user, "OWNER")) ) return false;
   await explode(region);
   return true;
 }
@@ -350,6 +351,20 @@ export function reactsTo(h, who) {
   return !(h?.sparesSetter && (who.setterSide !== null) && (who.setterSide !== undefined) && (who.side === who.setterSide));
 }
 
+/**
+ * The checks a craft's crew has to notice a mine it is about to run into (the mine's skills that keep it from happening), each with the
+ * station that makes it: the pilot's where none is named. A check for a station the craft does not have is not there.
+ * @param {object[]} skills    The mine's `skills`
+ * @param {string[]} stations  The roles of the craft's stations
+ * @returns {{index: number, skill: string, dc: number, role: string}[]}
+ */
+export function noticeChecks(skills, stations) {
+  return [...(skills ?? [])].map((s, index) => ({ index, skill: s.skill, dc: s.dc, role: s.station || "pilot", avoids: !!s.avoids })).filter(c => c.avoids && stations.includes(c.role)).map(({ avoids, ...c }) => c);
+}
+
+/** Whether a mine is no secret to whoever comes to it: one of the side that laid it, or one the players have been shown and a craft of theirs. */
+export const mineKnown = (x, side, setterSide, friendly) => ((setterSide !== null) && (setterSide !== undefined) && (side === setterSide)) || (!!x.seen && (side === friendly));
+
 /** Somebody came near a mine: the GM says whether it goes off. */
 function stepped(token, movement) {
   if ( game.users.activeGM?.isSelf ) nearMines(token, movement);
@@ -368,7 +383,9 @@ export function nearMines(token, movement) {
     if ( (x.by !== "own") || (x.state !== "armed") || (!beam && !Number.isInteger(reach)) ) continue;
     // (What it does not react to passes by: a creature over a mine for vehicles, a friend of whoever set a mine that tells them apart.)
     const setter = x.setter ? fromUuidSync(x.setter) : null, theirs = setter ? (token.parent.tokens.find(t => t.actor === setter) ?? setter.prototypeToken) : null;
-    const counts = t => reactsTo(h, { kind: kindOf(t), side: t.disposition, setterSide: theirs?.disposition ?? null }) && meetsProgram(program, { size: t.actor.system.size ?? "", count: Infinity });
+    // (One laid from a craft keeps the side of that craft, `side`: its gunner has no token of their own.)
+    const laidBy = Number.isInteger(x.side) ? x.side : (theirs?.disposition ?? null);
+    const counts = t => reactsTo(h, { kind: kindOf(t), side: t.disposition, setterSide: laidBy }) && meetsProgram(program, { size: t.actor.system.size ?? "", count: Infinity });
     if ( !counts(token) ) continue;
     const zone = { kind: "square", centre: x.centre, radius: Math.max(1, reach ?? 1) }, inside = (p, s = size) => beam ? onBeam({ ...p, ...s }, beam, grid) : inArea({ ...p, ...s }, zone, grid);
     if ( inside(path[0]) || !path.some(p => inside(p)) ) continue;
@@ -376,10 +393,31 @@ export function nearMines(token, movement) {
     const others = program ? token.parent.tokens.filter(t => (t !== token) && t.actor && !t.hidden && counts(t) && inside({ x: t.x, y: t.y }, { w: t.width * grid, h: t.height * grid })).length : 0;
     if ( !meetsProgram(program, { size: token.actor.system.size ?? "", count: 1 + others }) ) continue;
     out.push(region.id);
+    // A craft about to run into one it does not know of: its pilot, and the officer the mine names, may notice it as a reaction; then it stops short.
+    const craft = (token.actor.type === "vehicle") ? token.actor : null, before = path[Math.max(0, path.findIndex(p => inside(p)) - 1)];
+    const checks = (craft && !mineKnown(x, token.disposition, laidBy, CONST.TOKEN_DISPOSITIONS.FRIENDLY)) ? noticeChecks(h.skills, (craft.system.stations ?? []).map(st => st.role)) : [];
+    const who = role => { const st = (craft.system.stations ?? []).find(s => s.role === role), a = st?.actor ? fromUuidSync(st.actor) : null; return (a && (a.type !== "vehicle")) ? a.name : X("notice.crew"); };
     Msg().create({ whisper: Msg().getWhisperRecipients("GM").map(u => u.id), speaker: { alias: x.hazard.name }, content: `<div class="saga-effect-card"><p>${esc(X(beam ? "beam.crossed" : "near", { name: token.name, what: x.hazard.name }))}</p>
+      ${checks.map(c => `<button type="button" data-saga-mine-notice="${token.parent.id}:${region.id}:${token.id}:${c.index}:${Math.round(before.x)}:${Math.round(before.y)}"><i class="fa-solid fa-eye" inert></i> ${esc(X("notice.check", { skill: game.i18n.localize(`SAGA.Skill.${c.skill}`), dc: c.dc, who: who(c.role), role: game.i18n.localize(`SAGA.Vehicle.roles.${c.role}`) }))}</button>`).join("")}
       <button type="button" data-saga-explode="${token.parent.id}:${region.id}:${token.id}"><i class="fa-solid fa-burst" inert></i> ${esc(X("setOff"))}</button></div>` });
   }
   return out;
+}
+
+/**
+ * A reaction of the crew to a mine just ahead: the check of whoever has the station; made, the players are shown the mine and the craft stops
+ * on the last square before it, for its pilot to go another way. Pressed by the GM on the mine's card.
+ */
+async function noticeMine(sceneId, id, tokenId, index, x0, y0) {
+  const scene = game.scenes.get(sceneId), region = scene?.regions.get(id), x = dataOf(region), token = scene?.tokens.get(tokenId), craft = token?.actor;
+  const check = x ? noticeChecks(x.hazard.system.skills, (craft?.system?.stations ?? []).map(st => st.role)).find(c => c.index === Number(index)) : null;
+  if ( !check || (craft?.type !== "vehicle") ) return;
+  const V = await import("./vehicle.mjs"), crew = V.crewNumbers(craft, V.occupantOf(craft, check.role));
+  const r = await V.crewCheck(craft, crew, { skill: check.skill, dc: check.dc, role: check.role, quiet: true, title: X("notice.title", { what: x.hazard.name }) });
+  if ( !r?.pass ) return say(X("notice.missed", { name: crew.name, what: x.hazard.name }), { gm: true });
+  await revealCharge(region);
+  await token.update({ x: Number(x0), y: Number(y0), action: "displace" }, { sagaPushed: true, animate: false });
+  return say(X("notice.made", { name: crew.name, craft: token.name, what: x.hazard.name }));
 }
 
 /* -------------------------------------------- */
@@ -441,6 +479,7 @@ async function menu(scene, id) {
   const near = token && (squaresTo(spaceOf(token), x.centre, scene.grid.size) <= 1), armed = x.state === "armed", mine = !!x.setter && !!fromUuidSync(x.setter)?.isOwner;
   const facts = [X(armed ? "isArmed" : "isLoose"), (gm || mine) ? `${X(`by.${x.by}`)}${x.seconds ? ` (${leftText(armed && x.end ? x.end - shownTime() : x.seconds)})` : ""}` : "", (gm || mine) && x.by !== "own" ? X("dcs", { dc: x.dc }) : "", (gm || mine) ? X("damage", { damage: x.hazard.system.damage }) : "", ((gm || mine) && x.program) ? (x.program.ok ? programText(x.program) : X("program.not")) : ""].filter(Boolean);
   const can = [near && actor && armed ? ["disarm", "fa-scissors"] : null, near && actor && !armed && (x.by !== "own") ? ["set", "fa-screwdriver-wrench"] : null, near && actor && !armed ? ["take", "fa-hand"] : null, near && actor && x.program && !x.program.ok && (gm || mine) ? ["program", "fa-microchip"] : null,
+(armed && (x.by === "own") && x.hazard.system.commandAction && (gm || mine)) ? ["command", "fa-tower-broadcast"] : null,
     gm ? [x.seen ? "hide" : "show", x.seen ? "fa-eye-slash" : "fa-eye"] : null, gm && !armed ? ["arm", "fa-toggle-on"] : null, gm ? ["setOff", "fa-burst"] : null, gm ? ["remove", "fa-trash"] : null].filter(Boolean);
   if ( !can.length ) return ui.notifications.info(X("tooFar", { what: region.name }));
   const did = await foundry.applications.api.DialogV2.wait({ window: { title: region.name, icon: "fa-solid fa-bomb" }, classes: ["saga", "saga-roll-window"], position: { width: 400 }, rejectClose: false, content: `<p>${esc(facts.join(" · "))}</p>`,
@@ -454,6 +493,12 @@ async function menu(scene, id) {
   if ( did === "set" ) return roll(actor, `explosive:${scene.id}:${id}:set`, x.setDc, false);
   if ( did === "program" ) return rollProgram(scene, id, actor, x.program.dc);
   if ( did === "take" ) return relay("explosiveTake", { scene: scene.id, id, actor: actor.uuid });
+  // Set off by command of whoever laid it: the action its field names, of the one who laid it where that is a character.
+  if ( did === "command" ) {
+    const setter = x.setter ? fromUuidSync(x.setter) : null;
+    if ( setter && (setter.type !== "vehicle") && !(await (await import("./turn.mjs")).needAction(setter, x.hazard.system.commandAction, { what: `${X("do.command")} (${region.name})` })) ) return;
+    return relay("explosiveFire", { scene: scene.id, id });
+  }
   if ( did === "setOff" ) return explode(region);
   if ( did === "remove" ) return region.delete();
   if ( did === "arm" ) return change(region, started(x));
@@ -549,6 +594,10 @@ export function registerExplosives() {
   Hooks.on("createChatMessage", message => judge(message));
   Hooks.on("updateChatMessage", message => { if ( judged.has(message.id) ) judge(message, true); });
   Hooks.on("renderChatMessageHTML", (message, html) => {
+    for ( const b of html.querySelectorAll("[data-saga-mine-notice]") ) {
+      if ( !game.user.isGM ) { b.remove(); continue; }
+      b.addEventListener("click", () => { b.disabled = true; noticeMine(...b.dataset.sagaMineNotice.split(":")); });
+    }
     for ( const b of html.querySelectorAll("[data-saga-explode]") ) {
       if ( !game.user.isGM ) { b.remove(); continue; }
       b.addEventListener("click", () => { b.disabled = true; const [scene, id, by] = b.dataset.sagaExplode.split(":"), region = game.scenes.get(scene)?.regions.get(id); if ( region ) explode(region, by); });

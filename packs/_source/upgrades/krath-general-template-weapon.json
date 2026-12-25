@@ -68,7 +68,10 @@
         "type": "",
         "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "holding": [
+          "@host"
+        ]
       }
     ],
     "effects": [

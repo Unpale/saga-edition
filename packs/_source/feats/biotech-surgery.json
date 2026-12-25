@@ -20,7 +20,8 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [
-      "biotechSurgery"
+      "biotechSurgery",
+      "biotechAdept"
     ],
     "description": "<p>Install a bio-implant on a living being with 1 hour of surgery and a DC 20 Treat Injury check; on a failure, try again after another hour. -5 on yourself. With Surgical Expertise it takes 10 minutes.</p>",
     "maxUses": 1,

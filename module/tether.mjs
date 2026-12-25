@@ -6,8 +6,12 @@
  * the wielder rides the line `tetherSpeed` squares toward the point, rising or sinking with it, or lets go. Each firing
  * uses one of the effect's `tetherRopes`. Nothing here knows any weapon: it is all the effect's fields.
  *
- * The rules give the speed along the line (so many squares a round) and no action for riding it: none is taken here.
+ * Firing the dart is firing the weapon: the action its effect names, else a standard action (SAGA.tether.fire). Riding the line is movement:
+ * a move action (SAGA.tether.ride), and no more than `tetherSpeed` squares in a round of a fight (the token's flag `tetherRode`). A player
+ * without the action, or with the round's squares ridden, is refused; the GM is warned and may go on. What the line lifts (`tetherLifts`,
+ * kilograms) is set against what its rider carries: a character has no weight of their own on record.
  */
+import { SAGA } from "./config.mjs";
 
 const ID = "saga-edition";
 const T = (key, data) => data ? game.i18n.format(`SAGA.Tether.${key}`, data) : game.i18n.localize(`SAGA.Tether.${key}`);
@@ -35,6 +39,17 @@ export function rideTo(from, to, speed, size) {
   return { x: from.x + ((to.x - from.x) * f), y: from.y + ((to.y - from.y) * f), up: Math.round((from.up + (rise * f)) * 100) / 100, moved: speed, there: false };
 }
 
+/**
+ * How many squares of a ride are left this round.
+ * @param {number} speed                                   Squares the line covers in a round
+ * @param {{fight: string, round: number, n: number}} rode What was ridden, and when (the token's flag)
+ * @param {{id: string, round: number}|null} fight         The fight under way: none, and nothing is counted
+ */
+export const rideLeft = (speed, rode, fight) => (fight && rode && (rode.fight === fight.id) && (rode.round === fight.round)) ? Math.max(0, Math.round((speed - rode.n) * 100) / 100) : speed;
+
+/** Whether what a rider carries is by itself more than the line lifts (0: no figure for the line). */
+export const tooHeavy = (lifts, carried) => (lifts > 0) && (carried > lifts);
+
 /* -------------------------------------------- */
 /*  On the map                                  */
 /* -------------------------------------------- */
@@ -42,6 +57,10 @@ export function rideTo(from, to, speed, size) {
 const say = (actor, text) => foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${esc(text)}</p>` });
 /** Height on the map is kept in the scene's own units: a square is so many of them. */
 const perSquare = scene => scene.grid.distance || 1;
+const fightNow = actor => [game.combat, ...(game.combats ?? [])].filter(Boolean).find(c => c.started && c.combatants.some(x => x.actor === actor)) ?? null;
+
+/** The action a firing or a ride takes: with none left a player is refused, the GM is warned and may go on. */
+const pay = async (actor, kind, what) => (await import("./turn.mjs")).needAction(actor, kind, { what });
 
 /**
  * The Use of a tether: fire it, or with one holding, ride it or let go.
@@ -56,11 +75,21 @@ export async function useTether(actor, item, index, def) {
   if ( held && (held.item === item.uuid) ) {
     const how = await foundry.applications.api.DialogV2.wait({ window: { title: item.name, icon: "fa-solid fa-link" }, rejectClose: false,
       content: `<p>${esc(T("holds", { n: lineLength(Math.hypot(held.x - mid.x, held.y - mid.y) / size, held.up - mid.up), speed: def.tetherSpeed }))}</p>`,
-      buttons: [...((def.tetherSpeed > 0) ? [{ action: "ride", label: T("ride", { speed: def.tetherSpeed }), icon: "fa-solid fa-angles-up", default: true }] : []), { action: "go", label: T("letGo"), icon: "fa-solid fa-link-slash" }] });
+      buttons: [...((def.tetherSpeed > 0) ? [{ action: "ride", label: T("ride", { speed: rideLeft(def.tetherSpeed, token.getFlag(ID, "tetherRode"), fightNow(actor)) || def.tetherSpeed, action: game.i18n.localize(`SAGA.Action.${SAGA.tether.ride}`) }), icon: "fa-solid fa-angles-up", default: true }] : []), { action: "go", label: T("letGo"), icon: "fa-solid fa-link-slash" }] });
     if ( how === "go" ) { await token.unsetFlag(ID, "tether"); await say(actor, T("released", { name: actor.name })); return true; }
     if ( how !== "ride" ) return false;
-    const r = rideTo(mid, held, def.tetherSpeed, size), spot = canvas.grid.getSnappedPoint({ x: r.x - (token.width * size / 2), y: r.y - (token.height * size / 2) }, { mode: CONST.GRID_SNAPPING_MODES.TOP_LEFT_VERTEX });
-    await token.update({ x: spot.x, y: spot.y, elevation: Math.round(r.up * perSquare(scene) * 100) / 100, ...(r.there ? { [`flags.${ID}.tether`]: new foundry.data.operators.ForcedDeletion() } : {}) });
+    // No more of the line in one round than it covers: a player is refused, the GM is told and may go on.
+    const fight = fightNow(actor), rode = token.getFlag(ID, "tetherRode");
+    let left = rideLeft(def.tetherSpeed, rode, fight);
+    if ( !(left > 0) ) { ui.notifications.warn(T("rodeAll", { name: actor.name, speed: def.tetherSpeed })); if ( !game.user.isGM ) return false; left = def.tetherSpeed; }
+    // More on the rider than the line lifts.
+    const carried = actor.system.load?.weight ?? 0;
+    if ( tooHeavy(def.tetherLifts ?? 0, carried) ) { ui.notifications.warn(T("tooHeavy", { name: actor.name, n: carried, lifts: def.tetherLifts })); if ( !game.user.isGM ) return false; }
+    if ( !(await pay(actor, SAGA.tether.ride, `${item.name}: ${T("riding")}`)) ) return false;
+    const r = rideTo(mid, held, left, size), spot = canvas.grid.getSnappedPoint({ x: r.x - (token.width * size / 2), y: r.y - (token.height * size / 2) }, { mode: CONST.GRID_SNAPPING_MODES.TOP_LEFT_VERTEX });
+    // (The ride's own action is paid: the turn's movement is not charged for these squares again, `sagaPaid`. All else a move sets off still happens.)
+    await token.update({ x: spot.x, y: spot.y, elevation: Math.round(r.up * perSquare(scene) * 100) / 100, ...(r.there ? { [`flags.${ID}.tether`]: new foundry.data.operators.ForcedDeletion() } : {}),
+      ...(fight ? { [`flags.${ID}.tetherRode`]: { fight: fight.id, round: fight.round, n: Math.round(((def.tetherSpeed - left) + r.moved) * 100) / 100 } } : {}) }, { sagaPaid: true });
     await say(actor, T(r.there ? "arrived" : "rode", { name: actor.name, n: r.moved }));
     return true;
   }
@@ -74,6 +103,7 @@ export async function useTether(actor, item, index, def) {
   const up = mid.up + picked, long = lineLength(Math.hypot(at.x - mid.x, at.y - mid.y) / size, picked);
   // Farther than the rope reaches: a player is refused, the GM is told and may.
   if ( long > def.tether ) { ui.notifications.warn(T("tooFar", { n: long, reach: def.tether })); if ( !game.user.isGM ) return false; }
+  if ( !(await pay(actor, def.action || SAGA.tether.fire, `${item.name}: ${T("fire")}`)) ) return false;
   const effects = item.system.toObject().effects;
   effects[index].tetherRopes = Math.max(0, (def.tetherRopes ?? 0) - 1);
   await item.update({ "system.effects": effects });

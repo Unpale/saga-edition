@@ -86,10 +86,39 @@
         "statuses": [
           "raging"
         ],
-        "text": "No skills that need patience, such as Mechanics, Stealth or Use the Force.",
+        "text": "",
         "cost": "forcePoint",
         "roundsFormula": "max(1, 5 + @abilities.con.mod)",
-        "stepsAfter": -1
+        "stepsAfter": -1,
+        "modifiers": [
+          {
+            "target": "skill.mechanics",
+            "value": 0,
+            "kind": "barred",
+            "type": "rage",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.stealth",
+            "value": 0,
+            "kind": "barred",
+            "type": "rage",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          },
+          {
+            "target": "skill.useTheForce",
+            "value": 0,
+            "kind": "barred",
+            "type": "rage",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
       }
     ]
   },

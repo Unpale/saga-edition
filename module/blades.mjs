@@ -102,7 +102,7 @@ async function hiltCheck(actor, skill, dc, flavor) {
   return made ? ((made.flags?.[ID]?.roll?.total ?? 0) >= dc) : null;
 }
 
-/** The trap goes off on whoever lit the blade without disarming it: its damage now, and as each of their turns begins until it is disarmed. */
+/** The trap goes off on whoever lit the blade without disarming it: its damage now, and as each of their turns begins until it is disarmed or the weapon leaves their hand. */
 async function trapBites(actor, item, trap) {
   const t = trap.system, roll = await new foundry.dice.Roll(t.trapDamage).evaluate(), { applyDamageTo } = await import("./damage.mjs");
   await said(actor, B("trapBites", { weapon: item.name, name: actor.name, n: roll.total }));
@@ -158,6 +158,8 @@ export async function switchBlade(actor, item, { free = false } = {}) {
   }
   await item.update({ "system.lit": true });
   if ( hilt.trap && !knows ) await trapBites(actor, item, hilt.trap);
+  // (Lit again by one who knows the trap while it still burns them: disarming it is part of lighting the weapon.)
+  else if ( hilt.trap && burning ) { await burning.delete(); await said(actor, B("trapOff", { name: actor.name, weapon: item.name })); }
 }
 
 /** Said when something is done with a lightsaber whose blade is out. Nothing is refused. */
@@ -178,6 +180,16 @@ export function registerBlades() {
     }
   });
   Hooks.on("updateItem", (item, change, options, userId) => { if ( options.sagaDrawn && (userId === game.user.id) && item.actor && !item.system.lit ) switchBlade(item.actor, item, { free: true }); });
+  // A trapped hilt burns its wielder: out of that creature's hand (dropped, put away, knocked away, handed over) it burns them no longer.
+  // Putting the blade out with the weapon still in hand changes nothing. Done by whoever moved the weapon, or by the GM for one who cannot.
+  const letGo = async (actor, item, userId) => {
+    const burning = actor ? trapOn(actor, item) : null, mover = game.users.get(userId);
+    if ( !burning || !(actor.testUserPermission(mover, "OWNER") ? (userId === game.user.id) : game.users.activeGM?.isSelf) ) return;
+    await burning.delete();
+    return said(actor, B("trapLetGo", { name: actor.name, weapon: item.name }));
+  };
+  Hooks.on("updateItem", (item, change, options, userId) => { if ( item.system?.lightsaber && foundry.utils.hasProperty(change, "system.carry") && (item.system.carry !== "held") ) letGo(item.actor, item, userId); });
+  Hooks.on("deleteItem", (item, options, userId) => { if ( item.system?.lightsaber && item.actor ) letGo(item.actor, item, userId); });
 }
 
 const proficient = item => { const known = item.actor.system.weaponProficiencies, low = t => String(t ?? "").trim().toLowerCase(); return known.has(low(item.system.group)) || known.has(low(item.name)); };
