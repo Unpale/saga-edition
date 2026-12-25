@@ -403,19 +403,15 @@
             "group": "",
             "useSkill": "",
             "skillUse": "use-computer-astrogate"
-          },
-          {
-            "target": "skill.useComputer",
-            "value": 0,
-            "condition": "Navicomputer: astrogation can be attempted untrained",
-            "group": "",
-            "useSkill": ""
           }
         ],
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A superior astrogation computer. Gives +10 on Use Computer checks to astrogate in place of the standard +5, and a character aboard need not be trained in Use Computer to astrogate. A nonstandard modification for starfighters.</p>"
+        "description": "<p>A superior astrogation computer. Gives +10 on Use Computer checks to astrogate in place of the standard +5, and a character aboard need not be trained in Use Computer to astrogate. A nonstandard modification for starfighters.</p>",
+        "grantsUses": [
+          "use-computer-astrogate"
+        ]
       },
       "effects": [],
       "folder": null,

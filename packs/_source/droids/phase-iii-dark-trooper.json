@@ -1331,7 +1331,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
         "costBasis": "",
@@ -1388,20 +1390,15 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.endurance",
-            "value": 0,
-            "condition": "Shield Generator: after spending three swift actions (same or consecutive rounds), DC 20 restores 5 points of lost Shield Rating, up to its normal value",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
         "description": "<p>Deflector shield with Shield Rating 20: damage the droid takes is reduced by its SR, and a hit dealing damage equal to or above the SR lowers the SR by 5. Spending three swift actions on the same or consecutive rounds allows a DC 20 Endurance check to regain 5 SR, up to the normal rating. Only for droids of Large or larger size.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "grantsUses": [
+          "endurance-recharge-droid-shield"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1458,7 +1455,8 @@
         "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
         "builtInWeapons": [],
         "costBasis": "",
-        "part": "communications"
+        "part": "communications",
+        "speech": true
       },
       "effects": [],
       "folder": null,

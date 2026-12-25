@@ -383,27 +383,7 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.perception",
-            "value": 0,
-            "condition": "Low-light vision: ignores concealment (not total concealment) from darkness; still sees color and detail",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "description": "<p><strong>Ability modifiers:</strong> +2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Cheunh.</p><p>Bonus Trained Skill: one extra trained class skill at 1st level. Low-Light Vision: ignores concealment (not total) from darkness and still distinguishes color and detail.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus trained skill is added to the trained skill count. Other traits show as reminders on the rolls they can affect.</em></p>",
         "maxUses": 1,
@@ -1333,7 +1313,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
         "stackable": false,
         "size": "fine"

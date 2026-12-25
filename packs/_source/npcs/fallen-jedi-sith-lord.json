@@ -286,7 +286,7 @@
         "needDarkSideWis": false,
         "needDroid": false,
         "needSpecies": "",
-        "needSpecial": "Must have built their own lightsaber.",
+        "needSpecial": "",
         "features": [],
         "techniqueLevels": [
           "2",
@@ -297,7 +297,8 @@
         ],
         "secretLevels": [],
         "modifiers": [],
-        "description": "<p>A lightsaber-wielding Force user with a full attack progression, a wide choice of talent trees and a Force technique at every even level.</p>"
+        "description": "<p>A lightsaber-wielding Force user with a full attack progression, a wide choice of talent trees and a Force technique at every even level.</p>",
+        "needBuiltLightsaber": true
       },
       "folder": null,
       "sort": 2000
@@ -353,7 +354,7 @@
         "needDarkSideWis": true,
         "needDroid": false,
         "needSpecies": "",
-        "needSpecial": "If the Dark Side Score falls below the Wisdom score, all class features and talents of this class are lost until the two are equal again.",
+        "needSpecial": "",
         "features": [
           {
             "level": 1,
@@ -426,7 +427,7 @@
         "needDarkSideWis": true,
         "needDroid": false,
         "needSpecies": "",
-        "needSpecial": "If the Dark Side Score falls below the Wisdom score, all class features and talents of this class are lost until the two are equal again.",
+        "needSpecial": "",
         "features": [
           {
             "level": 1,
@@ -650,7 +651,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 13,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -714,7 +723,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 15,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -970,7 +987,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 13,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,

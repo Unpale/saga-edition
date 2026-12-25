@@ -363,7 +363,11 @@
             "type": "",
             "condition": "Shaper Lore: checks concerning biotech",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "onlyFor": [
+              "knowledge-expert-knowledge",
+              "knowledge-common-knowledge"
+            ]
           },
           {
             "target": "skill.treatInjury",
@@ -432,8 +436,8 @@
         "modifiers": [
           {
             "target": "attack.all",
-            "value": 0,
-            "condition": "Biotech Proficiency: no penalties when wielding Yuuzhan Vong biotech",
+            "value": 5,
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "",
@@ -447,15 +451,18 @@
             "max": 1,
             "used": 0,
             "when": [],
-            "action": ""
+            "action": "",
+            "weaponNames": [
+              "biotech training"
+            ]
           },
           {
             "target": "skill.useTheForce",
             "value": 0,
-            "condition": "Force Immunity: cannot make Use the Force checks or take Force Sensitivity",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "kind": "",
+            "kind": "barred",
             "keep": "second",
             "rerollBonus": 0,
             "dropCompetence": false,
@@ -465,8 +472,9 @@
             "per": "",
             "max": 1,
             "used": 0,
-            "when": [],
-            "action": ""
+            "action": "",
+            "formula": "",
+            "type": ""
           }
         ],
         "effects": [],
@@ -636,7 +644,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 13,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -1177,7 +1193,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
         "stackable": false,
         "size": "fine",

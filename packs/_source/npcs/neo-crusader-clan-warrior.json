@@ -983,7 +983,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 13,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -1239,7 +1247,24 @@
         "active": false,
         "weaponGroup": "",
         "chosenDefense": "reflex",
-        "modifiers": [],
+        "modifiers": [
+          {
+            "target": "aid.damage",
+            "value": 0,
+            "formula": "@halfLevel",
+            "condition": "Double the Pain: half your level on the damage of the ally you help",
+            "type": "",
+            "group": "",
+            "useSkill": "",
+            "confirm": true,
+            "when": [
+              "aidAlly"
+            ],
+            "allyWithin": 6,
+            "per": "encounter",
+            "max": 1
+          }
+        ],
         "effects": [
           {
             "label": "Guarded Assault",
@@ -1267,31 +1292,6 @@
             "grants": "attack"
           },
           {
-            "label": "Double the Pain",
-            "applies": "allies",
-            "duration": "round",
-            "steps": 0,
-            "tempHp": "",
-            "on": "",
-            "rollTarget": "",
-            "group": "",
-            "addTo": "",
-            "text": "",
-            "modifiers": [
-              {
-                "target": "damage.all",
-                "value": 0,
-                "formula": "@halfLevel",
-                "condition": "",
-                "group": "",
-                "useSkill": ""
-              }
-            ],
-            "action": "free",
-            "uses": "1",
-            "endsOn": "damage"
-          },
-          {
             "label": "Defy the Odds",
             "applies": "self",
             "duration": "encounter",
@@ -1310,7 +1310,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Once per encounter each, as a standard action: Defy the Odds (attack and gain bonus hit points equal to your Constitution score), Double the Pain (Aid Another on an ally's attack within 6 squares adds half your level to its damage), Guarded Assault (attack and gain +2 dodge to Reflex until your next turn starts).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per encounter each, as a standard action: Defy the Odds (attack and gain bonus hit points equal to your Constitution score), Double the Pain (Aid Another on an ally's attack within 6 squares adds half your level to its damage), Guarded Assault (attack and gain +2 dodge to Reflex until your next turn starts).</p><p><em>Guarded Assault and Defy the Odds are used from the Talents tab. Double the Pain is ticked in the attack window with Help an ally.</em></p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1507,45 +1507,6 @@
             "abilityBelow": 0,
             "abilityAtLeast": 0,
             "forItem": ""
-          },
-          {
-            "target": "skill.perception",
-            "value": 0,
-            "condition": "Low-light vision (helmet package, with Armor Proficiency (Medium))",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
-            "type": "equipment"
-          },
-          {
-            "target": "skill.endurance",
-            "value": 0,
-            "condition": "Life support for up to 24 hours",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
           }
         ],
         "effects": [],
@@ -1557,7 +1518,11 @@
         "givesGear": [
           "Built-in Jet Pack (4 Squares)"
         ],
-        "helmet": true
+        "helmet": true,
+        "immune": [
+          "vacuum",
+          "atmosphere"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1963,7 +1928,8 @@
         "rules": [],
         "description": "<p>Forearm-worn computer with Intelligence 12 that does everything a standard datapad does, reads datacards and can be operated with one hand.</p>",
         "stackable": false,
-        "size": "diminutive"
+        "size": "diminutive",
+        "intelligence": 12
       },
       "effects": [],
       "folder": null,
@@ -2009,7 +1975,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
         "stackable": false,
         "size": "fine"
@@ -2062,7 +2030,11 @@
             "value": 0,
             "condition": "Electrobinoculars: range penalty is -1 per 10 squares instead of -5; night mode gives darkvision",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "onlyFor": [
+              "perception-notice-targets",
+              "perception-long-range-spotter"
+            ]
           }
         ],
         "effects": [],
@@ -2437,13 +2409,6 @@
             "target": "moves.fly",
             "value": 4,
             "condition": ""
-          },
-          {
-            "target": "skill.pilot",
-            "value": 0,
-            "condition": "DC 20 when landing after moving more than 12 squares in the same turn, or fall prone",
-            "group": "",
-            "useSkill": ""
           }
         ],
         "effects": [],
@@ -2452,7 +2417,10 @@
         "stackable": false,
         "size": "medium",
         "charges": 10,
-        "chargesLeft": 10
+        "chargesLeft": 10,
+        "grantsUses": [
+          "pilot-land-with-a-jet-pack"
+        ]
       },
       "effects": [],
       "folder": null,

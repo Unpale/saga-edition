@@ -612,25 +612,6 @@
             "used": 0,
             "when": [],
             "action": ""
-          },
-          {
-            "target": "skill.perception",
-            "value": 0,
-            "condition": "Low-Light Vision: ignores concealment (but not total concealment) from darkness",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
           }
         ],
         "effects": [],
@@ -800,7 +781,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 13,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -917,7 +906,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 13,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -1462,7 +1459,8 @@
         "rules": [],
         "description": "<p>Handheld computer with Intelligence 12 that runs programs and can link to larger computer networks directly or by comlink.</p>",
         "stackable": false,
-        "size": "diminutive"
+        "size": "diminutive",
+        "intelligence": 12
       },
       "effects": [],
       "folder": null,
@@ -1514,7 +1512,8 @@
         "size": "fine",
         "plural": "Credit Chips",
         "holdsCredits": true,
-        "creditsWill": 15
+        "creditsWill": 15,
+        "intelligence": 10
       },
       "effects": [],
       "folder": null,

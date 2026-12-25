@@ -287,7 +287,7 @@
         "needDarkSideWis": true,
         "needDroid": false,
         "needSpecies": "",
-        "needSpecial": "If the Dark Side Score falls below the Wisdom score, all class features and talents of this class are lost until the two are equal again.",
+        "needSpecial": "",
         "features": [
           {
             "level": 1,
@@ -499,7 +499,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 13,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -714,7 +722,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 13,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -1818,7 +1834,8 @@
         "rules": [],
         "description": "<p>Handheld device for viewing live or recorded holograms or relaying them over a comlink. Storage device with Intelligence 2 that holds about 1 hour of holo recording or 1,000 holo images.</p>",
         "stackable": false,
-        "size": "diminutive"
+        "size": "diminutive",
+        "intelligence": 2
       },
       "effects": [],
       "folder": null,

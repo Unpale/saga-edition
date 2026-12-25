@@ -451,19 +451,15 @@
             "group": "",
             "useSkill": "",
             "skillUse": "use-computer-astrogate"
-          },
-          {
-            "target": "skill.useComputer",
-            "value": 0,
-            "condition": "Limited navicomputer: stores only two jumps; astrogation can be attempted untrained",
-            "group": "",
-            "useSkill": ""
           }
         ],
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A small astrogation computer for starfighters that holds only two jumps of data, enough to reach a destination and return. As a navicomputer it gives +5 on Use Computer checks to astrogate and lets a character aboard astrogate without being trained in Use Computer.</p>"
+        "description": "<p>A small astrogation computer for starfighters that holds only two jumps of data, enough to reach a destination and return. As a navicomputer it gives +5 on Use Computer checks to astrogate and lets a character aboard astrogate without being trained in Use Computer.</p>",
+        "grantsUses": [
+          "use-computer-astrogate"
+        ]
       },
       "effects": [],
       "folder": null,

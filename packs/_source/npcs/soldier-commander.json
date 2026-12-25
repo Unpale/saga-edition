@@ -458,6 +458,9 @@
           "Influence",
           "Inspiration",
           "Military Tactics"
+        ],
+        "needOrgTypes": [
+          "military"
         ]
       },
       "folder": null,
@@ -1409,7 +1412,8 @@
         "rules": [],
         "description": "<p>Handheld computer with Intelligence 12 that runs programs and can link to larger computer networks directly or by comlink.</p>",
         "stackable": false,
-        "size": "diminutive"
+        "size": "diminutive",
+        "intelligence": 12
       },
       "effects": [],
       "folder": null,
@@ -1459,7 +1463,11 @@
             "value": 0,
             "condition": "Electrobinoculars: range penalty is -1 per 10 squares instead of -5; night mode gives darkvision",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "onlyFor": [
+              "perception-notice-targets",
+              "perception-long-range-spotter"
+            ]
           }
         ],
         "effects": [],

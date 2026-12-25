@@ -457,6 +457,9 @@
           "Influence",
           "Inspiration",
           "Military Tactics"
+        ],
+        "needOrgTypes": [
+          "military"
         ]
       },
       "folder": null,
@@ -1296,7 +1299,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
         "stackable": false,
         "size": "fine"
@@ -1351,7 +1356,8 @@
         "size": "fine",
         "plural": "Credit Chips",
         "holdsCredits": true,
-        "creditsWill": 15
+        "creditsWill": 15,
+        "intelligence": 10
       },
       "effects": [],
       "folder": null,
@@ -1400,7 +1406,8 @@
         "rules": [],
         "description": "<p>Handheld computer with Intelligence 12 that runs programs and can link to larger computer networks directly or by comlink.</p>",
         "stackable": false,
-        "size": "diminutive"
+        "size": "diminutive",
+        "intelligence": 12
       },
       "effects": [],
       "folder": null,

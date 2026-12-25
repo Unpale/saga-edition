@@ -433,25 +433,6 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "skill.endurance",
-            "value": 0,
-            "condition": "Breathe Underwater: cannot drown in water",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
-          },
-          {
             "target": "skill.swim",
             "value": 0,
             "condition": "may reroll; the second result stands",
@@ -500,6 +481,9 @@
         "knows": [
           "Aqualish",
           "Basic"
+        ],
+        "immune": [
+          "drowning"
         ]
       },
       "effects": [],
@@ -1106,7 +1090,11 @@
             "value": 0,
             "condition": "Electrobinoculars: range penalty is -1 per 10 squares instead of -5; night mode gives darkvision",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "onlyFor": [
+              "perception-notice-targets",
+              "perception-long-range-spotter"
+            ]
           }
         ],
         "effects": [],

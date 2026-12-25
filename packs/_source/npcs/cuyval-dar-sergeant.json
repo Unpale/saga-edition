@@ -467,6 +467,9 @@
           "Influence",
           "Inspiration",
           "Military Tactics"
+        ],
+        "needOrgTypes": [
+          "military"
         ]
       },
       "folder": null,

@@ -1983,7 +1983,7 @@
         ],
         "effects": [],
         "rules": [],
-        "description": "<p>For a droid with a Remote Receiver. When it successfully aids another droid linked to the same Remote Processor, the bonus it grants to that droid's check or roll is +5 instead of +2.</p>",
+        "description": "<p>For a droid with a Remote Receiver. When it successfully aids another droid linked to the same Remote Processor, the bonus it grants to that droid's check or roll is +5 instead of +2.</p><p><em>Applied automatically between droids whose receivers are linked to the same Remote Processor.</em></p>",
         "builtInWeapons": [],
         "costBasis": ""
       },
@@ -2042,7 +2042,8 @@
         "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
         "builtInWeapons": [],
         "costBasis": "",
-        "part": "communications"
+        "part": "communications",
+        "speech": true
       },
       "effects": [],
       "folder": null,

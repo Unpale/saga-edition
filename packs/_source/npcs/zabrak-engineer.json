@@ -516,7 +516,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 13,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -1214,7 +1222,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
         "stackable": false,
         "size": "fine"
@@ -1266,7 +1276,8 @@
         "rules": [],
         "description": "<p>Handheld computer with Intelligence 12 that runs programs and can link to larger computer networks directly or by comlink.</p>",
         "stackable": false,
-        "size": "diminutive"
+        "size": "diminutive",
+        "intelligence": 12
       },
       "effects": [],
       "folder": null,
@@ -1315,7 +1326,8 @@
         "rules": [],
         "description": "<p>Case-sized computer with Intelligence 14, able to run fairly complex programs.</p>",
         "stackable": false,
-        "size": "tiny"
+        "size": "tiny",
+        "intelligence": 14
       },
       "effects": [],
       "folder": null,
@@ -1364,7 +1376,8 @@
         "rules": [],
         "description": "<p>Handheld device for viewing live or recorded holograms or relaying them over a comlink. Storage device with Intelligence 2 that holds about 1 hour of holo recording or 1,000 holo images.</p>",
         "stackable": false,
-        "size": "diminutive"
+        "size": "diminutive",
+        "intelligence": 2
       },
       "effects": [],
       "folder": null,

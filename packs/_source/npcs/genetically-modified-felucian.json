@@ -192,44 +192,6 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "skill.endurance",
-            "value": 0,
-            "condition": "Breathe Underwater: cannot drown",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
-          },
-          {
-            "target": "skill.perception",
-            "value": 0,
-            "condition": "Low-light vision: ignores concealment (not total concealment) from darkness",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
-          },
-          {
             "target": "skill.stealth",
             "value": 0,
             "condition": "Natural Camouflage: Sneak only - may reroll and keep the better result",
@@ -301,6 +263,9 @@
         ],
         "familiarWeapons": [
           "felucian skullblade|simple weapons"
+        ],
+        "immune": [
+          "drowning"
         ]
       },
       "effects": [],
@@ -402,7 +367,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "swift",
-        "actionTimes": 2
+        "actionTimes": 2,
+        "needScores": {
+          "str": 13,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,

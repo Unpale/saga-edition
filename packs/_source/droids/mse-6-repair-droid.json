@@ -386,9 +386,14 @@
           {
             "target": "skill.climb",
             "value": 0,
-            "condition": "Wheeled: cannot use the Climb skill",
+            "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "formula": "",
+            "kind": "barred",
+            "action": "",
+            "type": "",
+            "per": ""
           },
           {
             "target": "speed",

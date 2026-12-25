@@ -376,19 +376,15 @@
             "group": "",
             "useSkill": "",
             "skillUse": "use-computer-astrogate"
-          },
-          {
-            "target": "skill.useComputer",
-            "value": 0,
-            "condition": "Limited navicomputer: stores only two jumps; astrogation can be attempted untrained",
-            "group": "",
-            "useSkill": ""
           }
         ],
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>A small astrogation computer for starfighters that holds only two jumps of data, enough to reach a destination and return. As a navicomputer it gives +5 on Use Computer checks to astrogate and lets a character aboard astrogate without being trained in Use Computer.</p>"
+        "description": "<p>A small astrogation computer for starfighters that holds only two jumps of data, enough to reach a destination and return. As a navicomputer it gives +5 on Use Computer checks to astrogate and lets a character aboard astrogate without being trained in Use Computer.</p>",
+        "grantsUses": [
+          "use-computer-astrogate"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -451,15 +447,7 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.useComputer",
-            "value": 0,
-            "condition": "Jamming suite: swift action to jam one starfighter or space transport within 6 squares (starship scale); your Use Computer check opposes its attempts to overcome the jamming",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [
           {
             "label": "Jam starfighter",
@@ -476,9 +464,10 @@
               {
                 "target": "skill.useComputer",
                 "value": -4,
-                "condition": "to use communications while jammed by {source} (starfighter)",
+                "condition": "",
                 "group": "",
-                "useSkill": ""
+                "useSkill": "",
+                "skillUse": "use-computer-use-communications"
               },
               {
                 "target": "skill.useComputer",
@@ -489,9 +478,9 @@
                 "skillUse": "use-computer-use-sensors"
               },
               {
-                "target": "attack.ranged",
+                "target": "fireControl",
                 "value": -4,
-                "condition": "fire control jammed by {source}; cannot lower the ship's Intelligence modifier on attacks below +0",
+                "condition": "",
                 "group": "",
                 "useSkill": ""
               },
@@ -519,9 +508,10 @@
               {
                 "target": "skill.useComputer",
                 "value": -2,
-                "condition": "to use communications while jammed by {source} (space transport)",
+                "condition": "",
                 "group": "",
-                "useSkill": ""
+                "useSkill": "",
+                "skillUse": "use-computer-use-communications"
               },
               {
                 "target": "skill.useComputer",
@@ -532,9 +522,9 @@
                 "skillUse": "use-computer-use-sensors"
               },
               {
-                "target": "attack.ranged",
+                "target": "fireControl",
                 "value": -2,
-                "condition": "fire control jammed by {source}; cannot lower the ship's Intelligence modifier on attacks below +0",
+                "condition": "",
                 "group": "",
                 "useSkill": ""
               },
@@ -550,7 +540,10 @@
         ],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>Blinds one enemy's sensors and fire control. As a swift action pick one starfighter or space transport within 6 squares (starship scale): it takes -4 (starfighter) or -2 (transport) on Use Computer checks to use communications or sensors and on fire control, which cannot drop its Intelligence modifier on attacks below +0. Its system operator can spend a swift action on an opposed Use Computer check to ignore this until their next turn.</p>"
+        "description": "<p>Blinds one enemy's sensors and fire control. As a swift action pick one starfighter or space transport within 6 squares (starship scale): it takes -4 (starfighter) or -2 (transport) on Use Computer checks to use communications or sensors and on fire control, which cannot drop its Intelligence modifier on attacks below +0. Its system operator can spend a swift action on an opposed Use Computer check to ignore this until their next turn.</p>",
+        "grantsUses": [
+          "use-computer-jam-a-ship"
+        ]
       },
       "effects": [],
       "folder": null,

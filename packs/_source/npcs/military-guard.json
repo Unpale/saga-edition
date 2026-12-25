@@ -1940,52 +1940,13 @@
             "used": 0,
             "when": [],
             "action": ""
-          },
-          {
-            "target": "skill.perception",
-            "value": 0,
-            "condition": "Low-light vision",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
-            "type": "equipment"
-          },
-          {
-            "target": "defense.fortitude",
-            "value": 0,
-            "condition": "Snowtrooper variant: immune to extreme cold. Sandtrooper variant: immune to extreme heat",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
           }
         ],
         "effects": [],
         "rules": [
           "lowLightVision"
         ],
-        "description": "<p>A wearer proficient with light armor gains a +2 equipment bonus on Perception checks and low-light vision. Integrated helmet comlink for hands-free communication. The Snowtrooper variant makes the wearer immune to extreme cold, the Sandtrooper variant to extreme heat (both cost 18,000).</p>",
+        "description": "<p>A wearer proficient with light armor gains a +2 equipment bonus on Perception checks and low-light vision. Integrated helmet comlink for hands-free communication. A cold-weather and a hot-weather make are sold as suits of their own (Snowtrooper Armor, Sandtrooper Armor: 18,000).</p>",
         "nickname": "Military Guard Armor",
         "helmet": true
       },

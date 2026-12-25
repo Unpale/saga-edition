@@ -623,7 +623,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 13,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -1427,7 +1435,15 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "label": "Force Point: no effect from a power rebuked twice",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "cardNote": "Force Point: a power rebuked by you and again by its user has no effect on you."
+          }
+        ],
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
@@ -1647,7 +1663,8 @@
         "description": "<p>Security key holding the bearer's clearance, used to access computer data or enter restricted areas. It is a storage device with Intelligence 10, Will Defense 15 and a starting attitude of hostile; failing a Use Computer check against it by 5 or more triggers its self-destruct.</p>",
         "stackable": true,
         "size": "fine",
-        "plural": "Code Cylinders"
+        "plural": "Code Cylinders",
+        "intelligence": 10
       },
       "effects": [],
       "folder": null,

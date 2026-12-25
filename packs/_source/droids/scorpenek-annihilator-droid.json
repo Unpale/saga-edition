@@ -541,7 +541,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 13,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -605,7 +613,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 15,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -965,7 +981,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 13,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -1520,9 +1544,9 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "skill.all",
+            "target": "grapple.versusTrip",
             "value": 5,
-            "condition": "stability bonus on checks to resist being knocked prone",
+            "condition": "",
             "group": "",
             "useSkill": ""
           },
@@ -1589,21 +1613,16 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.mechanics",
-            "value": 0,
-            "condition": "Remote Receiver: DC 20 with a tool kit to link it to a different Remote Processor",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
         "description": "<p>Lets a droid with no internal processor take its instructions from one Remote Processor at a time. Linking it to a different Remote Processor takes a DC 20 Mechanics check and a tool kit.</p>",
         "builtInWeapons": [],
         "costBasis": "",
-        "link": "receiver"
+        "link": "receiver",
+        "grantsUses": [
+          "mechanics-relink-remote-receiver"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1720,7 +1739,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
         "costBasis": "",
@@ -1777,20 +1798,15 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.endurance",
-            "value": 0,
-            "condition": "Shield Generator: after spending three swift actions (same or consecutive rounds), DC 20 restores 5 points of lost Shield Rating, up to its normal value",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
         "description": "<p>Deflector shield with Shield Rating 20: damage the droid takes is reduced by its SR, and a hit dealing damage equal to or above the SR lowers the SR by 5. Spending three swift actions on the same or consecutive rounds allows a DC 20 Endurance check to regain 5 SR, up to the normal rating. Only for droids of Large or larger size.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "grantsUses": [
+          "endurance-recharge-droid-shield"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1847,7 +1863,8 @@
         "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
         "builtInWeapons": [],
         "costBasis": "",
-        "part": "communications"
+        "part": "communications",
+        "speech": true
       },
       "effects": [],
       "folder": null,

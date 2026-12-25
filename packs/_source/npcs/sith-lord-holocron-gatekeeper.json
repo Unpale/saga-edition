@@ -284,7 +284,7 @@
         "needDarkSideWis": true,
         "needDroid": false,
         "needSpecies": "",
-        "needSpecial": "If the Dark Side Score falls below the Wisdom score, all class features and talents of this class are lost until the two are equal again.",
+        "needSpecial": "",
         "features": [
           {
             "level": 1,
@@ -357,7 +357,7 @@
         "needDarkSideWis": true,
         "needDroid": false,
         "needSpecies": "",
-        "needSpecial": "If the Dark Side Score falls below the Wisdom score, all class features and talents of this class are lost until the two are equal again.",
+        "needSpecial": "",
         "features": [
           {
             "level": 1,
@@ -466,7 +466,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 13,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,

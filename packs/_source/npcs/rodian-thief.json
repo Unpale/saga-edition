@@ -407,25 +407,6 @@
             "used": 0,
             "when": [],
             "action": ""
-          },
-          {
-            "target": "skill.perception",
-            "value": 0,
-            "condition": "Low-Light Vision: ignores concealment (but not total concealment) from darkness",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
           }
         ],
         "effects": [],
@@ -1273,13 +1254,6 @@
             "condition": "Breath Mask: 1 hour of air",
             "group": "",
             "useSkill": ""
-          },
-          {
-            "target": "skill.mechanics",
-            "value": 0,
-            "condition": "DC 10 to replace a Breath Mask's filter or atmosphere canister",
-            "group": "",
-            "useSkill": ""
           }
         ],
         "effects": [],
@@ -1290,7 +1264,10 @@
         "immune": [
           "inhaledPoison"
         ],
-        "wear": "body"
+        "wear": "body",
+        "grantsUses": [
+          "mechanics-replace-breath-mask-filter"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1342,7 +1319,8 @@
         "size": "fine",
         "plural": "Credit Chips",
         "holdsCredits": true,
-        "creditsWill": 15
+        "creditsWill": 15,
+        "intelligence": 10
       },
       "effects": [],
       "folder": null,

@@ -781,7 +781,8 @@
         "rules": [],
         "description": "<p>Handheld computer with Intelligence 12 that runs programs and can link to larger computer networks directly or by comlink.</p>",
         "stackable": false,
-        "size": "diminutive"
+        "size": "diminutive",
+        "intelligence": 12
       },
       "effects": [],
       "folder": null,
@@ -831,7 +832,8 @@
         "description": "<p>A set of 10 storage cards (Intelligence 2) used as external storage for a computer; data on them cannot be viewed or edited without one.</p>",
         "stackable": true,
         "size": "fine",
-        "plural": "Packs of Blank Datacards (10)"
+        "plural": "Packs of Blank Datacards (10)",
+        "intelligence": 2
       },
       "effects": [],
       "folder": null,

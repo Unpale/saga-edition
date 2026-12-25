@@ -342,25 +342,6 @@
             "when": [],
             "action": "",
             "skillUse": "swim-swim"
-          },
-          {
-            "target": "skill.perception",
-            "value": 0,
-            "condition": "Low-Light Vision: ignores concealment (but not total concealment) from darkness",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
           }
         ],
         "effects": [],
@@ -502,7 +483,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 13
+        }
       },
       "effects": [],
       "folder": null,

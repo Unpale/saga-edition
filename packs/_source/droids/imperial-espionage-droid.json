@@ -169,7 +169,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 13,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -544,7 +552,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
         "costBasis": "",
@@ -599,21 +609,14 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "ability.int",
-            "value": 0,
-            "condition": "Translator Unit: DC 5 to identify and understand a form of communication met for the first time",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
         "description": "<p>Lets the droid understand and communicate in many languages, nonverbal ones included. The first time it meets a form of communication it makes a DC 5 Intelligence check to identify and understand it.</p>",
         "builtInWeapons": [],
         "costBasis": "",
-        "part": "translator"
+        "part": "translator",
+        "translatorDc": 5
       },
       "effects": [],
       "folder": null,
@@ -670,7 +673,8 @@
         "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
         "builtInWeapons": [],
         "costBasis": "",
-        "part": "communications"
+        "part": "communications",
+        "speech": true
       },
       "effects": [],
       "folder": null,
@@ -714,25 +718,14 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.useComputer",
-            "value": 0,
-            "condition": "Recording unit: DC 15 to edit, erase or reorder a recording; others detect the changes with opposed Perception (viewing) or Use Computer (inspecting data)",
-            "group": "",
-            "useSkill": ""
-          },
-          {
-            "target": "skill.useComputer",
-            "value": -5,
-            "condition": "to alter a recording directly on the recording unit instead of on a computer",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
-        "description": "<p>Records and plays back up to 100 hours of sound. Altering a recording takes a DC 15 Use Computer check, at -5 if done on the unit itself instead of on a computer; others can spot the changes with an opposed Perception check (watching it) or Use Computer check (inspecting the data). Intelligence 1.</p>"
+        "description": "<p>Records and plays back up to 100 hours of sound. Altering a recording takes a DC 15 Use Computer check, at -5 if done on the unit itself instead of on a computer; others can spot the changes with an opposed Perception check (watching it) or Use Computer check (inspecting the data). Intelligence 1.</p>",
+        "grantsUses": [
+          "use-computer-edit-recording"
+        ],
+        "intelligence": 1
       },
       "effects": [],
       "folder": null,

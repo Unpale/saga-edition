@@ -444,7 +444,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 13,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -638,9 +646,27 @@
           {
             "target": "skill.climb",
             "value": 0,
-            "condition": "On a failed check may reroll and keep the better result; may take 10 even when rushed or threatened",
+            "condition": "after a failed check",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "formula": "",
+            "kind": "reroll",
+            "action": "",
+            "type": "",
+            "per": "",
+            "keep": "better"
+          },
+          {
+            "target": "skill.climb",
+            "value": 0,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "formula": "",
+            "kind": "take10",
+            "action": "",
+            "type": "",
+            "per": ""
           }
         ],
         "effects": [],

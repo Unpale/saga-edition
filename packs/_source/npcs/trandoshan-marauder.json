@@ -427,25 +427,6 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "skill.perception",
-            "value": 0,
-            "condition": "Darkvision: ignores concealment and total concealment from darkness; cannot see colors in total darkness",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
-          },
-          {
             "target": "defense.reflex",
             "value": 1,
             "condition": "",
@@ -741,7 +722,15 @@
         "usedCount": 0,
         "action": "",
         "actionTimes": 1,
-        "offerOnAttack": true
+        "offerOnAttack": true,
+        "needScores": {
+          "str": 0,
+          "dex": 13,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -933,7 +922,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 13,
+          "dex": 0,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,

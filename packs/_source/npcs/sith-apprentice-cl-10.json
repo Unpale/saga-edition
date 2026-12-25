@@ -480,7 +480,7 @@
         "needDarkSideWis": true,
         "needDroid": false,
         "needSpecies": "",
-        "needSpecial": "If the Dark Side Score falls below the Wisdom score, all class features and talents of this class are lost until the two are equal again.",
+        "needSpecial": "",
         "features": [
           {
             "level": 1,
@@ -773,7 +773,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 13,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -862,7 +870,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 13,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -2042,7 +2058,15 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "label": "Force Point: no effect from a power rebuked twice",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "cardNote": "Force Point: a power rebuked by you and again by its user has no effect on you."
+          }
+        ],
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
@@ -2166,7 +2190,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
         "stackable": false,
         "size": "fine"
@@ -2221,7 +2247,8 @@
         "size": "fine",
         "plural": "Credit Chips",
         "holdsCredits": true,
-        "creditsWill": 15
+        "creditsWill": 15,
+        "intelligence": 10
       },
       "effects": [],
       "folder": null,
@@ -2270,7 +2297,8 @@
         "rules": [],
         "description": "<p>Handheld computer with Intelligence 12 that runs programs and can link to larger computer networks directly or by comlink.</p>",
         "stackable": false,
-        "size": "diminutive"
+        "size": "diminutive",
+        "intelligence": 12
       },
       "effects": [],
       "folder": null,
@@ -2338,7 +2366,8 @@
         "rules": [],
         "description": "<p>Handheld device for viewing live or recorded holograms or relaying them over a comlink. Storage device with Intelligence 2 that holds about 1 hour of holo recording or 1,000 holo images.</p>",
         "stackable": false,
-        "size": "diminutive"
+        "size": "diminutive",
+        "intelligence": 2
       },
       "effects": [],
       "folder": null,

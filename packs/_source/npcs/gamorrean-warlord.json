@@ -571,8 +571,7 @@
         "action": "",
         "actionTimes": 1,
         "knows": [
-          "Gamorrean",
-          "Basic (cannot speak)"
+          "Gamorrean"
         ],
         "withholdsFeats": [
           "Weapon Proficiency (Pistols)",
@@ -581,7 +580,11 @@
         ],
         "familiarWeapons": [
           "arg'garok|advanced melee weapons"
-        ]
+        ],
+        "understands": [
+          "Basic"
+        ],
+        "speaksOnlyOwn": true
       },
       "effects": [],
       "folder": null,

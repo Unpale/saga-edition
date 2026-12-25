@@ -882,9 +882,9 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "skill.all",
+            "target": "grapple.versusTrip",
             "value": 5,
-            "condition": "stability bonus on checks to resist being knocked prone",
+            "condition": "",
             "group": "",
             "useSkill": ""
           },
@@ -1277,7 +1277,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
         "costBasis": "",

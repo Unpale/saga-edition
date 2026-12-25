@@ -298,13 +298,16 @@
         "action": "",
         "actionTimes": 1,
         "knows": [
-          "Shyriiwook",
-          "understands Basic but cannot speak it"
+          "Shyriiwook"
         ],
         "familiarWeapons": [
           "bowcaster|rifles",
           "ryyk blade|advanced melee weapons"
-        ]
+        ],
+        "understands": [
+          "Basic"
+        ],
+        "speaksOnlyOwn": true
       },
       "effects": [],
       "folder": null,

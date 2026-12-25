@@ -591,7 +591,11 @@
             "condition": "to diagnose problems",
             "group": "",
             "useSkill": "",
-            "type": "equipment"
+            "type": "equipment",
+            "onlyFor": [
+              "mechanics-repair",
+              "mechanics-jury-rig"
+            ]
           }
         ],
         "effects": [],

@@ -439,21 +439,14 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "ability.int",
-            "value": 0,
-            "condition": "Translator Unit: DC 10 to identify and understand a form of communication met for the first time",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
         "description": "<p>Lets the droid understand and communicate in many languages, nonverbal ones included. The first time it meets a form of communication it makes a DC 10 Intelligence check to identify and understand it.</p>",
         "builtInWeapons": [],
         "costBasis": "",
-        "part": "translator"
+        "part": "translator",
+        "translatorDc": 10
       },
       "effects": [],
       "folder": null,
@@ -566,7 +559,8 @@
         "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
         "builtInWeapons": [],
         "costBasis": "",
-        "part": "communications"
+        "part": "communications",
+        "speech": true
       },
       "effects": [],
       "folder": null,
@@ -610,25 +604,14 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.useComputer",
-            "value": 0,
-            "condition": "Recording unit: DC 15 to edit, erase or reorder a recording; others detect the changes with opposed Perception (viewing) or Use Computer (inspecting data)",
-            "group": "",
-            "useSkill": ""
-          },
-          {
-            "target": "skill.useComputer",
-            "value": -5,
-            "condition": "to alter a recording directly on the recording unit instead of on a computer",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
-        "description": "<p>Records and plays back up to 100 hours of sound. Altering a recording takes a DC 15 Use Computer check, at -5 if done on the unit itself instead of on a computer; others can spot the changes with an opposed Perception check (watching it) or Use Computer check (inspecting the data). Intelligence 1.</p>"
+        "description": "<p>Records and plays back up to 100 hours of sound. Altering a recording takes a DC 15 Use Computer check, at -5 if done on the unit itself instead of on a computer; others can spot the changes with an opposed Perception check (watching it) or Use Computer check (inspecting the data). Intelligence 1.</p>",
+        "grantsUses": [
+          "use-computer-edit-recording"
+        ],
+        "intelligence": 1
       },
       "effects": [],
       "folder": null,
@@ -674,7 +657,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>"
       },
       "effects": [],

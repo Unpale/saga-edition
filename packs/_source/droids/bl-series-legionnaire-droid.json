@@ -820,9 +820,9 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "skill.all",
+            "target": "grapple.versusTrip",
             "value": 5,
-            "condition": "stability bonus on checks to resist being knocked prone (stacks with Extra Legs)",
+            "condition": "",
             "group": "",
             "useSkill": ""
           },
@@ -959,7 +959,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
         "costBasis": "",
@@ -1092,7 +1094,8 @@
         "description": "<p>A speaker that lets the droid produce speech instead of only machine code. Any droid able to speak a language other than Binary has one.</p>",
         "builtInWeapons": [],
         "costBasis": "",
-        "part": "communications"
+        "part": "communications",
+        "speech": true
       },
       "effects": [],
       "folder": null,

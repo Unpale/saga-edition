@@ -452,9 +452,14 @@
           {
             "target": "skill.climb",
             "value": 0,
-            "condition": "Wheeled: cannot use the Climb skill",
+            "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "formula": "",
+            "kind": "barred",
+            "action": "",
+            "type": "",
+            "per": ""
           },
           {
             "target": "speed",
@@ -956,7 +961,11 @@
             "condition": "to diagnose problems",
             "group": "",
             "useSkill": "",
-            "type": "equipment"
+            "type": "equipment",
+            "onlyFor": [
+              "mechanics-repair",
+              "mechanics-jury-rig"
+            ]
           }
         ],
         "effects": [],
@@ -1109,25 +1118,14 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.useComputer",
-            "value": 0,
-            "condition": "Recording unit: DC 15 to edit, erase or reorder a recording; others detect the changes with opposed Perception (viewing) or Use Computer (inspecting data)",
-            "group": "",
-            "useSkill": ""
-          },
-          {
-            "target": "skill.useComputer",
-            "value": -5,
-            "condition": "to alter a recording directly on the recording unit instead of on a computer",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
-        "description": "<p>Records and plays back up to 1 hour of holos. Altering a recording takes a DC 15 Use Computer check, at -5 if done on the unit itself instead of on a computer; others can spot the changes with an opposed Perception check (watching it) or Use Computer check (inspecting the data). Intelligence 1.</p>"
+        "description": "<p>Records and plays back up to 1 hour of holos. Altering a recording takes a DC 15 Use Computer check, at -5 if done on the unit itself instead of on a computer; others can spot the changes with an opposed Perception check (watching it) or Use Computer check (inspecting the data). Intelligence 1.</p>",
+        "grantsUses": [
+          "use-computer-edit-recording"
+        ],
+        "intelligence": 1
       },
       "effects": [],
       "folder": null,
@@ -1174,7 +1172,8 @@
         "modifiers": [],
         "effects": [],
         "rules": [],
-        "description": "<p>Handheld device for viewing live or recorded holograms or relaying them over a comlink. Storage device with Intelligence 2 that holds about 1 hour of holo recording or 1,000 holo images.</p>"
+        "description": "<p>Handheld device for viewing live or recorded holograms or relaying them over a comlink. Storage device with Intelligence 2 that holds about 1 hour of holo recording or 1,000 holo images.</p>",
+        "intelligence": 2
       },
       "effects": [],
       "folder": null,

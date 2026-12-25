@@ -1115,7 +1115,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
         "stackable": false,
         "size": "fine"
@@ -1280,15 +1282,7 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.treatInjury",
-            "value": 0,
-            "condition": "A Medical Kit is required to revive a dying character or to treat disease, poison or radiation",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
         "description": "<p>Required to revive a dying character or to treat disease, poison or radiation with Treat Injury. Includes a hovering stretcher that carries up to 160 kg and six outer pouches for expendable supplies such as medpacs.</p>",

@@ -602,6 +602,9 @@
           "Influence",
           "Inspiration",
           "Military Tactics"
+        ],
+        "needOrgTypes": [
+          "military"
         ]
       },
       "folder": null,
@@ -797,7 +800,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 13,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -1603,9 +1614,15 @@
             ]
           },
           {
-            "target": "skill.pilot",
-            "value": 0,
-            "condition": "no check needed to land with a jet pack"
+            "target": "use.sure",
+            "value": 1,
+            "condition": "",
+            "formula": "",
+            "kind": "",
+            "action": "",
+            "type": "",
+            "per": "",
+            "skillUse": "pilot-land-with-a-jet-pack"
           }
         ],
         "effects": [],
@@ -1690,45 +1707,6 @@
             "used": 0,
             "when": [],
             "action": ""
-          },
-          {
-            "target": "skill.perception",
-            "value": 0,
-            "condition": "Low-light vision",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
-            "type": "equipment"
-          },
-          {
-            "target": "skill.endurance",
-            "value": 0,
-            "condition": "Life support: up to 10 hours in vacuum or any hostile environment",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
           }
         ],
         "effects": [],
@@ -1740,7 +1718,11 @@
         "givesGear": [
           "Built-in Jet Pack"
         ],
-        "helmet": true
+        "helmet": true,
+        "immune": [
+          "vacuum",
+          "atmosphere"
+        ]
       },
       "effects": [],
       "folder": null,
@@ -2054,7 +2036,11 @@
             "value": 0,
             "condition": "Electrobinoculars: range penalty is -1 per 10 squares instead of -5; night mode gives darkvision",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "onlyFor": [
+              "perception-notice-targets",
+              "perception-long-range-spotter"
+            ]
           }
         ],
         "effects": [],
@@ -2299,13 +2285,6 @@
             "target": "moves.fly",
             "value": 6,
             "condition": ""
-          },
-          {
-            "target": "skill.pilot",
-            "value": 0,
-            "condition": "DC 20 when landing after moving more than 12 squares in the same turn, or fall prone",
-            "group": "",
-            "useSkill": ""
           }
         ],
         "effects": [],
@@ -2314,7 +2293,10 @@
         "stackable": false,
         "size": "medium",
         "charges": 10,
-        "chargesLeft": 10
+        "chargesLeft": 10,
+        "grantsUses": [
+          "pilot-land-with-a-jet-pack"
+        ]
       },
       "effects": [],
       "folder": null,

@@ -860,7 +860,8 @@
         "description": "<p>Security key holding the bearer's clearance, used to access computer data or enter restricted areas. It is a storage device with Intelligence 10, Will Defense 15 and a starting attitude of hostile; failing a Use Computer check against it by 5 or more triggers its self-destruct.</p>",
         "stackable": true,
         "size": "fine",
-        "plural": "Code Cylinders"
+        "plural": "Code Cylinders",
+        "intelligence": 10
       },
       "effects": [],
       "folder": null,
@@ -906,7 +907,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
         "stackable": false,
         "size": "fine"
@@ -961,7 +964,8 @@
         "size": "fine",
         "plural": "Credit Chips",
         "holdsCredits": true,
-        "creditsWill": 15
+        "creditsWill": 15,
+        "intelligence": 10
       },
       "effects": [],
       "folder": null,
@@ -1068,7 +1072,8 @@
         "rules": [],
         "description": "<p>Case-sized computer with Intelligence 14, able to run fairly complex programs.</p>",
         "stackable": false,
-        "size": "tiny"
+        "size": "tiny",
+        "intelligence": 14
       },
       "effects": [],
       "folder": null,
@@ -1112,15 +1117,7 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.mechanics",
-            "value": 0,
-            "condition": "Security Kit: required to bypass traps or security systems; its comlink tells you if a silent alarm is triggered",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
         "description": "<p>Tools for defeating electronic and mechanical locks. Required to bypass traps or security systems with the Mechanics skill. Its built-in comlink listens on silent-alarm frequencies, so the user knows if such an alarm goes off during the job.</p>",
@@ -1175,7 +1172,8 @@
         "description": "<p>A set of 10 storage cards (Intelligence 2) used as external storage for a computer; data on them cannot be viewed or edited without one.</p>",
         "stackable": true,
         "size": "fine",
-        "plural": "Packs of Blank Datacards (10)"
+        "plural": "Packs of Blank Datacards (10)",
+        "intelligence": 2
       },
       "effects": [],
       "folder": null,

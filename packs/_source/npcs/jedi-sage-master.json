@@ -284,7 +284,7 @@
         "needDarkSideWis": false,
         "needDroid": false,
         "needSpecies": "",
-        "needSpecial": "Must have built their own lightsaber.",
+        "needSpecial": "",
         "features": [],
         "techniqueLevels": [
           "2",
@@ -295,7 +295,8 @@
         ],
         "secretLevels": [],
         "modifiers": [],
-        "description": "<p>A lightsaber-wielding Force user with a full attack progression, a wide choice of talent trees and a Force technique at every even level.</p>"
+        "description": "<p>A lightsaber-wielding Force user with a full attack progression, a wide choice of talent trees and a Force technique at every even level.</p>",
+        "needBuiltLightsaber": true
       },
       "folder": null,
       "sort": 2000
@@ -642,7 +643,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 13,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -688,7 +697,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 13,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -777,7 +794,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 13,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -1590,8 +1615,17 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
-        "description": "<p>Reach out to a distant creature. On a success against its Will Defense you learn whether it is alive or dead and get a vague sense of its immediate surroundings, what it is doing and any strong emotions it feels. On a failure you learn nothing, not even whether it lives, and cannot use this power on that creature for 24 hours.</p>"
+        "effects": [
+          {
+            "label": "Force Point: a clear image of its surroundings",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "cardNote": "Force Point: on a success, a clear image of the target's surroundings and of the creatures and objects within 6 squares of it."
+          }
+        ],
+        "description": "<p>Reach out to a distant creature. On a success against its Will Defense you learn whether it is alive or dead and get a vague sense of its immediate surroundings, what it is doing and any strong emotions it feels. On a failure you learn nothing, not even whether it lives, and cannot use this power on that creature for 24 hours.</p>",
+        "learns": "gm"
       },
       "effects": [],
       "folder": null,
@@ -2375,7 +2409,15 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "label": "Force Point: no effect from a power rebuked twice",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "cardNote": "Force Point: a power rebuked by you and again by its user has no effect on you."
+          }
+        ],
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
@@ -2420,7 +2462,15 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "label": "Force Point: no effect from a power rebuked twice",
+            "applies": "self",
+            "duration": "manual",
+            "cost": "forcePoint",
+            "cardNote": "Force Point: a power rebuked by you and again by its user has no effect on you."
+          }
+        ],
         "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
         "answers": [
           "power"
@@ -2498,7 +2548,8 @@
             "modifiers": [],
             "atResult": 25,
             "rules": [
-              "noForcePoints"
+              "noForcePoints",
+              "severed"
             ],
             "hoursFormula": "@target.darkSide"
           },
@@ -2516,7 +2567,8 @@
             "modifiers": [],
             "atResult": 30,
             "rules": [
-              "noForcePoints"
+              "noForcePoints",
+              "severed"
             ],
             "hoursFormula": "@target.darkSide",
             "powerSteps": -1
@@ -2535,7 +2587,8 @@
             "modifiers": [],
             "atResult": 35,
             "rules": [
-              "noForcePoints"
+              "noForcePoints",
+              "severed"
             ],
             "hoursFormula": "@target.darkSide",
             "powerSteps": -2

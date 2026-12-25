@@ -338,19 +338,15 @@
             "group": "",
             "useSkill": "",
             "skillUse": "use-computer-astrogate"
-          },
-          {
-            "target": "skill.useComputer",
-            "value": 0,
-            "condition": "Navicomputer: astrogation can be attempted untrained",
-            "group": "",
-            "useSkill": ""
           }
         ],
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>An astrogation computer that calculates hyperspace jumps. Gives +5 on Use Computer checks to astrogate, and a character aboard need not be trained in Use Computer to astrogate. A nonstandard modification for starfighters.</p>"
+        "description": "<p>An astrogation computer that calculates hyperspace jumps. Gives +5 on Use Computer checks to astrogate, and a character aboard need not be trained in Use Computer to astrogate. A nonstandard modification for starfighters.</p>",
+        "grantsUses": [
+          "use-computer-astrogate"
+        ]
       },
       "effects": [],
       "folder": null,

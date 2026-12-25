@@ -326,9 +326,14 @@
           {
             "target": "skill.climb",
             "value": 0,
-            "condition": "Wheeled: cannot use the Climb skill",
+            "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "formula": "",
+            "kind": "barred",
+            "action": "",
+            "type": "",
+            "per": ""
           },
           {
             "target": "speed",
@@ -766,7 +771,11 @@
             "condition": "to diagnose problems",
             "group": "",
             "useSkill": "",
-            "type": "equipment"
+            "type": "equipment",
+            "onlyFor": [
+              "mechanics-repair",
+              "mechanics-jury-rig"
+            ]
           }
         ],
         "effects": [],
@@ -826,7 +835,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>A comlink built into the droid. It works exactly like an ordinary comlink.</p>",
         "builtInWeapons": [],
         "costBasis": "",

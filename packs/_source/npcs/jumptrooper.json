@@ -818,7 +818,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 13,
+          "con": 0,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -859,7 +867,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 13,
+          "int": 0,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -1388,52 +1404,13 @@
             "used": 0,
             "when": [],
             "action": ""
-          },
-          {
-            "target": "skill.perception",
-            "value": 0,
-            "condition": "Low-light vision",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
-            "type": "equipment"
-          },
-          {
-            "target": "defense.fortitude",
-            "value": 0,
-            "condition": "Snowtrooper variant: immune to extreme cold. Sandtrooper variant: immune to extreme heat",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
           }
         ],
         "effects": [],
         "rules": [
           "lowLightVision"
         ],
-        "description": "<p>A wearer proficient with light armor gains a +2 equipment bonus on Perception checks and low-light vision. Integrated helmet comlink for hands-free communication. The Snowtrooper variant makes the wearer immune to extreme cold, the Sandtrooper variant to extreme heat (both cost 18,000).</p>",
+        "description": "<p>A wearer proficient with light armor gains a +2 equipment bonus on Perception checks and low-light vision. Integrated helmet comlink for hands-free communication. A cold-weather and a hot-weather make are sold as suits of their own (Snowtrooper Armor, Sandtrooper Armor: 18,000).</p>",
         "equipped": true,
         "helmet": true
       },
@@ -1635,7 +1612,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
         "stackable": false,
         "size": "fine"
@@ -1687,13 +1666,6 @@
             "target": "moves.fly",
             "value": 6,
             "condition": ""
-          },
-          {
-            "target": "skill.pilot",
-            "value": 0,
-            "condition": "DC 20 when landing after moving more than 12 squares in the same turn, or fall prone",
-            "group": "",
-            "useSkill": ""
           }
         ],
         "effects": [],
@@ -1702,7 +1674,10 @@
         "stackable": false,
         "size": "medium",
         "charges": 10,
-        "chargesLeft": 10
+        "chargesLeft": 10,
+        "grantsUses": [
+          "pilot-land-with-a-jet-pack"
+        ]
       },
       "effects": [],
       "folder": null,

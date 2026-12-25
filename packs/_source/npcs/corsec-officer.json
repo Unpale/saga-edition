@@ -460,6 +460,9 @@
             "adds": true,
             "craft": true
           }
+        ],
+        "needOrgTypes": [
+          "enforcement"
         ]
       },
       "folder": null,

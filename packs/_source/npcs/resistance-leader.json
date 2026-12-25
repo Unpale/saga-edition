@@ -474,7 +474,15 @@
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
-        "actionTimes": 1
+        "actionTimes": 1,
+        "needScores": {
+          "str": 0,
+          "dex": 0,
+          "con": 0,
+          "int": 13,
+          "wis": 0,
+          "cha": 0
+        }
       },
       "effects": [],
       "folder": null,
@@ -1198,7 +1206,8 @@
         "rules": [],
         "description": "<p>Handheld computer with Intelligence 12 that runs programs and can link to larger computer networks directly or by comlink.</p>",
         "stackable": false,
-        "size": "diminutive"
+        "size": "diminutive",
+        "intelligence": 12
       },
       "effects": [],
       "folder": null,
@@ -1244,7 +1253,9 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "comlink"
+        ],
         "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
         "stackable": false,
         "size": "fine"
@@ -1297,7 +1308,11 @@
             "value": 0,
             "condition": "Electrobinoculars: range penalty is -1 per 10 squares instead of -5; night mode gives darkvision",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "onlyFor": [
+              "perception-notice-targets",
+              "perception-long-range-spotter"
+            ]
           }
         ],
         "effects": [],
@@ -1450,11 +1465,26 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "skill.useComputer",
-            "value": 0,
-            "condition": "Pocket Scrambler: intercepted messages need a DC 30 Use Computer check to decrypt",
+            "target": "checkDc",
+            "value": 30,
+            "condition": "to decrypt an intercepted message",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "onlyFor": [
+              "usecomputer"
+            ]
           }
         ],
         "effects": [],
@@ -1505,15 +1535,7 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.mechanics",
-            "value": 0,
-            "condition": "Security Kit: required to bypass traps or security systems; its comlink tells you if a silent alarm is triggered",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
         "description": "<p>Tools for defeating electronic and mechanical locks. Required to bypass traps or security systems with the Mechanics skill. Its built-in comlink listens on silent-alarm frequencies, so the user knows if such an alarm goes off during the job.</p>",
