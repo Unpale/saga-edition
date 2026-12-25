@@ -53,7 +53,13 @@
 .saga-galaxy .world.here .mark::before { inset: 5px; border: 0; border-radius: 50%; background: var(--saga-amber); transform: none; }
 .saga-galaxy .world.here .mark::after { content: ""; position: absolute; inset: 0; box-sizing: border-box; border: 1.5px solid var(--saga-amber); border-radius: 50%; animation: saga-galaxy-pulse 2.6s ease-out infinite; }
 .saga-galaxy .world.dest .mark::after { content: ""; position: absolute; inset: -3px; box-sizing: border-box; border: 1.5px dashed var(--saga-cyan); border-radius: 50%; animation: saga-galaxy-turn 16s linear infinite; }
-.saga-galaxy .world .lbl { display: flex; flex-direction: column; padding: 1px 5px 2px; background: rgba(11, 16, 23, 0.6); text-shadow: 0 1px 2px #0b1017; white-space: nowrap; }
+/* A world's name: no box, dark-edged letters, and a fine line from the name to its mark. */
+.saga-galaxy .world .lbl { position: relative; display: flex; flex-direction: column; margin: 0 6px; padding: 0 2px; -webkit-text-stroke: 3px rgba(5, 8, 13, 0.92); paint-order: stroke fill; text-shadow: 0 0 4px #05080d; white-space: nowrap; }
+.saga-galaxy .world .lbl::before { content: ""; position: absolute; top: 50%; left: -13px; width: 12px; height: 1px; background: currentColor; opacity: 0.65; }
+.saga-galaxy .world.left .lbl::before { left: auto; right: -13px; }
+.saga-galaxy .world:is(.below, .above) .lbl { margin: 5px 0; }
+.saga-galaxy .world.below .lbl::before { top: -10px; left: 50%; width: 1px; height: 9px; }
+.saga-galaxy .world.above .lbl::before { top: auto; bottom: -10px; left: 50%; width: 1px; height: 9px; }
 .saga-galaxy .world.left .lbl { align-items: flex-end; }
 .saga-galaxy .world .lbl small { font-size: 11px; color: var(--saga-ok); }
 .saga-galaxy .world.seen { color: var(--saga-text) !important; }
@@ -62,7 +68,7 @@
 .saga-galaxy .world.here .lbl .n, .saga-galaxy .world.dest .lbl .n { font-weight: 600; }
 .saga-galaxy .world:hover .lbl .n { color: var(--saga-amber); text-decoration: underline; }
 .saga-galaxy .world.sel .lbl { --b: var(--saga-amber);
-  background: linear-gradient(var(--b), var(--b)) top left / 6px 1.5px no-repeat, linear-gradient(var(--b), var(--b)) top left / 1.5px 6px no-repeat, linear-gradient(var(--b), var(--b)) bottom right / 6px 1.5px no-repeat, linear-gradient(var(--b), var(--b)) bottom right / 1.5px 6px no-repeat, rgba(11, 16, 23, 0.86); }
+  background: linear-gradient(var(--b), var(--b)) top left / 6px 1.5px no-repeat, linear-gradient(var(--b), var(--b)) top left / 1.5px 6px no-repeat, linear-gradient(var(--b), var(--b)) bottom right / 6px 1.5px no-repeat, linear-gradient(var(--b), var(--b)) bottom right / 1.5px 6px no-repeat; }
 .saga-galaxy .world:focus-visible { outline: 2px solid var(--saga-amber); outline-offset: 2px; }
 
 /* Cartography: the GM's keys over the chart */

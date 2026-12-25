@@ -61,8 +61,8 @@ export const NAME_SIDES = ["right", "below", "left", "above"];
 export const turnedName = (w, shared = 0) => NAME_SIDES[(NAME_SIDES.indexOf(w.side || (((w.x > 0.8) !== ((shared % 2) === 1)) ? "left" : "right")) + 1) % NAME_SIDES.length];
 
 /** The box a name takes on one side of its mark (the mark is 18 wide; cx, cy its middle). */
-export const nameBox = (m, side) => (side === "left") ? { x: m.cx - 12 - m.w, y: m.cy - (m.h / 2), w: m.w, h: m.h } : (side === "below") ? { x: m.cx - (m.w / 2), y: m.cy + 9, w: m.w, h: m.h }
-  : (side === "above") ? { x: m.cx - (m.w / 2), y: m.cy - 9 - m.h, w: m.w, h: m.h } : { x: m.cx + 12, y: m.cy - (m.h / 2), w: m.w, h: m.h };
+export const nameBox = (m, side) => (side === "left") ? { x: m.cx - 18 - m.w, y: m.cy - (m.h / 2), w: m.w, h: m.h } : (side === "below") ? { x: m.cx - (m.w / 2), y: m.cy + 14, w: m.w, h: m.h }
+  : (side === "above") ? { x: m.cx - (m.w / 2), y: m.cy - 14 - m.h, w: m.w, h: m.h } : { x: m.cx + 18, y: m.cy - (m.h / 2), w: m.w, h: m.h };
 const boxesMeet = (a, b) => (a.x < b.x + b.w) && (b.x < a.x + a.w) && (a.y < b.y + b.h) && (b.y < a.y + a.h);
 /**
  * Where each name stands so that none lies over another or over another world's mark, as far as that can be had.
