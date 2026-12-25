@@ -36,15 +36,41 @@ export const SQUARES = {
 
 /**
  * The major hyperlanes: the squares their worlds lie in, as listed (not in order, not complete), the square a lane is known to start
- * from, and squares it is known to pass. lanePath() puts them in order.
+ * from, and squares it is known to pass (`via`: the squares of known worlds the rules' list of major hyperlanes names on it and the
+ * route's own list leaves out: Corellia, and Tatooine's square, on the Run; Taris, Denon and Malastare on the Hydian Way). `path`: the lane's
+ * course from end to end as points on the grid, read off a map of the galaxy; where there is one, it is the lane's line, and the squares
+ * it runs through count as on the lane beside the listed ones.
  */
 export const LANES = [
-  { id: "perlemian", name: "Perlemian Trade Route", start: "L-9", via: [], squares: ["S-6","S-5"] },
-  { id: "corellianRun", name: "Corellian Run", start: "L-9", via: ["M-11"], squares: ["M-12","N-12","N-13","O-13","O-14","P-14","P-15","Q-16","R-17","S-17"] },
-  { id: "hydian", name: "Hydian Way", start: "", via: [], squares: ["S-3","M-7","M-17","M-18","L-19","L-20","K-20"] },
-  { id: "rimma", name: "Rimma Trade Route", start: "", via: [], squares: ["K-13","L-13","L-14","L-15","M-15","M-16","M-17","M-18","M-19","M-20"] },
-  { id: "tradeSpine", name: "Corellian Trade Spine", start: "M-11", via: [], squares: ["M-11","M-12","M-13","M-14","L-14","L-15","K-16","K-17","K-18","K-19","K-20"] }
+  { id: "perlemian", path: [[11.01, 8.99], [11.39, 8.8], [11.6, 8.64], [12.1, 8.3], [12.36, 8.19], [13, 7.94], [13.62, 7.8], [14.53, 7.89], [15.05, 7.84], [15.31, 7.78], [15.87, 7.66], [16.7, 7.28], [17.22, 6.58], [17.73, 5.74], [18.18, 5.03], [18.61, 4.37], [18.8, 4.18]],
+    name: "Perlemian Trade Route", start: "L-9", via: [], squares: ["S-6","S-5"] },
+  { id: "corellianRun", path: [[11.01, 8.99], [11.6, 9.02], [12, 9.2], [12.35, 9.6], [12.5, 10.2], [12.58, 10.85], [12.7, 11.13], [12.83, 11.47], [13.28, 12.16], [13.57, 12.43], [13.79, 12.61], [14.19, 13.08], [14.59, 13.51], [15.04, 13.95], [15.37, 14.32], [15.81, 14.74], [16.16, 15.13], [16.4, 15.38], [16.77, 15.75], [16.9, 15.89], [17.28, 16.3], [17.71, 16.61], [18.3, 17.01], [18.78, 17.28]],
+    name: "Corellian Run", start: "L-9", via: ["M-11", "R-16"], squares: ["M-12","N-12","N-13","O-13","O-14","P-14","P-15","Q-16","R-17","S-17"] },
+  { id: "hydian", path: [[18.38, 2.98], [17.66, 2.88], [16.8, 2.93], [16.35, 3.09], [16.06, 3.3], [15.62, 3.82], [15.3, 4.25], [15.09, 4.57], [14.83, 4.94], [14.46, 5.42], [13.71, 6.1], [13.57, 6.26], [12.9, 6.66], [11.97, 7.33], [11.72, 7.71], [11.55, 8.11], [11.6, 8.64], [11.97, 9.07], [12.4, 9.53], [12.61, 9.9], [12.64, 10.4], [12.83, 10.52], [12.99, 11.07], [13.18, 11.63], [13.28, 12.16], [13.32, 12.98], [13.3, 13.81], [13.25, 14.58], [13.2, 15.2], [13.12, 15.66], [12.88, 16.53], [12.56, 17.28], [11.9, 18.21], [11.71, 18.45], [11.1, 19.14], [10.28, 19.92], [9.95, 20.22]],
+    name: "Hydian Way", start: "", via: ["N-7", "N-13", "N-16"], squares: ["S-3","M-7","M-17","M-18","L-19","L-20","K-20"] },
+  { id: "rimma", path: [[10.96, 12.16], [11.04, 12.55], [11.25, 12.69], [11.3, 12.96], [11.66, 13.41], [11.87, 13.88], [11.98, 14.17], [12.2, 14.83], [12.3, 15.14], [12.47, 15.92], [12.56, 16.8], [12.56, 17.28], [12.61, 17.84], [12.61, 18.17], [12.64, 18.49], [12.68, 19.12], [12.63, 19.68], [12.66, 20.26]],
+    name: "Rimma Trade Route", start: "", via: [], squares: ["K-13","L-13","L-14","L-15","M-15","M-16","M-17","M-18","M-19","M-20"] },
+  { id: "tradeSpine", path: [[12.58, 10.85], [12.52, 11.4], [12.49, 11.77], [12.3, 12.2], [12.21, 12.53], [12.1, 12.82], [11.94, 13.65], [11.87, 13.88], [11.82, 14.05], [11.1, 14.93], [10.4, 15.87], [10.27, 16.41], [10.27, 16.8], [10.18, 17.1], [10.1, 17.39], [10.05, 17.49], [10.18, 17.89], [10.18, 18.19], [10.21, 19.12], [10.28, 19.92], [10.34, 20.43]],
+    name: "Corellian Trade Spine", start: "M-11", via: [], squares: ["M-11","M-12","M-13","M-14","L-14","L-15","K-16","K-17","K-18","K-19","K-20"] }
 ];
+
+/** Where on the grid a world lies, more exactly than its square, where that was read off a map of the galaxy (kept inside its own square). */
+export const SPOTS = {
+  "Coruscant": [11.01, 8.99], "Corellia": [12.58, 10.85], "Alderaan": [12.29, 9.05], "Kuat": [12.85, 9.58], "Devaron": [12.19, 12.53],
+  "Thyferra": [11.66, 13.41], "Tatooine": [16.96, 15.61], "Rodia": [16.91, 15.87], "Geonosis": [17.44, 15.72], "Christophsis": [16.77, 15.75],
+  "Ryloth": [17.71, 16.61], "Naboo": [14.34, 16.06], "Bothawui": [17.22, 13.33], "Kamino": [18.09, 14.3], "Socorro": [16.15, 16.67],
+  "Nelvaan": [16.83, 15.98], "Gamorr": [19.44, 13.31], "Eriadu": [12.56, 17.28], "Sullust": [12.56, 16.8], "Malastare": [13.12, 15.66],
+  "Bespin": [10.05, 17.47], "Mustafar": [11.18, 18.83], "Dagobah": [12.64, 18.49], "Utapau": [13.06, 18.83], "Polis Massa": [10.69, 19.72],
+  "Kerkoidia": [13.84, 14.93], "Kashyyyk": [15.73, 8.88], "Onderon": [14.71, 8.82], "Yavin 4": [15.58, 5.02], "Korriban": [17.16, 4.35],
+  "Felucia": [17.79, 5.2], "Dac": [20.06, 5.7], "Kessel": [19.36, 9.1], "Nar Shaddaa": [18.03, 11.06], "Toydaria": [17.71, 10.69],
+  "Manaan": [14.18, 10.44], "Telos IV": [16.06, 3.3], "Peragus II": [16.8, 3.07], "Taris": [13.71, 6.1], "Ossus": [18.02, 5.81],
+  "Iego": [19.26, 6.5], "Klatooine": [18.74, 8.02], "Sriluur": [18.74, 7.86], "Teth": [20.11, 11.09], "Trandosha": [15.68, 8.89],
+  "Cato Neimoidia": [13.18, 10.37], "Zeltros": [14.53, 9.69], "Cona": [14.27, 10.19], "Ruusan": [15.9, 10], "Cadomai Prime": [17.82, 2.72],
+  "Malachor V": [18.19, 3.77], "Raxus Prime": [18.69, 4.89], "Sembla": [18.16, 4.64], "Munto Codru": [19.95, 5.35], "Dantooine": [11.3, 3.5],
+  "Bastion": [10.08, 2.43], "Csilla": [5.09, 7.74], "Bakura": [6.96, 15.58], "The Forest Moon of Endor": [7.17, 15.73], "Muunilinst": [10.93, 3.41],
+  "Ithor": [12.1, 5.78], "Lehon": [6.4, 10.82], "Zonama Sekot": [5.9, 12.48], "Kalee": [9.09, 3.25], "Dorin": [9.22, 7.22],
+  "Glee Anselm": [9.9, 6.5], "Iridonia": [9.73, 6.05], "Prakith": [10.56, 9.89]
+};
 
 /**
  * How the galaxy is laid out on the grid, for the chart drawn by code: its middle, how far out each region's band ends (in
@@ -53,9 +79,12 @@ export const LANES = [
  * everybody knows: the first list is named on the chart at any size, the second from a closer view, the rest closer still.
  */
 export const LAYOUT = {
-  centre: { x: 11, y: 9.5 }, margin: 1,
-  bands: [{ id: "deepCore", r: 0.75 }, { id: "core", r: 1.9 }, { id: "colonies", r: 2.7 }, { id: "innerRim", r: 3.7 }, { id: "expansion", r: 4.7 }, { id: "midRim", r: 6.6 }, { id: "outerRim", r: 9.9 }, { id: "wildSpace", r: 10.9 }],
-  unknown: { half: 51, from: 2.2 },
+  centre: { x: 11.3, y: 10.2 }, margin: 1,
+  // The squares the standard grid has: lettered A to X across, numbered 1 to 22 down.
+  grid: { cols: 24, rows: 22 },
+  bands: [{ id: "deepCore", r: 0.9 }, { id: "core", r: 1.75 }, { id: "colonies", r: 2.6 }, { id: "innerRim", r: 3.6 }, { id: "expansion", r: 4.3 }, { id: "midRim", r: 6.6 }, { id: "outerRim", r: 10.6 }, { id: "wildSpace", r: 11.6 }],
+  // The side no chart covers: a wedge to the west, so many degrees above west and below it, from so far out.
+  unknown: { up: 62, down: 54, from: 4.2 },
   known: [["Coruscant", "Corellia", "Alderaan", "Tatooine", "Naboo", "Kashyyyk", "Kessel", "Bespin", "Dagobah", "Dantooine", "Yavin 4", "Dac", "Kamino", "Korriban", "Csilla", "Bastion", "Eriadu"],
     ["Kuat", "Mustafar", "Geonosis", "Ryloth", "Sullust", "Nar Shaddaa", "Ossus", "Bothawui", "Rodia", "Utapau", "Felucia", "Malastare", "Taris", "Onderon", "The Forest Moon of Endor", "Bakura", "Muunilinst", "Ithor", "Chandrila", "Duro",
       "Cato Neimoidia", "Thyferra", "Toydaria", "Trandosha", "Telos IV", "Polis Massa", "Lehon", "Zonama Sekot", "Manaan", "Iridonia", "Dorin", "Malachor V"]]
@@ -86,7 +115,7 @@ export function extent(squares = SQUARES, lanes = LANES, layout = LAYOUT) {
   // Room for the galaxy itself as well: out to the end of its rim, as far as the grid goes (it begins at A and at 1).
   const rim = layout.bands.find(b => b.id === "outerRim")?.r ?? 0, c = layout.centre;
   return { ...used, x0: Math.max(0, Math.floor(Math.min(used.c0 - 1 - layout.margin, c.x - rim - 0.6))), y0: Math.max(0, Math.floor(Math.min(used.r0 - 1 - layout.margin, c.y - rim - 0.6))),
-    x1: Math.ceil(Math.max(used.c1 + layout.margin, c.x + rim + 0.6)), y1: Math.ceil(Math.max(used.r1 + layout.margin, c.y + rim + 0.6)) };
+    x1: Math.max(layout.grid?.cols ?? 0, Math.ceil(Math.max(used.c1 + layout.margin, c.x + rim + 0.6))), y1: Math.max(layout.grid?.rows ?? 0, Math.ceil(Math.max(used.r1 + layout.margin, c.y + rim + 0.6))) };
 }
 
 /* -------------------------------------------- */
@@ -143,7 +172,12 @@ export function spread(names, square = "", layout = LAYOUT) {
 const PLACES = (() => {
   const by = {}, out = new Map();
   for ( const [name, square] of Object.entries(SQUARES) ) (by[square] ??= []).push(name);
-  for ( const [square, names] of Object.entries(by) ) { const m = squareMiddle(square); for ( const [name, o] of spread(names, square) ) out.set(slug(name), { x: m.x + o.x, y: m.y + o.y }); }
+  const inside = (v, mid) => Math.min(mid + 0.44, Math.max(mid - 0.44, v));
+  for ( const [square, names] of Object.entries(by) ) {
+    const m = squareMiddle(square), free = names.filter(n => !SPOTS[n]);
+    for ( const n of names ) if ( SPOTS[n] ) out.set(slug(n), { x: inside(SPOTS[n][0], m.x), y: inside(SPOTS[n][1], m.y) });
+    for ( const [name, o] of spread(free, square) ) out.set(slug(name), { x: m.x + o.x, y: m.y + o.y });
+  }
   return out;
 })();
 /** Where a known world lies on the grid. Null: it has no square. */
@@ -159,6 +193,7 @@ export const placeOfWorld = world => PLACES.get(world?.slug ?? slug(world?.name 
  * @returns {{x: number, y: number}[]}  the middles of its squares, in order
  */
 export function lanePath(lane, layout = LAYOUT) {
+  if ( lane.path?.length ) return lane.path.map(([x, y]) => ({ x, y }));
   const names = [...new Set([...(lane.via ?? []), ...lane.squares])].filter(n => n !== lane.start), pts = names.map(squareMiddle).filter(Boolean);
   if ( !pts.length ) return [];
   const mx = pts.reduce((s, p) => s + p.x, 0) / pts.length, my = pts.reduce((s, p) => s + p.y, 0) / pts.length;
@@ -169,6 +204,13 @@ export function lanePath(lane, layout = LAYOUT) {
   const from = squareMiddle(lane.start) ?? layout.centre, far = p => Math.hypot(p.x - from.x, p.y - from.y);
   if ( far(path[0]) > far(path.at(-1)) ) path.reverse();
   return lane.start ? [squareMiddle(lane.start), ...path] : path;
+}
+
+/** The squares a lane runs through: those its traced course crosses, and those listed for it. */
+export function laneSquares(lane) {
+  const out = new Set([lane.start, ...(lane.via ?? []), ...(lane.squares ?? [])].filter(Boolean)), p = lane.path ?? [];
+  for ( let i = 1; i < p.length; i++ ) { const n = Math.max(1, Math.ceil(Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]) / 0.05)); for ( let k = 0; k <= n; k++ ) out.add(squareAt({ x: p[i - 1][0] + ((p[i][0] - p[i - 1][0]) * k / n), y: p[i - 1][1] + ((p[i][1] - p[i - 1][1]) * k / n) })); }
+  return out;
 }
 
 /** One smooth line through points, as the `d` of an SVG path. `at` turns a point into the drawing's own numbers. */
@@ -215,7 +257,8 @@ export function midway(points) {
 /** Whether a place lies in the side no chart covers. */
 export function inUnknown({ x, y }, layout = LAYOUT) {
   const dx = x - layout.centre.x, dy = y - layout.centre.y, away = Math.hypot(dx, dy);
-  return (away >= layout.unknown.from) && (dx < 0) && (Math.abs(Math.atan2(dy, -dx)) <= ((layout.unknown.half * Math.PI) / 180));
+  const turn = (Math.atan2(dy, -dx) * 180) / Math.PI;
+  return (away >= layout.unknown.from) && (dx < 0) && (turn <= layout.unknown.down) && (turn >= -layout.unknown.up);
 }
 
 /** The region a place lies in, by the layout alone. */
@@ -223,6 +266,124 @@ export function regionAt(p, layout = LAYOUT) {
   if ( inUnknown(p, layout) ) return "unknown";
   const away = Math.hypot(p.x - layout.centre.x, p.y - layout.centre.y);
   return layout.bands.find(b => away <= b.r)?.id ?? layout.bands.at(-1).id;
+}
+
+/**
+ * The regions as they lie: crescents about the Deep Core, open to the west, where everything is the Unknown Regions. Read off a map of the galaxy's
+ * territories as numbers: its own grid gave the place of every point (columns B to V and rows 2 to 20 of the standard grid are lettered and numbered
+ * on it). `edges[k][j]`: how far from the middle region k (after the Deep Core: REGION_ORDER) ends, looking out at `angles[j]` degrees (0 east, 90 south);
+ * `deep`: the Deep Core's disc (it lies a little east of the middle the crescents turn about); `back`: how far the Core Worlds reach on the side where the crescents are open; `fringe`: the width of Wild Space beyond.
+ */
+export const REGION_ORDER = ["core", "colonies", "innerRim", "expansion", "midRim", "outerRim"];
+export const REGION_SHAPES = {
+  centre: { x: 10.54, y: 10.27 }, deep: { x: 10.98, y: 10.45, r: 1.17 }, back: 1.09, fringe: 0.5,
+  angles: [-125,-112,-90,-67,-45,-22,0,22,45,67,90,112,135,148],
+  edges: [
+    [1.67,1.7,1.68,1.86,2.68,2.3,2.38,2.47,2.3,2.34,2.08,1.98,1.63,1.32],
+    [2.01,2.45,2.87,2.65,2.88,3.11,3.08,3.22,3.22,2.81,2.66,2.69,2.7,1.73],
+    [2.48,3.11,2.95,3.34,4.03,4.55,4.09,4.03,4.38,3.8,3.63,3.57,3.61,1.96],
+    [3.11,3.86,3.28,3.97,4.84,5.07,5.47,5.53,5.99,5.53,5.3,4.61,4.26,2.13],
+    [3.8,4.72,4.72,5.07,5.41,7.95,7.66,8.12,8.06,7.37,6.57,6.51,5.36,2.3],
+    [3.86,5.07,9.56,9.79,11.52,10.71,9.97,11.06,11.52,10.6,10.37,9.22,7.14,2.48]
+  ]
+};
+
+/** How far out region k ends in a direction (degrees), or null where the crescents are open. */
+export function shapeEdge(k, degrees, shapes = REGION_SHAPES) {
+  const a = shapes.angles, t = ((((degrees + 180) % 360) + 360) % 360) - 180;
+  if ( (t < a[0]) || (t > a.at(-1)) ) return null;
+  const j = Math.max(0, a.findLastIndex(x => x <= t)), n = Math.min(a.length - 1, j + 1), f = (n === j) ? 0 : (t - a[j]) / (a[n] - a[j]);
+  return (shapes.edges[k][j] * (1 - f)) + (shapes.edges[k][n] * f);
+}
+
+/** The region a place lies in, by those shapes. */
+export function regionOf(p, shapes = REGION_SHAPES) {
+  const dx = p.x - shapes.centre.x, dy = p.y - shapes.centre.y, r = Math.hypot(dx, dy), t = (Math.atan2(dy, dx) * 180) / Math.PI;
+  if ( Math.hypot(p.x - shapes.deep.x, p.y - shapes.deep.y) <= shapes.deep.r ) return "deepCore";
+  if ( shapeEdge(0, t, shapes) === null ) return (r <= shapes.back) ? "core" : "unknown";
+  const k = REGION_ORDER.findIndex((z, i) => r <= shapeEdge(i, t, shapes));
+  return (k >= 0) ? REGION_ORDER[k] : (r <= (shapeEdge(REGION_ORDER.length - 1, t, shapes) + shapes.fringe)) ? "wildSpace" : "beyond";
+}
+
+/**
+ * Those shapes with the edges between the regions moved to where the worlds are: looking out in each of the shapes' directions, an edge is put between
+ * the outermost world of the regions inside it and the innermost of those outside it that lie near that direction, and left as the map has it where no
+ * world says otherwise. The crescents keep their reach and their outer edge (which only moves out to hold an Outer Rim world).
+ * @param {{x: number, y: number, region: string}[]} worlds
+ */
+export function fittedShapes(worlds, coarse = REGION_SHAPES, { spread = 8, gap = 0.28, step = 5, passes = 2 } = {}) {
+  // (Looked at in finer steps than the map was read in.)
+  const from = coarse.angles[0], to = coarse.angles.at(-1), angles = [...Array(Math.floor((to - from) / step) + 1).keys()].map(i => from + (i * step)).concat(((to - from) % step) ? [to] : []);
+  const shapes = { ...coarse, angles, edges: REGION_ORDER.map((z, k) => angles.map(t => shapeEdge(k, t, coarse))) };
+  const c = shapes.centre, order = ["deepCore", ...REGION_ORDER], last = REGION_ORDER.length - 1;
+  const pts = worlds.map(w => ({ k: order.indexOf(w.region) - 1, r: Math.hypot(w.x - c.x, w.y - c.y), a: (Math.atan2(w.y - c.y, w.x - c.x) * 180) / Math.PI })).filter(p => p.k >= -1);
+  const near = (a, b) => Math.abs((((a - b) + 540) % 360) - 180);
+  const edges = REGION_ORDER.map((z, k) => shapes.angles.map((a, j) => {
+    const map = shapes.edges[k][j], by = pts.filter(p => near(p.a, a) <= spread), inner = by.filter(p => p.k <= k).map(p => p.r), outer = by.filter(p => p.k > k).map(p => p.r);
+    const lo = inner.length ? Math.max(...inner) : null, hi = outer.length ? Math.min(...outer) : null;
+    if ( k === last ) return Math.max(map, (lo ?? 0) + gap);
+    if ( (j === 0) || (j === shapes.angles.length - 1) ) return map;
+    if ( (lo !== null) && (hi !== null) ) return (lo + hi) / 2;
+    if ( lo !== null ) return Math.max(map, lo + (gap / 2));
+    if ( hi !== null ) return Math.min(map, hi - (gap / 2));
+    return map;
+  }));
+  // Eased along each edge, so that no world pulls a spike out of it; the ends stay where the map has them.
+  const ease = row => row.map((v, j) => ((j === 0) || (j === row.length - 1)) ? v : (row[j - 1] + (2 * v) + row[j + 1]) / 4);
+  for ( let k = 0; k <= last; k++ ) for ( let i = 0; i < passes; i++ ) edges[k] = ease(edges[k]);
+  // The Deep Core's disc holds its own worlds and no others.
+  const from = p => Math.hypot(p.x - shapes.deep.x, p.y - shapes.deep.y), others = worlds.filter(w => order.includes(w.region) && (w.region !== "deepCore")).map(from), own = worlds.filter(w => w.region === "deepCore").map(from);
+  let reach = others.length ? Math.min(shapes.deep.r, Math.min(...others) - (gap / 2)) : shapes.deep.r;
+  if ( own.length && (Math.max(...own) >= reach) && (!others.length || (Math.max(...own) < Math.min(...others))) ) reach = (Math.max(...own) + (others.length ? Math.min(...others) : Math.max(...own) + gap)) / 2;
+  const deep = { ...shapes.deep, r: Math.round(Math.max(0.3, reach) * 100) / 100 };
+  // (How far the disc reaches from the crescents' middle in a direction.)
+  const rim = d => { const a = (d * Math.PI) / 180, ux = Math.cos(a), uy = Math.sin(a), ex = deep.x - c.x, ey = deep.y - c.y, along = (ex * ux) + (ey * uy), off2 = ((ex * ex) + (ey * ey)) - (along * along); return (off2 >= deep.r * deep.r) ? 0 : along + Math.sqrt((deep.r * deep.r) - off2); };
+  for ( let j = 0; j < shapes.angles.length; j++ ) { edges[0][j] = Math.max(rim(shapes.angles[j]) + gap, edges[0][j]); for ( let k = 1; k <= last; k++ ) edges[k][j] = Math.max(edges[k][j], edges[k - 1][j] + gap); }
+  return { ...shapes, deep, edges: edges.map(row => row.map(v => Math.round(v * 100) / 100)) };
+}
+
+/** The regions that lie as zones about the middle, from the inside out. (Wild Space is what lies beyond the last; the uncharted side is the wedge.) */
+export const ZONES = ["deepCore", "core", "colonies", "innerRim", "expansion", "midRim", "outerRim"];
+
+/**
+ * The regions as shapes: for each zone its outer edge as a distance from the middle in every direction, fitted to where the
+ * worlds of each region lie, so that a world falls inside the zone of its own region wherever the worlds allow it. Looking
+ * out from the middle in one direction, the edge between two neighbouring regions is put between the outermost world of
+ * the inner ones and the innermost of the outer ones that lie near that direction; with none near, at the layout's
+ * distance. The edges are then smoothed, and kept apart and in order.
+ * @param {{x: number, y: number, region: string}[]} worlds   Places on the grid
+ * @returns {{step: number, edges: number[][]}}  edges[k][j]: how far out zone k ends in direction j * step (radians, from east, turning with y)
+ */
+export function fitZones(worlds, layout = LAYOUT, { n = 72, spread = 0.25, gap = 0.3 } = {}) {
+  const c = layout.centre, step = (2 * Math.PI) / n, base = ZONES.map(z => layout.bands.find(b => b.id === z)?.r ?? 0);
+  const pts = worlds.map(w => ({ k: ZONES.indexOf(w.region), r: Math.hypot(w.x - c.x, w.y - c.y), a: Math.atan2(w.y - c.y, w.x - c.x) })).filter(p => (p.k >= 0) && (p.r > 0.05));
+  const near = (a, b) => { const d = Math.abs(a - b) % (2 * Math.PI); return Math.min(d, (2 * Math.PI) - d); };
+  let edges = ZONES.map((z, k) => [...Array(n).keys()].map(j => {
+    const a = j * step, by = pts.filter(p => near(p.a, a) <= spread), inner = by.filter(p => p.k <= k).map(p => p.r), outer = by.filter(p => p.k > k).map(p => p.r);
+    const lo = inner.length ? Math.max(...inner) : null, hi = outer.length ? Math.min(...outer) : null;
+    if ( (lo !== null) && (hi !== null) ) return (lo + hi) / 2;
+    if ( lo !== null ) return Math.max(base[k], lo + (gap / 2));
+    if ( hi !== null ) return Math.min(base[k], hi - (gap / 2));
+    return base[k];
+  }));
+  const smooth = row => row.map((v, j) => (row[(j + n - 2) % n] + (2 * row[(j + n - 1) % n]) + (3 * v) + (2 * row[(j + 1) % n]) + row[(j + 2) % n]) / 9);
+  edges = edges.map(row => smooth(smooth(row)));
+  // In order from the inside out, and never closer than a gap.
+  for ( let j = 0; j < n; j++ ) { edges[0][j] = Math.max(gap, edges[0][j]); for ( let k = 1; k < ZONES.length; k++ ) edges[k][j] = Math.max(edges[k][j], edges[k - 1][j] + gap); }
+  return { step, edges: edges.map(row => row.map(v => Math.round(v * 1000) / 1000)) };
+}
+
+/** How far out a zone ends in a direction (between the fitted directions, in proportion). */
+export function edgeAt(zones, k, angle) {
+  const n = zones.edges[k].length, t = (((angle % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI)) / zones.step, j = Math.floor(t) % n, f = t - Math.floor(t);
+  return (zones.edges[k][j] * (1 - f)) + (zones.edges[k][(j + 1) % n] * f);
+}
+
+/** The region a place lies in by those shapes: the uncharted wedge first, then the zone, and beyond the last Wild Space. */
+export function zoneAt(zones, p, layout = LAYOUT) {
+  if ( inUnknown(p, layout) ) return "unknown";
+  const r = Math.hypot(p.x - layout.centre.x, p.y - layout.centre.y), a = Math.atan2(p.y - layout.centre.y, p.x - layout.centre.x);
+  return ZONES.find((z, k) => r <= edgeAt(zones, k, a)) ?? "wildSpace";
 }
 
 /**

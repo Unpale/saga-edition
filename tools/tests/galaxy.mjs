@@ -16,6 +16,15 @@ t(same(X.plotting({ cut: 3, slow: true }, A), { cuts: 0, dc: 10, mod: 10, second
 t(X.plotting({ age: "week", tangle: true }, A).dc === 30 && X.plotting({ tangle: true }, A).seconds === 3660, "the tangle: 15 on the DC, an hour longer");
 t(X.plotting({ cut: -2 }, A).dc === 10 && X.plotting({ cut: "x" }, A).cuts === 0, "nonsense cuts nothing");
 
+// The navicomputer: used, spared, or lacking; what is fitted says what it gives.
+t(X.plotting({ nav: "navicomputer" }, A).mod === 5 && X.plotting({ nav: "stored" }, A).mod === 0 && X.plotting({ nav: "none" }, A).mod === -10 && X.plotting({ nav: "stored", holonet: false }, A).mod === -5, "with a navicomputer +5; without, -10, unless current data is in a droid or was sent over");
+t(X.plotting({ nav: "navicomputer" }, { ...A, navicomputer: 10 }).mod === 10 && X.plotting({ nav: "navicomputer" }, { ...A, navicomputer: 0 }).mod === 0, "an advanced one gives 10; what the ship's own numbers add already is not added twice");
+const fit = (value, more = {}) => ({ modifiers: [{ target: "skill.useComputer", value, skillUse: "use-computer-astrogate" }], ...more });
+t(X.navFitted([fit(5), fit(10)]) === 10 && X.navFitted([fit(10, { out: true }), fit(5)]) === 5 && X.navFitted([{ modifiers: [{ target: "skill.useComputer", value: 5 }] }]) === 0 && X.navFitted([]) === 0, "the navicomputer fitted, the best that works");
+t(X.plotting({ map: true }, A).seconds === 60 + 1800 && X.plotting({ age: "none", tangle: true, map: true }, A).seconds === 3600 + 3600 + 1800 && X.plotting({ rushed: true, map: true }, A).seconds === 6 + 1800, "charting adds its half hour of scanning before the jump");
+t(X.travelDays({ die: 2, drive: 1, more: 3 / 24 }) === 2.125, "and its hours to the flight");
+for ( const f of ["navicomputer", "navicomputer-advanced", "navicomputer-limited"] ) { const m = JSON.parse(read(`packs/_source/vehicle-systems/${f}.json`)).system.modifiers; t(X.navFitted([{ modifiers: m }]) === ((f === "navicomputer-advanced") ? 10 : 5), `the pack's ${f} says what it gives to astrogation`); }
+
 // The days: the die times the hyperdrive's class, then what was chosen.
 t(X.travelDays({ die: 4, drive: 2 }) === 8 && X.travelDays({ die: 6, drive: 0.75 }) === 4.5, "die times class");
 t(X.travelDays({ die: 4, drive: 2, cuts: 3 }) === 5, "a day off for each cut");

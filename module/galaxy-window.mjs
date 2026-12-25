@@ -8,7 +8,7 @@ import { GALAXY, stateNow, save, worldOf, withWorld, withoutWorld, courseTo, vis
 
 import { LANES } from "./galaxy-grid.mjs";
 import { lanesOf } from "./navdata.mjs";
-import { groundOf, groundHTML, groundTools, groundAct, groundClick, groundStyle, spotFor, markTier } from "./galaxy-chart.mjs";
+import { groundOf, groundHTML, groundTools, groundAct, groundClick, groundStyle, spotFor, markTier, groundView, territoryOf } from "./galaxy-chart.mjs";
 
 const ID = "saga-edition";
 const G = (key, data) => data ? game.i18n.format(`SAGA.Galaxy.${key}`, data) : game.i18n.localize(`SAGA.Galaxy.${key}`);
@@ -60,7 +60,7 @@ function plateHTML(data, ui, now) {
     ${marks}
   </div>
   <span class="stamp tl">${esc(G("day", { n: dayOf(now) }))}</span>${data.worlds.length ? `<span class="stamp br">${esc(G((data.worlds.length === 1) ? "chartedOne" : "charted", { n: data.worlds.length }))}</span>` : ""}
-  <div class="zoom"><button type="button" data-act="zoomOut" aria-label="${esc(G("zoom.out"))}" data-tooltip="${esc(G("zoom.out"))}"><i class="fa-solid fa-minus" inert></i></button><button type="button" data-act="zoomIn" aria-label="${esc(G("zoom.in"))}" data-tooltip="${esc(G("zoom.in"))}"><i class="fa-solid fa-plus" inert></i></button><button type="button" data-act="fit" aria-label="${esc(G("zoom.fit"))}" data-tooltip="${esc(G("zoom.fit"))}"><i class="fa-solid fa-expand" inert></i></button></div>`;
+  <div class="zoom"><button type="button" data-act="zoomOut" aria-label="${esc(G("zoom.out"))}" data-tooltip="${esc(G("zoom.out"))}"><i class="fa-solid fa-minus" inert></i></button><button type="button" data-act="zoomIn" aria-label="${esc(G("zoom.in"))}" data-tooltip="${esc(G("zoom.in"))}"><i class="fa-solid fa-plus" inert></i></button><button type="button" data-act="fit" aria-label="${esc(G("zoom.fit"))}" data-tooltip="${esc(G("zoom.fit"))}"><i class="fa-solid fa-expand" inert></i></button>${groundView(data, ui)}</div>`;
 }
 
 /** The whole window. `env`: gm, mayPlot (this user may plot the jump), now (the world's clock), ship (its name), drive (its hyperdrive's class). */
@@ -171,6 +171,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     const fit = { w: plate.offsetWidth, h: plate.offsetHeight }, room = { w: chart.clientWidth, h: chart.clientHeight };
     this.view = panWithin(view, fit, room);
     plate.style.setProperty("--k", this.view.k);
+    plate.style.setProperty("--fit", `${fit.w}px`); plate.style.setProperty("--fith", `${fit.h}px`);
     plate.dataset.tier = (this.view.k < 1.7) ? 0 : (this.view.k < 3.4) ? 1 : 2;
     plate.style.transform = `translate(${Math.round(this.view.x)}px, ${Math.round(this.view.y)}px)`;
     chart.querySelector('[data-act="fit"]').disabled = this.view.k <= 1;
@@ -313,6 +314,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
         ${row(G("fact.atmosphere"), select("atmosphere", GALAXY.atmosphere, world.atmosphere, k => G(`atmosphere.${k}`)))}
         ${row(G("field.hazard"), `<button type="button" data-hazard></button><button type="button" data-nohazard aria-label="${esc(G("field.noHazard"))}" data-tooltip="${esc(G("field.noHazard"))}"><i class="fa-solid fa-xmark" inert></i></button>`)}
         ${row(G("fact.climate"), select("climate", GALAXY.climate, world.climate, k => G(`climate.${k}`)))}
+        ${territoryOf(stateNow(), world) ? row(G("field.territory"), `<span>${esc(territoryOf(stateNow(), world))}</span>`) : ""}
         ${row(G("field.lanes"), `<div class="chips">${LANES.map(l => `<label class="saga-chip"><input type="checkbox" name="lane.${l.id}"${lanesOf(world).includes(l.id) ? " checked" : ""}><span>${esc(l.name)}</span></label>`).join("")}</div>`)}</div>`,
       render: (event, dialog) => {
         const root = dialog.element, q = s => root.querySelector(s);

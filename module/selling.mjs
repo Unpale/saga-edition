@@ -12,10 +12,13 @@ const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 
 /** What can be sold: gear of a price, not an upgrade fitted to something. */
 const SELLABLE = ["weapon", "armor", "equipment", "upgrade"];
-export const sellable = item => !!item && SELLABLE.includes(item.type) && ((Number(item.system.cost) || 0) > 0) && !item.system.fittedTo && !item.system.useOnly;
+export const sellable = item => !!item && SELLABLE.includes(item.type) && (((Number(item.system.cost) || 0) > 0) || (chartedWorth(item) > 0)) && !item.system.fittedTo && !item.system.useOnly;
+/** A route the party charted themselves (navdata.mjs) fetches what the GM says it is worth, no more and no less; nothing while the GM has said nothing. */
+export const chartedWorth = item => (item?.flags?.[ID]?.nav?.source === "mapped") ? Math.max(0, Math.floor(Number(item.flags[ID].nav.worth) || 0)) : 0;
 
 /** What so many of it fetch, in whole credits. */
 export function saleOf(item, count = 1) {
+  if ( item?.flags?.[ID]?.nav?.source === "mapped" ) return chartedWorth(item) * count;
   const rate = (Number(game.settings.get(ID, "sellRate")) || 0) / 100, all = count >= (item.system.quantity ?? 1);
   const fitted = all ? (item.parent?.items ?? []).filter(u => (u.type === "upgrade") && (u.system.fittedTo === item.id)) : [];
   const worth = ((Number(item.system.cost) || 0) * count) + fitted.reduce((sum, u) => sum + (Number(u.system.cost) || 0), 0);

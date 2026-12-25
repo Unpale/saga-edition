@@ -1389,6 +1389,10 @@
         "name": "Optional rule: salvaging destroyed droids",
         "hint": "A destroyed droid can be rebuilt with a tool kit, spare parts worth half of what the droid cost, and a DC 20 Mechanics check. How long it takes is the GM's call."
       },
+      "simpleDroids": {
+        "name": "Optional rule: simple droids",
+        "hint": "A droid can be handed to a character as equipment: it takes no turn of its own and follows orders that cost its owner swift actions. The button for it appears on a droid's sheet."
+      },
       "shipUpkeep": {
         "name": "Optional rule: ship upkeep",
         "hint": "Ships keep count of their jumps, fuel and supplies, and the crew settles docking, fuel, supplies, maintenance and loan payments in port. It is on the Details tab of a ship's sheet."
@@ -2337,6 +2341,7 @@
       "asks": "Offered, not done at once",
       "triggerSize": "At most this many sizes larger",
       "triggerNear": "Within (squares)",
+      "triggerPointBlank": "Within point-blank range of the weapon in hand",
       "triggerDefense": "It also beat",
       "tellsGm": "A line for the GM alone when it is used ({name}, {other})",
       "seizes": "Takes a thing the other creature holds or wears",
@@ -10992,6 +10997,94 @@
         "exit": "Exit"
       }
     },
+    "Chip": {
+      "title": "Credit Chip",
+      "on": "On the chip",
+      "account": "In the account",
+      "chipCost": "The chip itself",
+      "fromGear": "In your gear",
+      "most": "Holds at most",
+      "any": "No limit",
+      "amount": "Credits to load",
+      "claims": "Credits it claims",
+      "draw": "Credits to draw",
+      "will": "Will Defense",
+      "whose": "Who May Cash It",
+      "anonymous": "Anonymous",
+      "anonymousSays": "Whoever holds it",
+      "locked": "Locked",
+      "lockedSays": "One person",
+      "lockedTo": "Locked: {name}",
+      "lockedFor": "Whom is it for?",
+      "choose": "Choose a person",
+      "noSheet": "Or a name without a sheet",
+      "whom": "Say whom the chip is locked to.",
+      "load": "Load the Chip",
+      "add": "Add Credits",
+      "cash": "Cash",
+      "slice": "Slice",
+      "forge": "Forge",
+      "make": "Make the Chip",
+      "change": "Change",
+      "openIt": "Open the chip",
+      "empty": "There is nothing on it.",
+      "security": "Its Security",
+      "sliceSays": "Failing by 5 or more destroys the chip, and everything on it.",
+      "forgeSays": "Three checks nobody sees. Whether the bank believes it shows only when the chip is used: if not, the chip is gone.",
+      "titles": {
+        "load": "Load a Credit Chip",
+        "chip": "Credit Chip",
+        "add": "Add to a Credit Chip",
+        "forge": "Forge a Credit Chip",
+        "make": "Make a Credit Chip",
+        "change": "Change a Credit Chip"
+      },
+      "forgedAs": {
+        "good": "Forged: will pass",
+        "gone": "Forged: will fail",
+        "traced": "Forged: will be traced"
+      },
+      "short": "Not enough credits: {have} in the account.",
+      "tooMuch": "That is more than the chip can hold: {most} at most.",
+      "notYours": "This chip is locked: only {name} can cash it.",
+      "noStock": "There is no credit chip in the compendiums to make one from.",
+      "whyLoaded": "Loaded onto a chip: {name}",
+      "whyBought": "Loaded onto a new chip: {name} ({cost} for the chip)",
+      "whyCashed": "Cashed: {name}",
+      "slicing": "Use Computer: slice {name}",
+      "sliceShort": "{total}: its security holds.",
+      "forging": "Use Computer: forge {name}, {n} of 3",
+      "holds": "{name}: its security holds. It is {attitude}.",
+      "warmer": "{name}: its security gives way. It is {attitude}.",
+      "open": "{name} is open: it can be cashed.",
+      "gone": {
+        "sliced": "{name} detects the intrusion and destroys itself.",
+        "bank": "The bank rejects {name}. The chip destroys itself."
+      },
+      "forged": "The work on {name} is done. Using it will show whether it holds.",
+      "told": {
+        "gone": "{name}, carried by {who}, destroyed itself with {amount} on it.",
+        "traced": "The bank has traced {who} by the forged chip ({name}) and sends its security to apprehend them.",
+        "forged": {
+          "good": "{who} forged {name}: it claims {amount}, and the bank will believe it.",
+          "gone": "{who} forged {name}: it claims {amount}. The bank will see through it, and the chip will destroy itself when it is used.",
+          "traced": "{who} forged {name}: it claims {amount}. The bank will see through it: when it is used the chip destroys itself, and the bank traces them."
+        }
+      },
+      "made": "{name} is in the Items sidebar.",
+      "setting": {
+        "name": "Most a new credit chip can hold",
+        "hint": "In credits. Blank: no limit. A chip's own limit is on its sheet."
+      },
+      "field": {
+        "holds": "Credit chip",
+        "credits": "Credits on it",
+        "most": "Holds at most",
+        "locked": "Locked to one person",
+        "forName": "Locked to",
+        "will": "Will Defense of its security"
+      }
+    },
     "Licence": {
       "title": "Getting a Licence",
       "open": "Get a licence for it",
@@ -11251,6 +11344,14 @@
     },
     "Nav": {
       "title": "Navigation Data",
+      "sliced": "The navigation data of {name} is in your hands.",
+      "takeData": "Take the Data",
+      "worth": "Worth",
+      "worthIs": "Worth {n}",
+      "worthNone": "Not for sale in the shops",
+      "fileOf": "Navigation data of a vendor",
+      "fileNone": "No navigation data",
+      "fileIs": "The navigation data of {name}",
       "stockTitle": "Navigation Data on Offer",
       "stockKey": "Destinations on offer: {n}",
       "none": "No data aboard for this route",
@@ -11263,7 +11364,8 @@
         "port": "Spaceport control",
         "guild": "Navigators' Guild",
         "bribe": "A bribed official",
-        "own": "Own journey"
+        "own": "Own journey",
+        "mapped": "Charted by the ship itself"
       },
       "authority": "Files ships' papers",
       "home": "On which world",
@@ -11295,10 +11397,12 @@
       "bought": "The datacard is yours.",
       "buyer": "{name} pays ({have}).",
       "bribeCheck": "A word with the right official: data for {name}",
-      "bribeNote": "On a success the bribe is {price}.",
+      "bribeNote": "The bribe is {price}, spent whether or not anybody deals.",
+      "bribeLost": "A bribe that bought nothing, at {name}",
       "bribeShort": "{total} against DC {dc}: nobody will deal.",
       "warn": {
         "noHome": "This vendor is on no world of the star chart yet.",
+        "whoTakes": "Select the token of whoever takes the data.",
         "papers": "Spaceport control wants to see: {what}."
       }
     },
@@ -11326,7 +11430,9 @@
         "forged": "Forged (Deception {n})"
       },
       "noArms": "No weapon aboard needs registering.",
-      "uncovered": "Weapons fitted since that are not on it: {n}.",
+      "armsCount": "{n} of {of} weapons registered",
+      "armsFor": "Arms Load-Out Permit: {name}",
+      "fileEach": "File for Each",
       "experience": "Ten years among starships",
       "expediter": "Expediter's fee, {fee} more",
       "file": "File for It",
@@ -11371,6 +11477,18 @@
       "arrivedDay": "Arrived Day {n}",
       "charted": "{n} worlds charted",
       "chartedOne": "1 world charted",
+      "zone": {
+        "core": "Core Worlds",
+        "colonies": "Colonies",
+        "innerRim": "Inner Rim",
+        "expansion": "Expansion Region",
+        "midRim": "Mid Rim",
+        "outerRim": "Outer Rim Territories",
+        "wildSpace": "Wild Space",
+        "unknown": "Unknown Regions"
+      },
+      "holonetOpen": "The HoloNet is open to the party",
+      "holonetOpenHint": "Whether a ship plotting a jump can reach the HoloNet in your campaign's period (without it, -5 on the check). You can still change it for a single jump in the plot window.",
       "grid": {
         "first": "Click a crossing of the grid on your picture.",
         "second": "Now a second crossing, in another column and another row.",
@@ -11378,6 +11496,7 @@
         "lineUp": "Line Up the Grid",
         "show": "Grid",
         "lanes": "Hyperlanes",
+        "territories": "Territories",
         "placeAll": "Place the Known Worlds",
         "placed": "{n} known worlds placed at their squares.",
         "placedNone": "Every known world with a square on this chart is placed already.",
@@ -11472,13 +11591,30 @@
         "title": "Astrogation: {name}",
         "button": "Plot the Jump",
         "notYourData": "The data aboard gives: {has}.",
-        "who": "Astrogator",
+        "holonetGM": "Whether the HoloNet can be reached is the GM's to say.",
+        "someoneElse": "Someone Else Aboard",
+        "untrained": "{name} is not trained in Use Computer: only a navicomputer lets them plot a course.",
+        "navFitted": "The ship's navicomputer",
+        "navStored": "None, but current data in a droid or sent by another ship",
+        "navNone": "No navicomputer",
+        "map": "Chart the route",
+        "mapCheck": "Charting the route: the sensor sweeps",
+        "mapHours": "+{die} hours",
+        "minutes": "{n} minutes",
+        "asked": "{name} is to plot the course of {ship} for {to}. Everything is chosen: the check is theirs.",
+        "asAsked": "Plot the Jump as {name}",
+        "handed": "The plot is handed to whoever plays {name}.",
+        "noWorlds": "The star chart has no worlds yet: a jump is plotted to somewhere. Mark the worlds on the chart first.",
+        "whereNow": "Where {name} Is Now",
+        "whereTo": "Bound From {name} For",
+        "notYours": "{name} plots the course: the check is theirs, made by whoever plays them or by the GM.",
+        "who": "Who Plots the Course",
         "data": "Astrogation Data",
         "conditions": "At the Console",
         "pace": "Pace",
         "own": "Your own data for this route: {age}",
         "port": "Spaceport data for the {region}: {age}",
-        "navicomputer": "Navicomputer or stored coordinates",
+        "navicomputer": "A navicomputer",
         "holonet": "HoloNet access",
         "rushed": "In one round",
         "tangle": "Through the hyperspace tangle",
@@ -11504,7 +11640,8 @@
         "tangle": "{die} ({n}) more through the tangle",
         "slow": "doubled, plotted with care",
         "cut": "{n} cut by plotting aggressively",
-        "late": "doubled by the bad course"
+        "late": "doubled by the bad course",
+        "mapped": "{n} hours more for charting the route"
       },
       "arrival": {
         "title": "Arrival",
@@ -11522,6 +11659,7 @@
         "name": "Name",
         "known": "Known world",
         "lanes": "Lies on",
+        "territory": "Territory",
         "chooseKnown": "Take it from the known worlds",
         "knownSearch": "A world's name",
         "region": "Region",
@@ -11597,6 +11735,7 @@
       },
       "field": {
         "world": "Which world",
+        "sky": "Sky",
         "picture": "Picture of the world",
         "kind": "Kind of world",
         "planetSeed": "The world's own seed",
@@ -11633,6 +11772,31 @@
         "off": "Not at all",
         "slow": "Slowly",
         "faster": "Faster"
+      },
+      "sky": {
+        "code": "Drawn by code",
+        "carina": "Photograph: Carina Nebula",
+        "heartAndSoul": "Photograph: Heart and Soul nebulae",
+        "m78": "Photograph: Messier 78",
+        "witchHead": "Photograph: Witch Head nebula",
+        "pipe": "Photograph: Pipe Nebula",
+        "galacticCentre": "Photograph: the galaxy's centre",
+        "veil": "Photograph: Veil Nebula",
+        "milkyWay": "Photograph: the Milky Way",
+        "spiral": "Photograph: a spiral galaxy"
+      },
+      "photos": {
+        "name": "Use photographs in space backdrops",
+        "hint": "Nebulae and star fields from telescope photographs lie behind the looks that have one, and rocks take their shapes from real asteroids. Off: everything is drawn by code."
+      },
+      "credits": {
+        "title": "Picture Credits",
+        "menu": "Show the Credits",
+        "hint": "Who made the photographs behind the space backdrops.",
+        "lead": "The space backdrops use these pictures, resized and recompressed from the originals.",
+        "by": "Credit:",
+        "source": "Source",
+        "note": "Their use does not imply endorsement by NASA, ESA or ESO."
       },
       "chooseWorld": "Choose a known world",
       "noWorld": "No known world",

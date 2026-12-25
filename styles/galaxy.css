@@ -231,3 +231,8 @@
 .saga-galaxy-record .form-fields .chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
 .application.saga:is(.saga-nav, .saga-papers) .window-content button.saga-chip.on { border-color: var(--saga-amber); background: color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); color: #ffe2b0; box-shadow: inset 3px 0 0 var(--saga-amber); }
 .saga-nav .nav-table th:nth-child(2) { width: 220px; }
+.saga-papers .guns { margin: 6px 0 0; padding: 0; list-style: none; }
+.saga-papers .guns li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 3px 0; border-top: 1px solid var(--saga-line); font-size: 12px; }
+.saga-papers .guns li > span:not(.tag) { font-size: 11px; color: var(--saga-dim); }
+.saga-navcard .worth { display: inline-flex; align-items: center; gap: 6px; }
+.saga-navcard .worth input { width: 84px; height: 22px; text-align: right; }

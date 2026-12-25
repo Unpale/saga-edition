@@ -248,6 +248,11 @@ async function onHelp({ droid: uuid, whom: whose, target }, user) {
 
 /** Called once, at init. */
 export function registerProtocol() {
+  // An optional rule: off unless the GM turns it on. A droid already handed over goes on working either way.
+  SAGA.options ??= {};
+  game.settings.register("saga-edition", "simpleDroids", { name: "SAGA.Settings.simpleDroids.name", hint: "SAGA.Settings.simpleDroids.hint", scope: "world", config: true, type: Boolean, default: false,
+    onChange: value => { SAGA.options.simpleDroids = !!value; for ( const actor of game.actors ) if ( actor.sheet?.rendered ) actor.sheet.render(); } });
+  SAGA.options.simpleDroids = !!game.settings.get("saga-edition", "simpleDroids");
   onRelay("droidHelps", onHelp);
   // Whoever may order a droid sees it on their sheet as it is now.
   const redraw = (actor, also = []) => { if ( !(actor instanceof foundry.documents.Actor) || !actor.system.protocol?.master ) return;

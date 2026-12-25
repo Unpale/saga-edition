@@ -15,6 +15,7 @@ import { today } from "./history.mjs";
 import { namesOf } from "./workshop.mjs";
 import { changeCredits } from "./ledger.mjs";
 import { ammoView } from "./ammo.mjs";
+import { registerChips, isLoaded } from "./chips.mjs";
 import { mayUse, roomFor } from "./cargo.mjs";
 import { lootOf, lootable, withParts, divide, countOf, licenceTaken, ratingOf, takenData, joins } from "./loot-rules.mjs";
 
@@ -122,6 +123,7 @@ class LootWindow extends foundry.applications.api.ApplicationV2 {
       if ( item.type === "armor" ) out.push([game.i18n.localize(`SAGA.ArmorType.${s.armorType}`)]);
       if ( ammo?.counted ) out.push([T("shots", { left: ammo.left, full: ammo.capacity }), ammo.empty]);
       if ( (s.charges > 0) && ("chargesLeft" in s) ) out.push([game.i18n.format("SAGA.Item.ChargesTag", { left: s.chargesLeft, charges: s.charges })]);
+      if ( isLoaded(item) ) out.push([creditText(num(s.credits))], [s.creditsLocked ? game.i18n.format("SAGA.Chip.lockedTo", { name: s.creditsForName }) : game.i18n.localize("SAGA.Chip.anonymous")]);
       if ( s.broken ) out.push([game.i18n.localize("SAGA.Item.Broken"), true]);
       const bare = licenceTaken(item) === "none", word = rating ? game.i18n.localize(`SAGA.Availability.${rating}`) : "";
       if ( rating ) out.push(bare ? [(rating === "licensed") ? T("unlicensed") : T("unlicensedFor", { rating: word }), true] : [word]);
@@ -238,6 +240,7 @@ const refresh = foundry.utils.debounce?.(() => {
 
 /** Called at init. */
 export function registerLoot() {
+  registerChips();
   onRelay("lootTake", onTake);
   addTool("sagaLoot", { title: "SAGA.Loot.spoils", icon: "fa-solid fa-box-open", open: () => openSpoils() });
   for ( const hook of ["createItem", "updateItem", "deleteItem", "updateActor", "createActiveEffect", "deleteActiveEffect", "updateToken", "deleteToken", "canvasReady"] ) Hooks.on(hook, () => refresh());

@@ -21,10 +21,11 @@
         "duration": "manual",
         "label": "Attack of opportunity",
         "trigger": "foeProvokesAlly",
-        "triggerNear": 6,
+        "triggerNear": 0,
         "grants": "attack",
         "uses": "1",
-        "usesPer": "encounter"
+        "usesPer": "encounter",
+        "triggerPointBlank": true
       }
     ],
     "grantedSkills": [],

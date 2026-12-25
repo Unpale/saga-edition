@@ -25,7 +25,7 @@ import { isUnit, unitDistance, sameSquare, waiting } from "./battalion.mjs";
 import { craftToken, craftWhen, craftRoll, craftCrit, againstMe, around, under, wingmates, biggerDice, tierAt, change, putOn, craftEffect, holdsFire, onSquares, spaceIn, apart, reaches, markSquares, craftRules, underFocus, tacticOn, temptersOf } from "./fleet.mjs";
 import { holdLock, isMissile, quarryOf, flyBy, course, aloft } from "./missiles.mjs";
 import { armed, isRefit, switched, shotsWith, linkWords } from "./refit.mjs";
-import { groupDamage, vehicleView, weaponView, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName, firesFrom } from "./vehicle.mjs";
+import { weaponGroupOf as groupOf, groupDamage, vehicleView, weaponView, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName, firesFrom } from "./vehicle.mjs";
 
 const ID = "saga-edition";
 const R = () => SAGA.vehicleRules;
@@ -92,7 +92,12 @@ export function shotNumbers(vehicle, weapon, wv, target, how = {}) {
   const rule = R(), w = armed(weapon), them = target?.actor ?? null, g = wv.gunner, role = wv.station?.role ?? "gunner";
   const band = Math.max(0, how.band ?? 0);
   // Great Shot: the target counts as one range category closer.
-  const near = (g.has("greatShot") && (band > 0)) ? band - 1 : band;
+  // Far Shot (what its user has for `weapon.closer`): the penalty of a range one category nearer, for the first roll of a shot
+  // (a missile coming round again has none of it; Great Shot still holds for it). Where both hold they stack: Great Shot moves
+  // the band, Far Shot then takes the penalty of one band nearer still.
+  const farLines = (g.actor && !how.again) ? (g.actor.system.modifiers?.reminders ?? []).filter(r => r.target === "weapon.closer") : [];
+  const far = farLines.length ? Math.max(0, rollModifiers(farLines, ["weapon.closer"], groupOf(w), { when: ["ranged"], weaponNames: ["vehicle weapon", weapon.name.trim().toLowerCase()] }).bonus) : 0;
+  const { near, paid } = rangeCounted(band, { great: g.has("greatShot"), far });
   const area = !!(how.autofire && !how.burst) || !!how.line || !!how.spread;
   const when = [...new Set([...craftWhen(vehicle, { role, target: them, weapon }), "ranged", near === 0 ? "pointBlank" : "beyondPointBlank", ...(near <= 1 ? ["shortOrCloser"] : []),
     ...(how.autofire || how.line ? ["autofire"] : []), ...(area ? ["area"] : []), ...(how.full ? ["fullAttack"] : []), ...(w.ion ? ["ion"] : []), ...(w.damageType ? [w.damageType] : [])])];
@@ -101,7 +106,8 @@ export function shotNumbers(vehicle, weapon, wv, target, how = {}) {
   // An archaic craft's scanners against a modern one; an antiquated craft's against anything.
   if ( them && hasRule(vehicle, "archaic") && !hasRule(them, "archaic") ) add(V("tpl.archaic"), -2);
   if ( hasRule(vehicle, "antiquated") ) add(V("tpl.antiquated"), -2);
-  add(V(`band.${BANDS[near]}`), SAGA.vehicleRangePenalties[near]);
+  const eased = (paid !== band) ? [...((g.has("greatShot") && (near !== band)) ? [ruleItem(g.actor, "greatShot")?.name] : []), ...((far > 0) ? farLines.map(r => r.source) : [])].filter(Boolean) : [];
+  add(V(`band.${BANDS[band]}`) + (eased.length ? ` (${[...new Set(eased)].join(", ")})` : ""), SAGA.vehicleRangePenalties[paid]);
   add(V("part.autofire"), (how.autofire && !how.line && !how.burst) ? rule.autofire : 0);
   add(V("part.strafe"), -(how.line ?? 0));
   add(V("part.spread"), how.spread ? rule.spread : 0);
@@ -111,7 +117,7 @@ export function shotNumbers(vehicle, weapon, wv, target, how = {}) {
   add(V("part.aided"), (how.aid?.attack ?? 0) + (how.helped ?? 0));
   add(how.strike?.name ?? V("part.other"), how.attack ?? 0);
   // What of the craft's own, and on the target, counts for this very shot.
-  const against = them ? [them.uuid] : [], group = w.group ?? "", kind = SAGA.craftKinds(vehicle);
+  const against = them ? [them.uuid] : [], group = groupOf(w), kind = SAGA.craftKinds(vehicle);
   const ours = craftRoll(vehicle, ["attack.ranged"], { when, against, group });
   add(V("part.craft"), ours.bonus);
   const exposed = them ? againstMe(them, vehicle, when) : { attack: 0, dice: 0, damage: 0, critRange: 20, notes: [] };
@@ -123,9 +129,22 @@ export function shotNumbers(vehicle, weapon, wv, target, how = {}) {
   const joins = !!actor && (rollModifiers(actor.system.modifiers.reminders, ["damage.joins"], group, { when, sources, riders: sources, weaponNames: names }).bonus > 0);
   const craft = craftRoll(vehicle, ["damage.ranged"], { when, against, group });
   const dice = own.dice + craft.dice + exposed.dice + (how.dice ?? 0) + (how.aid?.dice ?? 0) - (drained ? 1 : 0);
-  return { when, fixed, names, joins, sources: [...sources], craft: kind, group, dice, damage: own.bonus + (actor?.system.modifiers.totals["damage.ranged"] ?? 0) + craft.bonus + exposed.damage,
+  return { when, fixed, ranged: SAGA.vehicleRangePenalties[paid] ?? 0, names, joins, sources: [...sources], craft: kind, group, dice, damage: own.bonus + (actor?.system.modifiers.totals["damage.ranged"] ?? 0) + craft.bonus + exposed.damage,
     notes: [...own.notes, ...craft.notes, ...(drained ? [V("fire.drained")] : [])], critRange: Math.min(exposed.critRange, craftCrit(vehicle, group)) };
 }
+
+/**
+ * What range a shot counts as being at. Great Shot: one category nearer for bonuses and penalties alike. Far Shot (`far` categories):
+ * the penalty of a nearer category, the band itself unchanged. Both: they stack, Great Shot first and Far Shot's step on top.
+ * @returns {{near: number, paid: number}}  near: the band its circumstances go by; paid: the band whose penalty is taken
+ */
+export function rangeCounted(band, { great = false, far = 0 } = {}) {
+  const at = Math.max(0, band ?? 0), near = (great && (at > 0)) ? at - 1 : at;
+  return { near, paid: Math.max(0, near - Math.max(0, far)) };
+}
+
+/** The band the window opens on: the one measured; long for a target beyond every band (never point-blank by default). */
+export const bandShown = band => (band === -1) ? BANDS.length - 1 : band;
 
 /** Whether an overcharged weapon is still spent: it has not yet gone a full round without firing. */
 function overcharged(weapon) {
@@ -204,12 +223,14 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   // A tractor beam that already holds its target does not attack again: it is a grapple check to keep hold.
   if ( w.tractor && isVehicle(target?.actor) && (target.actor.system.state.heldBy === vehicle.uuid) ) return tractorGrapple(vehicle, target.actor, true);
   const band = rangeBand(distance, wv.ranges), starship = s.scale === "starship";
+  // Farther than its long range the weapon does not reach: a player is refused, the GM told (and may fire on, at long range).
+  if ( (band === -1) && !again ) { ui.notifications.warn(`${V("fire.outOfRange")} (${distance} > ${wv.ranges.at(-1)})`); if ( !game.user.isGM ) return null; }
   const small = !!target && (isUnit(target.actor) || !(SAGA.vehicleSizes[target.actor.system.size]?.threshold >= SAGA.vehicleSizes.colossal.threshold));
   const capital = !!view.size.capital && !w.pointDefense;
   const mayStrafe = !strike && !!w.autofire && !!kind.dogfight && s.state.attackRun && !starship && !!canvas?.ready && !!mine;
   const aid = again ? null : (vehicle.flags?.[ID]?.aid ?? null);
   // What the one firing may choose to do with this shot, of their own feats and talents.
-  const role = wv.station?.role ?? "gunner", group = w.group ?? "", names = ["vehicle weapon", weapon.name.trim().toLowerCase()];
+  const role = wv.station?.role ?? "gunner", group = groupOf(w), names = ["vehicle weapon", weapon.name.trim().toLowerCase()];
   const known = craftWhen(vehicle, { role, target: target?.actor ?? null, weapon });
   const offered = (g.actor && !again) ? rollOptions(g.actor.system.modifiers.reminders, ["attack.ranged", "damage.ranged"], group, { when: ["ranged", ...known, ...(w.damageType ? [w.damageType] : [])], undecided: ["autofire", "fullAttack", "pointBlank", "beyondPointBlank", "shortOrCloser"], weaponNames: names, craft: s.kind }) : null;
   const options = new Map();
@@ -239,7 +260,7 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
       ${known2.length ? `<p class="saga-known">${known2.map(text => `<span>${escape(text)}</span>`).join("")}</p>` : ""}
       <fieldset><legend>${escape(V("fire.range"))}</legend>
         <div class="form-group"><label>${escape(target ? V("fire.rangeTo", { name: target.name, distance: distance ?? "?" }) : V("fire.rangeNone"))}</label><div class="form-fields">
-          <select name="band">${BANDS.map((key, i) => `<option value="${i}"${(band === i) ? " selected" : ""}>${escape(V(`band.${key}`))} (${signed(SAGA.vehicleRangePenalties[i])})${wv.ranges ? ` ≤ ${wv.ranges[i]}` : ""}</option>`).join("")}</select></div></div>
+          <select name="band">${BANDS.map((key, i) => `<option value="${i}"${(bandShown(band) === i) ? " selected" : ""}>${escape(V(`band.${key}`))} (${signed(SAGA.vehicleRangePenalties[i])})${wv.ranges ? ` ≤ ${wv.ranges[i]}` : ""}</option>`).join("")}</select></div></div>
         ${(band === -1) ? `<p class="hint">${escape(V("fire.outOfRange"))}</p>` : ""}
       </fieldset>
       <fieldset><legend>${escape(V("fire.shot"))}</legend>${loose ? `<div class="chips">${loose}</div>` : ""}${asks}</fieldset></div>`,
@@ -314,7 +335,7 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
   let message, total, natural;
   if ( g.actor?.system?.modifiers && !again ) {
     // The gunner's own roll: their feats with this weapon's group and at this range count by themselves.
-    message = await rollCheck(g.actor, { mod: wv.attack.total, flavor, targets: ["attack.ranged"], group: w.group ?? "", attack: true, critRange: shot.critRange,
+    message = await rollCheck(g.actor, { mod: wv.attack.total, flavor, targets: ["attack.ranged"], group: groupOf(w), attack: true, critRange: shot.critRange,
       choices: { when: shot.when, fixed: shot.fixed, manual: how.other, notes: [breakdown, ...said], distance: how.distance, cover: [], ownArea: !single, confirmed: shot.sources, sources: shot.sources, weaponNames: shot.names,
         craft: shot.craft, ship: weapon.uuid, rerolls: offered?.rerolls ?? [] } });
     total = message?.rolls?.[0]?.total ?? 0;
@@ -349,7 +370,7 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
   if ( locked && !again && (v.hit === false) && !isMissile(single) ) {
     const shaken = isVehicle(single?.actor) && ((v.defense - total) >= rule.missileMiss) && crewNumbers(single.actor, occupantOf(single.actor, "pilot")).has("missilesMiss");
     lines.push(V(shaken ? "fire.shaken" : "fire.comesRound", { penalty: under(vehicle, "missileSteady") ? 0 : rule.lockedAgain, name: single?.name ?? "" }));
-    const from = craftToken(vehicle), pending = { id: foundry.utils.randomID(8), vehicle: vehicle.uuid, weapon: weapon.id, bonus: total - natural, band: how.band, gunner: g.actor?.uuid ?? "", message: message.id, from: from ? at(from) : null, targets: single ? [at(single)] : [] };
+    const from = craftToken(vehicle), pending = { id: foundry.utils.randomID(8), vehicle: vehicle.uuid, weapon: weapon.id, bonus: total - natural - (shot.ranged ?? 0), band: how.band, gunner: g.actor?.uuid ?? "", message: message.id, from: from ? at(from) : null, targets: single ? [at(single)] : [] };
     // In a fight it is on the map and in the turn order until then; out of one, its second attack is a button.
     if ( shaken ) flyBy(from, single);
     else if ( !(await holdLock(pending)) ) {

@@ -149,8 +149,8 @@ function quad(PIXI, width, height) {
  * A look's `make` ends with `return stage.done()`.
  */
 export class Stage {
-  constructor({ width, height, seed, options, PIXI, renderer, gain = 1 }) {
-    Object.assign(this, { width, height, seed, options: options ?? {}, PIXI, renderer, gain: Number(gain) || 1 });
+  constructor({ width, height, seed, options, PIXI, renderer, gain = 1, photos = true }) {
+    Object.assign(this, { width, height, seed, options: options ?? {}, PIXI, renderer, gain: Number(gain) || 1, photos: photos !== false });
     this.short = Math.min(width, height);
     this.view = new PIXI.Container();
     this.timed = [];     // shaders that are given the time
@@ -319,18 +319,19 @@ void main(){
  * inside): `{ angle, at, width, amount }` with `at` and `width` as parts of the map's shorter side; `fade` empties one side:
  * `{ angle, at, soft, amount }`.
  */
-export function stars(stage, { density = 0.3, bright = 1, twinkle = 1, hero = 1, band = null, fade = null, base = [0.004, 0.006, 0.013], salt = "stars", width = stage.width, height = stage.height, shift = [0, 0] } = {}) {
+export function stars(stage, { over = false, density = 0.3, bright = 1, twinkle = 1, hero = 1, band = null, fade = null, base = over ? [0, 0, 0] : [0.004, 0.006, 0.013], salt = "stars", width = stage.width, height = stage.height, shift = [0, 0] } = {}) {
   const r = stage.rand(salt), S = stage.short;
   const line = (o, wide) => {
     const a = o.angle ?? 0, n = [-Math.sin(a), Math.cos(a)];
     const through = [stage.width / 2 + n[0] * (o.at ?? 0) * S, stage.height / 2 + n[1] * (o.at ?? 0) * S];
     return [n[0], n[1], n[0] * through[0] + n[1] * through[1], Math.max(1, wide * S)];
   };
+  // `over`: the stars lie over a photograph and only add their light to it.
   return stage.layer(STARS, {
     uSeed: r.range(1, 900), uDensity: density, uBright: bright, uTwinkle: twinkle, uHero: hero, uBase: base, uShift: shift,
     uBand: band ? line(band, band.width ?? 0.2) : [0, 1, 0, 1], uBandAmt: band?.amount ?? 0,
     uFade: fade ? line(fade, fade.soft ?? 0.25) : [0, 1, 0, 1], uFadeAmt: fade?.amount ?? 0
-  }, { width, height });
+  }, { width, height, blend: over ? "ADD" : null });
 }
 
 /* ---------- Gas and dust ---------- */
@@ -611,7 +612,9 @@ varying vec2 vUv;
 uniform sampler2D uTex, uHigh, uSkin;
 uniform mat3 uTurn, uCloudTurn;
 uniform vec4 uTexRect; uniform vec3 uL1, uC1, uL2, uC2, uAirTint, uCloudTint, uGlowTint, uShear;
-uniform float uTime, uPx, uR, uPad, uPicture, uCutout, uAir, uAirThick, uClouds, uLights, uGlowDay, uAmbient, uReady, uLimb, uRelief, uDetail;
+uniform float uTime, uPx, uR, uPad, uPicture, uCutout, uAir, uAirThick, uClouds, uLights, uGlowDay, uAmbient, uReady, uLimb, uRelief, uDetail, uFine;
+/* detail finer than the world's map holds, worked out where it is looked at: only for a world far larger than the map */
+float finer(vec3 p){ return vnoise3(p) * 0.45 + vnoise3(p * 2.3 + 7.0) * 0.32 + vnoise3(p * 5.9 + 3.0) * 0.23 - 0.5; }
 float lit(float d, float wrap){ return clamp((d + wrap) / (1.0 + wrap), 0.0, 1.0); }
 vec2 mapOf(vec3 s){ return vec2(atan(s.x, s.z) / 6.2831853 + 0.5, asin(clamp(s.y, -1.0, 1.0)) / 3.14159265 + 0.5); }
 void main(){
@@ -626,12 +629,17 @@ void main(){
       cover = t.a; ground = t.rgb / max(t.a, 0.001);
     } else {
       /* the surface turns beneath the light: the point of the sphere under this pixel, then its place on the map */
-      vec3 s = uTurn * n; vec2 uv = mapOf(s);
+      vec3 s = uTurn * n; vec2 uv = mapOf(s); float fine = 0.0;
+      if ( uFine > 0.0 ) {
+        /* coasts and edges get their small bays and points; the ground its grain */
+        fine = finer(s * uFine);
+        uv += vec2(fine, vnoise3(s * uFine * 1.7 + 31.0) - 0.5) * vec2(0.5, 1.0) * (0.012 / uFine);
+      }
       /* a giant's bands slide past one another, except where its great storm sits */
       uv.x += uShear.x * sin(s.y * uShear.y) * smoothstep(0.5, 1.6, abs(s.y - uShear.z) / 0.16);
       vec4 t = texture2D(uTex, uv);
       cover = mix(1.0, t.a, uCutout); ground = uCutout > 0.5 ? t.rgb / max(t.a, 0.001) : t.rgb; glow = (1.0 - uCutout) * t.a;
-      ground *= 1.0 + uDetail * ((texture2D(uSkin, uv * vec2(48.0, 24.0)).r - 0.55) * 0.6 + (texture2D(uSkin, uv * vec2(12.0, 6.0)).r - 0.55) * 0.4);
+      ground *= 1.0 + (uFine > 0.0 ? 0.55 * fine : uDetail * ((texture2D(uSkin, uv * vec2(48.0, 24.0)).r - 0.55) * 0.6 + (texture2D(uSkin, uv * vec2(12.0, 6.0)).r - 0.55) * 0.4));
       if ( uRelief > 0.0 ) {
         vec3 toSun = normalize(uL1 - n * dot(uL1, n) + vec3(1e-4));
         relief = (texture2D(uHigh, mapOf(uTurn * normalize(n + toSun * 0.02))).r - texture2D(uHigh, uv).r) * uRelief;
@@ -652,8 +660,9 @@ void main(){
       /* near the shell's poles the map would draw the clouds together into a star: there they are laid flat instead */
       float polar = smoothstep(0.62, 0.86, abs(cs.y));
       if ( polar > 0.0 ) { vec2 flat_ = cs.xz * 1.1 + 0.37; c = mix(c, texture2D(uSkin, flat_).r, polar); c2 = mix(c2, texture2D(uSkin, flat_ * 2.0 + vec2(0.31, 0.17)).r, polar); }
-      float thin = mix(0.86, 0.34, uClouds);
-      sky = smoothstep(thin, thin + 0.28, c * 0.72 + c2 * 0.36) * min(1.0, uClouds * 2.0 + 0.3);
+      float thin = mix(0.86, 0.34, uClouds), puff = c * 0.72 + c2 * 0.36, edge = 0.28;
+      if ( uFine > 0.0 ) { puff += 0.46 * finer(cs * uFine * 0.7 + 17.0); edge = 0.14; }   /* billows at the size they are seen */
+      sky = smoothstep(thin, thin + edge, puff) * min(1.0, uClouds * 2.0 + 0.3);
     }
     vec3 glowing = uGlowTint * glow * uLights * mix(1.0 - smoothstep(0.02, 0.22, daylight), 1.0, uGlowDay) * (1.0 - 0.85 * sky);
     ground *= 1.0 + clamp(relief * 12.0, -0.45, 0.6);
@@ -782,7 +791,7 @@ export function planet(stage, { radius = 300, x = 0, y = 0, picture = "", kind =
     uTurn: new Float32Array(turnMatrix(plan.tilt, plan.lean, plan.start)), uCloudTurn: new Float32Array(turnMatrix(plan.tilt, plan.lean, plan.cloudStart)), uShear: [0, plan.shear, plan.storm[3] ? plan.storm[1] : 9],
     uL1: light(0), uC1: shine(0), uL2: light(1), uC2: shine(1), uAir: useAir ? 1 : 0, uAirTint: airTint ?? plan.airTint, uAirThick: airThick,
     uClouds: cover, uCloudTint: plan.cloudTint, uLights: picture ? 0 : (lights ?? plan.lights), uGlowTint: plan.glowTint, uGlowDay: plan.glowDay,
-    uAmbient: ambient, uReady: ready, uLimb: limb, uRelief: (picture || heights === PIXI.Texture.WHITE) ? 0 : plan.relief, uDetail: picture ? 0 : Math.min(0.7, 0.16 * Math.max(0, radius / 700 - 0.4)) },
+    uAmbient: ambient, uReady: ready, uLimb: limb, uRelief: (picture || heights === PIXI.Texture.WHITE) ? 0 : plan.relief, uDetail: picture ? 0 : Math.min(0.7, 0.16 * Math.max(0, radius / 700 - 0.4)), uFine: (!picture && (radius > 900)) ? radius / 240 : 0 },
   { width: size, height: size });
   mesh.pivot.set(size / 2, size / 2);
   mesh.position.set(x, y);
@@ -992,7 +1001,15 @@ void main(){
 }`;
 
 /** A sheet of 4 by 4 different rocks (or crystals), as shape and tone; `swarm` lights them. */
-export function rockAtlas(stage, { crystals = false, size = 512, salt = "rocks" } = {}) {
+export function rockAtlas(stage, { crystals = false, size = 512, salt = "rocks", shapes = "" } = {}) {
+  // Real shapes: a sheet of sixteen made from spacecraft shape models, the same four channels as the rocks drawn here.
+  if ( shapes && !crystals && stage.photos ) {
+    const PIXI = stage.PIXI, base = PIXI.BaseTexture.from((globalThis.foundry?.utils?.getRoute && !/^(https?:|\/)/i.test(shapes)) ? globalThis.foundry.utils.getRoute(shapes) : shapes,
+      { alphaMode: PIXI.ALPHA_MODES.NO_PREMULTIPLIED_ALPHA, mipmap: PIXI.MIPMAP_MODES.ON, scaleMode: PIXI.SCALE_MODES.LINEAR });
+    const texture = new PIXI.Texture(base); texture.grid = 4;
+    if ( !base.valid ) stage.loading.push(new Promise(done => { base.once("loaded", done); base.once("error", done); }));
+    return texture;
+  }
   const uniforms = { uGrid: 4, uSeed: stage.rand(salt).range(1, 500) };
   const rt = crystals ? stage.bake(CRYSTALS, uniforms, size, size, { mipmap: true }) : facing(stage, stage.bake(ROCKS, uniforms, size, size), size, size / 4 / 4.16);
   stage.mipmaps(rt);
@@ -1168,4 +1185,119 @@ export function flashes(stage, { where, every = 2, most = 4, onFlash = null, sal
       }
     }
   };
+}
+
+/* ---------- A photograph for a sky ---------- */
+
+/**
+ * A photograph as the farthest layer of a look: one texture, loaded only when a scene uses it, laid over the scene as
+ * `placement` says (see skyPlacement in backdrop-skies.mjs), on black, at `dim` of its brightness. Whatever comes over it
+ * must add its light (see `stars` with `over`).
+ */
+export function photoSky(stage, { src, placement, dim = 0.5 } = {}) {
+  const PIXI = stage.PIXI, view = new PIXI.Container(), back = new PIXI.Sprite(PIXI.Texture.WHITE), texture = pictureOf(PIXI, src), picture = new PIXI.Sprite(texture);
+  back.tint = 0; back.width = stage.width; back.height = stage.height;
+  picture.anchor.set(0.5); picture.position.set(placement.x, placement.y); picture.rotation = placement.quarter * Math.PI / 2;
+  picture.scale.set(placement.scale * (placement.flipX ? -1 : 1), placement.scale * (placement.flipY ? -1 : 1));
+  const v = Math.round(255 * Math.min(1, Math.max(0, dim))); picture.tint = (v << 16) | (v << 8) | v;
+  view.addChild(back, picture);
+  if ( !texture.baseTexture.valid ) stage.loading.push(new Promise(done => { texture.baseTexture.once("loaded", done); texture.baseTexture.once("error", done); }));
+  return view;
+}
+
+const FAR_OBJECT = `
+precision highp float;
+varying vec2 vUv; uniform sampler2D uTex; uniform float uDim;
+void main(){
+  vec2 p = vUv * 2.0 - 1.0; float r = length(p);
+  vec3 c = texture2D(uTex, vUv).rgb;
+  /* only the thing itself: its own sky is let go towards the edge, and the faint of it everywhere */
+  c = max(c - 0.06, 0.0) * smoothstep(1.0, 0.55, r) * uDim;
+  gl_FragColor = vec4(c, 0.0);
+}`;
+
+/** A far-off thing from a photograph (a galaxy): small, faded out towards the edge of its picture, its light added to what is there. */
+export function photoObject(stage, { src, size = 300, angle = 0, dim = 0.6 } = {}) {
+  const PIXI = stage.PIXI, texture = pictureOf(PIXI, src);
+  const mesh = stage.layer(FAR_OBJECT, { uTex: texture, uDim: dim }, { width: size, height: size, timed: false });
+  mesh.pivot.set(size / 2, size / 2); mesh.rotation = angle;
+  if ( !texture.baseTexture.valid ) stage.loading.push(new Promise(done => { texture.baseTexture.once("loaded", done); texture.baseTexture.once("error", done); }));
+  return mesh;
+}
+
+/* ---------- Nebulae built the way real ones are ---------- */
+
+/**
+ * A nebula with the structure of a real one: gas drawn out into filaments along a flow, cavities blown by the stars inside with
+ * bright walls (fronts) on the side the light comes from, dust as absorption that multiplies what is behind it, a light inside
+ * that the gas answers to (the glow of its own colour, a second colour near the light, blue scattering off dust near it).
+ */
+export const NEBULA = `${NOISE}
+varying vec2 vUv;
+uniform vec2 uSeed, uAspect, uLight; uniform vec4 uS0, uS1;
+uniform float uScale, uFlow, uFil, uBubble, uRim, uCut, uLo, uHi, uGain, uDust, uDustScale, uDustLo, uReflect, uLightR, uLitMix, uVeil, uShape, uEdge, uHue;
+uniform vec3 uEmit, uEmit2, uEmit3, uBlue, uDustTint;
+float shape(vec2 p, float w){
+  if ( uShape < 0.5 ) return 1.0;
+  if ( uShape < 1.5 ) { vec2 q = rot(-uS1.x) * (p - uS0.xy) / uS0.zw; return exp(-dot(q, q) * (1.0 + uEdge * w)); }
+  if ( uShape < 2.5 ) { float d = (dot(p, uS0.xy) - uS0.z) / uS0.w + uEdge * w; return exp(-d * d); }
+  if ( uShape < 3.5 ) { vec2 q = p - uS0.xy; float r = length(q) * (1.0 + uEdge * w); float d = (r - uS0.z) / uS0.w; return max(exp(-d * d), uS1.x * smoothstep(uS0.z, uS0.z * 0.2, r)); }
+  return smoothstep(-uS0.w, uS0.w, dot(p, uS0.xy) - uS0.z + uEdge * w * uS0.w);
+}
+vec2 curl(vec2 p){ float e = 0.02; return vec2(fbm3(p + vec2(0.0, e)) - fbm3(p - vec2(0.0, e)), fbm3(p - vec2(e, 0.0)) - fbm3(p + vec2(e, 0.0))) / (2.0 * e); }
+void main(){
+  vec2 p = vUv * uAspect, n = p * uScale + uSeed;
+  /* the gas is carried along a flow that neither gathers nor thins it: that is what draws it into strands */
+  vec2 q = n; for ( int i = 0; i < 3; i++ ) q += uFlow * 0.012 * curl(q * 0.7 + float(i) * 3.1);
+  float w = fbm3(n * 0.6 + 11.3), sh = shape(p, w);
+  float body = smoothstep(uLo, uHi, clamp(0.5 + fbm(q) * 0.95, 0.0, 1.0) - (1.0 - sh) * uCut);
+  /* cavities and their walls */
+  vec2 cq = q * 0.55 + 40.0; float e = 0.03, cav = fbm(cq);
+  vec2 grad = vec2(fbm(cq + vec2(e, 0.0)) - cav, fbm(cq + vec2(0.0, e)) - cav) / e;
+  /* a wall is a thin line along the cavity's edge, as wide everywhere: its distance from the edge, not the field's value */
+  float wall = pow(1.0 - smoothstep(0.0, 0.045, abs(cav) / max(length(grad), 0.35) * 1.6), 2.0), hollow = smoothstep(-0.02, 0.14, cav);
+  vec2 toL = uLight - p; float dl = length(toL), lit = 1.0 / (1.0 + pow(dl / uLightR, 2.0));
+  float facing = max(dot(normalize(grad + 1e-4), normalize(toL + 1e-4)), 0.0);
+  float fil = pow(ridged(q * 1.7 + 9.0), 3.0) * 1.2 + pow(ridged(q * 3.9 + 31.0), 4.0) * 0.7;
+  /* finer than the large shapes: wisps and knots down to a few pixels of the map */
+  float fine = fbm(q * 7.0 + 3.0), hair = pow(ridged(q * 8.5 + 77.0), 5.0);
+  fil += hair * 0.6;
+  float gas = body * mix(1.0, 0.22, hollow * uBubble) * (0.55 + 0.45 * uFil * fil) * (0.8 + 0.55 * fine);
+  float thread = uFil * fil * smoothstep(0.0, 0.35, body + sh * 0.4 - 0.15) * sh;
+  float front = wall * (0.25 + 1.5 * facing) * smoothstep(0.02, 0.4, body) * uRim;
+  /* dust between us and the glow takes light away; near the light it also throws blue back */
+  float dn = ridged(q * uDustScale + 57.0) * (0.55 + 0.9 * (fbm3(n * 0.8 + 70.0) * 0.5 + 0.5));
+  float dust = smoothstep(uDustLo, uDustLo + 0.42, dn) * uDust * smoothstep(0.0, 0.5, sh + body);
+  float T = exp(-2.6 * dust);
+  float hue = smoothstep(0.3, 0.7, fbm3(q * 1.3 + 5.0) * 0.5 + 0.5), hue2 = smoothstep(0.4, 0.75, fbm3(q * 2.1 + 23.0) * 0.5 + 0.5);
+  vec3 strand = mix(mix(uEmit, uEmit2, hue), uEmit3, hue2 * uHue);
+  vec3 glow = uEmit * gas * mix(1.0, 0.35 + 1.3 * lit, uLitMix) + uEmit2 * (gas * lit * 1.2 + front) + strand * thread * 1.3;
+  vec3 blue = uBlue * uReflect * lit * (0.5 * gas + 1.6 * dust * (1.0 - dust) + 0.25 * sh);
+  vec3 col = (glow * uGain + blue) * T + uDustTint * dust * (0.02 + 0.10 * lit);
+  float veil = clamp(1.0 - T * (1.0 - uVeil * gas), 0.0, 0.97);
+  gl_FragColor = vec4(col * (1.0 - veil * 0.3) + grain(gl_FragCoord.xy), veil);
+}`;
+
+/**
+ * A nebula over the whole map. Drawn once into a texture and shown as that, with the slow drift of `cloud` (`live` works it out again every frame, which costs nine times as much: only for measuring). Colours: `emit` the gas's own glow, `emit2` what it turns to
+ * near the light, `emit3` a third in the strands, `blue` what dust near the light scatters. `light` is where the cluster sits
+ * (parts of the shorter side from the top left corner).
+ */
+export function nebula(stage, o = {}) {
+  const r = stage.rand(o.salt ?? "nebula"), S = stage.short, aspect = [stage.width / S, stage.height / S];
+  let uShape = 0, uS0 = [0, 0, 1, 1], uS1 = [0, 0, 0, 0]; const shape = o.shape;
+  if ( shape?.kind === "blob" ) { uShape = 1; uS0 = [shape.x, shape.y, shape.rx, shape.ry ?? shape.rx]; uS1 = [shape.angle ?? 0, 0, 0, 0]; }
+  else if ( shape?.kind === "band" ) { const a = shape.angle ?? 0, n = [-Math.sin(a), Math.cos(a)]; uShape = 2; uS0 = [n[0], n[1], n[0] * (aspect[0] / 2) + n[1] * (aspect[1] / 2) + (shape.at ?? 0), shape.width ?? 0.2]; }
+  else if ( shape?.kind === "shell" ) { uShape = 3; uS0 = [shape.x, shape.y, shape.radius, shape.width ?? 0.05]; uS1 = [shape.fill ?? 0, 0, 0, 0]; }
+  else if ( shape?.kind === "side" ) { const a = shape.angle ?? 0, n = [-Math.sin(a), Math.cos(a)]; uShape = 5; uS0 = [n[0], n[1], n[0] * (aspect[0] / 2) + n[1] * (aspect[1] / 2) + (shape.at ?? 0), shape.soft ?? 0.3]; }
+  const uniforms = { uSeed: [r.range(0, 200), r.range(0, 200)], uAspect: aspect, uLight: o.light ?? [aspect[0] / 2, aspect[1] / 2], uS0, uS1, uShape, uEdge: o.edge ?? 0.6,
+    uScale: o.scale ?? 2, uFlow: o.flow ?? 1, uFil: o.fil ?? 0.6, uBubble: o.bubble ?? 0.6, uRim: o.rim ?? 0.6, uCut: o.cut ?? 0.55, uLo: o.lo ?? 0.3, uHi: o.hi ?? 0.9, uGain: o.gain ?? 0.6,
+    uDust: o.dust ?? 0.6, uDustScale: o.dustScale ?? 1.4, uDustLo: o.dustLo ?? 0.5, uReflect: o.reflect ?? 0.2, uLightR: o.lightR ?? 0.35, uLitMix: o.litMix ?? 0.6, uVeil: o.veil ?? 0.25, uHue: o.hue ?? 0.5,
+    uEmit: o.emit ?? [0.8, 0.16, 0.12], uEmit2: o.emit2 ?? [0.9, 0.7, 0.4], uEmit3: o.emit3 ?? [0.2, 0.6, 0.6], uBlue: o.blue ?? [0.35, 0.55, 1], uDustTint: o.dustTint ?? [0.5, 0.3, 0.2] };
+  if ( o.live ) return stage.layer(NEBULA, uniforms);
+  const [tw, th] = textureSize(stage.width, stage.height, o.most ?? 4096);
+  const texture = stage.bake(NEBULA, uniforms, tw, th);
+  const mesh = stage.layer(CLOUD_SHOW, { uTex: texture, uGain: 1, uFlow: o.drift ?? 0.6, uBreath: 0, uBreathRate: 0, uBreathWave: 0, uCentre: [0.5, 0.5], uFlashA: [0, 0, 1, 0], uFlashB: [0, 0, 1, 0], uFlashTint: [0, 0, 0] });
+  mesh.texture = texture;
+  return mesh;
 }

@@ -2035,6 +2035,12 @@ later for someone must put `holder` on the data itself. New goods (compendium, s
 `"held"` (`settleAllDue`); a sheet opened late does it for its own items (`settleDue`). Refused, `at` is when a new application may be filed: before it a player is refused, the GM warned. With another person the flag goes, in storage it stays.
 Another skill for the application is a modifier with `useSkill` and `skillUse: "licence-<rating>"` (Friends in Low Places). `market.less` with `onlyFor` counts for those ratings alone.
 
+**Credit chips** (`module/chips.mjs`, registered by `registerLoot`, tests `tools/tests/chips.mjs`): equipment with `holdsCredits`, `credits`, `creditsMost` (blank: no limit), `creditsLocked`, `creditsFor` (an actor's
+uuid), `creditsForName`, `creditsWill`. A character's credits stay their account. `rightTo` says who cashes one; `loadChip`, `addTo`, `cashChip`, `sliceChip`, `forgeChip`, `makeChip` do it, all through the ledger. A new chip is the
+cheapest thing with `holdsCredits` in the compendiums, at its own cost; an empty one in the gear is used first. Slicing is `accessResult("steps")` of slicing.mjs, kept per person in the flag `chipAttitudes`. A forgery is three blind checks
+(`call: "chip:forging"`, made blind in `preCreateChatMessage`), its worth waits in the flag `chipForged` `{ margin }` and is settled by `holdsUp` when the chip is used. The flag is on the item, so a player who reads
+the data in the browser's console could find it. The world setting `chipMost` is the limit new chips get. The row and the item's sheet get their controls by render hooks. Two chips never stack (`sameLicence`).
+
 **What the end of a fight does** (`deleteCombat`), by file:
 
 - effects.mjs `onCombatEnd`, everybody in the order and their followers: uses per encounter, round and turn back (items, effects, modifiers), brief effects of that fight off,
@@ -2286,6 +2292,25 @@ an authority, "Ship's Papers" (`openPapers`). A world's record has "Lies on" (`l
 `papers.captain` on a person, `papers.operating` and `papers.arms` on a ship (`paperState`: none, coming, refused, held, forged; `fileFor`, `forge`). The hook
 `saga.consoleNavData` ({ actor, vendor }) opens the counter at no price: nothing calls it yet.
 
+**Since the owner's answers.** A failed bribe still costs its price. The arms permit is one application a weapon (`weaponNeeds`, `armsStates`; `papers.arms = { w: { <weapon id>: paper } }`), each with its own check, fee and wait.
+`astrogate` always has two worlds: the chart's course for the party's ship, else the destination is picked from the chart's worlds (and where the ship is, if the chart does not know); with no worlds on the chart
+a player is refused and the GM goes on by hand. "Who Plots the Course" lists everyone at the ship's stations with their skill total; the check is the picked character's and can only be made by a user who owns them.
+A console's file can be a vendor's navigation data (`nav` on the file, set in the station's set-up through `navFileSelect`); `endDownload` then calls `saga.consoleNavData`, which posts a card whose key opens that
+vendor's list at no price for the selected token's character. The Hydian Way and the Run have `via` squares for the known worlds the rules' list of major hyperlanes names on them.
+
+**Astrogation, audited against the rule text.** `astrogate` lists who could plot (everyone at a station, followers of those, anybody added by "Someone Else Aboard") with their totals; one who is untrained is
+greyed unless a navicomputer is used. A character the presser does not own gets the plot by a card (`galaxy.kind: "plotAsk"` with a `preset`) whispered to their player and the GMs; its key opens the same window
+with everything chosen. The navicomputer is one of three: used (what is fitted gives: `navFitted` reads the systems' modifier to the use `use-computer-astrogate`, 5 or 10; what the ship's numbers add already is not added twice), none but
+current data in a droid aboard or sent by another ship (0; `storedFor`), or none (-10). The checks ask (`ask` of `crewCheck`), so Take 10 and Take 20 are offered. The plotting time goes through `spendTime`.
+"Chart the route" (offered with no data, or into or out of the uncharted region): a DC 20 check first, 30 minutes of scanning, 1d4 hours on the flight (`GALAXY.mapping`), and on arrival a datacard of the ship's own making.
+The lanes' courses (`path` on each of `LANES`), the worlds' places (`SPOTS`), the grid's extent and the galaxy's middle were read off a map of the galaxy as numbers.
+
+**The drawn galaxy as a map of the galaxy.** The regions are shapes, not rings: `fitZones` (galaxy-grid.mjs) puts each zone's edge, direction by direction, between the outermost world of the inner regions and the
+innermost of the outer ones (`ZONES`, `edgeAt`, `zoneAt`; `zonesNow` in galaxy-chart.mjs fits them once to the known worlds), so the zones bulge where the worlds do; a few worlds that share a square with a world of another
+region stay outside their own. They are drawn as tinted zones with crisp edges, their names in spaced capitals along their curves (each letter set out from the name's middle by `--fit`, the plate's fitted width, so a name keeps its
+size at every view), the lanes bold with their names along them, on a creamy middle and a blue-white disc on black. HoloNet access is the world setting `holonetOpen`, which only the GM changes for one jump in the plot window.
+A route the party charted is sold only for the worth the GM gives its card (`nav.worth`; `chartedWorth` in selling.mjs).
+
 **The view.** Each viewer has a view of their own (`view` on the window: `k` times the size that fits, moved by `x`, `y`; never kept in the world): the wheel or a
 pinch zooms about the pointer (`zoomAbout`), a drag on the chart moves it (`panWithin` keeps it on the chart), and three keys at the chart's foot go closer,
 farther and back to the whole chart. The picture is made larger, not scaled, so the marks, their names and the lines keep their size (`--k` on `.plate`).
@@ -2390,12 +2415,15 @@ when faster, scaled by the world's length of day (field `spin`: off, slow, faste
 giant's bands slide a little against one another except at its great storm; moons (`moons`, up to four) go round on a tipped
 path, behind the world for half the way; `rings` adds rings (`rings()` in parts, which Ring Plane uses too). Two more kinds:
 `city` and `lava` (their glow is the map's fourth channel, as the towns of worlds with seas are). The GM's own picture still
-does not turn. The still-picture setting freezes all of it. Close up, a world far larger than the map is softer than it was
-when only its visible part was drawn: the price of turning.
+does not turn. The still-picture setting freezes all of it. A world far larger than the map (radius over 900 pixels) would be soft close up, its
+whole sphere being one map; for those the shader adds detail where it is looked at (`uFine`, `finer()`: three octaves of noise on
+the surface point for the ground's grain and the small bays of its coasts, and on the cloud shell for billows), at about half a
+millisecond a frame on the test machine. A known world picked on the Lone World look has its suns put in view (`presetOf(world, look)`).
 
 **Known worlds** (`module/worlds-data.mjs`, `module/worlds.mjs`). `WORLDS` is plain data, one object per world, keyed by `slug`:
 the facts of its rulebook entry (region, climate and its words, gravity, moons, hours of day, days of year), its suns and its
-air, a fixed `seed`, and for most a `look` chosen by hand (`like`: an archetype of `ARCHETYPES`, and what it changes: colours
+air, a fixed `seed`, `assumed` (which of gravity, day and year its entry does not give: those are taken as on Earth, normal
+gravity, 24 hours, 365 days; a world not said to have moons has none), and for most a `look` chosen by hand (`like`: an archetype of `ARCHETYPES`, and what it changes: colours
 a to d, sea level, cloud cover and colour, lights, `rings`, `parent`: the larger body a moon is seen against). A world without
 a look gets its archetype from its climate words (`archetypeFor`). `recipeOf(world)` is the recipe for `planet`; `presetOf(world)`
 the settings a pick puts into a look's fields; `chartFacts(world)` what the star chart's record is filled with; `worldChoices`
@@ -2404,6 +2432,22 @@ the list a scene is offered (its own world first, then those on the chart, then 
 still adjustable, and the recipe's colours hold as long as the kind is still the recipe's own (`worldParams`). In the star
 chart, a world's record has "Known world", which fills name, region, gravity, atmosphere and climate and keeps `known` (the
 slug) on the record. No picture is shipped or looked up: a GM who wants their own picks it with the file picker as for any world.
+
+**Photographs for skies** (`module/backdrop-skies.mjs`, `assets/space/`). Nine telescope photographs (2048 pixels, WebP, 5.4 MB)
+and one sheet of asteroid shapes (0.6 MB) ship in `assets/space/`, each credited in `CREDITS.md` there and in the game under Game
+Settings, "Picture Credits" (`creditsHTML`; CC BY asks that the credit be visible to users). `SKIES` lists them with title, credit,
+licence, source and `suits`: the looks each can lie behind. Those looks (emission, reflection and dark nebula, supernova remnant,
+deep field; the galactic rim for its far galaxy) have the field `sky`: a photograph (the usual one first) or "Drawn by code".
+`farSky` in the looks puts the photograph on the stage as the farthest layer (`photoSky`: one texture, loaded only when a scene
+uses it, on black, at half brightness times the scene's brightness: `skyDim`), laid over the scene by `skyPlacement(seed, ...)`:
+covering it without stretching, turned by quarter-turns where that does not need it much larger, mirrored and moved from the seed,
+so one picture gives several skies; the code-drawn stars add their light over it (`stars` with `over`). The world setting
+`backdropPhotos` (on by default) switches all of it off: `make` is handed `photos`, and every look draws by code. By code the four
+cloud looks use `nebula()` (filaments along a flow, cavities with lit walls, dust as absorption, a light inside), which replaced
+the earlier blobs. Rocks: `rockAtlas(stage, { shapes })` takes its sixteen shapes from `asteroid-shapes.webp` (which way the
+surface faces, its tone, its outline: no light in the picture, made by `render-asteroids.mjs` with `SHAPES=` from shape models free
+of copyright), so `swarm` lights them from the scene's sun like the rocks drawn here, which remain the fallback. The release
+script packs every folder of the system it does not name as left out, so `assets/` goes into a release as it is.
 
 **Sandstorm and falling ash** (`module/weather.mjs`, registered from `registerBackdrops`). Two entries added to Foundry's own
 `CONFIG.weatherEffects` (`sagaSandstorm`, `sagaAsh`), so they are picked in the scene's configuration where rain and snow are.
@@ -2516,3 +2560,9 @@ of that kind (`schematicFor` of the chosen kind) from the same part-maker, the c
 (`--blade` on `.saga-saber .hilt`), the blade lit only once a crystal is chosen (a dashed outline before), a module under the grip per accessory.
 
 **The retest after the rebuild.** `triggers.mjs` `settle` takes `only` (told again to what asks for one reason alone) and `effects.mjs` `onCombatStart` tells `initiative` with `surpriseRound` to the aware who rolled before the fight opened (Bad Feeling, Forward Patrol). A withdrawal and a provoked attack are measured from the squares the mover left (`threat.mjs` `nearestLeft`; `eventFrom` takes `distance`). `dangers.mjs` `searched` finds the searcher with `tokenIn`, on any scene. `gunnery.mjs` stamps an overcharged weapon and counts shots by the craft's own fight (`standing.mjs` `fightOf`). A given action `tradeMoveNext` (Action Exchange): a standard action in place of the move action on their next turn (`turn.mjs` `owe` with a negative count, `takeSlot`; the `giveAction` relay takes `costs`). Last Resort's reroll says `SAGA.Challenge.retried`.
+
+**Point-blank range of the weapon in hand (fixer D, round 3).** Effect field `triggerPointBlank`: set off only when the other creature is within point-blank range of whoever it is told to. `triggers.mjs` `pointBlankOf(actor)` reads it, `pointBlankFrom` is its pure part: aboard a craft at a station with weapons, the first band of those weapons at the craft's scale (`vehicle.mjs` `weaponRanges`, the longest); else the first band of the ranged weapons held (`range.mjs` `rangeLimits` with `traits.mjs` `bandsOf`, so Close Contact counts; the longest); else melee reach. Worked out once per event and only for effects that ask (`answering`), kept as `ev.pointBlank` for `setsOff`. Cheap Shot and Opportunistic Strike use it in place of a fixed 6; every other `triggerNear: 6` in the packs is 6 squares by its own text.
+
+**Ship weapons and point-blank range (fixer D, round 3).** A ship's weapon is fired with the bands of the craft's own `scale` (`vehicle.mjs` `weaponRanges`, `SAGA.vehicleRanges`); the distance is the gap between the two tokens' spaces, nearest edge to nearest edge, in squares of the map (`gunnery.mjs` `fireWeapon`). `pointBlank` / `beyondPointBlank` go into the gunner's own roll by the band fired at, so Point-Blank Shot counts inside the ship weapon's first band only. A target beyond long range: a player is refused, the GM is warned and the window opens on Long (`bandShown`), never on Point-blank. `triggerPointBlank` aboard a craft at starship scale reads the station's weapons alone (`aboardStarship`): with none, nothing is in range.
+
+**Far Shot, Great Shot and proficiency with a ship's weapon (fixer D, round 3).** `gunnery.mjs` `rangeCounted(band, { great, far })`: Great Shot moves the band one nearer for circumstances and penalty; Far Shot (the gunner's `weapon.closer` lines) takes the penalty of a nearer band and leaves the band, so Point-Blank Shot does not follow it; the two stack (Great Shot moves the band, Far Shot then takes the penalty of one band nearer still). A locked missile coming round again keeps its first bonus without the range part (`shot.ranged`) and pays range again without Far Shot. `vehicle.mjs` `weaponGroupOf`: a craft's weapon with no group of its own is of Heavy Weapons, for proficiency (`weaponView`) and for feats that ask for a group (`shotNumbers`, the gunner's roll).

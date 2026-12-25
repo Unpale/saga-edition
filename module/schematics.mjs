@@ -37,7 +37,18 @@ function hatch(x, y, w, h, step = 4) {
   return d;
 }
 /** The same drawing, moved; its points with it. */
-const moved = ({ art, at }, dx, dy, k = 1) => ({ at: at.map(([x, y]) => [n(x * k + dx), n(y * k + dy)]), art: `<g transform="translate(${n(dx)} ${n(dy)})${k === 1 ? "" : ` scale(${k})`}">${art}</g>` });
+const moved = ({ art, at, parts = [] }, dx, dy, k = 1) => ({ at: at.map(([x, y]) => [n(x * k + dx), n(y * k + dy)]), parts: parts.map(([x0, y0, x1, y1]) => [n(x0 * k + dx), n(y0 * k + dy), n(x1 * k + dx), n(y1 * k + dy)]),
+  art: `<g transform="translate(${n(dx)} ${n(dy)})${k === 1 ? "" : ` scale(${k})`}">${art}</g>` });
+
+/** Where the workshop's sockets sit around the drawing, in order (per cent of the stage: left, top). */
+export const SOCKET_SPOTS = [[4, 6], [70, 6], [70, 70], [4, 70], [37, 78], [37, 0]];
+/**
+ * The room each socket takes on the 400 x 220 field, as [x0, y0, x1, y1]: 26 per cent wide and 44 pixels high on a stage some 272 high.
+ * No part of a drawing lies under one (each drawing lists its "parts", coarse boxes around its pieces, and the test holds them to this).
+ */
+export const SOCKET_BOXES = SOCKET_SPOTS.map(([x, y]) => [x * 4, n(y * 2.2), x * 4 + 104, n(y * 2.2 + 36)]);
+/** The band of the field free of sockets from edge to edge. */
+const CLEAR = { top: 50, bottom: 153 };
 /** Both halves of something drawn as its left half about the upright line x = 200. */
 const mirrored = half => `${half}<g transform="translate(400 0) scale(-1 1)">${half}</g>`;
 
@@ -70,7 +81,7 @@ function blaster(p) {
   const out = [], xb = muzzle, xf = xb + barrel, xr = xf + forend, xe = xr + receiver, xs = xe + stock;
   // How large it can be drawn between the sockets, and its lines thinned to match.
   const left = 0, right = stock ? xs : xe + 11, top = -up - (scope ? 23 : 9), bottom = Math.max(down + grip + 5, bipod ? down + 38 : 0, drum ? down + 35 : 0);
-  const k = n(Math.min(1.4, 336 / (right - left), 106 / (bottom - top)));
+  const k = n(Math.min(1.4, 336 / (right - left), (CLEAR.bottom - CLEAR.top) / (bottom - top)));
   thin = k;
   // Muzzle: a short nozzle and a thicker collar with two vents.
   out.push(O(box(0, -bore + 1.5, 5, 2 * bore - 3)), O(plate(5, -bore - 3, muzzle - 5, 2 * bore + 6, 2)), D(`M${n(muzzle * 0.45)} ${-bore - 1}v${2 * bore + 2}M${n(muzzle * 0.7)} ${-bore - 1}v${2 * bore + 2}`));
@@ -124,7 +135,10 @@ function blaster(p) {
   const at = [[xb + barrel * 0.35, -bore], [xe - 20 - (scope ? scope * 0.1 : 0), scope ? -up - 21 : -up - 4], stock ? [xe + stock * 0.6, down + 6] : [gx + 20 + rake * 0.6, gy + grip * 0.6], under, packAt, [xr + receiver * 0.35, scope ? -up - 21 : -up - 4]];
   // Put it in the middle of the field.
   thin = 1;
-  return moved({ art: out.join(""), at }, 200 - k * (left + right) / 2, 110 - k * (top + bottom) / 2, k);
+  const parts = [[left, top, right, down + (stock ? 10 : 0)], [gx - 30, down, gx + 28 + rake, down + grip + 5]];
+  if ( drum ) parts.push([gx - 70, down - 1, gx - 34, down + 35]); else if ( pack ) parts.push([gx - 34 - pack, down, gx - 30, down + packDepth]);
+  if ( bipod ) parts.push([xf - 10, down - 6, xf + 30, down + 38]);
+  return moved({ art: out.join(""), at, parts }, 200 - k * (left + right) / 2, (CLEAR.top + CLEAR.bottom) / 2 - k * (top + bottom) / 2, k);
 }
 
 /** A grenade: a body with its bands, a fuse head and a lever. */
@@ -134,7 +148,7 @@ function grenade() {
   out.push(O(plate(cx - 16, cy - 46, 32, 13, 2)), O(box(cx - 9, cy - 56, 18, 10)), H(ribs(cx - 6, cy - 56, 12, 10, 3)), circle(cx, cy - 39.5, 2.5));
   out.push(D(`M${cx + 9} ${cy - 52}h20q6 0 8 6l10 38`), O(`M${cx + 38} ${cy - 30}l12 -3l9 34l-8 3z`), circle(cx - 22, cy - 52, 6), D(`M${cx - 16} ${cy - 52}h8`));
   out.push(K(box(cx - 12, cy + 16, 24, 7)), H(ribs(cx - 9, cy + 16, 18, 7, 3)));
-  return { art: out.join(""), at: [[cx - 14, cy - 44], [cx + 44, cy - 24], [cx + 36, cy + 22], [cx - 38, cy + 18], [cx, cy + 36], [cx, cy - 56]] };
+  return { art: out.join(""), parts: [[cx - 42, cy - 58, cx + 60, cy + 37]], at: [[cx - 14, cy - 44], [cx + 44, cy - 24], [cx + 36, cy + 22], [cx - 38, cy + 18], [cx, cy + 36], [cx, cy - 56]] };
 }
 
 /** A shoulder-fired launcher: a tube with a flared front, a sight unit, grips and a shoulder rest. */
@@ -146,21 +160,21 @@ function launcher() {
   out.push(O(`M118 ${y + 15}h20l3 34q0 5 -5 5h-12q-5 0 -5 -5z`), H(hatch(121, y + 20, 15, 28, 3.5)));
   out.push(O(`M196 ${y + 15}h24l10 40q1 5 -4 5h-16q-5 0 -6 -5z`), H(hatch(202, y + 22, 20, 30, 3.5)), D(`M168 ${y + 15}q-2 17 8 19h24`), D(`M187 ${y + 15}q-4 5 -2 12`));
   out.push(O(`M262 ${y + 15}h44l-4 20h-36z`), H(ribs(268, y + 18, 32, 14, 4)), O(plate(236, y + 15, 22, 12, 2)), K(box(240, y + 19, 14, 4)));
-  return { art: out.join(""), at: [[92, y - 15], [300, y - 15], [284, y + 35], [128, y + 52], [212, y + 58], [181, y - 40]] };
+  return { art: out.join(""), parts: [[36, y - 20, 334, y + 18], [150, y - 40, 248, y - 15], [118, y + 15, 141, y + 54], [168, y + 15, 231, y + 60], [236, y + 15, 306, y + 35]], at: [[92, y - 15], [300, y - 15], [284, y + 35], [128, y + 52], [212, y + 58], [181, y - 40]] };
 }
 
 /** A heavy weapon on its mount: a thick barrel with a recoil sleeve, a boxy receiver with twin grips, a cradle and legs. */
 function cannon() {
-  const out = [], y = 86;
+  const out = [], y = 82;
   out.push(O(box(30, y - 5, 8, 10)), O(plate(38, y - 12, 26, 24, 3)), D(`M46 ${y - 10}v20M54 ${y - 10}v20`), O(box(64, y - 8, 96, 16)), H(`M64 ${y - 4}h96M64 ${y + 4}h96`));
   for ( let x = 72; x < 150; x += 11 ) out.push(O(box(x, y - 13, 6, 26)));
   out.push(O(plate(160, y - 15, 44, 30, 3)), H(ribs(166, y - 15, 32, 30, 5)), O(plate(204, y - 22, 96, 46, 4)), D(`M210 ${y - 14}h84`), K(box(218, y - 6, 34, 10)), H(ribs(222, y - 6, 26, 10, 4)), circle(270, y, 5), circle(270, y, 1.5), circle(288, y + 16, 1.8), circle(212, y + 16, 1.8));
   out.push(O(box(214, y - 28, 70, 6)), H(ribs(218, y - 28, 62, 6, 4)), O(plate(232, y - 44, 34, 16, 2)), K(box(237, y - 40, 14, 8)), circle(258, y - 36, 3));
   out.push(O(`M300 ${y - 14}h14v-10h20q6 0 6 6v36q0 6 -6 6h-20v-10h-14z`), H(hatch(318, y - 20, 18, 40, 4)), D(`M314 ${y - 14}v28`));
   out.push(O(`M222 ${y + 24}h44l-6 16h-32z`), circle(244, y + 32, 3.5), O(box(232, y + 40, 24, 8)));
-  out.push(D(`M238 ${y + 48}l-58 44M250 ${y + 48}l58 44M244 ${y + 48}v44M168 ${y + 92}h24M296 ${y + 92}h24M234 ${y + 92}h20`), H(`M200 ${y + 77}h88`));
+  out.push(D(`M238 ${y + 48}l-40 22M250 ${y + 48}l22 22M244 ${y + 48}v22M186 ${y + 70}h24M260 ${y + 70}h18M234 ${y + 70}h20`), H(`M214 ${y + 61}h46`));
   out.push(O(plate(170, y + 24, 40, 20, 2)), H(ribs(175, y + 24, 30, 20, 5)), D(`M210 ${y + 34}h12`));
-  return { art: out.join(""), at: [[100, y - 13], [266, y - 44], [326, y + 24], [190, y + 44], [244, y + 48], [182, y - 15]] };
+  return { art: out.join(""), parts: [[30, y - 15, 204, y + 15], [204, y - 28, 340, y + 24], [232, y - 44, 266, y - 28], [170, y + 24, 266, y + 48], [186, y + 48, 278, y + 71]], at: [[100, y - 13], [266, y - 44], [326, y + 24], [190, y + 44], [244, y + 48], [182, y - 15]] };
 }
 
 /* -------------------------------------------- */
@@ -205,27 +219,27 @@ function saber({ length, r = 13, double = false, shaft = 0, crystal = false, cla
   const at = double
     ? [[x0 + 12, y - r - 2], [x1 - 12, y - r - 2], [end - ctl * 0.25, y + r], [gripX + 4, y + r + 3], [200, y + r + 3], [bodyStart + ctl * 0.5, y - r - 6]]
     : [[x0 + 12, y - r - 2], [end + shaft + 18, y - r + 2], [end + shaft + 6, y + r + 12], [x0 + 32, y + r - 4], [gripX + gripW * 0.5, y + r + 3], [bodyStart + ctl * 0.5, y - r - 6]];
-  return { art: out.join(""), at };
+  return { art: out.join(""), at, parts: [[x0, y - r - 7, x1, y + r + 13]] };
 }
 
 /**
  * The hilts the construction window can show, by the workshop's name for each: its build, how large it is drawn (k), and how long a blade
  * it carries, in hilt lengths. A hilt is some 25 to 30 cm and a blade a metre or more: about three and three quarter hilts. A short
- * lightsaber's blade is shorter; a pike is mostly haft, with a blade about as long again as its haft and a half; a double hilt is twice
- * a hilt and its two full blades do not fit the picture, so they run off its edges and fade there.
+ * lightsaber's blade is shorter; a pike is mostly haft, with a blade about as long again as its haft and a half. A double hilt and its
+ * two blades are drawn whole, tip to tip, so the whole of it is drawn smaller: each blade is then a little over three single hilts long.
  */
 const HILTS = {
   saber: { hilt: { length: 250 }, k: 0.46, blade: 3.75 },
   saberShort: { hilt: { length: 184, r: 11 }, k: 0.46, blade: 3.1 },
-  saberDouble: { hilt: { length: 336, r: 12, double: true }, k: 0.4, blade: 0 },
+  saberDouble: { hilt: { length: 336, r: 12, double: true }, k: 0.3, blade: 3.1 },
   saberPike: { hilt: { length: 340, r: 10, shaft: 96 }, k: 0.46, blade: 1.9 }
 };
 
 /**
  * The picture of Lightsaber Construction: the hilt being built, in the workshop's hand but with fewer, bolder parts (it is small beside
  * its blade), with its blade. A 600 x 96 field; the hilt lies at the left with its emitter to the right (a double one in the middle).
- * The blade is a bar of light as thick as the emitter's bore. It is lit only when there is a crystal to light it; otherwise its place
- * is a dashed outline. The crystal sits in its chamber, and each accessory chosen is a module under the grip.
+ * Every blade is drawn whole, from the emitter to a rounded tip inside the picture, at full strength along its length: a bar of light
+ * as thick as the emitter's bore. It is lit only when there is a crystal to light it; otherwise its place is a dashed outline. The crystal sits in its chamber, and each accessory chosen is a module under the grip.
  * Colour is the caller's: the blade and the crystal take it from the style (classes "blade lit", "blade unlit", "crystal").
  * @param {object} p
  * @param {"saber"|"saberShort"|"saberDouble"|"saberPike"} p.kind  As schematicFor names the hilt.
@@ -242,18 +256,17 @@ export function saberPicture({ kind, lit = false, crystal = false, parts = 0 } =
   // The part-maker draws about (200, 112) with the emitter to the left: a double hilt is set in the middle, a single one is turned to point right.
   const place = double ? `translate(${n(300 - 200 * k)} ${n(y - 112 * k)}) scale(${k})` : `translate(${n(left + L / 2 + 200 * k)} ${n(y - 112 * k)}) scale(${-k} ${k})`;
   // As thick as the emitter's bore.
-  const bore = Math.max(7, n((2 * (spec.hilt.r ?? 13) - 6) * k)), fades = double;
+  const bore = Math.max(double ? 6 : 7, n((2 * (spec.hilt.r ?? 13) - 6) * k)), margin = 14;
   const tips = double ? [[300 + L / 2 - 3, 1], [300 - L / 2 + 3, -1]] : [[left + L - 3, 1]];
-  const reach = double ? 300 - L / 2 + 12 : Math.min(spec.blade * L, 600 - left - L - 10);
-  const blades = tips.map(([x, way]) => { const x1 = n(Math.min(x, x + way * reach)), w = n(reach);
-    return lit ? `<rect class="halo" x="${x1}" y="${n(y - bore)}" width="${w}" height="${2 * bore}" rx="${bore}"/><rect class="core" x="${x1}" y="${n(y - bore / 2)}" width="${w}" height="${bore}" rx="${n(bore / 2)}"/>`
-      : `<rect x="${x1}" y="${n(y - bore / 2)}" width="${w}" height="${bore}" rx="${n(bore / 2)}"/>`; }).join("");
-  // Blades too long for the picture fade out at its edges.
-  const fade = fades ? `<defs><linearGradient id="saga-saber-fade"><stop offset="0" stop-color="#000"/><stop offset="0.1" stop-color="#fff"/><stop offset="0.9" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="saga-saber-edges" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="96"><rect width="600" height="96" fill="url(#saga-saber-fade)"/></mask></defs>` : "";
-  return `<svg viewBox="0 0 600 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${fade}<g class="blade ${lit ? "lit" : "unlit"}"${fades ? ` mask="url(#saga-saber-edges)"` : ""}>${blades}</g><g class="art" transform="${place}">${hilt.art}</g></svg>`;
+  // A blade's length is counted in single hilts (a double one is two hilts long); it never passes the margin at the picture's end.
+  const single = HILTS.saber.hilt.length * k, reach = n(double ? Math.min(spec.blade * single, 300 - L / 2 + 3 - margin) : Math.min(spec.blade * L, 600 - left - L + 3 - margin));
+  const blades = tips.map(([x, way]) => { const x1 = n(Math.min(x, x + way * reach));
+    return lit ? `<rect class="halo" x="${x1}" y="${n(y - bore)}" width="${reach}" height="${2 * bore}" rx="${bore}"/><rect class="core" x="${x1}" y="${n(y - bore / 2)}" width="${reach}" height="${bore}" rx="${n(bore / 2)}"/>`
+      : `<rect x="${x1}" y="${n(y - bore / 2)}" width="${reach}" height="${bore}" rx="${n(bore / 2)}"/>`; }).join("");
+  return `<svg viewBox="0 0 600 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="blade ${lit ? "lit" : "unlit"}">${blades}</g><g class="art" transform="${place}">${hilt.art}</g></svg>`;
 }
 
-/** How many of its hilt's lengths a kind's blade is drawn (0: it runs off the picture). For the tests. */
+/** How many hilts long a kind's blade is drawn (single hilts, for a double one). For the tests. */
 export const bladeRatio = kind => HILTS[kind]?.blade ?? HILTS.saber.blade;
 
 /* -------------------------------------------- */
@@ -287,7 +300,7 @@ function blade({ blade: bl, width = 22, hilt = 70, powered = false }) {
   out.push(O(plate(hx + hilt - 12, y - gh / 2 - 3, 14, gh + 6, 3)));
   if ( powered ) out.push(K(box(hx + hilt - 8, y - 2, 6, 4)));
   else out.push(circle(hx + hilt - 5, y, 2));
-  return { art: out.join(""), at: [[x0 + bl * 0.35, y - width / 2], [hx + hilt - 5, y - gh / 2 - 3], [hx + hilt * 0.5, y + gh / 2], [x0 + bl * 0.45, y + width / 2], [gx + 8, y + width / 2 + (powered ? 7 : 9)], [gx + 8, y - width / 2 - (powered ? 7 : 9)]] };
+  return { art: out.join(""), parts: [[x0, y - width / 2 - 9, x0 + total, y + width / 2 + 9]], at: [[x0 + bl * 0.35, y - width / 2], [hx + hilt - 5, y - gh / 2 - 3], [hx + hilt * 0.5, y + gh / 2], [x0 + bl * 0.45, y + width / 2], [gx + 8, y + width / 2 + (powered ? 7 : 9)], [gx + 8, y - width / 2 - (powered ? 7 : 9)]] };
 }
 
 /**
@@ -319,7 +332,9 @@ function haft({ head, both = false, powered = false }) {
   const at = both
     ? [[x0 + 14, y - 9], [x1 - 14, y - 9], [x1 - headLen + 6, y + 8], [x0 + headLen - 6, y + 8], [200, y + t + 2], [200, y - t - 2]]
     : [[x0 + (head === "axe" ? 26 : 30), y - (head === "axe" ? 44 : 9)], [g1[0] + g1[1] / 2, y - t - 2], [ex + 12, y + 6], [x0 + (head === "axe" ? 30 : 40), y + (head === "axe" ? 16 : 9)], [g0[0] + g0[1] / 2, y + t + 2], [sx + 20, y - 8]];
-  return { art: out.join(""), at };
+  const parts = [[x0, y - 11, x1, y + 11]];
+  if ( head === "axe" ) parts.push([x0, y - 58, x0 + 54, y + 16]);
+  return { art: out.join(""), at, parts };
 }
 
 /** A club or baton: a weighted head tapering to a wrapped grip with a wrist ring. */
@@ -327,7 +342,7 @@ function club() {
   const out = [], y = 110;
   out.push(O(`M62 ${y - 13}q-10 13 0 26h130l70 -7v-12l-70 -7z`), D(`M74 ${y - 13}v26M186 ${y - 13}v26`), H(ribs(86, y - 13, 92, 26, 12)), H(`M62 ${y - 7}h130M62 ${y + 7}h130`));
   out.push(O(box(262, y - 8, 64, 16)), H(ribs(267, y - 8, 54, 16, 4)), O(plate(326, y - 10, 12, 20, 3)), circle(346, y, 7), D(`M338 ${y}h2`));
-  return { art: out.join(""), at: [[110, y - 13], [294, y - 8], [332, y + 10], [150, y + 13], [226, y + 10], [226, y - 10]] };
+  return { art: out.join(""), parts: [[56, y - 13, 354, y + 13]], at: [[110, y - 13], [294, y - 8], [332, y + 10], [150, y + 13], [226, y + 10], [226, y - 10]] };
 }
 
 /* -------------------------------------------- */
@@ -341,6 +356,9 @@ function club() {
  * @param {1|2|3} tier
  */
 function armor(tier) {
+  // Drawn from y = 22 to 203, then brought down to the room between the sockets above and below the middle; its lines thinned to match.
+  const k = 0.73;
+  thin = k;
   const L = [];   // the left half; the right is its mirror
   // The wearer: head, neck, shoulder, arm, flank and thigh, in hairline.
   L.push(H(`M200 26q-16 0 -16 19q0 15 9 21v8l-30 8q-20 4 -23 24l-8 64l14 4l6 -40M152 112q-2 26 8 44l-6 46M200 186l-6 16`));
@@ -378,7 +396,8 @@ function armor(tier) {
   const at = tier === 1
     ? [[149, 86], [251, 86], [236, 172], [164, 172], [200, 165], [200, 67]]
     : [[tier === 3 ? 136 : 141, tier === 3 ? 81 : 85], [tier === 3 ? 264 : 259, tier === 3 ? 81 : 85], [232, 190], [168, 190], [200, 177], [200, 22]];
-  return { art, at };
+  thin = 1;
+  return moved({ art, at, parts: [[118, 22, 282, 204]] }, 200 - 200 * k, 103.5 - 112.5 * k, k);
 }
 
 /* -------------------------------------------- */
@@ -387,14 +406,18 @@ function armor(tier) {
 
 /** A hand-held unit: a case with a screen, a keypad, a dial, an aerial, a port and a strap lug. */
 function device() {
+  // A little smaller than drawn, to stand clear of the sockets at its corners.
+  const k = 0.9;
+  thin = k;
   const out = [];
   out.push(O(plate(118, 62, 164, 104, 8)), D(plate(124, 68, 152, 92, 6)), K(box(134, 78, 78, 46)), H(ribs(140, 78, 66, 46, 11)), H(`M134 93.3h78M134 108.6h78`), D(`M140 116l12 -14l10 8l14 -20l12 12l16 -6`));
   for ( let r = 0; r < 3; r++ ) for ( let c = 0; c < 3; c++ ) out.push(O(box(224 + c * 15, 80 + r * 13, 10, 8)));
   out.push(circle(246, 138, 11, "o"), circle(246, 138, 6), D(`M246 138l5 -8`), H(`M246 124v3M260 138h-3M246 152v-3M232 138h3`));
   out.push(O(box(134, 134, 46, 10)), H(ribs(138, 134, 38, 10, 4)), K(box(190, 136, 20, 6)), circle(142, 153, 2.5), circle(154, 153, 2.5), circle(166, 153, 2.5, "k"));
-  out.push(O(box(150, 50, 12, 12)), D(`M156 50v-18`), circle(156, 30, 2.5), O(box(222, 54, 40, 8)), H(ribs(226, 54, 32, 8, 4)));
+  out.push(O(box(150, 50, 12, 12)), D(`M156 50v-8`), circle(156, 40, 2), O(box(222, 54, 40, 8)), H(ribs(226, 54, 32, 8, 4)));
   out.push(O(box(282, 96, 8, 26)), D(`M286 102v14`), O(`M118 100h-8v24h8`), circle(106, 112, 5));
-  return { art: out.join(""), at: [[156, 50], [242, 54], [286, 122], [118, 124], [200, 166], [200, 62]] };
+  thin = 1;
+  return moved({ art: out.join(""), parts: [[118, 62, 282, 166], [100, 100, 118, 124], [282, 96, 290, 122], [150, 38, 162, 62], [222, 54, 262, 62]], at: [[156, 50], [242, 54], [286, 122], [118, 124], [200, 166], [200, 62]] }, 200 - 200 * k, 110 - 110 * k, k);
 }
 
 /* -------------------------------------------- */

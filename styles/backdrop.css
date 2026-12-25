@@ -10,3 +10,12 @@
 }
 .scene-config section.saga-backdrop [data-backdrop-reseed] { flex: 0 0 auto; width: auto; padding: 0 0.75rem; }
 .scene-config section.saga-backdrop [hidden] { display: none; }
+
+/* Picture Credits: who made the photographs behind the backdrops. */
+.saga-backdrop-credits { padding: 0.25rem 0.5rem; }
+.saga-backdrop-credits ul { list-style: none; margin: 0.5rem 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.saga-backdrop-credits li { display: flex; flex-direction: column; gap: 1px; padding: 0.4rem 0.6rem; background: var(--saga-panel, #222c3b); border: 1px solid var(--saga-line, #36435a); }
+.saga-backdrop-credits li span, .saga-backdrop-credits .note { color: var(--saga-dim, #9eabbf); font-size: 12px; }
+.saga-backdrop-credits a { color: var(--saga-cyan, #6ad3e6); }
+
+.saga-backdrop-credits { max-height: 70vh; overflow-y: auto; }

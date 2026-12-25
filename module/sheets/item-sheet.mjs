@@ -30,7 +30,7 @@ const SECTIONS = {
   ammo: ["ammoType", "ammoCapacity", "ammoLeft", "shotsEach", "reloadAction", "generator", "onGenerator"],
   protection: ["helmet", "reflex", "fortitude", "maxDex", "powered", "noSpeedPenalty", "layered", "attuned", "shieldRating", "shieldCurrent", "shieldAgainst", "charges", "chargesLeft"],
   handling: ["heirloom", "heirloomOf", "wear", "carry", "concealed", "hands", "light", "oneHandPenalty", "lightsaber", "bladeColor", "selfBuilt", "exotic", "natural", "improvised", "stock", "opportunity", "mounted", "attackFixed", "attackDefense", "tags"],
-  holds: ["cargoAdds", "hidesShare", "hidesKg", "jettison", "isContainer", "capacity", "implant", "rejection", "surgeryCost", "rejected"],
+  holds: ["holdsCredits", "credits", "creditsMost", "creditsLocked", "creditsWill", "cargoAdds", "hidesShare", "hidesKg", "jettison", "isContainer", "capacity", "implant", "rejection", "surgeryCost", "rejected"],
   slots: ["upgradeSlots", "stripped", "enlarged"],
   near: ["aura"],
   making: ["needsRule", "fitDc", "fitDaysPer", "failLoses", "worthTimes", "alone", "once", "buildDc", "buildCost", "buildDcAdd", "growDc", "growsCrystals"],
@@ -44,7 +44,7 @@ const SECTIONS = {
 };
 
 /** Fields of an effect and of a modifier that are a box to fill in or to tick, and nothing more: their words are SAGA.Edit.<name>. */
-const EFFECT_FIELDS = { theyPay: "check", triggerDamageOver: "text", cardNote: "text", tellsGm: "text", seizes: "check", sharesSight: "check", holds: "text", holdDc: "number", turnSteps: "number", needsHold: "check", whileHeld: "check", noEscape: "check", holdsUpTo: "number", attackProvokes: "check", wardsWeapon: "number", atCharge: "check", locksWeapons: "list", turnDamageDown: "text", turnDamageDownType: "text", bottomStatus: "text", placesZone: "number", endsZone: "check", inZone: ["", "start", "left", "shields", "secondWind", "rough", "watched"], roughAround: "number", placesGun: "text", grantEndsNear: "number", pullsInto: "check", freeTrip: "check", trips: "number", pulls: "number", shoves: "number", pullsStrength: "check", setsInitiative: "text", oneRound: "check", notFirstRound: "check", swapsInitiative: "check", makesReroll: "check", parries: "check", parriesFreely: "check", takesReadied: "check", whileWorn: "check", bladeOut: "check", bladeOutFor: "number", rollsGrapple: "check", stopsMove: "check", onWay: "number", checkUse: "text", givesDice: "check", feintFor: "number", amountSteps: "text", undoesPush: "check", oneStep: "check", notBottom: "check",
+const EFFECT_FIELDS = { theyPay: "check", triggerDamageOver: "text", cardNote: "text", triggerPointBlank: "check", tellsGm: "text", seizes: "check", sharesSight: "check", holds: "text", holdDc: "number", turnSteps: "number", needsHold: "check", whileHeld: "check", noEscape: "check", holdsUpTo: "number", attackProvokes: "check", wardsWeapon: "number", atCharge: "check", locksWeapons: "list", turnDamageDown: "text", turnDamageDownType: "text", bottomStatus: "text", placesZone: "number", endsZone: "check", inZone: ["", "start", "left", "shields", "secondWind", "rough", "watched"], roughAround: "number", placesGun: "text", grantEndsNear: "number", pullsInto: "check", freeTrip: "check", trips: "number", pulls: "number", shoves: "number", pullsStrength: "check", setsInitiative: "text", oneRound: "check", notFirstRound: "check", swapsInitiative: "check", makesReroll: "check", parries: "check", parriesFreely: "check", takesReadied: "check", whileWorn: "check", bladeOut: "check", bladeOutFor: "number", rollsGrapple: "check", stopsMove: "check", onWay: "number", checkUse: "text", givesDice: "check", feintFor: "number", amountSteps: "text", undoesPush: "check", oneStep: "check", notBottom: "check",
   stepsAfter: "number", roundsFormula: "text", growsWhenHurt: "check", losesTypes: "list", makesPersistent: "check", meetsDc: "check", forgoesPowers: "check", forgetsRepeat: "text", shotFrom: "number",
   aroundTarget: "number", asAreaAttack: "check", sharesWithin: "number", insteadOf: "check", fullDamage: "check", nextTurn: "check", strikes: "text", strikeAttack: "text", strikeVersus: "text", strikeWithin: "number", strikeHeals: "check", uncountedWith: "text",
   leads: "text", leadsMost: "text", buildsWeapon: "text", buildsBonus: "text", sharesTalent: "text", placesCover: "text", failsWeapon: "check", tempts: "check", needsState: "text",
@@ -430,6 +430,10 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( !system.heirloom && !game.user.isGM ) hidden.add("heirloom");
     hidden.add("orders").add("lit").add("attunedTo");
     if ( !item.parent || !ratingOf(item) ) hidden.add("licence");
+    // A credit chip's own fields (whose it is, is chosen in its window).
+    hidden.add("creditsFor").add("creditsForName");
+    if ( !system.holdsCredits ) hidden.add("credits").add("creditsMost").add("creditsLocked").add("creditsWill");
+    if ( !system.holdsCredits && !game.user.isGM ) hidden.add("holdsCredits");
     // A blade's colour, for lightsabers and what goes into them.
     if ( (item.type === "weapon") ? !system.lightsaber : (system.shelf !== "lightsaber") ) hidden.add("bladeColor").add("bladeGlow");
     if ( this.isEditable && (item.type === "talent") ) {

@@ -2,8 +2,9 @@
  * Space backdrops: the looks that come with the system, each put together from the pieces in backdrop-parts.mjs.
  * A look is scenery only: nothing here touches a game rule. Every number that shapes a look comes from the scene's seed.
  */
-import { Stage, NOISE, stars, cloud, sun, planet, rings, swarm, points, flashes, rockAtlas, hardwareAtlas, driftAt, lightFrom, rgbOf, textureSize, turnAngle, rng, seedOf, WORLD_KINDS } from "./backdrop-parts.mjs";
+import { Stage, NOISE, stars, cloud, nebula, photoSky, photoObject, sun, planet, rings, swarm, points, flashes, rockAtlas, hardwareAtlas, driftAt, lightFrom, rgbOf, textureSize, turnAngle, rng, seedOf, WORLD_KINDS } from "./backdrop-parts.mjs";
 import { knownWorld, recipeOf } from "./worlds.mjs";
+import { SKY_FOLDER, ROCKS, skiesFor, skyChoice, skyPlacement, skyDim } from "./backdrop-skies.mjs";
 
 const T = key => `SAGA.Backdrop.${key}`;
 const TAU = Math.PI * 2;
@@ -117,6 +118,27 @@ function addWorld(stage, o, more = {}) {
   if ( ringed ) stage.add(ringed.front);
   return { world, suns, mesh };
 }
+
+/* ---------- A photograph behind a look ---------- */
+
+/** The setting "Sky" of a look that has photographs: one of them, or drawn by code. */
+export function skyField(look) {
+  const mine = skiesFor(look);
+  return { key: "sky", type: "choice", label: T("field.sky"), initial: mine[0]?.key ?? "code", choices: { ...Object.fromEntries(mine.map(s => [s.key, T(`sky.${s.key}`)])), code: T("sky.code") } };
+}
+
+/** Put the look's photograph on the stage as its farthest layer, with our own stars adding their light over it. Null: the look draws its sky itself. */
+function farSky(stage, look, starry = {}) {
+  const sky = skyChoice(look, stage.options.sky, stage.photos);
+  if ( !sky || sky.object ) return null;
+  stage.add(photoSky(stage, { src: `${SKY_FOLDER}/${sky.file}`, placement: skyPlacement(seedOf(stage.seed, "sky"), sky.w, sky.h, stage.width, stage.height), dim: skyDim(stage.gain) }));
+  stage.add(stars(stage, { over: true, density: sky.stars ?? 0.14, bright: 0.85, ...starry }));
+  return sky;
+}
+
+/** The rocks of a look: real shapes where photographs are used, else the ones drawn here. */
+const rocksOf = (stage, more = {}) => rockAtlas(stage, { shapes: `${SKY_FOLDER}/${ROCKS.file}`, ...more });
+const cluster = (stage, r, at, n, spread, tint) => { for ( let i = 0; i < n; i++ ) stage.add(sun(stage, { radius: r.range(2.2, 5.5), tint, power: r.range(0.5, 1), reach: 22 }), { x: at.x + stage.short * r.range(-spread, spread), y: at.y + stage.short * r.range(-spread, spread) }); };
 
 /* ---------- Pieces only one or two looks need ---------- */
 
@@ -368,8 +390,9 @@ const farSun = (dir, tint = [1, 0.96, 0.88]) => [{ dir: (n => dir.map(v => v / n
 
 const LOOKS = {
   /* --- Quiet and vast --- */
-  deepField: { group: "quiet", make(ctx) {
+  deepField: { group: "quiet", fields: [skyField("deepField")], make(ctx) {
     const stage = new Stage(ctx), r = stage.rand("deep"), S = stage.short, angle = r.range(-0.6, 0.6), at = r.range(-0.18, 0.18);
+    if ( farSky(stage, "deepField") ) return stage.done();
     stage.add(stars(stage, { density: 0.3, band: { angle, at, width: 0.2, amount: 0.5 } }));
     stage.add(cloud(stage, { shape: { kind: "band", angle, at, width: 0.16 }, scale: 2.6, warp: 1.1, lo: 0.25, hi: 0.95, gain: 0.3, sharp: 1.3, hue: 0.5, dust: 0.7, dustScale: 1.9, dustLo: 0.5, edge: 0.9,
       c0: [0.10, 0.13, 0.24], c1: [0.32, 0.30, 0.40], c2: [0.85, 0.74, 0.62], c3: [0.30, 0.20, 0.36], flow: 0.4 }));
@@ -380,13 +403,14 @@ const LOOKS = {
     return stage.done();
   } },
 
-  galacticRim: { group: "quiet", make(ctx) {
+  galacticRim: { group: "quiet", fields: [skyField("galacticRim")], make(ctx) {
     const stage = new Stage(ctx), r = stage.rand("rim"), S = stage.short, angle = r.range(-0.5, 0.5) + (r.chance(0.5) ? Math.PI / 2 : -Math.PI / 2);
     stage.add(stars(stage, { density: 0.42, fade: { angle, at: 0.02, soft: 0.34, amount: 1 }, band: { angle, at: 0.55, width: 0.3, amount: 0.45 }, hero: 0.8 }));
     stage.add(cloud(stage, { shape: { kind: "side", angle, at: 0.36, soft: 0.3 }, scale: 2.0, lo: 0.35, hi: 1.0, gain: 0.16, dust: 0.8, dustLo: 0.45, hue: 0.4, edge: 1.2,
       c0: [0.08, 0.10, 0.22], c1: [0.3, 0.28, 0.4], c2: [0.8, 0.7, 0.6], c3: [0.3, 0.18, 0.3], flow: 0.3 }));
     const n = [-Math.sin(angle), Math.cos(angle)], along = [Math.cos(angle), Math.sin(angle)], off = r.range(-0.25, 0.25);
-    stage.add(galaxy(stage, { size: S * r.range(0.26, 0.34), tilt: r.range(0.35, 0.6), angle: r.range(0, TAU), power: 0.75 }),
+    const far = skyChoice("galacticRim", stage.options.sky, stage.photos), size = S * r.range(0.26, 0.34), tilt = r.range(0.35, 0.6), turned = r.range(0, TAU);
+    stage.add(far ? photoObject(stage, { src: `${SKY_FOLDER}/${far.file}`, size, angle: turned, dim: 0.8 }) : galaxy(stage, { size, tilt, angle: turned, power: 0.75 }),
       { x: stage.width / 2 - n[0] * S * 0.3 + along[0] * S * off, y: stage.height / 2 - n[1] * S * 0.3 + along[1] * S * off });
     return stage.done();
   } },
@@ -442,7 +466,7 @@ const LOOKS = {
     if ( ringed ) stage.add(ringed.front);
     // Ice and rock of the ring itself, streaming past close by.
     const ice = q => { const v = q.range(0.55, 0.95); return q.chance(0.7) ? [v * 0.92, v * 0.97, v] : [v * 0.6, v * 0.55, v * 0.5]; };
-    rockField(stage, rockAtlas(stage), { suns, heading: angle + Math.PI, tint: ice, count: 0.8, speed: 2.2, sizes: [[4, 9], [10, 24], [30, 70]], gloss: 0.25, shine: 20 });
+    rockField(stage, rocksOf(stage), { suns, heading: angle + Math.PI, tint: ice, count: 0.8, speed: 2.2, sizes: [[4, 9], [10, 24], [30, 70]], gloss: 0.25, shine: 20 });
     return stage.done();
   } },
 
@@ -456,7 +480,7 @@ const LOOKS = {
     stage.add(cloud(stage, { shape: { kind: "blob", x: (at.x + out[0] * radius * 1.5) / S, y: (at.y + out[1] * radius * 1.5) / S, rx: 0.42, ry: 0.2, angle }, scale: 3.4, lo: 0.25, hi: 0.9, gain: 0.13, veil: 0.2, ridge: 0.3,
       c0: [0.25, 0.2, 0.16], c1: [0.5, 0.42, 0.34], c2: [0.8, 0.72, 0.62], c3: [0.3, 0.26, 0.22], most: 1024, flow: 0.5 }));
     stage.add(planet(stage, { ...at, radius, kind: "rocky", suns, broken: { angle, amount: 0.75 }, salt: "broken", ambient: 0.01 }));
-    const atlas = rockAtlas(stage), big = [], small = [];
+    const atlas = rocksOf(stage), big = [], small = [];
     for ( let i = 0; i < 9; i++ ) {
       const d = radius * r.range(0.75, 2.6), a = angle + r.range(-0.6, 0.6), v = r.range(0.25, 0.9);
       big.push({ x: at.x + Math.cos(a) * d, y: at.y + Math.sin(a) * d, vx: Math.cos(a) * v, vy: Math.sin(a) * v, size: radius * r.range(0.1, 0.34) * (1 - 0.2 * d / (radius * 2.6)), angle: r.range(0, TAU), spin: r.range(0.004, 0.02) * r.sign(), cell: r.int(16), tint: greyRock(r) });
@@ -471,54 +495,47 @@ const LOOKS = {
   } },
 
   /* --- Colour and cloud --- */
-  emissionNebula: { group: "cloud", make(ctx) {
-    const stage = new Stage(ctx), r = stage.rand("emission"), S = stage.short, A = [stage.width / S, stage.height / S];
+  emissionNebula: { group: "cloud", fields: [skyField("emissionNebula")], make(ctx) {
+    const stage = new Stage(ctx), r = stage.rand("ne"), S = stage.short, A = [stage.width / S, stage.height / S], L = [A[0] * r.range(0.35, 0.6), A[1] * r.range(0.35, 0.6)];
+    if ( farSky(stage, "emissionNebula") ) return stage.done();
+    // By code: red glow drawn into strands, cavities with lit walls about the cluster that blew them, dust lying across it.
     stage.add(stars(stage, { density: 0.3 }));
-    stage.add(cloud(stage, { scale: 1.5, warp: 1.0, lo: 0.3, hi: 0.95, gain: 0.46, sharp: 1.3, hue: 0.8, dust: 0.75, dustScale: 1.3, dustLo: 0.5, veil: 0.25,
-      c0: [0.30, 0.03, 0.05], c1: [0.75, 0.12, 0.10], c2: [1.0, 0.62, 0.30], c3: [0.85, 0.5, 0.16], flow: 0.8 }));
-    stage.add(cloud(stage, { salt: "veil", scale: 3.2, warp: 1.0, ridge: 0.6, lo: 0.45, hi: 1.0, gain: 0.2, sharp: 2, hue: 0.3, c0: [0.3, 0.05, 0.1], c1: [0.6, 0.2, 0.3], c2: [0.9, 0.75, 0.65], c3: [0.2, 0.3, 0.5], most: 1024, flow: 1.2 }));
-    // Pillars of cold dust standing against the brightest of the glow.
-    stage.add(cloud(stage, { salt: "heart", shape: { kind: "blob", x: A[0] * 0.5, y: A[1] * 0.5, rx: 0.5, ry: 0.36 }, scale: 2.2, warp: 0.9, lo: 0.15, hi: 1.0, gain: 0.3, cut: 0.7, hue: 0.4, c0: [0.4, 0.08, 0.04], c1: [0.9, 0.35, 0.12], c2: [1.0, 0.85, 0.6], c3: [0.9, 0.6, 0.3], most: 1024, flow: 0.8 }));
-    const up = r.range(-0.35, 0.35) - Math.PI / 2, u = [Math.cos(up), Math.sin(up)], cols = new Float32Array(24), n = 3 + r.int(3);
-    for ( let i = 0; i < n; i++ ) { const x = A[0] * (0.2 + 0.6 * (i + r.range(0.1, 0.9)) / n), tall = r.range(0.35, 0.75) * A[1]; cols.set([x - u[0] * 0.1, A[1] + 0.1, tall + 0.14, r.range(0.05, 0.10)], i * 4); }
-    const [tw, th] = textureSize(stage.width, stage.height, 2048);
-    const tex = stage.bake(PILLARS, { uAspect: A, uSeed: [r.range(0, 90), r.range(0, 90)], uUp: u, uCol: cols, uRim: [0.09, 0.045, 0.015], uBody: [0.05, 0.022, 0.016] }, tw, th, { gain: true });
-    const pillars = new stage.PIXI.Sprite(tex); pillars.width = stage.width; pillars.height = stage.height;
-    stage.add(pillars);
+    stage.add(nebula(stage, { light: L, scale: 1.5, flow: 1.3, fil: 0.55, bubble: 0.85, rim: 0.55, lo: 0.22, hi: 0.85, gain: 0.5, dust: 0.75, dustScale: 1.25, dustLo: 0.5, reflect: 0.12, lightR: 0.42, litMix: 0.75, veil: 0.3, hue: 0.4,
+      emit: [0.78, 0.2, 0.11], emit2: [0.72, 0.8, 0.66], emit3: [0.9, 0.62, 0.25], dustTint: [0.45, 0.25, 0.14] }));
+    cluster(stage, r, { x: L[0] * S, y: L[1] * S }, 9, 0.09, [0.8, 0.9, 1]);
     return stage.done();
   } },
 
-  reflectionNebula: { group: "cloud", make(ctx) {
-    const stage = new Stage(ctx), r = stage.rand("reflection"), S = stage.short, W = stage.width, H = stage.height;
-    const c = { x: W * r.range(0.35, 0.65), y: H * r.range(0.35, 0.65) };
-    stage.add(stars(stage, { density: 0.3 }));
-    stage.add(cloud(stage, { shape: { kind: "blob", x: c.x / S, y: c.y / S, rx: 0.75, ry: 0.55, angle: r.range(0, 3) }, scale: 1.9, warp: 1.0, ridge: 0.3, lo: 0.25, hi: 1.0, gain: 0.62, sharp: 1.4, hue: 0.35, dust: 0.85, dustScale: 1.5, dustLo: 0.5, veil: 0.12, edge: 0.8,
-      c0: [0.04, 0.09, 0.32], c1: [0.14, 0.32, 0.8], c2: [0.75, 0.88, 1.0], c3: [0.3, 0.2, 0.55], flow: 0.8 }));
-    for ( let i = 0; i < 4; i++ ) stage.add(sun(stage, { radius: r.range(3, 6.5), tint: [0.62, 0.78, 1], power: r.range(0.6, 1), reach: 26 }), { x: c.x + S * r.range(-0.3, 0.3), y: c.y + S * r.range(-0.22, 0.22) });
+  reflectionNebula: { group: "cloud", fields: [skyField("reflectionNebula")], make(ctx) {
+    const stage = new Stage(ctx), r = stage.rand("nr"), S = stage.short, A = [stage.width / S, stage.height / S], L = [A[0] * r.range(0.4, 0.6), A[1] * r.range(0.4, 0.6)];
+    if ( farSky(stage, "reflectionNebula") ) return stage.done();
+    // By code: dust about a few hot stars, blue where their light is thrown back, dark where it stands before them.
+    stage.add(stars(stage, { density: 0.32 }));
+    stage.add(nebula(stage, { light: L, shape: { kind: "blob", x: L[0], y: L[1], rx: 0.62, ry: 0.5, angle: r.range(0, 3) }, cut: 0.5, scale: 1.8, flow: 1.4, fil: 0.3, bubble: 0.4, rim: 0.25, lo: 0.25, hi: 0.95, gain: 0.22, dust: 1.0, dustScale: 1.2, dustLo: 0.46,
+      reflect: 1.25, lightR: 0.2, litMix: 0.5, veil: 0.35, emit: [0.34, 0.16, 0.12], emit2: [0.6, 0.72, 0.95], emit3: [0.3, 0.2, 0.2], blue: [0.42, 0.62, 1], dustTint: [0.4, 0.26, 0.2] }));
+    cluster(stage, r, { x: L[0] * S, y: L[1] * S }, 4, 0.05, [0.7, 0.82, 1]);
     return stage.done();
   } },
 
-  darkNebula: { group: "cloud", make(ctx) {
-    const stage = new Stage(ctx), r = stage.rand("dark"), angle = r.range(-0.7, 0.7);
-    stage.add(stars(stage, { density: 0.5, band: { angle, at: 0, width: 0.4, amount: 0.4 }, bright: 1.05 }));
-    stage.add(cloud(stage, { salt: "glow", scale: 1.1, lo: 0.1, hi: 1.0, gain: 0.26, hue: 0.6, c0: [0.25, 0.12, 0.08], c1: [0.5, 0.3, 0.22], c2: [0.8, 0.6, 0.5], c3: [0.15, 0.2, 0.4], most: 1024, flow: 0.4 }));
-    const body = { salt: "body", scale: 1.7, warp: 1.5, ridge: 0.25, sharp: 1.0, hue: 0.3, flow: 0.5 };
-    // Its thin edge catches the light of the stars behind it; the body lets nothing through.
-    stage.add(cloud(stage, { ...body, lo: 0.40, hi: 0.62, gain: 0.07, c0: [0.4, 0.2, 0.12], c1: [0.5, 0.28, 0.16], c2: [0.3, 0.16, 0.1], c3: [0.35, 0.2, 0.2] }));
-    stage.add(cloud(stage, { ...body, lo: 0.46, hi: 0.6, gain: 0.018, veil: 0.985, c0: [0.3, 0.15, 0.1], c1: [0.2, 0.1, 0.07], c2: [0.06, 0.03, 0.03], c3: [0.1, 0.06, 0.06] }));
+  darkNebula: { group: "cloud", fields: [skyField("darkNebula")], make(ctx) {
+    const stage = new Stage(ctx), r = stage.rand("nd"), S = stage.short, A = [stage.width / S, stage.height / S], a = r.range(-0.6, 0.6);
+    if ( farSky(stage, "darkNebula") ) return stage.done();
+    // By code: a crowded sky with its faint glow, and dust before it that lets little through.
+    stage.add(stars(stage, { density: 0.62, bright: 1.1, band: { angle: a, at: 0, width: 0.5, amount: 0.4 } }));
+    stage.add(nebula(stage, { light: [A[0] * 0.5, A[1] * 0.5], scale: 1.4, flow: 1.6, fil: 0.2, bubble: 0.2, rim: 0.1, lo: 0.0, hi: 0.9, gain: 0.36, dust: 1.3, dustScale: 1.0, dustLo: 0.36, reflect: 0.05, lightR: 0.9, litMix: 0.2, veil: 0.1,
+      emit: [0.55, 0.42, 0.34], emit2: [0.5, 0.45, 0.4], emit3: [0.4, 0.3, 0.3], dustTint: [0.5, 0.32, 0.2] }));
     return stage.done();
   } },
 
-  supernovaRemnant: { group: "cloud", make(ctx) {
-    const stage = new Stage(ctx), r = stage.rand("remnant"), S = stage.short;
-    const c = { x: stage.width * r.range(0.42, 0.58), y: stage.height * r.range(0.42, 0.58) }, x = c.x / S, y = c.y / S, radius = r.range(0.3, 0.37);
+  supernovaRemnant: { group: "cloud", fields: [skyField("supernovaRemnant")], make(ctx) {
+    const stage = new Stage(ctx), r = stage.rand("nv"), S = stage.short, A = [stage.width / S, stage.height / S], a = r.range(-0.7, -0.3);
+    if ( farSky(stage, "supernovaRemnant") ) return stage.done();
+    // By code: a sheet of the shell seen edge on, all threads, in the colours of the gases that glow in it.
     stage.add(stars(stage, { density: 0.3 }));
-    stage.add(cloud(stage, { salt: "haze", shape: { kind: "blob", x, y, rx: radius * 0.85, ry: radius * 0.85 }, scale: 3, lo: 0.2, hi: 1.0, gain: 0.12, c0: [0.1, 0.05, 0.2], c1: [0.25, 0.1, 0.35], c2: [0.5, 0.3, 0.6], c3: [0.1, 0.25, 0.3], most: 1024, flow: 0.6 }));
-    stage.add(cloud(stage, { salt: "threads", shape: { kind: "shell", x, y, radius: radius * 0.86, width: 0.12, fill: 0.45 }, scale: 4.6, warp: 0.9, ridge: 1, lo: 0.5, hi: 0.95, sharp: 2.4, gain: 0.5, hue: 0.75, edge: 0.5,
-      c0: [0.45, 0.05, 0.04], c1: [0.95, 0.25, 0.10], c2: [1.0, 0.85, 0.6], c3: [0.15, 0.7, 0.6], flow: 0.7 }));
-    stage.add(cloud(stage, { salt: "front", shape: { kind: "shell", x, y, radius, width: 0.03, fill: 0 }, scale: 6, warp: 0.6, ridge: 1, lo: 0.5, hi: 0.95, sharp: 2.0, gain: 0.22, hue: 0.2, edge: 0.3,
-      c0: [0.1, 0.2, 0.6], c1: [0.3, 0.55, 1.0], c2: [0.8, 0.9, 1.0], c3: [0.5, 0.3, 0.8], flow: 0.5 }));
-    stage.add(sun(stage, { radius: 3.2, tint: [0.7, 0.85, 1], power: 0.9, reach: 24 }), c);
+    stage.add(nebula(stage, { salt: "sheet", light: [A[0] * 0.5, A[1] * 0.5], shape: { kind: "band", angle: a, at: r.range(-0.1, 0.1), width: 0.2 }, cut: 0.7, edge: 0.5, scale: 2.6, flow: 2.6, fil: 2.2, bubble: 0, rim: 0, lo: 0.5, hi: 1.0, gain: 0.3, dust: 0, reflect: 0, lightR: 2, litMix: 0, veil: 0, hue: 1,
+      emit: [0.95, 0.22, 0.2], emit2: [0.2, 0.5, 0.95], emit3: [0.95, 0.8, 0.3] }));
+    stage.add(nebula(stage, { salt: "wisps", light: [A[0] * 0.5, A[1] * 0.5], shape: { kind: "band", angle: a + 0.25, at: -0.32, width: 0.1 }, cut: 0.8, edge: 0.7, scale: 3.4, flow: 2.2, fil: 1.6, bubble: 0, rim: 0, lo: 0.55, hi: 1.0, gain: 0.25, dust: 0, reflect: 0, lightR: 2, litMix: 0, veil: 0, hue: 1,
+      emit: [0.9, 0.3, 0.2], emit2: [0.3, 0.5, 0.9], emit3: [0.8, 0.7, 0.3], most: 1024 }));
     return stage.done();
   } },
 
@@ -528,7 +545,7 @@ const LOOKS = {
     const suns = farSun([r.range(-0.9, -0.3) * r.sign(), r.range(-0.8, -0.3), 0.5], [1, 0.95, 0.86]);
     stage.add(stars(stage, { density: 0.3 }));
     stage.add(cloud(stage, { shape: { kind: "band", angle, at: 0, width: 0.4 }, scale: 2.2, lo: 0.3, hi: 1.0, gain: 0.07, veil: 0.2, c0: [0.3, 0.24, 0.18], c1: [0.5, 0.42, 0.34], c2: [0.7, 0.6, 0.5], c3: [0.3, 0.3, 0.34], most: 1024, flow: 0.4 }));
-    rockField(stage, rockAtlas(stage), { suns, heading: angle + (r.chance(0.5) ? Math.PI : 0) });
+    rockField(stage, rocksOf(stage), { suns, heading: angle + (r.chance(0.5) ? Math.PI : 0) });
     return stage.done();
   } },
 

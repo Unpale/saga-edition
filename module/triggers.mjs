@@ -26,7 +26,8 @@ import { placeOf } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
 import { evalFormula, formulaData, readyDice } from "./formula.mjs";
 import { turnOf, giveExtra, owe, takeSlot } from "./turn.mjs";
-import { largerDice } from "./traits.mjs";
+import { largerDice, bandsOf } from "./traits.mjs";
+import { rangeLimits } from "./range.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 import { isDeed, doDeed, followersBeside } from "./deeds.mjs";
 import { mountOf, mountFor } from "./riding.mjs";
@@ -74,6 +75,8 @@ export function setsOff(def, ev, chosen = "", power = "", special = "", skill = 
   if ( def.triggerAboutHas && !(ev.aboutHas ?? []).some(n => String(n).toLowerCase().includes(def.triggerAboutHas.toLowerCase())) ) return false;
   if ( def.sizeUpTo && ev.otherSize ) { const order = Object.keys(SAGA.sizes); if ( order.indexOf(ev.otherSize) > order.indexOf(def.sizeUpTo) ) return false; }
   const far = def.nearDealer ? ev.dealerFar : ev.distance;
+  // (Within the point-blank range of the weapon in hand: `pointBlank` is that range for whoever it is told to, see pointBlankOf.)
+  if ( def.triggerPointBlank && !(Number.isFinite(ev.pointBlank) && Number.isFinite(far) && (far <= ev.pointBlank)) ) return false;
   return !((def.triggerNear > 0) && ((far === null) || (far === undefined) || (far > def.triggerNear)));
 }
 
@@ -183,13 +186,47 @@ function answering(actor, ev, { spent = false } = {}) {
   const special = (actor?.items ?? []).filter(i => i.system.rules?.has?.("weaponSpecialization")).map(i => (i.system.weaponGroup ?? "").trim()).filter(Boolean).join(",");
   // (What is offered to its owner's allies is not the owner's own to take.)
   // (What an Unleashed Ability that bears on this roll does as it comes off is heard too: it is no item of its user's.)
-  for ( const item of [...(actor?.items ?? []), ...(actor?.items ? unleashedNamed(ev.tags).filter(u => !actor.items.some(i => i.name === u.name)) : [])] ) for ( const [index, def] of (item.system.effects ?? []).entries() )
+  for ( const item of [...(actor?.items ?? []), ...(actor?.items ? unleashedNamed(ev.tags).filter(u => !actor.items.some(i => i.name === u.name)) : [])] ) for ( const [index, def] of (item.system.effects ?? []).entries() ) {
+    // (Asked only of what needs it: how far point-blank reaches for this creature now.)
+    if ( def.triggerPointBlank && (ev.pointBlank === undefined) ) ev.pointBlank = pointBlankOf(actor);
     if ( !(def.forAllies > 0) && setsOff(def, ev, item.system.weaponGroup, item.system.chosenPower, special, item.system.chosenSkill) && (!def.spendsEffect || givenUp(actor, item, def, ev.weapon)) && followerBy(actor, def, ev.whom) ) { if ( ready(actor, item, index) ) out.push({ item, index, def }); else if ( spent && spentOut(actor, item, index) ) out.push({ item, index, def, gone: true }); }
+  }
   return out;
 }
 
 /** What a follower does about somebody (`grantTo` "follower") is set off only with such a follower standing beside them. */
 const followerBy = (actor, def, whom) => !((def.grantTo === "follower") && def.trigger && whom) || followersBeside(actor, whom).some(f => !def.followerSpecies || (f.itemTypes.species ?? []).some(s => s.name.trim().toLowerCase() === def.followerSpecies.trim().toLowerCase()));
+
+/**
+ * How far "point-blank" reaches, from the limits of the weapons a creature could use: the far end of the first range band.
+ *   aboard a craft at a station with weapons: those weapons' (at the craft's own scale), the longest of them;
+ *   else with ranged weapons in hand: theirs, the longest of them (which one is used is the attacker's choice afterwards);
+ *   else: its melee reach (what it threatens: an attack of opportunity with a melee weapon reaches no farther).
+ * @param {object} o   { station: number[][], ranged: number[][], reach: number }: range limits as rangeLimits / weaponRanges give them
+ * @returns {number|null}  In squares of the map; null: not known
+ */
+export function pointBlankFrom({ station = [], ranged = [], reach = null } = {}) {
+  const first = list => list.map(l => l?.[0]).filter(n => Number.isFinite(n) && (n > 0));
+  const craft = first(station), held = first(ranged);
+  return craft.length ? Math.max(...craft) : held.length ? Math.max(...held) : (Number.isFinite(reach) ? reach : null);
+}
+
+/** Whether a craft fights at starship scale (its own `scale`: it picks the speed and the weapon ranges used). */
+export const aboardStarship = ship => ship?.system?.scale === "starship";
+
+/** The same for a creature as it stands now: the weapons of its station aboard a craft, the ranged weapons it holds, its reach. */
+export function pointBlankOf(actor) {
+  const ship = rideOf(actor), seats = (ship?.system?.stations ?? []).filter(st => st.actor === actor.uuid);
+  let station = [];
+  if ( ship && seats.length && craft ) try { station = craft.systemsOf(ship).filter(w => (w.system.category === "weapon") && seats.some(st => craft.firesFrom(ship, w, st))).map(w => craft.weaponRanges(w.system, ship.system.scale)); } catch { station = []; }
+  // (Aboard a craft on a starship-scale map nothing in hand reaches another craft: only its station's weapons count, and with none there is no such range.)
+  if ( aboardStarship(ship) ) return pointBlankFrom({ station });
+  const ranged = (actor?.itemTypes?.weapon ?? []).filter(w => w.system.ranged && (w.system.carry === "held")).map(w => bandsOf(w.system, rangeLimits(w.system, SAGA.weaponRanges)));
+  return pointBlankFrom({ station, ranged, reach: actor?.system?.reach ?? 1 });
+}
+/** (A craft's weapons are read by vehicle.mjs: loaded beside this module, not before it.) */
+let craft = null;
+import("./vehicle.mjs").then(m => { craft = m; }).catch(() => {});
 
 /** The weapon an attack was made with. Bare hands are no item: what is asked of them here is known. */
 const weaponBy = (actor, id) => actor?.items?.get(id) ?? ((id === "sagaUnarmedStrik") ? { system: { ranged: false, group: "Unarmed" } } : null);

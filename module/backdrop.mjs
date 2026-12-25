@@ -24,6 +24,7 @@ import { registerLooks } from "./backdrop-looks.mjs";
 import { addTool } from "./toolbar.mjs";
 import { registerWeather } from "./weather.mjs";
 import { knownWorld, presetOf, worldChoices } from "./worlds.mjs";
+import { SKIES, ROCKS } from "./backdrop-skies.mjs";
 
 const ID = "saga-edition";
 const B = (key, data) => data ? game.i18n.format(`SAGA.Backdrop.${key}`, data) : game.i18n.localize(`SAGA.Backdrop.${key}`);
@@ -158,11 +159,12 @@ export function lightsOn(kindBefore, kindAfter, lit) {
 }
 
 /** Build a backdrop's picture. Null when there is none to build. */
-export function makeBackdrop(data, { width, height, PIXI, renderer = null }) {
+/** `photos: false` has every look draw its sky and its rocks by code. */
+export function makeBackdrop(data, { width, height, PIXI, renderer = null, photos = true }) {
   const { kind, seed, options, brightness } = cleanBackdrop(data), def = REGISTRY.get(kind);
   if ( !def ) return null;
   const { gain, veil } = brightnessFor(def, brightness);
-  const made = def.make({ width, height, seed, options: optionsFor(def, options), PIXI, renderer, gain });
+  const made = def.make({ width, height, seed, options: optionsFor(def, options), PIXI, renderer, gain, photos });
   if ( !made?.view ) return null;
   made.veil = veil;
   return made;
@@ -172,6 +174,25 @@ export function makeBackdrop(data, { width, height, PIXI, renderer = null }) {
 export const STILL_AT = 40;
 /** The longer side of a still picture, in pixels, at most. */
 const STILL_MOST = 4096;
+
+/* ---------- The photographs and their credits ---------- */
+
+/** Whether the world uses photographs behind its looks (and real shapes for its rocks). */
+const usePhotos = () => { try { return game.settings.get(ID, "backdropPhotos") !== false; } catch ( err ) { return true; } };
+
+/** The credits as they are shown: each picture with who made it, under what terms, and where it is from. */
+export function creditsHTML(skies = SKIES, rocks = ROCKS, word = k => k) {
+  const row = s => `<li><b>${escape(s.title)}</b><span>${escape(word("credits.by"))} ${escape(s.credit)}</span>
+    <span><a href="${escape(s.licenceUrl)}" target="_blank" rel="noopener">${escape(s.licence)}</a> · <a href="${escape(s.source)}" target="_blank" rel="noopener">${escape(word("credits.source"))}</a></span></li>`;
+  return `<div class="saga-backdrop-credits"><p>${escape(word("credits.lead"))}</p><ul>${skies.map(row).join("")}${row(rocks)}</ul><p class="note">${escape(word("credits.note"))}</p></div>`;
+}
+
+/** "Picture Credits": the photographs' makers, where every user can read them. */
+const creditsWindow = () => class CreditsWindow extends foundry.applications.api.ApplicationV2 {
+  static DEFAULT_OPTIONS = { id: "saga-backdrop-credits", classes: ["saga", "saga-attack"], window: { title: "SAGA.Backdrop.credits.title", icon: "fa-solid fa-camera" }, position: { width: 620, height: "auto" } };
+  async _renderHTML() { return creditsHTML(SKIES, ROCKS, B); }
+  _replaceHTML(result, content) { content.innerHTML = result; }
+};
 
 /* ---------- On the map ---------- */
 
@@ -211,7 +232,7 @@ function draw(over = null) {
   const key = `${canvas.scene.id}|${data.kind}|${data.seed}`, was = (before?.key === key) ? before.time : 0;
   const rect = canvas.dimensions.sceneRect;
   let made = null;
-  try { made = makeBackdrop(data, { width: rect.width, height: rect.height, PIXI, renderer: canvas.app.renderer }); }
+  try { made = makeBackdrop(data, { width: rect.width, height: rect.height, PIXI, renderer: canvas.app.renderer, photos: usePhotos() }); }
   catch ( err ) { console.error("Saga Edition | The backdrop could not be drawn.", err); return; }
   if ( !made ) return;
   const holder = new PIXI.Container();
@@ -448,7 +469,7 @@ function preview(section, scene) {
   ctx.fillStyle = "#000"; ctx.fillRect(0, 0, target.width, target.height);
   let made = null, texture = null;
   try {
-    made = makeBackdrop(data, { width, height, PIXI, renderer });
+    made = makeBackdrop(data, { width, height, PIXI, renderer, photos: usePhotos() });
     if ( !made ) return;
     made.tick?.(0, STILL_AT);
     const k = target.width / width, hold = new PIXI.Container();
@@ -510,7 +531,7 @@ function onRenderSceneConfig(app, element) {
         words: [w.first ? B(`worldFrom.${w.first}`) : "", w.region ? game.i18n.localize(`SAGA.Galaxy.region.${w.region}`) : ""].filter(Boolean).join(" · ") }));
       const got = await pickFrom(list, { title: B("field.world"), placeholder: B("worldSearch") });
       if ( !got ) return;
-      for ( const [key, value] of Object.entries(presetOf(knownWorld(got.id))) ) put(key, value);
+      for ( const [key, value] of Object.entries(presetOf(knownWorld(got.id), readTab(section).kind)) ) put(key, value);
       showWorld(got.id);
     }
     else return;
@@ -522,6 +543,8 @@ function onRenderSceneConfig(app, element) {
 export function registerBackdrops() {
   registerLooks(registerBackdrop);
   registerWeather();
+  game.settings.register(ID, "backdropPhotos", { name: "SAGA.Backdrop.photos.name", hint: "SAGA.Backdrop.photos.hint", scope: "world", config: true, type: Boolean, default: true, onChange: () => draw() });
+  game.settings.registerMenu(ID, "backdropCredits", { name: "SAGA.Backdrop.credits.title", label: "SAGA.Backdrop.credits.menu", hint: "SAGA.Backdrop.credits.hint", icon: "fa-solid fa-camera", type: creditsWindow(), restricted: false });
   game.settings.register(ID, "backdropStill", { name: "SAGA.Backdrop.still.name", hint: "SAGA.Backdrop.still.hint", scope: "client", config: true, type: Boolean, default: false, onChange: () => draw() });
   addTool("sagaBackdropMove", { title: "SAGA.Backdrop.move.title", icon: "fa-solid fa-arrows-up-down-left-right", gm: true, when: () => !!canvas?.scene && hasHandles(backdropOf(canvas.scene)), open: () => toggleMoving() });
   Hooks.on("canvasReady", () => { draw(); offerMoving(); });

@@ -476,6 +476,9 @@ export const automation = () => ({
     // The other creature: at most so many sizes larger (empty: any), within so many squares (0: any); and the attack met this defense of it too.
     triggerSize: new f.NumberField({ required: true, nullable: true, integer: true, initial: null }),
     triggerNear: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    // Only within the point-blank range of the weapon in hand: a ranged weapon's first range band (a craft's weapon, for whoever
+    // holds its station), a melee weapon's reach. See triggers.mjs pointBlankOf.
+    triggerPointBlank: new f.BooleanField(),
     // Only for these, by name or word: a skill use, a Force power, a descriptor ("darkSide"), a kind of effect. Empty: any.
     triggerTags: new f.SetField(new f.StringField()),
     // What failed was set against this defense of its owner's.
@@ -2445,6 +2448,15 @@ export class EquipmentData extends BaseItemData {
       holocron: new f.SchemaField({ kind: new f.StringField({ required: true, blank: true, initial: "", choices: ["", ...Object.keys(SAGA.holocron.kinds)] }), bonus: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
         open: new f.SetField(new f.StringField()), sealed: new f.SetField(new f.StringField()), days: new f.NumberField({ required: true, nullable: false, integer: true, initial: 7, min: 1 }),
         willing: new f.BooleanField({ initial: true }), keepers: new f.ArrayField(new f.StringField()) }),
+      // A credit chip (chips.mjs): what is on it, the most it holds (blank: no limit), whether only one person cashes it and who (an
+      // actor's uuid, and the name, which is all there is for somebody without a sheet), and its security's Will Defense.
+      holdsCredits: new f.BooleanField({ label: "SAGA.Chip.field.holds" }),
+      credits: int("SAGA.Chip.field.credits", 0, { min: 0 }),
+      creditsMost: new f.NumberField({ required: true, nullable: true, integer: true, min: 1, initial: null, label: "SAGA.Chip.field.most" }),
+      creditsLocked: new f.BooleanField({ label: "SAGA.Chip.field.locked" }),
+      creditsFor: new f.StringField({ required: true, blank: true, initial: "" }),
+      creditsForName: text("SAGA.Chip.field.forName"),
+      creditsWill: int("SAGA.Chip.field.will", 15, { min: 1 }),
       // What kind of gear it is: communications, tools, medical and so on. Shown when browsing.
       category: text("SAGA.Item.Category"),
       // How big it is, which is what it is as an object: its hit points, how hard it is to break.

@@ -307,7 +307,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     context.commanded = droidsContext(actor);
     const commander = commanderOf(actor);
     context.commander = commander ? { name: commander.name, img: commander.img } : null;
-    context.maySimplify = game.user.isGM && !!system.hasDroidSystems && !actor.pack && (actor.type !== "vehicle");
+    context.maySimplify = game.user.isGM && (!!SAGA.options?.simpleDroids || !!system.protocol?.on) && !!system.hasDroidSystems && !actor.pack && (actor.type !== "vehicle");
     context.destiniesOn = SAGA.options?.destinies !== false;
     context.grapple = grappleContext(actor);
     context.riding = ridingContext(actor);

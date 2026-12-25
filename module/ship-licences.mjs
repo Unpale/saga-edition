@@ -6,8 +6,9 @@
  *     Ship's Operating License       the ship's. 1,000 credits, a DC 10 Knowledge (Bureaucracy) check, one day. The captain
  *                                    must hold the first, and the ship must pass inspection (all systems working, no escape
  *                                    pods missing, no illegal modifications, a working transponder code).
- *     Arms Load-Out Permit           the ship's. It registers the ship's weapons: cost, DC and days by each weapon's
- *                                    availability, as for any restricted thing (SAGA.shop.licences). Both others needed first.
+ *     Arms Load-Out Permit           the ship's. It registers the ship's weapons, one application a weapon: cost, DC and days
+ *                                    by that weapon's availability, as for any restricted thing (SAGA.shop.licences). Both
+ *                                    others needed first.
  *
  *     Any of them can be forged instead: a Deception check, whose result is kept on the paper for the GM to set against
  *     whoever looks closely (a forgery is in nobody's records).
@@ -15,7 +16,7 @@
  * A paper is { due: { at, ok }, held, forged } : applied for, it arrives when the world's clock reaches `at` (refused, no new
  * application before then); forged, it is there at once with the check's total. The captain's is on the person
  * (flags.saga-edition.papers.captain), the others on the ship (flags.saga-edition.papers.operating, .arms; the arms permit
- * also says which weapons it covers). The rules do not say how long a paper stays good: here it does not run out.
+ * is { w: { <weapon's id>: a paper } }, one for each weapon filed for). The rules do not say how long a paper stays good: here it does not run out.
  */
 import { SAGA } from "./config.mjs";
 
@@ -48,22 +49,22 @@ export const shown = (paper, now) => ["held", "forged"].includes(paperState(pape
 export const ratingOfWords = (words, p = PAPERS) => p.ratings.find(k => String(words ?? "").toLowerCase().includes(k)) ?? "";
 
 /**
- * What an arms permit for these weapons takes: the fees of each added up, the hardest DC, the longest wait.
+ * What registering each weapon takes, one application a weapon: its fee, its DC and its wait, by its own availability.
  * @param {{id: string, name: string, cost: number, availability: string, quantity: number}[]} weapons
- * @returns {{fee: number, dc: number, days: number, covers: string[], names: string[]} | null}  null: no weapon aboard needs one
+ * @returns {{id: string, name: string, fee: number, dc: number, days: number}[]}  only the weapons that need registering
  */
-export function armsNeed(weapons, table = SAGA.shop.licences, p = PAPERS) {
-  const rated = weapons.map(w => ({ ...w, rule: table[ratingOfWords(w.availability, p)] })).filter(w => w.rule);
-  if ( !rated.length ) return null;
-  return { fee: Math.round(rated.reduce((sum, w) => sum + ((Number(w.cost) || 0) * Math.max(1, w.quantity ?? 1) * w.rule.fee), 0)), dc: Math.max(...rated.map(w => w.rule.dc)), days: Math.max(...rated.map(w => w.rule.days)),
-    covers: rated.map(w => w.id), names: rated.map(w => w.name) };
+export function weaponNeeds(weapons, table = SAGA.shop.licences, p = PAPERS) {
+  return weapons.map(w => ({ w, rule: table[ratingOfWords(w.availability, p)] })).filter(x => x.rule)
+    .map(({ w, rule }) => ({ id: w.id, name: w.name, fee: Math.round((Number(w.cost) || 0) * Math.max(1, w.quantity ?? 1) * rule.fee), dc: rule.dc, days: rule.days }));
 }
-/** The weapons an arms permit does not cover (fitted since it was got). */
-export const uncovered = (paper, need) => need ? need.covers.filter(id => !(paper?.covers ?? []).includes(id)) : [];
+/** How each of those weapons stands on the ship's arms permit ({ w: { <weapon id>: a paper } }). */
+export const armsStates = (permit, needs, now) => needs.map(n => ({ ...n, state: paperState(permit?.w?.[n.id], now), paper: permit?.w?.[n.id] ?? null }));
+/** The permit with one weapon's paper put on it. */
+export const withWeapon = (permit, id, paper) => ({ w: { ...(permit?.w ?? {}), [id]: paper } });
 
 /** What one of the papers takes: { fee, skill, dc, days }. */
-export function paperNeed(kind, { expedited = false, arms = null } = {}, p = PAPERS) {
-  if ( kind === "arms" ) return arms ? { fee: arms.fee, skill: p.arms.skill, dc: arms.dc, days: arms.days } : null;
+export function paperNeed(kind, { expedited = false, weapon = null } = {}, p = PAPERS) {
+  if ( kind === "arms" ) return weapon ? { fee: weapon.fee, skill: p.arms.skill, dc: weapon.dc, days: weapon.days } : null;
   const r = p[kind];
   return r ? { fee: r.fee + ((kind === "captain") && expedited ? r.expediter : 0), skill: r.skill, dc: r.dc, days: r.days } : null;
 }
@@ -112,7 +113,11 @@ async function setPaper(doc, kind, paper) {
 
 /** How a paper stands, in words. */
 export function stateText(doc, kind) {
-  const paper = paperOf(doc, kind), state = paperState(paper, now());
+  if ( kind === "arms" ) { const all = armsStates(paperOf(doc, "arms"), weaponNeeds(weaponsOf(doc)), now()), n = all.filter(x => ["held", "forged"].includes(x.state)).length; return all.length ? P("armsCount", { n, of: all.length }) : P("noArms"); }
+  return paperText(paperOf(doc, kind));
+}
+function paperText(paper) {
+  const state = paperState(paper, now());
   if ( state === "forged" ) return P("state.forged", { n: paper.forged });
   if ( ["coming", "refused"].includes(state) ) return P(`state.${state}`, { time: game.i18n.format("SAGA.Clock.hours", { n: Math.max(1, Math.ceil((paper.due.at - now()) / 3600)) }) });
   return P(`state.${state}`);
@@ -120,29 +125,34 @@ export function stateText(doc, kind) {
 
 /** File for a paper: the fee through the ledger, the check, and the paper on its way or refused. */
 export async function fileFor(kind, actor, ship, { expedited = false } = {}) {
-  const holder = (kind === "captain") ? actor : ship, arms = (kind === "arms") ? armsNeed(weaponsOf(ship)) : null, need = paperNeed(kind, { expedited, arms });
-  if ( !actor || !holder || !need ) return false;
-  const state = paperState(paperOf(holder, kind), now());
-  if ( state === "coming" ) return false;
+  const holder = (kind === "captain") ? actor : ship;
+  if ( !actor || !holder ) return false;
   const warn = text => { ui.notifications.warn(text); return !game.user.isGM; };
-  if ( (state === "refused") && warn(P("warn.refused")) ) return false;
+  // The arms permit: one application for each weapon not on it yet, each with its own check.
+  const lots = (kind === "arms") ? armsStates(paperOf(ship, "arms"), weaponNeeds(weaponsOf(ship)), now()).filter(x => ["none", "refused"].includes(x.state)).map(x => ({ need: paperNeed("arms", { weapon: x }), weapon: x, state: x.state }))
+    : [{ need: paperNeed(kind, { expedited }), weapon: null, state: paperState(paperOf(holder, kind), now()) }];
+  if ( !lots.length || lots.some(l => !l.need) || ((kind !== "arms") && (lots[0].state === "coming")) ) return false;
+  if ( lots.some(l => l.state === "refused") && warn(P("warn.refused")) ) return false;
   const has = { captain: shown(paperOf(actor, "captain"), now()), operating: shown(paperOf(ship, "operating"), now()) }, lack = missingFor(kind, has);
   if ( lack.length && warn(P("warn.needs", { what: lack.map(k => P(`kind.${k}`)).join(", ") })) ) return false;
   const faults = (kind === "operating") ? inspection(systemsOf(ship)) : [];
   if ( faults.length && warn(P("warn.inspection", { what: faults.map(f => `${P(`fault.${f.why}`)}: ${f.names.join(", ")}`).join("; ") })) ) return false;
-  if ( need.fee > (actor.system.credits ?? 0) ) { ui.notifications.warn(P("warn.short", { fee: cr(need.fee) })); return false; }
   const { promptCheck } = await import("./rolls.mjs"), { settle } = await import("./upgrades.mjs"), { changeCredits } = await import("./ledger.mjs");
-  const s = actor.system.skills[need.skill], title = P("check", { paper: P(`kind.${kind}`) });
+  for ( const { need, weapon } of lots ) {
+  const what = weapon ? P("armsFor", { name: weapon.name }) : P(`kind.${kind}`);
+  if ( need.fee > (actor.system.credits ?? 0) ) { ui.notifications.warn(P("warn.short", { fee: cr(need.fee) })); return false; }
+  const s = actor.system.skills[need.skill], title = P("check", { paper: what });
   const message = await promptCheck(actor, { mod: s?.total ?? 0, flavor: title, targets: [`skill.${need.skill}`, "skill.all"], untrained: !s?.trained,
     use: { take10: false, take20: false, tags: ["licence"], resolve: () => ({ dc: { value: need.dc, label: `DC ${need.dc}` }, notes: [P("takes", { fee: cr(need.fee), time: daysWords(need.days) })] }) } });
   if ( !message ) return false;
-  if ( need.fee ) await changeCredits(actor, -need.fee, P("feeFor", { paper: P(`kind.${kind}`) }));
+  if ( need.fee ) await changeCredits(actor, -need.fee, P("feeFor", { paper: what }));
   const total = await settle(message, actor, { title, text: t => P("shortBy", { total: t, dc: need.dc }), enough: t => t >= need.dc }), paper = applied(total, need, now());
-  await setPaper(holder, kind, (kind === "arms") ? { ...paper, covers: arms.covers } : paper);
-  await Msg().create({ speaker: Msg().getSpeaker({ actor }), content: `<p>${esc(P(paper.due.ok ? "granted" : "refused", { paper: P(`kind.${kind}`), time: daysWords(need.days) }))}</p>` });
+  await setPaper(holder, kind, weapon ? withWeapon(paperOf(ship, "arms"), weapon.id, paper) : paper);
+  await Msg().create({ speaker: Msg().getSpeaker({ actor }), content: `<p>${esc(P(paper.due.ok ? "granted" : "refused", { paper: what, time: daysWords(need.days) }))}</p>` });
   // The GM hears of it, with the days to move the clock by if they like.
-  await Msg().create({ whisper: Msg().getWhisperRecipients("GM").map(u => u.id), speaker: Msg().getSpeaker({ actor }), content: `<div class="saga-effect-card"><p>${esc(P("told", { name: actor.name, paper: P(`kind.${kind}`), time: daysWords(need.days) }))}</p>
+  await Msg().create({ whisper: Msg().getWhisperRecipients("GM").map(u => u.id), speaker: Msg().getSpeaker({ actor }), content: `<div class="saga-effect-card"><p>${esc(P("told", { name: actor.name, paper: what, time: daysWords(need.days) }))}</p>
     <button type="button" data-saga-clock-on="${need.days * DAY}"><i class="fa-solid fa-forward" inert></i> ${esc(game.i18n.format("SAGA.Clock.moveOn", { time: daysWords(need.days) }))}</button></div>` });
+  }
   return true;
 }
 
@@ -154,7 +164,7 @@ export async function forge(kind, actor, ship) {
   const message = await promptCheck(actor, { mod: s?.total ?? 0, flavor: P("forgeCheck", { paper: P(`kind.${kind}`) }), targets: [`skill.${PAPERS.forge}`, "skill.all"], untrained: !s?.trained, use: { tags: ["forgery"], resolve: () => ({ notes: [P("forgeNote")] }) } });
   const total = message?.rolls?.[0]?.total;
   if ( !Number.isFinite(total) ) return false;
-  await setPaper(holder, kind, { forged: total, ...((kind === "arms") ? { covers: armsNeed(weaponsOf(ship))?.covers ?? [] } : {}) });
+  await setPaper(holder, kind, (kind === "arms") ? { w: Object.fromEntries(weaponNeeds(weaponsOf(ship)).map(n => [n.id, { forged: total }])) } : { forged: total });
   return true;
 }
 
@@ -171,19 +181,20 @@ class PapersWindow extends foundry.applications.api.ApplicationV2 {
   get actor() { const list = this.captains; return list.find(a => a.id === this.who) ?? list[0] ?? null; }
   /** @override */
   async _renderHTML() {
-    const actor = this.actor, ship = this.ship ?? shipOf(actor), may = this.authority || game.user.isGM, arms = ship ? armsNeed(weaponsOf(ship)) : null, list = this.captains;
+    const actor = this.actor, ship = this.ship ?? shipOf(actor), may = this.authority || game.user.isGM, arms = ship ? armsStates(paperOf(ship, "arms"), weaponNeeds(weaponsOf(ship)), now()) : [], list = this.captains;
     const chip = (on, attrs, label) => `<button type="button" class="saga-chip${on ? " on" : ""}" aria-pressed="${!!on}" ${attrs}><span>${esc(label)}</span></button>`;
     const row = (kind, doc, need, more = "") => {
-      const state = doc ? paperState(paperOf(doc, kind), now()) : "none", lacks = (kind === "arms") && doc ? uncovered(paperOf(doc, kind), arms) : [];
+      const isArms = kind === "arms", open = isArms && arms.some(x => ["none", "refused"].includes(x.state));
+      const state = !doc ? "none" : !isArms ? paperState(paperOf(doc, kind), now()) : !arms.length ? "none" : arms.every(x => ["held", "forged"].includes(x.state)) ? "held" : "none";
       return `<div class="paper ${state}"><div class="top"><b>${esc(P(`kind.${kind}`))}</b><span class="tag${["none", "refused"].includes(state) ? " warn" : ""}">${esc(doc ? stateText(doc, kind) : P("state.none"))}</span></div>
         <p class="hint">${esc(P(`what.${kind}`))}${doc ? ` ${esc(P((kind === "captain") ? "ofPerson" : "ofShip", { name: doc.name }))}` : ""}</p>
-        ${need ? `<div class="saga-known"><span>${esc(cr(need.fee))}</span><span>${esc(game.i18n.localize(`SAGA.Skill.${need.skill}`))} DC ${need.dc}</span><span>${esc(daysWords(need.days))}</span></div>` : (kind === "arms") ? `<p class="hint">${esc(P("noArms"))}</p>` : ""}
-        ${lacks.length && ["held", "forged"].includes(state) ? `<p class="hint warn">${esc(P("uncovered", { n: lacks.length }))}</p>` : ""}${more}
-        ${(doc && need) ? `<div class="chips"><button type="button" class="saga-chip act" data-file="${kind}"${(may && (state !== "coming")) ? "" : " disabled"}><span>${esc(P(may ? "file" : "fileAt"))}</span></button><button type="button" class="saga-chip act" data-forge="${kind}"><span>${esc(P("forge"))}</span></button></div>` : ""}</div>`;
+        ${need ? `<div class="saga-known"><span>${esc(cr(need.fee))}</span><span>${esc(game.i18n.localize(`SAGA.Skill.${need.skill}`))} DC ${need.dc}</span><span>${esc(daysWords(need.days))}</span></div>` : ""}
+        ${isArms ? `<ul class="guns">${arms.map(x => `<li><b>${esc(x.name)}</b><span>${esc(cr(x.fee))} · ${esc(game.i18n.localize(`SAGA.Skill.${PAPERS.arms.skill}`))} DC ${x.dc} · ${esc(daysWords(x.days))}</span><span class="tag${["none", "refused"].includes(x.state) ? " warn" : ""}">${esc(paperText(x.paper))}</span></li>`).join("")}</ul>` : ""}${more}
+        ${(doc && (need || (isArms && arms.length))) ? `<div class="chips"><button type="button" class="saga-chip act" data-file="${kind}"${(may && (isArms ? open : (state !== "coming"))) ? "" : " disabled"}><span>${esc(P(!may ? "fileAt" : isArms ? "fileEach" : "file"))}</span></button><button type="button" class="saga-chip act" data-forge="${kind}"><span>${esc(P("forge"))}</span></button></div>` : ""}</div>`;
     };
     return `<div class="papers">${(list.length > 1) ? `<h4>${esc(P("captain"))}</h4><div class="chips set">${list.map(a => chip(a === actor, `data-who="${a.id}"`, a.name)).join("")}</div>` : ""}
       ${actor ? row("captain", actor, paperNeed("captain", { expedited: this.expedited }), `<div class="chips set">${chip(!this.expedited, 'data-exp="0"', P("experience"))}${chip(this.expedited, 'data-exp="1"', P("expediter", { fee: cr(PAPERS.captain.expediter) }))}</div>`) : `<p class="hint">${esc(P("noCaptain"))}</p>`}
-      ${ship ? row("operating", ship, paperNeed("operating")) + row("arms", ship, paperNeed("arms", { arms })) : `<p class="hint">${esc(P("noShip"))}</p>`}</div>`;
+      ${ship ? row("operating", ship, paperNeed("operating")) + row("arms", ship, null) : `<p class="hint">${esc(P("noShip"))}</p>`}</div>`;
   }
   /** @override */
   _replaceHTML(result, content) {
@@ -207,7 +218,7 @@ export function registerPapers() {
   // On a ship's sheet, its papers; on a person's, the captain's licence once they have had to do with one.
   Hooks.on("renderActorSheetV2", (app, element) => {
     const doc = app.document, ship = doc?.type === "vehicle", tab = element.querySelector(`.tab[data-tab="${ship ? "details" : "gear"}"]`);
-    if ( !tab || tab.querySelector(".saga-papers-line") || (!ship && !paperOf(doc, "captain")) || (ship && (doc.system.scale !== "starship")) ) return;
+    if ( !tab || tab.querySelector(".saga-papers-line") || (!ship && !paperOf(doc, "captain")) || (ship && !SAGA.craftIs(doc, "starship")) ) return;
     const kinds = ship ? ["operating", "arms"] : ["captain"], box = document.createElement("div");
     box.className = "saga-papers-line";
     box.innerHTML = `<div class="block-head"><h3>${esc(P("title"))}</h3></div><div class="tags">${kinds.map(k => { const st = paperState(paperOf(doc, k), now()); return `<button type="button" class="tag${["none", "refused"].includes(st) ? " warn" : ""}" data-saga-papers><i class="fa-solid fa-id-card" inert></i> ${esc(P(`kind.${k}`))}: ${esc(stateText(doc, k))}</button>`; }).join("")}</div>`;

@@ -67,8 +67,8 @@ export const licenceTaken = item => (ratingOf(item) && ("licence" in item.system
 /** An application that waits for its day (licence.mjs), to tell two of them apart. */
 const dueKey = item => { const due = flagsOf(item).licenceDue; return due ? `${due.at} ${!!due.ok}` : ""; };
 
-/** Whether two of a kind stand alike, so that they may lie on one pile: the same licence, and got by the same person where they are put away. */
-export const sameLicence = (a, b) => ((a?.system?.licence ?? "") === (b?.system?.licence ?? "")) && (dueKey(a) === dueKey(b)) && (((a?.system?.licence === "none") && !dueKey(a)) || ((flagsOf(a).holder ?? "") === (flagsOf(b).holder ?? "")));
+/** Whether two of a kind stand alike, so that they may lie on one pile: the same licence, and got by the same person where they are put away. (Credit chips never do: each has its own credits.) */
+export const sameLicence = (a, b) => !a?.system?.holdsCredits && !b?.system?.holdsCredits && ((a?.system?.licence ?? "") === (b?.system?.licence ?? "")) && (dueKey(a) === dueKey(b)) && (((a?.system?.licence === "none") && !dueKey(a)) || ((flagsOf(a).holder ?? "") === (flagsOf(b).holder ?? "")));
 
 /** Whether a thing is carried without the licence it needs. */
 export const unlicensed = item => (item?.system?.licence === "none") && !!ratingOf(item);

@@ -22,7 +22,7 @@
  * price only where the GM changed them), authority (a spaceport authority, which files ships' papers: ship-licences.mjs).
  */
 import { GALAXY, ageOf, worldOf } from "./galaxy.mjs";
-import { LANES, squareOfWorld } from "./galaxy-grid.mjs";
+import { LANES, squareOfWorld, laneSquares } from "./galaxy-grid.mjs";
 
 const ID = "saga-edition", DAY = 86400;
 
@@ -38,7 +38,8 @@ export const NAV = {
 /* -------------------------------------------- */
 
 /** The major hyperlanes a square lies on, and a world: by its own record where the GM said so, else by its square if it is a known world. */
-export const lanesOfSquare = square => square ? LANES.filter(l => [l.start, ...(l.via ?? []), ...l.squares].includes(square)).map(l => l.id) : [];
+const ON_LANE = new Map(LANES.map(l => [l.id, laneSquares(l)]));
+export const lanesOfSquare = square => square ? LANES.filter(l => ON_LANE.get(l.id).has(square)).map(l => l.id) : [];
 export const lanesOf = world => world?.lanes?.length ? [...world.lanes] : lanesOfSquare(world?.known ? squareOfWorld({ slug: world.known }) : null);
 export const sameLane = (a, b) => { const mine = lanesOf(a); return lanesOf(b).some(l => mine.includes(l)); };
 
@@ -121,6 +122,9 @@ export function dataFor(ship, a, b, journeys = []) {
   return freshest({ cards: cardsAboard(ship), own, a, b, now: game.time.worldTime });
 }
 
+/** Whether one of these droids carries current data (under a day old) for two worlds: it spares a ship without a navicomputer the penalty. */
+export const storedFor = (droids, a, b) => droids.some(d => (d.items ?? []).some(i => cardFits(navOf(i), a, b) && (cardAge(navOf(i), game.time.worldTime) < 1)));
+
 /** What that data is, in words. */
 export const dataText = found => !found ? N("none") : (found.kind === "own") ? N("ownData", { age: G(`age.${found.band}`) }) : N("cardData", { name: found.name, age: G(`age.${found.band}`) });
 
@@ -168,7 +172,8 @@ export async function buyData(actor, v, w, { free = false } = {}) {
     const message = await promptCheck(actor, { mod: s?.total ?? 0, flavor: title, targets: [`skill.${src.skill}`, "skill.all"], untrained: !s?.trained, use: { take10: false, take20: false, tags: ["bribe"], resolve: () => ({ dc: { value: src.dc, label: `DC ${src.dc}` }, notes: [N("bribeNote", { price: cr(price) })] }) } });
     if ( !message ) return false;
     const total = await settle(message, actor, { title, text: t => N("bribeShort", { total: t, dc: src.dc }), enough: t => t >= src.dc });
-    if ( total < src.dc ) return false;
+    // (The bribe is spent whether or not anybody deals.)
+    if ( total < src.dc ) { if ( price ) await actor.update({ "system.credits": have - price }, { sagaWhy: N("bribeLost", { name: v.name }), sagaPartyName: v.keeper || v.name }); return false; }
   }
   const name = N("cardName", { a: home?.name ?? "?", b: offer.world.name });
   if ( price ) await actor.update({ "system.credits": have - price }, { sagaWhy: game.i18n.format("SAGA.Shop.boughtAt", { name: v.name }), sagaPartyName: v.keeper || v.name, sagaLines: [{ text: name, amount: price }] });
@@ -266,6 +271,14 @@ export async function shopAct(what, v, actor, shop) {
 /** The GM's key to it, in a vendor's set-up. */
 export const stockKey = v => `<h3>${esc(N("title"))}</h3><button type="button" data-do="navStock">${esc(N("stockKey", { n: (v.nav ?? []).length }))}</button>`;
 
+/** In a console's file, for the GM: whose navigation data it is (a vendor that has some), if any. */
+export function navFileSelect(file) {
+  let list = [];
+  try { list = (game.settings.get(ID, "vendors")?.list ?? []).filter(v => v.navSource && v.nav?.length); } catch { /* not there yet */ }
+  if ( !list.length && !file.nav ) return "";
+  return `<select data-f="nav" aria-label="${esc(N("fileOf"))}" data-tooltip="${esc(N("fileOf"))}"><option value="">${esc(N("fileNone"))}</option>${list.map(v => `<option value="${esc(v.id)}"${(file.nav === v.id) ? " selected" : ""}>${esc(N("fileIs", { name: v.name }))}</option>`).join("")}</select>`;
+}
+
 /** Called at init (from galaxy.mjs). */
 export function registerNav() {
   // What a datacard is, on its own sheet: the two worlds, where it is from, how old it is now and the DC that gives.
@@ -275,8 +288,27 @@ export function registerNav() {
     const days = cardAge(nav, game.time.worldTime), band = ageOf(days), box = document.createElement("div");
     box.className = "saga-navcard";
     box.innerHTML = `<span>${esc(nav.aName)} <i class="fa-solid fa-angles-right" inert></i> ${esc(nav.bName)}</span><span>${esc(N(`source.${nav.source}`))}</span><b>${esc(G(`age.${band}`))} · DC ${GALAXY.ages.find(a => a.id === band).dc}</b>`;
+    // A route of the party's own charting: what it is worth is the GM's to say (0: not for sale in the shops).
+    if ( nav.source === "mapped" ) {
+      box.insertAdjacentHTML("beforeend", game.user.isGM ? `<label class="worth">${esc(N("worth"))} <input type="number" min="0" step="50" value="${Number(nav.worth) || 0}"></label>` : (Number(nav.worth) > 0) ? `<span>${esc(N("worthIs", { n: cr(nav.worth) }))}</span>` : `<span>${esc(N("worthNone"))}</span>`);
+      box.querySelector(".worth input")?.addEventListener("change", ev => app.document.setFlag(ID, "nav", { worth: Math.max(0, Math.floor(Number(ev.target.value) || 0)) }));
+    }
     (element.querySelector(".window-content") ?? element).prepend(box);
   });
-  // Sliced out of a spaceport's computer: the same data as spaceport control has there, for nothing. (consoles.mjs calls this when a file marked as navigation data is downloaded.)
-  Hooks.on("saga.consoleNavData", async ({ actor, vendor: v }) => { if ( actor?.isOwner && v ) openCounter({ ...v, navSource: "port", sliced: true }, actor); });
+  // Sliced out of a spaceport's computer: what that place has, for nothing. consoles.mjs calls this (on the GM's client) when a file marked as
+  // navigation data has been downloaded; the card in the chat lets whoever got it take the datacards.
+  Hooks.on("saga.consoleNavData", async ({ vendor: id, console: name = "" }) => {
+    const { vendor } = await import("./shop.mjs"), v = vendor(id);
+    if ( !game.users.activeGM?.isSelf || !v?.nav?.length ) return;
+    await Msg().create({ speaker: { alias: name || N("title") }, flags: { [ID]: { navSliced: v.id } }, content: `<div class="saga-effect-card"><p>${esc(N("sliced", { name: v.name }))}</p><button type="button" data-saga-nav-sliced><i class="fa-solid fa-sd-card" inert></i> ${esc(N("takeData"))}</button></div>` });
+  });
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    const id = message.flags?.[ID]?.navSliced;
+    if ( id ) html.querySelector("[data-saga-nav-sliced]")?.addEventListener("click", async () => {
+      const { vendor } = await import("./shop.mjs"), v = vendor(id), actor = canvas.tokens?.controlled[0]?.actor ?? game.user.character;
+      if ( !v ) return;
+      if ( !actor?.isOwner ) return ui.notifications.warn(N("warn.whoTakes"));
+      openCounter({ ...v, sliced: true }, actor);
+    });
+  });
 }

@@ -45,6 +45,10 @@ export function occupantPenalty(condition) {
   return (condition >= BOTTOM()) ? 0 : (SAGA.conditionTrack[condition]?.penalty ?? 0);
 }
 
+/** The weapon group a craft's weapon belongs to: its own where it names one; else Heavy Weapons, which every vehicle weapon is of. */
+export const VEHICLE_WEAPON_GROUP = "Heavy Weapons";
+export const weaponGroupOf = w => String(w?.group ?? "").trim() || VEHICLE_WEAPON_GROUP;
+
 /** A weapon's four range limits at a scale: its own numbers if it has them, else those of its range type. */
 export function weaponRanges(weapon, scale) {
   const own = String((scale === "starship" ? weapon.rangesStarship : weapon.rangesCharacter) ?? "").split("/").map(n => Number(n.trim())).filter(n => n > 0);
@@ -360,7 +364,7 @@ export function weaponView(vehicle, weapon, view = vehicleView(vehicle), from = 
   const pilotWeapon = station?.role === "pilot";
   // Vehicular Combat makes its pilot proficient with the weapons the pilot fires.
   const starship = !!SAGA.vehicleKinds[s.kind]?.starship;
-  const proficient = gunner.proficient(w.group ?? "") || (pilotWeapon && gunner.has("vehicularCombat")) || (!pilotWeapon && gunner.has("gunneryTraining")) || (starship && gunner.has("starshipWeapons"));
+  const proficient = gunner.proficient(weaponGroupOf(w)) || (pilotWeapon && gunner.has("vehicularCombat")) || (!pilotWeapon && gunner.has("gunneryTraining")) || (starship && gunner.has("starshipWeapons"));
   // Aiming by the Force and not by the ship's computer: the pilot's Charisma in place of its Intelligence.
   const sensed = flying(vehicle).some(m => (m.does === "charisma") && (m.by === gunner.actor?.uuid));
   // (Starship Raider is switched on by hand on foot aboard a ship; at its guns it counts by itself.)
@@ -605,7 +609,7 @@ export function aboardContext(actor) {
  * @param {boolean} [o.quiet]    Rolled without asking anything: the other side of an opposed check
  * @returns {Promise<{total: number, pass: boolean|null, natural: number, message: ChatMessage}|null>}  null: called off
  */
-export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra = 0, dc = null, title, lines = [], computer = false, use = "", tags = [], role = "", against = [], quiet = false, aiding = false }) {
+export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra = 0, dc = null, title, lines = [], computer = false, use = "", tags = [], role = "", against = [], quiet = false, aiding = false, ask: always = false }) {
   if ( skill && crew.actor && !crew.trained(skill) ) tags = [...tags, "untrained"];
   let bonus = (mod ?? crew.skill(skill)) + extra;
   const said = [...lines], targets = skill ? [`skill.${skill}`, "skill.all"] : [], when = [...craftWhen(vehicle, { role }), ...(use ? [`use:${use}`] : [])];
@@ -628,7 +632,7 @@ export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra
   let message;
   if ( actor?.system?.modifiers ) {
     const craft = SAGA.craftKinds(vehicle), o = rollOptions(actor.system.modifiers.reminders, targets, "", { when, tags: tags.map(x => x.toLowerCase()), craft });
-    const ask = !quiet && (o.bonuses.length || o.take10.length || o.take20.length || o.twice.some(x => !x.tied));
+    const ask = !quiet && (always || o.bonuses.length || o.take10.length || o.take20.length || o.twice.some(x => !x.tied));
     message = await promptCheck(actor, { mod: bonus, flavor, targets, fast: !ask, use: { tags, when, craft, notice: false, free: true, resolve: () => ({ dc: (dc === null) ? null : { value: dc }, notes: said }) } });
     if ( !message?.flags ) return null;
     // Flawless Pilot: whatever lets them roll a Pilot check again, the better result stands. (The talent says so itself now, with a line

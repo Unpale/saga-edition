@@ -16,4 +16,30 @@ eq("answers named on a line", [H.shownIn(1200), H.shownIn(819), H.shownIn(559)],
 eq("a line for the GM", T.gmLine("{other} now counts {name} as a friend, {name}.", "Rin", "Vos"), "Vos now counts Rin as a friend, Rin.");
 const it = (type, system) => ({ type, system });
 eq("what can be taken", T.seizable([it("weapon", { carry: "held" }), it("weapon", { carry: "held", natural: true }), it("weapon", { carry: "stowed" }), it("armor", { equipped: true }), it("equipment", { carry: "worn" }), it("equipment", { carry: "dropped" }), it("talent", { carry: "held" })]).map(i => i.type), ["weapon", "armor", "equipment"]);
+// Point-blank range of the weapon in hand (round 3): a station's weapons first, then ranged weapons held, then reach.
+eq("point-blank by the weapon", [T.pointBlankFrom({ ranged: [[20, 40, 60, 80]], reach: 1 }), T.pointBlankFrom({ ranged: [[20, 40, 60, 80], [30, 60, 150, 300]], reach: 1 }), T.pointBlankFrom({ ranged: [], reach: 2 }), T.pointBlankFrom({ station: [[150, 300, 750, 1500]], ranged: [[20, 40, 60, 80]], reach: 1 }), T.pointBlankFrom({ station: [null], ranged: [null], reach: 1 }), T.pointBlankFrom({})], [20, 30, 2, 150, 1, null]);
+{ const ev = d => ({ keys: new Set(["foeProvokesAlly"]), when: [], distance: d, pointBlank: 20 }), def = { trigger: "foeProvokesAlly", triggerPointBlank: true };
+  eq("set off only within it", [T.setsOff(def, ev(15)), T.setsOff(def, ev(20)), T.setsOff(def, ev(25)), T.setsOff(def, ev(null)), T.setsOff(def, { ...ev(5), pointBlank: undefined }), T.setsOff({ trigger: "foeProvokesAlly" }, ev(25))], [true, true, false, false, false, true]); }
+{ const R = await load("range.mjs"), Tr = await load("traits.mjs"), { SAGA } = await load("config.mjs");
+  eq("read from the weapon's own bands", [R.rangeLimits({ range: "pistol" }, SAGA.weaponRanges)?.[0], R.rangeLimits({ range: "rifle" }, SAGA.weaponRanges)?.[0], Tr.bandsOf({ pointBlankMore: 5 }, R.rangeLimits({ range: "rifle" }, SAGA.weaponRanges))[0], R.rangeLimits({ ranges: "6/8/10/12" }, SAGA.weaponRanges)[0]], [20, 30, 35, 6]); }
+// A ship's weapon: its bands at character and at starship scale, the band a distance falls in, and what the window opens on.
+{ const Vh = await load("vehicle.mjs"), Gn = await load("gunnery.mjs");
+  const at = (range, scale, d) => Vh.rangeBand(d, Vh.weaponRanges({ range }, scale));
+  eq("starship bands", [Vh.weaponRanges({ range: "laserCannon" }, "starship"), Vh.weaponRanges({ range: "turbolaser" }, "starship"), Vh.weaponRanges({ range: "ionCannon" }, "starship"), Vh.weaponRanges({ range: "missile" }, "starship")], [[1, 2, 5, 10], [4, 8, 20, 40], [2, 4, 10, 20], [3, 6, 15, 30]]);
+  eq("character bands", [Vh.weaponRanges({ range: "laserCannon" }, "character"), Vh.weaponRanges({ range: "turbolaser" }, "character")], [[150, 300, 750, 1500], [600, 1200, 3000, 6000]]);
+  eq("a weapon's own numbers stand", [Vh.weaponRanges({ range: "laserCannon", rangesStarship: "2/4/8/16" }, "starship"), Vh.weaponRanges({ range: "laserCannon", rangesStarship: "2/4/8/16" }, "character")[0]], [[2, 4, 8, 16], 150]);
+  eq("the band at each edge (turbolaser, starship)", [4, 5, 8, 9, 20, 21, 40, 41].map(d => at("turbolaser", "starship", d)), [0, 1, 1, 2, 2, 3, 3, -1]);
+  eq("the band at each edge (laser cannon, both scales)", [[1, 2, 3, 6, 11].map(d => at("laserCannon", "starship", d)), [150, 151, 301, 751, 1501].map(d => at("laserCannon", "character", d))], [[0, 1, 2, 3, -1], [0, 1, 2, 3, -1]]);
+  eq("beyond every band the window opens on long", [Gn.bandShown(-1), Gn.bandShown(0), Gn.bandShown(2), Gn.bandShown(null)], [3, 0, 2, null]);
+  eq("aboard a starship only the station counts", [T.aboardStarship({ system: { scale: "starship" } }), T.aboardStarship({ system: { scale: "character" } }), T.aboardStarship(null), T.pointBlankFrom({ station: [[4, 8, 20, 40]] }), T.pointBlankFrom({ station: [] })], [true, false, false, 4, null]); }
+// Far Shot and Great Shot with a ship's weapon; the group and the proficiency a ship's weapon asks for; what its attack is made of.
+{ const Vh = await load("vehicle.mjs"), Gn = await load("gunnery.mjs"), { SAGA } = await load("config.mjs"), c = (b, o) => { const r = Gn.rangeCounted(b, o); return [r.near, r.paid]; };
+  eq("Far Shot: the penalty of a nearer band, the band unchanged", [0, 1, 2, 3].map(b => c(b, { far: 1 })), [[0, 0], [1, 0], [2, 1], [3, 2]]);
+  eq("Great Shot: a nearer band for bonuses and penalties", [0, 1, 2, 3].map(b => c(b, { great: true })), [[0, 0], [0, 0], [1, 1], [2, 2]]);
+  eq("both stack: the band by Great Shot, a step more off the penalty by Far Shot", [0, 1, 2, 3].map(b => c(b, { great: true, far: 1 })), [[0, 0], [0, 0], [1, 0], [2, 1]]);
+  eq("a missile coming round again: Great Shot alone", [2, 3].map(b => c(b, { great: true, far: 0 })), [[1, 1], [2, 2]]);
+  eq("neither", [c(2, {}), c(null, {}), c(-1, { far: 1 })], [[2, 2], [0, 0], [0, 0]]);
+  eq("every ship's weapon is a heavy weapon", [Vh.weaponGroupOf({ group: "" }), Vh.weaponGroupOf({}), Vh.weaponGroupOf({ group: " Heavy Weapons " }), Vh.weaponGroupOf({ group: "Exotic" })], ["Heavy Weapons", "Heavy Weapons", "Heavy Weapons", "Exotic"]);
+  globalThis.CONFIG.SAGA = SAGA; const at = o => { try { return Vh.vehicleAttack({ bab: 4, int: 3, ...o }).total; } catch (e) { return String(e.message).slice(0, 40); } };
+  eq("a ship weapon's attack", [at({}), at({ proficient: false }), at({ pilotWeapon: true, trainedPilot: true }), at({ pilotWeapon: true, trainedPilot: false }), at({ pilotWeapon: false, trainedPilot: true }), at({ proficient: false, pilotWeapon: true, trainedPilot: true })], [7, 2, 9, 7, 7, 4]); }
 console.log(bad ? `${bad} of ${n} failed` : `${n} pass 0 fail`); if ( bad ) process.exitCode = 1;

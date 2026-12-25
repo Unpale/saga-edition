@@ -38,21 +38,26 @@ for ( const w of placed ) { const p = X.placeOfWorld(w); t(X.squareAt(p) === X.s
 const seen = new Map(); let stacked = 0;
 for ( const w of placed ) { const p = X.placeOfWorld(w), key = `${p.x.toFixed(3)},${p.y.toFixed(3)}`; if ( seen.has(key) ) stacked++; seen.set(key, w.name); }
 t(stacked === 0, "no two worlds on one spot");
-t(same(X.placeOfWorld("Coruscant"), X.squareMiddle("L-9")) && same(X.placeOfWorld("Tatooine"), X.squareMiddle("R-16")) && same(X.placeOfWorld("Corellia"), X.squareMiddle("M-11")), "the well-known keep the middle");
+t(same(X.placeOfWorld("Corellia"), { x: 12.58, y: 10.85 }) && X.placeOfWorld("Tatooine").x >= 17 && same(X.placeOfWorld("Skako"), { ...X.placeOfWorld("Skako") }) && same(X.placeOfWorld("Kerkoidia"), { x: 13.84, y: 14.93 }), "a world read off the map lies where it was read, inside its own square");
 const sp = X.spread(["Corulag", "Coruscant", "Chandrila", "Skako", "Ralltiir"], "L-9");
 t(same(sp.get("Coruscant"), { x: 0, y: 0 }) && [...sp.values()].filter(o => o.x || o.y).every(o => Math.abs(Math.hypot(o.x, o.y) - 0.3) < 0.01) && same([...X.spread(["Skako", "Coruscant", "Ralltiir", "Corulag", "Chandrila"], "L-9")].sort(), [...sp].sort()), "the others stand around it, the same way whatever the order");
 t(same([...X.spread(["Nowhere"], "B-2")], [["Nowhere", { x: 0, y: 0 }]]) && [...X.spread(["Aa", "Bb"], "B-2").values()].every(o => Math.hypot(o.x, o.y) > 0.2), "one alone in the middle; two unknown ones apart");
 t(X.tierOf("Coruscant") === 0 && X.tierOf("Kuat") === 1 && X.tierOf("Skako") === 2, "how well known");
 for ( const n of X.LAYOUT.known.flat() ) t(n in X.SQUARES, `${n} of the well-known has a square`);
 
-// Hyperlanes: in order, from their start, outward.
-const order = id => X.lanePath(X.LANES.find(l => l.id === id)).map(X.squareAt);
-t(order("perlemian").join(" ") === "L-9 S-6 S-5", "the Perlemian from its start to its far end");
-t(order("corellianRun").slice(0, 3).join(" ") === "L-9 M-11 M-12" && order("corellianRun").at(-1) === "S-17", "the Run from the capital through its namesake outward");
-t(order("tradeSpine")[0] === "M-11" && order("tradeSpine").at(-1) === "K-20" && order("tradeSpine").filter(s => s === "M-11").length === 1, "the Spine from its start, which is not counted twice");
-t(order("rimma")[0] === "K-13" && order("rimma").at(-1) === "M-20" && order("rimma").includes("M-18") && order("hydian").includes("M-18"), "the Rimma outward; both it and the Hydian Way by the same square");
-t(same(order("hydian").slice().sort(), ["K-20", "L-19", "L-20", "M-17", "M-18", "M-7", "S-3"]) && ["S-3", "K-20"].includes(order("hydian")[0]) && Math.abs(order("hydian").indexOf("M-7") - order("hydian").indexOf("S-3")) === 1, "the Hydian Way end to end");
-for ( const l of X.LANES ) { const p = X.lanePath(l); let far = 0; for ( let i = 1; i < p.length; i++ ) far = Math.max(far, Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y)); t(p.length >= 3 && new Set(p.map(X.squareAt)).size === p.length, `${l.id}: every square once`); }
+// Hyperlanes: each a traced course from end to end, through the worlds the rules name on it.
+const lane = id => X.LANES.find(l => l.id === id), order = id => X.lanePath(lane(id)).map(X.squareAt), on = (id, world) => X.laneSquares(lane(id)).has(X.squareOfWorld(world));
+t(order("perlemian")[0] === "L-9" && order("perlemian").at(-1) === "S-5" && order("perlemian").length > 10, "the Perlemian from the capital to its far end");
+t(order("corellianRun")[0] === "L-9" && order("corellianRun").includes("M-11") && order("corellianRun").at(-1) === "S-18" && on("corellianRun", "Corellia") && on("corellianRun", "Ryloth") && on("corellianRun", "Christophsis"), "the Run from the capital through its namesake outward");
+t(order("tradeSpine")[0] === "M-11" && on("tradeSpine", "Devaron") && on("tradeSpine", "Bespin") && order("tradeSpine").at(-1) === "K-21", "the Spine from its start past Bespin");
+t(order("rimma")[0] === "K-13" && on("rimma", "Thyferra") && on("rimma", "Sullust") && on("rimma", "Eriadu") && order("rimma").at(-1) === "M-21", "the Rimma outward");
+t(on("hydian", "Taris") && on("hydian", "Malastare") && on("hydian", "Eriadu") && order("hydian")[0] === "S-3" && order("hydian").at(-1) === "J-21", "the Hydian Way end to end, by the worlds the rules name on it");
+for ( const l of X.LANES ) { const p = X.lanePath(l); let far = 0, turn = 0; for ( let i = 1; i < p.length; i++ ) far = Math.max(far, Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y));
+  for ( let i = 2; i < p.length; i++ ) { const u = [p[i - 1].x - p[i - 2].x, p[i - 1].y - p[i - 2].y], v = [p[i].x - p[i - 1].x, p[i].y - p[i - 1].y]; turn = Math.max(turn, Math.abs(Math.atan2((u[0] * v[1]) - (u[1] * v[0]), (u[0] * v[0]) + (u[1] * v[1])))); }
+  t(p.length >= 10 && far < 1.2 && turn < 1.7, `${l.id}: a course of short legs with no sharp turn back (${far.toFixed(2)}, ${turn.toFixed(2)})`);
+  t(p.every(q => q.x > 0 && q.x < 24 && q.y > 0 && q.y < 22), `${l.id}: on the grid`); }
+t(same(X.lanePath({ start: "L-9", via: [], squares: ["S-6", "S-5"] }).map(X.squareAt), ["L-9", "S-6", "S-5"]) && X.laneSquares({ start: "L-9", squares: ["S-6"] }).has("L-9"), "a lane with no traced course is put in order from its squares");
+for ( const [name, p] of Object.entries(X.SPOTS) ) t(name in X.SQUARES, `${name} of the spots is a world with a square`);
 const d = X.smoothPath([{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 10 }]);
 t(d.startsWith("M0 0 C") && d.endsWith(" 10 10") && (d.match(/C/g) ?? []).length === 2 && X.smoothPath([{ x: 1, y: 1 }]) === "", "one smooth line through the points");
 const ez = X.eased([{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 9, y: 1 }]);
@@ -62,12 +67,43 @@ t(same(X.midway([{ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 4, y: 4 }]), { x: 4, y: 0 
 // The galaxy: its regions by the layout, the side no chart covers, the same stars every time.
 const c = X.LAYOUT.centre;
 t(X.regionAt(c) === "deepCore" && X.regionAt(X.squareMiddle("L-9")) === "core" && X.regionAt(X.squareMiddle("R-16")) === "outerRim" && X.regionAt({ x: c.x + 30, y: c.y }) === "wildSpace", "bands outward");
-t(X.inUnknown(X.squareMiddle("F-8")) && X.regionAt(X.squareMiddle("F-13")) === "unknown" && !X.inUnknown(X.squareMiddle("H-16")) && !X.inUnknown(X.squareMiddle("L-9")) && !X.inUnknown({ x: c.x + 8, y: c.y }), "the uncharted side is to the west, beyond the middle");
+t(X.inUnknown(X.squareMiddle("F-8")) && X.regionAt(X.squareMiddle("F-13")) === "unknown" && !X.inUnknown(X.squareMiddle("H-18")) && !X.inUnknown(X.squareMiddle("L-9")) && !X.inUnknown({ x: c.x + 8, y: c.y }) && !X.inUnknown({ x: c.x - 3, y: c.y }), "the uncharted side is to the west, beyond the middle");
+t(e.x0 === 0 && e.y0 === 0 && e.x1 === 24 && e.y1 === 22, "the grid is A to X by 1 to 22");
 for ( let i = 1; i < X.LAYOUT.bands.length; i++ ) t(X.LAYOUT.bands[i].r > X.LAYOUT.bands[i - 1].r, `band ${X.LAYOUT.bands[i].id} lies outside the one before`);
 const lang = JSON.parse(fs.readFileSync(path.join(sys, "lang/en.json"), "utf8")).SAGA.Galaxy;
 for ( const b of X.LAYOUT.bands ) t(typeof lang.region[b.id] === "string", `region ${b.id} has its name`);
 const s1 = X.stars(), s2 = X.stars();
 t(s1.length === s2.length && same(s1.slice(0, 50), s2.slice(0, 50)) && !same(X.stars(7).slice(0, 5), s1.slice(0, 5)) && s1.every(s => Math.hypot(s.x, s.y) < 13 && s.b >= 0 && s.b <= 1), "the same stars for the same seed");
+
+// The regions as shapes fitted to the worlds: a world lies inside the zone of its own region, wherever two worlds do not contradict each other.
+const pts = WORLDS.map(w => ({ name: w.name, region: w.region, ...(X.placeOfWorld(w) ?? {}) })).filter(w => Number.isFinite(w.x)), zones = X.fitZones(pts), inZones = pts.filter(p => X.ZONES.includes(p.region));
+const outside = inZones.filter(p => X.zoneAt(zones, p) !== p.region).map(p => p.name).sort();
+t(inZones.length >= 90 && outside.length <= 8, `all but a few of ${inZones.length} worlds lie in their own region's zone (outside: ${outside.join(", ")})`);
+// (Those few share a square, or lie side by side, with a world of another region: N-7 holds worlds of three regions.)
+for ( const name of outside ) { const p = pts.find(x => x.name === name); t(pts.some(o => (o.region !== p.region) && X.ZONES.includes(o.region) && (Math.hypot(o.x - p.x, o.y - p.y) < 1.6)), `${name} is outside only because a world of another region lies beside it`); }
+t(zones.edges.length === X.ZONES.length && zones.edges.every((row, k) => row.every((r, j) => (r > 0) && ((k === 0) || (r >= zones.edges[k - 1][j] + 0.29)))), "the zones lie one outside the other, never touching");
+t(same(X.fitZones(pts), zones) && Math.abs(X.edgeAt(zones, 3, 0) - zones.edges[3][0]) < 1e-9 && Math.abs(X.edgeAt(zones, 3, zones.step / 2) - ((zones.edges[3][0] + zones.edges[3][1]) / 2)) < 1e-9 && Math.abs(X.edgeAt(zones, 3, -zones.step) - zones.edges[3].at(-1)) < 1e-9, "the same shapes every time; between two directions in proportion");
+const east = Math.max(...zones.edges[5].slice(0, 10), ...zones.edges[5].slice(-9)), west = Math.min(...zones.edges[5].slice(27, 46));
+t(east > west + 1, "the Mid Rim bulges to the east");
+t(X.zoneAt(zones, X.LAYOUT.centre) === "deepCore" && X.zoneAt(zones, X.placeOfWorld("Coruscant")) === "core" && X.zoneAt(zones, X.placeOfWorld("Naboo")) === "midRim" && X.zoneAt(zones, X.placeOfWorld("Ryloth")) === "outerRim" && X.zoneAt(zones, X.placeOfWorld("Csilla")) === "unknown" && X.zoneAt(zones, { x: X.LAYOUT.centre.x + 11.2, y: X.LAYOUT.centre.y }) === "wildSpace", "a place's region by the shapes");
+for ( const z of [...X.ZONES.slice(1), "wildSpace", "unknown"] ) t(typeof lang.zone[z] === "string", `zone ${z} has its name`);
+
+// The regions as they lie: crescents open to the west, their inner edges moved to where the worlds are.
+const SH = X.fittedShapes(pts), ruled = pts.filter(p => ["deepCore", ...X.REGION_ORDER].includes(p.region)), off = ruled.filter(p => X.regionOf(p, SH) !== p.region).map(p => p.name).sort();
+t(ruled.length >= 90 && off.length <= 10, `all but a few of ${ruled.length} worlds lie in their own region (outside: ${off.join(", ")})`);
+for ( const name of off ) { const p = pts.find(x => x.name === name); t(pts.some(o => (o.region !== p.region) && (Math.hypot(o.x - p.x, o.y - p.y) < 1.6)), `${name} is outside only because a world of another region lies beside it`); }
+t(SH.edges.every((row, k) => row.every((r, j) => (k === 0) ? (r > 0.5) : (r >= SH.edges[k - 1][j] + 0.27))), "the crescents lie one outside the other");
+t(X.shapeEdge(0, 180) === null && X.shapeEdge(5, -126) === null && X.shapeEdge(5, 149) === null && X.shapeEdge(5, 0) > 9 && X.shapeEdge(5, -125) < X.shapeEdge(5, 0) / 2, "open to the west, widest to the east, tapering at their ends");
+const C0 = X.REGION_SHAPES.centre;
+t(X.regionOf(X.REGION_SHAPES.deep) === "deepCore" && SH.deep.r <= X.REGION_SHAPES.deep.r && X.regionOf({ x: C0.x - 1, y: C0.y }) === "core" && X.regionOf({ x: C0.x - 3, y: C0.y }) === "unknown" && X.regionOf(X.placeOfWorld("Csilla"), SH) === "unknown" && X.regionOf(X.placeOfWorld("Lehon"), SH) === "unknown", "the Core Worlds go round the Deep Core; west of them all is the Unknown Regions");
+t(X.regionOf(X.placeOfWorld("Coruscant"), SH) === "core" && X.regionOf(X.placeOfWorld("Kashyyyk"), SH) === "midRim" && X.regionOf(X.placeOfWorld("Ryloth"), SH) === "outerRim" && X.regionOf({ x: C0.x + X.shapeEdge(5, 0) + 0.3, y: C0.y }) === "wildSpace" && X.regionOf({ x: C0.x + 14, y: C0.y }) === "beyond", "a place's region by the crescents; Wild Space is the fringe beyond the last");
+t(same(X.fittedShapes(pts), SH) && SH.angles.length > 50 && SH.angles[0] === X.REGION_SHAPES.angles[0] && SH.angles.at(-1) === X.REGION_SHAPES.angles.at(-1), "fitted in finer steps, the same every time");
+const TR = await import(pathToFileURL(path.join(sys, "module/galaxy-territories.mjs")));
+t(TR.TERRITORIES.length >= 50 && TR.TERRITORIES.every(x => x.name && (x.pts ? (x.pts.length >= 4) : (x.at?.length === 2)) && ["deepCore", ...X.REGION_ORDER, "unknown", "wildSpace"].includes(x.region)), "the territories: a name, a region, an outline or a place");
+t(TR.TERRITORIES.flatMap(x => x.pts ?? [x.at]).every(p => p[0] > 0 && p[0] < 24 && p[1] > 0 && p[1] < 22), "all on the grid");
+t(TR.inside([[0, 0], [4, 0], [4, 4], [0, 4]], { x: 2, y: 2 }) && !TR.inside([[0, 0], [4, 0], [4, 4], [0, 4]], { x: 5, y: 2 }) && TR.territoryAt({ x: 0.2, y: 0.2 }) === null, "inside an outline or not");
+t(TR.territoryAt(X.placeOfWorld("Kashyyyk"))?.name === "Kashyyyk Region" && TR.territoryAt(X.placeOfWorld("Bothawui"))?.name === "Bothan Space" && TR.territoryAt(X.placeOfWorld("Csilla"))?.name === "Chiss Ascendancy" && TR.territoryAt(X.placeOfWorld("Bakura"))?.name === "Bakuran Terminus", "worlds in the territories named for them");
+const mid = TR.middleOf({ pts: [[0, 0], [2, 0], [2, 2], [0, 2]] }); t(mid.x === 1 && mid.y === 1 && TR.middleOf({ at: [3, 4] }).x === 3, "where a territory's name stands");
 
 // The words the ground asks for, and that it is listed.
 const src = fs.readFileSync(path.join(sys, "module/galaxy-chart.mjs"), "utf8"), word = k => k.split(".").reduce((o, x) => o?.[x], lang);

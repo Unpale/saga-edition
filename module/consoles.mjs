@@ -417,6 +417,8 @@ export function endDownload(scene, id, done) {
     if ( done ) {
       const home = (d.at === id) ? con : clone(consoleOf(scene, d.at)), file = home?.files?.[d.i];
       if ( file ) file.saved = true;
+      // A file that is a spaceport's navigation data: whoever got it may take what that place has (navdata.mjs).
+      if ( file?.nav ) Hooks.callAll("saga.consoleNavData", { vendor: file.nav, console: con.name });
       if ( home && (home !== con) ) await save(scene, home);
       con.talk = d.talk ?? con.talk;
       if ( con.talk ) {

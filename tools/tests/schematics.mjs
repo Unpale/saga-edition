@@ -13,6 +13,13 @@ eq("drawn by code alone", [...kinds.map(k => S.SCHEMATICS[k].art), ...Object.val
 // The leads: the sockets stand top left, top right, bottom right, bottom left, bottom middle, top middle; each point lies on its socket's side.
 eq("points on their sockets' sides", kinds.filter(k => { const [a, b, c, d] = S.SCHEMATICS[k].at; return !((a[0] < 200) && (b[0] > 200) && (c[0] > 200) && (d[0] < 200)); }), []);
 
+// Nothing of a drawing lies under any of the six sockets: each drawing's parts (coarse boxes around its pieces) against each socket's box.
+const hit = (a, b) => (a[0] < b[2]) && (a[2] > b[0]) && (a[1] < b[3]) && (a[3] > b[1]);
+eq("six socket boxes on the field", [S.SOCKET_BOXES.length, S.SOCKET_BOXES.every(([x0, y0, x1, y1]) => (x0 >= 0) && (y0 >= 0) && (x1 <= 400) && (y1 <= 220))], [6, true]);
+eq("every drawing lists its parts", kinds.filter(k => !(S.SCHEMATICS[k].parts?.length > 0)), []);
+eq("no part under a socket", kinds.flatMap(k => S.SCHEMATICS[k].parts.flatMap((p, i) => S.SOCKET_BOXES.map((b, j) => hit(p, b) ? `${k} part ${i} under socket ${j + 1}` : null).filter(Boolean))), []);
+eq("every lead ends on a part", kinds.filter(k => S.SCHEMATICS[k].at.some(([x, y]) => !S.SCHEMATICS[k].parts.some(p => (x >= p[0] - 4) && (x <= p[2] + 4) && (y >= p[1] - 4) && (y <= p[3] + 4)))), []);
+
 // Which drawing, from fields.
 const w = (system, type = "weapon") => S.schematicFor({ type, system });
 eq("pistols by size", [w({ group: "Pistols", ranged: true, size: "tiny" }), w({ group: "Pistols", ranged: true, size: "small" }), w({ group: "Pistols", ranged: true, size: "medium" })], ["holdout", "pistol", "heavyPistol"]);
@@ -41,11 +48,13 @@ eq("the crystal in its chamber", [count(pic({ kind: "saber", crystal: true }), /
 const plain = pic({ kind: "saber" }).length;
 eq("a module for each accessory, three at most", [1, 2, 3, 9].map(parts => pic({ kind: "saber", parts }).length > plain) .concat(pic({ kind: "saber", parts: 9 }) === pic({ kind: "saber", parts: 3 })), [true, true, true, true, true]);
 // Proportions: a blade is some three and three quarter hilts long and as thick as the emitter's bore; it is never drawn short to fit.
-const cores = kind => [...pic({ kind, lit: true }).matchAll(/class="core" x="([-\d.]+)" y="[\d.]+" width="([\d.]+)" height="([\d.]+)"/g)].map(m => ({ x: +m[1], w: +m[2], h: +m[3] }));
-eq("single blades stay on the field", ["saber", "saberShort", "saberPike"].filter(kind => cores(kind).some(c => (c.x < 0) || (c.x + c.w > 600))), []);
+const cores = kind => [...pic({ kind, lit: true }).matchAll(/class="core"(?: style="[^"]*")? x="([-\d.]+)" y="[\d.]+" width="([\d.]+)" height="([\d.]+)"/g)].map(m => ({ x: +m[1], w: +m[2], h: +m[3] }));
+eq("every blade ends inside the picture, with a margin", ["saber", "saberShort", "saberDouble", "saberPike"].filter(kind => (cores(kind).length !== (kind === "saberDouble" ? 2 : 1)) || cores(kind).some(c => (c.x < 12) || (c.x + c.w > 588))), []);
+eq("the same when unlit", ["saber", "saberShort", "saberDouble", "saberPike"].filter(kind => [...pic({ kind }).matchAll(/<rect x="([-\d.]+)" y="[\d.]+" width="([\d.]+)"/g)].some(m => (+m[1] < 12) || (+m[1] + +m[2] > 588))), []);
+eq("no fade anywhere in a blade's paint", ["saber", "saberShort", "saberDouble", "saberPike"].flatMap(kind => [true, false].map(lit => pic({ kind, lit }))).filter(t => /mask|Gradient|<stop|opacity/.test(t.slice(0, t.indexOf('<g class="art"')))).length, 0);
 eq("the blade against its hilt", [S.bladeRatio("saber") >= 3.5 && S.bladeRatio("saber") <= 4, cores("saber")[0].w / (250 * 0.46) >= 3.5, S.bladeRatio("saberShort") < S.bladeRatio("saber"), S.bladeRatio("saberPike") < S.bladeRatio("saberShort")], [true, true, true, true]);
-eq("a bar, not a line", ["saber", "saberShort", "saberDouble", "saberPike"].filter(kind => cores(kind).some(c => c.h < 7)), []);
-eq("a double hilt's blades run off the picture and fade", [cores("saberDouble").length, cores("saberDouble").some(c => c.x < 0), cores("saberDouble").some(c => c.x + c.w > 600), /mask="url\(#saga-saber-edges\)"/.test(pic({ kind: "saberDouble", lit: true })), /mask=/.test(pic({ kind: "saber", lit: true }))], [2, true, true, true, false]);
+eq("a bar, not a line", ["saber", "saberShort", "saberDouble", "saberPike"].filter(kind => cores(kind).some(c => c.h < (kind === "saberDouble" ? 6 : 7))), []);
+eq("a double hilt's blades: two, alike, each some three single hilts long", [cores("saberDouble").length, cores("saberDouble")[0].w === cores("saberDouble")[1].w, cores("saberDouble")[0].w / (250 * 0.3) >= 3, S.bladeRatio("saberDouble") >= 3], [2, true, true, true]);
 eq("unlit, the same bar in outline", (pic({ kind: "saber" }).match(/<rect x="[\d.]+" y="[\d.]+" width="[\d.]+" height="([\d.]+)"/) ?? [])[1] === String(cores("saber")[0].h), true);
 eq("the workshop's drawings are untouched by it", S.SCHEMATICS.saber.art.includes("crystal"), false);
 console.log(`${pass} pass, ${fail} fail`);

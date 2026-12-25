@@ -59,3 +59,29 @@
 .saga-licence .hint { margin: 0; }
 .application.saga.saga-licence .hint.short { margin-top: 6px; color: var(--saga-alert); }
 .application.saga.saga-licence .form-footer { display: flex; margin: 0; padding: 12px 16px 14px; }
+
+/* Credit chips. */
+.saga.sheet .chip-bar { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.saga.sheet.sheet.sheet .chip-bar .chip-sum { display: inline-flex; align-items: center; gap: 5px; width: auto; min-height: 0; height: 20px; padding: 0 7px; font-size: 11px; line-height: 1; color: var(--saga-cyan); border: 1px solid var(--saga-cyan); background: none; }
+.saga.sheet .chip-bar button.chip-sum:hover { background: color-mix(in srgb, var(--saga-cyan) 16%, transparent); }
+.saga.sheet .chip-bar .chip-sum small { color: var(--saga-dim); font-size: 11px; }
+.saga.sheet.item .chip-bar { margin: 8px 0; }
+.saga-chips .tiles.n1 { grid-template-columns: 1fr; }
+.saga-chips .tiles.n2 { grid-template-columns: 1fr 1fr; }
+.saga-chips .tiles.n4 { grid-template-columns: 1fr 1fr; }
+.saga-chips .field { display: grid; gap: 4px; margin: 10px 0 0; }
+.saga-chips .field > span { font-size: 12px; color: var(--saga-dim); }
+.saga-chips .field input { width: 100%; }
+.saga-chips .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.saga-chips .who { display: flex; gap: 8px; margin-top: 8px; }
+.saga-chips .who > * { flex: 1; min-width: 0; }
+.saga-chips .body .hint { margin-top: 10px; }
+.application.saga.saga-chips .hint.warn { color: var(--saga-alert); }
+.saga-chips .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.saga-chips .steps li { margin: 0; padding: 5px 4px; font-size: 11px; text-align: center; color: var(--saga-dim); border-top: 2px solid var(--saga-line); }
+.saga-chips .steps li.past { border-top-color: var(--saga-cyan); }
+.saga-chips .steps li.now { color: var(--saga-cyan); border-top-color: var(--saga-cyan); background: var(--saga-well); }
+.application.saga.saga-chips .form-footer { flex-wrap: wrap; gap: 8px; }
+.saga-chips .form-footer .primary { flex: 1 1 60%; }
+.saga-chips .form-footer .more { display: flex; flex: 1 1 100%; gap: 8px; }
+.saga-chips .form-footer .more button { flex: 1; }

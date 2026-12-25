@@ -13,7 +13,9 @@
  * The arithmetic and the data are in galaxy-grid.mjs. Kept in the chart's setting: map.grid (a frame, for a picture lined
  * up), map.showGrid, map.lanes (true or false once the GM has switched them; by itself on over the drawn galaxy, off over a picture).
  */
-import { SQUARES, LANES, LAYOUT, extent, frameOf, frameFrom, cleanFrame, toPicture, crossingOf, letterOf, parseSquare, placeOfWorld, tierOf, lanePath, smoothPath, eased, midway, stars } from "./galaxy-grid.mjs";
+import { REGION_ORDER, REGION_SHAPES, fittedShapes, shapeEdge } from "./galaxy-grid.mjs";
+import { TERRITORIES, territoryAt, middleOf } from "./galaxy-territories.mjs";
+import { SQUARES, LANES, LAYOUT, extent, frameOf, frameFrom, cleanFrame, toPicture, toGrid, crossingOf, letterOf, parseSquare, placeOfWorld, tierOf, lanePath, smoothPath, eased, midway, stars } from "./galaxy-grid.mjs";
 import { WORLDS } from "./worlds-data.mjs";
 
 const ID = "saga-edition";
@@ -57,20 +59,24 @@ export function spotFor(data, known, world) {
 /*  Drawing                                     */
 /* -------------------------------------------- */
 
+let fitted = null;
+/** The regions' shapes, their inner edges moved once to where the known worlds lie. */
+export const shapesNow = () => (fitted ??= fittedShapes(WORLDS.map(w => ({ region: w.region, ...(placeOfWorld(w) ?? {}) })).filter(w => Number.isFinite(w.x)), REGION_SHAPES));
+
 let haze = null;
 /** The haze of stars as a picture, made once. */
 function hazeURL() {
   if ( haze ) return haze;
   const w = 1600, h = Math.round(w * (EXTENT.y1 - EXTENT.y0) / (EXTENT.x1 - EXTENT.x0)), c = document.createElement("canvas");
   c.width = w; c.height = h;
-  const g = c.getContext("2d"), at = p => { const q = toPicture(DRAWN, { x: LAYOUT.centre.x + p.x, y: LAYOUT.centre.y + p.y }); return [q.x * w, q.y * h]; }, unit = DRAWN.sx * w;
-  const [cx, cy] = at({ x: 0, y: 0 }), glow = g.createRadialGradient(cx, cy, 0, cx, cy, unit * 10.5);
-  glow.addColorStop(0, "rgba(150, 215, 232, 0.34)"); glow.addColorStop(0.12, "rgba(106, 190, 215, 0.16)"); glow.addColorStop(0.5, "rgba(70, 130, 160, 0.06)"); glow.addColorStop(1, "rgba(40, 80, 110, 0)");
+  const g = c.getContext("2d"), at = p => { const q = toPicture(DRAWN, { x: REGION_SHAPES.centre.x + p.x, y: REGION_SHAPES.centre.y + p.y }); return [q.x * w, q.y * h]; }, unit = DRAWN.sx * w;
+  const [cx, cy] = at({ x: 0, y: 0 }), glow = g.createRadialGradient(cx, cy, 0, cx, cy, unit * 11);
+  glow.addColorStop(0, "rgba(255, 246, 224, 0.95)"); glow.addColorStop(0.05, "rgba(255, 238, 205, 0.6)"); glow.addColorStop(0.16, "rgba(196, 214, 250, 0.22)"); glow.addColorStop(0.55, "rgba(120, 150, 215, 0.08)"); glow.addColorStop(1, "rgba(60, 80, 140, 0)");
   g.fillStyle = glow; g.fillRect(0, 0, w, h);
   const all = stars();
-  // The arms' glow first: every star once more, wide and very faint; then the stars themselves.
-  for ( const s of all ) { const [x, y] = at(s); g.fillStyle = `rgba(106, 200, 226, ${(0.006 + (s.b * 0.017)).toFixed(3)})`; g.beginPath(); g.arc(x, y, unit * 0.42, 0, 6.3); g.fill(); }
-  for ( const s of all ) { const [x, y] = at(s), size = (s.b > 0.7) ? 2.2 : 1.4; g.fillStyle = `rgba(${Math.round(180 + (s.b * 70))}, ${Math.round(222 + (s.b * 28))}, 244, ${Math.min(0.95, 0.22 + (s.b * 0.75)).toFixed(2)})`; g.fillRect(x, y, size, size); }
+  // The arms' glow first: every star once more, wide and very faint; then the stars themselves, warmer toward the middle.
+  for ( const s of all ) { const [x, y] = at(s); g.fillStyle = `rgba(150, 180, 245, ${(0.006 + (s.b * 0.016)).toFixed(3)})`; g.beginPath(); g.arc(x, y, unit * 0.42, 0, 6.3); g.fill(); }
+  for ( const s of all ) { const [x, y] = at(s), size = (s.b > 0.7) ? 2.2 : 1.4, warm = Math.max(0, 1 - (Math.hypot(s.x, s.y) / 4)); g.fillStyle = `rgba(${Math.round(205 + (warm * 50))}, ${Math.round(220 + (warm * 22))}, ${Math.round(255 - (warm * 40))}, ${Math.min(0.95, 0.2 + (s.b * 0.75)).toFixed(2)})`; g.fillRect(x, y, size, size); }
   return (haze = c.toDataURL("image/png"));
 }
 
@@ -93,22 +99,42 @@ export function groundHTML(data, ui = {}) {
   // The regions, as bands about the middle; none of them on the side no chart covers.
   let bands = "", names = "";
   if ( drawn ) {
-    const c = LAYOUT.centre, u = LAYOUT.unknown, h = (u.half * Math.PI) / 180, on = (r, a) => ({ x: c.x + (Math.cos(a) * r), y: c.y + (Math.sin(a) * r) }), rx = r => n1(r * f.sx * W), ry = r => n1(r * f.sy * H), far = LAYOUT.bands.at(-1).r;
-    for ( const b of LAYOUT.bands ) bands += (b.r <= u.from)
-      ? `<ellipse class="band" cx="${n1(at(c).x)}" cy="${n1(at(c).y)}" rx="${rx(b.r)}" ry="${ry(b.r)}" />`
-      : `<path class="band${(b.id === "wildSpace") ? " last" : ""}" d="M${P(on(b.r, Math.PI + h))} A${rx(b.r)} ${ry(b.r)} 0 1 1 ${P(on(b.r, Math.PI - h))}" />`;
-    bands += `<path class="band edge" d="M${P(on(far, Math.PI + h))} L${P(on(u.from, Math.PI + h))} A${rx(u.from)} ${ry(u.from)} 0 0 0 ${P(on(u.from, Math.PI - h))} L${P(on(far, Math.PI - h))}" />`;
-    const first = ["core", "midRim", "outerRim"];
-    LAYOUT.bands.forEach((b, i) => { const inner = LAYOUT.bands[i - 1]?.r ?? 0, p = toPicture(f, on((b.r + inner) / 2, (112 * Math.PI) / 180)); names += `<span class="rl t${first.includes(b.id) ? 0 : 1}" style="left:${pct(p.x)};top:${pct(p.y)}">${esc(G(`region.${b.id}`))}</span>`; });
-    const w = toPicture(f, { x: c.x - 6.4, y: c.y });
-    names += `<span class="rl t0" style="left:${pct(w.x)};top:${pct(w.y)}">${esc(G("region.unknown"))}</span>`;
+    // The regions as they lie: crescents about the Deep Core, open to the west (galaxy-grid.mjs REGION_SHAPES, their inner edges moved to where the worlds are).
+    const sh = shapesNow(), c = sh.centre, rad = d => (d * Math.PI) / 180, on = (r, d) => ({ x: c.x + (Math.cos(rad(d)) * r), y: c.y + (Math.sin(rad(d)) * r) }), rx = r => n1(r * f.sx * W), ry = r => n1(r * f.sy * H);
+    const line = pts => pts.map(p => P(p)).join(" L"), arc = (k, back = false) => { const pts = sh.angles.map((d, j) => on(sh.edges[k][j], d)); return back ? pts.reverse() : pts; };
+    const far = sh.angles.map((d, j) => on(sh.edges.at(-1)[j] + sh.fringe, d));
+    bands += `<path class="zone wildSpace" d="M${line(far)}" />`;
+    for ( let k = REGION_ORDER.length - 1; k >= 1; k-- ) bands += `<path class="zone ${REGION_ORDER[k]}" d="M${line(arc(k))} L${line(arc(k - 1, true))} Z" />`;
+    // (The Core Worlds go round the back of the Deep Core as well.)
+    const round = []; for ( let d = sh.angles.at(-1) + 8; d < sh.angles[0] + 360; d += 8 ) round.push(on(sh.back, d));
+    bands += `<path class="zone core" d="M${line([...arc(0), ...round])} Z" /><ellipse class="zone deepCore" cx="${n1(at(sh.deep).x)}" cy="${n1(at(sh.deep).y)}" rx="${rx(sh.deep.r)}" ry="${ry(sh.deep.r)}" />`;
+    // A name along a curve: each letter its own, standing on the curve; set out from the name's middle, so the name keeps its size at every view.
+    const along = (text, radius, d, cls) => {
+      const letters = [...text.toUpperCase()], anchor = toPicture(f, on(radius, d)), turn = ((0.36 / radius) * 180) / Math.PI, up = Math.sin(rad(d)) < -0.2;
+      return `<span class="zn ${cls}" style="left:${pct(anchor.x)};top:${pct(anchor.y)}">` + letters.map((ch, i) => { const t = d + ((up ? 1 : -1) * (i - ((letters.length - 1) / 2)) * turn), p = toPicture(f, on(radius, t));
+        return (ch === " ") ? "" : `<i style="left:calc(var(--fit, 0px) * ${Math.round((p.x - anchor.x) * 100000) / 100000});top:calc(var(--fith, 0px) * ${Math.round((p.y - anchor.y) * 100000) / 100000});transform:translate(-50%,-50%) rotate(${Math.round(t + (up ? 90 : -90))}deg)">${esc(ch)}</i>`; }).join("") + "</span>";
+    };
+    // Where each name stands on its band, and from which view on.
+    const stand = { core: [128, 1], colonies: [62, 1], innerRim: [84, 1], expansion: [38, 1], midRim: [70, 0], outerRim: [14, 0] };
+    REGION_ORDER.forEach((z, k) => { const [d, tier] = stand[z], outer = shapeEdge(k, d, sh), inner = k ? shapeEdge(k - 1, d, sh) : sh.deep.r;
+      names += along(G(`zone.${z}`), (z === "outerRim") ? outer - 0.6 : (outer + inner) / 2, d, `${z} t${tier}`); });
+    names += `<span class="rl t1" style="left:${pct(toPicture(f, sh.deep).x)};top:${pct(toPicture(f, sh.deep).y)}">${esc(G("region.deepCore"))}</span>`;
+    names += along(G("zone.wildSpace"), shapeEdge(REGION_ORDER.length - 1, 52, sh) + 0.25, 52, "wildSpace t0") + along(G("zone.unknown"), 6.2, 180, "unknown t0");
+  }
+  // The territories, for whoever switched them on: fine outlines, their names inside them.
+  let lands = "";
+  if ( f && ui.territories ) for ( const t of TERRITORIES ) {
+    if ( t.pts ) lands += `<path class="land" d="M${t.pts.map(([x, y]) => P({ x, y })).join(" L")} Z" />`;
+    const m = toPicture(f, middleOf(t)); if ( (m.x > 0) && (m.x < 1) && (m.y > 0) && (m.y < 1) ) names += `<span class="tn t${t.big ? 0 : 1}" style="left:${pct(m.x)};top:${pct(m.y)}">${esc(t.name)}</span>`;
   }
   // The hyperlanes: a line each, and a wider one under it to point at for its name.
   let lanes = "";
   if ( lanesOn(data, ground) ) for ( const lane of LANES ) {
-    const path = eased(lanePath(lane)), d = smoothPath(path, at), m = midway(path), q = m ? toPicture(f, m) : null;
+    const path = lane.path?.length ? lanePath(lane) : eased(lanePath(lane)), d = smoothPath(path, at), m = midway(path), q = m ? toPicture(f, m) : null;
     lanes += `<path class="lane" d="${d}" /><path class="lane-hit" d="${d}" data-tooltip="${esc(lane.name)}"><title>${esc(lane.name)}</title></path>`;
-    if ( q ) names += `<span class="ll t1" style="left:${pct(q.x)};top:${pct(q.y)}">${esc(lane.name)}</span>`;
+    if ( q ) { const i = Math.max(1, path.findIndex(p => (p.x === m.x) && (p.y === m.y)) + 1 || Math.round(path.length / 2)), p0 = at(path[Math.max(0, i - 2)]), p1 = at(path[Math.min(path.length - 1, i)]);
+      let turn = (Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180) / Math.PI; if ( turn > 90 ) turn -= 180; if ( turn < -90 ) turn += 180;
+      names += `<span class="ll t${drawn ? 0 : 1}" style="left:${pct(q.x)};top:${pct(q.y)};--turn:${Math.round(turn)}deg">${esc(lane.name)}</span>`; }
   }
   // The known worlds the GM has not marked yet: only on the drawn galaxy, where nothing else shows them.
   let worlds = "";
@@ -120,8 +146,18 @@ export function groundHTML(data, ui = {}) {
     }
   }
   return `${drawn ? `<img class="haze" src="${hazeURL()}" alt="" draggable="false">` : ""}
-    <svg class="ground" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${bands}${grid ? `<path class="sq" d="${grid}" />` : ""}${lanes}</svg>
+    <svg class="ground" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${bands}${grid ? `<path class="sq" d="${grid}" />` : ""}${lands}${lanes}</svg>
     <div class="ground-words" aria-hidden="true">${edge}${names}${worlds}</div>${lining}`;
+}
+
+/** The viewer's own key beside the zoom keys: the territories, on a ground that has the grid. */
+export function groundView(data, ui = {}) {
+  return groundOf(data).frame ? `<button type="button" class="wide${ui.territories ? " on" : ""}" data-act="groundLands" aria-pressed="${!!ui.territories}">${esc(G("grid.territories"))}</button>` : "";
+}
+/** The territory a marked world lies in, by its place on this chart ("": none, or no grid). */
+export function territoryOf(data, world) {
+  const frame = groundOf(data).frame;
+  return (frame && world) ? (territoryAt(toGrid(frame, world))?.name ?? "") : "";
 }
 
 /** The GM's keys for the ground, in cartography: a second row under the chart's own. */
@@ -146,6 +182,7 @@ export function withKnownWorlds(data, facts, newId) {
 
 /** One of the ground's keys was pressed. `win`: the chart's window. True: it was one of them. */
 export async function groundAct(win, act) {
+  if ( act === "groundLands" ) { win.ui.territories = !win.ui.territories; win.render(); return true; }
   if ( !String(act ?? "").startsWith("ground") || !game.user.isGM ) return false;
   const { stateNow, save, cleanWorld } = await import("./galaxy.mjs"), data = stateNow(), map = data.map;
   switch ( act ) {

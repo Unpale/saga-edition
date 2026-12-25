@@ -22,10 +22,10 @@ o = N.offerOf({ w: "x" }, "port", { region: "deepCore" });
 t(o.own && o.age === "month" && N.offerOf({ w: "x", price: 0 }, "guild", { region: "core" }).price === 0, "against the rules it is the GM's own doing; a price of nothing is a price");
 // Hyperlanes.
 t(same(N.lanesOfSquare("M-18").sort(), ["hydian", "rimma"]) && N.lanesOfSquare("L-9").includes("perlemian") && N.lanesOfSquare("L-9").includes("corellianRun") && !N.lanesOfSquare("A-1").length && !N.lanesOfSquare(null).length, "the lanes a square lies on, starts included");
-const cor = { id: "c", known: "coruscant" }, ryl = { id: "r", known: "ryloth" }, tat = { id: "t", known: "tatooine" }, mine = { id: "m", lanes: ["corellianRun"] }, lone = { id: "l" };
+const cor = { id: "c", known: "coruscant" }, ryl = { id: "r", known: "ryloth" }, tat = { id: "t", known: "kessel" }, mine = { id: "m", lanes: ["corellianRun"] }, lone = { id: "l" };
 t(N.sameLane(cor, ryl) && !N.sameLane(cor, tat) && N.sameLane(mine, ryl) && !N.sameLane(lone, cor) && same(N.lanesOf({ known: "coruscant", lanes: ["rimma"] }), ["rimma"]), "two worlds on one lane: by their squares, or as the GM said");
 // Putting destinations in and taking them out.
-const chart = { worlds: [{ id: "c", region: "core", known: "coruscant" }, { id: "r", region: "outerRim", known: "ryloth" }, { id: "t", region: "outerRim", known: "tatooine" }, { id: "m", region: "midRim", lanes: ["corellianRun"] }], visits: [{ world: "t", time: 0 }] };
+const chart = { worlds: [{ id: "c", region: "core", known: "coruscant" }, { id: "r", region: "outerRim", known: "ryloth" }, { id: "t", region: "outerRim", known: "kessel" }, { id: "m", region: "midRim", lanes: ["corellianRun"] }], visits: [{ world: "t", time: 0 }] };
 t(same(N.bulkOf(chart, "lane", "corellianRun", "c"), ["r", "m"]) && same(N.bulkOf(chart, "region", "outerRim"), ["r", "t"]) && same(N.bulkOf(chart, "visited"), ["t"]) && same(N.bulkOf(chart, "all", "", "t"), ["c", "r", "m"]) && !N.bulkOf(chart, "nonsense").length, "in bulk: a lane, a region, the visited, all; never the vendor's own world");
 let list = N.withDestinations([{ w: "r", age: "day" }], ["r", "t", "t"]);
 t(same(list, [{ w: "r", age: "day" }, { w: "t" }]) && same(N.withoutDestination(list, "r"), [{ w: "t" }]) && same(N.withDestinations(undefined, ["a"]), [{ w: "a" }]), "once each, what the GM set is kept; one out");
@@ -50,13 +50,24 @@ t(same(L.paperNeed("captain"), { fee: 200, skill: "pilot", dc: 15, days: 1 }) &&
 t(same(L.missingFor("captain", {}), []) && same(L.missingFor("operating", {}), ["captain"]) && same(L.missingFor("arms", { captain: true }), ["operating"]) && same(L.missingFor("arms", { captain: true, operating: true }), []), "what must be held first");
 const T = { licensed: { fee: 0.05, dc: 10, days: 1 }, restricted: { fee: 0.1, dc: 15, days: 2 }, military: { fee: 0.2, dc: 20, days: 5 }, illegal: { fee: 0.5, dc: 25, days: 10 } };
 const guns = [{ id: "a", name: "Laser", cost: 1000, availability: "Licensed" }, { id: "b", name: "Turbolaser", cost: 5000, availability: "Military", quantity: 2 }, { id: "c", name: "Tractor", cost: 300, availability: "" }];
-t(same(L.armsNeed(guns, T), { fee: 2050, dc: 20, days: 5, covers: ["a", "b"], names: ["Laser", "Turbolaser"] }) && L.armsNeed([guns[2]], T) === null && L.paperNeed("arms", { arms: L.armsNeed(guns, T) }).dc === 20 && L.paperNeed("arms") === null, "the arms permit: by each weapon's availability");
-t(same(L.uncovered({ covers: ["a"] }, L.armsNeed(guns, T)), ["b"]) && same(L.uncovered(null, null), []), "weapons fitted since");
+const needs = L.weaponNeeds(guns, T);
+t(same(needs, [{ id: "a", name: "Laser", fee: 50, dc: 10, days: 1 }, { id: "b", name: "Turbolaser", fee: 2000, dc: 20, days: 5 }]) && !L.weaponNeeds([guns[2]], T).length, "the arms permit: each weapon by its own availability, the unrated none");
+t(same(L.paperNeed("arms", { weapon: needs[1] }), { fee: 2000, skill: "knowledgeBureaucracy", dc: 20, days: 5 }) && L.paperNeed("arms") === null, "one application a weapon");
+let permit = L.withWeapon(null, "a", L.applied(12, needs[0], 100)); permit = L.withWeapon(permit, "b", L.applied(12, needs[1], 100));
+t(same(L.armsStates(permit, needs, 100).map(x => x.state), ["coming", "refused"]) && same(L.armsStates(permit, needs, 100 + DAY).map(x => x.state), ["held", "refused"]) && same(L.armsStates(permit, needs, 100 + 5 * DAY).map(x => x.state), ["held", "none"]), "each weapon's own result and wait");
+t(same(L.armsStates(null, needs, 0).map(x => x.state), ["none", "none"]) && same(L.armsStates({ w: { a: { forged: 9 } } }, needs, 0).map(x => x.state), ["forged", "none"]) && same(Object.keys(L.withWeapon({ w: { a: 1 } }, "b", 2).w), ["a", "b"]), "a weapon fitted since is not on it");
 t(L.ratingOfWords("Restricted, Rare") === "restricted" && L.ratingOfWords("Common") === "" && L.ratingOfWords(undefined) === "", "a rating read off the availability");
 t(same(L.inspection([{ name: "Hyperdrive", out: true }, { name: "Cloak", availability: "Illegal" }, { name: "Laser", availability: "Licensed" }]), [{ why: "out", names: ["Hyperdrive"] }, { why: "illegal", names: ["Cloak"] }]) && !L.inspection([{ name: "Laser" }]).length, "inspection, as far as the sheet shows");
 const ok = L.applied(17, { dc: 15, days: 1 }, 100), no = L.applied(14, { dc: 15, days: 1 }, 100);
 t(L.paperState(ok, 100) === "coming" && L.paperState(ok, 100 + DAY) === "held" && L.paperState(no, 100) === "refused" && L.paperState(no, 100 + DAY) === "none" && L.paperState(null, 0) === "none" && L.paperState({}, 0) === "none", "applied for: on its way, then held; refused, then free to try again");
 t(L.paperState({ forged: 0 }, 0) === "forged" && L.paperState({ forged: 23, due: no.due }, 100) === "forged" && L.paperState({ held: true }, 0) === "held" && L.shown({ forged: 12 }, 0) && L.shown(ok, 100 + DAY) && !L.shown(ok, 100) && !L.shown(null, 0), "forged or held it can be shown");
+
+// A route of the party's own charting sells for what the GM says, not for a share of a cost.
+globalThis.game = { settings: { get: () => 50 } };
+const Sell = await import(pathToFileURL(path.join(sys, "module/selling.mjs"))), charted = worth => ({ type: "equipment", system: { cost: 0, quantity: 1 }, flags: { "saga-edition": { nav: { source: "mapped", worth } } } });
+t(!Sell.sellable(charted(0)) && !Sell.sellable(charted(undefined)) && Sell.sellable(charted(800)) && Sell.saleOf(charted(800)) === 800 && Sell.saleOf(charted(0)) === 0, "a charted route: not for sale until the GM gives it a worth, then for exactly that");
+const bought = { type: "equipment", system: { cost: 150, quantity: 1 }, flags: { "saga-edition": { nav: { source: "port" } } } };
+t(Sell.sellable(bought) && Sell.saleOf(bought) === 75 && Sell.chartedWorth(bought) === 0, "a bought card sells as any gear does");
 
 // The words.
 const lang = JSON.parse(read("lang/en.json")).SAGA, word = (root, k) => k.split(".").reduce((x, y) => x?.[y], root);

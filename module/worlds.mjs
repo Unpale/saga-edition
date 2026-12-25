@@ -35,8 +35,8 @@ export const ARCHETYPES = {
 };
 
 /** The archetype a world's climate words ask for. The first that fits, from the most telling word to the least. */
-const BY_WORD = [[/urban/, "city"], [/industrial/, "industrial"], [/volcan|superheat|molten/, "lava"], [/toxic|poison/, "toxic"], [/asteroid|barren|uninhabit|desolate/, "barren"],
-  [/swamp|moist/, "swamp"], [/ocean/, "ocean"], [/arctic|frozen|frigid/, "ice"], [/tundra|cool/, "tundra"], [/jungle|tropical/, "jungle"], [/arid|rocky|windy|sinkhole/, "desert"], [/warm/, "savanna"], [/temperate/, "temperate"]];
+const BY_WORD = [[/urban/, "city"], [/industrial/, "industrial"], [/volcan|superheat|molten/, "lava"], [/toxic|poison|polluted/, "toxic"], [/asteroid|barren|uninhabit|desolate|airless/, "barren"],
+  [/swamp|moist|murky/, "swamp"], [/ocean/, "ocean"], [/arctic|frozen|frigid/, "ice"], [/tundra|cool/, "tundra"], [/jungle|tropical/, "jungle"], [/arid|rocky|windy|sinkhole/, "desert"], [/warm/, "savanna"], [/temperate/, "temperate"]];
 export function archetypeFor(words = []) {
   const text = words.join(" ");
   return BY_WORD.find(([re]) => re.test(text))?.[1] ?? "temperate";
@@ -65,13 +65,15 @@ const hexOf = rgb => `#${rgb.map(v => Math.round(Math.min(1, Math.max(0, v)) * 2
 const AIR = { rocky: "#8090a0", desert: "#f29e66", ice: "#99ccff", ocean: "#5999ff", jungle: "#73ccbf", gas: "#e6bf8c", city: "#99b3e6", lava: "#ff6b29" };
 
 /** What picking a known world sets in a look that has a world: the settings of `worldFields`, all still adjustable afterwards. */
-export function presetOf(world) {
+export function presetOf(world, look = "") {
   const recipe = recipeOf(world);
   if ( !recipe ) return {};
+  // On the Lone World look the suns are put where they show on the map, a little before it, so the world is mostly lit.
+  const inView = (look === "planet") ? { sun1x: 9, sun1y: 12, sun1z: 14, sun2x: 17, sun2y: 24, sun2z: 14 } : {};
   const tints = world.look?.sunTints ?? [], air = recipe.air ?? !["rocky"].includes(recipe.kind);
   return { world: world.slug, planetSeed: world.seed, picture: "", kind: recipe.kind, air, airTint: recipe.airTint ? hexOf(recipe.airTint) : AIR[recipe.kind],
     clouds: recipe.clouds ?? ["ocean", "jungle", "city", "lava"].includes(recipe.kind), moons: Math.min(4, world.moons ?? 0), rings: !!recipe.rings,
-    suns: String(Math.min(2, world.suns ?? 1)), sun1Tint: tints[0] ?? "#fff4e0", sun2Tint: tints[1] ?? "#ffb070" };
+    suns: String(Math.min(2, world.suns ?? 1)), sun1Tint: tints[0] ?? "#fff4e0", sun2Tint: tints[1] ?? "#ffb070", ...inView };
 }
 
 /** What a known world fills in on the star chart. */

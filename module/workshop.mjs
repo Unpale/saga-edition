@@ -20,7 +20,7 @@ import { describeModifier } from "./modifiers.mjs";
 import { logHistory } from "./history.mjs";
 import { roomFor } from "./heirloom.mjs";
 import { SAGA } from "./config.mjs";
-import { SCHEMATICS, schematicFor } from "./schematics.mjs";
+import { SCHEMATICS, schematicFor, SOCKET_SPOTS } from "./schematics.mjs";
 
 const ID = "saga-edition";
 const HOSTS = ["weapon", "armor", "equipment"];
@@ -114,8 +114,6 @@ export function namesOf(item) {
 /*  Schematics                                  */
 /* -------------------------------------------- */
 
-/** Where the sockets sit around the drawing, in order (per cent of the stage). */
-const SOCKET_SPOTS = [[4, 6], [70, 6], [70, 70], [4, 70], [37, 78], [37, 0]];
 
 /* -------------------------------------------- */
 /*  The window                                  */

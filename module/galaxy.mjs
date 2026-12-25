@@ -45,7 +45,9 @@ export const GALAXY = {
   severities: ["Minor", "Moderate", "Major"], twice: 20, twiceDeep: 3,
   // What a bad course does to the ship it disables: a table of the Tables compendium (its source file, until the compendium is rebuilt with it).
   // A row's fields say what it does: does "modifier" (target, amount), "damage" (amount: a percentage of its hit points), "hyperdrive", "twice".
-  mishap: { table: "Hyperspace Mishaps" }
+  mishap: { table: "Hyperspace Mishaps" },
+  // Charting a route as it is flown: the check before the jump, the hours it adds to the flight, and the scanning before and after (minutes).
+  mapping: { dc: 20, hours: "1d4", scan: 30 }
 };
 
 /* -------------------------------------------- */
@@ -116,11 +118,13 @@ export const throughTangle = (from, to, g = GALAXY) => (from?.region === g.tangl
  * The check a plot asks for: its DC, what is added to the check, how long the plotting takes (seconds), and the days cut.
  * @param {object} a  The astrogation numbers of the vehicle rules: navicomputer, noNavicomputer, noHolonet, rushed
  */
-export function plotting({ age = "day", navicomputer = true, holonet = true, rushed = false, cut = 0, slow = false, tangle = false } = {}, a = {}, g = GALAXY) {
+export function plotting({ age = "day", navicomputer = true, nav = null, holonet = true, rushed = false, cut = 0, slow = false, tangle = false, map = false } = {}, a = {}, g = GALAXY) {
   const data = g.ages.find(x => x.id === age) ?? g.ages[0], cuts = slow ? 0 : Math.max(0, Math.floor(Number(cut) || 0));
+  // The navicomputer: used; or none, the penalty spared by current data kept in a droid or sent by another ship ("stored"); or none at all.
+  const how = nav ?? (navicomputer ? "navicomputer" : "none"), navAdds = (how === "navicomputer") ? (a.navicomputer ?? 0) : (how === "stored") ? (a.stored ?? 0) : (a.noNavicomputer ?? 0);
   return { cuts, dc: data.dc + (cuts * g.cut.dc) + (tangle ? g.tangle.dc : 0),
-    mod: (navicomputer ? (a.navicomputer ?? 0) : (a.noNavicomputer ?? 0)) + (holonet ? 0 : (a.noHolonet ?? 0)) + (rushed ? (a.rushed ?? 0) : 0) + (slow ? g.slow.bonus : 0),
-    seconds: rushed ? 6 : ((data.hours ? data.hours * 3600 : 60) + (tangle ? g.tangle.hours * 3600 : 0)) };
+    mod: navAdds + (holonet ? 0 : (a.noHolonet ?? 0)) + (rushed ? (a.rushed ?? 0) : 0) + (slow ? g.slow.bonus : 0),
+    seconds: (rushed ? 6 : ((data.hours ? data.hours * 3600 : 60) + (tangle ? g.tangle.hours * 3600 : 0))) + (map ? g.mapping.scan * 60 : 0) };
 }
 
 /**
@@ -205,6 +209,11 @@ export function panWithin({ k = 1, x = 0, y = 0 } = {}, plate, room) {
   return { k, x: Math.min(mx, Math.max(-mx, x)), y: Math.min(my, Math.max(-my, y)) };
 }
 
+/** What the navicomputer fitted to a ship gives on the check to astrogate: the best of its working systems' bonuses to that use (0: none fitted). */
+export function navFitted(systems = []) {
+  return Math.max(0, ...systems.filter(s => !s.out).flatMap(s => (s.modifiers ?? []).filter(m => (m.target === "skill.useComputer") && (m.skillUse === "use-computer-astrogate")).map(m => Number(m.value) || 0)));
+}
+
 /** The gravity a scene has: its own where one was chosen there, else that of the world it is on. */
 export function sceneGravity(flags, world) {
   return (world && !flags?.gravityOwn) ? world.gravity : (flags?.gravity || "normal");
@@ -261,76 +270,151 @@ export async function plotJump() {
   const view = vehicleView(ship), who = astrogators(ship);
   if ( !view.hyperdrive ) return ui.notifications.warn(V("refuse.noHyperdrive"));
   if ( !who.length && !game.user.isGM ) return ui.notifications.warn(G("warn.notAboard", { name: ship.name }));
-  return astrogate(ship, null, view, { who, crewOf: actor => crewNumbers(ship, actor) });
+  return astrogate(ship, crewNumbers(ship, who[0] ?? null), view);
+}
+
+/** The key on a card that hands a plot to the owner of the character picked for it. */
+function plotAsked(message, html) {
+  const g = message.flags?.[ID]?.galaxy;
+  if ( g?.kind !== "plotAsk" ) return;
+  html.querySelector("[data-saga-plot-ask]")?.addEventListener("click", async () => {
+    const ship = await fromUuid(g.ship), actor = await fromUuid(g.preset?.who ?? "");
+    if ( !ship || !actor?.isOwner ) return ui.notifications.warn(G("plot.notYours", { name: actor?.name ?? "" }));
+    const { crewNumbers, vehicleView } = await import("./vehicle.mjs");
+    return astrogate(ship, crewNumbers(ship, actor), vehicleView(ship), { skill: g.skill ?? "useComputer", preset: g.preset });
+  });
 }
 
 /**
  * Plot a jump through hyperspace: the choices, the Use Computer check, and what comes of it. The one way a jump is plotted,
  * from the chart and from the ship's own sheet (vehicle.mjs).
- * @param {object} crew           Whoever makes the check, as crewNumbers gives them (the sheet's station)
+ * @param {object} crew           Whoever pressed, as crewNumbers gives them: they plot unless somebody else is picked
  * @param {object} view           The ship as vehicleView gives it
  * @param {string} [o.skill]      The skill it is made with
- * @param {Actor[]} [o.who]       From the chart: those who could make it, to choose among
- * @param {Function} [o.crewOf]   From the chart: the crew numbers of one of them
+ * @param {object} [o.preset]     Everything already chosen by somebody else, for the owner of the character who was picked to plot
  */
-export async function astrogate(ship, crew, view, { skill = "useComputer", who = [], crewOf = null } = {}) {
-  const { crewCheck, mishapDamage } = await import("./vehicle.mjs");
+export async function astrogate(ship, crew, view, { skill = "useComputer", preset = null } = {}) {
+  const { crewCheck, crewNumbers, mishapDamage } = await import("./vehicle.mjs"), { craftRoll, craftWhen } = await import("./fleet.mjs");
   const data = stateNow(), a = SAGA.vehicleRules.astrogation, now = game.time.worldTime;
-  // The course set on the chart, where this is the party's ship: it says where from, where to and how old its own data is.
+  // Who could plot the course: everyone aboard with the skill to try, droids like anybody. Aboard: at one of the ship's stations, or the
+  // follower of somebody who is; anybody else is added in the window. Whoever pressed comes first.
+  const seated = [...new Set((ship.system.stations ?? []).map(st => ({ role: st.role, actor: st.actor ? fromUuidSync(st.actor) : null })).filter(s => s.actor && (s.actor.type !== "vehicle") && s.actor.system?.skills)
+    .sort((x, y) => Number(y.role === "systemOperator") - Number(x.role === "systemOperator")).map(s => s.actor))];
+  const led = game.actors.filter(x => x.system?.follower?.leader && !x.system.follower.released && x.system.skills && seated.some(s => s.uuid === x.system.follower.leader));
+  const first = preset?.who ? fromUuidSync(preset.who) : crew?.actor, who = [...new Set([...(first?.system?.skills ? [first] : []), ...seated.filter(x => x.isOwner), ...seated, ...led])];
+  // A jump is plotted to somewhere. The course set on the chart says where from and where to, for the party's ship; without one the destination is
+  // asked for (and where the ship is, if the chart does not know). A chart with no worlds yet: only the GM goes on, by hand.
   const course = ((data.ship === ship.uuid) && (data.course?.state === "plotted")) ? data.course : null;
-  const from = course ? worldOf(data, course.from) : null, to = course ? worldOf(data, course.to) : null;
+  let from = worldOf(data, preset?.from ?? course?.from), to = worldOf(data, preset?.to ?? course?.to);
+  if ( !course && !preset ) {
+    if ( !data.worlds.length ) { ui.notifications.warn(G("plot.noWorlds")); if ( !game.user.isGM ) return; }
+    else {
+      const { pickFrom } = await import("./picker.mjs"), list = skip => data.worlds.filter(w => w.id !== skip).map(w => ({ id: w.id, name: w.name, img: w.img || "icons/svg/sun.svg", words: w.region ? G(`region.${w.region}`) : "" }));
+      from = worldOf(data, data.at) ?? worldOf(data, (await pickFrom(list(""), { title: G("plot.whereNow", { name: ship.name }) }))?.id);
+      if ( !from ) return;
+      to = worldOf(data, (await pickFrom(list(from.id), { title: G("plot.whereTo", { name: from.name }) }))?.id);
+      if ( !to ) return;
+    }
+  }
+  const paired = !!(from && to);
   // The data it is plotted from: the freshest of the ship's own and the datacards aboard (navdata.mjs); with none, the hardest step.
-  const { dataFor, dataText } = await import("./navdata.mjs"), found = (from && to) ? dataFor(ship, from.id, to.id, (data.ship === ship.uuid) ? data.journeys : []) : null, has = course ? (found?.band ?? "none") : "day";
-  const tangle = course ? (!!from && throughTangle(from, to)) : null;
+  const { dataFor, dataText, storedFor } = await import("./navdata.mjs"), found = paired ? dataFor(ship, from.id, to.id, (data.ship === ship.uuid) ? data.journeys : []) : null, has = paired ? (found?.band ?? "none") : "day";
+  const tangle = paired ? throughTangle(from, to) : null;
   const known = (from && to) ? [dataText(found)] : [];
-  const read = form => { const o = new foundry.applications.ux.FormDataExtended(form).object; return { ...o, cut: Number(o.cut) || 0, tangle: (tangle !== false) && !!o.tangle }; };
-  const picked = await foundry.applications.api.DialogV2.prompt({ window: { title: to ? G("plot.title", { name: to.name }) : V("act.astrogate"), icon: "fa-solid fa-route" }, classes: ["saga", "saga-attack", "saga-roll-window", "saga-galaxy-plot"], position: { width: 540 }, rejectClose: false,
+  // The navicomputer: what is fitted says what it gives (5, or 10 for an advanced one), and whether the ship's own numbers add it to the check already.
+  const fitted = navFitted((ship.itemTypes?.vehicleSystem ?? []).map(i => ({ out: !!i.flags?.[ID]?.out, modifiers: i.system.modifiers ?? [] }))), gives = fitted || a.navicomputer;
+  const auto = craftRoll(ship, [`skill.${skill}`, "skill.all"], { when: [...craftWhen(ship, { role: "systemOperator" }), "use:use-computer-astrogate"], tags: ["Astrogate"] }).bonus;
+  const twice = Math.max(0, Math.min(auto, fitted)), numbers = { ...a, navicomputer: gives - twice, noNavicomputer: a.noNavicomputer - twice, stored: -twice };
+  // Without one, the penalty is spared by current data kept in a droid aboard, or sent over by another ship.
+  const stored = paired && storedFor(who.filter(x => x.system?.hasDroidSystems), from.id, to.id), nav0 = preset?.nav ?? (fitted ? "navicomputer" : stored ? "stored" : "navicomputer");
+  // Charting a way where nobody has data: a check of its own before the jump, and the route is the ship's to hand on.
+  const charting = paired && ((has === "none") || [from.region, to.region].includes(GALAXY.tangle.region));
+  // HoloNet access is the GM's to say: the campaign's setting, changed for one jump by the GM alone.
+  const open = (preset && ("holonet" in preset)) ? !!preset.holonet : !!game.settings.get(ID, "holonetOpen");
+  const read = form => { const o = new foundry.applications.ux.FormDataExtended(form).object; return { ...o, holonet: game.user.isGM ? !!o.holonet : open, cut: Number(o.cut) || 0, tangle: (tangle !== false) && !!o.tangle, map: charting && !!o.map }; };
+  const total = x => x.system.skills[skill]?.total ?? 0, whoChip = (x, on) => `<label class="saga-chip" data-trained="${x.system.skills[skill]?.trained ? 1 : 0}"><input type="radio" name="who" value="${esc(x.uuid)}"${on ? " checked" : ""}><span>${esc(x.name)} <small>${esc(game.i18n.localize(`SAGA.Skill.${skill}`))} ${signed(total(x))}</small></span></label>`;
+  const set0 = (key, usual) => (preset && (key in preset)) ? !!preset[key] : usual;
+  const picked = await foundry.applications.api.DialogV2.prompt({ window: { title: to ? G("plot.title", { name: to.name }) : V("act.astrogate"), icon: "fa-solid fa-route" }, classes: ["saga", "saga-attack", "saga-roll-window", "saga-galaxy-plot"], position: { width: 560 }, rejectClose: false,
     content: `<div class="saga-attack-body">
-      ${(who.length > 1) ? `<h4>${esc(G("plot.who"))}</h4><div class="chips set">${who.map((x, i) => chip("who", x.name, { radio: true, value: x.uuid, on: !i })).join("")}</div>` : ""}
-      <h4>${esc(G("plot.data"))}</h4><div class="chips set">${GALAXY.ages.map(x => chip("age", G(`age.${x.id}`), { radio: true, value: x.id, on: x.id === has, small: `DC ${x.dc}` })).join("")}</div>
+      <h4>${esc(G("plot.who"))}</h4><div class="chips set" data-who>${who.map((x, i) => whoChip(x, !i)).join("")}<button type="button" class="saga-chip act" data-else><span>${esc(G("plot.someoneElse"))}</span></button></div><p class="hint warn" data-untrained hidden></p>
+      <h4>${esc(G("plot.data"))}</h4><div class="chips set">${GALAXY.ages.map(x => chip("age", G(`age.${x.id}`), { radio: true, value: x.id, on: x.id === (preset?.age ?? has), small: `DC ${x.dc}` })).join("")}</div>
       ${known.length ? `<div class="saga-known">${known.map(k => `<span>${esc(k)}</span>`).join("")}</div>` : ""}
-      <h4>${esc(G("plot.conditions"))}</h4><div class="chips">${chip("navicomputer", G("plot.navicomputer"), { on: true, small: `${signed(a.navicomputer)} / ${signed(a.noNavicomputer)}` })}${chip("holonet", G("plot.holonet"), { on: true, small: `0 / ${signed(a.noHolonet)}` })}${chip("rushed", G("plot.rushed"), { small: signed(a.rushed) })}${(tangle !== false) ? chip("tangle", G("plot.tangle"), { on: !!tangle, small: `DC +${GALAXY.tangle.dc}` }) : ""}</div>
-      <h4>${esc(G("plot.pace"))}</h4><div class="chips"><span class="saga-chip step"><span>${esc(G("plot.cut"))} <small>DC +${GALAXY.cut.dc}</small></span><button type="button" data-step="-1" aria-label="${esc(G("plot.less"))}">−</button><input type="number" name="cut" min="0" max="9" step="1" value="0" aria-label="${esc(G("plot.cut"))}"><button type="button" data-step="1" aria-label="${esc(G("plot.more"))}">+</button></span>${chip("slow", G("plot.slow"), { small: signed(GALAXY.slow.bonus) })}</div>
+      <h4>${esc(G("plot.conditions"))}</h4><div class="chips set">${chip("nav", G(fitted ? "plot.navFitted" : "plot.navicomputer"), { radio: true, value: "navicomputer", on: nav0 === "navicomputer", small: signed(gives) })}${chip("nav", G("plot.navStored"), { radio: true, value: "stored", on: nav0 === "stored", small: "+0" })}${chip("nav", G("plot.navNone"), { radio: true, value: "none", on: nav0 === "none", small: signed(a.noNavicomputer) })}</div>
+      <div class="chips">${chip("holonet", G("plot.holonet"), { on: open, small: `0 / ${signed(a.noHolonet)}` }).replace("<label class=\"saga-chip\">", game.user.isGM ? "<label class=\"saga-chip\">" : `<label class="saga-chip off" data-tooltip="${esc(G("plot.holonetGM"))}">`).replace("<input ", game.user.isGM ? "<input " : "<input disabled ")}${chip("rushed", G("plot.rushed"), { on: set0("rushed", false), small: signed(a.rushed) })}${(tangle !== false) ? chip("tangle", G("plot.tangle"), { on: set0("tangle", !!tangle), small: `DC +${GALAXY.tangle.dc}` }) : ""}${charting ? chip("map", G("plot.map"), { on: set0("map", false), small: `DC ${GALAXY.mapping.dc}` }) : ""}</div>
+      <h4>${esc(G("plot.pace"))}</h4><div class="chips"><span class="saga-chip step"><span>${esc(G("plot.cut"))} <small>DC +${GALAXY.cut.dc}</small></span><button type="button" data-step="-1" aria-label="${esc(G("plot.less"))}">−</button><input type="number" name="cut" min="0" max="9" step="1" value="${Number(preset?.cut) || 0}" aria-label="${esc(G("plot.cut"))}"><button type="button" data-step="1" aria-label="${esc(G("plot.more"))}">+</button></span>${chip("slow", G("plot.slow"), { on: set0("slow", false), small: signed(GALAXY.slow.bonus) })}</div>
       <div class="readout plot"><div><b data-dc></b><span>${esc(G("plot.dc"))}</span></div><div><b data-mod></b><span>${esc(G("plot.mod"))}</span></div><div class="wide"><b data-days></b><span>${esc(G("plot.time"))}</span></div><div><b data-takes></b><span>${esc(G("plot.takes"))}</span></div></div></div>`,
     render: (event, dialog) => {
       const form = dialog.element.querySelector("form"), cut = form.elements.cut;
       const show = () => {
-        const o = read(form), p = plotting(o, a), set = (key, text) => { form.querySelector(`[data-${key}]`).textContent = text; };
+        const o = read(form), p = plotting(o, numbers), set = (key, text) => { form.querySelector(`[data-${key}]`).textContent = text; };
         cut.closest(".saga-chip").classList.toggle("on", p.cuts > 0);
         cut.closest(".saga-chip").classList.toggle("off", !!o.slow);
-        set("dc", p.dc); set("mod", signed(p.mod));
-        set("days", [G("plot.formula", { die: a.days, drive: view.hyperdrive }), o.tangle ? G("plot.plus", { die: GALAXY.tangle.days }) : "", o.slow ? G("plot.doubled") : "", p.cuts ? G("plot.less" + ((p.cuts === 1) ? "One" : "Days"), { n: p.cuts }) : ""].filter(Boolean).join(", "));
-        const hours = Math.floor(p.seconds / 3600);
-        set("takes", (p.seconds < 60) ? G("plot.round") : [hours ? G((hours === 1) ? "hourOne" : "hours", { n: hours }) : "", (p.seconds % 3600) ? G("plot.minute") : ""].filter(Boolean).join(", "));
+        // Trained only, unless a navicomputer is used: who cannot is shown, not hidden.
+        let cannot = "";
+        for ( const l of form.querySelectorAll("[data-who] label") ) { const off = (l.dataset.trained !== "1") && (o.nav !== "navicomputer"); l.classList.toggle("off", off); if ( off && l.querySelector("input").checked ) cannot = G("plot.untrained", { name: l.querySelector("span").firstChild.textContent.trim() }); }
+        const note = form.querySelector("[data-untrained]"); note.hidden = !cannot; note.textContent = cannot;
+        set("dc", p.dc); set("mod", signed(p.mod + twice));
+        set("days", [G("plot.formula", { die: a.days, drive: view.hyperdrive }), o.tangle ? G("plot.plus", { die: GALAXY.tangle.days }) : "", o.map ? G("plot.mapHours", { die: GALAXY.mapping.hours }) : "", o.slow ? G("plot.doubled") : "", p.cuts ? G("plot.less" + ((p.cuts === 1) ? "One" : "Days"), { n: p.cuts }) : ""].filter(Boolean).join(", "));
+        const hours = Math.floor(p.seconds / 3600), minutes = Math.round((p.seconds % 3600) / 60);
+        set("takes", (p.seconds < 60) ? G("plot.round") : [hours ? G((hours === 1) ? "hourOne" : "hours", { n: hours }) : "", (minutes === 1) ? G("plot.minute") : minutes ? G("plot.minutes", { n: minutes }) : ""].filter(Boolean).join(", "));
       };
       form.addEventListener("change", show);
-      form.addEventListener("click", ev => { const b = ev.target.closest("[data-step]"); if ( !b ) return; cut.value = Math.min(9, Math.max(0, (Number(cut.value) || 0) + Number(b.dataset.step))); show(); });
+      form.addEventListener("click", async ev => {
+        const b = ev.target.closest("[data-step]");
+        if ( b ) { cut.value = Math.min(9, Math.max(0, (Number(cut.value) || 0) + Number(b.dataset.step))); return show(); }
+        if ( !ev.target.closest("[data-else]") ) return;
+        // Somebody else aboard: one of the party, a follower of theirs, or for the GM anybody.
+        const { pickFrom } = await import("./picker.mjs"), have = new Set([...form.querySelectorAll('input[name="who"]')].map(i => i.value));
+        const pool = game.actors.filter(x => x.system?.skills && !have.has(x.uuid) && ["character", "npc"].includes(x.type) && (game.user.isGM || x.hasPlayerOwner || (x.system.follower?.leader && fromUuidSync(x.system.follower.leader)?.hasPlayerOwner)));
+        const got = await pickFrom(pool.map(x => ({ id: x.uuid, name: x.name, img: x.img, words: `${game.i18n.localize(`SAGA.Skill.${skill}`)} ${signed(total(x))}` })), { title: G("plot.someoneElse") });
+        const actor = got ? fromUuidSync(got.id) : null;
+        if ( !actor ) return;
+        for ( const i of form.querySelectorAll('input[name="who"]') ) i.checked = false;
+        ev.target.closest("[data-else]").insertAdjacentHTML("beforebegin", whoChip(actor, true));
+        show();
+      });
       show();
     },
     ok: { label: G("plot.button"), icon: "fa-solid fa-route", callback: (event, button) => read(button.form) } });
   if ( !picked ) return;
   // Another step than the data aboard gives: a player is refused, the GM is told and may go on.
   if ( from && to && (picked.age !== has) ) { ui.notifications.warn(G("plot.notYourData", { has: G(`age.${has}`) })); if ( !game.user.isGM ) return; }
-  const p = plotting(picked, a);
-  if ( crewOf ) crew = crewOf(who.find(x => x.uuid === picked.who) ?? who[0] ?? null);
-  const check = { skill, extra: p.mod, dc: p.dc, role: "systemOperator", use: "use-computer-astrogate", tags: ["Astrogate"], computer: true };
+  const p = plotting(picked, numbers), plotter = picked.who ? fromUuidSync(picked.who) : null;
+  if ( plotter ) {
+    if ( !plotter.system.skills[skill]?.trained && (picked.nav !== "navicomputer") ) { ui.notifications.warn(G("plot.untrained", { name: plotter.name })); if ( !game.user.isGM ) return; }
+    // The check is that character's own: somebody else's is handed to whoever plays them (or the GM), with everything as it was chosen here.
+    if ( !plotter.isOwner ) {
+      const owners = game.users.filter(u => u.active && !u.isGM && plotter.testUserPermission(u, "OWNER")), gms = game.users.filter(u => u.isGM);
+      await Msg().create({ speaker: Msg().getSpeaker({ actor: ship }), whisper: [...owners, ...gms].map(u => u.id), flags: { [ID]: { galaxy: { kind: "plotAsk", ship: ship.uuid, skill, preset: { ...picked, who: plotter.uuid, from: from?.id ?? "", to: to?.id ?? "" } } } },
+        content: `<div class="saga-effect-card"><p>${esc(G("plot.asked", { name: plotter.name, ship: ship.name, to: to?.name ?? "" }))}</p><button type="button" data-saga-plot-ask><i class="fa-solid fa-route" inert></i> ${esc(G("plot.asAsked", { name: plotter.name }))}</button></div>` });
+      return ui.notifications.info(G("plot.handed", { name: plotter.name }));
+    }
+    crew = crewNumbers(ship, plotter);
+  }
+  const check = { skill, extra: p.mod, dc: p.dc, role: "systemOperator", use: "use-computer-astrogate", tags: ["Astrogate"], computer: true, ask: true };
   const speaker = Msg().getSpeaker({ actor: ship }), say = (text, galaxy = null) => Msg().create({ speaker, content: `<p>${esc(text)}</p>`, ...(galaxy ? { flags: { [ID]: { galaxy } } } : {}) });
+  // The time the plotting takes goes where a skill use's time goes: to the character's bank, or told to the GM with the clock's own offer.
+  const spend = async () => { if ( crew?.actor && (p.seconds >= 60) ) await (await import("./clock.mjs")).spendTime(crew.actor, { name: V("act.astrogate"), takes: String(Math.round(p.seconds / 60)), takesUnit: "minute" }); };
+  // Charting the route: its own check first; passed, the sensors record the way and the flight is hours longer.
+  let mapped = false;
+  if ( picked.map ) { const m = await crewCheck(ship, crew, { skill, dc: GALAXY.mapping.dc, role: "systemOperator", title: G("plot.mapCheck"), computer: true, ask: true }); if ( !m ) return; mapped = !!m.pass; }
   /** The card of a jump: the days it takes, as the clock and the upkeep read them (the first roll's total). */
   const jump = async late => {
-    const die = await new foundry.dice.Roll(a.days).evaluate(), more = picked.tangle ? await new foundry.dice.Roll(GALAXY.tangle.days).evaluate() : null;
-    const days = travelDays({ die: die.total, drive: view.hyperdrive, more: more?.total ?? 0, cuts: p.cuts, slow: !!picked.slow, late });
-    const total = await new foundry.dice.Roll(String(days)).evaluate();
-    const made = [G("card.rolled", { die: a.days, n: die.total, drive: view.hyperdrive }), more ? G("card.tangle", { die: GALAXY.tangle.days, n: more.total }) : "", picked.slow ? G("card.slow") : "",
+    const die = await new foundry.dice.Roll(a.days).evaluate(), more = picked.tangle ? await new foundry.dice.Roll(GALAXY.tangle.days).evaluate() : null, hours = mapped ? await new foundry.dice.Roll(GALAXY.mapping.hours).evaluate() : null;
+    const days = travelDays({ die: die.total, drive: view.hyperdrive, more: (more?.total ?? 0) + ((hours?.total ?? 0) / 24), cuts: p.cuts, slow: !!picked.slow, late });
+    const sum = await new foundry.dice.Roll(String(days)).evaluate();
+    const made = [G("card.rolled", { die: a.days, n: die.total, drive: view.hyperdrive }), more ? G("card.tangle", { die: GALAXY.tangle.days, n: more.total }) : "", hours ? G("card.mapped", { n: hours.total }) : "", picked.slow ? G("card.slow") : "",
       p.cuts ? G("card.cut", { n: p.cuts }) : "", late ? G("card.late") : ""].filter(Boolean);
-    return Msg().create({ speaker, rolls: [total, die, ...(more ? [more] : [])], flags: { [ID]: { jumped: ship.uuid, galaxy: { kind: "jump", days, late } } },
+    return Msg().create({ speaker, rolls: [sum, die, ...(more ? [more] : []), ...(hours ? [hours] : [])], flags: { [ID]: { jumped: ship.uuid, galaxy: { kind: "jump", days, late, mapped, from: from?.id ?? "", to: to?.id ?? "" } } },
       content: `<div class="saga-galaxy-card jump">${to ? `<p class="way"><span>${esc(from?.name ?? G("deepSpace"))}</span><i class="fa-solid fa-angles-right" inert></i><span>${esc(to.name)}</span></p>` : ""}
         <p class="figure"><strong>${esc(daysText(days))}</strong><span>${esc(G("card.inHyperspace", { name: ship.name }))}</span></p><p class="made">${esc(made.join(" · "))}</p></div>` });
   };
-  const first = await crewCheck(ship, crew, { ...check, title: V("act.astrogate") });
-  if ( !first ) return;
-  if ( first.pass ) return jump(false);
+  const one = await crewCheck(ship, crew, { ...check, title: V("act.astrogate") });
+  if ( !one ) return;
+  await spend();
+  if ( one.pass ) return jump(false);
   // An error: the same check again may catch it before the jump.
-  const second = await crewCheck(ship, crew, { ...check, title: V("astro.recheck") }) ?? first;
+  const second = await crewCheck(ship, crew, { ...check, title: V("astro.recheck") }) ?? one;
   if ( second.pass ) return say(V("astro.caught", { name: ship.name }));
   const damage = mishapDamage(ship.system.hp.max, p.dc, second.total), lost = disabledBy(ship.system, damage, SAGA.conditionTrack.length - 1);
   // Whoever may change the ship does it here; otherwise the GM's client does it from the card.
@@ -429,7 +513,9 @@ export async function confirmArrival(id) {
   const now = game.time.worldTime, facts = factsOf(world);
   await save(arrive(data, id, now));
   // The ship has its own data for the journey it just made, dated now.
-  { const ship = shipOf(data), from = data.course?.from ?? data.at; if ( ship && from ) (await import("./navdata.mjs")).journeyDone(ship, from, id); }
+  { const ship = shipOf(data), from = data.course?.from ?? data.at, nav = await import("./navdata.mjs"); if ( ship && from ) { await nav.journeyDone(ship, from, id);
+    // A route charted on the way is a datacard of the ship's own making, to hand on.
+    if ( data.course?.mapped && (id === data.course.to) ) await ship.createEmbeddedDocuments("Item", [nav.cardItem({ from: worldOf(data, from), to: world, age: "day", source: "mapped" })]); } }
   return Msg().create({ speaker: { alias: G("arrival.title") }, flags: { [ID]: { galaxy: { kind: "arrival", world, day: dayOf(now) } } },
     content: `<div class="saga-galaxy-card arrival">${world.img ? `<img src="${esc(world.img)}" alt="">` : ""}<p class="name">${esc(world.name)}</p>
       <p class="made">${esc([world.region ? G(`region.${world.region}`) : "", G("day", { n: dayOf(now) })].filter(Boolean).join(" · "))}</p>
@@ -445,6 +531,7 @@ export function registerGalaxy() {
   import("./navdata.mjs").then(m => m.registerNav());
   import("./ship-licences.mjs").then(m => m.registerPapers());
   const win = () => import("./galaxy-window.mjs");
+  game.settings.register(ID, "holonetOpen", { name: "SAGA.Galaxy.holonetOpen", hint: "SAGA.Galaxy.holonetOpenHint", scope: "world", config: true, type: Boolean, default: true });
   game.settings.register(ID, "galaxy", { scope: "world", config: false, type: Object, default: blank(), onChange: () => win().then(m => m.redraw()) });
   addTool("sagaGalaxy", { title: "SAGA.Galaxy.title", icon: "fa-solid fa-route", open: () => win().then(m => m.openGalaxy()) });
   addTool("sagaSpaceHazard", { title: "SAGA.Galaxy.hazard.title.space", icon: "fa-solid fa-meteor", gm: true, open: () => hazardCard("space") });
@@ -474,10 +561,10 @@ export function registerGalaxy() {
     const under = { ...course, state: "jump", started: game.time.worldTime };
     if ( (g?.kind === "mishap") && g.lost && (g.ship === data.ship) ) return save({ ...data, course: { ...under, lost: true } });
     // The party's ship jumps, from the chart or from its own sheet: the course is under way.
-    if ( f.jumped && (f.jumped === data.ship) && message.rolls?.[0] ) return save({ ...data, course: { ...under, days: message.rolls[0].total, late: !!g?.late } });
+    if ( f.jumped && (f.jumped === data.ship) && message.rolls?.[0] ) return save({ ...data, course: { ...under, days: message.rolls[0].total, late: !!g?.late, mapped: !!g?.mapped } });
   });
 
-  Hooks.on("renderChatMessageHTML", (message, html) => { hazardKeys(message, html); });
+  Hooks.on("renderChatMessageHTML", (message, html) => { hazardKeys(message, html); plotAsked(message, html); });
 
   // A scene's world, where the scene is set up: beside its gravity.
   Hooks.on("renderSceneConfig", (app, html) => setTimeout(() => {
