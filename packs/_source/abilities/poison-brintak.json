@@ -18,7 +18,8 @@
     ],
     "onDamage": [
       "Tentacle"
-    ]
+    ],
+    "special": ""
   },
   "flags": {
     "saga-edition": {

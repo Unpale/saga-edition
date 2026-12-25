@@ -120,7 +120,7 @@ export function fieldShown(field, values) {
 
 /** The handles of a look as they stand with these options: `{ id, label, xKey, yKey, x, y }`, in pixels from the scene's corner. */
 export function handlesOf(def, options, width, height) {
-  return (def?.handles ?? []).filter(h => fieldShown(h, options)).map(h => ({ id: h.id, label: h.label, xKey: h.x, yKey: h.y, x: width * Number(options[h.x] ?? 0) / 100, y: height * Number(options[h.y] ?? 0) / 100 }));
+  return (def?.handles ?? []).filter(h => fieldShown(h, options)).map(h => ({ id: h.id, label: h.label, xKey: h.x, yKey: h.y, sizeKey: h.size, turnKey: h.turn, x: width * Number(options[h.x] ?? 0) / 100, y: height * Number(options[h.y] ?? 0) / 100 }));
 }
 
 /** A place in hundredths after its handle was dragged `delta` pixels along a side of `size` pixels: in the field's steps, within its limits. */
@@ -294,51 +294,95 @@ export async function setBackdrop(scene, { kind = "", seed = 1, options = {}, br
 
 let moving = false;    // the GM has switched "Move the Backdrop" on
 let handles = null;    // the handles on the map
-let drag = null;       // the handle being dragged
 let offered = false;   // whether the toolbar shows the entry
+let drag = null;       // the handle being dragged
+let picked = "";       // the piece the wheel and the keys work on
+let began = null;      // the backdrop as it was when the tool was switched on
+let panel = null;      // the strip that says the tool is on
+let saving = null;     // a change by wheel or key waiting to be saved
+const undone = [];     // what the backdrop's settings were before each change, the newest last
 
 function clearHandles() {
   if ( handles && !handles.destroyed ) handles.destroy({ children: true });
   handles = null;
 }
 
-/** A faint ring with four ticks and its name: the world's a little larger than a sun's. */
-function handleShape(h, size) {
-  const g = new PIXI.Graphics(), r = h.id === "world" ? size : size * 0.7, tone = 0x6ad3e6;
-  g.lineStyle({ width: Math.max(1.5, size / 14), color: tone, alpha: 0.55 }).drawCircle(0, 0, r);
-  g.lineStyle({ width: Math.max(1, size / 20), color: tone, alpha: 0.35 }).drawCircle(0, 0, r * 0.2);
-  for ( let i = 0; i < 4; i++ ) { const c = Math.cos(i * Math.PI / 2), s = Math.sin(i * Math.PI / 2); g.moveTo(c * r * 0.72, s * r * 0.72).lineTo(c * r * 1.25, s * r * 1.25); }
+/** The pieces that can be moved now: each handle of the look whose piece the backdrop on the map has drawn. */
+function piecesNow() {
+  const data = backdropOf(canvas.scene), def = REGISTRY.get(data.kind), rect = canvas.dimensions.sceneRect;
+  if ( !def ) return { data, def, options: {}, list: [] };
+  const options = optionsFor(def, data.options), at = live?.made?.pieces ?? {};
+  const list = handlesOf(def, options, rect.width, rect.height).filter(h => at[h.id]).map(h => ({ ...h, x: at[h.id].x, y: at[h.id].y, radius: at[h.id].radius, room: at[h.id].room }));
+  return { data, def, options, list, rect };
+}
+
+/** A ring round the piece as large as the piece is seen, four ticks and its name; the chosen one stands out. */
+function handleShape(h, size, chosen) {
+  const g = new PIXI.Graphics(), whole = !Number.isFinite(h.radius), r = whole ? size * 1.4 : Math.max(size * 0.8, h.radius), tone = chosen ? 0xbfefff : 0x6ad3e6;
+  g.lineStyle({ width: size / (chosen ? 7 : 11), color: tone, alpha: chosen ? 0.95 : 0.6 }).drawCircle(0, 0, r);
+  g.lineStyle({ width: size / 16, color: tone, alpha: 0.5 }).drawCircle(0, 0, size * 0.18);
+  for ( let i = 0; i < 4; i++ ) { const c = Math.cos(i * Math.PI / 2), s = Math.sin(i * Math.PI / 2); g.moveTo(c * (r - size * 0.3), s * (r - size * 0.3)).lineTo(c * (r + size * 0.3), s * (r + size * 0.3)); }
   const Text = foundry.canvas?.containers?.PreciseText ?? PIXI.Text;
-  const name = new Text(game.i18n.localize(h.label), { fontFamily: "Signika", fontSize: Math.round(size * 0.55), fill: tone });
-  name.anchor.set(0.5, 0); name.position.set(0, r * 1.35); name.alpha = 0.7; name.eventMode = "none";
+  const name = new Text(game.i18n.localize(h.label), { fontFamily: "Signika", fontSize: Math.round(size * 0.6), fill: tone, stroke: 0x04121a, strokeThickness: Math.max(2, size / 8) });
+  name.anchor.set(0.5, 0); name.position.set(0, whole ? r + size * 0.4 : Math.min(r + size * 0.4, size * 2)); name.alpha = chosen ? 1 : 0.8; name.eventMode = "none";
   g.addChild(name);
-  g.hitArea = new PIXI.Circle(0, 0, r * 1.25);
   return g;
 }
 
-/** Put the handles of the viewed scene's backdrop on the map. Only they take the pointer; everything else stays as it is. */
+/** Save a change, remembering what was there, and draw it for everybody. */
+async function saveMove(data, next) {
+  undone.push(foundry.utils.deepClone(backdropOf(canvas.scene)));
+  if ( undone.length > 50 ) undone.shift();
+  await setBackdrop(canvas.scene, { ...data, options: next });
+  draw(); drawHandles(); showPanel();
+}
+
+/** The wheel with Shift, and the R key: the chosen piece grows, shrinks or turns. Shown at once, saved when the hand rests. */
+function nudge(kind, sign) {
+  const { data, def, options, list } = piecesNow(), h = list.find(x => x.id === picked), key = h?.[kind === "size" ? "sizeKey" : "turnKey"];
+  if ( !key ) return false;
+  const f = def.fields.find(x => x.key === key), from = saving?.next ?? options, step = (kind === "size") ? Math.max(f.step ?? 1, Math.abs(Number(from[key])) * 0.06) : (f.step ?? 1);
+  let value = Number(from[key]) + sign * step;
+  if ( kind === "turn" ) { const span = f.max - f.min + (f.step ?? 1); value = f.min + ((((value - f.min) % span) + span) % span); }
+  else value = Math.min(f.max, Math.max(f.min, Math.round(value / (f.step ?? 1)) * (f.step ?? 1)));
+  const next = { ...from, [key]: Number(value.toFixed(4)) };
+  clearTimeout(saving?.timer);
+  saving = { next, timer: setTimeout(() => { const s = saving; saving = null; saveMove(data, s.next); }, 350) };
+  draw({ ...data, options: next }); drawHandles();
+  return true;
+}
+
+/** Put the handles of the viewed scene's backdrop on the map. While the tool is on, nothing else on the map takes the pointer. */
 function drawHandles() {
   clearHandles();
   if ( !moving || !game.user.isGM || !canvas?.ready || !canvas.scene || !canvas.controls ) return;
-  const data = backdropOf(canvas.scene), def = REGISTRY.get(data.kind), rect = canvas.dimensions.sceneRect;
+  const { data, def, options, list, rect } = piecesNow();
   if ( !def ) return;
-  const options = optionsFor(def, data.options), list = handlesOf(def, options, rect.width, rect.height);
-  if ( !list.length ) return;
   // The same size on the screen at any zoom.
-  const zoom = Math.max(0.01, canvas.stage?.scale?.x ?? 1), size = 24 / zoom;
+  const zoom = Math.max(0.01, canvas.stage?.scale?.x ?? 1), size = 26 / zoom, all = canvas.dimensions.rect ?? rect;
   handles = new PIXI.Container();
   handles.zoom = zoom;
   handles.eventMode = "passive";
-  for ( const h of list ) {
-    const g = handleShape(h, size), at = shownAt(rect.x + h.x, rect.y + h.y, canvas.dimensions.rect ?? rect, size * 1.5);
+  // Tokens, the grid and the map itself lie under this while the tool is on: a press that misses every piece reaches none of them.
+  const floor = new PIXI.Container();
+  floor.hitArea = new PIXI.Rectangle(all.x - all.width, all.y - all.height, all.width * 3, all.height * 3); floor.eventMode = "static";
+  handles.addChild(floor);
+  const grabs = [];
+  // The largest first, so that a small piece in front of a large one is the one that is grabbed.
+  for ( const h of list.slice().sort((a, b) => b.radius - a.radius) ) {
+    const whole = !Number.isFinite(h.radius), at = shownAt(rect.x + h.x, rect.y + h.y, all, size * 1.5), off = (at.x !== rect.x + h.x) || (at.y !== rect.y + h.y);
+    const g = handleShape(off ? { ...h, radius: 0 } : h, size, h.id === picked);
     g.position.set(at.x, at.y);
-    g.eventMode = "static"; g.cursor = "grab";
+    g.hitArea = whole ? null : new PIXI.Circle(0, 0, Math.max(size, off ? 0 : h.radius) + size * 0.3);
+    g.eventMode = whole ? "none" : "static"; g.cursor = "grab";
     let from = null, home = null, next = null, last = 0;
     const onMove = event => {
       if ( drag !== g ) return;
       const p = event.getLocalPosition(canvas.stage), dx = p.x - from.x, dy = p.y - from.y;
-      g.position.set(home.x + dx, home.y + dy);
+      if ( !whole ) g.position.set(home.x + dx, home.y + dy);
       next = moveHandle(def, options, h, dx, dy, rect.width, rect.height);
+      // A piece with only so much room (a photograph must keep covering the map) stops at its end.
+      if ( h.room ) { next[h.xKey] = Math.min(h.room.x[1], Math.max(h.room.x[0], next[h.xKey])); next[h.yKey] = Math.min(h.room.y[1], Math.max(h.room.y[0], next[h.yKey])); }
       // The backdrop follows, a few times a second: each time it is built anew with the place as it stands.
       const now = Date.now();
       if ( now - last > 90 ) { last = now; draw({ ...data, options: next }); }
@@ -346,36 +390,107 @@ function drawHandles() {
     const onUp = event => {
       if ( drag !== g ) return;
       event.stopPropagation();
-      drag = null; g.cursor = "grab";
-      g.off("globalpointermove", onMove);
+      drag = null;
+      canvas.stage.off("globalpointermove", onMove); canvas.stage.off("pointerup", onUp); canvas.stage.off("pointerupoutside", onUp);
       // One update for the whole drag; everybody looking at the scene sees the new place.
-      if ( next ) Promise.resolve(setBackdrop(canvas.scene, { ...data, options: next })).finally(() => draw()); else drawHandles();
+      if ( next ) saveMove(data, next); else { drawHandles(); showPanel(); }
     };
-    g.on("pointerdown", event => {
+    const grab = event => {
       if ( (event.button !== 0) || drag ) return;
       event.stopPropagation();
-      drag = g; g.cursor = "grabbing";
+      if ( saving ) { clearTimeout(saving.timer); const s = saving; saving = null; saveMove(data, s.next); return; }
+      drag = g; picked = h.id;
       const p = event.getLocalPosition(canvas.stage);
       from = { x: p.x, y: p.y }; home = { x: g.x, y: g.y }; next = null;
-      g.on("globalpointermove", onMove);
-    });
-    g.on("pointerup", onUp).on("pointerupoutside", onUp);
+      canvas.stage.on("globalpointermove", onMove); canvas.stage.on("pointerup", onUp); canvas.stage.on("pointerupoutside", onUp);
+      showPanel();
+    };
+    if ( whole ) grabs.push(grab); else g.on("pointerdown", grab);
     handles.addChild(g);
   }
+  // A press on the open map takes hold of the sky itself where the sky can be moved, and of nothing otherwise.
+  floor.cursor = grabs.length ? "grab" : "default";
+  floor.on("pointerdown", event => { if ( grabs.length ) grabs[0](event); else if ( event.button === 0 ) { event.stopPropagation(); picked = ""; drawHandles(); showPanel(); } });
   canvas.controls.addChild(handles);
+}
+
+/** The strip at the top of the map: that the tool is on, what is chosen, what can be done with it. */
+function showPanel() {
+  panel?.remove(); panel = null;
+  if ( !moving ) return;
+  const { list } = piecesNow(), h = list.find(x => x.id === picked), names = list.map(x => game.i18n.localize(x.label)).join(", ");
+  const can = [B("move.drag"), h?.sizeKey ? B("move.wheel") : "", h?.turnKey ? B("move.turn") : ""].filter(Boolean).join(" · ");
+  panel = document.createElement("section");
+  panel.id = "saga-backdrop-move"; panel.className = "saga";
+  panel.innerHTML = `<h3><i class="fa-solid fa-arrows-up-down-left-right"></i> ${escape(B("move.title"))}</h3>
+    <p class="what">${escape(!list.length ? B("move.nothing") : h ? game.i18n.format("SAGA.Backdrop.move.chosen", { piece: game.i18n.localize(h.label) }) : game.i18n.format("SAGA.Backdrop.move.pick", { pieces: names }))}</p>
+    ${(h && list.length) ? `<p class="how">${escape(can)}</p>` : ""}
+    <div class="buttons"><button type="button" data-do="undo" ${undone.length ? "" : "disabled"}><i class="fa-solid fa-rotate-left"></i> ${escape(B("move.undo"))}</button>
+    <button type="button" data-do="back" ${h ? "" : "disabled"}><i class="fa-solid fa-anchor"></i> ${escape(B("move.back"))}</button>
+    <button type="button" data-do="done"><i class="fa-solid fa-check"></i> ${escape(B("move.done"))}</button></div>`;
+  panel.addEventListener("click", event => {
+    const what = event.target.closest("[data-do]")?.dataset.do;
+    if ( what === "undo" ) undoMove(); else if ( what === "back" ) putBack(); else if ( what === "done" ) toggleMoving();
+  });
+  document.body.append(panel);
+}
+
+/** Take back the last change. */
+async function undoMove() {
+  const was = undone.pop();
+  if ( !was ) return;
+  await setBackdrop(canvas.scene, was);
+  draw(); drawHandles(); showPanel();
+}
+
+/** The chosen piece back to where it was, as large and turned as it was, when the tool was switched on. */
+function putBack() {
+  const { data, options, list } = piecesNow(), h = list.find(x => x.id === picked) ?? handlesOf(REGISTRY.get(data.kind), options, 1, 1).find(x => x.id === picked);
+  if ( !h || !began ) return;
+  const next = { ...options };
+  for ( const key of [h.xKey, h.yKey, h.sizeKey, h.turnKey] ) if ( key && (began.options?.[key] !== undefined) ) next[key] = began.options[key];
+  if ( JSON.stringify(next) !== JSON.stringify(options) ) saveMove(data, next);
+}
+
+function onMoveKey(event) {
+  if ( !moving || event.target?.closest?.("input, textarea, select, [contenteditable]") ) return;
+  let took = true;
+  if ( event.key === "Escape" ) toggleMoving();
+  else if ( (event.ctrlKey || event.metaKey) && (event.key.toLowerCase() === "z") ) undoMove();
+  else if ( !event.ctrlKey && !event.metaKey && !event.altKey && (event.key.toLowerCase() === "r") ) took = nudge("turn", event.shiftKey ? -1 : 1);
+  else took = false;
+  if ( took ) { event.preventDefault(); event.stopImmediatePropagation(); }
+}
+
+function onMoveWheel(event) {
+  if ( !moving || !event.shiftKey || (event.target !== canvas.app?.view) ) return;
+  if ( nudge("size", (event.deltaY || event.deltaX) < 0 ? 1 : -1) ) { event.preventDefault(); event.stopImmediatePropagation(); }
+}
+
+function endMoving() {
+  if ( saving ) { clearTimeout(saving.timer); const s = saving; saving = null; if ( canvas?.scene ) setBackdrop(canvas.scene, { ...backdropOf(canvas.scene), options: s.next }); }
+  moving = false; drag = null; picked = ""; began = null; undone.length = 0;
+  window.removeEventListener("keydown", onMoveKey, true); window.removeEventListener("wheel", onMoveWheel, { capture: true });
+  clearHandles(); showPanel();
 }
 
 /** The GM Tools entry: the same press switches it on and off. */
 function toggleMoving() {
-  moving = !moving; drag = null;
-  ui.notifications.info(B(moving ? "move.on" : "move.off"));
-  drawHandles();
+  if ( moving ) { endMoving(); ui.notifications.info(B("move.off")); return; }
+  if ( !canvas?.scene || !backdropOf(canvas.scene).kind ) return;
+  moving = true; drag = null; undone.length = 0;
+  began = foundry.utils.deepClone(backdropOf(canvas.scene)); began.options = optionsFor(REGISTRY.get(began.kind), began.options);
+  const { list } = piecesNow();
+  picked = (list.length === 1) ? list[0].id : "";
+  window.addEventListener("keydown", onMoveKey, true); window.addEventListener("wheel", onMoveWheel, { capture: true, passive: false });
+  drawHandles(); showPanel();
 }
 
-/** Show or hide the entry when the viewed scene gains or loses a backdrop with parts to move. */
+/** Show or hide the entry when the viewed scene gains or loses its backdrop. */
 function offerMoving() {
-  const now = !!game.user?.isGM && !!canvas?.scene && hasHandles(backdropOf(canvas.scene));
-  if ( !now && moving ) { moving = false; drag = null; clearHandles(); }
+  const now = !!game.user?.isGM && !!canvas?.scene && !!backdropOf(canvas.scene).kind;
+  if ( !now && moving ) endMoving();
+  else if ( moving ) { drawHandles(); showPanel(); }
   if ( now === offered ) return;
   offered = now;
   try { ui.controls?.render({ reset: true }); } catch ( err ) { /* the toolbar draws itself soon enough */ }
@@ -388,6 +503,7 @@ const NAME = `flags.${ID}.backdrop`;
 function fieldHTML(f, value) {
   const name = `${NAME}.options.${f.key}`, label = escape(game.i18n.localize(f.label));
   let input;
+  if ( f.hidden ) return `<input type="hidden" name="${name}" value="${escape(value)}">`;   // set on the map with Move the Backdrop
   if ( f.type === "range" ) input = `<range-picker name="${name}" min="${f.min}" max="${f.max}" step="${f.step ?? 1}" value="${escape(value)}"></range-picker>`;
   else if ( f.type === "bool" ) input = `<input type="checkbox" name="${name}" ${value ? "checked" : ""}>`;
   else if ( f.type === "tint" ) input = `<color-picker name="${name}" value="${escape(value)}"></color-picker>`;
@@ -546,9 +662,9 @@ export function registerBackdrops() {
   game.settings.register(ID, "backdropPhotos", { name: "SAGA.Backdrop.photos.name", hint: "SAGA.Backdrop.photos.hint", scope: "world", config: true, type: Boolean, default: true, onChange: () => draw() });
   game.settings.registerMenu(ID, "backdropCredits", { name: "SAGA.Backdrop.credits.title", label: "SAGA.Backdrop.credits.menu", hint: "SAGA.Backdrop.credits.hint", icon: "fa-solid fa-camera", type: creditsWindow(), restricted: false });
   game.settings.register(ID, "backdropStill", { name: "SAGA.Backdrop.still.name", hint: "SAGA.Backdrop.still.hint", scope: "client", config: true, type: Boolean, default: false, onChange: () => draw() });
-  addTool("sagaBackdropMove", { title: "SAGA.Backdrop.move.title", icon: "fa-solid fa-arrows-up-down-left-right", gm: true, when: () => !!canvas?.scene && hasHandles(backdropOf(canvas.scene)), open: () => toggleMoving() });
+  addTool("sagaBackdropMove", { group: "scene", title: "SAGA.Backdrop.move.title", icon: "fa-solid fa-arrows-up-down-left-right", gm: true, when: () => !!canvas?.scene && !!backdropOf(canvas.scene).kind, open: () => toggleMoving() });
   Hooks.on("canvasReady", () => { draw(); offerMoving(); });
-  Hooks.on("canvasTearDown", () => { moving = false; drag = null; clearHandles(); clear(); });
+  Hooks.on("canvasTearDown", () => { if ( moving ) endMoving(); clear(); });
   Hooks.on("updateScene", (scene, changed) => {
     if ( !scene.isView || !foundry.utils.hasProperty(changed, `flags.${ID}.backdrop`) ) return;
     draw(); offerMoving();

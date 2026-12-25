@@ -29,9 +29,9 @@
         "condition": ""
       },
       {
-        "target": "skill.jump",
-        "value": 0,
-        "condition": "+2 squares jump distance",
+        "target": "use.squares",
+        "value": 2,
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -44,33 +44,21 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
-        "target": "skill.climb",
-        "value": 0,
-        "condition": "keep your Dexterity bonus to Reflex Defense while climbing",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
+        "action": "",
+        "formula": "",
+        "type": "",
+        "onlyFor": [
+          "jump-long-jump",
+          "jump-high-jump"
+        ]
       }
     ],
     "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
-    "rules": [],
+    "rules": [
+      "keepsDexClimbing"
+    ],
     "description": "<p>Your climb speed, swim speed and jump distance increase by 2 squares, and you keep your Dexterity bonus to Reflex Defense while climbing.</p>",
     "maxUses": 1,
     "usedCount": 0,

@@ -51,19 +51,14 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.pilot",
-        "value": 0,
-        "condition": "Boarding keel: when ramming, deal +2 damage per die and take only half collision damage; if the ram moves the target a step down the condition track the ships are locked together and boarders can cross",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>As a Reinforced Keel (half damage from collisions, +2 damage per die when ramming), with docking grapples and an airlock in the nose. If a ram moves the target at least one step down the condition track, the two ships are locked together in the same square, as if drawn in by tractor beams, and boarders can cross through the nose airlock.</p>"
+    "description": "<p>As a Reinforced Keel (half damage from collisions, +2 damage per die when ramming), with docking grapples and an airlock in the nose. If a ram moves the target at least one step down the condition track, the two ships are locked together in the same square, as if drawn in by tractor beams, and boarders can cross through the nose airlock.</p>",
+    "ramPerDie": 2,
+    "collisionHalf": true,
+    "ramLocks": true
   },
   "effects": [],
   "folder": null,

@@ -1335,7 +1335,8 @@
         "form": "",
         "stackable": true,
         "quantity": 1,
-        "plural": "Knives"
+        "plural": "Knives",
+        "damageMisc": 1
       },
       "effects": [],
       "folder": null,

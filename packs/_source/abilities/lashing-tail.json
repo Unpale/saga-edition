@@ -14,7 +14,8 @@
       "melee"
     ],
     "answersWithin": 0,
-    "limit": "round"
+    "limit": "round",
+    "special": ""
   },
   "flags": {
     "saga-edition": {

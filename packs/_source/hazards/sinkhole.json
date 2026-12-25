@@ -55,6 +55,7 @@
     "kinds": [],
     "grade": null,
     "each": "3 metres fallen",
-    "eachMax": 20
+    "eachMax": 20,
+    "then": "Falling Damage"
   }
 }

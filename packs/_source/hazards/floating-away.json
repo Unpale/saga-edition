@@ -17,8 +17,8 @@
     "steps": 0,
     "persistent": false,
     "prone": false,
-    "effect": "Thrown 6 squares in the direction pushed; cannot move under its own power without a fly speed until it lands.",
-    "missEffect": "Thrown 3 squares in the direction pushed.",
+    "effect": "",
+    "missEffect": "",
     "recurs": "once",
     "recurrence": "Resolves when triggered.",
     "initiative": null,
@@ -36,9 +36,61 @@
         "ends": false
       }
     ],
-    "special": "The throw can be vertical as well as horizontal. A target thrown upward drifts back down to its starting height without taking falling damage.",
-    "description": "<p>In very low gravity, a hard push can send someone drifting a long way.</p>",
+    "special": "",
+    "description": "<p>In very low gravity, a hard push can send someone drifting a long way.</p><p>The throw can be vertical as well as horizontal.</p><p>A target thrown upward drifts back down to its starting height without taking falling damage.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "hit",
+        "margin": 0,
+        "label": "thrown 6 squares the way it was pushed",
+        "statuses": [],
+        "blocksActions": [
+          "move"
+        ],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 6,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      },
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "thrown 3 squares the way it was pushed",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 3,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

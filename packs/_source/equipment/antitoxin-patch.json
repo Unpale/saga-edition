@@ -69,7 +69,8 @@
     "description": "<p>Worn patch lasting 24 hours. The wearer gains +10 equipment to Fortitude Defense against ingested poisons and +5 equipment against inhaled poisons. Each consecutive day a patch is worn moves the wearer -1 step on the condition track.</p>",
     "stackable": true,
     "size": "fine",
-    "plural": "Antitoxin Patches"
+    "plural": "Antitoxin Patches",
+    "dose": true
   },
   "effects": [],
   "folder": null,

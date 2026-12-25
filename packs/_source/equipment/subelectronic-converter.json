@@ -39,17 +39,12 @@
         "condition": "",
         "group": "",
         "useSkill": ""
-      },
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "Subelectronic Converter: mind-affecting Force powers work on droids",
-        "group": "",
-        "useSkill": ""
       }
     ],
     "effects": [],
-    "rules": [],
+    "rules": [
+      "droidMinds"
+    ],
     "description": "<p>Head implant, installed with the Cybernetic Surgery feat, that lets you use mind-affecting Force powers on droids despite their immunity. You take a -2 penalty to Will Defense, plus the usual Use the Force penalty for a cybernetic device.</p>",
     "stackable": false
   },

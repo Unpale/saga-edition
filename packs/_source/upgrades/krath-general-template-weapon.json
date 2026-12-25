@@ -62,16 +62,11 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "if the attack roll also equals or beats the target's Fortitude Defense, the target takes 1d4 damage at the start of its next turn",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "defense.all",
-        "value": 0,
-        "condition": "while this item is wielded or worn, effects that only touch those with a Dark Side Score treat that score as 1 higher",
+        "target": "darkSide.counts",
+        "value": 1,
+        "formula": "",
+        "type": "",
+        "condition": "",
         "group": "",
         "useSkill": ""
       }
@@ -85,7 +80,11 @@
         "steps": 0,
         "text": "",
         "modifiers": [],
-        "damage": "1d4"
+        "trigger": "hit",
+        "triggerDefense": "fortitude",
+        "turnDamage": "1d4",
+        "turnDamageType": "none",
+        "turnOnce": true
       }
     ],
     "rules": [],

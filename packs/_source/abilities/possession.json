@@ -14,7 +14,8 @@
     "againDefense": "will",
     "againDamage": "3d8",
     "halfOnMiss": true,
-    "damageType": "force"
+    "damageType": "force",
+    "special": ""
   },
   "flags": {
     "saga-edition": {

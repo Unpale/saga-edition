@@ -64,10 +64,10 @@
         "naturalArmor": 27
       },
       "fortitude": {
-        "misc": 0
+        "misc": 15
       },
       "will": {
-        "misc": 0
+        "misc": 15
       }
     },
     "skills": {
@@ -78,7 +78,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Huge Subterranean Beast 15</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 18 here, 33 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 10 here, 25 printed — the block adds the beast's level, which beasts do not add to their defenses</li></ul>"
+    "notes": "<p>Huge Subterranean Beast 15</p>"
   },
   "prototypeToken": {
     "name": "Terentatek",

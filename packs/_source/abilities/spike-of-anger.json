@@ -14,7 +14,8 @@
       "mindAffecting"
     ],
     "effect": "It must at once attack its nearest ally, if possible.",
-    "versusAttackRoll": "will"
+    "versusAttackRoll": "will",
+    "special": ""
   },
   "flags": {
     "saga-edition": {

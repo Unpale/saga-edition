@@ -62,8 +62,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>",
-    "maker": "Gallofree Yards"
+    "notes": "",
+    "maker": "Gallofree Yards",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "HTT-26 Heavy Troop Transport",

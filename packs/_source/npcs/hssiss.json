@@ -63,19 +63,19 @@
         "naturalArmor": 9
       },
       "fortitude": {
-        "misc": 0
+        "misc": 4
       },
       "will": {
-        "misc": 0
+        "misc": 4
       }
     },
     "skills": {
       "stealth": {
         "trained": true,
-        "misc": 0
+        "misc": 5
       }
     },
-    "notes": "<p>Large Aquatic Beast 5</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 15 here, 19 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 11 here, 15 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Stealth: +4 here, +9 printed</li></ul>"
+    "notes": "<p>Large Aquatic Beast 5</p>"
   },
   "prototypeToken": {
     "name": "Hssiss",
@@ -342,14 +342,24 @@
         "description": "<p>Cannot drown in water and makes no Swim checks.</p>",
         "modifiers": [
           {
-            "target": "skill.swim",
-            "value": 0,
+            "target": "use.sure",
+            "value": 1,
             "formula": "",
-            "condition": "Aquatic: no check needed to swim; cannot drown",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "type": ""
+            "type": "",
+            "kind": "",
+            "action": "",
+            "per": "",
+            "onlyFor": [
+              "swim-swim",
+              "endurance-swim-tread-water"
+            ]
           }
+        ],
+        "immune": [
+          "drowning"
         ]
       },
       "folder": null,
@@ -397,7 +407,8 @@
           "Bite"
         ],
         "grabs": "grab",
-        "trigger": "Its bite hits."
+        "trigger": "Its bite hits.",
+        "special": ""
       },
       "folder": null,
       "sort": 8000

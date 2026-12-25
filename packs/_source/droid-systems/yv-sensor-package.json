@@ -45,9 +45,15 @@
       {
         "target": "skill.perception",
         "value": 10,
-        "condition": "to detect Yuuzhan Vong within 12 squares and in line of sight",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "targetIs": [
+          "species:yuuzhan vong"
+        ],
+        "onlyFor": [
+          "perception-notice-targets"
+        ]
       }
     ],
     "effects": [],

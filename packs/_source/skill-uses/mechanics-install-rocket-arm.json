@@ -1,0 +1,46 @@
+{
+  "_id": "sagaK590954276a8",
+  "name": "Install a Rocket Arm",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-install-rocket-arm",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "The arm may misfire and explode on the droid when used.",
+    "tiers": [],
+    "description": "<p>Fit the arm to the droid.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Badly fitted",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "The arm may misfire and explode on the droid when it is used.",
+        "modifiers": [],
+        "atResult": 0,
+        "atMargin": 0,
+        "atFailBy": 0
+      }
+    ]
+  }
+}

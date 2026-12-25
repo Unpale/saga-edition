@@ -41,6 +41,7 @@
     "effects": [],
     "reach": 6,
     "inSight": true,
-    "retryCounts": true
+    "retryCounts": true,
+    "learns": "gm"
   }
 }

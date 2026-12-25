@@ -59,29 +59,32 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "damage.ranged",
-        "value": 0,
-        "condition": "this weapon's damage is both energy and fire",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "if an ability uses more than one shot in a round, the weapon cannot be fired for 1 round afterwards",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",
     "actionTimes": 1,
     "improves": [],
-    "alters": [],
-    "description": "<p>The weapon's damage is both energy and fire. Used with an ability that spends more than one shot in a round, such as Rapid Shot or Double Attack, it overheats and cannot be fired for 1 round.</p>"
+    "alters": [
+      {
+        "field": "damageTypeAlt",
+        "how": "set",
+        "value": "fire",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      },
+      {
+        "field": "damageTypeMode",
+        "how": "set",
+        "value": "and",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      }
+    ],
+    "description": "<p>The weapon's damage is both energy and fire. Used with an ability that spends more than one shot in a round, such as Rapid Shot or Double Attack, it overheats and cannot be fired for 1 round.</p>",
+    "overheats": 1
   },
   "effects": [],
   "folder": null,

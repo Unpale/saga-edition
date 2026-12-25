@@ -47,7 +47,11 @@
         "value": 0,
         "condition": "ID Dodge: may be rolled in place of Use Computer against a security device that requires organic biometric identification",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "deception-deceive-deceptive-appearance",
+          "deception-deceive"
+        ]
       }
     ],
     "effects": [],

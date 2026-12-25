@@ -46,16 +46,16 @@
     "maxUses": 1,
     "usedCount": 0,
     "used": false,
-    "activatable": false,
+    "activatable": true,
     "active": false,
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Com jammer: within 6 squares (starship scale) sending or receiving any message takes a DC 30 Use Computer check, this ship included; others gain +20 circumstance on Use Computer checks to detect this ship with sensors",
+        "target": "sensorDc",
+        "value": -20,
+        "condition": "",
         "group": "",
         "useSkill": ""
       }
@@ -63,7 +63,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Blocks all communications (comlinks, hypertransceivers, HoloNet transceivers) within 6 starship-scale squares; sending or receiving a message there takes a DC 30 Use Computer check. Hardwired internal systems are unaffected and the jamming ship is jammed too. Others get a +20 circumstance bonus on Use Computer checks to detect the jamming ship with sensors.</p>"
+    "description": "<p>Blocks all communications (comlinks, hypertransceivers, HoloNet transceivers) within 6 starship-scale squares; sending or receiving a message there takes a DC 30 Use Computer check. Hardwired internal systems are unaffected and the jamming ship is jammed too. Others get a +20 circumstance bonus on Use Computer checks to detect the jamming ship with sensors.</p>",
+    "comJam": 6
   },
   "effects": [],
   "folder": null,

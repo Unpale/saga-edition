@@ -55,8 +55,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Moves also: Immobile (Firing Mode).</p><p>Antivehicle Cannon: range not given.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +20 here, +6 printed</li></ul>",
-    "maker": "Taim & Bak"
+    "notes": "<p>Antivehicle Cannon: range not given.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +20 here, +6 printed</li></ul>",
+    "maker": "Taim & Bak",
+    "firingMode": true
   },
   "prototypeToken": {
     "name": "AV-7 Antivehicle Cannon",

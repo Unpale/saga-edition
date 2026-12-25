@@ -39,20 +39,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "DC 15 to add ten more games to the Holographic Game System",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Holds fifteen games that the droid can play against someone or referee for two players. Needs a holoprojector, which is not included. Ten more games can be loaded with a DC 15 Use Computer check.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "grantsUses": [
+      "use-computer-add-holographic-games"
+    ]
   },
   "effects": [],
   "folder": null,

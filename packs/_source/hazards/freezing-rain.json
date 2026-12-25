@@ -44,11 +44,12 @@
         "ends": false
       }
     ],
-    "special": "The persistent condition cannot be recovered until the victim rests for at least 1 hour in a normal environment. An object exposed for 1 hour or more ices over: attacks and skill checks using it take -2 until the ice is cleared.",
+    "special": "An object exposed for 1 hour or more ices over: attacks and skill checks using it take -2 until the ice is cleared.",
     "description": "<p>Icy rain that chills to the bone and coats everything in ice.</p>",
     "kinds": [
       "atmosphere"
     ],
-    "grade": null
+    "grade": null,
+    "persistentNote": "until 1 hour of rest in a normal environment"
   }
 }

@@ -69,10 +69,11 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Attack options: Harpoon Gun.</p><p>Crew: 2 (Luke Skywalker, Hoth Pilot as Pilot; Skilled Crew Quality as Gunner).</p><p>Defenses: Elusive Dogfighter.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 24 printed</li><li>Flat-footed: 10 here, 17 printed</li><li>Initiative: +10 here, +13 printed</li><li>Grapple: +18 here, +23 printed</li><li>Laser Cannon, Double: +6 here, +11 printed</li></ul>",
+    "notes": "<p>Also counts as a speeder.</p><p>Crew: 2 (Luke Skywalker, Hoth Pilot as Pilot; Skilled Crew Quality as Gunner).</p><p>Defenses: Elusive Dogfighter.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 24 printed</li><li>Flat-footed: 10 here, 17 printed</li><li>Initiative: +10 here, +13 printed</li><li>Grapple: +18 here, +23 printed</li><li>Laser Cannon, Double: +6 here, +11 printed</li></ul>",
     "kinds": [
       "speeder"
-    ]
+    ],
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "Luke's Snowspeeder",
@@ -203,19 +204,15 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "attack.ranged",
-            "value": 0,
-            "condition": "Harpoon Gun: walkers only. On a hit make an opposed grapple check against the walker's pilot; if you win, the walker cannot move without a Pilot check (DC = your grapple result), and failing it causes an automatic collision for twice its collision damage",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>Used against walkers only. The gunner makes an attack roll; on a hit, gunner and walker pilot make opposed grapple checks. If the gunner wins, the walker cannot move until its pilot succeeds on a Pilot check against a DC equal to the harpoon's grapple result. Failing that check makes the walker suffer an automatic collision for twice its collision damage.</p>"
+        "description": "<p>Used against walkers only. The gunner makes an attack roll; on a hit, gunner and walker pilot make opposed grapple checks. If the gunner wins, the walker cannot move until its pilot succeeds on a Pilot check against a DC equal to the harpoon's grapple result. Failing that check makes the walker suffer an automatic collision for twice its collision damage.</p>",
+        "snares": true,
+        "onlyAgainst": [
+          "walker"
+        ]
       },
       "effects": [],
       "folder": null,

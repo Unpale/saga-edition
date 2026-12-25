@@ -61,7 +61,8 @@
         "modifiers": [],
         "atResult": 25,
         "rules": [
-          "noForcePoints"
+          "noForcePoints",
+          "severed"
         ],
         "hoursFormula": "@target.darkSide"
       },
@@ -79,7 +80,8 @@
         "modifiers": [],
         "atResult": 30,
         "rules": [
-          "noForcePoints"
+          "noForcePoints",
+          "severed"
         ],
         "hoursFormula": "@target.darkSide",
         "powerSteps": -1
@@ -98,7 +100,8 @@
         "modifiers": [],
         "atResult": 35,
         "rules": [
-          "noForcePoints"
+          "noForcePoints",
+          "severed"
         ],
         "hoursFormula": "@target.darkSide",
         "powerSteps": -2

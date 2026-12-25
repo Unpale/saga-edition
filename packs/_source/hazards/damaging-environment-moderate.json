@@ -29,12 +29,48 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Corrosive gases ignore Shield Rating. Ionic discharges deal ion damage. A dust cloud deals nothing to a vehicle that does not move, and +1 die for each square it moves; it gives Poor Visibility. Radiation usually covers everything but the squares in the shadow of a planet or moon.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>Moderate corrosive gas, dust, ionic discharge or radiation that wears a ship down.</p>"
+    "description": "<p>Moderate corrosive gas, dust, ionic discharge or radiation that wears a ship down.</p><p>Radiation usually covers everything but the squares in the shadow of a planet or moon.</p>",
+    "variants": [
+      {
+        "label": "Corrosive gases",
+        "attack": 0,
+        "damage": "",
+        "more": "",
+        "times": 1,
+        "damageType": "",
+        "ignoresSR": true,
+        "sure": false,
+        "perMoved": 0
+      },
+      {
+        "label": "Ionic discharges",
+        "attack": 0,
+        "damage": "",
+        "more": "",
+        "times": 1,
+        "damageType": "ion",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 0
+      },
+      {
+        "label": "Dust cloud",
+        "attack": 0,
+        "damage": "",
+        "more": "",
+        "times": 1,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 1
+      }
+    ],
+    "then": "Poor Visibility"
   }
 }

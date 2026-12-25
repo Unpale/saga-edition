@@ -27,18 +27,33 @@
     "maxUses": 1,
     "usedCount": 0,
     "used": false,
-    "activatable": false,
+    "activatable": true,
     "active": false,
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.stealth",
-        "value": 0,
-        "condition": "Sound Sponge: Perception DC to hear noise from within 6 squares of it is 10 higher",
+        "target": "checked",
+        "value": -10,
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "perception-eavesdrop"
+        ]
       }
     ],
     "effects": [],

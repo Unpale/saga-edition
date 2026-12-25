@@ -43,9 +43,13 @@
       {
         "target": "skill.climb",
         "value": 2,
-        "condition": "moving around a hull in space with Magnetic Hands and Magnetic Feet both active",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "when": [
+          "zeroGravity"
+        ],
+        "needsOwned": "Magnetic Feet"
       },
       {
         "target": "defense.all",

@@ -11,9 +11,29 @@
         "value": -5,
         "formula": "",
         "type": "",
-        "condition": "a check that depends on sight",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "perception-search",
+          "perception-spotter",
+          "perception-long-range-spotter",
+          "perception-sizing-up",
+          "perception-surveillance"
+        ]
+      },
+      {
+        "target": "skill.perception",
+        "value": -5,
+        "formula": "",
+        "type": "",
+        "condition": "noticing by sight",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "perception-notice-targets",
+          "perception-avoid-surprise"
+        ]
       }
     ]
   },

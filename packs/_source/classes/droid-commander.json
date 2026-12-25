@@ -72,7 +72,9 @@
         "rules": [
           "openMind"
         ],
-        "text": "Networked with {source}: helpful mind-affecting effects of its own side reach it, and it counts as in {source}'s line of sight while both have a working comlink."
+        "text": "Networked with {source}: helpful mind-affecting effects of its own side reach it, and it counts as in {source}'s line of sight while both have a working comlink that is not jammed.",
+        "seenByGiver": true,
+        "needsComlink": true
       }
     ]
   }

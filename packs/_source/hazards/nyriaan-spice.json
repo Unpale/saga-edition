@@ -31,7 +31,7 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "The bonus to Use the Force with Farseeing is for those with Force Sensitivity. After the hour, use Nyriaan Spice (Comedown).",
+    "special": "",
     "kinds": [
       "ingested"
     ],
@@ -59,6 +59,7 @@
         ]
       }
     ],
-    "description": "<p>A stimulant that sharpens awareness and shakes off fatigue.</p>"
+    "description": "<p>A stimulant that sharpens awareness and shakes off fatigue.</p><p>The bonus to Use the Force with Farseeing is for those with Force Sensitivity.</p>",
+    "then": "Nyriaan Spice (Comedown)"
   }
 }

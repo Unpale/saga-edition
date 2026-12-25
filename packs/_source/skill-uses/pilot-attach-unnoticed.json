@@ -1,0 +1,36 @@
+{
+  "_id": "sagaK8c538d1ce7a",
+  "name": "Attach Unnoticed",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "pilot"
+    ],
+    "key": "pilot-attach-unnoticed",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "the other ship's Pilot or Use Computer check",
+    "opposedSkill": "pilot",
+    "opposedAlt": "useComputer",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "The ship is detected.",
+    "tiers": [],
+    "description": "<p>Onto a ship at least one size larger.</p>",
+    "common": false,
+    "effects": []
+  }
+}

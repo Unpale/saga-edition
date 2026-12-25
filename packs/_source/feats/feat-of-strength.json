@@ -133,7 +133,15 @@
     "actionTimes": 1,
     "grantsUses": [
       "endurance-feat-of-strength"
-    ]
+    ],
+    "needScores": {
+      "str": 15,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    }
   },
   "effects": [],
   "folder": null,

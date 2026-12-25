@@ -1,0 +1,46 @@
+{
+  "_id": "sagaK5c0a11e00c1",
+  "name": "Use Communications",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-use-communications",
+    "trained": false,
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "defense": "",
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "failure": "",
+    "common": false,
+    "action": "swift",
+    "only": "Operating a starship's communications",
+    "against": "dc",
+    "dc": 5,
+    "opposed": "",
+    "opposedSkill": "",
+    "dcs": [
+      {
+        "label": "Hailing another vehicle",
+        "dc": 5
+      },
+      {
+        "label": "Same transponder codes",
+        "dc": 0
+      },
+      {
+        "label": "Within reach of a com jammer",
+        "dc": 30
+      }
+    ],
+    "adjust": [],
+    "success": "The message is sent or received.",
+    "tiers": [],
+    "description": "<p>Hail another vehicle, or send and receive messages. A com jammer near enough makes it much harder; a jammed ship's operator takes the jammer's penalty.</p>"
+  }
+}

@@ -36,10 +36,13 @@
       {
         "target": "skill.mechanics",
         "value": 2,
-        "condition": "on a droid connected to the diagnostic",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "when": [
+          "targetDroid"
+        ]
       }
     ],
     "effects": [],

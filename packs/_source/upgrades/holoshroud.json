@@ -45,11 +45,27 @@
         "skillUse": "deception-deceive-deceptive-appearance"
       },
       {
-        "target": "skill.deception",
-        "value": 0,
-        "condition": "Holoshroud: observers searching you as a full-round action, with Scent or using a sensor pack gain +10 circumstance on Perception; 20 rounds per energy cell",
+        "target": "checked",
+        "value": 10,
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "perception-search"
+        ],
+        "type": "circumstance"
       }
     ],
     "effects": [],

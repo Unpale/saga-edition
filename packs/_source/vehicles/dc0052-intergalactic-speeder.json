@@ -55,11 +55,12 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>",
+    "notes": "<p>Also counts as a speeder.</p>",
     "kinds": [
       "speeder"
     ],
-    "maker": "Daystar Craft"
+    "maker": "Daystar Craft",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "DC0052 \"Intergalactic\" Speeder",

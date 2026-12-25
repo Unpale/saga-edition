@@ -37,7 +37,29 @@
     "immune": [
       "telekinetic"
     ],
-    "effects": []
+    "effects": [
+      {
+        "label": "Dark spiritual travel",
+        "action": "standard",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "",
+        "modifiers": [],
+        "travelsTo": "darkSite",
+        "notWithRule": "severed"
+      },
+      {
+        "label": "Possession",
+        "action": "standard",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "",
+        "modifiers": [],
+        "possesses": true
+      }
+    ]
   },
   "effects": [],
   "flags": {}

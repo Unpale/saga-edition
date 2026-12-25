@@ -25,7 +25,8 @@
       "standard",
       "move",
       "swift"
-    ]
+    ],
+    "special": ""
   },
   "flags": {
     "saga-edition": {

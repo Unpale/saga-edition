@@ -51,10 +51,11 @@
         "ends": false
       }
     ],
-    "special": "Anything the lava touches catches fire and takes another 1d6 fire damage each round until put out.",
+    "special": "",
     "description": "<p>Molten rock that burns anything that comes near.</p>",
     "kinds": [],
     "grade": null,
-    "damageType": "fire"
+    "damageType": "fire",
+    "setsHazard": "Fire"
   }
 }

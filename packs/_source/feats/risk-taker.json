@@ -32,8 +32,11 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
-        "action": ""
+        "action": "",
+        "onlyFor": [
+          "jump-long-jump",
+          "jump-high-jump"
+        ]
       },
       {
         "target": "use.failBy",

@@ -37,7 +37,8 @@
     "rules": [],
     "description": "<p>Handheld device for viewing live or recorded holograms or relaying them over a comlink. Storage device with Intelligence 2 that holds about 1 hour of holo recording or 1,000 holo images.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "intelligence": 2
   },
   "effects": [],
   "folder": null,

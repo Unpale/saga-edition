@@ -43,9 +43,37 @@
         "ends": false
       }
     ],
-    "special": "If the attack beats Reflex Defense by 5 or more, the vines wrap the target's neck and start choking it.",
+    "special": "",
     "description": "<p>Hanging vines that wrap around and choke those who pass through.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "margin",
+        "margin": 5,
+        "label": "the vines are round its neck: choking",
+        "statuses": [
+          "grabbed"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK4fcf429eb5d",
+  "name": "Restart a Battle Computer",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-restart-battle-computer",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>After the droid picked up a weapon that has no transceiver.</p>",
+    "common": false,
+    "effects": []
+  }
+}

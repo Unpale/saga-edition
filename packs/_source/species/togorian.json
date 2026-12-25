@@ -57,25 +57,6 @@
         "action": ""
       },
       {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Low-light vision: ignores concealment (not total concealment) from darkness",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
         "target": "skill.persuasion",
         "value": 0,
         "formula": "@abilities.str.mod - @abilities.cha.mod",

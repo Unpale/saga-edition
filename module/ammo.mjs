@@ -126,7 +126,9 @@ export async function useShots(item, shots, { stun = null } = {}) {
   const primed = item.getFlag?.("saga-edition", "primed");
   if ( primed && item.isOwner ) { await item.unsetFlag("saga-edition", "primed"); if ( primed.ready ) { await item.setFlag("saga-edition", "primedShot", true); shots = s.primeShots || shots; } }
   else shots = (shots * (s.formShots || 1)) + (((stun ?? ((s.stun === "only") || ((s.stun === "setting") && s.stunOn))) && s.stunShots) ? s.stunShots : 0);
-  if ( !tracksAmmo() || !countsShots(s) ) return true;
+  // (Shots that leave it are counted for a barrel that overheats, whether or not its ammunition is.)
+  const heat = () => import("./parts.mjs").then(m => m.shotsLeft(item, shots));
+  if ( !tracksAmmo() || !countsShots(s) ) { await heat(); return true; }
   const fired = fire(s, shots);
   if ( !fired.ok ) {
     sfx("empty", { actor: item.parent, own: ownsOf(item) });
@@ -141,6 +143,7 @@ export async function useShots(item, shots, { stun = null } = {}) {
     return false;
   }
   if ( item.isOwner && item.parent ) await item.update({ "system.ammoLeft": fired.left });
+  await heat();
   return true;
 }
 

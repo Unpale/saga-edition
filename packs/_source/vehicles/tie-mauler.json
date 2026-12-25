@@ -55,8 +55,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>",
-    "maker": "Sienar Technologies"
+    "notes": "",
+    "maker": "Sienar Technologies",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "TIE Mauler",

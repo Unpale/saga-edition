@@ -63,7 +63,12 @@
         "value": -5,
         "condition": "to build or repair this weapon (its DC is 5 higher)",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "mechanics-build-object",
+          "mechanics-repair",
+          "mechanics-refit-antiquated-vehicle-or-weapon"
+        ]
       }
     ],
     "effects": [],
@@ -72,7 +77,11 @@
     "actionTimes": 1,
     "improves": [],
     "alters": [],
-    "description": "<p>The weapon is out of date but works as usual. It takes only antiquated energy cells or power packs, which cost half as much again as standard ones, unless its own rules say otherwise. The DC of Mechanics checks to build or repair it is 5 higher. It can be refitted, and then this template no longer applies.</p>"
+    "description": "<p>The weapon is out of date but works as usual. It takes only antiquated energy cells or power packs, which cost half as much again as standard ones, unless its own rules say otherwise. The DC of Mechanics checks to build or repair it is 5 higher. It can be refitted, and then this template no longer applies.</p>",
+    "onlyHas": [
+      "earlierAge",
+      "power"
+    ]
   },
   "effects": [],
   "folder": null,

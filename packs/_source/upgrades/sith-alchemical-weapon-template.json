@@ -60,22 +60,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "damageTaken",
-        "value": 0,
-        "condition": "a lightsaber does not ignore the damage reduction of this weapon when the weapon itself is struck",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "if proficient, this weapon counts as a lightsaber for Block, Deflect, Redirect Shot and talents that need one of them",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Dark side strike",
@@ -105,7 +90,9 @@
     "improves": [],
     "alters": [],
     "shortcut": "combat",
-    "description": "<p>Made with the Sith Alchemy talent, for a Force Point and 1 hour of work, which raises the maker's Dark Side Score by 1. A lightsaber does not ignore the weapon's damage reduction. A wielder proficient with it can treat it as a lightsaber for Block, Deflect, Redirect Shot and the talents that require them. As a swift action the wielder can spend a Force Point to add their Dark Side Score to the damage of their next attack with it before the encounter ends; this raises their Dark Side Score by 1.</p>"
+    "description": "<p>Made with the Sith Alchemy talent, for a Force Point and 1 hour of work, which raises the maker's Dark Side Score by 1. A lightsaber does not ignore the weapon's damage reduction. A wielder proficient with it can treat it as a lightsaber for Block, Deflect, Redirect Shot and the talents that require them. As a swift action the wielder can spend a Force Point to add their Dark Side Score to the damage of their next attack with it before the encounter ends; this raises their Dark Side Score by 1.</p>",
+    "holdsReduction": true,
+    "asLightsaber": true
   },
   "effects": [],
   "folder": null,

@@ -125,7 +125,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Heavy Turbolaser: only on the SPHA-T.</p><p>Heavy Ion Cannon: only on the SPHA-I.</p><p>Heavy Laser Cannon: only on the SPHA-V.</p><p>Heavy Concussion Missile Launcher: only on the SPHA-C.</p><p>Heavy Mass-Driver Cannon: only on the SPHA-M.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Heavy Repeating Blaster Cannons: +7 here, +2 printed</li></ul>"
+    "notes": "<p>Heavy Turbolaser: only on the SPHA-T.</p><p>Heavy Ion Cannon: only on the SPHA-I.</p><p>Heavy Laser Cannon: only on the SPHA-V.</p><p>Heavy Concussion Missile Launcher: only on the SPHA-C.</p><p>Heavy Mass-Driver Cannon: only on the SPHA-M.</p><p><strong>Differences from the printed block</strong></p><ul><li>Heavy Repeating Blaster Cannons: +7 here, +2 printed</li></ul>",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "SPHA",

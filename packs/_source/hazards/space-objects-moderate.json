@@ -37,12 +37,13 @@
         "ends": false
       }
     ],
-    "special": "Entering such a square takes 2 squares of movement, and the square gives cover against attacks into or through it. Vehicle traffic is sparse when moving with it, moderate when moving across it and dense when moving against it; moving with it at its own speed gives a +10 circumstance bonus on the check.",
+    "special": "Entering such a square takes 2 squares of movement, and the square gives cover against attacks into or through it.",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>Moderate asteroids, debris or other traffic in a ship's way.</p>"
+    "description": "<p>Moderate asteroids, debris or other traffic in a ship's way.</p><p>Vehicle traffic is sparse when moving with it, moderate when moving across it and dense when moving against it; moving with it at its own speed gives a +10 circumstance bonus on the check.</p>",
+    "rough": true
   }
 }

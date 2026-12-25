@@ -68,13 +68,13 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 0
+        "misc": 10
       },
       "mechanics": {
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 4</p><p>Speed: 6 Squares (Jet Pack)</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 17 printed — heavily loaded by what it carries, which the block leaves out</li><li>Initiative: -2 here, +8 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 4</p><p>Speed: 6 Squares (Jet Pack)</p>"
   },
   "prototypeToken": {
     "name": "Mandalorian Neo-Crusader",

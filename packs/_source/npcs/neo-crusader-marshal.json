@@ -80,6 +80,9 @@
       },
       "pilot": {
         "trained": true
+      },
+      "initiative": {
+        "misc": 10
       }
     },
     "notes": "<p>Medium Human Nonheroic 3/Noble 2/Soldier 4/Officer 3</p><p>Speed: 6 Squares (Neo-Crusader Light Armor)</p>"
@@ -2000,7 +2003,8 @@
         "form": "",
         "stackable": true,
         "quantity": 1,
-        "plural": "Knives"
+        "plural": "Knives",
+        "damageMisc": -3
       },
       "effects": [],
       "folder": null,

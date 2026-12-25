@@ -39,14 +39,21 @@
         "condition": "when slicing Galactic Alliance systems with this computer (not against added Imperial security); the system counts as friendly or helpful",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "onlyFor": [
+          "use-computer-improve-access",
+          "use-computer-access-information",
+          "use-computer-disable-or-erase-program",
+          "use-computer-issue-routine-command"
+        ]
       }
     ],
     "effects": [],
     "rules": [],
     "description": "<p>Works as a portable computer with Intelligence 14. When slicing Galactic Alliance systems and networks, the target system counts as friendly or helpful and you gain a +3 equipment bonus on Use Computer checks made with it; this does not help against Imperial security layered on top.</p>",
     "stackable": false,
-    "size": "tiny"
+    "size": "tiny",
+    "intelligence": 14
   },
   "effects": [],
   "folder": null,

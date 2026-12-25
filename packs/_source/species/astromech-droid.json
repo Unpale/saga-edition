@@ -56,11 +56,13 @@
     "action": "",
     "actionTimes": 1,
     "knows": [
-      "Binary (speaks)",
-      "Basic (understands)"
+      "Binary"
     ],
     "featChoices": [
       "Skill Focus (Mechanics) | Skill Focus (Use Computer)"
+    ],
+    "understands": [
+      "Basic"
     ]
   },
   "effects": [],

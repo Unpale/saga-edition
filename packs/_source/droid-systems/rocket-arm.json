@@ -41,20 +41,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Installing a Rocket Arm: DC 20; on a failure the arm may misfire and explode on the droid when used",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>An arm that is fired at a target and explodes on impact: an unguided heavy weapon dealing 3d8 damage with a 1-square splash. Installing it takes a DC 20 Mechanics check; if that check failed, the arm may not detach when fired and instead explodes on the droid, dealing its damage to the droid and everything in the 1-square splash.</p>",
     "builtInWeapons": [
       "Rocket Arm"
+    ],
+    "grantsUses": [
+      "mechanics-install-rocket-arm"
     ]
   },
   "effects": [],

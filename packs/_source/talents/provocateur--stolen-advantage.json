@@ -19,16 +19,9 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "An ally gains +2",
+        "label": "The aid fails, and an ally gains +2",
         "applies": "allies",
         "duration": "turnEnd",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
         "modifiers": [
           {
             "target": "attack.all",
@@ -38,14 +31,6 @@
             "useSkill": ""
           }
         ],
-        "action": "free",
-        "endsOn": "attack"
-      },
-      {
-        "label": "The aid fails",
-        "applies": "self",
-        "duration": "manual",
-        "modifiers": [],
         "text": "",
         "action": "reaction",
         "trigger": "foeCheck",
@@ -53,13 +38,16 @@
           "aid-another",
           "Aid Another"
         ],
-        "negates": true
+        "negates": true,
+        "endsOn": "attack",
+        "grantMost": "1",
+        "within": 99
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a reaction when an enemy in sight uses aid another, the aid fails and one ally of yours in sight gains +2 on its next attack roll before the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a reaction when an enemy in sight uses aid another, the aid fails and one ally of yours in sight gains +2 on its next attack roll before the end of your next turn.</p><p><em>Offered on the enemy's roll; with more than one ally in sight you pick which.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

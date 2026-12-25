@@ -31,14 +31,35 @@
     "ignoresEquipment": false,
     "ignoresDR": false,
     "ignoresSR": false,
-    "skills": [],
-    "special": "Getting free takes a Hard Strength check (DC 32), where the device allows one at all. What encloses its target completely needs no attack roll. Written for a station of CL 8. For another, the attack bonus is 2 + CL, the damage dice average 10 + half the CL, and skill DCs not given as a fixed number change with the CL.",
+    "skills": [
+      {
+        "skill": "strength",
+        "dc": 32,
+        "requires": "",
+        "text": "Gets free, where the device allows it.",
+        "ends": true
+      }
+    ],
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
     "description": "<p>Heavy machinery or walls squeezing whoever is caught between them.</p>",
-    "scales": true
+    "scales": true,
+    "variants": [
+      {
+        "label": "It encloses its target completely",
+        "attack": 0,
+        "damage": "",
+        "more": "",
+        "times": 1,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": true,
+        "perMoved": 0
+      }
+    ]
   }
 }

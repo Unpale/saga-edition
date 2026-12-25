@@ -66,7 +66,7 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 0
+        "misc": 10
       },
       "knowledgeTactics": {
         "trained": true
@@ -78,7 +78,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Soldier 7/Elite Trooper 3</p><p>Dark Side Score 6</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +3 here, +13 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
+    "notes": "<p>Medium Human Soldier 7/Elite Trooper 3</p><p>Dark Side Score 6</p>"
   },
   "prototypeToken": {
     "name": "Byss Elite Stormtrooper Gunner",

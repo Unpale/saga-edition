@@ -75,7 +75,7 @@
       },
       "perception": {
         "trained": true,
-        "misc": 0
+        "misc": -10
       },
       "persuasion": {
         "trained": true
@@ -84,7 +84,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Bith Scoundrel 7/Crime Lord 5/Gunslinger 2</p><p>Dark Side Score 14</p><p>Special actions: Meditative Trace</p><ul><li>Carries: Dark Clothing</li><li>Carries: Various Personal Belongings</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Perception: +14 here, +4 printed</li></ul>"
+    "notes": "<p>Medium Bith Scoundrel 7/Crime Lord 5/Gunslinger 2</p><p>Dark Side Score 14</p><p>Special actions: Meditative Trace</p><ul><li>Carries: Dark Clothing</li><li>Carries: Various Personal Belongings</li></ul>"
   },
   "prototypeToken": {
     "name": "Bith Black Sun Vigo",
@@ -1932,7 +1932,7 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "group": "Pistols",
-        "damage": "3d6",
+        "damage": "3d8",
         "damageType": "energy",
         "ranged": true,
         "ignoresDR": false,

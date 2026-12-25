@@ -36,6 +36,7 @@
     "common": false,
     "answers": [
       "jump"
-    ]
+    ],
+    "learns": "gm"
   }
 }

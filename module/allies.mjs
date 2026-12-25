@@ -63,13 +63,16 @@ export function linkedTo(actor, item) {
 }
 
 /** Every enemy beside the creature that carries this item's mark moves so many squares straight away from it. */
-export async function pushAround(actor, item, squares, kinds = []) {
-  const about = linkedTo(actor, item), doc = tokenIn(about);
+export async function pushAround(actor, item, squares, kinds = [], { self = false, beats = "", spare = null } = {}) {
+  // (`self`: about its user. `beats`: only those whose defense of that kind the item's latest check meets; `spare` is left where it is.)
+  const about = self ? actor : linkedTo(actor, item), doc = tokenIn(about);
+  const check = beats ? (game.messages.contents.slice(-40).reverse().find(m => (m.flags?.[ID]?.power?.ctx?.item === item.uuid) || ((m.flags?.[ID]?.roll?.actor === actor.uuid) && (m.flags[ID].roll.use?.item === item.uuid)))?.flags[ID].roll?.total ?? null) : null;
   if ( !doc ) return ui.notifications.warn(A("noneMarked", { what: item.name }));
   const { roomBehind } = await import("./contest.mjs"), { immuneTo, immunitiesAgainst } = await import("./immunity.mjs"), g = doc.parent.grid.size, at = { x: doc.x + (doc.width * g / 2), y: doc.y + (doc.height * g / 2) };
   for ( const t of doc.parent.tokens ) {
     if ( !t.actor || t.hidden || (t.disposition === doc.disposition) || t.actor.statuses?.has("dead") || (squaresApart(placeOf(doc), placeOf(t), g) > 1) ) continue;
     if ( kinds.length && immuneTo(immunitiesAgainst(t.actor, actor), kinds) ) continue;
+    if ( (t.actor === spare) || (beats && !((check ?? -Infinity) >= (t.actor.system.defenses?.[beats]?.total ?? Infinity))) ) continue;
     const to = roomBehind(t, at, squares);
     if ( to.n ) await relay("pushToken", { uuid: t.uuid, x: t.x + (to.x * g), y: t.y + (to.y * g) });
   }

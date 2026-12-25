@@ -37,12 +37,27 @@
         "ends": false
       }
     ],
-    "special": "An area attack. An object forced downward (a piston, a closing door) counts as two sizes larger.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A Tiny object dropping onto whoever is below it.</p>"
+    "description": "<p>A Tiny object dropping onto whoever is below it.</p>",
+    "variants": [
+      {
+        "label": "Forced downward (a piston, a closing door)",
+        "attack": 5,
+        "damage": "2d6",
+        "more": "",
+        "times": 1,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 0
+      }
+    ],
+    "area": "square",
+    "areaRadius": 1
   }
 }

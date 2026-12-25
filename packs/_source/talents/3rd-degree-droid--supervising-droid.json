@@ -33,7 +33,7 @@
           {
             "target": "attack.all",
             "value": 2,
-            "formula": "min(1, @owned.weaponFocus)"
+            "formula": "min(1, @owned.weaponFocus) + @aidMore"
           }
         ]
       },
@@ -51,7 +51,8 @@
         "modifiers": [
           {
             "target": "skill.all",
-            "value": 2
+            "value": 2,
+            "formula": "@aidMore"
           }
         ]
       },
@@ -80,7 +81,8 @@
         "modifiers": [
           {
             "target": "skill.all",
-            "value": 5
+            "value": 5,
+            "formula": "@aidMore"
           }
         ]
       }

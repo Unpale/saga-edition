@@ -50,8 +50,8 @@
         "ends": true
       }
     ],
-    "special": "Each round the door opens on one random initiative count and shuts on another; the GM rolls initiative for it.",
-    "description": "<p>A blast door slamming open and shut at random.</p>",
+    "special": "",
+    "description": "<p>A blast door slamming open and shut at random.</p><p>Each round the door opens on one random initiative count and shuts on another; the GM rolls initiative for it.</p>",
     "kinds": [],
     "grade": null
   }

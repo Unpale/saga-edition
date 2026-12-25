@@ -157,6 +157,7 @@ export class Stage {
     this.tickers = [];   // parts that do more than that
     this.trash = [];     // textures to throw away
     this.loading = [];   // pictures still on their way
+    this.pieces = {};    // what of the look can be put in place by hand, where it stands: { id: { x, y, radius } }
   }
 
   rand(salt) { return rng(this.seed, salt); }
@@ -238,6 +239,7 @@ export class Stage {
       view: this.view,
       /* done once every picture the look waits for has come */
       ready: Promise.all(this.loading),
+      pieces: this.pieces,
       tick(dt, t) {
         for ( const s of stage.timed ) s.uniforms.uTime = t;
         for ( const p of stage.tickers ) p.tick(dt, t);
@@ -690,7 +692,7 @@ void main(){
  */
 const CLOUD_MAP = `${NOISE}
 ${VOLUME}float fbm4(vec3 p){ return 0.52 * vnoise3(p) + 0.26 * vnoise3(p.yzx * 2.03 + 13.1) + 0.13 * vnoise3(p.zxy * 4.1 + 7.7) + 0.09 * vnoise3(p * 8.3 + 21.3); }
-varying vec2 vUv; uniform vec3 uSeed; uniform vec4 uCyc0, uCyc1, uCyc2; uniform float uStreak;
+varying vec2 vUv; uniform vec3 uSeed; uniform vec4 uCyc0, uCyc1, uCyc2; uniform float uStreak, uBelts, uMass, uWisp;
 vec3 swirl(vec3 q, vec4 c){
   float a = c.w * exp(-(1.0 - dot(q, c.xyz)) * 48.0), co = cos(a);
   return q * co + cross(c.xyz, q) * sin(a) + c.xyz * dot(c.xyz, q) * (1.0 - co);
@@ -700,12 +702,22 @@ void main(){
   float lon = (vUv.x - 0.5) * 6.2831853, lat = (vUv.y - 0.5) * 3.14159265;
   vec3 q = vec3(cos(lat) * sin(lon), sin(lat), cos(lat) * cos(lon));
   vec3 s = swirl(swirl(swirl(q, uCyc0), uCyc1), uCyc2);
-  vec3 w = vec3(fbm4(s * 2.0 + uSeed), fbm4(s * 2.0 + uSeed + 11.3), fbm4(s * 2.0 + uSeed + 23.7)) - 0.5;
-  float systems = fbm4(s * 1.6 + 0.8 * w + uSeed + 5.0);
-  float sheet = fbm3d(vec3(s.x * 2.6, s.y * (2.6 + uStreak), s.z * 2.6) + 1.7 * w + uSeed);
-  float puffs = fbm3d(s * 10.0 + 2.6 * w + uSeed + 7.0), small = fbm4(s * 34.0 + 3.0 * w + uSeed);
-  float d = sheet * 0.26 + puffs * 0.36 + small * 0.38 + 1.15 * (systems - 0.5) + eye(q, uCyc0) + eye(q, uCyc1) + eye(q, uCyc2);
-  gl_FragColor = vec4(vec3(clamp(d, 0.0, 1.0)), 1.0);
+  /* the belts of wind: each band of latitude slides east or west past its neighbours, and shears what lies across it */
+  s.xz = rot(uBelts * 0.5 * sin(s.y * 6.5 + uSeed.x)) * s.xz;
+  /* a slow bending, and a quicker one bent by the first: eddies upon eddies */
+  vec3 w = vec3(fbm4(s * 1.7 + uSeed), fbm4(s * 1.7 + uSeed + 11.3), fbm4(s * 1.7 + uSeed + 23.7)) - 0.5;
+  vec3 w2 = vec3(fbm4(s * 4.2 + 2.0 * w + uSeed + 31.0), fbm4(s * 4.2 + 2.0 * w + uSeed + 47.0), fbm4(s * 4.2 + 2.0 * w + uSeed + 59.0)) - 0.5;
+  float systems = fbm4(s * 1.5 + 0.9 * w + uSeed + 5.0);
+  vec3 along = vec3(s.x, s.y * (1.0 + uStreak), s.z);                     /* drawn out along the winds */
+  float sheet = fbm3d(along * 2.3 + 1.6 * w + 0.5 * w2 + uSeed);
+  float puffs = fbm3d(along * 6.5 + 2.2 * w + 1.2 * w2 + uSeed + 7.0);
+  float small = fbm4(s * 30.0 + 3.0 * w2 + uSeed);
+  float gaps = 1.0 - abs(vnoise3(s * 19.0 + 4.0 * w2 + uSeed + 3.0) * 2.0 - 1.0);   /* the lanes between cells */
+  float mass = sheet * 0.40 + puffs * 0.38 + small * 0.22 + 1.1 * (systems - 0.5) - 0.10 * gaps * gaps + uMass + eye(q, uCyc0) + eye(q, uCyc1) + eye(q, uCyc2);
+  /* high thin cloud: long streaks in places of their own */
+  vec3 high = vec3(s.x, s.y * (2.2 + 1.1 * uStreak), s.z);
+  float wisp = fbm3d(high * 5.2 + 2.6 * w + 1.6 * w2 + uSeed + 77.0) * 1.05 - 0.15 + small * 0.10 + 1.1 * (fbm4(s * 2.1 + 0.9 * w + uSeed + 90.0) - 0.5) + 0.5 * (systems - 0.5) + uWisp;
+  gl_FragColor = vec4(clamp(mass, 0.0, 1.0), clamp(wisp, 0.0, 1.0), 0.0, 1.0);
 }`;
 
 const WORLD = `${NOISE}
@@ -720,10 +732,13 @@ float lit(float d, float wrap){ return clamp((d + wrap) / (1.0 + wrap), 0.0, 1.0
 vec2 mapOf(vec3 s);
 /* how much cloud stands over a point of the disc: the clouds are a shell of their own, turning at their own rate */
 float skyAt(vec3 n){
-  vec3 cs = uCloudTurn * n;
-  float puff = texture2D(uSky, mapOf(cs)).r, thin = mix(0.74, 0.40, uClouds), edge = 0.07;
-  if ( uFine > 0.0 ) { puff += 0.16 * (finer(cs * uFine * 0.7 + 17.0) - 0.5); edge = 0.06; }   /* billows at the size they are seen */
-  return smoothstep(thin, thin + edge, puff) * (0.7 + 0.3 * smoothstep(thin + edge, thin + 0.25, puff));
+  vec3 cs = uCloudTurn * n; vec4 m = texture2D(uSky, mapOf(cs));
+  float thin = mix(0.74, 0.40, uClouds), mass = m.r, wisp = m.g;
+  if ( uFine > 0.0 ) { float f = finer(cs * uFine * 0.7 + 17.0); mass += 0.12 * f; wisp += 0.10 * f; }   /* billows at the size they are seen */
+  /* no edge anywhere: a veil that thickens into a body, and thin high cloud over and beside it */
+  float body = smoothstep(thin - 0.07, thin + 0.16, mass) * (0.30 + 0.70 * smoothstep(thin - 0.02, thin + 0.26, mass));
+  float high = 0.8 * smoothstep(thin + 0.01, thin + 0.24, wisp);
+  return clamp(body + high * (1.0 - body), 0.0, 1.0);
 }
 vec2 mapOf(vec3 s){ return vec2(atan(s.x, s.z) / 6.2831853 + 0.5, asin(clamp(s.y, -1.0, 1.0)) / 3.14159265 + 0.5); }
 void main(){
@@ -804,6 +819,9 @@ void main(){
  * `cloudCover` 0..1 is how much of the sky is cloud; `lights` how bright the glow of the night side (towns) or of the fire (lava,
  * with `glowDay` it shows by day as well); `relief` how strongly the ground's shape is shaded.
  */
+/** The weather of each kind: how hard its belts of wind shear, how much more or less thick cloud, how much more or less high thin cloud. */
+const WEATHER = { desert: [0.5, -0.02, -0.03], ocean: [1, 0, 0], jungle: [1, 0.02, -0.02], city: [0.6, -0.02, 0.03], lava: [0.4, 0.03, -0.06], ice: [0.8, 0, 0.03] };
+
 const KINDS = {
   rocky: { kind: 0, a: [0.20, 0.19, 0.18], b: [0.52, 0.49, 0.45], c: [0.11, 0.105, 0.10], d: [0.6, 0.58, 0.55], relief: 0.7, air: false, clouds: false },
   desert: { kind: 1, a: [0.62, 0.44, 0.27], b: [0.84, 0.70, 0.48], c: [0.30, 0.17, 0.13], d: [0.66, 0.38, 0.20], sea: 0.45, relief: 0.2, caps: 0.6, air: true, airTint: [0.80, 0.78, 0.86], clouds: true, cloudCover: 0.2, cyclones: 0 },
@@ -856,7 +874,8 @@ export function planetPlan(recipe = {}, seed = 1) {
     storm: [r.range(-3, 3), r.range(0.12, 0.4) * r.sign(), r.range(0.1, 0.16), ((look.kind === 5) && (look.storm !== false)) ? 1 : 0],
     skin: [r.range(0, 40), r.range(0, 40)], cloudStart: r.range(0, Math.PI * 2), cloudRate: r.range(1.12, 1.3), shear: r.range(5, 9),
     air: !!look.air, airTint: look.airTint ?? [0.5, 0.7, 1], clouds: look.clouds ? (look.cloudCover ?? 0.5) : 0, cloudTint: look.cloudTint ?? [0.94, 0.95, 0.97],
-    lights: look.lights ?? 0, glowTint: look.glowTint ?? [1, 0.6, 0.26], glowDay: look.glowDay ?? 0, streak: look.streak ?? 3 };
+    lights: look.lights ?? 0, glowTint: look.glowTint ?? [1, 0.6, 0.26], glowDay: look.glowDay ?? 0, streak: look.streak ?? 3,
+    weather: look.weather ?? WEATHER[name] ?? [0.6, 0, 0] };
   // The storms of its weather: where each eye is and how hard it winds, the way round its half of the world asks for.
   const count = look.cyclones ?? r.int(0, 2);
   plan.cyclones = [0, 1, 2].map(i => { const up = r.sign(), y = up * r.range(0.3, 0.72), lon = r.range(0, Math.PI * 2), across = Math.sqrt(1 - y * y), power = r.range(3, 5.5);
@@ -903,7 +922,7 @@ export function planet(stage, { radius = 300, x = 0, y = 0, picture = "", kind =
   }
   const skin = picture ? PIXI.Texture.WHITE : stage.bake(CLOUD_SKIN, { uSeed: plan.skin }, 512, 512, { repeat: true });
   const cw = radius > 900 ? 2048 : 1024, storms = plan.cyclones;
-  const sky = cover ? stage.bake(CLOUD_MAP, { uVol: volumeOf(PIXI), uSeed: [plan.skin[0], plan.skin[1], plan.skin[0] + plan.skin[1]], uCyc0: storms[0], uCyc1: storms[1], uCyc2: storms[2], uStreak: plan.streak }, cw, cw / 2, { repeat: true }) : PIXI.Texture.WHITE;
+  const sky = cover ? stage.bake(CLOUD_MAP, { uVol: volumeOf(PIXI), uSeed: [plan.skin[0], plan.skin[1], plan.skin[0] + plan.skin[1]], uCyc0: storms[0], uCyc1: storms[1], uCyc2: storms[2], uStreak: plan.streak, uBelts: plan.weather[0], uMass: plan.weather[1], uWisp: plan.weather[2] }, cw, cw / 2, { repeat: true }) : PIXI.Texture.WHITE;
   const turning = (!picture && !broken) ? turnSeconds(spin, dayHours) : 0;
   const mesh = stage.layer(WORLD, { uTex: texture, uHigh: heights, uSkin: skin, uSky: sky, uTexRect: [0, 0, 1, 1], uR: radius, uPad: pad, uPicture, uCutout: (!picture && broken) ? 1 : 0,
     uTurn: new Float32Array(turnMatrix(plan.tilt, plan.lean, plan.start)), uCloudTurn: new Float32Array(turnMatrix(plan.tilt, plan.lean, plan.cloudStart)), uShear: [0, plan.shear, plan.storm[3] ? plan.storm[1] : 9],

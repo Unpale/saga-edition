@@ -44,7 +44,7 @@
       {
         "target": "skill.stealth",
         "value": 5,
-        "condition": "when you have Concealment from darkness or low light",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "type": "equipment",
@@ -58,7 +58,9 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
+        "when": [
+          "inPoorLight"
+        ],
         "action": ""
       }
     ],

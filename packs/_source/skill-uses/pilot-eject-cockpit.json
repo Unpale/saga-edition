@@ -1,0 +1,46 @@
+{
+  "_id": "sagaK7a6da1a28e0",
+  "name": "Eject the Cockpit",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "pilot"
+    ],
+    "key": "pilot-eject-cockpit",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Those in the cockpit take no damage.",
+    "failure": "They take half the damage over the damage threshold, as usual.",
+    "tiers": [],
+    "description": "<p>When the ship is destroyed.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Half damage",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "Those in the cockpit take half the damage over the damage threshold.",
+        "modifiers": [],
+        "atResult": 0,
+        "atMargin": 0,
+        "atFailBy": 0
+      }
+    ]
+  }
+}

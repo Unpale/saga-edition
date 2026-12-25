@@ -1,0 +1,35 @@
+{
+  "_id": "sagaKea90598f4c7",
+  "name": "Analyse a Sample",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "knowledgePhysicalSciences"
+    ],
+    "key": "knowledge-analyse-a-sample",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "learns": "gm",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Run a sample of a substance through the microlab.</p>",
+    "common": false,
+    "effects": []
+  }
+}

@@ -31,7 +31,7 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "The persistent condition is removed by 10 minutes without strenuous activity.",
+    "special": "",
     "kinds": [
       "ingested"
     ],
@@ -39,6 +39,7 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>The exhaustion that follows the rage.</p>"
+    "description": "<p>The exhaustion that follows the rage.</p>",
+    "persistentNote": "10 minutes without strenuous activity"
   }
 }

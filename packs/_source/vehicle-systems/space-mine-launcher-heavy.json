@@ -51,33 +51,13 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "Space mines: deploy one as a swift action anywhere along the ship's movement path; it makes an area attack against the Reflex Defense of every ship in its square when a ship enters (full damage on a hit, half on a miss)",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Space mines: a pilot about to enter a mined square may make a Perception check as a reaction (the mine has Stealth +5) to notice it and pick another square; a system operator may use Use Computer the same way",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "attack.ranged",
-        "value": -20,
-        "condition": "heavy space mine against a target smaller than Colossal",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Lays heavy space mines; only for vehicles of Colossal (Frigate) size or larger. Holds 6; each extra mine of capacity adds 25% to the cost, up to 12. A mine is dropped as a swift action along the ship's path and attacks every ship in its square when one enters (attack +5; full damage on a hit, half on a miss), with -20 against targets smaller than Colossal. It can be noticed (Stealth +5) and avoided.</p>"
+    "description": "<p>Lays heavy space mines; only for vehicles of Colossal (Frigate) size or larger. Holds 6; each extra mine of capacity adds 25% to the cost, up to 12. A mine is dropped as a swift action along the ship's path and attacks every ship in its square when one enters (attack +5; full damage on a hit, half on a miss), with -20 against targets smaller than Colossal. It can be noticed (Stealth +5) and avoided.</p>",
+    "lays": "Compendium.saga-edition.mines.Item.sagaHz5c0a11e003",
+    "laysAction": "swift"
   },
   "effects": [],
   "folder": null,

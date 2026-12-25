@@ -1,0 +1,34 @@
+{
+  "_id": "sagaKa44b5cfa3ab",
+  "name": "Jam a Ship",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-jam-a-ship",
+    "granted": true,
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The result is what the jammed ship's Use Computer check must beat to get through.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>One starfighter or space transport within 6 squares at starship scale.</p>",
+    "common": false,
+    "effects": []
+  }
+}

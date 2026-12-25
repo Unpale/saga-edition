@@ -85,7 +85,8 @@
         "duration": "round",
         "label": "Prophetic vision",
         "cost": "destinyPoint",
-        "text": "A vision, for the extra Destiny Point of the level just gained. The GM says what is seen; a new Destiny may follow from it."
+        "text": "A vision, for the extra Destiny Point of the level just gained. The GM says what is seen; a new Destiny may follow from it.",
+        "gmTells": true
       }
     ],
     "moreDestiny": 1,

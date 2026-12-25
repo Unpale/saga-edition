@@ -37,7 +37,10 @@
         "addTo": "",
         "text": "Damage reduction ignored by {source} this turn.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "markNeeds": [
+          "inSight"
+        ]
       }
     ],
     "grantedSkills": [],

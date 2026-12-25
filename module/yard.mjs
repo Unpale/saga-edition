@@ -63,8 +63,8 @@ export function designNeed(cost, designers = 1) {
 }
 
 /** A Tech Specialist modification of a droid or a vehicle: a share of what it cost, and a day for each so many credits. */
-export function traitNeed(cost) {
-  const R = SAGA.yard.trait, price = Math.max(R.min, Math.round((cost ?? 0) / R.share));
+export function traitNeed(cost, superior = false) {
+  const R = superior ? SAGA.yard.superior : SAGA.yard.trait, price = Math.max(R.min, Math.round((cost ?? 0) / R.share));
   return { dc: R.dc, price, days: Math.max(1, Math.ceil(price / R.per)) };
 }
 
@@ -92,8 +92,15 @@ export const yardSubject = actor => isVehicle(actor) || isDroidActor(actor);
 const costMod = actor => SAGA.vehicleCostModifier[actor.system.size] ?? 1;
 const systemsOf = actor => actor.items.filter(i => i.type === (isVehicle(actor) ? "vehicleSystem" : "droidSystem"));
 const usedPoints = actor => systemsOf(actor).filter(i => !i.system.stock).reduce((sum, i) => sum + (i.system.emplacementPoints ?? 0) * countOf(i), 0);
-const baseCost = (actor, s) => (s.costBase ?? 0) * (s.costBySize ? costMod(actor) : 1);
-const droidPartCost = (actor, s, name = "") => { const have = actor.itemTypes.droidSystem.map(i => ({ name: i.name, ...i.system })); return Math.max(0, droidCost([...have, { name, ...s }], actor.system.size).total - droidCost(have, actor.system.size).total); };
+/**
+ * Whether a system is nonstandard for a craft: its stock version has nothing similar. Told only for the kinds of system
+ * that are alike within their kind (SAGA.yard.nonstandard.kinds), and only on a craft whose stock systems are known;
+ * the mark stays the GM's to change.
+ */
+export const apartFrom = (stock, category, kinds = SAGA.yard.nonstandard.kinds ?? []) => (stock.length > 0) && kinds.includes(category) && !stock.includes(category);
+export const nonstandardOn = (actor, s) => apartFrom((actor?.itemTypes?.vehicleSystem ?? []).filter(i => i.system.stock).map(i => i.system.category), s?.category);
+export const baseCost = (actor, s) => (s.costBase ?? 0) * (s.costBySize ? costMod(actor) : 1);
+export const droidPartCost = (actor, s, name = "") => { const have = actor.itemTypes.droidSystem.map(i => ({ name: i.name, ...i.system })); return Math.max(0, droidCost([...have, { name, ...s }], actor.system.size).total - droidCost(have, actor.system.size).total); };
 const worthOf = actor => isVehicle(actor) ? costOf(actor.system.cost) : droidCost(actor.itemTypes.droidSystem.map(i => ({ name: i.name, ...i.system })), actor.system.size).total;
 const has = (who, rule) => !!who?.system?.rules?.has(rule);
 
@@ -174,7 +181,10 @@ export const markBuilt = (actor, who) => (yardSubject(actor) && who) ? actor.upd
 const biotechHand = who => (who?.items ?? []).some(i => [...(i.system?.grantsUses ?? [])].includes(SAGA.yard.biotech.use));
 const biotechCraft = actor => isVehicle(actor) && (!!actor.system?.rules?.has?.(SAGA.yard.biotech.rule) || (actor.itemTypes?.trait ?? []).some(i => i.system.rules?.has?.(SAGA.yard.biotech.rule)));
 /** Whether a crafter may give this machine a trait: a Tech Specialist any, a Biotech Specialist a living craft (its Dexterity or its speed). */
-export const mayTrait = (crafter, actor, trait = "") => has(crafter, "techSpecialist") || (biotechHand(crafter) && biotechCraft(actor) && (!trait || SAGA.yard.biotech.traits.includes(trait)));
+/** Whether a trait is one of Superior Tech's, and whether a crafter's Superior Tech was taken for this kind of machine (one with nothing chosen covers all). */
+export const superiorTrait = t => [...SAGA.yard.superior.droid, ...SAGA.yard.superior.vehicle].includes(t);
+export const superiorHand = (crafter, actor) => (crafter?.itemTypes?.feat ?? []).some(f => f.system.rules?.has(SAGA.yard.superior.rule) && (!f.system.chosenGear || (f.system.chosenGear === (isVehicle(actor) ? "vehicle" : "droid"))));
+export const mayTrait = (crafter, actor, trait = "") => superiorTrait(trait) ? superiorHand(crafter, actor) : has(crafter, "techSpecialist") || (biotechHand(crafter) && biotechCraft(actor) && (!trait || SAGA.yard.biotech.traits.includes(trait)));
 /** Whether a machine is this crafter's signature device: its Mechanics checks may then be taken at 10. */
 const signatureOf = (crafter, actor) => !!crafter && !!actor && (crafter.getFlag?.(ID, "signatureMachine") === actor.uuid) && (actor.getFlag?.(ID, "signatureOf") === crafter.uuid);
 
@@ -216,7 +226,7 @@ export function yardPrice(W, p, step, actor, crafter) {
   if ( !actor || (step.state === "done") ) return 0;
   if ( step.kind === "vfit" ) return yardSpare(W, step) && !step.tries ? 0 : vfitNeed(p, step, actor, crafter).price;
   if ( step.kind === "dfit" ) return (step.tries || yardSpare(W, step)) ? 0 : (step.base ?? 0);
-  if ( step.kind === "trait" ) return traitNeed(worthOf(actor)).price;
+  if ( step.kind === "trait" ) return traitNeed(worthOf(actor), superiorTrait(step.trait)).price;
   if ( step.kind === "custom" ) return customNeed({ prior: customPrior(p, step, actor), costMod: costMod(actor), tries: step.tries ?? 0 }).price;
   return 0;
 }
@@ -224,6 +234,7 @@ export function yardPrice(W, p, step, actor, crafter) {
 /** Why a step cannot be tried by this crafter, in words; empty when it can. */
 export function yardRefusal(p, step, actor, crafter) {
   if ( !actor ) return Y("gone");
+  if ( (step.kind === "trait") && superiorTrait(step.trait) && !mayTrait(crafter, actor, step.trait) ) return Y("needsFor", { rule: game.i18n.localize("SAGA.Rule.superiorTech").split(":")[0], kind: game.i18n.localize(`SAGA.Item.gearKind.${isVehicle(actor) ? "vehicle" : "droid"}`) });
   if ( (step.kind === "trait") && !mayTrait(crafter, actor, step.trait) ) return Y("needs", { rule: game.i18n.localize("SAGA.Rule.techSpecialist") });
   if ( ["custom", "design"].includes(step.kind) && !has(crafter, "starshipDesigner") ) return Y("needs", { rule: game.i18n.localize("SAGA.Rule.starshipDesigner") });
   if ( (step.kind === "custom") && (customPrior(p, step, actor) >= SAGA.yard.custom.max) ) return Y("customMax", { max: SAGA.yard.custom.max });
@@ -237,7 +248,9 @@ export function yardRefusal(p, step, actor, crafter) {
 }
 
 /** The traits a droid or a vehicle may have, and a speed with that trait on it or taken off again. */
-export const traitsFor = actor => isVehicle(actor) ? ["dex", "shields", "speed"] : ["str", "dex", "int"];
+export const traitsFor = (actor, crafter = null) => [...(isVehicle(actor) ? ["dex", "shields", "speed"] : ["str", "dex", "int"]), ...(superiorHand(crafter, actor) ? SAGA.yard.superior[isVehicle(actor) ? "vehicle" : "droid"] : [])];
+/** Whether anyone this user plays could give this machine one of Superior Tech's traits: they are then offered at the yard. */
+const superiorNear = actor => game.actors.some(a => a.isOwner && (a.type !== "vehicle") && superiorHand(a, actor));
 export function traitSpeed(v, share, off = false) {
   const more = n => n ? n + Math.max(1, Math.floor(n * share)) : 0;
   if ( !off ) return more(v);
@@ -250,6 +263,19 @@ export async function giveTrait(actor, t, off = false) {
   const R = SAGA.yard, way = off ? -1 : 1;
   if ( ["str", "dex", "int"].includes(t) ) await actor.update({ [`system.abilities.${t}.value`]: actor._source.system.abilities[t].value + (way * R.trait.ability) });
   else if ( t === "shields" ) { const gen = actor.items.find(i => (i.type === "vehicleSystem") && (i.system.shieldRating > 0)); if ( gen ) await gen.update({ "system.shieldRating": Math.max(0, gen.system.shieldRating + (way * R.trait.shields)), "system.shieldCurrent": Math.max(0, gen.system.shieldCurrent + (way * R.trait.shields)) }); }
+  // (A dovin basal made stronger: a square of speed among the stars, or a little more shield.)
+  else if ( t === "dovinSpeed" ) await actor.update({ "system.speed.starship": Math.max(0, actor._source.system.speed.starship + (way * R.biotech.dovin.speed)) });
+  else if ( t === "dovinShields" ) { const gen = actor.items.find(i => (i.type === "vehicleSystem") && (i.system.shieldRating > 0)); if ( gen ) await gen.update({ "system.shieldRating": Math.max(0, gen.system.shieldRating + (way * R.biotech.dovin.shields)), "system.shieldCurrent": Math.max(0, gen.system.shieldCurrent + (way * R.biotech.dovin.shields)) }); }
+  // Superior Tech's: an ability 4 more (a vehicle's Strength 2), shields 10, a third of the speed; Perception and the ion coating are an effect on it.
+  else if ( ["strS", "dexS", "intS"].includes(t) ) { const k = t.slice(0, 3), n = (isVehicle(actor) && (k === "str")) ? R.superior.vehicleStr : R.superior.ability; await actor.update({ [`system.abilities.${k}.value`]: actor._source.system.abilities[k].value + (way * n) }); }
+  else if ( t === "shieldsS" ) { const gen = actor.items.find(i => (i.type === "vehicleSystem") && (i.system.shieldRating > 0)); if ( gen ) await gen.update({ "system.shieldRating": Math.max(0, gen.system.shieldRating + (way * R.superior.shields)), "system.shieldCurrent": Math.max(0, gen.system.shieldCurrent + (way * R.superior.shields)) }); }
+  else if ( t === "speedS" ) { const own = actor._source.system.speed, to = v => traitSpeed(v, R.superior.speed, off); await actor.update({ "system.speed.character": to(own.character), "system.speed.starship": to(own.starship) }); }
+  else if ( ["sensorsS", "ionCoat"].includes(t) ) {
+    const was = actor.effects.filter(e => e.flags?.[ID]?.yardTrait === t).map(e => e.id);
+    if ( was.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", was);
+    const line = (t === "ionCoat") ? { target: "dr", value: R.superior.ionDr, against: ["ion"], condition: "" } : { target: "skill.perception", value: R.superior.perception, condition: "" };
+    if ( !off ) await actor.createEmbeddedDocuments("ActiveEffect", [{ name: Y(`trait.${t}`), img: "icons/svg/upgrade.svg", flags: { [ID]: { yardTrait: t, rules: [], modifiers: [line] } } }]);
+  }
   else if ( t === "speed" ) { const own = actor._source.system.speed, to = v => traitSpeed(v, R.trait.speed, off); await actor.update({ "system.speed.character": to(own.character), "system.speed.starship": to(own.starship) }); }
   return off ? actor.unsetFlag(ID, "trait") : actor.setFlag(ID, "trait", t);
 }
@@ -272,7 +298,7 @@ export function yardNeed(p, step, actor, crafter) {
   // Giving up cargo or pods is taking something out: half as long as fitting what it frees would take, with no check and no cost.
   if ( step.kind === "vgain" ) { const n = installNeed({ ep: step.n ?? 0, costMod: costMod(actor), workers: workForce(p, actor).n, free: step.n ?? 0 }); return { dc: 0, hours: Math.max(1, Math.round(n.days * day * R.install.remove)), noCheck: true, take10: false, shared: false }; }
   // (A signature device's maker may take 10 on the checks that modify it; a Biotech Specialist's trait never.)
-  if ( step.kind === "trait" ) { const n = traitNeed(worthOf(actor)); return { dc: n.dc, hours: n.days * day, take10: signatureOf(crafter, actor) && has(crafter, "techSpecialist"), shared: true }; }
+  if ( step.kind === "trait" ) { const sup = superiorTrait(step.trait), n = traitNeed(worthOf(actor), sup); return { dc: n.dc, hours: n.days * day, take10: signatureOf(crafter, actor) && has(crafter, "techSpecialist"), shared: true, helperRule: sup ? R.superior.helperRule : "" }; }
   if ( step.kind === "custom" ) { const n = customNeed({ prior: customPrior(p, step, actor), costMod: costMod(actor), tries: step.tries ?? 0 }); return { dc: n.dc, hours: n.days * day, take10: true, shared: false }; }
   if ( step.kind === "design" ) {
     const cost = costOf(actor.system.cost) + p.steps.filter(s => s.kind === "vfit").reduce((sum, s) => sum + (s.base ?? 0), 0);
@@ -302,6 +328,14 @@ export async function yardSettle(W, p, step, actor, made, { total = 0, dc = 0, c
   if ( !actor ) return { state: "todo", extra: {}, tail: "" };
   if ( kind === "dfit" || kind === "vfit" ) {
     if ( !made && (kind === "dfit") ) return { state: "failed", extra: {}, tail: "" };
+    // (Round 9, U) A system whose botched fitting wrecks something of the craft (its `fitWrecks`): failed by 10 or more, that is out and the cost is lost.
+    if ( !made && (kind === "vfit") && ((dc - total) >= 10) ) {
+      const wrecks = (await fromUuid(step.uuid))?.system.fitWrecks;
+      if ( wrecks ) {
+        await actor.createEmbeddedDocuments("ActiveEffect", [{ name: game.i18n.format("SAGA.Fitted.wrecked", { what: game.i18n.localize(`SAGA.Fitted.wrecks.${wrecks}`) }), img: "icons/svg/hazard.svg", flags: { [ID]: { disables: { kind: wrecks, item: "" }, modifiers: [], rules: [] } } }]);
+        return { state: "failed", extra: {}, tail: game.i18n.format("SAGA.Fitted.wreckedBy", { name: step.name, what: game.i18n.localize(`SAGA.Fitted.wrecks.${wrecks}`) }) };
+      }
+    }
     if ( !made ) { const m = installMiss(total, dc); return { state: m.state, extra: { bonus: m.bonus, half: m.half }, tail: m.half ? Y("nearMiss", { bonus: m.bonus }) : Y("allLost") }; }
     const host = step.host ? stepHost(p, step, actor) : null;
     if ( step.host && !host ) return { state: "todo", extra: {}, tail: Y("hostGone") };
@@ -593,7 +627,7 @@ class Yard extends foundry.applications.api.ApplicationV2 {
       return `<li class="${leaving.has(i.id) ? "leaving" : ""}"><span class="n">${escape(i.name)}${hostOf(i) ? ` <small>${escape(hostOf(i).name)}</small>` : ""}${c ? ` <i class="stars" data-tooltip="${escape(Y("customized", { n: c }))}">${"★".repeat(Math.min(3, c))}</i>` : ""}</span>
         <span class="t">${tools}<button type="button" data-remove="${i.id}" ${leaving.has(i.id) ? "disabled" : ""} data-tooltip="${escape(Y("removeTip"))}"><i class="fa-solid fa-minus" inert></i></button></span></li>`;
     }).join("");
-    const traits = v ? ["dex", "shields", "speed"] : ["str", "dex", "int"], hasTrait = !!actor.getFlag(ID, "trait") || this.plan.some(x => x.kind === "trait") || (this.project?.steps ?? []).some(x => x.kind === "trait");
+    const traits = [...(v ? [...["dex", "shields", "speed"], ...(biotechCraft(actor) ? ["dovinSpeed", "dovinShields", "dovinDamage"] : [])] : ["str", "dex", "int"]), ...(superiorNear(actor) ? R.superior[v ? "vehicle" : "droid"] : [])], hasTrait = !!actor.getFlag(ID, "trait") || this.plan.some(x => x.kind === "trait") || (this.project?.steps ?? []).some(x => x.kind === "trait");
     // More points: cargo given up, and on the largest craft escape pods taken out.
     let more = "";
     if ( v ) {
@@ -666,7 +700,7 @@ class Yard extends foundry.applications.api.ApplicationV2 {
       if ( at("[data-add]") ) {
         const e = (await loadCatalog(v ? "vehicle-systems" : "droid-systems")).find(x => x.uuid === at("[data-add]").dataset.add);
         if ( e && v && isRefit(e.system) ) { const step = await this.#refitStep(e); if ( !step ) return; this.plan.push(step); }
-        else if ( e ) this.plan.push(v ? { id: id(), kind: "vfit", uuid: e.uuid, name: e.name, ep: e.system.emplacementPoints ?? 0, base: baseCost(actor, e.system), nonstandard: false, ...(isHost(e.system) ? { tag: id(), gun: gist(e.system) } : {}) }
+        else if ( e ) this.plan.push(v ? { id: id(), kind: "vfit", uuid: e.uuid, name: e.name, ep: e.system.emplacementPoints ?? 0, base: baseCost(actor, e.system), nonstandard: nonstandardOn(actor, e.system), ...(isHost(e.system) ? { tag: id(), gun: gist(e.system) } : {}) }
           : { id: id(), kind: "dfit", uuid: e.uuid, name: e.name, category: e.system.category, base: droidPartCost(actor, e.system, e.name), tool: false, weapon: false });
       }
       else if ( at("[data-remove]") ) {

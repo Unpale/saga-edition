@@ -44,6 +44,8 @@
     "modifiers": [],
     "description": "<p>You fly straight at an enemy fighter and attack it as you pass through its square, avoiding a collision if you destroy it.</p>",
     "does": "attack",
-    "collides": "undestroyed"
+    "collides": "undestroyed",
+    "moves": "through",
+    "movesTimes": 2
   }
 }

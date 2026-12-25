@@ -9,7 +9,7 @@
     "damage": "",
     "recurs": "",
     "trigger": "Its bite hits a Huge or smaller creature.",
-    "special": "With the grapple won, it begins to devour the creature.",
+    "special": "",
     "effects": [
       {
         "applies": "target",

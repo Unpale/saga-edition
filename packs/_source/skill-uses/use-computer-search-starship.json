@@ -42,6 +42,7 @@
         "text": "Its size and whether its shields are raised; its make, unless it is of unknown manufacture; and how many weapon systems it has, not which."
       }
     ],
-    "description": "<p>Learn about a target with the ship's sensors, at the range penalty of using sensors. A result of 10 tells its size and whether its shields are raised. A result of 15 also tells its exact make, unless it is of unknown manufacture, and how many weapon systems it has, but not which. The first time a craft comes within 30 squares the check is a reaction; after that it takes a move action.</p>"
+    "description": "<p>Learn about a target with the ship's sensors, at the range penalty of using sensors. A result of 10 tells its size and whether its shields are raised. A result of 15 also tells its exact make, unless it is of unknown manufacture, and how many weapon systems it has, but not which. The first time a craft comes within 30 squares the check is a reaction; after that it takes a move action.</p>",
+    "learns": "gm"
   }
 }

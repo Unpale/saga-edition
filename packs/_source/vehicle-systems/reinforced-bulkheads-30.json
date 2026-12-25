@@ -51,19 +51,12 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "hp",
-        "value": 0,
-        "condition": "Reinforced bulkheads: maximum hit points are 30% higher than the ship's base (does not stack with other Reinforced Bulkheads)",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Strengthened internal structure. Raises the starship's hit points by 30%. Does not stack with other grades of Reinforced Bulkheads.</p>"
+    "description": "<p>Strengthened internal structure. Raises the starship's hit points by 30%. Does not stack with other grades of Reinforced Bulkheads.</p>",
+    "hpPercent": 30
   },
   "effects": [],
   "folder": null,

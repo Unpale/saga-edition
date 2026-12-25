@@ -39,20 +39,13 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Quick-Release Coupling: swap a tool in two standard actions or an appendage in two full-round actions, no Mechanics check needed",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Lets a droid or a mechanic swap parts without a Mechanics check. Tool-sized: two standard actions (detach, then attach); both tool and appendage need couplings. Appendage-sized: two full-round actions; both appendage and chassis need couplings. The two sizes are not compatible. A droid swapping its own part needs another appendage able to do the work, and whoever swaps must be able to handle the part's weight.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "swapsFree": "tool"
   },
   "effects": [],
   "folder": null,

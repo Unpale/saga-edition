@@ -72,7 +72,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 4</p><ul><li>Carries: Holster</li></ul>"
+    "notes": "<p>Medium Nonheroic 4</p>"
   },
   "prototypeToken": {
     "name": "Emergency Crew",
@@ -917,6 +917,55 @@
       "effects": [],
       "folder": null,
       "sort": 16000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "662928465cd3ee22",
+      "name": "Holster (Hip)",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Weapon and Armor Accessories",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.5,
+        "cost": 25,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Carries a Medium or smaller weapon openly at the hip where it is easy to reach and easy to see. A melee weapon version is a sheath.</p>",
+        "stackable": false,
+        "size": "diminutive"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 17000,
       "ownership": {
         "default": 0
       },

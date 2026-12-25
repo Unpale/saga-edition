@@ -30,10 +30,11 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "A creature can put out the flames as a full-round action.",
+    "special": "",
     "description": "<p>Anything that takes fire damage catches fire and keeps burning.</p>",
     "kinds": [],
     "grade": null,
-    "damageType": "fire"
+    "damageType": "fire",
+    "endAction": "fullRound"
   }
 }

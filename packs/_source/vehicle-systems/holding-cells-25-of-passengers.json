@@ -58,20 +58,21 @@
         "condition": "to observe a holding cell from the security post",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
-      },
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Holding cell lock: DC 25 to bypass from outside, DC 30 from inside; walls DR 10, 150 hit points",
-        "group": "",
-        "useSkill": ""
+        "type": "equipment",
+        "onlyFor": [
+          "perception-surveillance",
+          "perception-notice-targets",
+          "perception-search"
+        ]
       }
     ],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Converts 25% of the ship's passenger capacity into cells. Each has walls with DR 10 and 150 hit points, a lock needing a DC 25 Mechanics check from outside or DC 30 from inside, a restraint ring (DR 10, 50 hit points) and a port for passing items or firing ranged weapons into the cell. Monitors give a +5 equipment bonus on Perception checks into a cell from the security post.</p>"
+    "description": "<p>Converts 25% of the ship's passenger capacity into cells. Each has walls with DR 10 and 150 hit points, a lock needing a DC 25 Mechanics check from outside or DC 30 from inside, a restraint ring (DR 10, 50 hit points) and a port for passing items or firing ranged weapons into the cell. Monitors give a +5 equipment bonus on Perception checks into a cell from the security post.</p>",
+    "grantsUses": [
+      "mechanics-bypass-holding-cell-lock"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -38,7 +38,11 @@
         "value": 2,
         "condition": "to identify ailments with the bioscanner",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "knowledge-expert-knowledge",
+          "knowledge-common-knowledge"
+        ]
       }
     ],
     "effects": [],

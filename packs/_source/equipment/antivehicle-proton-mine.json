@@ -40,7 +40,11 @@
         "value": 15,
         "condition": "to hide an Antivehicle Proton Mine while emplacing it",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "stealth-conceal-item",
+          "mechanics-handle-explosives"
+        ]
       }
     ],
     "effects": [],

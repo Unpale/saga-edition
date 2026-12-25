@@ -269,6 +269,12 @@ async function shipUse(actor, ship, use) {
     if ( mine && game.user.isGM ) { await mine.update({ initiative: (c.combatant?.initiative ?? mine.initiative ?? 0) + 0.01 }); await c.update({ turn: c.turns.findIndex(x => x.id === mine.id) }); }
     return "";
   }
+  // A Pilot check that succeeds at its best: on its user until their next Pilot check, whose die then counts as a 20 from its card.
+  if ( use === "shipPilot" ) {
+    await actor.createEmbeddedDocuments("ActiveEffect", [{ name: D("pilotBest", { ship: ship.name }), img: "icons/svg/aura.svg", description: D("did.shipPilot", { ship: ship.name }),
+      flags: { [ID]: { modifiers: [{ target: "skill.pilot", kind: "asTwenty", value: 1 }], rules: [], from: actor.name, fromActor: actor.uuid, applies: "self", endsOn: "check" } } }]);
+    return "";
+  }
   if ( !ship.isOwner ) return "";
   if ( use === "shipTop" ) await ship.update({ "system.condition": 0, "system.conditionPersistent": false });
   if ( use === "shipRepair" ) await ship.update({ "system.hp.value": Math.min(ship.system.hp.max, ship.system.hp.value + (ship.system.threshold?.total ?? ship.system.threshold ?? 0)) });

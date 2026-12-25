@@ -78,14 +78,16 @@
 .saga-galaxy .chart .sysrings { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 .saga-galaxy .chart .sysring { position: absolute; width: 0; height: 0; padding: 0; margin: 0; border: 0; background: none; pointer-events: none; overflow: visible; }
 .saga-galaxy .chart button.sysring { pointer-events: auto; cursor: pointer; width: 34px; height: 34px; margin: -17px 0 0 -17px; }
-.saga-galaxy .chart .sysring i { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid rgba(127, 227, 255, 0.95); border-radius: 50%; box-shadow: 0 0 10px rgba(127, 227, 255, 0.55), inset 0 0 8px rgba(127, 227, 255, 0.25); }
-.saga-galaxy .chart .sysring i::after { content: ""; position: absolute; inset: -7px; border: 1px dashed rgba(127, 227, 255, 0.5); border-radius: 50%; animation: saga-sys-turn 24s linear infinite; }
-.saga-galaxy .chart .sysring.new i::before { content: ""; position: absolute; inset: 0; border: 2px solid rgba(127, 227, 255, 0.9); border-radius: 50%; animation: saga-sys-pulse 1.3s ease-out 2; }
-.saga-galaxy .chart .sysring.own i { border-color: rgba(255, 200, 110, 0.95); box-shadow: 0 0 10px rgba(255, 200, 110, 0.45); }
-.saga-galaxy .chart .sysring.own i::after { border-color: rgba(255, 200, 110, 0.4); }
+.saga-galaxy .chart button.sysring { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+.saga-galaxy .chart .sysring i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 3px solid #8fe9ff; border-radius: 50%; background: radial-gradient(circle, rgba(143, 233, 255, 0) 52%, rgba(143, 233, 255, 0.16) 100%); box-shadow: 0 0 0 1px rgba(2, 8, 18, 0.75), 0 0 16px 4px rgba(127, 227, 255, 0.6), inset 0 0 10px rgba(127, 227, 255, 0.4); }
+.saga-galaxy .chart .sysring i::after { content: ""; position: absolute; inset: -11px; border: 1.5px dashed rgba(143, 233, 255, 0.75); border-radius: 50%; animation: saga-sys-turn 24s linear infinite; }
+.saga-galaxy .chart .sysring.new i::before { content: ""; position: absolute; inset: -3px; border: 3px solid rgba(143, 233, 255, 0.95); border-radius: 50%; animation: saga-sys-pulse 1.3s ease-out 2; }
+.saga-galaxy .chart .sysring.own i { border-color: #ffc978; background: none; box-shadow: 0 0 0 1px rgba(2, 8, 18, 0.75), 0 0 14px 3px rgba(255, 200, 110, 0.5); }
+.saga-galaxy .chart .sysring.own i::after { border-color: rgba(255, 200, 110, 0.6); }
 .saga-galaxy .chart .sysring.own.new i::before { border-color: rgba(255, 200, 110, 0.9); }
-.saga-galaxy .chart .sysring span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, 22px); white-space: nowrap; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #dff6ff; text-shadow: 0 0 4px #01030a, 0 0 2px #01030a; }
-.saga-galaxy .chart .sysring.own span { color: #ffe2b0; }
+.saga-galaxy .chart .sysring span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, 34px); white-space: nowrap; padding: 2px 8px 1px; border: 1px solid rgba(143, 233, 255, 0.7); border-radius: 2px; background: rgba(4, 14, 26, 0.88); font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #e6fbff; }
+.saga-galaxy .chart .sysring span:empty { display: none; }
+.saga-galaxy .chart .sysring.own span { color: #ffe2b0; border-color: rgba(255, 200, 110, 0.6); }
 @keyframes saga-sys-pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.2); opacity: 0; } }
 @keyframes saga-sys-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .saga-galaxy .chart .sysring i::after, .saga-galaxy .chart .sysring.new i::before { animation: none; } }

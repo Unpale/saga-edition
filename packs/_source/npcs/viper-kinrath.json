@@ -69,7 +69,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Large Beast 8</p><ul><li>Attack: Sting +10 (2-Square Reach) (1d6+8, plus Poison)</li></ul>"
+    "notes": "<p>Large Beast 8</p>"
   },
   "prototypeToken": {
     "name": "Viper Kinrath",
@@ -323,10 +323,31 @@
             "text": "Ends the poison.",
             "ends": true
           }
-        ]
+        ],
+        "special": ""
       },
       "folder": null,
       "sort": 6000
+    },
+    {
+      "name": "Sting",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d6",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "reach": 2,
+        "description": "<p>Listed at +10 to hit, 1d6+8, with a reach of 2 squares.</p>"
+      },
+      "_id": "8af8e8a3059cd4c5",
+      "folder": null,
+      "sort": 7000
     }
   ],
   "effects": [],

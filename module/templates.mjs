@@ -15,6 +15,7 @@
  */
 import { SAGA } from "./config.mjs";
 import { challengeLevel } from "./npc.mjs";
+import { registerSpirit } from "./spirit.mjs";
 
 const ID = "saga-edition";
 const T = (key, data) => game.i18n.format(`SAGA.Template.${key}`, data ?? {});
@@ -61,6 +62,37 @@ export function clOf(actor) {
 
 /** One more die (or fewer) on a damage formula: "2d6+3" with 1 is "3d6+3". */
 const moreDice = (formula, n) => String(formula ?? "").replace(/(\d+)(?=d\d)/, count => `${Math.max(1, Number(count) + n)}`);
+
+/** A craft's price as written, in credits: { fresh, used }; null where there is none. "150,000 (65,000 Used)", "3.5 million (1 million Used)", "40,000 Used". */
+export function pricesOf(text) {
+  const num = s => { const m = /(\d[\d,.]*)\s*(million)?/i.exec(s ?? ""); return m ? Math.round(Number(m[1].replace(/,/g, "")) * (m[2] ? 1e6 : 1)) : null; };
+  const t = String(text ?? ""), hit = /(\d[\d,.]*\s*(?:million)?)\s*used/i.exec(t), rest = hit ? t.slice(0, hit.index) : t;
+  return { fresh: /\d/.test(rest) ? num(rest) : null, used: hit ? num(hit[1]) : null };
+}
+
+/**
+ * What a craft is sold for under a template that changes that: its used price, changed by a share; with no used price, a share of its price
+ * new; and only used where the template says so. Null: nothing changes (no price to go by, or one that is not for sale).
+ */
+export function templatePrice(text, { usedOnly = false, usedPercent = 0, noUsedPercent = 0 } = {}) {
+  if ( !/^\s*\d/.test(String(text ?? "")) ) return null;
+  const p = pricesOf(text), say = n => n.toLocaleString("en-US");
+  let used = p.used ?? (((p.fresh !== null) && noUsedPercent) ? Math.floor(p.fresh * noUsedPercent / 100) : null);
+  if ( used === null ) return null;
+  used = Math.floor(used * (100 + usedPercent) / 100);
+  return (usedOnly || (p.fresh === null)) ? `${say(used)} Used` : `${say(p.fresh)} (${say(used)} Used)`;
+}
+
+/** The first amount in a line of words, so many times over: "100 Tons" by 1.5 is "150 Tons". */
+export const scaleText = (text, times) => String(text ?? "").replace(/\d[\d,]*(?:\.\d+)?/, m => (Math.round(Number(m.replace(/,/g, "")) * times * 100) / 100).toLocaleString("en-US"));
+
+/** The craft a ship carries, a quarter more or fewer: each count in the words, the first by at least one. One that carries none gains room for a starfighter. */
+export function carriedChange(text, up) {
+  const t = String(text ?? "").trim();
+  let first = true;
+  const out = t.replace(/(?<![\w-])\d[\d,]*(?=\s+[A-Za-z\d])/g, m => { const n = Number(m.replace(/,/g, "")), by = Math.max(first ? 1 : 0, Math.floor(n * 0.25)); first = false; return Math.max(0, up ? n + by : n - by).toLocaleString("en-US"); });
+  return first ? ((up && !t) ? "1 Starfighter" : t) : out;
+}
 
 /** A d% roll on a table of { upTo, key }. */
 const onTable = (table, roll) => table.find(row => roll <= row.upTo)?.key ?? table.at(-1).key;
@@ -132,6 +164,13 @@ export async function applyTemplate(base, template) {
     if ( src.speeds?.length ) set("system.speeds", src.speeds.map(w => ({ ...w, squares: w.squares ? w.squares + tp.speedPlus : 0 })));
   }
   if ( tp.speedPlus && (actor.type === "vehicle") ) set("system.speed.starship", (src.speed?.starship ?? 0) + tp.speedPlus);
+  // A craft's sale: rarer, sold only used, at another price.
+  if ( (actor.type === "vehicle") && tp.availability && !String(src.availability ?? "").toLowerCase().includes(tp.availability.toLowerCase()) ) set("system.availability", [src.availability, tp.availability].filter(Boolean).join(", "));
+  if ( (actor.type === "vehicle") && (tp.usedOnly || tp.usedPercent || tp.noUsedPercent) ) {
+    const to = templatePrice(src.cost, tp);
+    if ( to && (to !== src.cost) ) set("system.cost", to);
+    if ( tp.usedOnly && ("used" in src) && !src.used ) set("system.used", true);
+  }
   if ( tp.drPlus || tp.drAtLeast ) set("system.damageReduction", Math.max((src.damageReduction ?? 0) + (tp.drPlus || 0), tp.drAtLeast || 0));
   // From now on only the GM runs it (what the players had is kept, to give back if the trait is taken off).
   if ( tp.gmOnly ) set("ownership", Object.fromEntries(Object.entries(actor._source.ownership ?? {}).map(([k, v]) => [k, game.users.get(k)?.isGM ? v : 0])));
@@ -183,8 +222,17 @@ export async function applyTemplate(base, template) {
     const rating = Math.max(0, g.system.shieldRating + Math.trunc(g.system.shieldRating * rolled.shields / 100));
     extras.systems.push({ id: g.id, shieldRating: g.system.shieldRating }); await g.update({ "system.shieldRating": rating, "system.shieldCurrent": rating });
   }
-  // What it brings: abilities, feats.
-  for ( const want of (tp.brings ?? []) ) {
+  // A prototype with a weapon system more or fewer: which one is the GM's to say.
+  if ( rolled?.weapons ) {
+    const own = actor.itemTypes.vehicleSystem.filter(i => i.system.category === "weapon");
+    const { pickFrom } = await import("./picker.mjs");
+    const p = own.length ? await pickFrom(own.map(w => ({ id: w.id, name: w.name, img: w.img, words: w.system.damage ?? "" })), { title: T((rolled.weapons > 0) ? "proto.whichMore" : "proto.whichLess", { name: actor.name }) }) : null;
+    const w = p ? actor.items.get(p.id) : null;
+    if ( w && (rolled.weapons > 0) ) { const d = w.toObject(); delete d._id; const [got] = await actor.createEmbeddedDocuments("Item", [d]); if ( got ) extras.items.push(got.id); }
+    if ( w && (rolled.weapons < 0) ) { extras.removed = [w.toObject()]; await w.delete(); }
+  }
+  // What it brings: abilities, feats; and what it brings a craft of this size.
+  for ( const want of [...(tp.brings ?? []), ...(row?.brings ? [row.brings] : [])] ) {
     const [pack, name] = String(want).split(":").map(x => x.trim());
     const p = game.packs.get(`saga-edition.${pack}`), entry = p?.index.find(i => i.name === name);
     const doc = entry ? await p.getDocument(entry._id) : null;
@@ -210,16 +258,22 @@ export async function rollPrototype(actor, set, lines, upd = {}, roll = null) {
   while ( bad === good ) bad = await pick();
   // (On top of what the template itself has already changed: its own faster speed stays.)
   const s = actor.system, now = path => upd[`system.${path}`] ?? foundry.utils.getProperty(actor._source.system, path) ?? 0;
-  let shields = 0;
+  let shields = 0, weapons = 0;
   for ( const [key, up] of [[good, true], [bad, false]] ) {
     const sign = up ? 1 : -1;
     if ( (key === "armor") && ("armor" in s) ) set("system.armor", now("armor") + (2 * sign));
     if ( key === "hp" ) { const n = Math.trunc((s.hp.max ?? 0) * 0.1) * sign; set("system.hp.max", now("hp.max") + n); set("system.hp.value", Math.max(0, now("hp.value") + n)); }
     if ( key === "speed" ) set("system.speed.starship", Math.max(0, now("speed.starship") + sign));
     if ( key === "shields" ) shields = 25 * sign;
+    // (Shares of a count are rounded down; a crew is never fewer than one.)
+    if ( (key === "crew") && (now("crew") > 0) ) set("system.crew", up ? Math.max(1, Math.floor(now("crew") * 0.3)) : Math.floor(now("crew") * 1.3));
+    if ( (key === "passengers") && (now("passengers") > 0) ) set("system.passengers", Math.floor(now("passengers") * (up ? 1.5 : 0.5)));
+    if ( (key === "cargo") && (typeof s.cargo === "string") ) { const was = upd["system.cargo"] ?? actor._source.system.cargo ?? "", to = scaleText(was, up ? 1.5 : 0.5); if ( to !== was ) set("system.cargo", to); }
+    if ( (key === "carried") && (typeof s.carriedCraft === "string") ) { const was = upd["system.carriedCraft"] ?? actor._source.system.carriedCraft ?? "", to = carriedChange(was, up); if ( to !== was ) set("system.carriedCraft", to); }
+    if ( key === "weapons" ) weapons = sign;
     lines.push(T(`proto.${up ? "good" : "bad"}.${key}`));
   }
-  return { text: lines.join(" "), shields };
+  return { text: lines.join(" "), shields, weapons };
 }
 
 /** A template taken off: what it changed goes back, and what it brought goes with it. */
@@ -245,6 +299,9 @@ async function revert(item) {
   if ( (actor._source.system.persistentFrom ?? []).includes(item.name) ) { const { persistentEnds } = await import("./recovery.mjs"); await actor.update(persistentEnds(actor, item.name)); }
   const gone = (u.items ?? []).filter(id => actor.items.has(id));
   if ( gone.length ) await actor.deleteEmbeddedDocuments("Item", gone);
+  // (A weapon system it took away comes back.)
+  const lost = (u.removed ?? []).filter(d => !actor.items.has(d._id));
+  if ( lost.length ) await actor.createEmbeddedDocuments("Item", lost, { keepId: true });
 }
 
 /** Maimed: what being maimed leaves, put on the creature. */
@@ -286,6 +343,7 @@ export async function mergeTokens(tokens, kind) {
 }
 
 export function registerTemplates() {
+  registerSpirit();
   Hooks.on("renderChatMessageHTML", (message, html) => {
     const uuid = message.flags?.[ID]?.forceSpirit;
     if ( !uuid || !game.user.isGM || html.querySelector("[data-saga-force-spirit]") ) return;

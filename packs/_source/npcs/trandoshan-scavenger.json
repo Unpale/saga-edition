@@ -52,7 +52,7 @@
         "misc": 0
       },
       "fortitude": {
-        "misc": 0
+        "misc": -2
       },
       "will": {
         "misc": 0
@@ -63,7 +63,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Trandoshan Nonheroic 6</p><ul><li>Carries: Pack with Assorted Electronic and Mechanical Equipment</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 14 here, 12 printed</li></ul>"
+    "notes": "<p>Medium Trandoshan Nonheroic 6</p><ul><li>Carries: Pack with Assorted Electronic and Mechanical Equipment</li></ul>"
   },
   "prototypeToken": {
     "name": "Trandoshan Scavenger",
@@ -703,7 +703,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "damageMisc": -2
       },
       "effects": [],
       "folder": null,

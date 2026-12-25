@@ -74,7 +74,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 4/Elite Trooper 2</p><p>Dark Side Score 2</p><ul><li>Carries: Clone Trooper Armor</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Frag Grenade: +7 here, +12 printed — used without proficiency, which the block leaves out</li><li>Ion Grenade: +7 here, +12 printed — used without proficiency, which the block leaves out</li><li>Stun Grenade: +7 here, +12 printed — used without proficiency, which the block leaves out</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 4/Elite Trooper 2</p><p>Dark Side Score 2</p>"
   },
   "prototypeToken": {
     "name": "Clone Commando",
@@ -1298,7 +1298,8 @@
         "form": "",
         "stackable": true,
         "quantity": 2,
-        "plural": "Frag Grenades"
+        "plural": "Frag Grenades",
+        "attackMisc": 5
       },
       "effects": [],
       "folder": null,
@@ -1391,7 +1392,8 @@
         "form": "",
         "stackable": true,
         "quantity": 2,
-        "plural": "Ion Grenades"
+        "plural": "Ion Grenades",
+        "attackMisc": 5
       },
       "effects": [],
       "folder": null,
@@ -1464,7 +1466,8 @@
         "form": "",
         "stackable": true,
         "quantity": 2,
-        "plural": "Stun Grenades"
+        "plural": "Stun Grenades",
+        "attackMisc": 5
       },
       "effects": [],
       "folder": null,

@@ -37,7 +37,8 @@
     "rules": [],
     "description": "<p>Handheld storage device (Intelligence 10) that can display, enter and edit data and link to computer networks directly or by comlink, but cannot run programs.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "intelligence": 10
   },
   "effects": [],
   "folder": null,

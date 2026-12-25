@@ -51,19 +51,14 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Backup battery: DC 25 when ion damage has put the ship at the bottom of the condition track moves it +1 step; the battery is drained and must be replaced",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Runs the ship's basic functions for up to 1 hour after its power generator fails. If ion damage pushes the ship to the bottom of the condition track, the engineer can make a DC 25 Mechanics check to move it 1 step back up; this drains the battery, which must then be replaced.</p>"
+    "description": "<p>Runs the ship's basic functions for up to 1 hour after its power generator fails. If ion damage pushes the ship to the bottom of the condition track, the engineer can make a DC 25 Mechanics check to move it 1 step back up; this drains the battery, which must then be replaced.</p>",
+    "grantsUses": [
+      "mechanics-switch-to-backup-battery"
+    ]
   },
   "effects": [],
   "folder": null,

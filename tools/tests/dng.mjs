@@ -22,4 +22,11 @@ const wall = (c, kind = "permacrete", door = 0) => ({ c, door, flags: { "saga-ed
 eq("one structure, drawn in pieces", [...w.structureAt(walls, { x: 100, y: 0 }, 75)].map(q => walls.indexOf(q)).sort(), [0, 1, 2]);
 eq("a wide blast reaches every stretch in it, and no other", w.stretchesIn(wall([0, 0, 2000, 0]), { kind: "burst", radius: 4, centre: { x: 1000, y: 0 } }, 100).map(s => s.i), [6, 7, 8, 9, 10, 11, 12, 13]);
 eq("past the threshold", [w.hitStretch({ dr: 10, hp: 150, threshold: 30 }, {}, 20).steps, w.hitStretch({ dr: 10, hp: 150, threshold: 30 }, {}, 20, false, 0, true).steps], [0, 1]);
+// A trap room's hazard that comes every so many rounds (an incinerator's flare, every fifth).
+eq("a flare: with its rounds only", [["enter", 0], ["start", 0], ["round", 4], ["round", 5], ["round", 10], ["round", 0]].map(([when, r]) => d.strikesNow({ everyRounds: 5 }, when, r)), [false, false, false, true, true, false]);
+eq("the others: by where they are set to strike, never with the round", [["", "enter"], ["", "start"], ["enter", "start"], ["start", "start"], ["", "round"]].map(([inZone, when]) => d.strikesNow({ inZone }, when, 5)), [true, true, false, true, false]);
+// A heat sensor: five living beings or fewer are too few; each one more is one chance in ten more (Galaxy at War).
+eq("a heat sensor", [[5, 1], [6, 1], [6, 2], [7, 2], [9, 5], [15, 10]].map(([count, roll]) => d.heatTrips(count, roll)), [false, true, false, true, false, true]);
+// A surge: what a hazard of the station deals, 10 + half its challenge level.
+eq("a surge", [1, 8, 9, 20].map(cl => d.surgeDamage(cl)), [10, 14, 14, 20]);
 console.log(bad ? `${bad} failed` : `${n} passed`); process.exit(bad ? 1 : 0);

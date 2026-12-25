@@ -71,18 +71,28 @@
       {
         "target": "skill.deception",
         "value": -2,
-        "condition": "against law officers and other authorities while this item is in plain view",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "type": "circumstance"
+        "type": "circumstance",
+        "targetIs": [
+          "org:enforcement",
+          "org:government",
+          "org:military"
+        ]
       },
       {
         "target": "skill.persuasion",
         "value": -2,
-        "condition": "against law officers and other authorities while this item is in plain view",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "type": "circumstance"
+        "type": "circumstance",
+        "targetIs": [
+          "org:enforcement",
+          "org:government",
+          "org:military"
+        ]
       }
     ],
     "effects": [],

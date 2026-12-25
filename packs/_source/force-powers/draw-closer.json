@@ -58,7 +58,8 @@
         "duration": "manual",
         "atResult": 15,
         "movesTarget": 6,
-        "sizeUpTo": "medium"
+        "sizeUpTo": "medium",
+        "pullsBeside": true
       },
       {
         "label": "DC 20: pulls Large or smaller",
@@ -66,7 +67,8 @@
         "duration": "manual",
         "atResult": 20,
         "movesTarget": 6,
-        "sizeUpTo": "large"
+        "sizeUpTo": "large",
+        "pullsBeside": true
       },
       {
         "label": "DC 25: pulls Huge or smaller",
@@ -74,7 +76,8 @@
         "duration": "manual",
         "atResult": 25,
         "movesTarget": 6,
-        "sizeUpTo": "huge"
+        "sizeUpTo": "huge",
+        "pullsBeside": true
       },
       {
         "label": "DC 30: pulls Gargantuan or smaller",
@@ -82,7 +85,8 @@
         "duration": "manual",
         "atResult": 30,
         "movesTarget": 6,
-        "sizeUpTo": "gargantuan"
+        "sizeUpTo": "gargantuan",
+        "pullsBeside": true
       },
       {
         "applies": "self",
@@ -90,6 +94,13 @@
         "label": "Niman: 12 squares",
         "needsItem": "Niman",
         "rangeTimes": 2
+      },
+      {
+        "label": "Force Point: you choose the space",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "choosesSpace": true
       }
     ],
     "description": "<p>Lightsaber form power. You pull an enemy that is neither grabbed nor grappled into the nearest free space adjacent to you, then may make one lightsaber melee attack against it. The check sets the largest size you can pull. The power fails if no adjacent space can legally hold the target.</p>",

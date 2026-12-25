@@ -38,7 +38,7 @@
         "triggerNear": 6,
         "checkSkill": "@skill",
         "checkDc": "10",
-        "addsToRoll": "2"
+        "addsToRoll": "2 + @aidMore"
       }
     ],
     "grantedSkills": [],

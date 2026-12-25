@@ -58,10 +58,10 @@
         "naturalArmor": 15
       },
       "fortitude": {
-        "misc": 0
+        "misc": 11
       },
       "will": {
-        "misc": 0
+        "misc": 11
       }
     },
     "skills": {
@@ -70,7 +70,7 @@
       },
       "stealth": {
         "trained": true,
-        "misc": 0
+        "misc": 5
       },
       "survival": {
         "trained": true
@@ -79,7 +79,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Huge Aquatic Beast 11</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 17 here, 28 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 12 here, 23 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Stealth: +10 here, +15 printed</li></ul>"
+    "notes": "<p>Huge Aquatic Beast 11</p>"
   },
   "prototypeToken": {
     "name": "Marsh Haunt",
@@ -833,14 +833,24 @@
         "description": "<p>Cannot drown in water and makes no Swim checks.</p>",
         "modifiers": [
           {
-            "target": "skill.swim",
-            "value": 0,
+            "target": "use.sure",
+            "value": 1,
             "formula": "",
-            "condition": "Aquatic: no check needed to swim; cannot drown",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "type": ""
+            "type": "",
+            "kind": "",
+            "action": "",
+            "per": "",
+            "onlyFor": [
+              "swim-swim",
+              "endurance-swim-tread-water"
+            ]
           }
+        ],
+        "immune": [
+          "drowning"
         ]
       },
       "folder": null,
@@ -883,7 +893,8 @@
         "keywords": [
           "Fear"
         ],
-        "special": "Only creatures with line of sight to it."
+        "special": "",
+        "needsSight": true
       },
       "folder": null,
       "sort": 13000

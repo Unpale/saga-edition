@@ -44,6 +44,7 @@
     "description": "<p>Find a specific individual, either someone known by name or someone who has the skill, item or information you need. The DC is 15 for a target who is fairly easy to find; for one who is not well known or has taken steps to hide, the DC is 25 and the information costs 500 credits in bribes. Each check represents 1d6 hours; a trained character may halve that by raising the DC by 10, declared before rolling.</p>",
     "common": true,
     "takes": "1d6",
-    "takesUnit": "hour"
+    "takesUnit": "hour",
+    "learns": "gm"
   }
 }

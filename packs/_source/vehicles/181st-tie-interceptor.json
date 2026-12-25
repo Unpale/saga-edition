@@ -55,8 +55,50 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Laser Cannons with Rapid Shot: listed at +13, (7d10+9)x2.</p><p>Laser Cannons with Double Attack: listed at +10, (6d10+9)x2 and (6d10+9)x2.</p><p>Laser Cannons with Double Attack and Rapid Shot: listed at +8, (7d10+9)x2 and (7d10+9)x2.</p><p>Attack options: Devastating Attack, Dogfight Gunner, Double Attack, Penetrating Attack, Point-Blank Shot, Precise Shot, Rapid Shot.</p><p>Crew: 1 (181st Imperial Pilot).</p><p>Defenses: Vehicle Dodge (+2).</p><p>Special actions: Battle Analysis.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 18 here, 29 printed</li><li>Flat-footed: 11 here, 22 printed</li><li>Initiative: +10 here, +24 printed</li><li>Grapple: +24 here, +31 printed</li><li>Laser Cannons: +5 here, +15 printed</li></ul>",
-    "maker": "Sienar Fleet Systems"
+    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Laser Cannons with Rapid Shot: listed at +13, (7d10+9)x2.</p><p>Laser Cannons with Double Attack: listed at +10, (6d10+9)x2 and (6d10+9)x2.</p><p>Laser Cannons with Double Attack and Rapid Shot: listed at +8, (7d10+9)x2 and (7d10+9)x2.</p><p>Crew: 1 (181st Imperial Pilot).</p><p>Defenses: Vehicle Dodge (+2).</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 18 here, 29 printed</li><li>Flat-footed: 11 here, 22 printed</li><li>Initiative: +10 here, +24 printed</li><li>Grapple: +24 here, +31 printed</li><li>Laser Cannons: +5 here, +15 printed</li></ul>",
+    "maker": "Sienar Fleet Systems",
+    "crewFeats": [
+      {
+        "uuid": "Compendium.saga-edition.talents.Item.sagaTb584afd9d00",
+        "name": "Devastating Attack",
+        "chosen": "Heavy Weapons"
+      },
+      {
+        "uuid": "Compendium.saga-edition.talents.Item.sagaT3dcf35e2a62",
+        "name": "Dogfight Gunner",
+        "chosen": ""
+      },
+      {
+        "uuid": "Compendium.saga-edition.feats.Item.sagaF732c8eef4e4",
+        "name": "Double Attack",
+        "chosen": "Heavy Weapons"
+      },
+      {
+        "uuid": "Compendium.saga-edition.talents.Item.sagaT5dbf43d338c",
+        "name": "Penetrating Attack",
+        "chosen": "Heavy Weapons"
+      },
+      {
+        "uuid": "Compendium.saga-edition.feats.Item.sagaF9ae2c99fff3",
+        "name": "Point-Blank Shot",
+        "chosen": ""
+      },
+      {
+        "uuid": "Compendium.saga-edition.feats.Item.sagaFb033a79d46c",
+        "name": "Precise Shot",
+        "chosen": ""
+      },
+      {
+        "uuid": "Compendium.saga-edition.feats.Item.sagaFab8ff779ad6",
+        "name": "Rapid Shot",
+        "chosen": ""
+      },
+      {
+        "uuid": "Compendium.saga-edition.talents.Item.sagaT2d4e47705e2",
+        "name": "Battle Analysis",
+        "chosen": ""
+      }
+    ]
   },
   "prototypeToken": {
     "name": "181st TIE Interceptor",

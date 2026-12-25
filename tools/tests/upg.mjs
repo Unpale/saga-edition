@@ -55,5 +55,7 @@ console.log(bad ? `${bad} of ${n} failed` : `upgrades: ${n} pass`);
   eq("sel single", hostChange({ selectiveFire: true }, "weapon", { ranged: true, autofire: false, single: true }).set, { "system.autofire": true });
   eq("sel burst", hostChange({ selectiveFire: true }, "weapon", { ranged: true, single: true, area: "burst" }).set, {});
   eq("ammo", hostChange({ ammoTimes: 2 }, "weapon", { ammoCapacity: 50 }), { set: { "system.ammoCapacity": 100 }, undo: { "system.ammoCapacity": 50 } });
-  console.log("tech:", p, "pass", f, "fail");
+  // A crystal that changes what a blade deals: one type set, the second taken away (Barab Ingot).
+eq("damage type set", u.alteredHost("weapon", { damageType: "energy", damageTypeAlt: "slashing" }, {}, [{ field: "damageType", how: "set", value: "fire" }, { field: "damageTypeAlt", how: "set", value: "" }, { field: "damageType", how: "set", value: "nonsense" }]), { damageType: "fire", damageTypeAlt: "" });
+console.log("tech:", p, "pass", f, "fail");
 }

@@ -1,0 +1,46 @@
+{
+  "_id": "sagaK017eeeaab31",
+  "name": "Connect a Cotterdam",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "pilot"
+    ],
+    "key": "pilot-connect-cotterdam",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "Failing by 10 or more is a collision.",
+    "tiers": [],
+    "description": "<p>Each of the two ships' pilots makes the check to join them.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Collision",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "The two ships collide.",
+        "modifiers": [],
+        "atResult": 0,
+        "atMargin": 0,
+        "atFailBy": 10
+      }
+    ]
+  }
+}

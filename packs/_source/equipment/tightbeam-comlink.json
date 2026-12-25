@@ -34,7 +34,9 @@
     "chosenDefense": "reflex",
     "modifiers": [],
     "effects": [],
-    "rules": [],
+    "rules": [
+      "comlink"
+    ],
     "description": "<p>Helmet-mounted add-on for a comlink that exchanges encrypted laser messages with another tightbeam user in line of sight, ignoring penalties from darkness, smoke and other atmospheric hazards. Passive interception fails unless the eavesdropper is directly in the beam's path.</p><p><em>Data types Audio.</em></p>",
     "stackable": false,
     "size": "diminutive"

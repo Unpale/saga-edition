@@ -51,15 +51,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "Advanced space mine: dropped as a swift action along your movement path; it attacks at +10 as an area attack on all ships in its square (half damage on a miss)",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,

@@ -84,7 +84,10 @@
         "form": ""
       }
     ],
-    "description": "<p>The armor or energy shield gives damage reduction 5 against stun damage. Its equipment bonus to Fortitude Defense is 1 lower, to a minimum of 0.</p>"
+    "description": "<p>The armor or energy shield gives damage reduction 5 against stun damage. Its equipment bonus to Fortitude Defense is 1 lower, to a minimum of 0.</p>",
+    "onlyHas": [
+      "fortitude"
+    ]
   },
   "effects": [],
   "folder": null,

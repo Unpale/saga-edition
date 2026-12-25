@@ -39,16 +39,42 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "skill.all",
-        "value": 0,
-        "condition": "Improved Coordination Circuitry: aiding another droid with the circuitry on the keyed skill gives +4 (must be trained in that skill)",
-        "group": "",
-        "useSkill": ""
+        "label": "With a droid that has it for the same skill",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "text": "",
+        "modifiers": [
+          {
+            "target": "skill.@skill",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "addTo": "Aid Another",
+        "onlyShared": true,
+        "triggerTags": [
+          "@chosen"
+        ]
       }
     ],
-    "effects": [],
     "rules": [],
     "description": "<p>Each circuit is tied to one skill. When the droid aids another droid that also has the circuitry on that skill, the aid bonus becomes +4. The aiding droid must be trained in the skill.</p>",
     "builtInWeapons": [],

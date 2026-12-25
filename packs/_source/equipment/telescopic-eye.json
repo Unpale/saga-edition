@@ -40,7 +40,11 @@
         "value": 0,
         "condition": "Telescopic eye: range penalties apply every 20 squares instead of every 10",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "perception-notice-targets",
+          "perception-long-range-spotter"
+        ]
       }
     ],
     "effects": [],

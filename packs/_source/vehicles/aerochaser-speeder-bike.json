@@ -55,11 +55,12 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>",
+    "notes": "",
     "kinds": [
       "speederBike"
     ],
-    "maker": "Lhosan Industries"
+    "maker": "Lhosan Industries",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "AeroChaser Speeder Bike",

@@ -38,12 +38,27 @@
         "ends": true
       }
     ],
-    "special": "This refined batch is made so that it does not affect Twi'leks.",
+    "special": "",
     "description": "<p>A weakened, refined form of a powerful chemical weapon.</p>",
     "kinds": [
       "contact",
       "poison"
     ],
-    "grade": null
+    "grade": null,
+    "versus": [
+      {
+        "species": "Twi'lek",
+        "sizeUnder": "",
+        "sense": "",
+        "rule": "",
+        "status": "",
+        "armored": false,
+        "attack": 0,
+        "immune": true,
+        "sure": false,
+        "growDice": 0,
+        "killsAtThreshold": false
+      }
+    ]
   }
 }

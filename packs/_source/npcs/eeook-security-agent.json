@@ -54,13 +54,13 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": 1
       },
       "fortitude": {
-        "misc": 0
+        "misc": 1
       },
       "will": {
-        "misc": 0
+        "misc": 1
       }
     },
     "skills": {
@@ -80,7 +80,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Near-Human Scout 6</p><ul><li>Carries: Eeook Security Uniform</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Blaster Carbine (Retractable Stock Folded): +6 here, +7 printed</li><li>Reflex: 22 here, 23 printed</li><li>Fortitude: 18 here, 19 printed</li><li>Will: 18 here, 19 printed</li></ul>"
+    "notes": "<p>Medium Near-Human Scout 6</p><ul><li>Carries: Eeook Security Uniform</li></ul>"
   },
   "prototypeToken": {
     "name": "Eeook Security Agent",
@@ -1173,7 +1173,8 @@
         "quantity": 1,
         "tags": [
           "blaster"
-        ]
+        ],
+        "attackMisc": 1
       },
       "effects": [],
       "folder": null,

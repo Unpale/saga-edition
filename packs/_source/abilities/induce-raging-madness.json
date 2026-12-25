@@ -20,7 +20,8 @@
       "Mind-Affecting"
     ],
     "recurs": "turnStart",
-    "endsOnMissBy": 5
+    "endsOnMissBy": 5,
+    "special": ""
   },
   "flags": {
     "saga-edition": {

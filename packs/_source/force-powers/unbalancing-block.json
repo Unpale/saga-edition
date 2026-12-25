@@ -66,11 +66,9 @@
           {
             "value": 0,
             "condition": "",
-            "target": "damage.melee",
+            "target": "damage.all",
             "dice": 2,
-            "when": [
-              "lightsaber"
-            ]
+            "versus": "target"
           }
         ],
         "needsItem": "Trakata",

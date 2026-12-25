@@ -62,8 +62,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>",
-    "maker": "SoroSuub"
+    "notes": "",
+    "maker": "SoroSuub",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "JG-8 Luxury Landspeeder",

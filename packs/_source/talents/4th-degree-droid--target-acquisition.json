@@ -71,7 +71,10 @@
         "addTo": "",
         "text": "Acquired target of {source}.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "markNeeds": [
+          "inSight"
+        ]
       }
     ],
     "grantedSkills": [],

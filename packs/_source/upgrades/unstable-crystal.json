@@ -65,7 +65,7 @@
         "value": 0,
         "formula": "",
         "type": "",
-        "condition": "with this lightsaber: +1 die of its damage, rolled after the doubling",
+        "condition": "1 die more, added once the damage is doubled",
         "group": "",
         "useSkill": "",
         "skillUse": "",
@@ -79,28 +79,8 @@
         "onlyFor": [],
         "on": "crit",
         "confirm": false,
-        "dice": 0
-      },
-      {
-        "target": "attack.all",
-        "value": 0,
-        "formula": "",
-        "type": "",
-        "condition": "with this lightsaber: the blade goes out, and cannot be lit again until after the end of your next turn",
-        "group": "",
-        "useSkill": "",
-        "skillUse": "",
-        "kind": "",
-        "keep": "second",
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "state": [],
-        "onlyFor": [],
-        "on": "natural1",
-        "confirm": false,
-        "dice": 0
+        "dice": 1,
+        "afterCrit": true
       }
     ],
     "effects": [],
@@ -113,7 +93,8 @@
     "description": "<p>A critical hit with the lightsaber deals 1 more die of damage, added after the damage is multiplied. On a natural 1 on an attack roll the blade goes out and cannot be lit again until after the end of your next turn.</p><p>Only the one who built the lightsaber and is attuned to it has the crystal's benefit. Attuning takes a Force Point and a full-round action. The benefit takes the place of the usual +1 on attack rolls.</p><p>Building a lightsaber with it is 5 harder: +5 to the construction DC. A lightsaber has one crystal, set when it is built.</p>",
     "bladeColor": "red",
     "buildDcAdd": 5,
-    "growDc": 20
+    "growDc": 20,
+    "fumble": "out"
   },
   "effects": [],
   "folder": null,

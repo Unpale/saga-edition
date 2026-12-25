@@ -23,7 +23,8 @@
         "action": "reaction",
         "grants": "askAid",
         "checkSkill": "useTheForce",
-        "within": 6
+        "within": 6,
+        "asksOnly": "Farseeing"
       }
     ],
     "grantedSkills": [],

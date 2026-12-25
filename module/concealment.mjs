@@ -159,7 +159,7 @@ export function concealmentForTokens(from, target, { melee = false } = {}) {
     || ((f.concealsAlso === "marked") && !!them.effects?.some(x => x.active && (x.flags?.[ID]?.fromActor === f.fromActor) && (x.flags[ID].mark === f.mark)));
   const marked = !!me?.effects?.some(e => e.active && them && ((e.flags?.[ID]?.allConcealed === "concealment") || (e.flags?.[ID]?.givesConcealment && hides(e.flags[ID]))));
   if ( rules.has("ignoresConcealment") || them?.system.rules?.has("noConcealment") ) return { level: "none", why: [], distance };
-  const lost = !!me?.effects?.some(e => e.active && them && ((e.flags?.[ID]?.allConcealed === "total") || (e.flags?.[ID]?.givesTotalConcealment && hides(e.flags[ID]))));
+  const lost = rules.has("allConcealedTotal") || !!me?.effects?.some(e => e.active && them && ((e.flags?.[ID]?.allConcealed === "total") || (e.flags?.[ID]?.givesTotalConcealment && hides(e.flags[ID]))));
   // (At home in the dark: in poor light nobody without darkvision sees it at all.)
   const light = lightOn(scene, space, grid, target.elevation ?? 0), gloom = ["dim", "dark"].includes(light) && !!them?.system.rules?.has("hidesInPoorLight") && !kinds.includes("darkvision");
   const own = Math.max((lost || gloom) ? 2 : 0, marked ? 1 : 0, them?.statuses?.has("totalConcealment") ? 2 : 0, them?.statuses?.has("concealed") ? 1 : 0,

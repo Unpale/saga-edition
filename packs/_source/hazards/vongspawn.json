@@ -37,12 +37,38 @@
         "ends": true
       }
     ],
-    "special": "A victim pushed to the bottom of the condition track dies instead of falling unconscious, and Force Points cannot prevent that death. A Destiny Point can turn one of its hits into a miss, stopping the disease. A survivor becomes a Vongspawn: the persistent condition stays until cured, it cannot wear normal armor, and when it hits with an unarmed attack it makes a secondary attack (1d20+10 vs Fortitude) that infects the target on a hit.",
-    "description": "<p>A mutating disease spread by the unarmed attacks of those already infected.</p>",
+    "special": "A survivor becomes a Vongspawn: the persistent condition stays until cured, it cannot wear normal armor, and when it hits with an unarmed attack it makes a secondary attack (1d20+10 vs Fortitude) that infects the target on a hit.",
+    "description": "<p>A mutating disease spread by the unarmed attacks of those already infected.</p><p>A Destiny Point can turn one of its hits into a miss, stopping the disease.</p>",
     "kinds": [
       "contact",
       "disease"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "bottom",
+        "margin": 0,
+        "label": "dies: no Force Point saves it",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": true,
+        "final": true,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

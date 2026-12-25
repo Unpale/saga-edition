@@ -575,6 +575,55 @@ async function darkDeed(leader, actor) {
 /** What parting with a follower changes. It keeps the level it has come to, and is its own from then on. */
 const letGo = actor => ({ "system.follower.released": true, "system.level": actor.system.level });
 
+/**
+ * The way straight from one square towards another, a square at a time and no farther than so many squares (a diagonal step past the
+ * first counting as two): offsets in squares from where the mover stands.
+ */
+export function wayToward(from, to, squares) {
+  const dx = to.x - from.x, dy = to.y - from.y, most = Math.max(Math.abs(dx), Math.abs(dy)), out = [];
+  for ( let i = 1; i <= Math.round(most); i++ ) {
+    const p = { x: Math.round((dx / most) * i) || 0, y: Math.round((dy / most) * i) || 0 }, a = Math.abs(p.x), d = Math.abs(p.y);
+    if ( ((Math.max(a, d) <= 1) ? Math.max(a, d) : a + d) > squares ) break;
+    out.push(p);
+  }
+  return out;
+}
+
+/**
+ * One of a leader's followers moves straight at a creature, no farther than its speed (Diversion Attack): which follower is picked when
+ * there are several, and how far by a click on the map. It stops before a wall, an enemy in the way and the creature itself, and does
+ * not end in anybody's square.
+ */
+export async function moveFollowerAt(leader, target, why) {
+  const aim = target?.token ?? target?.getActiveTokens?.(false, true)[0] ?? null, scene = aim?.parent;
+  if ( !aim || (scene !== globalThis.canvas?.scene) ) return null;
+  const mine = followersOf(leader).filter(a => !a.system.helpless && !a.statuses?.has("dead")).map(a => ({ actor: a, token: tokenOn(a, scene) })).filter(x => x.token);
+  if ( !mine.length ) return void ui.notifications.warn(F("noneOnMap", { name: leader.name }));
+  const picked = (mine.length === 1) ? mine[0].actor : await pickFrom(mine.map(x => ({ id: x.actor.id, name: x.actor.name, img: x.actor.img, words: "" })), { title: why });
+  const got = picked ? mine.find(x => x.actor.id === picked.id) : null;
+  if ( !got ) return null;
+  const doc = got.token, g = scene.grid.size, w = doc.width * g, h = doc.height * g, speed = got.actor.system.movement?.total ?? got.actor.system.speed ?? 6;
+  const mid = t => ({ x: t.x + ((t.width * g) / 2), y: t.y + ((t.height * g) / 2) }), over = (x, y, t) => (x < t.x + (t.width * g)) && (t.x < x + w) && (y < t.y + (t.height * g)) && (t.y < y + h);
+  const test = globalThis.CONFIG?.Canvas?.polygonBackends?.move, others = scene.tokens.filter(t => (t !== doc) && t.actor && !t.hidden), stops = [];
+  let last = { x: 0, y: 0 };
+  for ( const step of wayToward({ x: mid(doc).x / g, y: mid(doc).y / g }, { x: mid(aim).x / g, y: mid(aim).y / g }, speed) ) {
+    const x = doc.x + (step.x * g), y = doc.y + (step.y * g), a = { x: mid(doc).x + (last.x * g), y: mid(doc).y + (last.y * g), elevation: doc.elevation ?? 0 }, b = { x: mid(doc).x + (step.x * g), y: mid(doc).y + (step.y * g), elevation: doc.elevation ?? 0 };
+    let walled = false;
+    try { walled = !!test?.testCollision(a, b, { type: "move", mode: "any" }); } catch { walled = false; }
+    if ( walled || over(x, y, aim) || others.some(t => (t.disposition !== doc.disposition) && over(x, y, t)) ) break;
+    if ( !others.some(t => over(x, y, t)) ) stops.push({ x, y, n: Math.max(Math.abs(step.x), Math.abs(step.y)) <= 1 ? Math.max(Math.abs(step.x), Math.abs(step.y)) : Math.abs(step.x) + Math.abs(step.y) });
+    last = step;
+  }
+  if ( !stops.length ) return void ui.notifications.warn(F("noWayToward", { name: doc.name, target: aim.name }));
+  // (How far along that way: the click nearest to one of its squares.)
+  const { pickPlace } = await import("./triggers.mjs"), at = (stops.length === 1) ? stops[0] : await pickPlace(doc, Infinity, why);
+  if ( !at ) return null;
+  const to = stops.reduce((best, s) => (Math.hypot(s.x - at.x, s.y - at.y) < Math.hypot(best.x - at.x, best.y - at.y)) ? s : best);
+  if ( doc.isOwner ) await doc.update({ x: to.x, y: to.y }); else await relay("pushToken", { uuid: doc.uuid, x: to.x, y: to.y });
+  await say(got.actor, F("movesToward", { name: doc.name, n: to.n, target: aim.name, why }));
+  return to;
+}
+
 /** The nearest free square beside a token, for someone this wide. */
 export function besideOf(token, taken, grid, wide = 1) {
   const step = grid, clash = (x, y) => taken.some(t => (x < t.x + t.w) && (t.x < x + (wide * grid)) && (y < t.y + t.h) && (t.y < y + (wide * grid)));

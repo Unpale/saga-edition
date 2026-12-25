@@ -83,7 +83,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Soldier 7/Scout 3/Elite Trooper 3</p><ul><li>Talent not in the compendium: Multiattack Proficiency (Rifles) (2)</li><li>Carries: SpecForce Armor</li></ul>"
+    "notes": "<p>Medium Soldier 7/Scout 3/Elite Trooper 3</p><ul><li>Talent not in the compendium: Multiattack Proficiency (Rifles) (2)</li></ul>"
   },
   "prototypeToken": {
     "name": "SpecForce Elite Soldier",

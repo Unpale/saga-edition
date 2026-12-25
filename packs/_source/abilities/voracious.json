@@ -11,9 +11,10 @@
         "value": -5,
         "formula": "",
         "type": "",
-        "condition": "ignoring hunger",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "skillUse": "endurance-ignore-hunger"
       }
     ]
   },

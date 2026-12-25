@@ -54,7 +54,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 0 · Licensed · 7,990 credits · May be played as a droid hero</p><p>Languages: Basic (understand only), Binary, 2 Unassigned</p><ul><li>System not in the compendium: Sensor Pack</li><li>Carries: Circular Saw</li><li>Carries: Laser Welder</li></ul>"
+    "notes": "<p>CL 0 · Licensed · 7,990 credits · May be played as a droid hero</p><p>Languages: Basic (understand only), Binary, 2 Unassigned</p><ul><li>Carries: Circular Saw</li><li>Carries: Laser Welder</li></ul>"
   },
   "prototypeToken": {
     "name": "R8-Series Astromech Droid",
@@ -1264,6 +1264,78 @@
       "effects": [],
       "folder": null,
       "sort": 21000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "3f1e5f7c57c9cbef",
+      "name": "Sensor Pack",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Detection and Surveillance",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 9,
+        "cost": 1500,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [
+          {
+            "label": "Sensor Pack",
+            "applies": "self",
+            "duration": "turnEnd",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "Scanning with a sensor pack: +5 circumstance bonus on Perception checks until the end of your next turn.",
+            "modifiers": [
+              {
+                "target": "skill.perception",
+                "value": 5,
+                "condition": "",
+                "group": "",
+                "useSkill": "",
+                "type": "circumstance"
+              }
+            ]
+          }
+        ],
+        "rules": [],
+        "description": "<p>Portable scanner that reports general details on comm signals, life forms and hazards within 1 km. Operating it takes a standard action and gives a +5 circumstance bonus on your Perception checks until the end of your next turn.</p>",
+        "stackable": false,
+        "size": "small"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 22000,
       "ownership": {
         "default": 0
       },

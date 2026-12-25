@@ -40,7 +40,7 @@
     "senses": [],
     "immunities": [],
     "damageReduction": 0,
-    "credits": 0,
+    "credits": 70,
     "forcePoints": {
       "value": 0
     },
@@ -69,7 +69,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Small Jawa Nonheroic 6</p><p>Attack options: Scavenger</p><ul><li>Carries: Credits</li><li>Carries: Satchel</li></ul>"
+    "notes": "<p>Small Jawa Nonheroic 6</p><p>Attack options: Scavenger</p><ul><li>Carries: Satchel</li></ul>"
   },
   "prototypeToken": {
     "name": "Jawa Scavenger",
@@ -653,7 +653,8 @@
         "generator": "",
         "onGenerator": false,
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "damageMisc": 3
       },
       "effects": [],
       "folder": null,

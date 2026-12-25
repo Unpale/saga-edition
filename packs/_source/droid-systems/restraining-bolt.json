@@ -41,13 +41,6 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Restraining Bolt: DC 10 as a full-round action to attach or remove; DC 15 to remove your own after the Charisma check",
-        "group": "",
-        "useSkill": ""
-      },
-      {
         "target": "ability.cha",
         "value": 0,
         "condition": "Restraining Bolt: heuristic droid, standard action, DC 20 to start removing its own bolt; on a failure no retry for 24 hours",

@@ -34,9 +34,22 @@
         "ends": true
       }
     ],
-    "special": "Until treated, whenever the victim rolls a natural 1 on an attack roll, its next attack roll before the end of the encounter must target an ally.",
+    "special": "",
     "description": "<p>Reading ancient Sith writings can unhinge the mind of an unprepared reader.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "modifiers": [
+      {
+        "target": "defense.will",
+        "value": -5,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "carries": [
+      "natural1AtAlly"
+    ]
   }
 }

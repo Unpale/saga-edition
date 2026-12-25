@@ -69,7 +69,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 17 printed</li><li>Flat-footed: 14 here, 15 printed</li></ul>"
+    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 17 printed</li><li>Flat-footed: 14 here, 15 printed</li></ul>",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "Armored Groundcar",

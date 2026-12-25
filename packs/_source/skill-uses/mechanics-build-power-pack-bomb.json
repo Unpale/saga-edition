@@ -1,0 +1,64 @@
+{
+  "_id": "sagaK8393655343e",
+  "name": "Build a Power Pack Bomb",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-build-power-pack-bomb",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "A plain bomb",
+        "dc": 15,
+        "auto": ""
+      },
+      {
+        "label": "With a timing device",
+        "dc": 25,
+        "auto": ""
+      }
+    ],
+    "adjust": [
+      {
+        "label": "Tech Specialist",
+        "value": -5,
+        "to": "dc",
+        "auto": "hasItem:tech specialist"
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "Failing by 10 or more, or failing at all with a timing device, sets it off at once.",
+    "tiers": [],
+    "description": "<p>Turn a power pack into an explosive.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "It goes off",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "The bomb goes off at once.",
+        "modifiers": [],
+        "atResult": 0,
+        "atMargin": 0,
+        "atFailBy": 10
+      }
+    ]
+  }
+}

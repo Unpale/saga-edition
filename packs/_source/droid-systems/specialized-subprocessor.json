@@ -39,20 +39,13 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.all",
-        "value": 0,
-        "condition": "Specialized Subprocessor: one extra swift action each turn, only for an action using the chosen skill",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Gives the droid one extra swift action each turn, usable only for an action related to a single skill chosen when the subprocessor is made. A droid can have only one.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "extraSwift": true
   },
   "effects": [],
   "folder": null,

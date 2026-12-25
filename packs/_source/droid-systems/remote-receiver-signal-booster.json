@@ -41,20 +41,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Remote Receiver Signal Booster: remote receiver range +50%; DC 30 to extend it up to +100% for 1 hour",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Extends the range at which the droid's remote receiver stays linked to its remote processor by 50%. With a DC 30 Use Computer check the droid can raise the extension to as much as 100% for 1 hour.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "grantsUses": [
+      "use-computer-boost-receiver-signal"
+    ]
   },
   "effects": [],
   "folder": null,

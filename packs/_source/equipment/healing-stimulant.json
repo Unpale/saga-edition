@@ -54,7 +54,8 @@
     "description": "<p>Used as part of First Aid: each stimulant lets the recipient receive First Aid one more time that day. The recipient moves -1 persistent step on the condition track, removed only by 8 hours of rest.</p>",
     "stackable": true,
     "size": "fine",
-    "plural": "Healing Stimulants"
+    "plural": "Healing Stimulants",
+    "dose": true
   },
   "effects": [],
   "folder": null,

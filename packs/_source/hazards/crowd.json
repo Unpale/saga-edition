@@ -43,9 +43,55 @@
         "ends": false
       }
     ],
-    "special": "The crowd's attitude modifies the hazard: Hostile +5 to attack and +1d10 damage; Unfriendly +2 to attack; Indifferent no change; Friendly -2 to attack; Helpful -5 to attack and -1d10 damage.",
+    "special": "",
     "description": "<p>A dense mass of people that blocks movement and can trample those caught in it.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "variants": [
+      {
+        "label": "Hostile",
+        "attack": 5,
+        "damage": "",
+        "more": "1d10",
+        "times": 1,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 0
+      },
+      {
+        "label": "Unfriendly",
+        "attack": 2,
+        "damage": "",
+        "more": "",
+        "times": 1,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 0
+      },
+      {
+        "label": "Friendly",
+        "attack": -2,
+        "damage": "",
+        "more": "",
+        "times": 1,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 0
+      },
+      {
+        "label": "Helpful",
+        "attack": -5,
+        "damage": "",
+        "more": "-1d10",
+        "times": 1,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 0
+      }
+    ]
   }
 }

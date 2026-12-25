@@ -52,25 +52,6 @@
         "used": 0,
         "when": [],
         "action": ""
-      },
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "Memory Sharing: Force users receive a Caamasi memory with DC 15 as a Reaction",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "reaction"
       }
     ],
     "effects": [],

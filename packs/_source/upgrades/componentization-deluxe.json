@@ -27,25 +27,56 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Componentization: DC 30 to identify a disguised part (or Knowledge (Technology) DC 25)",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.knowledgeTechnology",
-        "value": 0,
-        "condition": "Componentization: DC 25 to identify a disguised part (or Perception DC 30)",
-        "group": "",
-        "useSkill": ""
-      },
-      {
         "target": "attack.all",
         "value": 0,
         "condition": "Componentization: two full-round actions to assemble the item from its four parts",
         "group": "",
         "useSkill": ""
+      },
+      {
+        "target": "checkDc",
+        "value": 30,
+        "condition": "to tell a disguised part",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "perception-search"
+        ]
+      },
+      {
+        "target": "checkDc",
+        "value": 25,
+        "condition": "to tell a disguised part",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "knowledge-expert-knowledge",
+          "knowledge-common-knowledge"
+        ]
       }
     ],
     "effects": [],

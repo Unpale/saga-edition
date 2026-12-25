@@ -10,10 +10,11 @@
         "target": "skill.jump",
         "value": 10,
         "formula": "",
-        "condition": "Glide: for the distance cleared",
+        "condition": "gliding",
         "group": "",
         "useSkill": "",
-        "type": "species"
+        "type": "species",
+        "skillUse": "jump-long-jump"
       },
       {
         "target": "skill.jump",
@@ -23,7 +24,21 @@
         "group": "",
         "useSkill": "",
         "type": "",
-        "action": "move"
+        "action": "move",
+        "skillUse": "jump-long-jump"
+      },
+      {
+        "target": "use.runUp",
+        "value": 1,
+        "formula": "",
+        "condition": "gliding",
+        "group": "",
+        "useSkill": "",
+        "type": "",
+        "action": "move",
+        "kind": "",
+        "per": "",
+        "skillUse": "jump-long-jump"
       }
     ]
   },

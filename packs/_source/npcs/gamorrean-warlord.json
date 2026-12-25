@@ -48,14 +48,14 @@
       "value": 2
     },
     "threshold": {
-      "misc": 0
+      "misc": -5
     },
     "defenses": {
       "reflex": {
         "misc": 0
       },
       "fortitude": {
-        "misc": 0
+        "misc": -2
       },
       "will": {
         "misc": 0
@@ -66,7 +66,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Gamorrean Nonheroic 3/Soldier 1/Noble 1</p><p>Dark Side Score 5</p><ul><li>Carries: Various Personal Belongings</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 23 here, 21 printed</li></ul>"
+    "notes": "<p>Medium Gamorrean Nonheroic 3/Soldier 1/Noble 1</p><p>Dark Side Score 5</p><ul><li>Carries: Various Personal Belongings</li></ul>"
   },
   "prototypeToken": {
     "name": "Gamorrean Warlord",
@@ -1206,7 +1206,7 @@
         "thrown": false,
         "reach": 0,
         "carry": "carried",
-        "hands": 1,
+        "hands": 2,
         "container": "",
         "availability": [],
         "ignoresDR": false,

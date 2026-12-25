@@ -509,7 +509,8 @@
             "value": -2,
             "condition": ""
           }
-        ]
+        ],
+        "special": ""
       },
       "folder": null,
       "sort": 10000

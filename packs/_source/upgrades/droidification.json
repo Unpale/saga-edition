@@ -27,11 +27,27 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Droidification: DC 25 to notice that the item posing as normal equipment is a droid",
+        "target": "checkDc",
+        "value": 25,
+        "condition": "to notice it is a droid",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "perception-search",
+          "perception-notice-targets"
+        ]
       }
     ],
     "effects": [],

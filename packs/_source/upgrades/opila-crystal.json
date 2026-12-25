@@ -65,7 +65,7 @@
         "value": 0,
         "formula": "",
         "type": "",
-        "condition": "with this lightsaber: +1 die of its damage, rolled after the doubling",
+        "condition": "1 die more, added once the damage is doubled",
         "group": "",
         "useSkill": "",
         "skillUse": "",
@@ -79,7 +79,8 @@
         "onlyFor": [],
         "on": "crit",
         "confirm": false,
-        "dice": 0
+        "dice": 1,
+        "afterCrit": true
       }
     ],
     "effects": [],

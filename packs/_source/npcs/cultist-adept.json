@@ -77,7 +77,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 3/Noble 4</p><p>Dark Side Score 10</p><ul><li>Carries: Blood-Spattered Robes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Heavy Slugthrower Pistol: +5 here, +6 printed</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 3/Noble 4</p><p>Dark Side Score 10</p><ul><li>Carries: Blood-Spattered Robes</li></ul>"
   },
   "prototypeToken": {
     "name": "Cultist Adept",
@@ -1069,7 +1069,8 @@
         "generator": "",
         "onGenerator": false,
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "attackMisc": 1
       },
       "effects": [],
       "folder": null,

@@ -299,7 +299,8 @@
             "type": "",
             "condition": "catching itself when falling: no increase to the DC",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "skillUse": "climb-catching-yourself-when-falling"
           }
         ]
       },

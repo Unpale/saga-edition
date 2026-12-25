@@ -32,20 +32,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Targeting Beacon: DC 10 to change its light frequency",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Marker that attaches magnetically or spikes into the ground and pulses visible, infrared or ultraviolet light, tunable so only allies who know the setting notice it. Changing the frequency takes a DC 10 Mechanics check. The visible pulse can be seen up to 2 km away in clear weather with line of sight.</p><p><em>Data types N/A.</em></p>",
     "stackable": false,
-    "size": "fine"
+    "size": "fine",
+    "grantsUses": [
+      "mechanics-retune-targeting-beacon"
+    ]
   },
   "effects": [],
   "folder": null,

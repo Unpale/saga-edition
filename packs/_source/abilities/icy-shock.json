@@ -10,7 +10,7 @@
     "damage": "5",
     "steps": -1,
     "trigger": "Its natural weapon deals damage above the target's damage threshold.",
-    "special": "Arctic creatures are immune.",
+    "special": "",
     "effects": [
       {
         "label": "Icy Shock",
@@ -23,6 +23,21 @@
         ],
         "damage": "5",
         "steps": -1
+      }
+    ],
+    "versus": [
+      {
+        "species": "",
+        "sizeUnder": "",
+        "sense": "",
+        "rule": "arctic",
+        "status": "",
+        "armored": false,
+        "attack": 0,
+        "immune": true,
+        "sure": false,
+        "growDice": 0,
+        "killsAtThreshold": false
       }
     ]
   },

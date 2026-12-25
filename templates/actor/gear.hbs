@@ -4,6 +4,7 @@
     <button type="button" class="suite-tool{{#if ledger.owe}} due{{/if}}" data-action="openLedger" data-tooltip="{{localize 'SAGA.Ledger.openTip'}}"><i class="fa-solid fa-book-open" inert></i> {{localize "SAGA.Ledger.name"}}{{#if ledger.owe}} <b>{{ledger.count}}</b>{{/if}}</button>
     {{#if shops}}<button type="button" class="suite-tool" data-open-shop><i class="fa-solid fa-store" inert></i> {{localize "SAGA.Shop.title"}}</button>{{/if}}
     <div class="readout{{#if load.warn}} warn{{/if}}" data-tooltip="{{load.tip}}"><span class="value">{{totalWeight}}<small> / {{load.heavyAt}} kg</small></span><span class="eyebrow">{{localize "SAGA.Gear.carried"}}{{#if load.warn}}: {{load.label}}{{/if}}</span></div>
+    {{#if load.dragged}}<select class="drag-on" name="flags.saga-edition.dragOn" aria-label="{{localize 'SAGA.Carry.dragOver'}}" data-tooltip="{{localize 'SAGA.Carry.dragOver'}}">{{selectOptions load.surfaces selected=load.dragOn}}</select>{{/if}}
     <div class="readout{{#if hands.over}} warn{{/if}}" {{#if hands.over}}data-tooltip="{{localize 'SAGA.Carry.tooMany'}}"{{/if}}><span class="value">{{hands.used}}<small> / {{hands.max}}</small></span><span class="eyebrow">{{localize "SAGA.Carry.hands"}}</span></div>
   </div>
   {{#if powered.length}}

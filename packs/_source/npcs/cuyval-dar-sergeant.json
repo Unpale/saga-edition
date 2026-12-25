@@ -68,7 +68,7 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 0
+        "misc": 10
       },
       "knowledgeTactics": {
         "trained": true
@@ -84,7 +84,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 4/Soldier 3/Officer 1</p><p>Dark Side Score 3</p><p><strong>Differences from the printed block</strong></p><ul><li>Vibroblade: +8 here, +7 printed</li><li>Initiative: +1 here, +11 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 4/Soldier 3/Officer 1</p><p>Dark Side Score 3</p>"
   },
   "prototypeToken": {
     "name": "Cuy'val Dar Sergeant",
@@ -1615,7 +1615,9 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 2
+        "quantity": 2,
+        "attackMisc": -1,
+        "damageMisc": -1
       },
       "effects": [],
       "folder": null,

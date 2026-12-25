@@ -43,6 +43,7 @@
     "tiers": [],
     "description": "<p>Answer a question within your field of study that calls for some expertise. The DC runs from 15 for simple questions to 25 for tough ones, and the Gamemaster may adjust it for the character's personal experience of the subject.</p>",
     "common": true,
-    "retryWait": ""
+    "retryWait": "",
+    "learns": "gm"
   }
 }

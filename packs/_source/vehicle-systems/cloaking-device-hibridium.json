@@ -60,23 +60,9 @@
         "useSkill": ""
       },
       {
-        "target": "skill.stealth",
-        "value": 0,
-        "condition": "Cloak active: the ship has total concealment and may always make a Stealth check to sneak; checks to notice it take -10, and attackers who notice it still take the concealment penalty",
-        "group": "",
-        "useSkill": ""
-      },
-      {
         "target": "attack.ranged",
-        "value": 0,
-        "condition": "Cloak active (hibridium): every other target has total concealment from this ship",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Cloak active (hibridium): every other target has total concealment from this ship",
+        "value": -5,
+        "condition": "",
         "group": "",
         "useSkill": ""
       },
@@ -87,6 +73,30 @@
         "group": "",
         "useSkill": "",
         "skillUse": "use-computer-use-sensors"
+      },
+      {
+        "target": "checked",
+        "value": -10,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "perception-notice-targets",
+          "perception-search",
+          "use-computer-use-sensors"
+        ]
       }
     ],
     "effects": [],

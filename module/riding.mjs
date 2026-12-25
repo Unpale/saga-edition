@@ -31,6 +31,11 @@ export function mountFor(actor, def) {
   return SAGA.craftKinds(mount).some(k => kinds.includes(k)) ? mount : null;
 }
 
+/**
+ * A beast not of the rider's side whose attitude toward this rider was moved to indifferent or better (its own attitude toward them, not the one
+ * it has for everyone), for one who rides what they have charmed (the rule "ridesCharmed").
+ */
+const charmed = (beast, rider) => !!rider.system.rules?.has("ridesCharmed") && ["indifferent", "friendly", "helpful"].includes(beast.flags?.[ID]?.attitudes?.[rider.id] ?? "");
 /** The creature targeted, when it can be ridden by this one. */
 export function rideable(actor) {
   const me = tokenOf(actor), them = [...(game.user?.targets ?? [])][0]?.document, order = Object.keys(SAGA.sizes);
@@ -38,7 +43,7 @@ export function rideable(actor) {
   if ( !me || !them?.actor || (them.parent !== me.parent) || (them.actor === actor) || ["vehicle", "character"].includes(them.actor.type) ) return null;
   const beast = (kindOf(them.actor) === "beast") || (!them.actor.system.hasDroidSystems && ((them.actor.system.abilities?.int?.value ?? 10) <= 2));
   if ( !beast ) return null;
-  if ( them.actor.system.hasDroidSystems || (order.indexOf(them.actor.system.size) <= order.indexOf(actor.system.size)) || (them.disposition !== me.disposition) ) return null;
+  if ( them.actor.system.hasDroidSystems || (order.indexOf(them.actor.system.size) <= order.indexOf(actor.system.size)) || ((them.disposition !== me.disposition) && !charmed(them.actor, actor)) ) return null;
   return (squaresApart(placeOf(me), placeOf(them), me.parent.grid.size) <= 1) ? them : null;
 }
 

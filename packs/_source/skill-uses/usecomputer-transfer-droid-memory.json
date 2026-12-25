@@ -13,28 +13,12 @@
     "actionTimes": 1,
     "time": "",
     "needs": [],
-    "only": "Each attempt, the droid makes a DC 15 Intelligence check or permanently loses 1d6 Intelligence.",
+    "only": "Each attempt, the droid makes a DC 15 Intelligence check or loses 1d6 Intelligence for good. The chassis is chosen before the check: the same model DC 20, another model of its degree DC 25, another degree DC 35.",
     "against": "dc",
     "dc": 0,
     "defense": "",
     "opposed": "",
-    "dcs": [
-      {
-        "label": "Same model",
-        "dc": 20,
-        "auto": ""
-      },
-      {
-        "label": "Different model, same degree",
-        "dc": 25,
-        "auto": ""
-      },
-      {
-        "label": "Different model, different degree",
-        "dc": 35,
-        "auto": ""
-      }
-    ],
+    "dcs": [],
     "adjust": [],
     "take10": true,
     "take20": true,
@@ -44,6 +28,7 @@
     "tiers": [],
     "description": "<p>Load a droid's saved programming into a new chassis and droid brain.</p>",
     "common": false,
-    "effects": []
+    "effects": [],
+    "droidWork": "transfer"
   }
 }

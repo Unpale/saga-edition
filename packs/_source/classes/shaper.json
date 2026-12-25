@@ -69,7 +69,11 @@
         "type": "",
         "condition": "Shaper Lore: checks concerning biotech",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "knowledge-expert-knowledge",
+          "knowledge-common-knowledge"
+        ]
       },
       {
         "target": "skill.treatInjury",

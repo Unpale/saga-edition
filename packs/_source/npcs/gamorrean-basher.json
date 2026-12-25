@@ -48,7 +48,7 @@
       "value": 1
     },
     "threshold": {
-      "misc": 0
+      "misc": -5
     },
     "defenses": {
       "reflex": {
@@ -66,7 +66,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Gamorrean Soldier 3</p><p>Dark Side Score 3</p><ul><li>Carries: Gamorrean Warmace</li></ul>"
+    "notes": "<p>Medium Gamorrean Soldier 3</p><p>Dark Side Score 3</p>"
   },
   "prototypeToken": {
     "name": "Gamorrean Basher",
@@ -973,7 +973,8 @@
         "group": "Simple Weapons",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +8 to hit, 1d10+10.</p>"
+        "description": "<p>Listed at +8 to hit, 1d10+10.</p>",
+        "damageMisc": 4
       },
       "_id": "443bfc08571a7b79",
       "folder": null,

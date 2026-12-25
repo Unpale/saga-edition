@@ -51,9 +51,50 @@
         "ends": false
       }
     ],
-    "special": "When a fallen target tries to stand, the ice makes an attack of opportunity at -5; on a hit the target falls prone again but takes no further damage. Gear that gives grip on ice, such as spiked boots, avoids the attack, as do vehicles that do not touch the ground.",
+    "special": "",
     "description": "<p>Slick ice that makes anyone moving across it likely to fall.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "variants": [
+      {
+        "label": "A fallen creature stands up",
+        "attack": -5,
+        "damage": "0",
+        "more": "",
+        "times": 1,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 0
+      }
+    ],
+    "versus": [
+      {
+        "species": "",
+        "sizeUnder": "",
+        "sense": "",
+        "rule": "iceGrip",
+        "status": "",
+        "armored": false,
+        "attack": 0,
+        "immune": true,
+        "sure": false,
+        "growDice": 0,
+        "killsAtThreshold": false
+      },
+      {
+        "species": "",
+        "sizeUnder": "",
+        "sense": "",
+        "rule": "offGround",
+        "status": "",
+        "armored": false,
+        "attack": 0,
+        "immune": true,
+        "sure": false,
+        "growDice": 0,
+        "killsAtThreshold": false
+      }
+    ]
   }
 }

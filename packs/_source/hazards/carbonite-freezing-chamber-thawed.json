@@ -31,12 +31,13 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "The persistent condition is removed only by 8 hours of rest.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>The shock of being released from carbonite.</p>"
+    "description": "<p>The shock of being released from carbonite.</p>",
+    "persistentNote": "only 8 hours of rest"
   }
 }

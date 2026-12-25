@@ -73,7 +73,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 3/Soldier 8/Elite Trooper 5</p><p><strong>Differences from the printed block</strong></p><ul><li>Combat Gloves: +19 here, +18 printed</li><li>Gun Club: +19 here, +18 printed</li></ul>"
+    "notes": "<p>Medium Nonheroic 3/Soldier 8/Elite Trooper 5</p>"
   },
   "prototypeToken": {
     "name": "Elite Warrior",
@@ -1873,7 +1873,9 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "attackMisc": -1,
+        "damageMisc": -1
       },
       "effects": [],
       "folder": null,
@@ -2109,7 +2111,9 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +18 to hit, 1d6+9.</p>"
+        "description": "<p>Listed at +18 to hit, 1d6+9.</p>",
+        "attackMisc": -1,
+        "damageMisc": -1
       },
       "_id": "416ee8fd92aad9c5",
       "folder": null,

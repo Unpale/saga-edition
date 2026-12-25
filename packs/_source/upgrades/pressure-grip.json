@@ -59,31 +59,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "defense.reflex",
-        "value": 0,
-        "formula": "",
-        "type": "",
-        "condition": "disarmed of this lightsaber, its blade goes out at once",
-        "group": "",
-        "useSkill": "",
-        "skillUse": "",
-        "kind": "",
-        "keep": "second",
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [
-          "disarm"
-        ],
-        "state": [],
-        "onlyFor": [],
-        "on": "",
-        "confirm": false,
-        "dice": 0
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",

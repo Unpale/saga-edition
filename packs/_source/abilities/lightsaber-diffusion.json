@@ -17,7 +17,8 @@
     "answersOnly": [
       "Lightsabers"
     ],
-    "damageType": "energy"
+    "damageType": "energy",
+    "special": ""
   },
   "flags": {
     "saga-edition": {

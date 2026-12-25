@@ -14,13 +14,7 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.initiative",
-        "value": 0,
-        "condition": "that turn you must use Share Talent or a Commando, Leadership or Military Tactics talent"
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "applies": "self",
@@ -28,7 +22,8 @@
         "label": "Act before every ally this round",
         "setsInitiative": "@first",
         "oneRound": true,
-        "uses": "1"
+        "uses": "1",
+        "text": "This turn: Share Talent, or a talent of the Commando, Leadership or Military Tactics tree."
       }
     ],
     "grantedSkills": [],

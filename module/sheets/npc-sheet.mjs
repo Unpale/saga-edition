@@ -105,6 +105,22 @@ export class SagaNpcSheet extends SagaActorSheet {
       const item = this.actor.items.get(input.closest("[data-item-id]")?.dataset.itemId);
       return item?.update({ "system.levels": Math.clamp(Math.trunc(Number(input.value)) || 0, 0, 20) });
     });
+    // A weapon's attack, adjusted to what its statistics block prints: a Misc box on its row, the GM's.
+    if ( game.user.isGM && this.isEditable ) for ( const row of this.element.querySelectorAll(".attacks .item-row[data-item-id]") ) {
+      const item = this.actor.items.get(row.dataset.itemId), button = row.querySelector("[data-action=rollWeaponAttack]");
+      if ( (item?.type !== "weapon") || !button || row.querySelector(".attack-misc") ) continue;
+      const tip = foundry.utils.escapeHTML(game.i18n.localize("SAGA.Item.AttackMisc"));
+      button.insertAdjacentHTML("beforebegin", `<input type="number" class="attack-misc" value="${item.system.attackMisc ?? 0}" aria-label="${tip}" data-tooltip="${tip}">`);
+      const input = row.querySelector(".attack-misc");
+      input.addEventListener("change", () => item.update({ "system.attackMisc": Math.trunc(Number(input.value)) || 0 }));
+      // ... and its damage, beside its damage button.
+      const hurts = row.querySelector("[data-action=rollWeaponDamage]"), tip2 = foundry.utils.escapeHTML(game.i18n.localize("SAGA.Item.DamageMisc"));
+      if ( hurts && item.system.damage ) {
+        hurts.insertAdjacentHTML("beforebegin", `<input type="number" class="attack-misc damage-misc" value="${item.system.damageMisc ?? 0}" aria-label="${tip2}" data-tooltip="${tip2}">`);
+        const box = row.querySelector(".damage-misc");
+        box.addEventListener("change", () => item.update({ "system.damageMisc": Math.trunc(Number(box.value)) || 0 }));
+      }
+    }
     // Damage and healing typed as it is said at the table: "-12" takes twelve off, "+5" gives five back.
     const quick = this.element.querySelector("input[data-hp-change]");
     quick?.addEventListener("change", async () => {

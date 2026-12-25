@@ -41,15 +41,65 @@
         "dc": 15,
         "requires": "",
         "text": "Crawls out from under the object.",
-        "ends": false
+        "ends": true
+      },
+      {
+        "skill": "strength",
+        "dc": 5,
+        "requires": "",
+        "text": "Lifts the object off.",
+        "ends": true
       }
     ],
-    "special": "An area attack. An object forced downward (a piston, a closing door) counts as two sizes larger. A target at least three sizes smaller than the object cannot move until it crawls out or lifts the object off with a DC 5 Strength check.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A Medium object dropping onto whoever is below it.</p>"
+    "description": "<p>A Medium object dropping onto whoever is below it.</p>",
+    "riders": [
+      {
+        "on": "hit",
+        "margin": 0,
+        "label": "pinned under it",
+        "statuses": [
+          "immobilized"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "tiny",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ],
+    "variants": [
+      {
+        "label": "Forced downward (a piston, a closing door)",
+        "attack": 5,
+        "damage": "8d6",
+        "more": "",
+        "times": 1,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 0
+      }
+    ],
+    "area": "square",
+    "areaRadius": 1
   }
 }

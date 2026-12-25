@@ -64,15 +64,15 @@
     "skills": {
       "knowledgeTechnology": {
         "trained": true,
-        "misc": 0
+        "misc": 1
       },
       "mechanics": {
         "trained": true,
-        "misc": 0
+        "misc": 1
       },
       "useComputer": {
         "trained": true,
-        "misc": 0
+        "misc": 1
       }
     },
     "notes": "<p>Medium Nonheroic 2/Scoundrel 1</p>"

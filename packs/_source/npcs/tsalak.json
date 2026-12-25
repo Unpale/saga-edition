@@ -414,7 +414,8 @@
           "Mind-Affecting"
         ],
         "recurs": "turnStart",
-        "endsOnMissBy": 5
+        "endsOnMissBy": 5,
+        "special": ""
       },
       "folder": null,
       "sort": 7000

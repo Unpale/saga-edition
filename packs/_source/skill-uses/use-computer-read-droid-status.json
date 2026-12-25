@@ -1,0 +1,35 @@
+{
+  "_id": "sagaKba13bfdff2d",
+  "name": "Read a Droid's Status",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-read-droid-status",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "learns": "gm",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>At a recharge station: the droid's hit points, its place on the condition track and the state of its systems.</p>",
+    "common": false,
+    "effects": []
+  }
+}

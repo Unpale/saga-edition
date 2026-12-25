@@ -1,0 +1,38 @@
+{
+  "_id": "sagaK0497def76cf",
+  "name": "Echoes of the Force",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-echoes-of-the-force",
+    "granted": true,
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Standing in the place that is viewed",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcPer": 1,
+    "dcPerLabel": "Days back",
+    "learns": "gm",
+    "spendsPower": "Farseeing",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You view what happened here on that day.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Farseeing used on the place you stand in: its past at a time you name, in days back. DC 20, and 1 more for each day.</p>",
+    "common": false,
+    "effects": []
+  }
+}

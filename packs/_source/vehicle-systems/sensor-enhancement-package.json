@@ -55,9 +55,13 @@
       {
         "target": "skill.perception",
         "value": 5,
-        "condition": "to use sensors",
+        "condition": "through the ship's sensors",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "perception-notice-targets",
+          "perception-search"
+        ]
       },
       {
         "target": "skill.useComputer",

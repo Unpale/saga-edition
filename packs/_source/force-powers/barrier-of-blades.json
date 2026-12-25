@@ -67,7 +67,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "It works against autofire too.",
+        "text": "It works against autofire too: half damage if such an attack hits, none if it misses.",
         "modifiers": [
           {
             "target": "defense.reflex",
@@ -76,6 +76,14 @@
             "formula": "max(0, @total - @defenses.reflex)",
             "when": [
               "ranged",
+              "autofire"
+            ]
+          },
+          {
+            "target": "area.evasion",
+            "value": 1,
+            "condition": "",
+            "when": [
               "autofire"
             ]
           }

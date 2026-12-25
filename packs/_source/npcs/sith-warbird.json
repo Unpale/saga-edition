@@ -53,10 +53,10 @@
         "naturalArmor": 14
       },
       "fortitude": {
-        "misc": 0
+        "misc": 8
       },
       "will": {
-        "misc": 0
+        "misc": 8
       }
     },
     "skills": {
@@ -67,7 +67,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Huge Beast 8</p><p>Species traits: Trample</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 16 here, 24 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 10 here, 18 printed — the block adds the beast's level, which beasts do not add to their defenses</li></ul>"
+    "notes": "<p>Huge Beast 8</p><p>Species traits: Trample</p>"
   },
   "prototypeToken": {
     "name": "Sith Warbird",
@@ -384,7 +384,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +13 to hit, 1d8+10.</p>"
+        "description": "<p>Listed at +13 to hit, 1d8+10.</p>",
+        "damageMisc": -1
       },
       "_id": "aa17fccd75ce37df",
       "folder": null,

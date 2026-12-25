@@ -92,6 +92,22 @@ export function pickCorner({ token = null, hint = "" } = {}) {
 }
 
 /**
+ * Let the user pick where a token comes to rest: its space is lit where it would stand and follows the pointer.
+ * `snap` turns the pointer's place into the top left corner of the nearest spot allowed. Null: called off.
+ */
+export function placeToken({ token, snap, hint = "" }) {
+  if ( !canvas?.ready ) return Promise.resolve(null);
+  const size = canvas.grid.size, grid = canvas.interface.grid;
+  clearTimeout(clearTimer);
+  const show = spot => {
+    if ( !grid.highlightLayers[LAYER] ) grid.addHighlightLayer(LAYER);
+    grid.clearHighlightLayer(LAYER);
+    if ( spot ) for ( let i = 0; i < token.width; i++ ) for ( let j = 0; j < token.height; j++ ) grid.highlightPosition(LAYER, { x: spot.x + (i * size), y: spot.y + (j * size), color: COLOR, border: COLOR, alpha: 0.3 });
+  };
+  return pointed({ hint, at: snap, show, done: result => clearArea(result ? 1500 : 0) });
+}
+
+/**
  * Let the user place an area. A cone takes two clicks: the corner it opens from, then the way it points.
  * @param {object} o
  * @param {"burst"|"autofire"|"square"|"cone"} o.kind

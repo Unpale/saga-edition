@@ -55,8 +55,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>",
-    "maker": "Ubrikkian"
+    "notes": "",
+    "maker": "Ubrikkian",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "Bantha-II Cargo Skiff",

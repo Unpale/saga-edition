@@ -23,7 +23,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A Force-sensitive member may take talents from the Order of Shasa talent tree when they would gain a talent. To join: Member of the Selkath Species; Native to the planet Manaan.</p>"
+    "description": "<p>A Force-sensitive member may take talents from the Order of Shasa talent tree when they would gain a talent. To join: Member of the Selkath Species; Native to the planet Manaan.</p>",
+    "gmJudges": true
   },
   "effects": [],
   "folder": null,

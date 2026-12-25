@@ -37,7 +37,7 @@
         "ends": false
       }
     ],
-    "special": "A creature native to zero gravity, or with the Spacehound talent, takes no penalties. Others may also suffer Space Sickness.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
@@ -68,6 +68,7 @@
         "useSkill": ""
       }
     ],
-    "description": "<p>Weightlessness: creatures drift, and find it hard to aim or work. It stays on the creature until taken off.</p>"
+    "description": "<p>Weightlessness: creatures drift, and find it hard to aim or work. It stays on the creature until taken off.</p><p>A creature native to zero gravity, or with the Spacehound talent, takes no penalties.</p>",
+    "then": "Space Sickness"
   }
 }

@@ -39,16 +39,21 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "skill.climb",
-        "value": 0,
-        "condition": "Internal Grapple Gun: standard action to fire; 10 squares of cord (up to 70 with an external magazine); free action to detach the cord",
-        "group": "",
-        "useSkill": ""
+        "label": "Fire the grapple",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "The magnetic grapple holds at a point up to 10 squares away (70 with an external magazine). Letting the cord go is a free action.",
+        "modifiers": [],
+        "action": "standard",
+        "tether": 10,
+        "tetherSpeed": 0,
+        "tetherRopes": 1
       }
     ],
-    "effects": [],
     "rules": [],
     "description": "<p>Fires a magnetic grapple on a thin cord as a standard action. The internal spool holds 10 squares (15 m) of cord; an external magazine can hold up to 70 squares (105 m). The droid can release the cord as a free action.</p>",
     "builtInWeapons": [],

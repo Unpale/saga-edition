@@ -43,11 +43,27 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Welder: welding work typically takes half the normal time",
+        "target": "use.halfTime",
+        "value": 1,
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "mechanics-repair",
+          "mechanics-build-object"
+        ]
       }
     ],
     "effects": [],

@@ -29,6 +29,13 @@ export function freshActions({ surprise = false, quick = false } = {}) {
     : { standard: 1, move: 1, swift: 1, free: 0, moving: false, single: false, moved: 0 };
 }
 
+/** Swift actions something gives for checks of one skill alone (a droid's subprocessor, `extraSwift` with its chosen skill): added to a fresh turn and kept as tied. */
+export function withTied(pool, skills = []) {
+  return (!skills.length || pool.single) ? pool : { ...pool, swift: pool.swift + skills.length, extra: { ...pool.extra, swift: (pool.extra?.swift ?? 0) + skills.length }, tied: [...skills] };
+}
+/** Whether taking a swift action now would use one that is tied to a skill for something else: what is left after it is fewer than the tied ones. */
+export const tiedMisused = (after, tied = [], targets = []) => (tied.length > 0) && ((after.swift ?? 0) < tied.length) && !tied.some(k => targets.includes(`skill.${k}`));
+
 /** The slots an action of this kind may be taken from, best first. */
 const FROM = { standard: ["standard"], move: ["move", "standard"], swift: ["swift", "move", "standard"] };
 
@@ -93,6 +100,27 @@ export function straightStretch(points, need) {
   let far = -1;
   for ( const p of line ) { const off = Math.abs(((p.x - a.x) * dy) - ((p.y - a.y) * dx)) / long, along = (((p.x - a.x) * dx) + ((p.y - a.y) * dy)) / long; if ( (off > 1) || (along < far - 1e-6) ) return false; far = along; }
   return true;
+}
+
+/** Whether a way through these points leaves the straight line from the first to the last. */
+export function bentPath(points) {
+  const line = (points ?? []).filter(Boolean);
+  if ( line.length < 3 ) return false;
+  const a = line[0], b = line.at(-1), dx = b.x - a.x, dy = b.y - a.y, long = Math.hypot(dx, dy);
+  if ( !long ) return true;
+  return line.some(p => (Math.abs(((p.x - a.x) * dy) - ((p.y - a.y) * dx)) / long) > 1);
+}
+
+/** The actions something keeps a creature from, of those not had in spite of it: `blocked` is { slot: why }, `pool.freed` what the GM gave back. */
+export const shutSlots = (pool, blocked = {}) => SLOTS.filter(slot => blocked[slot] && (pool.freed?.[slot] !== blocked[slot]));
+
+/**
+ * Take an action when some of the turn's actions are shut: only what is left open is there to take from (a standard action left to it
+ * may still be taken as a move or a swift one). The shut ones stay in the pool as they were, to be shown as barred.
+ */
+export function spendBarred(pool, kind, times, shut) {
+  const open = { ...pool, ...Object.fromEntries(shut.map(slot => [slot, 0])) }, spent = spendAction(open, kind, times);
+  return spent.ok ? { ...spent, pool: { ...spent.pool, ...Object.fromEntries(shut.map(slot => [slot, pool[slot] ?? 0])) } } : { ok: false, pool, took: [] };
 }
 
 /** A charge is one standard action that includes its movement: the move actions that movement took are given back (at most so many). */
@@ -301,7 +329,7 @@ export async function takeSlot(entry, slot, why = "") {
 /** A turn begins: its actions are all there again. */
 export async function beginTurnActions(combat) {
   const entry = combat.combatant;
-  if ( entry ) await entry.update({ [`flags.${ID}.actions`]: new foundry.data.operators.ForcedReplacement(freshActions({ surprise: !!combat.getFlag(ID, "surprise"), quick: !!entry.actor?.system.rules?.has("surprisingQuick") })) });
+  if ( entry ) await entry.update({ [`flags.${ID}.actions`]: new foundry.data.operators.ForcedReplacement(withTied(freshActions({ surprise: !!combat.getFlag(ID, "surprise"), quick: !!entry.actor?.system.rules?.has("surprisingQuick") }), (entry.actor?.items ?? []).filter(i => i.system.extraSwift && i.system.chosenSkill && !i.system.broken).map(i => i.system.chosenSkill))) });
   // Actions given to it for this turn by someone else (Trust): added now, and the promise kept no longer.
   const owed = entry?.getFlag(ID, "owedActions");
   if ( owed ) { for ( const [slot, n] of Object.entries(owed) ) { if ( slot === "why" ) continue; for ( let i = 0; i < n; i++ ) await giveExtra(entry, slot); for ( let i = 0; i > n; i-- ) await takeSlot(entry, slot, owed.why ?? ""); } await entry.unsetFlag(ID, "owedActions"); }
@@ -345,13 +373,22 @@ export async function shareDeed(actor, deed) {
  * @param {string} [o.deed]   What sort of thing it is, where a leader and followers do it together on one action (see leading.mjs)
  * @returns {Promise<boolean>} Always true: callers go on. (Kept as an answer so that one could ever call it off.)
  */
-export async function takeAction(actor, kind, { times = 1, what = "", charge = false, deed = "", attack = false } = {}) {
+export async function takeAction(actor, kind, { times = 1, what = "", charge = false, deed = "", attack = false, targets = [] } = {}) {
   // Pinned, a creature takes no action until its holder's next turn begins.
   if ( actor?.statuses?.has("pinned") && ["standard", "move", "swift", "fullRound"].includes(kind) ) {
     ui.notifications.warn(game.i18n.format(game.user.isGM ? "SAGA.Grapple.pinnedGM" : "SAGA.Grapple.pinnedNo", { name: actor.name }));
     if ( !game.user.isGM ) return false;
   }
   const entry = turnOf(actor);
+  // A follower has no actions of its own: at a station of a craft whose turn it is, off its leader's turn, what it does is not its to do. A player is refused, the GM is told and may go on.
+  if ( !entry && tracking() && ["standard", "move", "swift", "fullRound"].includes(kind) && leaderOf(actor) ) {
+    let craft = null;
+    try { const uuid = actor?.flags?.[ID]?.vehicle; craft = uuid ? fromUuidSync(uuid) : null; } catch { craft = null; }
+    if ( craft && [game.combat, ...(game.combats ?? [])].filter(Boolean).some(c => c.started && (c.combatant?.actor === craft)) ) {
+      ui.notifications.warn(game.i18n.format("SAGA.Follower.notOnCraftTurn", { name: actor.name, leader: leaderOf(actor).name, craft: craft.name, what: what || game.i18n.localize(`SAGA.Action.${kind}`) }));
+      if ( !game.user.isGM ) return false;
+    }
+  }
   // A simple droid has no actions: whatever it does besides what it was ordered to costs whoever has it on their turn.
   if ( !entry && ["standard", "move", "swift", "fullRound"].includes(kind) ) { const boss = commandersOf(actor).find(a => turnOf(a)); if ( boss ) return takeAction(boss, "swift", { times: swiftsFor(kind, times), what: what ? `${actor.name}: ${what}` : actor.name }); }
   if ( !tracking() || !entry || !entry.isOwner || !["standard", "move", "swift", "fullRound"].includes(kind) ) return true;
@@ -380,7 +417,20 @@ export async function takeAction(actor, kind, { times = 1, what = "", charge = f
     if ( entry.follower && (kind === "standard") ) led = { ...led, acted: { ...led.acted, [actor.id]: true } };
     await setLed(squad.base, squad.leader, led); };
   if ( !need ) { await note(); return true; }
-  const spent = spendAction(pool, kind, need);
+  // What something on it keeps it from (fear, a grip: an effect's `blocksActions`): those actions are not there to take, though the one it
+  // is left may still be taken as a lesser one. A player is refused, the GM is told and may go on.
+  const shut = shutSlots(pool, blockedFor(actor));
+  if ( shut.length && !spendBarred(pool, kind, need, shut).ok && spendAction(pool, kind, need).ok ) {
+    ui.notifications.warn(game.i18n.format("SAGA.Turn.barred", { name: actor.name, action: game.i18n.localize(`SAGA.Action.${kind}`), why: blockedFor(actor)[shut[0]] }));
+    if ( !game.user.isGM ) return false;
+  }
+  const within = shut.length ? spendBarred(pool, kind, need, shut) : null;
+  const spent = within?.ok ? within : spendAction(pool, kind, need);
+  // (Round 9, U) The swift action that is for checks of one skill alone is the last to go, and goes on nothing else: a player is refused, the GM told.
+  if ( spent.ok && (kind === "swift") && tiedMisused(spent.pool, pool.tied, targets) ) {
+    ui.notifications.warn(game.i18n.format("SAGA.Fitted.tiedSwift", { name: actor.name, skill: pool.tied.map(k => game.i18n.localize(`SAGA.Skill.${k}`)).join(", ") }));
+    if ( !game.user.isGM ) return false;
+  }
   if ( !spent.ok ) {
     const name = game.i18n.localize(`SAGA.Action.${kind}`);
     ui.notifications.info(game.i18n.format(pool.single ? "SAGA.Turn.noneSurprise" : "SAGA.Turn.none", { action: times > 1 ? `${times} × ${name}` : name, what: what || actor.name }));
@@ -428,6 +478,8 @@ export async function takeMovement(entry, movement = null) {
   const pool = { ...poolOf(entry) };
   if ( pool.over ) ui.notifications.warn(game.i18n.format(`SAGA.Turn.over.${pool.over.why}`, { name: entry.name }));
   const plain = entry.actor?.system.movement?.total ?? entry.actor?.system.speed ?? 6;
+  // In zero gravity a creature moves in straight lines only, changing course by pushing off something larger: a move that bends is said, for the GM to judge.
+  if ( movement && (entry.token?.parent?.flags?.[ID]?.gravity === "zero") && bentPath([movement.origin, ...(movement.passed?.waypoints ?? [movement.destination])]) ) ui.notifications.warn(game.i18n.format("SAGA.Turn.zeroBent", { name: entry.name }));
   // Running takes the whole turn, once, and covers the run distance the sheet shows.
   const running = (entry.token?.movementAction === "sagaRun") || !!movement?.passed?.waypoints?.some?.(w => w.action === "sagaRun");
   if ( running ) {
@@ -439,8 +491,21 @@ export async function takeMovement(entry, movement = null) {
       else next = { ...spent.pool, raw: moved, moved, running: true, runFrom: pool.moved ?? 0 };
     }
     const far = entry.actor?.system.movement?.run ?? (plain * 4);
+    // A run goes in a straight line.
+    if ( next.running && (straightStretch(entry.token?.movementHistory ?? [], (moved - (next.runFrom ?? 0)) * (entry.token?.parent?.grid?.distance || 1)) === false) ) ui.notifications.warn(game.i18n.format("SAGA.Turn.runBent", { name: entry.name }));
     if ( next.running && ((moved - (next.runFrom ?? 0)) > far) ) ui.notifications.info(game.i18n.format("SAGA.Turn.runFar", { name: entry.name, moved: moved - (next.runFrom ?? 0), run: far }));
     return entry.setFlag(ID, "actions", noted(pool, next, game.i18n.localize("SAGA.Turn.ran")));
+  }
+  // Overloaded (carrying more than it can lift): the one square it makes is a full-round action.
+  if ( entry.actor?.system.load?.overloaded ) {
+    const moved = squaresMoved(entry.token, movement, pool.raw ?? pool.moved ?? 0);
+    let next = { ...pool, raw: moved, moved };
+    if ( !pool.hauling ) {
+      const spent = spendAction(pool, "fullRound");
+      if ( !spent.ok ) ui.notifications.info(game.i18n.format("SAGA.Turn.noHaul", { name: entry.name }));
+      else next = { ...spent.pool, raw: moved, moved, hauling: true };
+    }
+    return entry.setFlag(ID, "actions", noted(pool, next, game.i18n.localize("SAGA.Turn.hauled")));
   }
   // (So many squares more for a move that ends beside a creature it marked for that: a quarry.)
   const marking = (entry.actor?.system.modifiers?.reminders ?? []).filter(r => (r.target === "speed") && r.marked && (r.value > 0));

@@ -52,12 +52,17 @@ onRelay("powerDisarm", async ({ message: id, index, how, weapon: uuid }) => {
   if ( !weapon || !actor || d.list[index]?.done ) return;
   const them = weapon.parent, name = them.name;
   await message.update({ [`flags.${ID}.disarm.list`]: d.list.map((x, i) => (i === index) ? { ...x, done: true } : x) });
-  if ( how === "harm" ) {
+  // (`both`: the weapon is torn away and takes the damage as well, so the damage is dealt as it goes.)
+  if ( (how === "harm") || (d.both && d.harms) ) {
     // (saber: the blow was a lightsaber's.)
     const dr = weaponDR(weapon, { lightsaber: !!d.saber }), left = thingLeft({ hp: weapon.system.objectHp ?? 0, dr }, d.harms), n = Math.max(0, d.harms - dr), broken = (left !== null) && (left <= 0);
     if ( broken ) await weapon.update({ "system.broken": true });
-    return say(actor, P(broken ? "weaponBroken" : "weaponHurt", { name, weapon: weapon.name, n }));
+    await say(actor, P(broken ? "weaponBroken" : "weaponHurt", { name, weapon: weapon.name, n }));
+    if ( how === "harm" ) return;
   }
+  // (One that hangs by a cord cannot be taken: it drops, and stays with its wielder.)
+  const { tetheredBy } = await import("./parts.mjs"), cord = (how === "take") ? tetheredBy(weapon) : null;
+  if ( cord ) { how = "drop"; await say(actor, game.i18n.format("SAGA.Part.hangs", { weapon: weapon.name, source: cord.name, name: actor.name })); }
   if ( how === "take" ) {
     const data = weapon.toObject(); delete data._id; data.system.carry = "held";
     await actor.createEmbeddedDocuments("Item", [data]);
@@ -271,7 +276,7 @@ export function registerPowerDeeds() {
       if ( x.done ) return;
       if ( f.disarm.harms && !f.disarm.both ) return add(f.disarm.by, P("harmButton", { name: x.name, n: f.disarm.harms }), () => disarm(message, i, "harm"));
       const lead = (f.disarm.list.length > 1) ? `${x.name}: ` : "";
-      if ( f.disarm.harms ) add(f.disarm.by, lead + P("harmButton", { name: x.name, n: f.disarm.harms }), () => disarm(message, i, "harm"));
+      if ( f.disarm.harms && !f.disarm.both ) add(f.disarm.by, lead + P("harmButton", { name: x.name, n: f.disarm.harms }), () => disarm(message, i, "harm"));
       add(f.disarm.by, lead + P("toGround"), () => disarm(message, i, "drop"));
       const user = fromUuidSync(f.disarm.by);
       if ( user && handFree(user) ) add(f.disarm.by, lead + P("toHand", { name: user.name }), () => disarm(message, i, "take"));

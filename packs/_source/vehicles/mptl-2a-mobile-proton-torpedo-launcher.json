@@ -76,8 +76,10 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Moves also: Immobile (Firing Mode).</p><p>Special actions: Battlefield Effects.</p>",
-    "maker": "Loratus Manufacturing"
+    "notes": "",
+    "maker": "Loratus Manufacturing",
+    "firingMode": true,
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "MPTL-2a Mobile Proton Torpedo Launcher",

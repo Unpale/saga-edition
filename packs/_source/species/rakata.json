@@ -27,7 +27,8 @@
         "needsFeat": "Weapon Proficiency (Simple Weapons)",
         "ability": "",
         "atLeast": 0,
-        "bab": 0
+        "bab": 0,
+        "chosenNeeds": "Exotic Weapon Proficiency"
       }
     ],
     "languages": "Rakata",
@@ -140,25 +141,6 @@
         "used": 0,
         "when": [],
         "action": ""
-      },
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "Force Blind: cannot take Force Sensitivity",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [
@@ -218,6 +200,9 @@
     ],
     "familiarWeapons": [
       "rakatan"
+    ],
+    "barsFeats": [
+      "Force Sensitivity"
     ]
   },
   "effects": [],

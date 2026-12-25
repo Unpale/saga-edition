@@ -1,0 +1,41 @@
+{
+  "_id": "sagaKb329cfa332d",
+  "name": "Edit a Recording",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-edit-recording",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [
+      {
+        "label": "On the recording unit itself, not a computer",
+        "value": -5,
+        "to": "check",
+        "auto": ""
+      }
+    ],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Change, wipe or reorder what a recording unit holds. Someone viewing it may notice with Perception, someone going through its data with Use Computer, set against this check.</p>",
+    "common": false,
+    "effects": []
+  }
+}

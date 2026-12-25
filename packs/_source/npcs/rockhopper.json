@@ -234,16 +234,9 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "description": "<p>Running, it moves up to 5 times its speed.</p>",
-        "modifiers": [
-          {
-            "target": "speed",
-            "value": 0,
-            "formula": "",
-            "type": "",
-            "condition": "Sprint: the Run action covers 5 times its speed",
-            "group": "",
-            "useSkill": ""
-          }
+        "modifiers": [],
+        "rules": [
+          "sprint"
         ]
       },
       "folder": null,

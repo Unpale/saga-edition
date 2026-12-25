@@ -189,14 +189,24 @@
         "description": "<p>Cannot drown in water and makes no Swim checks.</p>",
         "modifiers": [
           {
-            "target": "skill.swim",
-            "value": 0,
+            "target": "use.sure",
+            "value": 1,
             "formula": "",
-            "condition": "Aquatic: no check needed to swim; cannot drown",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "type": ""
+            "type": "",
+            "kind": "",
+            "action": "",
+            "per": "",
+            "onlyFor": [
+              "swim-swim",
+              "endurance-swim-tread-water"
+            ]
           }
+        ],
+        "immune": [
+          "drowning"
         ]
       },
       "folder": null,
@@ -209,16 +219,9 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "description": "<p>Running, it moves up to 5 times its speed.</p>",
-        "modifiers": [
-          {
-            "target": "speed",
-            "value": 0,
-            "formula": "",
-            "type": "",
-            "condition": "Sprint: the Run action covers 5 times its speed",
-            "group": "",
-            "useSkill": ""
-          }
+        "modifiers": [],
+        "rules": [
+          "sprint"
         ]
       },
       "folder": null,

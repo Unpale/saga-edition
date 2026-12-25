@@ -99,10 +99,12 @@ export async function recover(actor) {
     const { spendForcePoint } = await import("./forcepoints.mjs");
     if ( await spendForcePoint(actor) ) had = { count: (((had?.round ?? -9) >= entry.parent.round - 1) ? had.count : 0) + 1, round: entry.parent.round, eased: true };
   }
-  const step = recoverProgress(had, entry.parent.round, swiftsLeft(pool), of);
-  if ( !step.spend && !step.done ) return ui.notifications.warn(R("noSwift"));
+  // Something on it lets only so many swift actions a turn go to recovering (a weapon made to prolong pain): what went in this round counts against that.
+  const most = s.modifiers?.totals?.["recover.most"] ?? 0, gone = (had?.round === entry.parent.round) ? (had.now ?? 0) : 0;
+  const step = recoverProgress(had, entry.parent.round, (most > 0) ? Math.max(0, Math.min(swiftsLeft(pool), most - gone)) : swiftsLeft(pool), of);
+  if ( !step.spend && !step.done ) return ui.notifications.warn(R((most > 0) && (gone >= most) ? "noMore" : "noSwift", { n: most }));
   await entry.update({ [`flags.${ID}.actions`]: noted(pool, spendAction(pool, "swift", step.spend).pool, game.i18n.localize("SAGA.Follower.recover")),
-    [`flags.${ID}.recover`]: step.done ? null : { count: step.count, round: entry.parent.round, ...(had?.eased ? { eased: true } : {}) } });
+    [`flags.${ID}.recover`]: step.done ? null : { count: step.count, round: entry.parent.round, now: gone + step.spend, ...(had?.eased ? { eased: true } : {}) } });
   if ( !step.done ) return say(actor, R("progress", { name: actor.name, count: step.count, of }));
   await shareDeed(actor, "recover");
   await actor.update({ "system.condition": s.condition - 1 });

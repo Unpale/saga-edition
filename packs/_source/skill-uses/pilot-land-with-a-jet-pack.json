@@ -1,0 +1,47 @@
+{
+  "_id": "sagaK64858e57fc8",
+  "name": "Land with a Jet Pack",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "pilot"
+    ],
+    "key": "pilot-land-with-a-jet-pack",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "You fall prone where you land.",
+    "tiers": [],
+    "description": "<p>Coming down after flying more than 12 squares in the same turn takes a check.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Falls prone",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "atMargin": 0,
+        "atFailBy": 0,
+        "prone": true
+      }
+    ]
+  }
+}

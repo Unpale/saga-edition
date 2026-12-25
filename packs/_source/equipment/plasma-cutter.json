@@ -32,20 +32,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "DC 15 to place a Plasma Cutter on a door; it then deals 30 damage to the door each round",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>A Large device for cutting through sealed doors. Placing it takes a DC 15 Mechanics check; it then deals 30 damage to the door each round. When the door reaches 0 hit points or the bottom of the condition track, the cut section bursts inward for 2d6 energy and piercing damage to anyone adjacent on the far side.</p>",
     "stackable": false,
-    "size": "large"
+    "size": "large",
+    "grantsUses": [
+      "mechanics-place-plasma-cutter"
+    ]
   },
   "effects": [],
   "folder": null,

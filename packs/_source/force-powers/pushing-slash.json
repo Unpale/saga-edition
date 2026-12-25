@@ -156,6 +156,21 @@
         ],
         "needsEffect": "Pushing Slash: Force Point",
         "prone": true
+      },
+      {
+        "label": "Niman: the others beside you are pushed 1 square",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "hit",
+        "triggerTags": [
+          "Pushing Slash"
+        ],
+        "needsItem": "Niman",
+        "needsEffect": "Pushing Slash: DC",
+        "pushesAround": 1,
+        "pushesAboutSelf": true,
+        "pushesBeats": "fortitude",
+        "text": "Every other adjacent enemy whose Fortitude Defense the check meets is pushed 1 square away from you."
       }
     ],
     "description": "<p>Lightsaber form power. You make one lightsaber melee attack. If it hits, it deals its damage and your Use the Force result is also set against the target's Fortitude Defense; on a success the target is pushed away from you. The push does not provoke attacks of opportunity. A grabbed or grappled target cannot be moved.</p>",

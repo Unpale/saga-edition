@@ -38,7 +38,7 @@
         "ends": true
       }
     ],
-    "special": "A victim moved to the bottom of the condition track is immobilized but stays conscious.",
+    "special": "",
     "description": "<p>An injected poison that leaves the victim unable to move.</p>",
     "kinds": [
       "contact",

@@ -58,25 +58,6 @@
           "Search Your Feelings",
           "Sense Force"
         ]
-      },
-      {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Low-Light Vision: ignores concealment (but not total concealment) from darkness",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],

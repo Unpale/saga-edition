@@ -12,7 +12,9 @@
     "only": "Devices with a Strength score",
     "scratchBuilt": false,
     "prefix": "",
-    "onlyTypes": [],
+    "onlyTypes": [
+      "equipment"
+    ],
     "onlyWay": "",
     "onlyGroups": [],
     "onlyExotic": false,
@@ -72,6 +74,9 @@
         "cap": 0,
         "form": ""
       }
+    ],
+    "onlyHas": [
+      "strength"
     ]
   },
   "effects": [],

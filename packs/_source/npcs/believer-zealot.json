@@ -71,7 +71,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 9/Soldier 3</p><ul><li>Carries: Cobbled-Together Armor</li><li>Carries: Tattered Clothes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Spear: +13 here, +12 printed</li></ul>"
+    "notes": "<p>Medium Nonheroic 9/Soldier 3</p><ul><li>Carries: Tattered Clothes</li></ul>"
   },
   "prototypeToken": {
     "name": "Believer Zealot",
@@ -1002,7 +1002,7 @@
         "thrown": true,
         "reach": 0,
         "carry": "held",
-        "hands": 1,
+        "hands": 2,
         "container": "",
         "availability": [],
         "ignoresDR": false,
@@ -1046,7 +1046,8 @@
         "form": "",
         "stackable": true,
         "quantity": 1,
-        "plural": "Spears"
+        "plural": "Spears",
+        "attackMisc": -1
       },
       "effects": [],
       "folder": null,

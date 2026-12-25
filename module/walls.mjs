@@ -170,7 +170,7 @@ async function damageWalls({ scene: id, area, amount, ignoreDR, lessDR = 0, near
     }
     const left = Math.max(0, stats.hp - Math.max(...struck.map(s => taken[s.i])));
     lines.push(B(down.some(Boolean) ? (destroyed ? "destroyed" : "disabled") : dealt ? "holds" : "unhurt", { n: struck.length, dealt, left, name: wallName(w) }));
-    if ( !down.some(Boolean) ) { await wall.update({ [`flags.${ID}.wall.taken`]: taken, [`flags.${ID}.wall.steps`]: steps }); continue; }
+    if ( !down.some(Boolean) ) { await wall.update({ [`flags.${ID}.wall.taken`]: taken, [`flags.${ID}.wall.steps`]: steps }); firstBlow(wall, w); continue; }
     open.push(game.i18n.format("SAGA.Thing.givesWay", { name: game.i18n.localize(`SAGA.Thing.${door ? "door" : "wall"}`).toLowerCase() }));
     await cut(wall, parts, taken, steps, down);
   }
@@ -209,12 +209,22 @@ async function cut(wall, parts, taken, steps, down) {
   if ( down.some(Boolean) ) sfx("wallBroken", { scene });
 }
 
+/**
+ * A blow is undone with Foundry's own undo on the walls layer (Ctrl+Z: one step for a blow, two for a stretch that gave way). A wall never
+ * struck has no earlier figures for that step to go back to, so they are written into it. `was`: the wall's figures before the blow.
+ */
+function firstBlow(wall, was) {
+  if ( was?.taken && was?.steps ) return;
+  const step = globalThis.canvas?.walls?.history?.at(-1), data = (step?.type === "update") ? step.data.find(d => d._id === wall.id) : null;
+  if ( data ) foundry.utils.setProperty(data, `flags.${ID}.wall`, { ...(was?.taken ? {} : { taken: [] }), ...(was?.steps ? {} : { steps: [] }) });
+}
+
 /** One stretch of a wall has taken so much now, or given way: { taken, steps, down }. Done by the GM's client. */
 export async function setStretch(wall, i, { taken: t = 0, steps: s = 0, down: gone = false }) {
   const w = wall?.flags?.[ID]?.wall;
   if ( !wallStats(w) || w.broken ) return;
   const parts = sections(wall, wall.parent.grid.size), taken = parts.map((p, n) => (n === i) ? t : ((w.taken ?? [])[n] ?? 0)), steps = parts.map((p, n) => (n === i) ? s : ((w.steps ?? [])[n] ?? 0));
-  if ( !gone ) return wall.update({ [`flags.${ID}.wall.taken`]: taken, [`flags.${ID}.wall.steps`]: steps });
+  if ( !gone ) { await wall.update({ [`flags.${ID}.wall.taken`]: taken, [`flags.${ID}.wall.steps`]: steps }); return firstBlow(wall, w); }
   return cut(wall, parts, taken, steps, parts.map((p, n) => n === i));
 }
 

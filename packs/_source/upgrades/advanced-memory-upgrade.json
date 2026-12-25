@@ -33,7 +33,9 @@
     "description": "<p>Raises the device's Intelligence by 4 and multiplies its storage capacity by 5. An unmodified computer holds memory units equal to 5 x the square of its Intelligence bonus.</p>",
     "prefix": "",
     "costShare": 0,
-    "onlyTypes": [],
+    "onlyTypes": [
+      "equipment"
+    ],
     "onlyWay": "",
     "onlyGroups": [],
     "onlyExotic": false,
@@ -48,7 +50,20 @@
     "onlyNotLightsaber": false,
     "onlyNames": [],
     "onlyCategories": [],
-    "improves": []
+    "improves": [],
+    "onlyHas": [
+      "intelligence"
+    ],
+    "alters": [
+      {
+        "field": "intelligence",
+        "how": "add",
+        "value": "4",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      }
+    ]
   },
   "effects": [],
   "folder": null,

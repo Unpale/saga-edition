@@ -28,7 +28,7 @@
       <span class="hp-fields">
         <input type="number" name="system.hp.value" value="{{system.hp.value}}" aria-label="{{localize 'SAGA.HPCurrent'}}">
         <span class="slash">/</span>
-        <input type="number" name="system.hp.max" value="{{system.hp.max}}" aria-label="{{localize 'SAGA.HPMax'}}">
+        <input type="number" name="system.hp.max" value="{{#if system.hp.own}}{{system.hp.own}}{{else}}{{system.hp.max}}{{/if}}" aria-label="{{localize 'SAGA.HPMax'}}"{{#if hpMore}} data-tooltip="{{hpMore}}"{{/if}}>
       </span>
       <span class="hp-bar"><span style="width: {{hpPercent}}%"></span></span>
       {{#if unit}}<span class="attrition"><span class="eyebrow">{{localize "SAGA.Unit.attrition"}}</span>{{#each unit.marks}}<b class="{{#if passed}}passed{{/if}}">{{n}}</b>{{/each}}</span>{{/if}}

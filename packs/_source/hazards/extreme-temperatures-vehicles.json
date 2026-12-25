@@ -31,12 +31,13 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Only repairs remove the persistent condition. Creatures and droids use Extreme Heat or Extreme Cold instead.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>Weather so severe that it stops a vehicle's systems from working.</p>"
+    "description": "<p>Weather so severe that it stops a vehicle's systems from working.</p><p>Creatures and droids use Extreme Heat or Extreme Cold instead.</p>",
+    "persistentNote": "only repairs"
   }
 }

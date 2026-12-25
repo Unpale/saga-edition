@@ -14,7 +14,7 @@
     "tiers": [
       {
         "dc": 20,
-        "text": "Move the weapon up to 12 squares away and make one attack with it: base attack bonus + Charisma modifier; normal melee damage with Charisma modifier in place of Strength.",
+        "text": "A one-handed melee weapon in your hand moves up to 12 squares away and attacks: base attack bonus + Charisma modifier; its own damage + half your heroic level + Charisma modifier.",
         "damage": ""
       }
     ],
@@ -47,23 +47,17 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Force Point spent on Kinetic Combat: +1 on attack rolls with the weapon it wields.",
-        "modifiers": [
-          {
-            "target": "attack.melee",
-            "value": 1,
-            "condition": "with the weapon wielded by Kinetic Combat",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "cost": "forcePoint"
+        "text": "",
+        "modifiers": [],
+        "cost": "forcePoint",
+        "wieldAttack": 1
       }
     ],
     "description": "<p>Send a one-handed melee weapon you hold to fight on its own. It still counts as held by you. Its attacks use your base attack bonus plus Charisma modifier, and deal normal melee damage with half your heroic level, using Charisma in place of Strength. Talents and feats that improve weapon use do not apply. It threatens the squares adjacent to it and its attacks of opportunity count as yours.</p>",
     "maintain": "swift",
     "maintainHurt": true,
-    "range": 0
+    "range": 0,
+    "wields": "cha"
   },
   "effects": [],
   "folder": null,

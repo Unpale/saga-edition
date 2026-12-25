@@ -30,8 +30,16 @@
     "ignoresEquipment": false,
     "ignoresDR": false,
     "ignoresSR": false,
-    "skills": [],
-    "special": "From the next round the creature, or an ally outside the trap, can break it free with a DC 20 Strength check. Written for a station of CL 8. For another, the attack bonus is 2 + CL, the damage dice average 10 + half the CL, and skill DCs not given as a fixed number change with the CL.",
+    "skills": [
+      {
+        "skill": "strength",
+        "dc": 20,
+        "requires": "",
+        "text": "From the next round: breaks free, or an ally outside breaks it free.",
+        "ends": true
+      }
+    ],
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [

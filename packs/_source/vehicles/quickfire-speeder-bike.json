@@ -55,11 +55,12 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>",
+    "notes": "",
     "kinds": [
       "speederBike"
     ],
-    "maker": "Mobquet"
+    "maker": "Mobquet",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "QuickFire Speeder Bike",

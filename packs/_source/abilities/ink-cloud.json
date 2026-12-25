@@ -4,7 +4,7 @@
   "type": "hazard",
   "img": "icons/svg/hazard.svg",
   "system": {
-    "description": "<p>In or under water, as a swift action, it releases a cloud that spreads 1 square each round, to 3 squares around it, and gives concealment to whoever is in or behind it. The cloud attacks water-breathing creatures inside it at +5 against Fortitude Defense: 1d6 damage and -1 step on a hit, half damage and no step on a miss. For Aquatic creatures.</p>",
+    "description": "<p>In or under water, as a swift action, it releases a cloud that spreads 1 square each round, to 3 squares around it, and gives concealment to whoever is in or behind it. The cloud attacks water-breathing creatures inside it at +5 against Fortitude Defense: 1d6 damage and -1 step on a hit, half damage and no step on a miss. For Aquatic creatures.</p><p>Only in or under water.</p><p>Target the water-breathing creatures inside the cloud.</p><p>The cloud gives concealment to those in or behind it.</p>",
     "action": "swift",
     "attack": 5,
     "defense": "fortitude",
@@ -14,7 +14,7 @@
     "keywords": [
       "Area"
     ],
-    "special": "Only in or under water. Target the water-breathing creatures inside the cloud. The cloud gives concealment to those in or behind it."
+    "special": ""
   },
   "flags": {
     "saga-edition": {

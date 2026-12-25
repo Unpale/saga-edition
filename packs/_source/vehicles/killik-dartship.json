@@ -55,7 +55,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Dartship Ram (See Below).</p><p>Also has: Dartship Ram.</p>"
+    "notes": "",
+    "ramDamage": "6d6+14",
+    "ramTogether": 1
   },
   "prototypeToken": {
     "name": "Killik Dartship",

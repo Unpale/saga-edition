@@ -45,12 +45,14 @@
         "ends": false
       }
     ],
-    "special": "On a hit, everyone aboard takes half damage from radiation; on a miss they take none.",
+    "special": "",
     "description": "<p>A burst of charged particles from a star that disrupts a ship's systems.</p>",
     "kinds": [
       "atmosphere"
     ],
     "grade": null,
-    "damageType": "ion"
+    "damageType": "ion",
+    "aboard": "half",
+    "aboardType": "radiation"
   }
 }

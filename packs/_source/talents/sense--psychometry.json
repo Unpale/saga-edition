@@ -16,38 +16,21 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "Farseeing on a held object: view its past up to 5 years per character level",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Farseeing can target an object you hold to view its past, up to 5 years per character level, as seen through whoever held it.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Farseeing can target an object you hold to view its past, up to 5 years per character level, as seen through whoever held it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,
     "openTo": "forceSensitive",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "grantsUses": [
+      "use-the-force-psychometry"
+    ]
   },
   "effects": [],
   "folder": null,

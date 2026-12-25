@@ -49,7 +49,7 @@ function withShield(result, shield, dexMod) {
 }
 
 /** The armor worn, by itself: see armorEffects for the options. */
-function suitEffects({ armor, proficiencies, rules, level, dexMod, speed, lighter = 0 }) {
+function suitEffects({ armor, proficiencies, rules, level, dexMod, speed, lighter = 0, halved = false }) {
   const none = {
     worn: false, proficient: true, type: null, armorBonus: 0, reflexBase: level, reflexUses: "level",
     dexToReflex: dexMod, dexCapped: false, maxDex: null, fortEquipment: 0, checkPenalty: 0, speed, slowed: false
@@ -94,7 +94,7 @@ function suitEffects({ armor, proficiencies, rules, level, dexMod, speed, lighte
     maxDex,
     fortEquipment,
     // (Taken as that of armor so many steps lighter: heavy as medium, light as none.)
-    checkPenalty: proficient ? 0 : (ARMOR_CHECK_PENALTY[["none", "light", "medium", "heavy"][Math.max(0, ["none", "light", "medium", "heavy"].indexOf(armor.type) - Math.max(0, lighter))]] ?? 0),
+    checkPenalty: proficient ? 0 : (ARMOR_CHECK_PENALTY[["none", "light", "medium", "heavy"][Math.max(0, ["none", "light", "medium", "heavy"].indexOf(armor.type) - Math.max(0, lighter))]] ?? 0) / (halved ? 2 : 1) | 0,
     speed: slowed ? Math.floor(speed * 0.75) : speed,
     slowed
   };

@@ -55,8 +55,11 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Built to the Living vehicle template.</p><p>Volcano Cannons: range not given.</p><p>Dovin Basal: range not given.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +34 here, +36 printed</li></ul>",
-    "maker": "Yuuzhan Vong"
+    "notes": "<p>Volcano Cannons: range not given.</p><p>Dovin Basal: range not given.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +34 here, +36 printed</li></ul>",
+    "maker": "Yuuzhan Vong",
+    "boostSpeed": 2,
+    "boostShield": 5,
+    "boostDice": 1
   },
   "prototypeToken": {
     "name": "Coralskipper",
@@ -83,7 +86,7 @@
         "range": "laserCannon",
         "tractor": false,
         "guided": false,
-        "damageType": "energy",
+        "damageType": "fire",
         "emplacementPoints": 2
       },
       "effects": [],
@@ -100,7 +103,7 @@
       "type": "vehicleSystem",
       "img": "icons/svg/item-bag.svg",
       "system": {
-        "description": "",
+        "description": "<p>Its damage counts against a Shield Rating alone: where it is more than the rating, the rating drops by 10. Nothing else is harmed.</p>",
         "stock": true,
         "category": "weapon",
         "station": "fc2a0785",
@@ -111,10 +114,11 @@
         "range": "tractorBeam",
         "tractor": false,
         "guided": false,
-        "damageType": "energy",
+        "damageType": "fire",
         "emplacementPoints": 0,
         "costBase": 500,
-        "costBySize": false
+        "costBySize": false,
+        "wearsShield": 10
       },
       "effects": [],
       "folder": null,
@@ -190,6 +194,112 @@
         "default": 0
       },
       "flags": {}
+    },
+    {
+      "_id": "a60dc23704f5b52e",
+      "name": "Living Vehicle",
+      "type": "trait",
+      "img": "icons/svg/oak.svg",
+      "system": {
+        "description": "<p>A living craft: challenge level +2. One hit does not wear its Shield Rating down, only autofire does. Treat Injury repairs it, not Mechanics, and it heals half its Fortitude Defense in hit points each day it rests 8 hours. Its energy weapons deal fire damage; its dovin basals (character scale 7d10×2, frigate 5d10×5, cruiser and up 7d10×5; no long range) take 10 off a shield they exceed instead of dealing damage, and can serve as tractor beams.</p>",
+        "template": {
+          "abilities": {},
+          "bySize": [
+            {
+              "size": "medium",
+              "str": 0,
+              "dex": 0,
+              "sr": 0,
+              "threshold": 0,
+              "brings": "vehicle-systems:Dovin Basal"
+            },
+            {
+              "size": "large",
+              "str": 0,
+              "dex": 0,
+              "sr": 0,
+              "threshold": 0,
+              "brings": "vehicle-systems:Dovin Basal"
+            },
+            {
+              "size": "huge",
+              "str": 0,
+              "dex": 0,
+              "sr": 0,
+              "threshold": 0,
+              "brings": "vehicle-systems:Dovin Basal"
+            },
+            {
+              "size": "gargantuan",
+              "str": 0,
+              "dex": 0,
+              "sr": 0,
+              "threshold": 0,
+              "brings": "vehicle-systems:Dovin Basal"
+            },
+            {
+              "size": "colossal",
+              "str": 0,
+              "dex": 0,
+              "sr": 0,
+              "threshold": 0,
+              "brings": "vehicle-systems:Dovin Basal"
+            },
+            {
+              "size": "colossalFrigate",
+              "str": 0,
+              "dex": 0,
+              "sr": 0,
+              "threshold": 0,
+              "brings": "vehicle-systems:Dovin Basal (Frigate)"
+            },
+            {
+              "size": "colossalCruiser",
+              "str": 0,
+              "dex": 0,
+              "sr": 0,
+              "threshold": 0,
+              "brings": "vehicle-systems:Dovin Basal (Capital Ship)"
+            },
+            {
+              "size": "colossalStation",
+              "str": 0,
+              "dex": 0,
+              "sr": 0,
+              "threshold": 0,
+              "brings": "vehicle-systems:Dovin Basal (Capital Ship)"
+            }
+          ],
+          "brings": [],
+          "fits": [
+            "vehicle"
+          ],
+          "kind": "vehicle",
+          "summary": "CL +2, a living shield, fire weapons",
+          "clPlus": 2,
+          "energyToFire": true
+        },
+        "modifiers": [],
+        "rules": [
+          "livingShield",
+          "livingCraft"
+        ],
+        "immune": [],
+        "effects": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 4000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {
+        "saga-edition": {
+          "templateUndo": {
+            "changes": []
+          }
+        }
+      }
     }
   ],
   "effects": [],

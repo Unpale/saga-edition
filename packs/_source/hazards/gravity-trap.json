@@ -21,7 +21,7 @@
     "persistent": false,
     "prone": true,
     "effect": "",
-    "missEffect": "It still lands prone.",
+    "missEffect": "",
     "recurs": "",
     "recurrence": "",
     "initiative": null,
@@ -31,13 +31,39 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Everyone in the area falls to the ceiling. A trap can instead raise the gravity (use High Gravity) or remove it (use Zero Gravity). It is switched off by gaining control of the gravity generators, usually part of life support.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>Artificial gravity turned against intruders. It does not tell them from the crew.</p>",
-    "inZone": "enter"
+    "description": "<p>Artificial gravity turned against intruders. It does not tell them from the crew.</p><p>Everyone in the area falls to the ceiling.</p><p>A trap can instead raise the gravity (use High Gravity) or remove it (use Zero Gravity).</p><p>It is switched off by gaining control of the gravity generators, usually part of life support.</p>",
+    "inZone": "enter",
+    "riders": [
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "lands prone",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": true,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

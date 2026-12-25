@@ -458,7 +458,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +19 to hit, 2d6+7.</p>"
+        "description": "<p>Listed at +19 to hit, 2d6+7.</p>",
+        "damageMisc": -8
       },
       "_id": "de2bb8a9239b605c",
       "folder": null,
@@ -477,7 +478,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>2 of them. Listed at +19 to hit, 1d8+7.</p>"
+        "description": "<p>2 of them. Listed at +19 to hit, 1d8+7.</p>",
+        "damageMisc": -8
       },
       "_id": "5461c0add6660d4e",
       "folder": null,
@@ -496,7 +498,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +19 to hit, 1d8+7.</p>"
+        "description": "<p>Listed at +19 to hit, 1d8+7.</p>",
+        "damageMisc": -8
       },
       "_id": "38cc9a7e8a88dfdb",
       "folder": null,
@@ -522,7 +525,8 @@
         ],
         "onDamage": [
           "Tentacle"
-        ]
+        ],
+        "special": ""
       },
       "folder": null,
       "sort": 10000
@@ -536,13 +540,17 @@
         "description": "<p>Its long jumps of 4 squares or less need no running start and do not double the DC. When it jumps into or next to an enemy's square it may attack that enemy at once; on a hit it may Trip it as a free action that does not provoke attacks of opportunity.</p>",
         "modifiers": [
           {
-            "target": "skill.jump",
-            "value": 0,
+            "target": "use.runUp",
+            "value": 4,
             "formula": "",
-            "condition": "Pounce: long jump of 4 squares or less needs no running start; DC not doubled",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "type": ""
+            "type": "",
+            "kind": "",
+            "action": "",
+            "per": "",
+            "skillUse": "jump-long-jump"
           }
         ],
         "effects": [

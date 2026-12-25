@@ -20,7 +20,7 @@
         <img src="{{img}}" alt="">
         <a class="item-name" data-action="editItem">{{name}}</a>
         <span class="tags">{{#if scratch}}<span class="tag">{{localize "SAGA.Workshop.scratch"}}</span>{{/if}}{{#if off}}<span class="tag warn">{{localize "SAGA.Workshop.off"}}</span>{{/if}}{{#if fit}}<span class="tag fit">{{fit}}</span>{{/if}}{{#if retry}}<span class="tag warn">{{retry}}</span>{{/if}}<span class="tag">{{kind}}</span><span class="tag">{{localize "SAGA.Upgrade.slotsShort"}} {{slots}}</span>{{#if only}}<span class="tag" data-tooltip="{{only}}">{{localize "SAGA.Upgrade.limited"}}</span>{{/if}}</span>
-        <select data-upgrade-host data-tooltip="{{need}}<br>{{localize 'SAGA.Upgrade.shiftTip'}}">{{selectOptions hosts selected=fittedTo}}</select>
+        {{#if fittedTo}}<button type="button" class="add" data-action="openWorkshop" data-item-id="{{fittedTo}}" data-tooltip="{{localize 'SAGA.Workshop.open'}}"><i class="fa-solid fa-screwdriver-wrench" inert></i> {{host}}</button>{{else}}<span class="tag">{{localize "SAGA.Upgrade.notFitted"}}</span>{{/if}}
         <span class="item-controls">
           <a data-action="editItem" data-tooltip="{{localize 'SAGA.Item.open'}}"><i class="fa-solid fa-pen-to-square" inert></i></a>
           <a data-action="deleteItem" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
@@ -31,19 +31,5 @@
   </ol>
   {{else}}
   <p class="empty">{{localize "SAGA.Upgrade.empty"}}</p>
-  {{/if}}
-  {{#if upgrades.hosts.length}}
-  <ol class="item-list upgrade-list">
-    {{#each upgrades.hosts}}
-    <li class="item-row" data-item-id="{{id}}">
-      <div class="item-line">
-        <img src="{{img}}" alt="">
-        <span class="item-name">{{name}}</span>
-        <span class="tags"><span class="tag">{{localize "SAGA.Upgrade.slotsShort"}} {{used}} / {{total}}</span>{{#if fitted}}<span class="tag">{{fitted}}</span>{{/if}}{{#if stripped}}<span class="tag" data-tooltip="{{localize 'SAGA.Upgrade.strippedOf'}}">{{stripped}}</span>{{/if}}</span>
-        {{#if canGain}}<button type="button" class="add" data-action="gainSlot" data-tooltip="{{localize 'SAGA.Upgrade.gainTip'}}"><i class="fa-solid fa-screwdriver-wrench" inert></i> {{localize "SAGA.Upgrade.gain"}}</button>{{/if}}
-      </div>
-    </li>
-    {{/each}}
-  </ol>
   {{/if}}
 </section>

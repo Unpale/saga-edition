@@ -28,7 +28,15 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Force Point: no effect from a power rebuked twice",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "cardNote": "Force Point: a power rebuked by you and again by its user has no effect on you."
+      }
+    ],
     "description": "<p>Turn aside a Force power used on you. If your check equals or exceeds the check result of that power, you redirect it harmlessly and suffer nothing. If you beat that result by 5 or more, you may instead turn the power on its user, who suffers its effect as set by their own original check.</p>",
     "answers": [
       "power"

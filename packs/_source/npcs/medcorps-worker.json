@@ -76,6 +76,9 @@
       },
       "useTheForce": {
         "trained": true
+      },
+      "initiative": {
+        "misc": 10
       }
     },
     "notes": "<p>Medium Human Nonheroic 6/Jedi 1</p>"

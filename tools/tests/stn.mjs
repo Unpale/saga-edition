@@ -22,5 +22,7 @@ eq("then seven more", clock({ day: 5, used: 1 }, 5, 7), { ready: 6, busy: { day:
 eq("two days", clock(null, 5, 16), { ready: 7, busy: { day: 7, used: 0 } });
 eq("stale busy", clock({ day: 3, used: 4 }, 5, 2), { ready: 6, busy: { day: 5, used: 2 } });
 eq("after a queue", clock({ day: 7, used: 0 }, 5, 8), { ready: 8, busy: { day: 8, used: 0 } });
+eq("a day half given to the calendar", clock(null, 5, 8, 8, d => (d === 5) ? 4 : 0), { ready: 7, busy: { day: 6, used: 4 } });
+eq("a full day elsewhere is skipped", clock(null, 5, 2, 8, d => (d === 5) ? 8 : 0), { ready: 7, busy: { day: 6, used: 2 } });
 eq("aid", aidOf({ aids: [{ total: 12 }, { total: 9 }, { total: 10 }] }), 4);
 console.log(pass, "pass", fail, "fail");

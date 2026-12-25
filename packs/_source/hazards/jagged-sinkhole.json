@@ -17,7 +17,7 @@
     "steps": 0,
     "persistent": false,
     "prone": false,
-    "effect": "The vehicle becomes immobile.",
+    "effect": "",
     "missEffect": "",
     "recurs": "initiative",
     "recurrence": "Every round on its own initiative count.",
@@ -53,6 +53,34 @@
     "special": "",
     "description": "<p>Sharp volcanic rock over a hidden hole that traps and tears at vehicles.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "hit",
+        "margin": 0,
+        "label": "the vehicle is stuck",
+        "statuses": [
+          "immobilized"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

@@ -286,7 +286,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +9 to hit, 1d6+5.</p>"
+        "description": "<p>Listed at +9 to hit, 1d6+5.</p>",
+        "damageMisc": -3
       },
       "_id": "3e158baa6988d083",
       "folder": null,
@@ -305,7 +306,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>2 of them. Listed at +9 to hit, 1d4+5.</p>"
+        "description": "<p>2 of them. Listed at +9 to hit, 1d4+5.</p>",
+        "damageMisc": -3
       },
       "_id": "406d4c0d3a28b01b",
       "folder": null,

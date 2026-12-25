@@ -66,7 +66,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 3/Scoundrel 1</p><p>Dark Side Score 4</p><ul><li>Carries: Swoop Biker's Garb</li><li>Carries: Viper Swoop Bike</li><li>Carries: Various Personal Belongings</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 3/Scoundrel 1</p><p>Dark Side Score 4</p><ul><li>Carries: @UUID[Compendium.saga-edition.vehicles.Actor.sagaV60a40ef6e0c]{Viper Swoop Bike}</li><li>Carries: Various Personal Belongings</li></ul>"
   },
   "prototypeToken": {
     "name": "Viper Swoop Gang Member",

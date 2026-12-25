@@ -63,7 +63,12 @@
         "value": -5,
         "condition": "to build or repair this weapon (its DC is 5 higher)",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "mechanics-build-object",
+          "mechanics-repair",
+          "mechanics-refit-antiquated-vehicle-or-weapon"
+        ]
       },
       {
         "target": "attack.all",
@@ -88,7 +93,11 @@
         "form": ""
       }
     ],
-    "description": "<p>An antiquated weapon brought up to date; this takes the place of the Antiquated template. It uses standard energy cells and power packs, and a power pack gives 10% more shots. The DC of Mechanics checks to build or repair it is 5 higher. Once a week it needs 1 hour of maintenance with a tool kit, with no check; for each day beyond the week without it, the weapon moves 1 persistent step down the condition track.</p>"
+    "description": "<p>An antiquated weapon brought up to date; this takes the place of the Antiquated template. It uses standard energy cells and power packs, and a power pack gives 10% more shots. The DC of Mechanics checks to build or repair it is 5 higher. Once a week it needs 1 hour of maintenance with a tool kit, with no check; for each day beyond the week without it, the weapon moves 1 persistent step down the condition track.</p>",
+    "onlyHas": [
+      "earlierAge",
+      "power"
+    ]
   },
   "effects": [],
   "folder": null,

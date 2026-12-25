@@ -20,7 +20,7 @@
     "persistent": false,
     "prone": false,
     "effect": "",
-    "missEffect": "Moves the target -1 step on the condition track.",
+    "missEffect": "",
     "recurs": "turnStart",
     "recurrence": "At the start of each of the target's turns while it stays in vacuum.",
     "initiative": null,
@@ -38,13 +38,57 @@
         "ends": false
       }
     ],
-    "special": "Hits an unconscious target automatically, dealing 1d6 the first round, 2d6 the second, and so on; an unconscious target taking damage equal to or above its damage threshold dies. A creature cannot move up the condition track until it is back in breathable air.",
+    "special": "",
     "description": "<p>Airless space that suffocates and freezes.</p>",
     "kinds": [
       "atmosphere",
       "contact",
       "vacuum"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": -1,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ],
+    "versus": [
+      {
+        "species": "",
+        "sizeUnder": "",
+        "sense": "",
+        "rule": "",
+        "status": "unconscious",
+        "armored": false,
+        "attack": 0,
+        "immune": false,
+        "sure": true,
+        "growDice": 1,
+        "killsAtThreshold": true
+      }
+    ],
+    "carries": [
+      "cannotRecover"
+    ]
   }
 }

@@ -57,7 +57,7 @@
         "misc": 0
       },
       "fortitude": {
-        "misc": 0
+        "misc": -1
       },
       "will": {
         "misc": 0
@@ -72,10 +72,13 @@
       },
       "stealth": {
         "trained": true,
-        "misc": 0
+        "misc": 10
+      },
+      "initiative": {
+        "misc": 10
       }
     },
-    "notes": "<p>Medium Human Nonheroic 4/Scout 3/Soldier 3</p><p>Speed: 6 Squares (Jet Pack)</p><p>Dark Side Score 5</p><p>Special actions: === Base Stats ===</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 21 here, 20 printed</li><li>Stealth: +3 here, +13 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 4/Scout 3/Soldier 3</p><p>Speed: 6 Squares (Jet Pack)</p><p>Dark Side Score 5</p><p>Special actions: === Base Stats ===</p>"
   },
   "prototypeToken": {
     "name": "Jumptrooper",

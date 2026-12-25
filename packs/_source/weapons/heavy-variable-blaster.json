@@ -81,7 +81,17 @@
         "action": ""
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Fire the tether",
+        "applies": "self",
+        "duration": "manual",
+        "text": "Ascension mode. The dart holds at a point up to 30 squares away; the line pulls its user up, or lets them slide down, 12 squares a round.",
+        "tether": 30,
+        "tetherSpeed": 12,
+        "tetherRopes": 2
+      }
+    ],
     "rules": [],
     "description": "<p>As a swift action you set its damage: 3d6, 3d8 (ten times the shots) or 3d10 (twenty times). As a swift action it switches to Ascension mode, firing a tethered dart up to 30 squares that can lift you 12 squares per round or form a zipline. Power pack lasts 500 shots.</p><p><em>Damage in full: Special.</em></p>",
     "arc": false,

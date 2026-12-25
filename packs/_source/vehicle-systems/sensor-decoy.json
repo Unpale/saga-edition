@@ -53,11 +53,27 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Sensor decoy: enemies need DC 25 at 2 squares or more to tell the decoy is fake; it is revealed automatically at close range (1 to 20 squares by launching ship's size) and in any atmosphere",
+        "target": "checkDc",
+        "value": 25,
+        "condition": "to tell the decoy is fake, from 2 squares or more",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "use-computer-use-sensors",
+          "perception-notice-targets"
+        ]
       }
     ],
     "effects": [],

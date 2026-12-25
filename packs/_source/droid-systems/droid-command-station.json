@@ -49,7 +49,11 @@
         "group": "",
         "useSkill": "",
         "type": "equipment",
-        "skillUse": "use-computer-issue-routine-command"
+        "skillUse": "use-computer-issue-routine-command",
+        "when": [
+          "targetDroid"
+        ],
+        "confirm": true
       },
       {
         "target": "skill.persuasion",
@@ -57,7 +61,11 @@
         "condition": "against a droid in the station's pool when issuing a command",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "when": [
+          "targetDroid"
+        ],
+        "confirm": true
       },
       {
         "target": "skill.perception",
@@ -65,21 +73,23 @@
         "condition": "against a droid in the station's pool when issuing a command",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
-      },
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Droid Command Station: DC 15 to coordinate the pool (each aiding droid succeeds automatically and gives +3); DC 5 to locate a trackable droid in the pool",
-        "group": "",
-        "useSkill": ""
+        "type": "equipment",
+        "when": [
+          "targetDroid"
+        ],
+        "confirm": true
       }
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Controls a pool of droids that have a comlink or remote processor; needs a password or code cylinder. Usually Intelligence 14 (or the ship's, if higher) and Will Defense 15. Routine orders: +10 equipment on Use Computer, Persuasion and Perception against the droid. DC 15 Use Computer: pooled droids aid automatically and give +3 each. DC 5 Use Computer: locate a trackable pooled droid in range. It can also report a droid's status.</p>",
+    "description": "<p>Controls a pool of droids that have a comlink or remote processor; needs a password or code cylinder. Usually Intelligence 14 (or the ship's, if higher) and Will Defense 15. Routine orders: +10 equipment on Use Computer, Persuasion and Perception against the droid. DC 15 Use Computer: pooled droids aid automatically and give +3 each. DC 5 Use Computer: locate a trackable pooled droid in range. It can also report a droid's status.</p><p><em>The droids of its pool are chosen on this sheet.</em></p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "grantsUses": [
+      "use-computer-coordinate-droid-pool"
+    ],
+    "runsPool": true,
+    "pool": []
   },
   "effects": [],
   "folder": null,

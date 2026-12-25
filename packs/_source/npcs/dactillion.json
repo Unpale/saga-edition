@@ -67,18 +67,18 @@
     "skills": {
       "climb": {
         "trained": true,
-        "misc": 0
+        "misc": -1
       },
       "initiative": {
         "trained": true,
-        "misc": 0
+        "misc": -1
       },
       "survival": {
         "trained": true,
-        "misc": 0
+        "misc": -1
       }
     },
-    "notes": "<p>Huge Airborne Beast 3</p><p><strong>Differences from the printed block</strong></p><ul><li>Climb: +13 here, +12 printed</li><li>Initiative: +9 here, +8 printed</li><li>Survival: +8 here, +7 printed</li></ul>"
+    "notes": "<p>Huge Airborne Beast 3</p>"
   },
   "prototypeToken": {
     "name": "Dactillion",
@@ -212,7 +212,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +9 to hit, 2d6+7.</p>"
+        "description": "<p>Listed at +9 to hit, 2d6+7.</p>",
+        "damageMisc": -1
       },
       "_id": "dd309816a7550955",
       "folder": null,
@@ -231,7 +232,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>2 of them. Listed at +9 to hit, 1d8+7.</p>"
+        "description": "<p>2 of them. Listed at +9 to hit, 1d8+7.</p>",
+        "damageMisc": -1
       },
       "_id": "3116eae74c37f8eb",
       "folder": null,

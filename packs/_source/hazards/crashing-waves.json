@@ -17,7 +17,7 @@
     "steps": 0,
     "persistent": false,
     "prone": true,
-    "effect": "Moves the target 1 square in the direction the waves run.",
+    "effect": "",
     "missEffect": "",
     "recurs": "initiative",
     "recurrence": "Every round on its own initiative count.",
@@ -36,9 +36,35 @@
         "ends": false
       }
     ],
-    "special": "The GM picks the direction the waves come from; that is the direction targets are moved.",
+    "special": "",
     "description": "<p>Surf along a shoreline that knocks people down and drags them.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "hit",
+        "margin": 0,
+        "label": "carried 1 square the way the waves run",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 1,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

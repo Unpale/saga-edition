@@ -39,20 +39,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "DC 10 with a ship's sensors to locate a space beacon",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Lets a droid place space beacons while flying. Each beacon broadcasts across a whole star system unless nebular gas or jamming blocks it. Holds 12 beacons; each extra beacon of capacity adds 10% to the launcher's cost, to a limit of 24. Finding a beacon with a ship's sensors takes a DC 10 Use Computer check.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "grantsUses": [
+      "use-computer-locate-space-beacon"
+    ]
   },
   "effects": [],
   "folder": null,

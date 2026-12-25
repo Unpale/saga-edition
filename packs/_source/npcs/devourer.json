@@ -453,7 +453,7 @@
             "ends": true
           }
         ],
-        "special": "Five failed attacks in a row neutralize it by themselves.",
+        "special": "",
         "description": "<p>Once an encounter, as a free action, it taints a creature it has just damaged with the dark side: this works as Sith poison.</p>",
         "kinds": [
           "contact",

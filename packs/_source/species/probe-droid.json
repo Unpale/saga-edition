@@ -55,11 +55,13 @@
     "action": "",
     "actionTimes": 1,
     "knows": [
-      "Binary (speaks)",
-      "Basic (understands)"
+      "Binary"
     ],
     "featChoices": [
       "Skill Focus (Perception) | Skill Focus (Stealth)"
+    ],
+    "understands": [
+      "Basic"
     ]
   },
   "effects": [],

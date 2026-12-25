@@ -10,7 +10,8 @@
       "Bite"
     ],
     "grabs": "grab",
-    "trigger": "Its bite hits."
+    "trigger": "Its bite hits.",
+    "special": ""
   },
   "flags": {
     "saga-edition": {

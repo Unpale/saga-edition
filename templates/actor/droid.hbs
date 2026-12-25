@@ -45,5 +45,6 @@
   <p class="empty">{{localize "SAGA.Empty.droidSystems"}}</p>
   {{/if}}
   {{/each}}
+  {{#each droid.quirksBack}}<p class="hint">{{text}}{{#if ../droid.gm}} <button type="button" class="add" data-action="fitDroid" data-category="quirkBack" data-skill="{{id}}"><i class="fa-solid fa-rotate-left" inert></i> {{../droid.quirkBackLabel}}</button>{{/if}}</p>{{/each}}
   {{/if}}
 </section>

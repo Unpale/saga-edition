@@ -55,7 +55,7 @@
         "misc": 0
       },
       "will": {
-        "misc": 0
+        "misc": -2
       }
     },
     "skills": {
@@ -78,7 +78,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 3/Scout 1/Soldier 3/Officer 2</p><p><strong>Differences from the printed block</strong></p><ul><li>Will: 21 here, 19 printed</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 3/Scout 1/Soldier 3/Officer 2</p>"
   },
   "prototypeToken": {
     "name": "SpecForce Officer",
@@ -1760,7 +1760,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "damageMisc": 1
       },
       "effects": [],
       "folder": null,

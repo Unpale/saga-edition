@@ -55,7 +55,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Built to the Advanced vehicle template.</p><p>Attack options: Fire-Link (Medium Concussion Missiles).</p>",
+    "notes": "",
     "maker": "Slayn & Korpil"
   },
   "prototypeToken": {
@@ -397,6 +397,89 @@
         "default": 0
       },
       "flags": {}
+    },
+    {
+      "_id": "09a64afa184c2845",
+      "name": "Advanced Vehicle",
+      "type": "trait",
+      "img": "icons/svg/target.svg",
+      "system": {
+        "description": "<p>A cutting-edge ship: challenge level 125%, hit points +25%, Intelligence +4, Strength, Dexterity and Shield Rating up by its size (a ship with no shields gets a generator), one die more on every weapon system.</p><p>It needs a day and a DC 30 Mechanics check every week, or moves 1 persistent step down its condition track until the missed checks are made.</p>",
+        "template": {
+          "abilities": {
+            "int": 4
+          },
+          "bySize": [
+            {
+              "size": "large",
+              "dex": 4
+            },
+            {
+              "size": "huge",
+              "sr": 5,
+              "str": 2,
+              "dex": 8
+            },
+            {
+              "size": "gargantuan",
+              "sr": 10,
+              "str": 6,
+              "dex": 8
+            },
+            {
+              "size": "colossal",
+              "sr": 20,
+              "str": 10,
+              "dex": 4
+            },
+            {
+              "size": "colossalFrigate",
+              "sr": 30,
+              "str": 16,
+              "dex": 4
+            },
+            {
+              "size": "colossalCruiser",
+              "sr": 40,
+              "str": 22,
+              "dex": 4
+            },
+            {
+              "size": "colossalStation",
+              "sr": 50,
+              "str": 36,
+              "dex": 2
+            }
+          ],
+          "brings": [],
+          "fits": [
+            "vehicle"
+          ],
+          "kind": "vehicle",
+          "summary": "CL ×1.25, tougher, faster, stronger weapons",
+          "clPercent": 125,
+          "hpPercent": 25,
+          "weaponDice": 1,
+          "hpRoundUp": true
+        },
+        "modifiers": [],
+        "rules": [],
+        "immune": [],
+        "effects": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 6000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {
+        "saga-edition": {
+          "templateUndo": {
+            "changes": []
+          }
+        }
+      }
     }
   ],
   "effects": [],

@@ -43,9 +43,37 @@
         "ends": false
       }
     ],
-    "special": "A creature that falls through and is pulled out cannot regain hit points until it rests for at least 1 hour in a normal environment.",
+    "special": "",
     "description": "<p>Thin patches of ice that can give way under anyone crossing.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "hit",
+        "margin": 0,
+        "label": "no recovery until 1 hour of rest in a normal environment",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [
+          "cannotRecover"
+        ],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

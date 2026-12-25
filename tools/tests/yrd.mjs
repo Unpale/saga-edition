@@ -26,4 +26,6 @@ eq("no passengers to give up", [tradeOpen("lightFighter", "passengers", 25), tra
 eq("one crew cannot be made worse twice", [tradeOpen("lightFighter", "crew", 25), tradeOpen("lightFighter", "crew", 50)], [true, false]);
 eq("a gunship can", ["crew", "passengers", "cargo", "consumables"].map(k => tradeOpen("gunship", k, 50)), [true, true, true, true]);
 eq("a closed choice gives nothing", [frameData("bomber", { passengers: 50 }).points, frameData("bomber", { cargo: 50 }).points, frameData("bomber", { crew: 50 }).crew], [10, 12, 3]);
+{ const { apartFrom } = await import(pathToFileURL(process.argv[2] + "/module/yard.mjs"));
+  eq("a hyperdrive on a craft that has none is nonstandard, new cannons are not, what cannot be told is not", [apartFrom(["weapon", "engine"], "hyperdrive"), apartFrom(["weapon", "engine"], "weapon"), apartFrom(["weapon"], "other"), apartFrom([], "hyperdrive")], [true, false, false, false]); }
 console.log(pass, "pass", fail, "fail");

@@ -34,7 +34,7 @@
     "maxUses": 1,
     "usedCount": 0,
     "used": false,
-    "activatable": false,
+    "activatable": true,
     "active": false,
     "weaponGroup": "",
     "chosenSkill": "",
@@ -45,7 +45,7 @@
         "value": -5,
         "formula": "",
         "type": "",
-        "condition": "Noisy: while the noisy system is in use",
+        "condition": "",
         "group": "",
         "useSkill": ""
       }

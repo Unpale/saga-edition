@@ -11,6 +11,14 @@
       <span class="controls">{{#if @root.isGM}}<button type="button" class="icon" data-action="deleteItem" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}</span></div></li>
   {{/each}}</ol>{{/if}}
   {{/if}}
+  {{#if crewFeats}}
+  <div class="block-head"><h3>{{localize "SAGA.Vehicle.crewFeats"}}</h3>
+    {{#if isGM}}<button type="button" class="add browse" data-action="addCrewFeat"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "SAGA.Browse.button"}}</button>{{/if}}</div>
+  {{#if crewFeats.length}}<ol class="item-list vehicle-systems">{{#each crewFeats}}
+    <li class="item-row"><div class="item-line"><a class="item-name" data-action="openCrewFeat" data-uuid="{{uuid}}">{{name}}</a>{{#if chosen}}<span class="tag">{{chosen}}</span>{{/if}}
+      <span class="controls">{{#if @root.isGM}}<button type="button" class="icon" data-action="removeCrewFeat" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}</span></div></li>
+  {{/each}}</ol>{{/if}}
+  {{/if}}
   <div class="block-head">
     <h3>{{localize "SAGA.Vehicle.stations"}}</h3>
     {{#if troops}}<span class="hint">{{localize "SAGA.Unit.stationsHint"}}</span>{{else}}

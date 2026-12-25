@@ -19,7 +19,8 @@
         "value": -2,
         "condition": ""
       }
-    ]
+    ],
+    "special": ""
   },
   "flags": {
     "saga-edition": {

@@ -33,7 +33,21 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Project the bridge",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [],
+        "text": "A surface to walk on. Switched off or cut from its power generator, it holds 2 more rounds; then whoever is on it falls.",
+        "placeSide": 0,
+        "crossHazard": "",
+        "holdsInside": false,
+        "placeWide": 6,
+        "placeLong": 120,
+        "lingers": 2
+      }
+    ],
     "rules": [],
     "description": "<p>Projects a walkable surface 6 squares wide and up to 120 squares long across gaps or hazardous terrain. Must be connected to a power generator. If switched off or cut from power, it lasts 2 more rounds, then vanishes and everything on it falls.</p>",
     "stackable": false,

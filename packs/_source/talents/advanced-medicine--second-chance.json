@@ -18,25 +18,6 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.treatInjury",
-        "value": 0,
-        "condition": "failure never harms or kills the patient",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
         "target": "use.failBy",
         "value": 100,
         "skillUse": "treat-injury-perform-surgery"

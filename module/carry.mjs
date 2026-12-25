@@ -35,9 +35,12 @@ export function carrySize(size, items, sizes) {
   return (at < 0) ? size : order[Math.max(0, Math.min(order.length - 1, at + steps))];
 }
 
-/** What a set of things weighs: each one's weight times how many there are. Dropped things are not borne. */
-export function weightOf(items) {
-  return items.reduce((sum, item) => sum + ((item.carry === "dropped") ? 0 : (item.weight ?? 0) * (item.quantity ?? 1)), 0);
+/**
+ * What a set of things weighs: each one's weight times how many there are. Dropped things are not borne; a dragged
+ * thing weighs its weight times what the surface leaves of it (drag: 1 on rough ground, less on better).
+ */
+export function weightOf(items, drag = 1) {
+  return items.reduce((sum, item) => sum + ((item.carry === "dropped") ? 0 : (item.weight ?? 0) * (item.quantity ?? 1) * ((item.carry === "dragged") ? drag : 1)), 0);
 }
 
 /**

@@ -16,14 +16,14 @@
  */
 import { sameFloor } from "./cover.mjs";
 import { canPayForce } from "./darksite.mjs";
-import { wentSomewhere, squaresOf as squaresTaken } from "./ground.mjs";
+import { wentSomewhere, squaresOf as squaresTaken, standsRough } from "./ground.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { travelOf } from "./attacks.mjs";
-import { usesOf, useEffect, answersDamage, startFor, spendItemUse, countsApart, followsOwnUse, markTaken, EFFECT_DURATIONS } from "./effects.mjs";
+import { usesOf, useEffect, answersDamage, startFor, spendItemUse, countsApart, followsOwnUse, markTaken, EFFECT_DURATIONS, aidOnRoll } from "./effects.mjs";
 import { reworkDamage } from "./damage.mjs";
 import { placeOf } from "./near.mjs";
-import { squaresApart } from "./threat.mjs";
+import { squaresApart, squaresOff } from "./threat.mjs";
 import { evalFormula, formulaData, readyDice } from "./formula.mjs";
 import { turnOf, giveExtra, owe, takeSlot } from "./turn.mjs";
 import { largerDice, bandsOf } from "./traits.mjs";
@@ -36,6 +36,7 @@ import { linkedTo, mostOf, pickSome, squadFor, pushAround } from "./allies.mjs";
 import { hasItem, underAll } from "./powerfields.mjs";
 import { unleashedNamed } from "./unleashed.mjs";
 import { tokenIn, fightOf } from "./standing.mjs";
+import { partAnswers } from "./parts.mjs";
 
 const ID = "saga-edition";
 const T = (key, data) => data ? game.i18n.format(`SAGA.Trigger.${key}`, data) : game.i18n.localize(`SAGA.Trigger.${key}`);
@@ -73,6 +74,8 @@ export function setsOff(def, ev, chosen = "", power = "", special = "", skill = 
   if ( [...(def.triggerNotTags ?? [])].some(t => tags.includes(String(t).trim().toLowerCase())) ) return false;
   if ( def.triggerOtherHas && !(ev.otherHas ?? []).some(n => String(n).toLowerCase().includes(def.triggerOtherHas.toLowerCase())) ) return false;
   if ( def.triggerAboutHas && !(ev.aboutHas ?? []).some(n => String(n).toLowerCase().includes(def.triggerAboutHas.toLowerCase())) ) return false;
+  // (Only between two creatures one of whom carries an effect of this name from the other: Link, either way round.)
+  if ( def.triggerBound && !(ev.bound ?? []).some(n => String(n).toLowerCase().includes(def.triggerBound.toLowerCase())) ) return false;
   if ( def.sizeUpTo && ev.otherSize ) { const order = Object.keys(SAGA.sizes); if ( order.indexOf(ev.otherSize) > order.indexOf(def.sizeUpTo) ) return false; }
   const far = def.nearDealer ? ev.dealerFar : ev.distance;
   // (Within the point-blank range of the weapon in hand: `pointBlank` is that range for whoever it is told to, see pointBlankOf.)
@@ -128,6 +131,8 @@ export const listenersOf = t => (t?.actor?.type === "vehicle") ? crewOf(t.actor)
 const hears = (actor, keys) => !!actor?.items?.some(i => (i.system.effects ?? []).some(e => keys.includes(e.trigger)));
 /** What an effect may read of the other creature: its defenses, and the effects it carries. */
 const defensesOf = a => ({ level: a?.system?.level ?? 0, will: a?.system?.defenses?.will?.total ?? 0, reflex: a?.system?.defenses?.reflex?.total ?? 0, fortitude: a?.system?.defenses?.fortitude?.total ?? 0 });
+/** The effects that bind two creatures: those one of them carries from the other, by name. */
+export const boundBy = (a, b) => (a && b) ? [[a, b], [b, a]].flatMap(([one, from]) => [...(one.effects ?? [])].filter(e => e.active && (e.flags?.[ID]?.fromActor === from.uuid)).map(e => e.name)) : [];
 const aboutOther = other => ({ foe: defensesOf(other), otherSize: other?.system?.size ?? "", otherDark: other?.system?.darkSide ?? 0, otherHas: [...(other?.effects ?? [])].filter(e => e.active).map(e => e.name) });
 /** A creature's mount, when it rides a living one (not a vehicle it is aboard). */
 const steedOf = actor => { try { const u = actor?.flags?.[ID]?.mount; return u ? fromUuidSync(u) : null; } catch { return null; } };
@@ -148,6 +153,9 @@ function ready(actor, item, index) {
   if ( actor.system.suspended?.has(item.id) || (def.needsState && !actor.system.states?.has(def.needsState)) ) return false;
   if ( def.needsEffect && !underAll(def.needsEffect, n => actor.effects.some(e => carries(e, n))) ) return false;
   if ( def.needsItem && !hasItem(actor.items, def.needsItem) ) return false;
+  if ( def.onRoughGround && !standsRough(tokenOf(actor)) ) return false;
+  // (A move its formula brings to no squares at all is nothing to offer.)
+  if ( (def.grants === "move") && def.grantSquares && (squaresOf(actor, def) === 0) ) return false;
   if ( def.oneAtATime && markTaken(actor, item, def) ) return false;
   if ( def.spendsCharge && !chargeOf(actor, def.spendsCharge) ) return false;
   if ( def.spendsPower && !unspentPower(actor, def.spendsPower) ) return false;
@@ -195,6 +203,8 @@ function answering(actor, ev, { spent = false } = {}) {
   for ( const item of [...(actor?.items ?? []), ...(actor?.items ? unleashedNamed(ev.tags).filter(u => !actor.items.some(i => i.name === u.name)) : [])] ) for ( const [index, def] of (item.system.effects ?? []).entries() ) {
     // (Asked only of what needs it: how far point-blank reaches for this creature now.)
     if ( def.triggerPointBlank && (ev.pointBlank === undefined) ) ev.pointBlank = pointBlankOf(actor);
+    // (A part's or template's effect answers what was done with the weapon it is on, or to the wearer of the armor it is on.)
+    if ( (item.type === "upgrade") && def.trigger && !partAnswers(actor, item, ev) ) continue;
     if ( !(def.forAllies > 0) && setsOff(def, ev, item.system.weaponGroup, item.system.chosenPower, special, item.system.chosenSkill) && (!def.spendsEffect || givenUp(actor, item, def, ev.weapon)) && followerBy(actor, def, ev.whom) ) { if ( ready(actor, item, index) ) out.push({ item, index, def }); else if ( spent && spentOut(actor, item, index) ) out.push({ item, index, def, gone: true }); }
   }
   return out;
@@ -256,7 +266,7 @@ function eventOf(message, owner, other, keys) {
 /** What has been told of by words alone (a use, a power, a turn): an event with no attack behind it. */
 function eventFrom(owner, other, keys, { tags = [], versus = "", when = [], total = 0, damage = 0, dc = 0, message = "", from = null, skill = "", power = "", distance = undefined } = {}) {
   const a = tokenOf(owner), b = tokenOf(other), order = Object.keys(SAGA.sizes);
-  return { keys: new Set(keys), whom: other ?? null, when, damage, dc, total, message, from, skill, power, ownDefenses: Object.fromEntries(Object.entries(owner?.system?.defenses ?? {}).map(([k, d]) => [k, d?.total ?? 0])), levelDiff: (other?.system.level ?? 0) - (owner.system.level ?? 0), group: "", tags, versus, weapon: "", sizeDiff: other ? order.indexOf(other.system.size) - order.indexOf(owner.system.size) : 0,
+  return { keys: new Set(keys), whom: other ?? null, when, damage, dc, total, message, from, skill, power, bound: boundBy(owner, other), ownDefenses: Object.fromEntries(Object.entries(owner?.system?.defenses ?? {}).map(([k, d]) => [k, d?.total ?? 0])), levelDiff: (other?.system.level ?? 0) - (owner.system.level ?? 0), group: "", tags, versus, weapon: "", sizeDiff: other ? order.indexOf(other.system.size) - order.indexOf(owner.system.size) : 0,
     // (`distance`: said by whoever tells it, where the other has already gone from the place that counts: it left a square.)
     distance: (distance !== undefined) ? distance : (a && b && (a.parent === b.parent)) ? squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) : null,
     beats: { fortitude: total >= (other?.system.defenses?.fortitude?.total ?? Infinity), will: total >= (other?.system.defenses?.will?.total ?? Infinity),
@@ -523,7 +533,7 @@ export function pickPlace(token, squares, what) {
       if ( event.button !== 0 ) return done(null);
       const p = canvas.canvasCoordinatesFromClient({ x: event.clientX, y: event.clientY }), g = canvas.grid.size;
       const at = { x: Math.floor((p.x - canvas.dimensions.sceneX % g) / g) * g + canvas.dimensions.sceneX % g, y: Math.floor((p.y - canvas.dimensions.sceneY % g) / g) * g + canvas.dimensions.sceneY % g };
-      const far = Math.max(Math.abs(at.x - token.x), Math.abs(at.y - token.y)) / g;
+      const far = squaresOff((at.x - token.x) / g, (at.y - token.y) / g);
       if ( (far <= squares) && (far > 0) ) done(at); else ui.notifications.warn(T((squares === 1) ? "tooFarOne" : "tooFar", { n: squares }));
     };
     const onKey = event => { if ( event.key === "Escape" ) { event.preventDefault(); event.stopImmediatePropagation(); done(null); } };
@@ -538,7 +548,8 @@ async function giveAttack(actor, item, def, other, weapon, back, vars = {}) {
   // A melee weapon in hand, thrown: no farther than it says.
   // The shot just turned aside, sent on at somebody else.
   if ( def.grants === "theirAttack" ) {
-    const shot = game.messages.get(vars?.shot || (game.messages.get(vars?.message)?.flags?.[ID]?.answers ?? ""))?.flags?.[ID]?.roll, by = shot ? fromUuidSync(shot.actor) : null, gun = by?.items?.get(shot.item);
+    // (Offered on the attack's own card, that card is the shot; on a card that answered it, the one it answered.)
+    const told = game.messages.get(vars?.message), shot = (game.messages.get(vars?.shot || (told?.flags?.[ID]?.answers ?? "")) ?? told)?.flags?.[ID]?.roll, by = shot ? fromUuidSync(shot.actor) : null, gun = by?.items?.get(shot.item);
     if ( !gun ) return ui.notifications.warn(T("noShot"));
     const { pickTarget } = await import("./effects.mjs"), { borrowed, rollWeaponAttack } = await import("./rolls.mjs"), at = await pickTarget(actor, item.name);
     if ( !at ) return;
@@ -614,7 +625,7 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
   if ( def.undoesPush && vars.from ) { const t = tokenOf((def.trigger === "allyPushed") ? other : actor); if ( t ) await relay("pushToken", { uuid: t.uuid, ...vars.from }); }
   // Stopped short: at a square no further than it was pushed, pointed at.
   if ( def.stopsPush && vars.from ) {
-    const t = tokenOf(actor), g = t?.parent?.grid.size ?? 1, far = t ? Math.round(Math.max(Math.abs(t._source.x - vars.from.x), Math.abs(t._source.y - vars.from.y)) / g) : 0;
+    const t = tokenOf(actor), g = t?.parent?.grid.size ?? 1, far = t ? squaresOff((t._source.x - vars.from.x) / g, (t._source.y - vars.from.y) / g) : 0;
     const at = (far > 0) && (t.parent === canvas?.scene) ? await pickPlace(t, far, name) : null;
     if ( at ) await relay("pushToken", { uuid: t.uuid, ...at });
   }
@@ -664,6 +675,8 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
     for ( const a of list ) { const w = (a.itemTypes.weapon ?? []).find(x => x.system.natural || (x.system.carry === "held")) ?? unarmedStrike(a); if ( w ) await rollWeaponAttack(a, w, { granted: { tags: [item.name] } }); }
     return;
   }
+  // One of its user's followers moves straight at whoever brought it on, no farther than its speed: picked and placed on the map.
+  if ( (def.grants === "move") && (def.grantTo === "followerToward") ) return void await (await import("./followers.mjs")).moveFollowerAt(actor, attacker ?? other, name);
   // Friends asked for a check: to help with its user's next one, or so that the best of all counts.
   if ( ["askAid", "groupCheck"].includes(def.grants) ) return askFriends(actor, item, def);
   // For somebody else on its user's side: it is put to them, on a card of their own.
@@ -690,7 +703,10 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
   if ( (def.addsToRoll || def.negates) && vars.message ) {
     let amount = 0;
     if ( def.addsToRoll ) { let text = String(def.addsToRoll); for ( const d of text.match(/\d+d\d+/g) ?? [] ) text = text.replace(d, String((await new foundry.dice.Roll(d).evaluate()).total));
-      amount = Math.floor(evalFormula(text, { ...formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: actor.itemTypes.talent ?? [], tree: item.system.tree, ownLevel: (item.type === "class") ? item.system.levels : null }), ...vars, target: { darkSide: other?.system.darkSide ?? 0, level: other?.system.level ?? 0 } })); }
+      amount = Math.floor(evalFormula(text, { ...formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: actor.itemTypes.talent ?? [], tree: item.system.tree, ownLevel: (item.type === "class") ? item.system.levels : null }),
+        // (Help given as a reaction: what its giver adds to the help they give, on that skill and for that friend ("2 + @aidMore").)
+        aidMore: text.includes("@aidMore") ? (sk => aidOnRoll(actor, other, `skill.${sk}`, [sk]))((def.checkSkill === "@skill") ? (vars.skill || "") : (def.checkSkill || vars.skill || "")) : 0,
+        ...vars, target: { darkSide: other?.system.darkSide ?? 0, level: other?.system.level ?? 0 } })); }
     await relay("changeRoll", { message: vars.message, gift: { amount, negates: !!def.negates, source: item.name } });
   }
   // The die rolled again, the worse kept.
@@ -712,7 +728,7 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
   if ( def.regains === "secondWind" ) await actor.update({ "system.secondWind.used": Math.max(0, (actor.system.secondWind?.used ?? 0) - 1) });
   if ( def.regains === "forcePoint" ) await giveTempForce(actor, name, def.duration);
   if ( def.takesForce && other ) await relay("loseForce", { actor: other.uuid });
-  if ( def.pushesAround > 0 ) await pushAround(actor, item, def.pushesAround, [...(def.strikeKinds ?? [])]);
+  if ( def.pushesAround > 0 ) await pushAround(actor, item, def.pushesAround, [...(def.strikeKinds ?? [])], { self: !!def.pushesAboutSelf, beats: def.pushesBeats || "", spare: def.pushesAboutSelf ? other : null });
   // Put down anywhere so many squares beyond its user's reach.
   if ( (def.placesBeyond > 0) && other ) {
     const doc = tokenOf(other), mine = tokenOf(actor), far = (actor.system.reach?.total ?? actor.system.reach ?? 1) + def.placesBeyond;
@@ -861,7 +877,9 @@ async function strike(actor, item, def, other) {
 
 /** Friends near enough are asked for a check, on a card with a button for each. */
 async function askFriends(actor, item, def) {
-  const { postCall } = await import("./skilluse.mjs"), near = nearTo(actor, def.within || 1, "allies").map(t => t.actor);
+  // (Only those who have what the rule asks of them: asksOnly, names of powers, talents or feats.)
+  const wanted = String(def.asksOnly ?? "").split(",").map(n => n.trim().toLowerCase()).filter(Boolean);
+  const { postCall } = await import("./skilluse.mjs"), near = nearTo(actor, def.within || 1, "allies").map(t => t.actor).filter(a => !wanted.length || a.items.some(i => wanted.includes(i.name.trim().toLowerCase())));
   if ( !near.length ) return ui.notifications.warn(T("nobodyNear", { name: actor.name, n: def.within || 1 }));
   let skill = def.checkSkill;
   if ( !skill ) {
@@ -1056,7 +1074,7 @@ export function lendersFor(actor, r) {
 export const powerTags = item => item ? [item.name, "force power", ...(item.system.descriptors ?? []), ...(item.system.form ? ["lightsaber form"] : []), ...(item.system.tags ?? [])] : [];
 
 /** Damage, or hit points, that an effect brings each turn. */
-async function runOn(actor, moment) {
+export async function runOn(actor, moment) {
   const { applyDamageTo } = await import("./damage.mjs");
   for ( const e of [...(actor.effects ?? [])] ) {
     const f = e.flags?.[ID] ?? {};
@@ -1071,7 +1089,9 @@ async function runOn(actor, moment) {
     const roll = await new foundry.dice.Roll(down ? f.turnDamageDown : (f.turnDamage || f.turnHeal)).evaluate();
     // ("none": damage of no kind.)
     if ( f.turnDamage ) await applyDamageTo(actor, roll.total, { types: [down ? f.turnDamageDownType : (f.turnDamageType || "force")].filter(t => t && (t !== "none")), from: "", again: { why: e.name } });
-    else if ( actor.system.hp?.value < actor.system.hp?.max ) {
+    // (Damage it deals once, where it says so: dealt, it is over.)
+    if ( f.turnDamage ) { if ( f.turnOnce && actor.effects.has(e.id) ) await e.delete(); continue; }
+    if ( actor.system.hp?.value < actor.system.hp?.max ) {
       const most = f.turnHealMost || actor.system.hp.max, to = Math.min(actor.system.hp.max, Math.max(actor.system.hp.value, Math.min(most, actor.system.hp.value + roll.total)));
       if ( f.turnHealMost && (to >= most) ) await actor.deleteEmbeddedDocuments("ActiveEffect", [e.id]);
       if ( to === actor.system.hp.value ) continue;
@@ -1406,14 +1426,15 @@ export function registerTriggers() {
     for ( const button of html.querySelectorAll("[data-saga-trigger]") ) {
       const o = t?.list?.[Number(button.dataset.sagaTrigger)], actor = t ? fromUuidSync(t.actor) : null, item = (o?.from ? fromUuidSync(o.from) : actor)?.items?.get(o?.item);
       if ( !item || !actor.isOwner || o.done ) { button.disabled = true; continue; }
-      button.addEventListener("click", () => { button.disabled = true; return takeTrigger(message, Number(button.dataset.sagaTrigger)); });
+      // (A creature takes one reaction to any one action: reactions.mjs says whether this one goes ahead.)
+      button.addEventListener("click", async () => { if ( !(await (await import("./reactions.mjs")).gateTrigger(message, Number(button.dataset.sagaTrigger))) ) return; button.disabled = true; return takeTrigger(message, Number(button.dataset.sagaTrigger)); });
     }
     for ( const button of html.querySelectorAll("[data-saga-lend]") ) button.addEventListener("click", async () => {
       button.disabled = true;
       const { forceOnCard } = await import("./rolls.mjs"), payer = fromUuidSync(button.dataset.sagaLend), owner = fromUuidSync(message.flags[ID].roll.actor);
       return forceOnCard(message, owner, { payer });
     });
-    for ( const button of html.querySelectorAll("[data-saga-card-trigger]") ) button.addEventListener("click", () => { button.disabled = true; return takeCardOffer(message, JSON.parse(button.dataset.sagaCardTrigger)); });
+    for ( const button of html.querySelectorAll("[data-saga-card-trigger]") ) button.addEventListener("click", async () => { const o = JSON.parse(button.dataset.sagaCardTrigger); if ( !(await (await import("./reactions.mjs")).gateCardOffer(message, o)) ) return; button.disabled = true; return takeCardOffer(message, o); });
     lentButtons(message, html);
   });
   // A Force Point for this encounter alone is the first to be spent; one left over goes when its time is up.

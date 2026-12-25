@@ -55,8 +55,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>",
-    "maker": "Mobquet"
+    "notes": "",
+    "maker": "Mobquet",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "Corona Luxury Groundspeeder",

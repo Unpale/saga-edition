@@ -64,7 +64,7 @@
       },
       "gatherInformation": {
         "trained": true,
-        "misc": 0
+        "misc": 1
       },
       "perception": {
         "trained": true
@@ -76,7 +76,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 2</p><p><strong>Differences from the printed block</strong></p><ul><li>Gather Information: +11 here, +12 printed</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 2</p>"
   },
   "prototypeToken": {
     "name": "Rebel Cell Member",

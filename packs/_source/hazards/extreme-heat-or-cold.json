@@ -28,11 +28,55 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "A creature damaged by it cannot regain hit points or move up the condition track until it spends at least 1 hour in a normal environment. Heavy clothing or armor gives +5 equipment bonus to Fortitude against cold but -5 against heat. Vehicles: each minute a vehicle runs in such conditions, roll 1d20+10 against its Fortitude Defense; on a hit it moves -1 persistent step, removable only by repairs (this does not apply to creatures or droids).",
-    "description": "<p>Dangerous heat or cold that harms anyone without protection.</p>",
+    "special": "",
+    "description": "<p>Dangerous heat or cold that harms anyone without protection.</p><p>Vehicles: each minute a vehicle runs in such conditions, roll 1d20+10 against its Fortitude Defense; on a hit it moves -1 persistent step, removable only by repairs (this does not apply to creatures or droids).</p>",
     "kinds": [
       "cold"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "damaged",
+        "margin": 0,
+        "label": "no recovery until 1 hour in a normal environment",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [
+          "cannotRecover"
+        ],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ],
+    "versus": [
+      {
+        "species": "",
+        "sizeUnder": "",
+        "sense": "",
+        "rule": "",
+        "status": "",
+        "armored": true,
+        "attack": -5,
+        "immune": false,
+        "sure": false,
+        "growDice": 0,
+        "killsAtThreshold": false
+      }
+    ],
+    "persistentNote": "after 1 hour in a normal environment"
   }
 }

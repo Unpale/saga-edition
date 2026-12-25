@@ -47,7 +47,7 @@ async function howMany(item) {
 }
 
 /** Sell so many of it, once its owner is sure: a stack asks how many, anything else whether. */
-export async function sell(actor, item, count = null) {
+export async function sell(actor, item, count = null, { to = null } = {}) {
   if ( !game.user.isGM && (await import("./shop.mjs")).locked() ) return ui.notifications.warn(L("closed"));
   if ( stillOn(item) ) return ui.notifications.warn(L("loaded", { name: item.name, amount: money(stillOn(item)) }));
   if ( count === null ) {
@@ -58,15 +58,21 @@ export async function sell(actor, item, count = null) {
   if ( !count || !actor.items.has(item.id) || stillOn(item) ) return;
   const price = saleOf(item, count), what = named(item, count);
   const { changeCredits } = await import("./ledger.mjs");
-  await changeCredits(actor, price, L("why", { what }));
+  await changeCredits(actor, price, to ? L("whyTo", { what, vendor: to.name }) : L("why", { what }));
   const qty = item.system.quantity ?? 1;
+  // Sold to a vendor whole, a single thing goes on that vendor's shelf as it stands, at its price.
+  if ( to && (qty === 1) && !chartedWorth(item) ) {
+    const { snapshot } = await import("./shop.mjs"), data = snapshot(item), { relay } = await import("./relay.mjs");
+    await relay("shopBuy", { vendor: to.id, name: item.name, img: item.img, data, av: [...(item.system.availability ?? [])],
+      price: data.reduce((sum, d) => sum + (Number(d.system.cost) || 0), 0) });
+  }
   if ( count >= qty ) {
     const fitted = actor.items.filter(u => (u.type === "upgrade") && (u.system.fittedTo === item.id)).map(u => u.id);
     await actor.deleteEmbeddedDocuments("Item", [item.id, ...fitted]);
   }
   else await item.update({ "system.quantity": qty - count });
   return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
-    whisper: game.users.filter(u => u.isGM).map(u => u.id), content: `<p>${esc(L("told", { who: actor.name, what, price: money(price) }))}</p>` });
+    whisper: game.users.filter(u => u.isGM).map(u => u.id), content: `<p>${esc(to ? L("toldTo", { who: actor.name, what, price: money(price), vendor: to.name }) : L("told", { who: actor.name, what, price: money(price) }))}</p>` });
 }
 
 /** The right-click menu on a sheet's gear: "Sell it for so much", or for a stack "Sell it…" (how many is asked). */

@@ -40,13 +40,15 @@
         "avoids": true
       }
     ],
-    "special": "Moving against the wind is at half the normal rate. Touching the fans is a hazard of its own: use Wind Tunnel (Fan). The skill DC is for a station of CL 8 and changes with the CL.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
     "description": "<p>A large air duct or exhaust vent with its fans running.</p>",
-    "scales": true
+    "scales": true,
+    "then": "Wind Tunnel (Fan)",
+    "flowAgainst": 2
   }
 }

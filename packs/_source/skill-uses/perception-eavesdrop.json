@@ -40,6 +40,7 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Listen in on a conversation in a language you understand; noisy surroundings raise the DC. The same DC 10 check lets you detect and identify distant or ambient noises by actively listening.</p>",
-    "common": true
+    "common": true,
+    "learns": "gm"
   }
 }

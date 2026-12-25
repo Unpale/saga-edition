@@ -1,0 +1,35 @@
+{
+  "_id": "sagaKa75547fea4c",
+  "name": "Jam Remote Receivers",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-jam-remote-receivers",
+    "granted": true,
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "targetKind": "droid",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "A droid with a remote receiver and no backup processor takes no actions and is flat-footed.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Set against each such droid in reach.</p>",
+    "common": false,
+    "effects": []
+  }
+}

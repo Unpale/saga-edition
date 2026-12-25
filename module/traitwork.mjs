@@ -132,11 +132,13 @@ async function switchMachine(actor) {
 async function planMachineFit(actor, machine) {
   const Y = await import("./yard.mjs"), h = machineTraits(machine.flags?.[ID]), named = t => game.i18n.localize(`SAGA.Yard.trait.${t}`);
   if ( h.now && h.spare ) return void ui.notifications.warn(T("full", { item: machine.name }));
-  const left = traitsLeft(Y.traitsFor(machine), machine.flags?.[ID]);
+  // (With Superior Tech taken for this kind of machine, its advanced traits too: a fifth of the cost, DC 30.)
+  const left = traitsLeft(Y.traitsFor(machine, actor), machine.flags?.[ID]);
   if ( !left.length ) return void ui.notifications.warn(T("noOther", { item: machine.name }));
-  const need = Y.traitNeed(await worthOf(machine)), { creditText } = await import("./config.mjs");
-  const got = await pick(left.map(t => ({ id: t, name: named(t), img: machine.img, words: creditText(need.price.toLocaleString(game.i18n.lang)) })), T("fitWhich", { item: machine.name }));
+  const worth = await worthOf(machine), needFor = t => Y.traitNeed(worth, Y.superiorTrait(t)), { creditText } = await import("./config.mjs");
+  const got = await pick(left.map(t => ({ id: t, name: named(t), img: machine.img, words: creditText(needFor(t).price.toLocaleString(game.i18n.lang)) })), T("fitWhich", { item: machine.name }));
   if ( !got ) return null;
+  const need = needFor(got.id);
   if ( need.price > (actor.system.credits ?? 0) ) { ui.notifications.warn(T("tooDear", { trait: named(got.id), price: need.price.toLocaleString(game.i18n.lang) })); if ( !game.user.isGM ) return null; }
   return { dc: secondNeed(need.dc, !!h.now), price: need.price, done: async ok => {
     if ( !ok ) return;

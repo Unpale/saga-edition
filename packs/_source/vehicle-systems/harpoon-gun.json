@@ -51,19 +51,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "Harpoon Gun: walkers only. On a hit make an opposed grapple check against the walker's pilot; if you win, the walker cannot move without a Pilot check (DC = your grapple result), and failing it causes an automatic collision for twice its collision damage",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Used against walkers only. The gunner makes an attack roll; on a hit, gunner and walker pilot make opposed grapple checks. If the gunner wins, the walker cannot move until its pilot succeeds on a Pilot check against a DC equal to the harpoon's grapple result. Failing that check makes the walker suffer an automatic collision for twice its collision damage.</p>"
+    "description": "<p>Used against walkers only. The gunner makes an attack roll; on a hit, gunner and walker pilot make opposed grapple checks. If the gunner wins, the walker cannot move until its pilot succeeds on a Pilot check against a DC equal to the harpoon's grapple result. Failing that check makes the walker suffer an automatic collision for twice its collision damage.</p>",
+    "snares": true,
+    "onlyAgainst": [
+      "walker"
+    ]
   },
   "effects": [],
   "folder": null,

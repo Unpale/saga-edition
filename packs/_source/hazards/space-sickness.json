@@ -39,12 +39,28 @@
         "ends": true
       }
     ],
-    "special": "8 hours of rest also remove the persistent condition. The Spacehound talent prevents it.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>Nausea and lost balance in weightlessness.</p>"
+    "description": "<p>Nausea and lost balance in weightlessness.</p>",
+    "versus": [
+      {
+        "species": "",
+        "sizeUnder": "",
+        "sense": "",
+        "rule": "gravityAdapted",
+        "status": "",
+        "armored": false,
+        "attack": 0,
+        "immune": true,
+        "sure": false,
+        "growDice": 0,
+        "killsAtThreshold": false
+      }
+    ],
+    "persistentNote": "8 hours of rest, or the Treat Injury check"
   }
 }

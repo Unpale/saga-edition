@@ -29,11 +29,39 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Everything in the smoke has concealment.",
+    "special": "",
     "description": "<p>Choking smoke that blocks vision and stings the eyes.</p>",
     "kinds": [
       "atmosphere"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "always",
+        "margin": 0,
+        "label": "concealment in the smoke",
+        "statuses": [
+          "concealed"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

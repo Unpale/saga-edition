@@ -54,29 +54,41 @@
         "label": "DC 25: phasing speed 2",
         "applies": "self",
         "duration": "round",
-        "text": "Phasing speed 2.",
-        "atResult": 25
+        "text": "Phasing speed 2: through walls, objects and creatures; the move must end in a free space.",
+        "atResult": 25,
+        "rules": [
+          "phasing"
+        ]
       },
       {
         "label": "DC 30: phasing speed 4",
         "applies": "self",
         "duration": "round",
-        "text": "Phasing speed 4.",
-        "atResult": 30
+        "text": "Phasing speed 4: through walls, objects and creatures; the move must end in a free space.",
+        "atResult": 30,
+        "rules": [
+          "phasing"
+        ]
       },
       {
         "label": "DC 35: phasing speed 6",
         "applies": "self",
         "duration": "round",
-        "text": "Phasing speed 6.",
-        "atResult": 35
+        "text": "Phasing speed 6: through walls, objects and creatures; the move must end in a free space.",
+        "atResult": 35,
+        "rules": [
+          "phasing"
+        ]
       },
       {
         "label": "DC 40: phasing speed 8",
         "applies": "self",
         "duration": "round",
-        "text": "Phasing speed 8.",
-        "atResult": 40
+        "text": "Phasing speed 8: through walls, objects and creatures; the move must end in a free space.",
+        "atResult": 40,
+        "rules": [
+          "phasing"
+        ]
       },
       {
         "label": "Move",
@@ -133,11 +145,58 @@
       {
         "label": "Force Point: phasing speed 2 higher",
         "applies": "self",
-        "duration": "manual",
+        "duration": "round",
         "cost": "forcePoint",
+        "grantSafe": false,
+        "text": "Phasing speed 2 squares higher, never above your base speed."
+      },
+      {
+        "label": "Move (Force Point)",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Phase"
+        ],
+        "needsEffect": "Phase: DC 25 & Phase: Force Point",
         "grants": "move",
-        "grantSquares": "2",
-        "grantSafe": false
+        "grantSquares": "max(0, min(@speed, 4) - min(@speed, 2))"
+      },
+      {
+        "label": "Move (Force Point)",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Phase"
+        ],
+        "needsEffect": "Phase: DC 30 & Phase: Force Point",
+        "grants": "move",
+        "grantSquares": "max(0, min(@speed, 6) - min(@speed, 4))"
+      },
+      {
+        "label": "Move (Force Point)",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Phase"
+        ],
+        "needsEffect": "Phase: DC 35 & Phase: Force Point",
+        "grants": "move",
+        "grantSquares": "max(0, min(@speed, 8) - min(@speed, 6))"
+      },
+      {
+        "label": "Move (Force Point)",
+        "applies": "self",
+        "duration": "manual",
+        "trigger": "powerUsed",
+        "triggerTags": [
+          "Phase"
+        ],
+        "needsEffect": "Phase: DC 40 & Phase: Force Point",
+        "grants": "move",
+        "grantSquares": "max(0, min(@speed, 10) - min(@speed, 8))"
       }
     ],
     "description": "<p>Lets you move through enemies' spaces, walls, vehicles, large objects and other obstructions until your next turn begins. You must end in a legal, unoccupied space and may move up to the phasing speed as part of activating it.</p>",

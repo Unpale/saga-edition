@@ -95,7 +95,8 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Noble 7/Officer 3</p>"
+    "notes": "<p>Medium Human Noble 7/Officer 3</p>",
+    "babMisc": -1
   },
   "prototypeToken": {
     "name": "Galactic Alliance Captain",

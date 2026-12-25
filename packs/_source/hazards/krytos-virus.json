@@ -45,12 +45,28 @@
         "ends": true
       }
     ],
-    "special": "-5 penalty on its attack rolls against Humans. A creature that has been cured of it cannot catch it again.",
+    "special": "",
     "description": "<p>An engineered virus aimed at non-Humans.</p>",
     "kinds": [
       "atmosphere",
       "disease"
     ],
-    "grade": null
+    "grade": null,
+    "versus": [
+      {
+        "species": "Human",
+        "sizeUnder": "",
+        "sense": "",
+        "rule": "",
+        "status": "",
+        "armored": false,
+        "attack": -5,
+        "immune": false,
+        "sure": false,
+        "growDice": 0,
+        "killsAtThreshold": false
+      }
+    ],
+    "curedForGood": true
   }
 }

@@ -412,12 +412,13 @@ export async function astrogate(ship, crew, view, { skill = "useComputer", prese
   const one = await crewCheck(ship, crew, { ...check, title: V("act.astrogate") });
   if ( !one ) return;
   await spend();
-  // The check is made: the ship jumps at once, whatever came of it (module/jump.mjs). Where it comes out is the GM's to say.
-  (await import("./jump.mjs")).plotted(ship);
-  if ( one.pass ) return jump(false);
-  // An error: the same check again may catch it before the jump.
+  // The plot is settled: the ship jumps at once (module/jump.mjs), on a course that is right or wrong. Where it comes out is the GM's to say.
+  const away = async () => (await import("./jump.mjs")).plotted(ship);
+  if ( one.pass ) { away(); return jump(false); }
+  // An error: the same check again may catch it before the jump. Caught, the ship has not left.
   const second = await crewCheck(ship, crew, { ...check, title: V("astro.recheck") }) ?? one;
   if ( second.pass ) return say(V("astro.caught", { name: ship.name }));
+  away();
   const damage = mishapDamage(ship.system.hp.max, p.dc, second.total), lost = disabledBy(ship.system, damage, SAGA.conditionTrack.length - 1);
   // Whoever may change the ship does it here; otherwise the GM's client does it from the card.
   const applied = ship.isOwner;
@@ -535,8 +536,8 @@ export function registerGalaxy() {
   const win = () => import("./galaxy-window.mjs");
   game.settings.register(ID, "holonetOpen", { name: "SAGA.Galaxy.holonetOpen", hint: "SAGA.Galaxy.holonetOpenHint", scope: "world", config: true, type: Boolean, default: true });
   game.settings.register(ID, "galaxy", { scope: "world", config: false, type: Object, default: blank(), onChange: () => win().then(m => m.redraw()) });
-  addTool("sagaGalaxy", { title: "SAGA.Galaxy.title", icon: "fa-solid fa-route", open: () => win().then(m => m.openGalaxy()) });
-  addTool("sagaSpaceHazard", { title: "SAGA.Galaxy.hazard.title.space", icon: "fa-solid fa-meteor", gm: true, open: () => hazardCard("space") });
+  addTool("sagaGalaxy", { group: "space", title: "SAGA.Galaxy.title", icon: "fa-solid fa-route", open: () => win().then(m => m.openGalaxy()) });
+  addTool("sagaSpaceHazard", { group: "space", title: "SAGA.Galaxy.hazard.title.space", icon: "fa-solid fa-meteor", gm: true, open: () => hazardCard("space") });
   // What a mishap put on a ship "until all persistent conditions are removed" goes when the ship has none left.
   Hooks.on("updateActor", async (actor, changed) => {
     if ( !isGM() || (changed.system?.conditionPersistent !== false) ) return;

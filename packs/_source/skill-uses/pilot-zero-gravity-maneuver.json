@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK2cb221d2dd7",
+  "name": "Zero-Gravity Maneuver",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "pilot"
+    ],
+    "key": "pilot-zero-gravity-maneuver",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Anything beyond plain movement in the armor's thrusters takes a check.</p>",
+    "common": false,
+    "effects": []
+  }
+}

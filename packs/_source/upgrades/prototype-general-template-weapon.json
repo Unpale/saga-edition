@@ -57,15 +57,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.all",
-        "value": 0,
-        "condition": "a natural 1, 2, 3 or 4 counts as a natural 1: the attack misses and this weapon is disabled until repaired",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",
@@ -73,7 +65,9 @@
     "improves": [],
     "alters": [],
     "oneMoreOf": "modification",
-    "description": "<p>The weapon can have two Tech Specialist modifications instead of one. A natural 1, 2, 3 or 4 on an attack with it counts as a natural 1, and the weapon is then disabled until repaired. It can be added beside another template.</p>"
+    "description": "<p>The weapon can have two Tech Specialist modifications instead of one. A natural 1, 2, 3 or 4 on an attack with it counts as a natural 1, and the weapon is then disabled until repaired. It can be added beside another template.</p>",
+    "fumble": "disabled",
+    "fumbleUpTo": 4
   },
   "effects": [],
   "folder": null,

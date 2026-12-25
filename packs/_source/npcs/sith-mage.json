@@ -63,7 +63,7 @@
     "skills": {
       "deception": {
         "trained": true,
-        "misc": 0
+        "misc": 5
       },
       "gatherInformation": {
         "trained": true
@@ -90,7 +90,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Noble 6/Jedi 1/Sith Apprentice 1</p><p>Dark Side Score 15</p><ul><li>Feat not in the compendium: Force TrainingH (3)</li><li>Carries: Sith Talisman</li><li>Carries: Robes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Deception: +11 here, +16 printed</li></ul>"
+    "notes": "<p>Medium Human Noble 6/Jedi 1/Sith Apprentice 1</p><p>Dark Side Score 15</p><ul><li>Feat not in the compendium: Force TrainingH (3)</li><li>Carries: Robes</li></ul>"
   },
   "prototypeToken": {
     "name": "Sith Mage",
@@ -2672,6 +2672,63 @@
       "effects": [],
       "flags": {},
       "_id": "927c01b459f9c577"
+    },
+    {
+      "_id": "fb45795715b05b4b",
+      "name": "Sith Talisman",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Sith Artifacts",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0,
+        "cost": 0,
+        "carry": "worn",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "power.damage",
+            "keep": "second",
+            "max": 1,
+            "extraDamage": "1d6"
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>The wearer deals 1d6 more damage with Force powers. Wearing or carrying one for the first time raises the Dark Side Score by 1. Only one can work for its wearer at a time.</p>",
+        "stackable": false,
+        "size": "",
+        "plural": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 29000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
     }
   ],
   "effects": [],

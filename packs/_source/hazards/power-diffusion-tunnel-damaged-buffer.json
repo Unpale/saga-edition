@@ -32,13 +32,13 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Damaging a tunnel sets off an alarm and brings technicians. Written for a station of CL 8. For another, the attack bonus is 2 + CL, the damage dice average 10 + half the CL, and skill DCs not given as a fixed number change with the CL.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A broken energy buffer discharging into its surroundings.</p>",
+    "description": "<p>A broken energy buffer discharging into its surroundings.</p><p>Damaging a tunnel sets off an alarm and brings technicians.</p>",
     "scales": true
   }
 }

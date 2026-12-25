@@ -143,6 +143,9 @@
         "usesKey": "executive-leadership",
         "fromLevel": 2
       }
+    ],
+    "needOrgTypes": [
+      "business"
     ]
   }
 }

@@ -34,22 +34,17 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Smart Mine: DC 10 to set what makes it go off",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Goes off only on criteria its setter names, such as range, size of target or number of targets, and spares allies. Setting the criteria takes a DC 10 Use Computer check. It deals 5d6 slashing damage to everyone in a 2x2-square area, with no attack roll. Setting it is a full-round action and needs no Mechanics check; fitting a timer or manual trigger does, and that replaces its own trigger.</p>",
     "stackable": true,
     "size": "tiny",
     "hazard": "Smart Mine",
-    "plural": "Smart Mines"
+    "plural": "Smart Mines",
+    "grantsUses": [
+      "use-computer-set-smart-mine"
+    ]
   },
   "effects": [],
   "folder": null,

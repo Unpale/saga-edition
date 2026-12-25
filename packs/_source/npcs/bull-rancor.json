@@ -58,7 +58,7 @@
         "naturalArmor": 10
       },
       "fortitude": {
-        "misc": 0
+        "misc": -4
       },
       "will": {
         "misc": 0
@@ -69,7 +69,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Gargantuan Beast 12</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 20 here, 16 printed</li></ul>"
+    "notes": "<p>Gargantuan Beast 12</p>"
   },
   "prototypeToken": {
     "name": "Bull Rancor",

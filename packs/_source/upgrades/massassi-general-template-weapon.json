@@ -63,22 +63,85 @@
       {
         "target": "attack.melee",
         "value": -2,
-        "condition": "Strength too low for this weapon: under 15 for a Medium one, 17 for a Large one, 19 for a Huge or bigger one",
+        "formula": "",
+        "type": "",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "confirm": true,
         "ability": "str",
-        "abilityBelow": 19
+        "abilityBelow": 15,
+        "hostSizes": [
+          "medium"
+        ]
+      },
+      {
+        "target": "attack.melee",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ability": "str",
+        "abilityBelow": 17,
+        "hostSizes": [
+          "large"
+        ]
+      },
+      {
+        "target": "attack.melee",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ability": "str",
+        "abilityBelow": 19,
+        "hostSizes": [
+          "huge"
+        ]
+      },
+      {
+        "target": "attack.melee",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ability": "str",
+        "abilityBelow": 19,
+        "hostSizes": [
+          "gargantuan"
+        ]
+      },
+      {
+        "target": "attack.melee",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ability": "str",
+        "abilityBelow": 19,
+        "hostSizes": [
+          "colossal"
+        ]
       },
       {
         "target": "damage.melee",
         "value": 0,
-        "condition": "on a critical hit in two hands, add the Strength bonus three times before multiplying",
+        "formula": "max(0, @abilities.str.mod)",
+        "type": "",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "when": [
           "twoHanded"
-        ]
+        ],
+        "on": "crit"
       }
     ],
     "effects": [],

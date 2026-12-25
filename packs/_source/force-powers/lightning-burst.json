@@ -69,7 +69,8 @@
     "areaWho": "enemies",
     "maintain": "standard",
     "maintainHurt": false,
-    "range": 1
+    "range": 1,
+    "keepNeedsStill": true
   },
   "effects": [],
   "folder": null,

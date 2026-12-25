@@ -52,7 +52,15 @@
     "shortcut": "combat",
     "answers": [
       "attacked"
-    ]
+    ],
+    "needScores": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 13,
+      "wis": 0,
+      "cha": 0
+    }
   },
   "effects": [],
   "folder": null,

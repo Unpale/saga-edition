@@ -75,7 +75,8 @@
         "trained": true
       }
     },
-    "notes": "<p>Fine Beast 3</p><ul><li>Attack: Bite -3 (1) plus Poison</li></ul>"
+    "notes": "<p>Fine Beast 3</p>",
+    "babMisc": -1
   },
   "prototypeToken": {
     "name": "Dinko",
@@ -234,7 +235,8 @@
         ],
         "onDamage": [
           "Bite"
-        ]
+        ],
+        "special": ""
       },
       "folder": null,
       "sort": 5000
@@ -255,10 +257,30 @@
         "blocksActions": [
           "standard",
           "swift"
-        ]
+        ],
+        "special": ""
       },
       "folder": null,
       "sort": 6000
+    },
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Listed at -3 to hit, 1 point of damage.</p>"
+      },
+      "_id": "6651ae70b3684a37",
+      "folder": null,
+      "sort": 7000
     }
   ],
   "effects": [],

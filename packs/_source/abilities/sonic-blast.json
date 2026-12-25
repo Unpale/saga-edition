@@ -18,7 +18,8 @@
     "area": "cone",
     "areaRadius": 6,
     "areaAttack": true,
-    "damageType": "sonic"
+    "damageType": "sonic",
+    "special": ""
   },
   "flags": {
     "saga-edition": {

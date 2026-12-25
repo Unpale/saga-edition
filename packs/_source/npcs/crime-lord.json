@@ -52,7 +52,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": 1
       },
       "fortitude": {
         "misc": 0

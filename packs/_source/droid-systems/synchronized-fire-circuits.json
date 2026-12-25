@@ -43,24 +43,21 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "attack.all",
-        "value": 0,
-        "condition": "Synchronized Fire Circuits: Aid Another for a droid on the same Remote Processor grants +5 instead of +2",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.all",
-        "value": 0,
-        "condition": "Synchronized Fire Circuits: Aid Another for a droid on the same Remote Processor grants +5 instead of +2",
+        "target": "aid.given",
+        "value": 3,
+        "formula": "",
+        "type": "",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "skillUse": "aid-another"
+        "when": [
+          "sameProcessor"
+        ]
       }
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>For a droid with a Remote Receiver. When it successfully aids another droid linked to the same Remote Processor, the bonus it grants to that droid's check or roll is +5 instead of +2.</p>",
+    "description": "<p>For a droid with a Remote Receiver. When it successfully aids another droid linked to the same Remote Processor, the bonus it grants to that droid's check or roll is +5 instead of +2.</p><p><em>Applied automatically between droids whose receivers are linked to the same Remote Processor.</em></p>",
     "builtInWeapons": [],
     "costBasis": ""
   },

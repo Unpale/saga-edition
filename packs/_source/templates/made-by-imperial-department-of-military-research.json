@@ -19,7 +19,18 @@
     "modifiers": [],
     "rules": [],
     "immune": [],
-    "effects": []
+    "effects": [
+      {
+        "label": "Send its records",
+        "action": "",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "",
+        "modifiers": [],
+        "tellsGm": "{name} transmits what it has tracked and recorded: to its reporting station, or in the field to the nearest installation of its makers."
+      }
+    ]
   },
   "effects": [],
   "flags": {}

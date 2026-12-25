@@ -21,7 +21,8 @@
         ],
         "damage": "2d6"
       }
-    ]
+    ],
+    "special": ""
   },
   "flags": {
     "saga-edition": {

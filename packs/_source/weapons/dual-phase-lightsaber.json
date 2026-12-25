@@ -77,7 +77,7 @@
       }
     ],
     "rules": [],
-    "description": "<p>As a swift action, switch between default and extended form. Default form is a normal lightsaber and can be thrown. Extended form increases your reach by 1 square but gives -2 Reflex Defense against attacks by adjacent enemies. A crystal effect applies to both forms; a variant uses two crystals instead, swapping between their effects in place of the extended form. Needs a special energy cell.</p>",
+    "description": "<p>As a swift action, switch between default and extended form. Default form is a normal lightsaber and can be thrown. Extended form increases your reach by 1 square but gives -2 Reflex Defense against attacks by adjacent enemies. A crystal effect applies to both forms; fitted with a second crystal, the second form is that crystal and no longer blade, and each crystal works only in its own form. Needs a special energy cell.</p>",
     "lightsaber": true,
     "exotic": false,
     "forms": [
@@ -132,7 +132,8 @@
     "stackable": false,
     "quantity": 1,
     "buildDc": 25,
-    "buildCost": 3000
+    "buildCost": 3000,
+    "secondSetting": true
   },
   "effects": [],
   "folder": null,

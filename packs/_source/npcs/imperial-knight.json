@@ -49,7 +49,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": -1
       },
       "fortitude": {
         "misc": 0
@@ -1828,7 +1828,7 @@
         "thrown": true,
         "reach": 0,
         "carry": "held",
-        "hands": 1,
+        "hands": 2,
         "container": "",
         "availability": [
           "rare"

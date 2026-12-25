@@ -38,7 +38,7 @@
         "ends": false
       }
     ],
-    "special": "Creatures with suitable protection, such as a sealed space suit, are unaffected.",
+    "special": "",
     "description": "<p>Air full of chemicals that harm most living things.</p>",
     "kinds": [
       "atmosphere",

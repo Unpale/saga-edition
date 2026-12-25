@@ -1,0 +1,36 @@
+{
+  "_id": "sagaK65bc8468c02",
+  "name": "Psychometry",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-psychometry",
+    "granted": true,
+    "trained": true,
+    "action": "fullRound",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "An object you hold; up to 5 years back for each character level",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "learns": "gm",
+    "spendsPower": "Farseeing",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You view the object's past as whoever held it then felt and thought it.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Farseeing used on an object you hold in place of a creature.</p>",
+    "common": false,
+    "effects": []
+  }
+}

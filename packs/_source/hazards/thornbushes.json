@@ -50,8 +50,8 @@
         "ends": false
       }
     ],
-    "special": "Cutting a path with an edged tool, melee weapon or lightsaber avoids the hazard.",
-    "description": "<p>A dense thicket of sharp thorns.</p>",
+    "special": "",
+    "description": "<p>A dense thicket of sharp thorns.</p><p>Cutting a path with an edged tool, melee weapon or lightsaber avoids the hazard.</p>",
     "kinds": [],
     "grade": null
   }

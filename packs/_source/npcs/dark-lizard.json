@@ -77,7 +77,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Large Aquatic Beast 6</p><p>Dark Side Score 12</p><ul><li>Attack: Prehensile Tongue +10 (2-Square Reach) (Grapple +14)</li></ul>"
+    "notes": "<p>Large Aquatic Beast 6</p><p>Dark Side Score 12</p><p><strong>Differences from the printed block</strong></p><ul><li>Base Attack: +4 here, +3 printed — the block's own attack lines are worked out with +4</li></ul>"
   },
   "prototypeToken": {
     "name": "Dark Lizard",
@@ -380,14 +380,24 @@
         "description": "<p>Cannot drown in water and makes no Swim checks.</p>",
         "modifiers": [
           {
-            "target": "skill.swim",
-            "value": 0,
+            "target": "use.sure",
+            "value": 1,
             "formula": "",
-            "condition": "Aquatic: no check needed to swim; cannot drown",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "type": ""
+            "type": "",
+            "kind": "",
+            "action": "",
+            "per": "",
+            "onlyFor": [
+              "swim-swim",
+              "endurance-swim-tread-water"
+            ]
           }
+        ],
+        "immune": [
+          "drowning"
         ]
       },
       "folder": null,
@@ -427,10 +437,31 @@
             ],
             "pulls": 99
           }
-        ]
+        ],
+        "special": ""
       },
       "folder": null,
       "sort": 8000
+    },
+    {
+      "name": "Prehensile Tongue",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "",
+        "damageType": "",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "reach": 2,
+        "description": "<p>Listed at +10 to hit, with a reach of 2 squares. It deals no damage: what it hits is grabbed.</p>"
+      },
+      "_id": "e7ff0a8de7c0e1fa",
+      "folder": null,
+      "sort": 9000
     }
   ],
   "effects": [],

@@ -23,6 +23,9 @@
         "losesTypes": [
           "morale",
           "insight"
+        ],
+        "rules": [
+          "cannotBeAided"
         ]
       }
     ],

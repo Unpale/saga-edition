@@ -44,7 +44,7 @@ export async function layWire(actor, item) {
     a = await pickPoint(D(kind.def.blastOf ? "snareFromBlast" : "snareFrom", { name: token.name }));
     b = a ? await pickPoint(D("snareTo", { n: SAGA.wire.spans })) : null;
     if ( !b || (canvas.scene !== scene) ) return;
-    const wrong = (Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > (SAGA.wire.spans + 0.3) * g) ? D("snareFar", { n: SAGA.wire.spans }) : (Math.min(away(a), away(b)) > 1.3) ? D("snareBeside", { name: token.name }) : "";
+    const wrong = ((d => (Math.max(d.x, d.y) <= 1.3) ? Math.max(d.x, d.y) : d.x + d.y)({ x: Math.abs(a.x - b.x) / g, y: Math.abs(a.y - b.y) / g }) > SAGA.wire.spans + 0.3) ? D("snareFar", { n: SAGA.wire.spans }) : (Math.min(away(a), away(b)) > 1.3) ? D("snareBeside", { name: token.name }) : "";
     if ( wrong ) { ui.notifications.warn(wrong); if ( !game.user.isGM ) b = null; }
   }
   const { promptCheck } = await import("./rolls.mjs"), s = actor.system.skills.deception;

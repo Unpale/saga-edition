@@ -59,30 +59,14 @@
         "used": 0,
         "when": [],
         "action": ""
-      },
-      {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Protects against the dense, oxygen-poor atmosphere of Skako",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Reduces the wearer's speed by 2 squares. Protects against the dense, oxygen-poor atmosphere of Skako. A vocalizer distorts the wearer's voice.</p>"
+    "description": "<p>Reduces the wearer's speed by 2 squares. Protects against the dense, oxygen-poor atmosphere of Skako. A vocalizer distorts the wearer's voice.</p>",
+    "immune": [
+      "atmosphere"
+    ]
   },
   "effects": [],
   "folder": null,

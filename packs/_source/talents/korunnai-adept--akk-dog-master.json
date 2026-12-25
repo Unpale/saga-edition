@@ -14,28 +14,25 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "a Force power you activate that targets you may target your akk dog instead",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
+        "label": "On your akk dog instead of you",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "",
+        "modifiers": [],
+        "powerFor": [
+          "*"
+        ],
+        "optional": true,
+        "onTarget": true,
+        "needs": [
+          "selfOnly"
+        ]
       }
     ],
-    "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],

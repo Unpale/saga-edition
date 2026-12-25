@@ -59,38 +59,34 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "damage.melee",
-        "value": 0,
-        "formula": "",
-        "type": "",
-        "condition": "the damage is fire damage, not energy and slashing, and a target that takes any catches fire",
-        "group": "",
-        "useSkill": "",
-        "skillUse": "",
-        "kind": "",
-        "keep": "second",
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "state": [],
-        "onlyFor": [],
-        "on": "",
-        "confirm": false,
-        "dice": 0
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",
     "actionTimes": 1,
     "improves": [],
-    "alters": [],
+    "alters": [
+      {
+        "field": "damageType",
+        "how": "set",
+        "value": "fire",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      },
+      {
+        "field": "damageTypeAlt",
+        "how": "set",
+        "value": "",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      }
+    ],
     "formAction": "",
     "description": "<p>The lightsaber deals fire damage in place of energy and slashing damage, whoever wields it. A target that takes damage from it also catches fire (the Fire hazard).</p><p>Building a lightsaber with it is 5 harder: +5 to the construction DC. A lightsaber has one crystal, set when it is built.</p>",
-    "buildDcAdd": 5
+    "buildDcAdd": 5,
+    "setsHazard": "Fire"
   },
   "effects": [],
   "folder": null,

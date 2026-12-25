@@ -58,7 +58,14 @@
         "condition": "to repair, modify or construct objects in the workshop, or the ship it is in",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "onlyFor": [
+          "mechanics-repair",
+          "mechanics-build-object",
+          "mechanics-modify-droid",
+          "mechanics-jury-rig",
+          "use-computer-access-and-reprogram-electronic-device"
+        ]
       },
       {
         "target": "skill.useComputer",
@@ -66,7 +73,14 @@
         "condition": "to repair, modify or construct objects in the workshop, or the ship it is in",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "onlyFor": [
+          "mechanics-repair",
+          "mechanics-build-object",
+          "mechanics-modify-droid",
+          "mechanics-jury-rig",
+          "use-computer-access-and-reprogram-electronic-device"
+        ]
       }
     ],
     "effects": [],

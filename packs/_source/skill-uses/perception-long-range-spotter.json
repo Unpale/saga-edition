@@ -25,10 +25,10 @@
     "take10": true,
     "take20": true,
     "retry": "",
-    "success": "The ally gains the Aid Another benefit on the attack roll.",
+    "success": "The ally gains the Aid Another benefit on the next attack roll against that target.",
     "failure": "",
     "tiers": [],
-    "description": "<p>Aid Another on an attack roll made by an ally or allied vehicle with a Perception check in place of an attack roll. You must see the target through the electrobinoculars, the target must be at least 50 squares (character scale) from both you and the ally, and the ally must be able to hear and understand you.</p>",
+    "description": "<p>Aid Another on a ranged attack roll made by an ally or allied vehicle with a Perception check in place of an attack roll. You must see the target through the electrobinoculars, the target must be at least 50 squares (character scale) from both you and the ally, and the ally must be able to hear and understand you. Target the enemy, then click the ally on the map.</p>",
     "common": false,
     "shortcut": "combat",
     "effects": [
@@ -47,9 +47,10 @@
           {
             "target": "attack.all",
             "value": 2,
-            "formula": "",
+            "formula": "@aidMore",
             "condition": "",
-            "type": ""
+            "type": "",
+            "versus": "madeOn"
           }
         ],
         "atResult": 0,
@@ -66,6 +67,8 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "aidsAttackOn": true,
+    "apartAtLeast": 50
   }
 }

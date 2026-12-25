@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK853c29f9203",
+  "name": "Boost a Receiver's Signal",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-boost-receiver-signal",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 30,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The receiver's range is up to twice its own for 1 hour.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Push the booster past its usual half again.</p>",
+    "common": false,
+    "effects": []
+  }
+}

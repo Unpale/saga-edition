@@ -98,7 +98,8 @@ const FINDERS = [
   [/^system\.givesGear$/, ["equipment"]],
   [/\.(goesWith|uncountedWith|forItem|spendsUse)$/, ["talent", "feat"]],
   [/^system\.(follower\.(feats|allFeats)|feats)$/, ["feat"]],
-  [/^system\.follower\.(species|allSpecies)$/, ["species"]]
+  [/^system\.follower\.(species|allSpecies)$/, ["species"]],
+  [/^system\.nativeTo$/, ["species"]]
 ];
 
 /** Put a search button beside each such field: what is picked is written in, or added to a list of names. */

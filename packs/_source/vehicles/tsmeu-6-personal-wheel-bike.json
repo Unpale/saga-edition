@@ -62,7 +62,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a wheeled.</p><p>Moves also: 6 Squares (Walking).</p><p>Special actions: Battlefield Effects.</p>",
+    "notes": "<p>Also counts as a wheeled.</p><p>Moves also: 6 Squares (Walking).</p>",
     "kinds": [
       "wheeled"
     ],
@@ -72,7 +72,8 @@
         "squares": 6
       }
     ],
-    "maker": "Z-Gomot"
+    "maker": "Z-Gomot",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "Tsmeu-6 Personal Wheel Bike",

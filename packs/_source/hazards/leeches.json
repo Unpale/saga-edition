@@ -24,7 +24,7 @@
     "initiative": null,
     "endsOnMiss": false,
     "livingOnly": false,
-    "ignoresEquipment": false,
+    "ignoresEquipment": true,
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [
@@ -36,9 +36,10 @@
         "ends": true
       }
     ],
-    "special": "Leeches ignore armor unless it is natural armor or airtight.",
+    "special": "",
     "description": "<p>Parasites in the water that latch on and drain their host.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "sealedCounts": true
   }
 }

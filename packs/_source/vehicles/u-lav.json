@@ -62,7 +62,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Concussion Grenade Launcher: range not given.</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Concussion Grenade Launcher: range not given.</p>",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "U-LAV",

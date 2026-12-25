@@ -1,0 +1,36 @@
+{
+  "_id": "sagaKf04b77b9415",
+  "name": "Look Through the Remote Viewer",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "perception"
+    ],
+    "key": "perception-remote-viewer",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "learns": "gm",
+    "reach": 12,
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Perceive from where the detached sensor is, up to 12 squares away. It runs 30 minutes and then recharges for an hour.</p>",
+    "common": false,
+    "effects": []
+  }
+}

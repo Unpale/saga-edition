@@ -290,7 +290,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +6 to hit, 2d4 (Acid.</p>"
+        "description": "<p>Listed at +6 to hit, 2d4 (Acid.</p>",
+        "damageMisc": -2
       },
       "_id": "5e5ca413634b3d46",
       "folder": null,
@@ -314,9 +315,9 @@
         "keywords": [
           "Acid"
         ],
-        "recurs": "other",
+        "recurs": "turnStart",
         "recurrence": "2d4 acid damage at the start of each of its turns, with no attack roll, until washed off or treated.",
-        "special": "Range 5 squares, one target.",
+        "special": "",
         "skills": [
           {
             "skill": "treatInjury",
@@ -325,7 +326,10 @@
             "text": "Neutralizes the acid.",
             "ends": true
           }
-        ]
+        ],
+        "damageType": "acid",
+        "againSure": true,
+        "range": 5
       },
       "folder": null,
       "sort": 7000

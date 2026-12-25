@@ -55,11 +55,12 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>",
+    "notes": "<p>Also counts as a speeder.</p>",
     "kinds": [
       "speeder"
     ],
-    "maker": "Rothana Heavy Engineering"
+    "maker": "Rothana Heavy Engineering",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "LAAT/c Gunship",

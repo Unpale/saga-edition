@@ -25,15 +25,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Shield Generator: three swift actions and DC 20 to restore 5 points of Shield Rating (up to its maximum)",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",
@@ -62,7 +54,10 @@
     "alters": [],
     "runs": 10,
     "runUnit": "round",
-    "runLeft": 10
+    "runLeft": 10,
+    "grantsUses": [
+      "mechanics-recharge-personal-shield"
+    ]
   },
   "effects": [],
   "folder": null,

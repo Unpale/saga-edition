@@ -46,5 +46,13 @@ SAGA.options = { genericManeuvers: true, starshipManeuvers: false };
 eq("nor with the maneuvers switched off for the game", crewed("ace").open, false);
 eq("the feat the house rule gives is in the pack", fs.existsSync(path.join(sys, "packs/_source/feats/starship-tactics.json")) && JSON.parse(fs.readFileSync(path.join(sys, "packs/_source/feats/starship-tactics.json"), "utf8")).name === SAGA.freeTacticsFeat, true);
 eq("the HWK-290 is that maker's, with its five points", [named("Corellian HWK-290 Light Freighter")?.system.maker, named("Corellian HWK-290 Light Freighter")?.system.emplacement], [CEC, 5]);
+// round 9: a droid system fitted by its checks, Combat Thrusters, the dovin basal traits
+const DR = await load("module/droid.mjs");
+eq("an accessory: one check, made or not", [DR.fitProgress(SAGA.droidFit.accessory, [], "mechanics", 15), DR.fitProgress(SAGA.droidFit.accessory, [], "mechanics", 14)], [{ ok: true, done: ["mechanics"], complete: true }, { ok: false, done: [], complete: false }]);
+eq("a processor: both checks", [DR.fitProgress(SAGA.droidFit.processor, [], "useComputer", 20).complete, DR.fitProgress(SAGA.droidFit.processor, ["useComputer"], "mechanics", 20).complete, DR.fitProgress(SAGA.droidFit.processor, ["useComputer"], "mechanics", 19)], [false, true, { ok: false, done: ["useComputer"], complete: false }]);
+const hauler = sys => ({ system: { kind: "spaceTransport", kinds: [] }, itemTypes: { vehicleSystem: sys } });
+eq("a space transport dogfights only with something that makes it count as a starfighter, and not while that is out", [SAGA.craftIs(hauler([]), "dogfight"), SAGA.craftIs(hauler([{ system: { countsAs: "starfighter" }, flags: {} }]), "dogfight"), SAGA.craftIs(hauler([{ system: { countsAs: "starfighter" }, flags: { "saga-edition": { out: { until: "repair" } } } }]), "dogfight")], [false, true, false]);
+eq("Combat Thrusters say so in the pack", JSON.parse(fs.readFileSync(path.join(sys, "packs/_source/vehicle-systems/combat-thrusters.json"), "utf8")).system.countsAs, "starfighter");
+eq("a Biotech Specialist's dovin basal traits, on a living craft only", [Y.mayTrait(bio, living, "dovinSpeed"), Y.mayTrait(bio, living, "dovinShields"), Y.mayTrait(bio, metal, "dovinSpeed"), SAGA.yard.biotech.dovin], [true, true, false, { speed: 1, shields: 2, dice: 1 }]);
 console.log(`${pass} pass ${fail} fail`);
 process.exit(fail ? 1 : 0);

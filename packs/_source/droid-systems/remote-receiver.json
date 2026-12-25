@@ -39,20 +39,16 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Remote Receiver: DC 20 with a tool kit to link it to a different Remote Processor",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Lets a droid with no internal processor take its instructions from one Remote Processor at a time. Linking it to a different Remote Processor takes a DC 20 Mechanics check and a tool kit.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "grantsUses": [
+      "mechanics-relink-remote-receiver"
+    ],
+    "link": "receiver"
   },
   "effects": [],
   "folder": null,

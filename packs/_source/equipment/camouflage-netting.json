@@ -27,7 +27,7 @@
     "maxUses": 1,
     "usedCount": 0,
     "used": false,
-    "activatable": false,
+    "activatable": true,
     "active": false,
     "weaponGroup": "",
     "chosenSkill": "",
@@ -36,7 +36,7 @@
       {
         "target": "skill.stealth",
         "value": 5,
-        "condition": "while under the netting (another +5 if the netting is powered); also partial concealment",
+        "condition": "",
         "group": "",
         "useSkill": ""
       }

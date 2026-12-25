@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512">
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dx="5" dy="7"/><feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="gg"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge></filter>
+<linearGradient id="plinth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a39d90"/><stop offset="1" stop-color="#4d4a43"/></linearGradient>
+<radialGradient id="stone" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#c9c3b5"/><stop offset="0.55" stop-color="#8b867a"/><stop offset="1" stop-color="#4a4740"/></radialGradient>
+</defs>
+<g filter="url(#sh)"><g filter="url(#grain)">
+<path d="M88 34h80l54 54v80l-54 54H88l-54-54V88z" fill="url(#plinth)"/>
+<path d="M94 48h68l46 46v68l-46 46H94l-46-46V94z" fill="#77726a"/>
+<path d="M94 48h68l46 46v6l-48-46H96L48 100v-6z" fill="#d6d0c2" opacity="0.3"/>
+<ellipse cx="140" cy="146" rx="52" ry="40" fill="#1a1815" opacity="0.4"/>
+<path d="M82 116c8-22 34-30 60-24 22 5 36 20 34 40-2 22-24 34-50 32-28-2-52-22-44-48z" fill="url(#stone)"/>
+<path d="M92 104c-12-4-22 0-26 8 8 2 16 6 20 12z M168 152c12 6 16 16 12 24-8-4-16-6-24-6z" fill="#8f8a7e"/>
+<circle cx="128" cy="124" r="21" fill="url(#stone)"/><circle cx="128" cy="124" r="21" fill="none" stroke="#3d3a34" stroke-width="1.5" opacity="0.5"/>
+<path d="M112 112c8-8 22-9 30-2" fill="none" stroke="#e5dfd1" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+<path d="M150 100l34-30 6 6-32 32z" fill="#99948a"/><path d="M184 70l6 6-32 32-3-3z" fill="#3d3a34" opacity="0.45"/>
+</g></g></svg>

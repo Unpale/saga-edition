@@ -1,0 +1,35 @@
+{
+  "_id": "sagaK9dd4a0739d7",
+  "name": "Signal Through a Scrambler",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-signal-through-a-scrambler",
+    "granted": false,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 minute",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcRoll": "1d20 + 10",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "Each minute the signal is kept up",
+    "success": "The signal gets into or out of the scrambled area for a minute.",
+    "failure": "Nothing gets through.",
+    "tiers": [],
+    "description": "<p>Sending or receiving a signal across the edge of a com scrambler's area is set against the scrambler's own Use Computer check (+10).</p>",
+    "common": false,
+    "effects": []
+  }
+}

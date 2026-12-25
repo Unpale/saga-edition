@@ -305,7 +305,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>2 of them. Listed at +7 to hit, 1d4+2.</p>"
+        "description": "<p>2 of them. Listed at +7 to hit, 1d4+2.</p>",
+        "damageMisc": -3
       },
       "_id": "7f7ceb69c7ecbe78",
       "folder": null,

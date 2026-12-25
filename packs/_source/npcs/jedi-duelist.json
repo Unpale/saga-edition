@@ -66,7 +66,7 @@
       },
       "endurance": {
         "trained": true,
-        "misc": 0
+        "misc": 3
       },
       "initiative": {
         "trained": true
@@ -75,7 +75,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Jedi 7/Jedi Knight 6</p><ul><li>Carries: Jedi Robes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Endurance: +11 here, +14 printed</li></ul>"
+    "notes": "<p>Medium Jedi 7/Jedi Knight 6</p><ul><li>Carries: Jedi Robes</li></ul>"
   },
   "prototypeToken": {
     "name": "Jedi Duelist",

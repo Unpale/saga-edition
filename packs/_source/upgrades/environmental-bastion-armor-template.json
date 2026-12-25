@@ -57,22 +57,21 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "sealed like a space suit: breathable air for as many hours as the armor's equipment bonus to Fortitude Defense",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",
     "actionTimes": 1,
     "improves": [],
     "alters": [],
-    "description": "<p>The armor works as a sealed space suit, with breathable air for a number of hours equal to its equipment bonus to Fortitude Defense.</p>"
+    "description": "<p>The armor works as a sealed space suit, with breathable air for a number of hours equal to its equipment bonus to Fortitude Defense.</p>",
+    "immune": [
+      "vacuum",
+      "atmosphere"
+    ],
+    "onlyHas": [
+      "fortitude"
+    ]
   },
   "effects": [],
   "folder": null,

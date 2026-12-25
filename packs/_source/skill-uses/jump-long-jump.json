@@ -23,10 +23,14 @@
     "take10": true,
     "take20": true,
     "retry": "",
-    "success": "You clear a distance in meters equal to your result divided by 3, or divided by 6 without a 4-square running start.",
+    "success": "You clear 1 square (1.5 m) for every 4.5 points of the result; half as far without a 4-square running start. The distance is part of your movement.",
     "failure": "",
     "tiers": [],
     "description": "<p>Make a running jump across a gap. The DC is the distance cleared in meters times 3 (so each 1.5 m square costs 4.5), and is doubled without a running start of at least 4 squares. Distance jumped counts against your movement for the round. Taking 20 is only possible when falling carries no danger.</p>",
-    "common": true
+    "common": true,
+    "leapPer": 4.5,
+    "leapRunUp": 4,
+    "leapPole": false,
+    "leapOnMap": true
   }
 }

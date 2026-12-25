@@ -1,0 +1,35 @@
+{
+  "_id": "sagaK333ab2bcb11",
+  "name": "Download a Personality",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-download-personality",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "5 minutes",
+    "needs": [],
+    "only": "",
+    "against": "defense",
+    "dc": 0,
+    "defense": "will",
+    "opposed": "",
+    "targetKind": "droid",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The droid is taken over; every 10 minutes an opposed check keeps it so.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Push a personality into another droid.</p>",
+    "common": false,
+    "effects": []
+  }
+}

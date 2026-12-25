@@ -56,7 +56,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": 3
       },
       "fortitude": {
         "misc": 0
@@ -70,7 +70,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium* Beast 8</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 12 here, 15 printed</li></ul>"
+    "notes": "<p>Medium* Beast 8</p>"
   },
   "prototypeToken": {
     "name": "Mnggal-Mnggal",
@@ -295,14 +295,68 @@
       "type": "hazard",
       "img": "icons/svg/hazard.svg",
       "system": {
-        "description": "<p>A creature that swallows a seed is attacked at +6 against its Fortitude Defense every 4 hours (+10 after 12 hours) until the seed is removed. Once it hits, the creature takes 1d12 damage and -1 step each hour; at 0 hit points or the bottom of the condition track it becomes a Mnggal-Mnggal Zombie.</p>",
+        "description": "<p>A creature that swallows a seed is attacked at +6 against its Fortitude Defense every 4 hours (+10 once 12 hours have passed) until the seed is taken out of its body. Once an attack hits, the creature takes 1d12 damage and moves -1 step each hour, with no further roll; at 0 hit points or the bottom of the condition track it becomes a Mnggal-Mnggal Zombie.</p><p>Ends only when the seed is taken out of its body.</p>",
         "attack": 6,
         "defense": "fortitude",
         "trigger": "A creature swallows a seed.",
-        "effect": "From now on: 1d12 damage and -1 step each hour; at 0 hit points or the bottom of the track it becomes a Mnggal-Mnggal Zombie.",
-        "missEffect": "It attacks again in 4 hours.",
-        "recurrence": "Every 4 hours until it hits; +10 instead of +6 after 12 hours.",
-        "special": "Ends only when the seed is physically removed."
+        "effect": "From now on, each hour: 1d12 damage and -1 step, with no roll.",
+        "missEffect": "It attacks again in 4 hours (at +10 once 12 hours have passed).",
+        "recurrence": "Each hour: 1d12 damage and -1 step, with no roll. The GM says when the hour is up, with the mark on the creature's sheet.",
+        "special": "",
+        "recurs": "hour",
+        "againSure": true,
+        "againDamage": "1d12",
+        "againSteps": -1,
+        "riders": [
+          {
+            "on": "zero",
+            "margin": 0,
+            "label": "becomes a Mnggal-Mnggal Zombie",
+            "statuses": [],
+            "blocksActions": [],
+            "rules": [],
+            "immune": [],
+            "sizeUnder": "",
+            "target": "",
+            "value": 0,
+            "lasts": 0,
+            "lastsDice": "",
+            "steps": 0,
+            "persistent": false,
+            "damage": "",
+            "prone": false,
+            "kills": false,
+            "final": false,
+            "move": 0,
+            "moveWay": "",
+            "setsHazard": "",
+            "attackMore": 0
+          },
+          {
+            "on": "bottom",
+            "margin": 0,
+            "label": "becomes a Mnggal-Mnggal Zombie",
+            "statuses": [],
+            "blocksActions": [],
+            "rules": [],
+            "immune": [],
+            "sizeUnder": "",
+            "target": "",
+            "value": 0,
+            "lasts": 0,
+            "lastsDice": "",
+            "steps": 0,
+            "persistent": false,
+            "damage": "",
+            "prone": false,
+            "kills": false,
+            "final": false,
+            "move": 0,
+            "moveWay": "",
+            "setsHazard": "",
+            "attackMore": 0
+          }
+        ]
       },
       "folder": null,
       "sort": 7000

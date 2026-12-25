@@ -51,7 +51,10 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
       openPort: SagaVehicleSheet.#openPort,
       openLoan: SagaVehicleSheet.#openLoan,
       pickBuilder: SagaVehicleSheet.#pickBuilder,
-      browseManeuvers: SagaVehicleSheet.#browseManeuvers
+      browseManeuvers: SagaVehicleSheet.#browseManeuvers,
+      addCrewFeat: SagaVehicleSheet.#addCrewFeat,
+      removeCrewFeat: SagaVehicleSheet.#removeCrewFeat,
+      openCrewFeat: SagaVehicleSheet.#openCrewFeat
     }
   };
 
@@ -86,6 +89,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     const view = vehicleView(vehicle);
     const choices = (keys, prefix) => Object.fromEntries(keys.map(key => [key, `${prefix}.${key || "none"}`]));
     Object.assign(context, { actor: vehicle, system, view, editable: this.isEditable });
+    context.hpMore = (system.hp.own && (system.hp.max > system.hp.own)) ? game.i18n.format("SAGA.Vehicle.hpMore", { own: system.hp.own, max: system.hp.max }) : "";
     context.kinds = choices(Object.keys(SAGA.vehicleKinds).filter(k => k !== "battalion"), "SAGA.Vehicle.kinds");
     context.sizes = choices(Object.keys(SAGA.vehicleSizes), "SAGA.Vehicle.sizes");
     context.scales = choices(["character", "starship"], "SAGA.Vehicle.scales");
@@ -96,6 +100,8 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     context.isStarship = SAGA.craftIs(this.actor, "starship");
     context.kindChoices = Object.fromEntries(Object.keys(SAGA.vehicleKinds).filter(k => (k !== system.kind) && (k !== "battalion")).map(k => [k, game.i18n.localize(`SAGA.Vehicle.kinds.${k}`)]));
     context.alsoKinds = [...(system.kinds ?? [])];
+    context.weakChoices = Object.fromEntries(SAGA.damageTypes.map(k => [k, game.i18n.localize(`SAGA.DamageType.${k}`)])); context.weakTo = [...(system.weakTo ?? [])];
+    context.immuneChoices = Object.fromEntries(Object.keys(SAGA.immunities).map(k => [k, game.i18n.localize(`SAGA.Immune.name.${k}`)])); context.immunities = [...(system.immunities ?? [])];
     context.speedModes = Object.fromEntries(SAGA.vehicleSpeedModes.map(m => [m, game.i18n.localize(`SAGA.Vehicle.speedModes.${m}`)]));
     context.otherSpeeds = (system.speeds ?? []).map((s, i) => ({ ...s, i }));
     context.hpPercent = system.hp.max ? Math.round(Math.max(0, Math.min(1, system.hp.value / system.hp.max)) * 100) : 0;
@@ -156,6 +162,8 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     for ( const m of (vehicle.flags?.["saga-edition"]?.maneuvers ?? []) ) context.effects.push({ id: "", name: m.targetName && ["angle", "focus"].includes(m.does) ? `${m.name}: ${m.targetName}` : m.name, tip: "", fixed: true });
     context.isGM = game.user.isGM;
     // Optional rule: the maneuvers the GM has given the ship's generic crew, and how many it may have.
+    // What the crew its statistics give it knows (system.crewFeats): shown where there is any, and to the GM, who adds to it.
+    context.crewFeats = (system.crewFeats?.length || (game.user.isGM && !isTroops(vehicle))) ? (system.crewFeats ?? []).map((e, index) => ({ ...e, index, chosen: SAGA.vehicleKinds[e.chosen] ? game.i18n.localize(`SAGA.Vehicle.kinds.${e.chosen}`) : e.chosen })) : null;
     const cm = crewManeuvers(vehicle);
     context.crewManeuvers = cm.open ? { ...cm, list: (vehicle.itemTypes.maneuver ?? []).map(i => ({ id: i.id, name: i.name, gunner: i.system.crew === "gunner" })), count: game.i18n.format("SAGA.Vehicle.crewManeuver.count", cm) } : null;
     // A signature device's two traits: the one that works is the craft's own figures; the one that waits is named.
@@ -285,6 +293,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
   async _onDropItem(event, item) {
     // A ship's part bought in a shop becomes the system it is.
     const { partOf, usePart } = await import("../shop.mjs"), part = await partOf(item, "vehicleSystem");
+    if ( part && await (await import("../workstation.mjs")).partToStation(this.actor, item, part) ) return null;
     if ( part ) { const made = await this.#fit(event, part); if ( made ) await usePart(item); return made; }
     if ( Cargo.STOWABLE.includes(item.type) ) return Cargo.stow(this.actor, item);
     // Optional rule: a maneuver for the ship's generic crew, as many as its quality gives of that kind.
@@ -392,6 +401,10 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     return seat(this.actor, target.closest("[data-station-id]").dataset.stationId, null);
   }
 
+  static async #addCrewFeat() { return (await import("../specials.mjs")).addCrewFeat(this.actor); }
+  static #removeCrewFeat(event, target) { const list = this.actor.system.toObject().crewFeats; list.splice(Number(target.dataset.index), 1); return this.actor.update({ "system.crewFeats": list }); }
+  static async #openCrewFeat(event, target) { return (await fromUuid(target.dataset.uuid))?.sheet.render(true); }
+
   static #openOccupant(event, target) {
     return fromUuidSync(target.dataset.uuid)?.sheet.render(true);
   }
@@ -425,7 +438,17 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
   static #setupStations() { this.#setup = !this.#setup; return this.render(); }
 
   /** Switch on or off something fitted that works only while it is on (a cloak). */
-  static #toggleSystem(event, target) { const item = this.#item(target); return item?.update({ "system.active": !item.system.active }); }
+  static async #toggleSystem(event, target) {
+    const item = this.#item(target);
+    if ( !item ) return;
+    // (Round 9, U) A switch that takes an action of a turn (the system's own "action"): whoever of the crew throws it pays, the pilot where it is the GM.
+    if ( item.system.action ) {
+      const { takeAction } = await import("../turn.mjs"), { occupantOf, occupantsOf } = await import("../vehicle.mjs");
+      const who = occupantsOf(this.actor).includes(game.user.character) ? game.user.character : occupantOf(this.actor, "pilot");
+      if ( who && !(await takeAction(who, item.system.action, { times: item.system.actionTimes ?? 1, what: `${item.name} (${this.actor.name})` })) ) return;
+    }
+    return item.update({ "system.active": !item.system.active });
+  }
 
   static #addSpeed() { return this.actor.update({ "system.speeds": [...(this.actor.system.toObject().speeds ?? []), { mode: "walk", squares: 0 }] }); }
   static #removeSpeed(event, target) { const list = [...(this.actor.system.toObject().speeds ?? [])]; list.splice(Number(target.dataset.index), 1); return this.actor.update({ "system.speeds": list }); }

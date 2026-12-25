@@ -61,6 +61,10 @@
     ],
     "secretLevels": [],
     "modifiers": [],
-    "description": "<p>An armored Force-using lightsaber fighter with full attack progression and steady defenses, who gains a new Force technique every other level.</p>"
+    "description": "<p>An armored Force-using lightsaber fighter with full attack progression and steady defenses, who gains a new Force technique every other level.</p>",
+    "needOrgTypes": [
+      "military",
+      "force"
+    ]
   }
 }

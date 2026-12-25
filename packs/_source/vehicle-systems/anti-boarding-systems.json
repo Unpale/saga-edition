@@ -46,27 +46,12 @@
     "maxUses": 1,
     "usedCount": 0,
     "used": false,
-    "activatable": false,
+    "activatable": true,
     "active": false,
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Anti-boarding systems: authorized users may make Perception checks into any checkpoint area through its camera, even when sealed",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Anti-boarding systems: switched on or off as a routine command by anyone the ship's computer is Helpful to; while active the computer (Will 15 + ship's Int bonus) starts Hostile instead of Unfriendly to intruders",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,

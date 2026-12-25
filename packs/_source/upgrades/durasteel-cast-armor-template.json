@@ -81,7 +81,10 @@
         "form": ""
       }
     ],
-    "description": "<p>The wearer has damage reduction 1. The armor's equipment bonus to Fortitude Defense is 1 lower, to a minimum of 0.</p>"
+    "description": "<p>The wearer has damage reduction 1. The armor's equipment bonus to Fortitude Defense is 1 lower, to a minimum of 0.</p>",
+    "onlyHas": [
+      "fortitude"
+    ]
   },
   "effects": [],
   "folder": null,

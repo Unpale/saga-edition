@@ -62,51 +62,12 @@
         "action": ""
       },
       {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Low-light vision",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "type": "equipment"
-      },
-      {
         "target": "ability.str",
         "value": 2,
         "condition": "to lift, drag or pull an object",
         "group": "",
         "useSkill": "",
         "type": "equipment",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Vacuum sealed",
-        "group": "",
-        "useSkill": "",
         "kind": "",
         "keep": "second",
         "rerollBonus": 0,
@@ -129,7 +90,11 @@
     "givesGear": [
       "Built-in Jet Pack"
     ],
-    "helmet": true
+    "helmet": true,
+    "immune": [
+      "vacuum",
+      "atmosphere"
+    ]
   },
   "effects": [],
   "folder": null,

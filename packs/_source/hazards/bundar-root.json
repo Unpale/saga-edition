@@ -44,6 +44,17 @@
       "ingested",
       "poison"
     ],
-    "grade": null
+    "grade": null,
+    "modifiers": [
+      {
+        "target": "skill.all",
+        "value": -5,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "lasts": 1
   }
 }

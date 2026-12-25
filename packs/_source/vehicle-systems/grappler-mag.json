@@ -51,26 +51,14 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.pilot",
-        "value": 0,
-        "condition": "Grappler mag: to attach unnoticed to a ship at least one size larger, opposed by the target's Pilot check; losing means detection",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.stealth",
-        "value": 0,
-        "condition": "Grappler mag: to attach unnoticed to a ship at least one size larger, opposed by the target's Use Computer check; losing means detection",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Works as a tractor beam with a range of 1 square. It needs no power to fire or hold, so the ship can seem dead while attached. A smaller ship can secretly clamp onto a ship at least one size larger: its Pilot check is opposed by the target's Pilot check and its Stealth check by the target's Use Computer check, and losing either means it is detected while attaching.</p>"
+    "description": "<p>Works as a tractor beam with a range of 1 square. It needs no power to fire or hold, so the ship can seem dead while attached. A smaller ship can secretly clamp onto a ship at least one size larger: its Pilot check is opposed by the target's Pilot check and its Stealth check by the target's Use Computer check, and losing either means it is detected while attaching.</p>",
+    "grantsUses": [
+      "pilot-attach-unnoticed"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -60,15 +60,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "damageTaken",
-        "value": 0,
-        "condition": "a lightsaber does not ignore the damage reduction of this item when the item itself is struck",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",

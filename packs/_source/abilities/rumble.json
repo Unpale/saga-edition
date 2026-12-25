@@ -16,7 +16,8 @@
     "effect": "Standing up takes a full-round action. A target underground cannot move.",
     "missEffect": "Movement on or through the ground costs double until the end of its next turn.",
     "recurs": "other",
-    "recurrence": "Attacks again each round, for rounds equal to its Constitution bonus (at least 2); a DC 20 Endurance check prolongs it."
+    "recurrence": "Attacks again each round, for rounds equal to its Constitution bonus (at least 2); a DC 20 Endurance check prolongs it.",
+    "special": ""
   },
   "flags": {
     "saga-edition": {

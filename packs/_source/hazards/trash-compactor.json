@@ -29,8 +29,8 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "The walls take 10 rounds to close, stay shut for 5 rounds, then take 10 rounds to open again.",
-    "description": "<p>Closing walls that crush whatever is caught between them.</p>",
+    "special": "",
+    "description": "<p>Closing walls that crush whatever is caught between them.</p><p>The walls take 10 rounds to close, stay shut for 5 rounds, then take 10 rounds to open again.</p>",
     "kinds": [],
     "grade": null
   }

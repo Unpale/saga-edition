@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 220 220" width="512" height="512">
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dx="5" dy="7"/><feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="gg"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge></filter>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d8794"/><stop offset="0.5" stop-color="#5f6975"/><stop offset="1" stop-color="#454d58"/></linearGradient>
+<linearGradient id="rib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b95a2"/><stop offset="0.5" stop-color="#525b66"/><stop offset="1" stop-color="#3a414a"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3acb8"/><stop offset="1" stop-color="#2c323a"/></linearGradient>
+</defs>
+<g filter="url(#sh)"><g filter="url(#grain)">
+<rect x="34" y="34" width="188" height="188" rx="10" fill="url(#rim)"/>
+<rect x="42" y="42" width="172" height="172" rx="5" fill="url(#top)"/>
+<g fill="url(#rib)"><rect x="62" y="48" width="12" height="160" rx="3"/><rect x="92" y="48" width="12" height="160" rx="3"/><rect x="152" y="48" width="12" height="160" rx="3"/><rect x="182" y="48" width="12" height="160" rx="3"/></g>
+<rect x="112" y="42" width="32" height="172" fill="#4b535e"/><rect x="112" y="42" width="3" height="172" fill="#2e343c" opacity="0.8"/><rect x="141" y="42" width="3" height="172" fill="#8e98a5" opacity="0.5"/>
+<rect x="116" y="112" width="24" height="32" rx="3" fill="#2a3038"/><rect x="120" y="116" width="16" height="10" rx="1.5" fill="#6d7783"/><rect x="120" y="131" width="16" height="4" fill="#b98a3e" opacity="0.8"/>
+<g fill="#2b3139"><circle cx="50" cy="50" r="3"/><circle cx="206" cy="50" r="3"/><circle cx="50" cy="206" r="3"/><circle cx="206" cy="206" r="3"/></g>
+<path d="M42 42h172v4H46v168h-4z" fill="#c2cad4" opacity="0.28"/><path d="M214 42v172H42v-4h168V42z" fill="#12161b" opacity="0.35"/>
+<path d="M150 70l30 6-22 9z M70 170l18 4-10 12z" fill="#30363e" opacity="0.35"/>
+</g></g></svg>

@@ -66,7 +66,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 5</p><p>Dark Side Score 8</p><ul><li>Carries: Krath Battle Armor</li><li>Carries: Various Trophies of Battle</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 5</p><p>Dark Side Score 8</p><ul><li>Carries: Various Trophies of Battle</li></ul>"
   },
   "prototypeToken": {
     "name": "Krath Warrior",
@@ -588,7 +588,7 @@
         "thrown": false,
         "reach": 0,
         "carry": "held",
-        "hands": 1,
+        "hands": 2,
         "container": "",
         "availability": [],
         "ignoresDR": false,
@@ -658,7 +658,7 @@
         "thrown": true,
         "reach": 0,
         "carry": "carried",
-        "hands": 1,
+        "hands": 2,
         "container": "",
         "availability": [],
         "ignoresDR": false,

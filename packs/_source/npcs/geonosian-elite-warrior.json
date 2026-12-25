@@ -75,7 +75,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Geonosian Nonheroic 3/Soldier 2</p><ul><li>Carries: Warrior Tunic</li></ul>"
+    "notes": "<p>Medium Geonosian Nonheroic 3/Soldier 2</p>"
   },
   "prototypeToken": {
     "name": "Geonosian Elite Warrior",
@@ -991,7 +991,8 @@
         "generator": "",
         "onGenerator": false,
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "damageMisc": -1
       },
       "effects": [],
       "folder": null,

@@ -31,8 +31,15 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
-        "action": ""
+        "action": "",
+        "onlyFor": [
+          "gather-information-analysis",
+          "gather-information-find-a-good-score",
+          "gather-information-identify",
+          "gather-information-learn-news-and-rumors",
+          "gather-information-learn-secret-information",
+          "gather-information-locate-individual"
+        ]
       }
     ],
     "effects": [

@@ -22,7 +22,8 @@
         "condition": "",
         "group": "",
         "useSkill": "",
-        "target": "aid.hinder"
+        "target": "aid.hinder",
+        "until": "turnEnd"
       }
     ],
     "effects": [],

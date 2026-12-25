@@ -38,7 +38,8 @@
         "value": 0,
         "condition": "After 1 hour with a Force Training Aid: for 24 hours an untrained character may use one trained-only application as if trained (no bonus)",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "untrained"
       }
     ],
     "effects": [],

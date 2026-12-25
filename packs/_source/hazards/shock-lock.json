@@ -48,7 +48,7 @@
         "ends": false
       }
     ],
-    "special": "One built into a control panel cannot be noticed and is switched off only with the right code; it may also disable the panel. The skill DCs are for a station of CL 8; the damage is the same at any.",
+    "special": "",
     "kinds": [
       "contact"
     ],
@@ -56,7 +56,7 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A device that shocks anyone who tampers with what it guards.</p>",
+    "description": "<p>A device that shocks anyone who tampers with what it guards.</p><p>One built into a control panel cannot be noticed and is switched off only with the right code; it may also disable the panel.</p>",
     "scales": true
   }
 }

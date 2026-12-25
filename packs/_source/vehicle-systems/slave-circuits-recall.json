@@ -46,24 +46,17 @@
     "maxUses": 1,
     "usedCount": 0,
     "used": false,
-    "activatable": false,
+    "activatable": true,
     "active": false,
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.pilot",
-        "value": 0,
-        "condition": "Recall slave circuits: when summoned by comlink the ship flies itself to the comlink with Untrained crew quality (+0) and takes no other action; a swift action from the pilot's position disables the recall",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
-    "action": "",
+    "action": "swift",
     "actionTimes": 1,
-    "description": "<p>Needs Advanced Slave Circuits. The owner can summon the empty ship by comlink: it lifts off, flies straight to that comlink and lands, and can take no other action. While flying itself its crew quality is Untrained (+0). Anyone in the pilot's position can switch the recall off as a swift action.</p>"
+    "description": "<p>Needs Advanced Slave Circuits. The owner can summon the empty ship by comlink: it lifts off, flies straight to that comlink and lands, and can take no other action. While flying itself its crew quality is Untrained (+0). Anyone in the pilot's position can switch the recall off as a swift action.</p>",
+    "selfFlies": "untrained"
   },
   "effects": [],
   "folder": null,

@@ -32,15 +32,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "DC 10 to connect a cryogenic pouch to another power source (its own lasts 24 hours)",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Seal in pouch",
@@ -59,7 +51,10 @@
     "rules": [],
     "description": "<p>Full-round action to seal an unconscious Medium creature inside. One reduced to 0 hit points by poison, radiation or damage over its threshold is stabilized without dying within 1d3 rounds; it stays unconscious and moves -5 steps on the condition track. Power lasts 24 hours (DC 10 Mechanics to connect another source). The pouch has DR 5; any damage that gets through breaches it and the occupant reverts to its earlier state after 1 round.</p>",
     "stackable": false,
-    "size": "tiny"
+    "size": "tiny",
+    "grantsUses": [
+      "mechanics-connect-cryogenic-pouch"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -1,0 +1,35 @@
+{
+  "_id": "sagaKdd805b48eb0",
+  "name": "Force Detector Reading",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-force-detector-reading",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "5 rounds",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "learns": "gm",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Tells whether the one examined has the Force Sensitivity feat.</p>",
+    "common": false,
+    "effects": []
+  }
+}

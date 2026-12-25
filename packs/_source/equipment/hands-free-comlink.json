@@ -34,7 +34,9 @@
     "chosenDefense": "reflex",
     "modifiers": [],
     "effects": [],
-    "rules": [],
+    "rules": [
+      "comlink"
+    ],
     "description": "<p>Audio-only comlink worn on the face and ear, leaving both hands free; it can pick up whispers so the wearer can talk quietly. Range 50 km or low orbit; can be built into a helmet or armor.</p><p><em>Data types Audio.</em></p>",
     "stackable": false,
     "size": "fine"

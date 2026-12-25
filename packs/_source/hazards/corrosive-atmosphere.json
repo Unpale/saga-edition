@@ -39,7 +39,7 @@
         "ends": false
       }
     ],
-    "special": "Anything with suitable protection, such as a sealed space suit, is unaffected.",
+    "special": "",
     "description": "<p>Air laced with chemicals that eat away at flesh, gear and machines.</p>",
     "kinds": [
       "acid",

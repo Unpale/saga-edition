@@ -58,6 +58,7 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Examine a computer to learn who used it last and what that user was looking for. The computer's attitude toward you modifies the attempt as normal, and a previous user who covered their tracks imposes a penalty.</p>",
-    "common": false
+    "common": false,
+    "learns": "gm"
   }
 }

@@ -28,7 +28,9 @@ export const squaresBack = (margin, { every = 5, times = 1 } = {}) => (margin > 
 export function wayBack(from, to, squares) {
   const dx = to.x - from.x, dy = to.y - from.y, most = Math.max(Math.abs(dx), Math.abs(dy));
   if ( !most ) return [];
-  return Array.from({ length: squares }, (_, i) => ({ x: Math.round((dx / most) * (i + 1)) || 0, y: Math.round((dy / most) * (i + 1)) || 0 }));
+  // (A step on the diagonal counts as two squares once it is past the first: no farther than the squares it was driven.)
+  const off = p => { const a = Math.abs(p.x), d = Math.abs(p.y); return (Math.max(a, d) <= 1) ? Math.max(a, d) : a + d; };
+  return Array.from({ length: squares }, (_, i) => ({ x: Math.round((dx / most) * (i + 1)) || 0, y: Math.round((dy / most) * (i + 1)) || 0 })).filter(p => off(p) <= squares);
 }
 
 /* ---- On the map ---- */

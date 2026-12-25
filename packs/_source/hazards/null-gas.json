@@ -30,12 +30,14 @@
     "ignoresDR": true,
     "ignoresSR": true,
     "skills": [],
-    "special": "After 1 minute of exposure, the creature is treated as being in vacuum and suffers suffocation.",
+    "special": "",
     "description": "<p>A gas that removes the oxygen from the air.</p>",
     "kinds": [
       "atmosphere",
       "poison"
     ],
-    "grade": null
+    "grade": null,
+    "then": "Vacuum",
+    "thenAfter": "10"
   }
 }

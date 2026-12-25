@@ -37,12 +37,13 @@
         "ends": false
       }
     ],
-    "special": "Resolved as a collision: add the object's Strength modifier to the damage. It may be dumped cargo: if the collision is avoided there may be 10d10 tons to salvage, each worth 10d10 x 10 credits.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A Huge object nobody had charted, straight ahead.</p>"
+    "description": "<p>A Huge object nobody had charted, straight ahead.</p><p>It may be dumped cargo: if the collision is avoided there may be 10d10 tons to salvage, each worth 10d10 x 10 credits.</p>",
+    "plus": "the object's Strength modifier"
   }
 }

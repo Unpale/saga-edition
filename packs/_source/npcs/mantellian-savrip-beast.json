@@ -432,7 +432,7 @@
         "onDamage": [
           "Bite"
         ],
-        "special": "Moved to the bottom of the condition track by it: immobilized, not unconscious.",
+        "special": "",
         "skills": [
           {
             "skill": "treatInjury",

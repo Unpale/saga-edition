@@ -27,7 +27,7 @@
     "maxUses": 1,
     "usedCount": 0,
     "used": false,
-    "activatable": false,
+    "activatable": true,
     "active": false,
     "weaponGroup": "",
     "chosenSkill": "",
@@ -44,7 +44,7 @@
       {
         "target": "skill.stealth",
         "value": 2,
-        "condition": "while inside the shelter",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "type": "equipment"

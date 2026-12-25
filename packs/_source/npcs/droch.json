@@ -54,22 +54,22 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": -2
       },
       "fortitude": {
-        "misc": 0
+        "misc": 1
       },
       "will": {
-        "misc": 0
+        "misc": 1
       }
     },
     "skills": {
       "stealth": {
         "trained": true,
-        "misc": 0
+        "misc": -10
       }
     },
-    "notes": "<p>Diminutive Beast 1</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 20 here, 18 printed</li><li>Fortitude: 10 here, 11 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 9 here, 10 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Stealth: +30 here, +20 printed</li></ul>"
+    "notes": "<p>Diminutive Beast 1</p>"
   },
   "prototypeToken": {
     "name": "Droch",
@@ -242,7 +242,8 @@
             "ends": true
           }
         ],
-        "setsHazard": "Death Seed Plague"
+        "setsHazard": "Death Seed Plague",
+        "special": ""
       },
       "folder": null,
       "sort": 5000

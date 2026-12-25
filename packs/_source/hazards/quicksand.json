@@ -48,11 +48,22 @@
         "requires": "",
         "text": "Gets out of the quicksand at the end of the round.",
         "ends": true
+      },
+      {
+        "skill": "endurance",
+        "dc": 10,
+        "requires": "",
+        "text": "Under: holds its breath (for as many rounds as its Constitution score without a check; then this, the DC 2 higher each round).",
+        "ends": false,
+        "avoids": false,
+        "use": "endurance-hold-breath"
       }
     ],
-    "special": "A trapped creature sinks over 5 rounds. Once under, it can hold its breath for rounds equal to its Constitution score before it must make Endurance checks to keep holding it.",
+    "special": "",
     "description": "<p>A hidden bog that swallows anyone who steps in.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "then": "Quicksand",
+    "thenAfter": "5"
   }
 }

@@ -42,25 +42,6 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Darkvision: ignores concealment and total concealment from darkness; no colours in total darkness",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
         "kind": "",
         "keep": "second",
         "rerollBonus": 0,

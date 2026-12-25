@@ -1,0 +1,34 @@
+{
+  "_id": "sagaKd6f777ad16f",
+  "name": "Mimic a Sound",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-mimic-a-sound",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "A sound once heard is copied exactly; it cannot be altered.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>No check is needed: it cannot fail.</p>",
+    "common": false,
+    "effects": []
+  }
+}

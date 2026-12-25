@@ -18,7 +18,8 @@
     "keywords": [
       "Fear"
     ],
-    "special": "Only creatures with line of sight to it."
+    "special": "",
+    "needsSight": true
   },
   "flags": {
     "saga-edition": {

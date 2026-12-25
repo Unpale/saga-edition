@@ -86,13 +86,15 @@ SAGA.armorTypes = ["light", "medium", "heavy"];
  * Rule flags. A talent or feat that carries one switches on a piece of automation in the system.
  * The flag is the hook; what it does lives in the code that checks for it.
  */
-SAGA.rules = ["oneMove", "reductionLikeArmor", "leadsByExample", "squadronTactics", "disablingFire", "coveringFire", "clearsPath", "evenDiagonals", "droidsShareSight", "noOpportunities", "noConcealment", "watchesBacks", "betterSoftCover", "cannotRecover", "onlySelfPowers", "threatensNothing", "ignoresConcealment", "hidesInPoorLight", "firstRoundSurprise", "secondWindUnconscious", "foundsOrganization", "makesHolocrons", "hologram", "officerTraining", "cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "livingCraft", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
+SAGA.rules = ["cannotBeAided", "arctic", "iceGrip", "trackDoublesWill", "natural1AtAlly", "severed", "poorProcessors", "detectorMasked", "unreliable", "halvesTemperature", "comlink", "commsJammed", "oneMove", "reductionLikeArmor", "leadsByExample", "squadronTactics", "disablingFire", "coveringFire", "clearsPath", "evenDiagonals", "droidsShareSight", "noOpportunities", "noConcealment", "watchesBacks", "betterSoftCover", "cannotRecover", "onlySelfPowers", "threatensNothing", "ignoresConcealment", "hidesInPoorLight", "firstRoundSurprise", "secondWindUnconscious", "foundsOrganization", "makesHolocrons", "hologram", "officerTraining", "cyborgHybrid", "gravityAdapted", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "tumbling", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "livingCraft", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
   "ataru", "gunClub", "skillFocus", "weaponProficiency", "weaponFinesse", "exoticMastery",
   "armorProficiency", "forceSensitivity", "evasion",
   // Senses, and having one's concealment count as total.
   "lowLightVision", "darkvision", "thermalVision", "sonar", "totalConcealment",
   // More senses (see senses.mjs), and being invisible to the Force, which hides a creature from Force Sight.
   "sightless", "forceSight", "limitedVision", "scent", "heatSense", "tremorsense", "motionVision", "forceInvisible",
+  // Sensed through the Force, it seems to have a Dark Side Score equal to its Wisdom: said to the GM with what such a check tells (learns.mjs).
+  "appearsDark",
   // Concealment costs its Perception checks nothing (Sense Surroundings, while it lasts).
   "perceiveConcealed",
   // On the map, while it lasts: creatures behind walls are perceived; so are those invisible to the Force.
@@ -102,13 +104,16 @@ SAGA.rules = ["oneMove", "reductionLikeArmor", "leadsByExample", "squadronTactic
   // Keeping the Dexterity bonus when flat-footed or struck by the unseen; not flanked by anyone; whoever one flanks, or stands by with two
   // allies, is flat-footed to one; cover that keeps all of an area's damage off; a second wind at any hit points, or more than one in a fight;
   // the damage threshold from Will Defense when that is the better; difficult ground at no cost; a swift action more in a surprise round.
-  "uncannyDodge", "noFlank", "flankersFlat", "crowdFlat", "chargeGoesOn", "areaCover", "secondWindAnytime", "secondWindRepeat", "willThreshold", "surefooted", "surprisingQuick", "rangedDisarm",
+  "uncannyDodge", "noFlank", "flankersFlat", "crowdFlat", "chargeGoesOn", "areaCover", "secondWindAnytime", "secondWindRepeat", "willThreshold", "surefooted", "phasing", "phaseStopsInside", "surprisingQuick", "rangedDisarm",
   // Grappling feats: what a grapple won may be turned into.
   "pin", "crush", "trip", "throw",
   // Starship Tactics: each time it is taken, 1 + Wisdom modifier starship maneuvers.
   "starshipTactics",
   // Implants and surgery: no drawbacks from a brain implant; able to install cybernetics or bio-implants; twice the natural healing.
   "implantTraining", "cyberneticSurgery", "biotechSurgery", "doubleNaturalHealing",
+  // (Round 9, U) Mind-affecting Force powers reach droids; every target has total concealment from it; rides a beast it has charmed; a bonded mount
+  // shares its senses with its rider (on the mount, from an effect); climbing (no Dexterity bonus to Reflex Defense), and keeping it all the same.
+  "droidMinds", "allConcealedTotal", "ridesCharmed", "attackRunAnyLine", "sharesSenses", "climbing", "keepsDexClimbing",
   // A droid's processor that lets it use skills untrained.
   "heuristicProcessor", "restrainingBolt",
   // Vehicular Combat: proficient with the weapons a pilot fires, and able to dodge a hit with a Pilot check.
@@ -167,8 +172,24 @@ SAGA.consoles = {
   wire: { start: 1, how: "medium", doors: "none", device: true, able: [] },
   power: { start: 1, how: "medium", doors: "none", device: true, able: [] },
   // The sensor nodes of a room: hidden in its walls until somebody finds them (find), and shut down by cutting their power (cut); tampering that fails is an alarm.
-  node: { start: 1, how: "hard", doors: "none", device: true, able: [], find: "heroic", cut: "hard" }
+  node: { start: 1, how: "hard", doors: "none", device: true, able: [], find: "heroic", cut: "hard" },
+  // Sensors of one kind each (module/dangers.mjs): a room's warmth, its noise, and a field across a doorway that knows a droid.
+  heat: { start: 1, how: "hard", doors: "none", device: true, able: [] },
+  sonic: { start: 1, how: "moderate", doors: "none", device: true, able: [] },
+  droid: { start: 1, how: "moderate", doors: "none", device: true, able: [] }
 };
+/**
+ * The sensors of a station.
+ *   heat   reads a room of no more than `far` squares each way from it; so many living beings are too few for it (free); for each one more
+ *          that comes in, one chance in `die` more that it goes off; its power is cut as a sensor node's is (cut), and a slip is an alarm
+ *   sonic  slipping past it is a Stealth check (avoid); it is hidden until found (find) and its power is cut with a Mechanics check (cut);
+ *          the rules give it no range: `far` is only what a new one starts with, and the GM sets each one's own
+ *   droid  a panel of it is disconnected with a Mechanics check (cut)
+ * A surge sent through a power box is a Use Computer check (surge) and deals `base` + half the station's challenge level to what the box feeds.
+ */
+/** The climates a Near-Human may be adapted to. */
+SAGA.climates = ["freezing", "rarefied", "searing", "smoky", "tropical", "watery"];
+SAGA.sensors = { heat: { far: 5, free: 5, die: 10, cut: "hard" }, sonic: { far: 6, avoid: "moderate", find: "moderate", cut: "easy" }, droid: { cut: "moderate" }, surge: { how: "hard", base: 10 } };
 /** A camera: how far it sees in squares, how wide in degrees, its hit points. */
 SAGA.camera = { sees: 6, angle: 90, hp: 3, alarm: 2 };
 /** The use of Initiative whose result is one's place in a fight. */
@@ -282,6 +303,8 @@ SAGA.senseRanges = { scent: 10, heatSense: 15, tremorsense: 100, limitedVision: 
 /** Motion Vision: the attack penalty against a target that has not moved in the last round. */
 // The Reflex Defense an attack made only to help is set against.
 SAGA.aidDefense = 10;
+// What help that works gives: the bonus on the helped one's roll, and the penalty on a suppressed enemy's next attack.
+SAGA.aidBonus = 2;
 SAGA.motionVisionPenalty = -5;
 /**
  * Kinds of concealment, and the senses that usually see through each. A region's own list replaces
@@ -323,12 +346,14 @@ SAGA.powerSizeBonus = { large: 5, huge: 10, gargantuan: 20, colossal: 50 };
  *   whileShielded    the area works only while the ship's own shields are up
  */
 SAGA.auraDoes = ["destroysAtZero", "noDogfight", "halfShield", "halfReduction", "critMore", "extraStep", "drawsFire", "stopsEntry", "shootsEntry", "halts", "bonusHpOnHit", "missileSteady", "quickPower", "biggerDice", "noMorale", "ignoresReduction",
-  "shelters", "breaksObjects", "halfMines", "churns", "drifts", "temptsFire", "whileShielded"];
+  "shelters", "breaksObjects", "halfMines", "churns", "drifts", "temptsFire", "whileShielded", "smoke"];
 /** How a creature stands toward the party, from worst to best. */
 SAGA.attitudes = ["hostile", "unfriendly", "indifferent", "friendly", "helpful"];
 SAGA.modifierKinds = ["", "reroll", "rollTwice", "take10", "take20", "minDie", "widen", "forceDie", "forceAdds", "forcePlus", "forceStep", "forceReroll", "forceInstead", "dieUp", "asTwenty", "asTen", "fixed", "quicker",
   // An untrained skill used as if trained (the value: what is added).
   "untrained",
+  // The skill (or the uses the line is for) cannot be rolled at all by whoever has this.
+  "barred",
   // On damage: one die of the roll rolled again (chosen, or the lowest), the new result standing.
   "rerollDie", "rerollLowest",
   // No reroll of its own: on every reroll of this the better result stands.
@@ -377,7 +402,7 @@ SAGA.shop = {
 // ("force" is what a Force power's damage is: nothing deals it but a power.)
 SAGA.damageTypes = ["energy", "bludgeoning", "piercing", "slashing", "fire", "sonic", "ion", "stun", "acid", "cold", "electricity", "force"];
 /** Where a piece of gear is: in hand, worn, carried on the body, stowed in a container, or dropped. */
-SAGA.carryModes = ["held", "worn", "carried", "stowed", "dropped"];
+SAGA.carryModes = ["held", "worn", "carried", "stowed", "dragged", "dropped"];
 /** What armor made for a wearer of another size costs and weighs, against the listed figures. */
 SAGA.armorFit = { small: 0.5, medium: 1, large: 2 };
 /** How many times its speed a creature covers when running, and in heavy armor. */
@@ -393,6 +418,8 @@ SAGA.carry = {
   heavyHalf: 0.5, lift: 0.5, strain: 1,
   skills: ["acrobatics", "climb", "endurance", "initiative", "jump", "stealth", "swim"], skillPenalty: -10,
   speed: 0.75, overloadedSpeed: 1,
+  // A dragged thing weighs this share of its weight, by the surface it is dragged over (the actor's flag dragOn).
+  drag: { rough: 1, normal: 0.5, smooth: 0.2, frictionless: 0.1 }, dragOn: "normal",
   size: { fine: 0.01, diminutive: 0.25, tiny: 0.5, small: 0.75, medium: 1, large: 2, huge: 5, gargantuan: 10, colossal: 20 }
 };
 /** The Reflex Defense penalty for an energy shield switched on without proficiency in its type. */
@@ -436,10 +463,10 @@ SAGA.actions = ["", "fullRound", "standard", "move", "swift", "reaction", "free"
  *   doubleWeapon, ion, and the damage it deals: energy, bludgeoning, piercing, slashing
  */
 SAGA.modifierWhen = ["movedTwo", "awayTwo", "awayThree", "hitBefore", "hitBeforeMelee", "hitBeforeRanged", "firstHit", "beatsFortitude", "softCover", "natural1", "natural20", "damagedByMe", "dealerAlly", "notProficient", "selfBuilt", "attuned", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
-  "pointBlank", "beyondPointBlank", "adjacent", "cover", "flanking", "targetFlatFooted", "targetProne", "targetHelpless", "targetDroid", "targetVehicle", "targetForce", "targetNotActed", "firstOnTarget", "targetNotAttacked", "targetUnaware", "surpriseRound", "intoMelee",
-  "allyAdjacent", "allyNearTarget", "allyBoth", "followerArmed", "noAllyCloser", "shortOrCloser",
+  "pointBlank", "beyondPointBlank", "adjacent", "cover", "flanking", "targetFlatFooted", "targetProne", "targetHelpless", "targetDroid", "targetHasDr", "targetShielded", "noDarkSide", "hasDarkSide", "targetVehicle", "targetForce", "targetNotActed", "firstOnTarget", "targetNotAttacked", "targetUnaware", "surpriseRound", "intoMelee",
+  "allyAdjacent", "allyNearTarget", "allyBoth", "followerArmed", "followerAutofire", "noAllyCloser", "shortOrCloser",
   "targetNotAttackedMe", "targetNotAttackedLately", "targetDamagedLately", "targetDamagedByAlly", "targetDamagedAlly", "missedTargetLately", "provokedByMove",
-  "moved", "notMoved", "targetNotMoved", "targetConcealed", "targetTotalConcealment", "concealedFromTarget", "targetGrappled", "targetConditionDown", "targetHurt", "targetHalfHp", "targetLarger", "targetSmaller", "targetHuge", "targetDarkSide",
+  "moved", "notMoved", "targetNotMoved", "movedOverSpeed", "movedOverDouble", "targetMoved", "mounted", "inPoorLight", "zeroGravity", "sameProcessor", "targetConcealed", "targetTotalConcealment", "concealedFromTarget", "targetGrappled", "targetConditionDown", "targetHurt", "targetHalfHp", "targetLarger", "targetSmaller", "targetHuge", "targetDarkSide",
   // The target is a thing (a door, a wall, a console); the attacker is at half its hit points or fewer, below half, flanked.
   "sameArea", "autofireEased", "darkSidePower", "targetObject", "meHalfHp", "meBelowHalf", "meFlanked", "targetFlanksMe",
   // The target holds a weapon in more than one hand.
@@ -455,7 +482,7 @@ SAGA.modifierWhen = ["movedTwo", "awayTwo", "awayThree", "hitBefore", "hitBefore
   "melee", "ranged", "unarmed", "natural", "lightsaber", "exotic", "light", "oneHanded", "twoHanded", "doubleWeapon", "ion",
   "energy", "bludgeoning", "piercing", "slashing"];
 /** Those of them the player settles in the attack dialog, so they are not known when it opens. */
-SAGA.whenUndecided = ["intoMelee", "aim", "autofire", "stun", "area", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm", "flanking", "targetFlatFooted", "targetProne", "targetUnaware", "noAllyCloser", "targetConcealed", "targetTotalConcealment", "targetNotMoved"];
+SAGA.whenUndecided = ["intoMelee", "aim", "autofire", "stun", "area", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm", "aidAlly", "hinder", "flanking", "targetFlatFooted", "targetProne", "targetUnaware", "noAllyCloser", "targetConcealed", "targetTotalConcealment", "targetNotMoved"];
 /**
  * Circumstances that describe the attack itself. A defender's modifiers tied to these count against
  * such an attack ("+2 Reflex Defense against attacks of opportunity").
@@ -469,7 +496,7 @@ SAGA.attackKeys = ["melee", "ranged", "unarmed", "natural", "lightsaber", "exoti
  */
 SAGA.effectKinds = ["useTheForce", "forcePower", "darkUser", "darkSidePower", "lightSidePower", "deception", "persuasion", "mindAffecting", "fear",
   "poison", "disease", "radiation", "cold", "heat", "hazard", "stun", "reprogram",
-  "atmosphere", "inhaled", "contact", "ingested", "acid", "vacuum", "senseForce", "senseSurroundings", "telepathy", "pheromone"];
+  "atmosphere", "inhaled", "contact", "ingested", "acid", "vacuum", "drowning", "senseForce", "senseSurroundings", "telepathy", "pheromone"];
 /**
  * The immunities a creature can have, and the kinds of effect each turns away: all of "all", one of "any"
  * where that is given, none of "not". A check set against a defense is also of the kind "<defense>Defense".
@@ -481,6 +508,8 @@ SAGA.immunities = {
   prone: { all: ["prone"] },
   mindAffecting: { all: ["mindAffecting"] },
   mindAffectingPower: { all: ["forcePower", "mindAffecting"] },
+  // (What is left of a droid's immunity against one whose Force powers reach droids' minds: immunity.mjs immunitiesAgainst.)
+  mindAffectingOther: { all: ["mindAffecting"], not: ["forcePower"] },
   forceWill: { any: ["useTheForce", "forcePower"], all: ["willDefense"] },
   senseForce: { all: ["senseForce"] },
   senseSurroundings: { all: ["senseSurroundings"] },
@@ -494,6 +523,7 @@ SAGA.immunities = {
   atmosphereNoncorrosive: { all: ["atmosphere"], not: ["acid"] },
   inhaled: { all: ["inhaled"] },
   vacuum: { all: ["vacuum"] },
+  drowning: { all: ["drowning"] },
   cold: { all: ["cold"] },
   heat: { all: ["heat"] },
   stun: { all: ["stun"] },
@@ -583,11 +613,21 @@ SAGA.speedModes = ["fly", "swim", "climb", "burrow"];
 // Fitting or replacing a droid's system: the checks it takes, by the kind of system; and the uses that roll them.
 SAGA.droidFit = {
   locomotion: [{ skill: "mechanics", dc: 25 }], processor: [{ skill: "useComputer", dc: 20 }, { skill: "mechanics", dc: 20 }],
-  appendage: [{ skill: "mechanics", dc: 20 }], accessory: [{ skill: "mechanics", dc: 15 }]
+  appendage: [{ skill: "mechanics", dc: 20 }], accessory: [{ skill: "mechanics", dc: 15 }],
+  // (A quirk taken out by work: the faulty part's own DC for a hardware one, SAGA.droidWork.quirk for a software one. See repairQuirk in droid.mjs.)
+  quirk: [{ skill: "mechanics" }, { skill: "useComputer" }]
 };
+/**
+ * Work on a droid's programming. reprogram: what a package costs for a skill the programmer is not trained in, or a feat or talent they lack, and the
+ * penalty for a feat or talent. transfer: the DC by chassis, the droid's own Intelligence check and what failing it costs. quirk: by how much a repair
+ * must beat its DC for a hardware quirk to stay gone, when it comes back otherwise (days), and the DC to take a software quirk out without a wipe.
+ */
+SAGA.droidWork = { reprogram: { skillPackage: 100, package: 1000, featPenalty: -5 }, transfer: { same: 20, degree: 25, other: 35, intDc: 15, intLoss: "1d6" }, quirk: { forGood: 10, backIn: "1d12", softwareDc: 30 } };
 SAGA.droidUses = { mechanics: "mechanics-modify-droid", useComputer: "usecomputer-install-droid-processor", maintenance: "endurance-droid-maintenance" };
 /** The kinds of appendage, and the unarmed damage of each on a droid of each size ("-": it cannot strike). */
 SAGA.appendages = ["probe", "instrument", "tool", "claw", "hand"];
+/** A quick-release coupling: what swapping a part of its kind takes (no check). */
+SAGA.droidSwap = { tool: { action: "standard", times: 2 }, appendage: { action: "fullRound", times: 2 } };
 SAGA.appendageDamage = {
   fine: { probe: "-", instrument: "-", tool: "-", claw: "-", hand: "-" },
   diminutive: { probe: "-", instrument: "-", tool: "-", claw: "1", hand: "-" },
@@ -628,7 +668,7 @@ SAGA.maimPenalty = -5;
  * much it brightens what it falls on; the colours there are, and the one it has when neither it nor its crystal says; and what
  * attuning to one of one's own making takes, beside a Force Point.
  */
-SAGA.blade = { action: "swift", glow: 2, strength: 0.3, brightens: 0.1, usual: "blue", attune: "fullRound",
+SAGA.blade = { lightSkill: "useTheForce", repairUse: "mechanics-repair", action: "swift", glow: 2, strength: 0.3, brightens: 0.1, usual: "blue", attune: "fullRound",
   colors: { blue: "#2f7bff", green: "#35e04a", red: "#ff2a2a", purple: "#a04bff", yellow: "#ffe23d", orange: "#ff8c1a", cyan: "#3df0ff", silver: "#dfe8f5", white: "#ffffff", magenta: "#ff4bd0" } };
 
 /**
@@ -683,7 +723,9 @@ SAGA.coreRules = [
   { name: "SAGA.Core.intoMelee", modifiers: [{ target: "attack.ranged", value: -5, type: "into melee", when: ["intoMelee"] }] },
   { name: "SAGA.Core.disarmTwoHanded", modifiers: [{ target: "attack.all", value: -5, when: ["disarm", "targetTwoHanded"] }] },
   // A lightsaber its wielder built and is attuned to: +1 on its attacks, unless its crystal gives something of its own instead.
-  { name: "SAGA.Core.selfBuilt", modifiers: [{ target: "attack.all", value: 1, when: ["attuned", "lightsaber"] }] }
+  { name: "SAGA.Core.selfBuilt", modifiers: [{ target: "attack.all", value: 1, when: ["attuned", "lightsaber"] }] },
+  // A biotech device that takes training (a weapon carrying the tag "biotech training"): -5 on attacks with it. Who is at home with biotech has a +5 with the same weapons.
+  { name: "SAGA.Core.biotech", modifiers: [{ target: "attack.all", value: -5, weaponNames: ["biotech training"] }] }
 ];
 /** A charge: the bonus on the attack, and what it costs the charger's Reflex Defense until their next turn. */
 SAGA.charge = { attack: 2, reflex: -2 };
@@ -788,22 +830,26 @@ SAGA.usePeriods = ["", "item", "encounter", "day", "round", "turn"];
 SAGA.bonusTypes = ["competence", "insight", "morale", "force", "equipment", "deflection", "dodge", "circumstance", "rage",
   "species", "luck", "enhancement", "cover"];
 /** Targets whose words go by another key: Foundry reads a dotted key as a group, and a group cannot also be words. */
-SAGA.targetWords = { "speed.cap": "speedCap", grapple: "grappleAll", "dr.more": "drMore", "threshold.half": "thresholdHalf", "threshold.killTimes": "thresholdKillTimes" };
+SAGA.targetWords = { "speed.cap": "speedCap", grapple: "grappleAll", "dr.more": "drMore", "threshold.half": "thresholdHalf", "threshold.killTimes": "thresholdKillTimes",
+  // (A label key may not begin with another label's whole key and a dot: Foundry cannot load the language file then. Round 9, T, for U's four targets.)
+  "forcePowers.telekinetic": "forcePowersTelekinetic", "forcePowers.mindAffecting": "forcePowersMindAffecting", "forcePowers.darkSide": "forcePowersDarkSide", "forcePowers.lightSide": "forcePowersLightSide" };
 /** Numbers and rolls a modifier can apply to, besides one per skill, defense and ability. */
 SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.melee", "attack.ranged", "damage.all", "damage.melee",
   "damage.ranged", "skill.all", "skill.@chosen", "skill.@picked", "speed", "reach", "armor.maxDex", "run.times",
   // What a penalty for lacking proficiency is lessened by (weapons), and how many steps lighter armor's check penalty is taken as.
-  "nonProficient.less", "armorCheck.step",
+  "nonProficient.less", "armorCheck.step", "armorCheck.half",
   // How many more creatures may carry a mark of the item named in onlyFor; how many rounds an effect named in onlyFor goes on once ended by hand.
   "mark.more", "effect.lingers",
   // Damage: the target's threshold counts as half; this hit may be added to an ally's earlier one on the same creature.
   "threshold.half", "damage.joins",
   // In an area: a miss deals nothing (against the damage types in against).
   "area.missNone",
+  // In an area: one share less, as Evasion gives (half on a hit, nothing on a miss), under the circumstances in when.
+  "area.evasion",
   // A bonus of a type ("type": morale, insight) received is so much higher; one this creature gives (its effects) is so much higher.
   "bonus.more", "bonus.gives",
   // Only whether a hit kills: the threshold counts so many times over.
-  "threshold.killTimes", "threshold", "hp", "dr", "hands", "secondWind", "languages", "grapple", "forcePoints", "forcePointsDaily", "forcePowers", "suite.dark", "suite.notLight", "critRange", "critMargin", "damageTaken", "concealment", "speedStarship", "shieldRating", "vehicleReflex",
+  "threshold.killTimes", "threshold", "hp", "dr", "hands", "secondWind", "languages", "grapple", "forcePoints", "forcePointsDaily", "forcePowers", "forcePowers.telekinetic", "forcePowers.mindAffecting", "forcePowers.darkSide", "forcePowers.lightSide", "suite.dark", "suite.notLight", "critRange", "critMargin", "damageTaken", "concealment", "speedStarship", "shieldRating", "vehicleReflex", "fireControl",
   // On one attacked, for whoever attacks it: see fleet.mjs.
   "against.attack", "against.damage", "against.critRange",
   // The DC to haggle in a shop.
@@ -836,7 +882,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // One never sets them off by mistake; walls' and doors' damage threshold does not stop them; a mine is placed as a standard action.
   "charge.radius", "charge.dice", "charge.shape", "charge.ground", "charge.safe", "charge.breach", "charge.quickMine",
   // An effect that strikes: so much further, and half on a miss. A thrown weapon back in hand on a miss. Withdrawing at full speed; recovering for less.
-  "strike.further", "strike.half", "strike.dieStep", "throw.returns", "withdraw.full", "withdraw.more", "recover.less", "recover.swift",
+  "strike.further", "strike.half", "strike.dieStep", "throw.returns", "withdraw.full", "withdraw.more", "recover.less", "recover.swift", "worked.halfTime", "recover.most", "power.regain", "darkSide.counts",
   // A gun one sets up (module/turret.mjs): what it is, how far off it can be told to fire, and the ways it can.
   "placed.hp", "placed.reflex", "placed.threshold", "placed.initiative", "placed.perception", "placed.dr", "placed.reach", "placed.dieStep", "placed.twice", "placed.ion", "placed.stun", "placed.bursts",
   // Offered on an attack: the area it is made over (the modifier's own "shape").
@@ -884,11 +930,15 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // The whole of an attack's damage, so many times over (2, or 0.5).
   "damage.times",
   // Steps an unarmed strike's die is larger.
-  "unarmed.step", "power.regain",
+  "unarmed.step", "power.regainOn",
   // Added to damage reduction from anywhere, where the best alone would count.
   "dr.more",
   // One use of a skill: its DC; by how much more it may fail before something goes wrong; what it needs is not needed; repeating it.
   "use.dc", "use.failBy", "use.noNeeds", "use.repeat",
+  // A jump counts as made with a running start (the value: up to so many squares; 1: any distance); squares added to what a jump clears.
+  "use.runUp", "use.squares",
+  // A DC that something of a creature, a thing or a craft sets for a check made on it (onlyFor: the uses or the skill). What heals the living heals droids too (onlyFor: the powers).
+  "checkDc", "effect.alsoDroids",
   // ... the minutes it takes, or half its time; it cannot fail; its penalties left out; more tries on one creature; steps on the track it gives,
   // and those it takes when it ends; bonus hit points of its total; rounds since the creature died.
   // ... half its DC; no taking 20; its penalties halved for a swift action; results about cover, so much easier.
@@ -974,7 +1024,9 @@ SAGA.vehicleKinds = {
 /** Every kind a craft is: its main kind, and those it counts as besides (an airspeeder that is also a speeder). */
 SAGA.craftKinds = actor => [actor?.system?.kind, ...(actor?.system?.kinds ?? [])].filter(Boolean);
 /** Whether any kind the craft is has this quality (dogfight, flies, starship). */
-SAGA.craftIs = (actor, quality) => SAGA.craftKinds(actor).some(k => !!SAGA.vehicleKinds[k]?.[quality]);
+SAGA.craftIs = (actor, quality) => SAGA.craftKinds(actor).some(k => !!SAGA.vehicleKinds[k]?.[quality])
+  // (What is fitted may make it count as another kind: `countsAs` on a system that is not out of order.)
+  || (actor?.itemTypes?.vehicleSystem ?? []).some(i => i.system.countsAs && !i.flags?.["saga-edition"]?.out && !!SAGA.vehicleKinds[i.system.countsAs]?.[quality]);
 /** Ways a craft can move besides its main speed. */
 SAGA.vehicleSpeedModes = ["walk", "fly", "swim", "climb", "burrow"];
 /** Vehicle weapon ranges: the far end of point-blank, short, medium and long range, in squares at each scale. */
@@ -1038,6 +1090,8 @@ SAGA.refits = ["barrels", "link", "linkSwitch", "boost", "rapid", "pointDefense"
 SAGA.vehicleSystemCategories = ["weapon", "shield", "armor", "engine", "hyperdrive", "sensor", "other", "tactic"];
 /** What a system's base cost is multiplied by on a vehicle of each size. Sizes not listed: 1. */
 SAGA.vehicleCostModifier = { gargantuan: 2, colossal: 5, colossalFrigate: 50, colossalCruiser: 500, colossalStation: 5000 };
+/** Hangar space: the units a craft of each size takes (anything smaller: one), and a bay's room, the carrier's cost modifier over this. */
+SAGA.hangar = { units: { huge: 1, gargantuan: 5, colossal: 20 }, per: 50 };
 /** Fitting a system without the emplacement points for it: for each point short, more days, a harder Mechanics check, and a dearer system. */
 SAGA.emplacementShort = { days: 2, dc: 5, cost: 20 };
 /**
@@ -1072,12 +1126,14 @@ SAGA.upgrades = {
    */
   alter: {
     fields: {
-      weapon: ["damage", "damage2", "stunDamage", "ammoCapacity", "ranges", "range", "accuracy", "stun", "autofire", "single", "ion", "stock", "critRange", "rangeBandsLost", "shortNoPenalty", "reach", "areaRadius", "size", "weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak"],
-      armor: ["reflex", "fortitude", "maxDex", "armorType", "weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak"],
-      equipment: ["weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak"]
+      weapon: ["damage", "damage2", "damageType", "damageTypeAlt", "damageTypeMode", "stunDamage", "ammoCapacity", "ranges", "range", "accuracy", "stun", "autofire", "single", "ion", "stock", "critRange", "exotic", "rangeBandsLost", "shortNoPenalty", "reach", "areaRadius", "size", "weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak", "skillBonus"],
+      armor: ["reflex", "fortitude", "maxDex", "armorType", "weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak", "skillBonus"],
+      equipment: ["weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak", "skillBonus", "intelligence"]
     },
+    // The words on the bonus a "skillBonus" line gives an item that had none: when it counts.
+    withIt: "Checks made with this device",
     hows: ["add", "times", "percent", "set", "stepUp", "stepDown", "perDie", "diceTimes"],
-    dice: ["damage", "damage2", "stunDamage"], yesNo: ["autofire", "single", "ion", "shortNoPenalty"], whenEmpty: ["stun", "stock"],
+    dice: ["damage", "damage2", "stunDamage"], yesNo: ["autofire", "single", "ion", "shortNoPenalty", "exotic"], whenEmpty: ["stun", "stock"],
     ladders: { range: ["thrown", "pistol", "rifle", "heavy"], accuracy: ["inaccurate", "", "accurate"] },
     resets: { stock: { stock: "" }, autofire: { autofireOn: false }, stun: { stunOn: false } },
     // A line may belong to a form the upgrade gives the weapon ("Mounted"): the weapon can then be switched
@@ -1089,14 +1145,24 @@ SAGA.upgrades = {
  * Downtime: the working hours of a day, what aiding another's check takes and gives, and the days a hyperspace
  * jump lasts (times the ship's hyperdrive multiplier).
  */
-SAGA.downtime = { hours: 8, aid: { dc: 10, bonus: 2 }, jump: "1d6" };
+SAGA.downtime = { hours: 8, aid: { dc: 10, bonus: 2 }, jump: "1d6", regimenHours: { "1 hour": 1, "2 hours": 2, "3 hours": 3 } };
 /** The times the rules give for work, as working hours. */
+/** Bringing a character's copies up to date (module/copies.mjs): the fields that are a copy's own state and are never taken from its entry. */
+SAGA.copies = { keep: ["quantity", "carry", "container", "hands", "equipped", "active", "chargesLeft", "ammoLeft", "runLeft", "storesLeft", "shieldCurrent", "fittedTo", "off", "used", "usedCount", "lit", "form",
+  "broken", "stripped", "enlarged", "pendingStrip", "nickname", "description", "levels", "chosenSkill", "chosenDefense", "weaponGroup", "madeBy", "madeByName", "mountOn", "autofireOn", "stunOn", "stock", "credits", "history"] };
+/** What an upgrade may ask an item to have about it (its onlyHas; upgrades.mjs hostHas). */
+/** Doses and what holds them (doses.mjs): what putting one in takes in a fight. */
+SAGA.doses = { loadAction: "standard" };
+SAGA.upgrades.has = ["fortitude", "stun", "stunOrIon", "power", "oneHand", "intelligence", "strength", "earlierAge", "solidMeleeOrStun"];
 SAGA.upgrades.timeHours = { "1 minute": 1 / 60, "10 minutes": 0.25, "1 hour": 1, "1 day (8 hours)": 8, "1 week (5 days)": 40 };
 /**
  * What a thing is as an object, to be attacked or broken: damage reduction, hit points, damage threshold,
  * Strength and the DC to break it. Manufactured objects go by size; weapons have figures of their own.
  */
 SAGA.objects = {
+  // An item attacked (itemtargets.mjs): the Reflex Defense of one nobody has, and what one held, carried or worn has before its size and its
+  // holder's Reflex Defense; and its repair: the skill use, its DC where the use has none, and the hit points a success gives back.
+  reflex: { unattended: 5, held: 10 }, repair: { use: "mechanics-repair", dc: 20, heals: "1d8" },
   manufactured: {
     fine: { dr: 0, hp: 1, threshold: 5, strength: 1, breakDc: 10 }, diminutive: { dr: 0, hp: 1, threshold: 5, strength: 1, breakDc: 10 },
     tiny: { dr: 0, hp: 2, threshold: 5, strength: 1, breakDc: 10 }, small: { dr: 2, hp: 3, threshold: 6, strength: 4, breakDc: 12 },
@@ -1109,6 +1175,30 @@ SAGA.objects = {
     medium: { dr: 5, hp: 10, threshold: 15, strength: 20, breakDc: 20 }, large: { dr: 10, hp: 10, threshold: 17, strength: 25, breakDc: 25 },
     huge: { dr: 10, hp: 20, threshold: 30, strength: 30, breakDc: 30 }
   }
+};
+/**
+ * Free-standing objects on the map (module/freeobjects.mjs): a crate, a boulder, a machine, a statue, a barricade. Their figures are those of
+ * SAGA.objects.manufactured for their size, or the damage reduction and hit points of a substance (SAGA.wallSubstances) of so many centimetres.
+ *   kinds     what the GM starts from: the picture, and the size, substance, cover and so on a new one of that kind has (all of it can be changed)
+ *   cover     what one may be for cover: nothing, a low object, or a barrier
+ *   devices   a machine as a device to disable: the Mechanics DC by how hard it is (an object's `device`; empty: it is no machine)
+ *   uses      the skill uses that work on one: to disable it, to repair it (so many hit points back), to jury-rig it (steps and hit points for the fight)
+ *   small     how much of its square one smaller than Medium fills, for its picture
+ */
+SAGA.freeObjects = {
+  kinds: {
+    crate: { size: "medium", material: "", cm: 0, cover: "low", device: "" },
+    barricade: { size: "medium", material: "", cm: 0, cover: "low", device: "" },
+    machine: { size: "medium", material: "", cm: 0, cover: "low", device: "tricky" },
+    boulder: { size: "large", material: "stone", cm: 100, cover: "wall", device: "" },
+    statue: { size: "large", material: "stone", cm: 50, cover: "wall", device: "" }
+  },
+  cover: ["", "low", "wall"],
+  after: ["gone", "wreck"],
+  devices: { simple: 15, tricky: 20, complex: 25 },
+  uses: { disable: "mechanics-disable-device", repair: "mechanics-repair", juryRig: "mechanics-jury-rig", search: "perception-search" },
+  repair: { dc: 20, heals: "1d8" }, juryRig: { dc: 25, heals: "1d8", steps: 2 },
+  small: { fine: 0.25, diminutive: 0.35, tiny: 0.5, small: 0.7 }
 };
 /**
  * Building an object from scratch. An hour's work is a Mechanics check against the object's complexity, less or
@@ -1124,7 +1214,7 @@ SAGA.build = {
   die: "1d8", scavenge: 30
 };
 /** The shared workstation: the kinds of work that cannot be done there without a tool kit. */
-SAGA.station = { kit: ["build"], perDay: 8, buildAverage: 4.5 };
+SAGA.station = { kit: ["build"], perDay: 8, buildAverage: 4.5, take20Times: 20, salvageHours: 1 };
 /**
  * Droids and vehicles at the workstation.
  * install: a vehicle system is DC 20 and one more for each emplacement point; a miss by less than `total` is tried
@@ -1136,14 +1226,14 @@ SAGA.station = { kit: ["build"], perDay: 8, buildAverage: 4.5 };
  */
 SAGA.yard = {
   install: { dc: 20, retry: 0.5, total: 10, bonus: 5, remove: 0.5 },
-  nonstandard: { points: 2, cost: 5 },
+  nonstandard: { points: 2, cost: 5, kinds: ["weapon", "engine", "hyperdrive", "shield", "armor", "sensor"] },
   resale: 0.25,
   // Escape pods taken out of a Colossal or larger craft: a point for each such share of them, up to all of them.
   // A craft of these kinds comes with pods enough for its crew and passengers, so many to a pod.
   pods: { share: 10, max: 10, holds: 8, kinds: ["spaceTransport", "capitalShip", "spaceStation"] },
   // The emplacement points a stock starship leaves unused: one, or what its maker's ships are known for, unless the craft says its own number.
   // A Biotech Specialist's hand on a living craft: the use that says they are one, the rule that says the craft is, and the traits of theirs the yard gives.
-  biotech: { use: "mechanics-biotech-specialist", rule: "livingCraft", traits: ["dex", "speed"] },
+  biotech: { use: "mechanics-biotech-specialist", rule: "livingCraft", traits: ["dex", "speed", "dovinSpeed", "dovinShields", "dovinDamage"], dovin: { speed: 1, shields: 2, dice: 1 } },
   spare: 1, makerSpare: { "Corellian Engineering Corporation": 5 }, spareKinds: ["starfighter", "spaceTransport", "capitalShip", "spaceStation"],
   // A stock frame made worse in one way by so much gives so much of its emplacement points again.
   worsen: { 25: 0.1, 50: 0.2 },
@@ -1151,6 +1241,11 @@ SAGA.yard = {
   droid: { locomotion: { dc: 25, hours: 8 }, processor: { dc: 20, hours: 8, skills: ["useComputer", "mechanics"] }, appendage: { dc: 20, hours: 1 }, accessory: { dc: 15, hours: 1 },
     tool: { dc: 15, hours: 0.25 }, weapon: 5, weaponDegrees: [1, 2, 3, 5], self: 5 },
   trait: { dc: 20, min: 1000, share: 10, per: 1000, ability: 2, shields: 5, speed: 0.25 },
+  // The advanced traits of Superior Tech taken for droids or for vehicles: a fifth of the cost and no less than 2,000, DC 30; only those
+  // with `helperRule` may assist. What each gives: an ability 4 more (a vehicle's Strength 2), shields 10, a third of the speed, Perception 2,
+  // damage reduction 5 against ion damage.
+  superior: { rule: "superiorTech", helperRule: "techSpecialist", dc: 30, min: 2000, share: 5, per: 1000, ability: 4, vehicleStr: 2, shields: 10, speed: 1 / 3, perception: 2, ionDr: 5,
+    droid: ["strS", "dexS", "intS", "ionCoat"], vehicle: ["dexS", "strS", "sensorsS", "shieldsS", "speedS"] },
   custom: { cost: 5000, costEach: 10000, dc: 25, dcEach: 5, per: 5000, max: 3, retry: 0.5, bonus: 2, shields: 5, attack: 1 },
   design: { days: 30, dc: 25, first: 100000, each: 100000 },
   hyperdrives: [15, 10, 8, 6, 5, 4, 3, 2, 1.5, 1, 0.75],
@@ -1176,13 +1271,33 @@ SAGA.darkSidePowerCost = 1;
 /** Numbers of the vehicle rules that are not tied to a size. */
 /** A jump into or out of hyperspace, read by sensors in the same system: the DC, what each hour since adds to reading where it went, and the uses these are. */
 SAGA.jumpTrace = { dc: 25, perHour: 5, detect: "use-computer-detecting-hyperspace-travel", track: "use-computer-detecting-hyperspace-travel-track-destination" };
+/**
+ * An unreliable craft: each step down its condition track a d% on this table (1d20+80 from the third step down), until someone repairs it
+ * (a glitch: a full-round action; a failure: a minute; disabled: an hour). does: "system" one the ship can do without, "weapon" one weapon
+ * system at random, "weapons" all of them. flags: what the effect carries beside its modifiers.
+ */
+SAGA.unreliable = {
+  severe: "1d20 + 80", severeFrom: 3, grades: { glitch: { dc: 15 }, failure: { dc: 20 }, disabled: { dc: 25 } },
+  table: [[5, "stabilizer", "glitch", -1], [15, "sensor", "glitch", -2], [25, "computer", "glitch", -1], [30, "engine", "glitch", -1], [40, "hyperdrive", "glitch", 2], [50, "shield", "glitch", 0],
+    [53, "stabilizer", "failure", -2], [57, "sensor", "failure", -5], [61, "computer", "failure", -2], [64, "engine", "failure", -2], [68, "system", "failure", 0], [72, "weapon", "failure", 0], [76, "hyperdrive", "failure", 3], [80, "shield", "failure", 0],
+    [83, "stabilizer", "disabled", -5], [86, "sensor", "disabled", -10], [89, "computer", "disabled", -5], [91, "engine", "disabled", -2], [94, "system", "disabled", 0], [96, "weapons", "disabled", 0], [98, "hyperdrive", "disabled", 0], [100, "shield", "disabled", 0]]
+    .map(([to, kind, grade, value]) => ({ to, kind, grade, value, text: kind, ...({
+      stabilizer: { modifiers: [{ target: "skill.pilot", value }, { target: "attack.all", value }] },
+      sensor: { modifiers: [{ target: "skill.useComputer", value, skillUse: "use-computer-use-sensors" }] },
+      computer: { modifiers: [{ target: "skill.useComputer", value }, { target: "attack.all", value }] },
+      engine: { modifiers: [{ target: "speedStarship", value }], ...(grade === "disabled" ? { flags: { noSprint: true }, text: "engineOff" } : {}) },
+      hyperdrive: (grade === "disabled") ? { flags: { disables: { kind: "hyperdrive", item: "" } }, text: "hyperdriveOff" } : { flags: { hyperTimes: value } },
+      shield: (grade === "disabled") ? { flags: { disables: { kind: "shields", item: "" } }, text: "shieldOff" } : { flags: { noRestore: true, ...(grade === "failure" ? { halfShieldMax: true } : {}) }, ...(grade === "failure" ? { text: "shieldHalf" } : {}) },
+      system: { does: "system" }, weapon: { does: "weapon" }, weapons: { does: "weapons" } })[kind] }))
+};
+
 SAGA.vehicleRules = {
   pilotWeaponBonus: 2, attackRun: { attack: 2, reflex: -2 }, capitalPenalty: -20, autofire: -5, battery: { perGun: 2, hitEvery: 3 },
   defensive: { attacks: { reflex: 2, trained: 5, gunners: -5 }, noAttacks: { reflex: 5, trained: 10, gunners: -10 } },
   gunnersHindered: -5, dogfight: -5, ram: -10, allOutSpeed: 4, stoppedDex: -5, lockedAgain: -5, temptDc: 10,
   increaseSpeed: { dc: 20, every: 5 }, avoidCollision: 15, recharge: { dc: 20, amount: 5 }, regulate: { dc: 20 }, aid: { dc: 10, bonus: 2 },
-  feintUntrained: -5, sensors: { perSquares: 10, penalty: -5 },
-  notProficient: -5, strafe: { min: 5, max: 10 }, tractor: { pull: 10, pullStarship: 1 }, group: { bonus: 2, max: 6 },
+  feintUntrained: -5, sensors: { perSquares: 10, penalty: -5 }, comms: { dc: 5, jammedDc: 30, use: "use-computer-use-communications" },
+  notProficient: -5, strafe: { min: 5, max: 10 }, tractor: { pull: 10, pullStarship: 1 }, snare: { collision: 2 }, group: { bonus: 2, max: 6 },
 
   // Aboard: what talents change of the numbers above.
   masterDefensive: { attacks: { reflex: 5, gunners: -2 }, noAttacks: { reflex: 10, gunners: -5 } }, aidAdept: 5, fullThrottle: 5, punchThrough: -10, elusive: -10, evades: 1, escort: 10,
@@ -1202,11 +1317,11 @@ SAGA.crewActions = {
     { id: "fullStop", kind: "swift", icon: "fa-hand" }, { id: "increaseSpeed", kind: "swift", icon: "fa-gauge-high" },
     { id: "attackRun", kind: "standard", icon: "fa-plane-up" }, { id: "flyDefensively", kind: "standard", icon: "fa-shield-halved" },
     { id: "dogfight", kind: "standard", icon: "fa-jet-fighter", only: "dogfight" }, { id: "disengage", kind: "move", icon: "fa-right-from-bracket", only: "dogfight" },
-    { id: "feint", kind: "standard", icon: "fa-masks-theater" }, { id: "ram", kind: "fullRound", icon: "fa-car-burst" },
-    { id: "avoidCollision", kind: "reaction", icon: "fa-triangle-exclamation" }, { id: "evade", kind: "reaction", icon: "fa-person-running", needs: "vehicularCombat" }, { id: "closeScrape", kind: "reaction", icon: "fa-wind", needs: "closeScrape" }, { id: "surge", kind: "swift", icon: "fa-heart-pulse", needs: "vehicularSurge" }, { id: "power", kind: "move", icon: "fa-power-off" }
+    { id: "feint", kind: "standard", icon: "fa-masks-theater" }, { id: "ram", kind: "fullRound", icon: "fa-car-burst" }, { id: "bay", kind: "move", icon: "fa-warehouse", when: "bay" },
+    { id: "avoidCollision", kind: "reaction", icon: "fa-triangle-exclamation" }, { id: "evade", kind: "reaction", icon: "fa-person-running", needs: "vehicularCombat" }, { id: "closeScrape", kind: "reaction", icon: "fa-wind", needs: "closeScrape" }, { id: "surge", kind: "swift", icon: "fa-heart-pulse", needs: "vehicularSurge" }, { id: "power", kind: "move", icon: "fa-power-off" }, { id: "firingMode", kind: "free", icon: "fa-anchor", has: "firingMode" }, { id: "boost", kind: "swift", icon: "fa-atom", has: "boosts" }
   ],
   copilot: [{ id: "aidPilot", kind: "standard", icon: "fa-handshake-angle" }],
-  gunner: [{ id: "aidGunner", kind: "standard", icon: "fa-handshake-angle" }],
+  gunner: [{ id: "aidGunner", kind: "standard", icon: "fa-handshake-angle" }, { id: "firingMode", kind: "free", icon: "fa-anchor", has: "firingMode" }],
   commander: [{ id: "aidAttack", kind: "standard", icon: "fa-chess-knight" }, { id: "aidComputer", kind: "standard", icon: "fa-handshake-angle" }],
   systemOperator: [
     { id: "shields", kind: "swift", icon: "fa-shield" }, { id: "rechargeShields", kind: "swift", times: 3, icon: "fa-battery-half" },

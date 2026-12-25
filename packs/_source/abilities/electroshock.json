@@ -4,7 +4,7 @@
   "type": "hazard",
   "img": "icons/svg/hazard.svg",
   "system": {
-    "description": "<p>In or under water, as a standard action, it makes an area attack at +10 against the Fortitude Defense of every creature in the squares next to it: 4d6 energy damage, half on a miss. For Aquatic creatures.</p>",
+    "description": "<p>In or under water, as a standard action, it makes an area attack at +10 against the Fortitude Defense of every creature in the squares next to it: 4d6 energy damage, half on a miss. For Aquatic creatures.</p><p>Only in or under water.</p>",
     "action": "standard",
     "attack": 10,
     "defense": "fortitude",
@@ -15,7 +15,7 @@
       "Area",
       "Energy"
     ],
-    "special": "Only in or under water.",
+    "special": "",
     "damageType": "energy"
   },
   "flags": {

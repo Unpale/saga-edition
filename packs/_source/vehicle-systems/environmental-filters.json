@@ -51,19 +51,14 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Environmental filters: full-round action and DC 25 with administrator access, from the command or engineering centre, to flood a section with toxic atmosphere, extreme temperature, mild radiation, smoke or a gravity change",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Lets rooms or whole sections keep their own gravity, atmosphere and lighting. As a full-round action, a character with administrator access to the ship's computer, in the command or engineering centre, can make a DC 25 Use Computer check to flood any section with toxic atmosphere, extreme temperature, mild radiation, smoke, or low, high or zero gravity.</p>"
+    "description": "<p>Lets rooms or whole sections keep their own gravity, atmosphere and lighting. As a full-round action, a character with administrator access to the ship's computer, in the command or engineering centre, can make a DC 25 Use Computer check to flood any section with toxic atmosphere, extreme temperature, mild radiation, smoke, or low, high or zero gravity.</p>",
+    "grantsUses": [
+      "use-computer-flood-a-section"
+    ]
   },
   "effects": [],
   "folder": null,

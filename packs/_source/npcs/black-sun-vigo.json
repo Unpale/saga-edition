@@ -56,7 +56,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": -1
       },
       "fortitude": {
         "misc": 0
@@ -97,7 +97,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Noble 7/Crime Lord 7</p><p>Dark Side Score 8</p><ul><li>Carries: Multiple Credit Chips</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 29 here, 28 printed</li></ul>"
+    "notes": "<p>Medium Human Noble 7/Crime Lord 7</p><p>Dark Side Score 8</p>"
   },
   "prototypeToken": {
     "name": "Black Sun Vigo",
@@ -1768,7 +1768,8 @@
         "quantity": 1,
         "tags": [
           "blaster"
-        ]
+        ],
+        "damageMisc": 2
       },
       "effects": [],
       "folder": null,
@@ -1975,6 +1976,63 @@
       "effects": [],
       "folder": null,
       "sort": 30000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2ea491d350cee818",
+      "name": "Credit Chip",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Computers and Storage",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 2,
+        "weight": 0.1,
+        "cost": 100,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Holds credits or draws on a linked account. Storage device with Intelligence 10, Will Defense 15, starting attitude hostile; once friendly you can draw on its account, and failing to improve access by 5 or more destroys it. Altering its account or value means beating a bank computer (Will Defense 30, hostile): failure destroys the chip, and failure by 5 or more also gets you traced.</p>",
+        "stackable": false,
+        "size": "fine",
+        "plural": "Credit Chips",
+        "holdsCredits": true,
+        "credits": 0,
+        "creditsMost": null,
+        "creditsLocked": false,
+        "creditsFor": "",
+        "creditsForName": "",
+        "creditsWill": 15
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 31000,
       "ownership": {
         "default": 0
       },

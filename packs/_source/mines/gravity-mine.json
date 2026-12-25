@@ -1,0 +1,53 @@
+{
+  "_id": "sagaHz5c0a11e004",
+  "name": "Gravity Mine",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Area",
+      "Artificial"
+    ],
+    "environment": "Space",
+    "attack": null,
+    "defense": "",
+    "damage": "",
+    "damageType": "",
+    "halfOnMiss": false,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "A mass shadow fills its square and every square beside it: ships there are pulled out of hyperspace and cannot enter it.",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Goes off once.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [],
+    "special": "",
+    "description": "<p>A mine that raises a mass shadow and holds ships out of hyperspace.</p>",
+    "kinds": [],
+    "grade": null,
+    "area": "square",
+    "areaRadius": 3,
+    "explosive": "mine",
+    "senses": 1,
+    "trigger": "A starship enters its square or one beside it, in realspace or hyperspace.",
+    "reactsTo": [
+      "vehicle"
+    ],
+    "object": {
+      "reflex": 12,
+      "fortitude": null,
+      "hp": 20,
+      "dr": null,
+      "threshold": 10,
+      "breakDc": null
+    }
+  }
+}

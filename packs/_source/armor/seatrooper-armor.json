@@ -60,30 +60,14 @@
         "used": 0,
         "when": [],
         "action": ""
-      },
-      {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Pressure-sealed to 10 atmospheres; rebreather for breathing underwater",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Pressure-sealed to ten atmospheres with a built-in rebreather. Propulsion pack and flippers give a +2 equipment bonus on Swim checks.</p>"
+    "description": "<p>Pressure-sealed to ten atmospheres with a built-in rebreather. Propulsion pack and flippers give a +2 equipment bonus on Swim checks.</p>",
+    "immune": [
+      "drowning"
+    ]
   },
   "effects": [],
   "folder": null,

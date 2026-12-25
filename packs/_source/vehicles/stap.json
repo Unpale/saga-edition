@@ -55,10 +55,11 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>",
+    "notes": "<p>Also counts as a speeder.</p>",
     "kinds": [
       "speeder"
-    ]
+    ],
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "STAP",

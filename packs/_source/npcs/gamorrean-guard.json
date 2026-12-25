@@ -48,7 +48,7 @@
       "value": 0
     },
     "threshold": {
-      "misc": 0
+      "misc": -5
     },
     "defenses": {
       "reflex": {

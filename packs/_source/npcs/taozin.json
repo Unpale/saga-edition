@@ -64,10 +64,10 @@
         "naturalArmor": 15
       },
       "fortitude": {
-        "misc": 0
+        "misc": 13
       },
       "will": {
-        "misc": 0
+        "misc": 13
       }
     },
     "skills": {
@@ -81,7 +81,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Gargantuan Beast 13</p><ul><li>Attack: Web +7 (See Below, 4-Square Area Attack)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 19 here, 32 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 9 here, 22 printed — the block adds the beast's level, which beasts do not add to their defenses</li></ul>"
+    "notes": "<p>Gargantuan Beast 13</p><ul><li>Attack: Web +7 (See Below, 4-Square Area Attack)</li></ul>"
   },
   "prototypeToken": {
     "name": "Taozin",
@@ -494,7 +494,8 @@
         "answersOnly": [
           "Lightsabers"
         ],
-        "damageType": "energy"
+        "damageType": "energy",
+        "special": ""
       },
       "folder": null,
       "sort": 10000
@@ -568,7 +569,8 @@
             "ends": true
           }
         ],
-        "burnsAway": "1d6"
+        "burnsAway": "1d6",
+        "special": ""
       },
       "folder": null,
       "sort": 12000

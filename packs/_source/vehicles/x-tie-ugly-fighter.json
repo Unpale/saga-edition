@@ -76,7 +76,7 @@
         "cover": "cover"
       }
     ],
-    "notes": "<p>Built to the Unreliable vehicle template.</p><p>With its droid aboard: Mechanics +13, Use Computer +13.</p>",
+    "notes": "<p>With its droid aboard: Mechanics +13, Use Computer +13.</p>",
     "maker": "Ugly"
   },
   "prototypeToken": {
@@ -186,6 +186,46 @@
         "default": 0
       },
       "flags": {}
+    },
+    {
+      "_id": "9e737eb1a6b3e37e",
+      "name": "Unreliable Vehicle",
+      "type": "trait",
+      "img": "icons/svg/target.svg",
+      "system": {
+        "description": "<p>A craft that needs constant care. Each time it moves a step down its condition track, roll d% for what goes wrong (1d20+80 once it is three or more steps down): a glitch, a failure or a disabled system among stabilizers, sensors, computer, engines, hyperdrive, shields, weapons and other systems. A Force Point buys one reroll, which stands.</p><p>Repair is a Mechanics check: a glitch DC 15 and a full-round action, a failure DC 20 and a minute, a disabled system DC 25 and an hour.</p>",
+        "template": {
+          "abilities": {},
+          "bySize": [],
+          "brings": [],
+          "fits": [
+            "vehicle"
+          ],
+          "kind": "vehicle",
+          "summary": "Something goes wrong each step down the condition track",
+          "clPercent": 0,
+          "clRoundUp": false
+        },
+        "modifiers": [],
+        "rules": [
+          "unreliable"
+        ],
+        "immune": [],
+        "effects": []
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 3000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {
+        "saga-edition": {
+          "templateUndo": {
+            "changes": []
+          }
+        }
+      }
     }
   ],
   "effects": [],

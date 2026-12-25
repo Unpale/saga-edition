@@ -1543,7 +1543,7 @@
         "thrown": false,
         "reach": 0,
         "carry": "carried",
-        "hands": 1,
+        "hands": 2,
         "container": "",
         "availability": [
           "licensed"

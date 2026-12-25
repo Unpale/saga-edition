@@ -48,6 +48,10 @@ export function prestigeUnmet(need, who) {
   if ( need.needDarkSideWis && ((who.darkSide ?? 0) < (who.wis ?? 10)) ) miss("darkSide", { need: who.wis ?? 10, have: who.darkSide ?? 0 });
   if ( need.needDroid && !who.droid ) miss("droid");
   if ( lower(need.needSpecies) && (lower(need.needSpecies) !== lower(who.species)) ) miss("species", { species: need.needSpecies });
+  // Membership of an organization of one of the kinds named, and a lightsaber of its own making.
+  const kinds = [...(need.needOrgTypes ?? [])].map(lower).filter(Boolean);
+  if ( kinds.length && !kinds.some(k => [...(who.orgTypes ?? [])].map(lower).includes(k)) ) miss("organization", { kinds: kinds.join(", ") });
+  if ( need.needBuiltLightsaber && !who.builtLightsaber ) miss("builtLightsaber");
   return out;
 }
 
@@ -77,6 +81,11 @@ export function parseFeatures(text) {
     .map(m => ({ level: Number(m[1]), name: m[2].trim(), text: m[3].trim() })).sort((a, b) => a.level - b.level);
 }
 
+/** The kinds of the organizations a character is a member of (the world's organizations, kept in a setting). */
+export function orgTypesOf(actor) {
+  try { return (game.settings.get("saga-edition", "organizations")?.list ?? []).filter(o => (o.members ?? []).some(m => m.uuid === actor.uuid)).map(o => o.type); } catch { return []; }
+}
+
 /** What the sheet knows of a character, for prestigeUnmet. */
 export function prestigeWho(actor) {
   const s = actor.system, types = actor.itemTypes;
@@ -87,6 +96,7 @@ export function prestigeWho(actor) {
     talents: (types.talent ?? []).map(t => ({ tree: t.system.tree, force: !!t.system.forceTalent || (t.system.openTo === "forceSensitive") })),
     talentNames: (types.talent ?? []).map(t => t.name), systems: (types.droidSystem ?? []).map(i => i.name), traditions: [...(types.forceTradition ?? []).map(i => i.name), ...(types.equipment ?? []).map(i => SAGA.holocron.kinds[i.system.holocron?.kind]?.tradition).filter(Boolean)],
     techniques: (types.forceTechnique ?? []).length, powers: (types.forcePower ?? []).map(p => p.name),
-    darkSide: s.darkSide ?? 0, wis: s.abilities.wis.value, droid: !!s.hasDroidSystems, species: s.speciesName ?? ""
+    darkSide: s.darkSide ?? 0, wis: s.abilities.wis.value, droid: !!s.hasDroidSystems, species: s.speciesName ?? "",
+    orgTypes: orgTypesOf(actor), builtLightsaber: (types.weapon ?? []).some(w => w.system.lightsaber && (w.system.selfBuilt || (w.system.madeBy === actor.uuid)))
   };
 }

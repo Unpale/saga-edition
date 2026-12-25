@@ -67,12 +67,20 @@
         "ends": false
       }
     ],
-    "special": "A conduit can be set off by damaging it: Reflex Defense 15, 10 hit points, DR 10. Overloaded conduits can set each other off in a chain.",
-    "description": "<p>Overloaded power lines that burst in a spray of plasma when disturbed.</p>",
+    "special": "",
+    "description": "<p>Overloaded power lines that burst in a spray of plasma when disturbed.</p><p>Overloaded conduits can set each other off in a chain.</p>",
     "kinds": [
       "contact"
     ],
     "grade": null,
-    "damageType": "fire"
+    "damageType": "fire",
+    "object": {
+      "reflex": 15,
+      "fortitude": null,
+      "hp": 10,
+      "dr": 10,
+      "threshold": null,
+      "breakDc": null
+    }
   }
 }

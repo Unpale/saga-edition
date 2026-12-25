@@ -32,15 +32,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.treatInjury",
-        "value": 0,
-        "condition": "A Medical Kit is required to revive a dying character or to treat disease, poison or radiation",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Required to revive a dying character or to treat disease, poison or radiation with Treat Injury. Includes a hovering stretcher that carries up to 160 kg and six outer pouches for expendable supplies such as medpacs.</p>",

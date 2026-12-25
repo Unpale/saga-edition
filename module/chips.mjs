@@ -438,7 +438,7 @@ function onItemSheet(app, element) {
 export function registerChips() {
   game.settings.register(ID, "chipMost", { name: "SAGA.Chip.setting.name", hint: "SAGA.Chip.setting.hint", scope: "world", config: true, default: null,
     type: new foundry.data.fields.NumberField({ required: false, nullable: true, integer: true, min: 1, initial: null }) });
-  addTool("sagaChips", { title: "SAGA.Chip.titles.make", icon: "fa-solid fa-credit-card", gm: true, open: () => openChips({ mode: "make" }) });
+  addTool("sagaChips", { group: "downtime", title: "SAGA.Chip.titles.make", icon: "fa-solid fa-credit-card", gm: true, open: () => openChips({ mode: "make" }) });
   onRelay("chipNote", chipNote);
   onRelay("chipHand", hand);
   // Dropped on somebody's sheet out of another's, a chip is handed over.

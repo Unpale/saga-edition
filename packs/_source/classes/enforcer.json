@@ -153,6 +153,9 @@
         "adds": true,
         "craft": true
       }
+    ],
+    "needOrgTypes": [
+      "enforcement"
     ]
   }
 }

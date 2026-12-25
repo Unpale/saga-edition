@@ -101,7 +101,17 @@
         "action": ""
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Fire the tether",
+        "applies": "self",
+        "duration": "manual",
+        "text": "Ascension mode. The dart holds at a point up to 30 squares away; the line pulls its user up, or lets them slide down, 12 squares a round.",
+        "tether": 30,
+        "tetherSpeed": 12,
+        "tetherRopes": 2
+      }
+    ],
     "rules": [],
     "description": "<p>Works as a heavy blaster pistol. A swift action switches it to Ascension mode, firing a tethered grappling dart (range 30 squares) that can lift you 12 squares per round (up to about 720 kg) or form a zipline you slide down at 12 squares per round. Bulky: -5 on Stealth checks to conceal it. Power pack lasts 50 shots; only 2 uses of syntherope.</p>",
     "arc": false,

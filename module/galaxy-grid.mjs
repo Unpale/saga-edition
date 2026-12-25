@@ -56,20 +56,23 @@ export const LANES = [
 
 /** Where on the grid a world lies, more exactly than its square, where that was read off a map of the galaxy (kept inside its own square). */
 export const SPOTS = {
-  "Coruscant": [11.01, 8.99], "Cathar": [13.83, 5.26], "Tirahnn": [13.64, 7.79], "Corellia": [12.58, 10.85], "Alderaan": [12.29, 9.05], "Kuat": [12.8, 9.58], "Devaron": [12.24, 12.53],
-  "Thyferra": [11.66, 13.41], "Tatooine": [16.96, 15.61], "Rodia": [16.91, 15.87], "Geonosis": [17.44, 15.72], "Christophsis": [16.77, 15.75],
-  "Ryloth": [17.71, 16.61], "Naboo": [14.34, 16.06], "Bothawui": [17.22, 13.33], "Kamino": [18.09, 14.3], "Socorro": [16.15, 16.67],
-  "Nelvaan": [16.83, 15.98], "Gamorr": [19.44, 13.31], "Eriadu": [12.56, 17.28], "Sullust": [12.56, 16.8], "Malastare": [13.12, 15.66],
-  "Bespin": [10.05, 17.47], "Mustafar": [11.18, 18.83], "Dagobah": [12.64, 18.49], "Utapau": [13.06, 18.83], "Polis Massa": [10.69, 19.72],
-  "Kerkoidia": [13.84, 14.93], "Kashyyyk": [15.73, 8.88], "Onderon": [14.71, 8.82], "Yavin 4": [15.58, 5.02], "Korriban": [17.16, 4.35],
-  "Felucia": [17.79, 5.2], "Dac": [20.06, 5.7], "Kessel": [19.36, 9.1], "Nar Shaddaa": [18.03, 11.06], "Toydaria": [17.71, 10.69],
-  "Manaan": [14.18, 10.44], "Telos IV": [16.06, 3.3], "Peragus II": [16.8, 3.07], "Taris": [13.71, 6.1], "Ossus": [18.02, 5.81],
-  "Iego": [19.26, 6.5], "Klatooine": [18.74, 8.02], "Sriluur": [18.74, 7.86], "Teth": [20.11, 11.09], "Trandosha": [15.68, 8.89],
-  "Cato Neimoidia": [13.18, 10.37], "Zeltros": [14.53, 9.69], "Cona": [14.27, 10.19], "Ruusan": [15.9, 10], "Cadomai Prime": [17.82, 2.72],
-  "Malachor V": [18.19, 3.77], "Raxus Prime": [18.69, 4.89], "Sembla": [18.16, 4.64], "Munto Codru": [19.95, 5.35], "Dantooine": [11.3, 3.5],
-  "Bastion": [10.08, 2.43], "Csilla": [5.09, 7.74], "Bakura": [6.96, 15.58], "The Forest Moon of Endor": [7.17, 15.73], "Muunilinst": [10.93, 3.41],
-  "Ithor": [12.1, 5.78], "Lehon": [6.4, 10.82], "Zonama Sekot": [5.9, 12.48], "Kalee": [9.09, 3.25], "Dorin": [9.22, 7.22],
-  "Glee Anselm": [9.9, 6.5], "Iridonia": [9.73, 6.05], "Prakith": [10.56, 9.89]
+  "Coruscant": [11.02, 8.98], "Cathar": [13.83, 5.26], "Tirahnn": [13.64, 7.79], "Corellia": [12.57, 10.86], "Alderaan": [12.29, 9.06],
+  "Kuat": [12.8, 9.58], "Devaron": [12.2, 12.73], "Thyferra": [11.66, 13.42], "Tatooine": [16.96, 15.61], "Rodia": [17.02, 15.88],
+  "Geonosis": [17.44, 15.72], "Christophsis": [16.76, 15.76], "Ryloth": [17.71, 16.62], "Naboo": [14.34, 16.07], "Bothawui": [17.22, 13.34],
+  "Kamino": [18.1, 14.31], "Socorro": [16.15, 16.67], "Nelvaan": [16.85, 15.98], "Gamorr": [19.44, 13.31], "Eriadu": [12.55, 17.29],
+  "Sullust": [12.56, 16.81], "Malastare": [13.12, 15.66], "Bespin": [10.05, 17.47], "Mustafar": [11.18, 18.85], "Dagobah": [12.64, 18.51],
+  "Utapau": [13.05, 18.84], "Polis Massa": [10.69, 19.73], "Kerkoidia": [13.84, 14.94], "Kashyyyk": [15.72, 8.89], "Onderon": [14.71, 8.82],
+  "Yavin 4": [15.58, 5.02], "Korriban": [17.16, 4.35], "Felucia": [17.8, 5.2], "Dac": [20.07, 5.7], "Kessel": [19.36, 9.1],
+  "Nar Shaddaa": [18.03, 11.06], "Toydaria": [17.71, 10.71], "Manaan": [14.18, 10.44], "Telos IV": [16.06, 3.3], "Peragus II": [16.8, 3.07],
+  "Taris": [13.72, 6.1], "Ossus": [17.98, 5.81], "Iego": [19.26, 6.5], "Klatooine": [18.74, 8.04], "Sriluur": [18.73, 7.86],
+  "Teth": [20.11, 11.09], "Trandosha": [15.68, 8.89], "Cato Neimoidia": [13.18, 10.37], "Zeltros": [14.53, 9.7], "Cona": [14.27, 10.2],
+  "Ruusan": [15.91, 10.02], "Cadomai Prime": [17.82, 2.72], "Malachor V": [18.2, 3.76], "Raxus Prime": [18.69, 4.89], "Sembla": [18.16, 4.64],
+  "Munto Codru": [19.95, 5.35], "Dantooine": [11.02, 3.42], "Bastion": [10.08, 2.43], "Csilla": [5.07, 7.78], "Bakura": [6.62, 15.71],
+  "The Forest Moon of Endor": [7.17, 15.73], "Muunilinst": [10.19, 3.5], "Ithor": [12.1, 5.79], "Lehon": [6.4, 10.86], "Zonama Sekot": [5.9, 12.51],
+  "Kalee": [9.36, 3.34], "Dorin": [9.58, 7.07], "Glee Anselm": [9.9, 6.5], "Iridonia": [9.84, 6.07], "Prakith": [10.55, 9.89],
+  "Champala": [11.71, 7.71], "Cerea": [8.57, 15.64], "Alpheridies": [14.61, 7.17], "Arkania": [12.09, 7.98], "Caamas": [12.13, 8.93],
+  "Mechis III": [11.93, 13.66], "Telti": [13.87, 9.07], "Daluuj": [20.32, 12.15], "Phindar": [15.22, 5.98], "Iktotch": [14.19, 13.1],
+  "Skako": [11.76, 8.9]
 };
 
 /**

@@ -9,6 +9,9 @@ const H = await load(src("hazards.mjs"), SAGA);
 const poison = { attack: 12, defense: "fortitude", damage: "4d6", steps: -1, againDefense: "will", againAttack: null, againHarmless: true };
 t(H.whenBack(poison).attack === 12 && H.whenBack(poison).defense === "will" && H.whenBack(poison).damage === "" && H.whenBack(poison).steps === 0, "back against Will, with no damage");
 t(H.whenBack({ attack: 6, defense: "reflex", damage: "2d4", againSure: true }).attack === null && H.whenBack({ damage: "2d4", againSure: true }).damage === "2d4", "back with no attack roll");
+// A seed that only works once it is inside: nothing on the hit, then 1d12 and a step each time it is back, with no roll.
+const seed = H.whenBack({ attack: 6, defense: "fortitude", damage: "", steps: 0, againSure: true, againDamage: "1d12", againSteps: -1 });
+t(seed.attack === null && seed.damage === "1d12" && seed.steps === -1 && H.whenBack({ steps: -2 }).steps === -2, "back with steps of its own");
 t(H.afterMiss({ endsOnMissBy: 5 }, { by: 5 }) === "ends" && H.afterMiss({ endsOnMissBy: 5 }, { by: 4 }) === "stay", "a miss by 5 ends it");
 t(H.afterMiss({ endsAfterMisses: 5 }, { row: 4 }) === "" && H.afterMiss({ endsAfterMisses: 5 }, { row: 5 }) === "ends", "five misses in a row");
 t(H.afterMiss({ endsOnMiss: true }) === "ends" && H.afterMiss({}) === "", "one miss");

@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK585b84dc31e",
+  "name": "Conceal Force Use",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "deception"
+    ],
+    "key": "deception-conceal-force-use",
+    "granted": true,
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "result",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The result is what others must beat to sense this use of the Force.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Right after a Use the Force check.</p>",
+    "common": false,
+    "effects": []
+  }
+}

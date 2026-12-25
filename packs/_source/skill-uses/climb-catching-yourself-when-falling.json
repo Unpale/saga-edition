@@ -14,20 +14,54 @@
     "time": "",
     "needs": [],
     "only": "",
-    "against": "gm",
+    "against": "dc",
     "dc": 0,
     "defense": "",
     "opposed": "",
-    "dcs": [],
+    "dcs": [
+      {
+        "label": "Slope too steep to walk; knotted rope with wall to brace on",
+        "dc": 10
+      },
+      {
+        "label": "Rope with wall to brace on, or knotted rope",
+        "dc": 25
+      },
+      {
+        "label": "Ledges to hold and stand on (very rough wall)",
+        "dc": 30
+      },
+      {
+        "label": "Adequate handholds and footholds; tree; unknotted rope",
+        "dc": 35
+      },
+      {
+        "label": "Uneven surface with narrow holds",
+        "dc": 40
+      },
+      {
+        "label": "Rough surface (natural rock or brick wall)",
+        "dc": 45
+      },
+      {
+        "label": "Overhang or ceiling with handholds only",
+        "dc": 45
+      }
+    ],
     "adjust": [
       {
-        "label": "Catching yourself on a wall",
-        "value": 20,
+        "label": "Can brace against two opposite walls",
+        "value": -10,
         "to": "dc"
       },
       {
-        "label": "Catching yourself on a slope",
-        "value": 10,
+        "label": "Corner with perpendicular walls to brace on",
+        "value": -5,
+        "to": "dc"
+      },
+      {
+        "label": "Slippery surface",
+        "value": 5,
         "to": "dc"
       }
     ],
@@ -38,6 +72,7 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Catch yourself while falling. The DC is the wall's Climb DC + 20, or the slope's Climb DC + 10.</p>",
-    "common": true
+    "common": true,
+    "gravityClimb": true
   }
 }

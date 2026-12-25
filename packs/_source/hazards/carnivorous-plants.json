@@ -50,9 +50,71 @@
         "ends": false
       }
     ],
-    "special": "If the attack beats Reflex Defense by 5 or more, the target is grabbed and dragged 1 square per round toward the plant. A target that reaches it is swallowed and can only be freed by destroying the plant (Reflex Defense 8, Fortitude Defense 14).",
+    "special": "",
     "description": "<p>A large plant that lashes out with tendrils and drags prey in to eat it.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "margin",
+        "margin": 5,
+        "label": "grabbed and dragged 1 square toward the plant",
+        "statuses": [
+          "grabbed"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 1,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      },
+      {
+        "on": "said",
+        "margin": 0,
+        "label": "reaches the plant: swallowed, freed only by destroying it",
+        "statuses": [
+          "immobilized"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ],
+    "object": {
+      "reflex": 8,
+      "fortitude": 14,
+      "hp": null,
+      "dr": null,
+      "threshold": null,
+      "breakDc": null
+    }
   }
 }

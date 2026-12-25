@@ -56,7 +56,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": 1
       },
       "fortitude": {
         "misc": 0
@@ -83,7 +83,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Soldier 7/Elite Trooper 9</p><p>Dark Side Score 2</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 35 here, 36 printed</li></ul>"
+    "notes": "<p>Medium Human Soldier 7/Elite Trooper 9</p><p>Dark Side Score 2</p>"
   },
   "prototypeToken": {
     "name": "Mandalorian Supercommando",

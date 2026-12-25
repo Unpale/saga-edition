@@ -41,11 +41,19 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.survival",
-        "value": 0,
-        "condition": "Survival Kit: aiding another on a Survival check grants +4 instead of +2",
+        "target": "aid.given",
+        "value": 2,
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "formula": "",
+        "kind": "",
+        "action": "",
+        "type": "",
+        "per": "",
+        "onlyFor": [
+          "survival"
+        ]
       }
     ],
     "effects": [],

@@ -78,6 +78,8 @@
       "turnEnd"
     ],
     "answersWithin": 0,
-    "answersFarther": true
+    "answersFarther": true,
+    "moves": "toward",
+    "movesTimes": 1
   }
 }

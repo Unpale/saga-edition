@@ -69,6 +69,9 @@
       },
       "perception": {
         "trained": true
+      },
+      "initiative": {
+        "misc": -1
       }
     },
     "notes": "<p>Medium Human Nonheroic 12</p><p>Dark Side Score 3</p>"

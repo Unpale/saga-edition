@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK5ef571b4a47",
+  "name": "Program a Mine",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-program-mine",
+    "granted": false,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The mine behaves as it was programmed.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Made as a mine that can be programmed is set: it is told how near a target must come, of what size, and how many at once.</p>",
+    "common": false,
+    "effects": []
+  }
+}

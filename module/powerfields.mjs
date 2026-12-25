@@ -35,7 +35,9 @@ export const attitudeSteps = (def, margin = 0) => (def.attitude ?? 0) + (((def.a
 /** A weapon's damage reduction in the hands it is in: so many times as much where something of its bearer's wards it. A lightsaber ignores it otherwise. */
 export function weaponDR(weapon, { lightsaber = false } = {}) {
   const ward = [...(weapon?.parent?.effects ?? [])].find(e => e.active && (e.flags?.["saga-edition"]?.wardsWeapon > 0) && (e.flags["saga-edition"].onWeapon === weapon.id))?.flags["saga-edition"].wardsWeapon ?? 0;
-  return (lightsaber && !ward) ? 0 : (weapon?.system.objectDr ?? 0) * (ward || 1);
+  // (A part of it that a lightsaber does not cut through: its damage reduction holds.)
+  const holds = lightsaber && (weapon?.parent?.itemTypes?.upgrade ?? []).some(u => (u.system.fittedTo === weapon.id) && u.system.holdsReduction && !u.system.off);
+  return (lightsaber && !ward && !holds) ? 0 : (weapon?.system.objectDr ?? 0) * (ward || 1);
 }
 
 /** Hit points a thing has left after damage, its damage reduction taken off: null when it has none to lose. */

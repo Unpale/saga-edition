@@ -76,7 +76,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Crew: 4 OOM-Series Battle Droids (Normal Crew Quality).</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Crew: 4 OOM-Series Battle Droids (Normal Crew Quality).</p>",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "MTT",

@@ -79,6 +79,9 @@
       },
       "useComputer": {
         "trained": true
+      },
+      "initiative": {
+        "misc": 1
       }
     },
     "notes": "<p>Medium Human Nonheroic 9/Noble 4</p>"

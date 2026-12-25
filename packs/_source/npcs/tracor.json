@@ -405,14 +405,24 @@
         "description": "<p>Cannot drown in water and makes no Swim checks.</p>",
         "modifiers": [
           {
-            "target": "skill.swim",
-            "value": 0,
+            "target": "use.sure",
+            "value": 1,
             "formula": "",
-            "condition": "Aquatic: no check needed to swim; cannot drown",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "type": ""
+            "type": "",
+            "kind": "",
+            "action": "",
+            "per": "",
+            "onlyFor": [
+              "swim-swim",
+              "endurance-swim-tread-water"
+            ]
           }
+        ],
+        "immune": [
+          "drowning"
         ]
       },
       "folder": null,

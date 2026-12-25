@@ -38,6 +38,7 @@
     "retryWait": "",
     "retryPer": "target",
     "consumes": [],
-    "effects": []
+    "effects": [],
+    "learns": "gm"
   }
 }

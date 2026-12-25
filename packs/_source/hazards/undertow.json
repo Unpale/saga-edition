@@ -17,8 +17,8 @@
     "steps": 0,
     "persistent": false,
     "prone": false,
-    "effect": "Pulls the target 6 squares underwater and immobilizes it.",
-    "missEffect": "Pulls the target 3 squares underwater.",
+    "effect": "",
+    "missEffect": "",
     "recurs": "turnStart",
     "recurrence": "At the start of each of the target's turns until it leaves the undertow.",
     "initiative": null,
@@ -34,11 +34,72 @@
         "requires": "",
         "text": "As a reaction, is not affected.",
         "ends": false
+      },
+      {
+        "skill": "endurance",
+        "dc": 10,
+        "requires": "",
+        "text": "Under: holds its breath (for as many rounds as its Constitution score without a check; then this, the DC 2 higher each round).",
+        "ends": false,
+        "avoids": false,
+        "use": "endurance-hold-breath"
       }
     ],
-    "special": "A creature pulled underwater starts to drown (see Endurance for holding breath and drowning).",
+    "special": "",
     "description": "<p>A current that drags swimmers under.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "hit",
+        "margin": 0,
+        "label": "pulled 6 squares under and held",
+        "statuses": [
+          "immobilized"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 6,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      },
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "pulled 3 squares under",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 3,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

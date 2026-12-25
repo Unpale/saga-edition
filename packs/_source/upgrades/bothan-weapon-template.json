@@ -89,7 +89,10 @@
     "actionTimes": 1,
     "improves": [],
     "alters": [],
-    "description": "<p>The weapon deals 1 more die of damage when it is set to stun or deals ion damage, and 1 die less otherwise.</p>"
+    "description": "<p>The weapon deals 1 more die of damage when it is set to stun or deals ion damage, and 1 die less otherwise.</p>",
+    "onlyHas": [
+      "stunOrIon"
+    ]
   },
   "effects": [],
   "folder": null,

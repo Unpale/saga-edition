@@ -59,29 +59,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "speed",
-        "value": 0,
-        "formula": "",
-        "type": "",
-        "condition": "Force-activated lightsaber: lighting it is a swift action (or part of drawing it) and a DC 5 Use the Force check",
-        "group": "",
-        "useSkill": "",
-        "skillUse": "",
-        "kind": "",
-        "keep": "second",
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "state": [],
-        "onlyFor": [],
-        "on": "",
-        "confirm": false,
-        "dice": 0
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",
@@ -89,7 +67,8 @@
     "improves": [],
     "alters": [],
     "formAction": "",
-    "description": "<p>The hilt has no switch. Lighting the blade takes a DC 5 Use the Force check as a swift action, which can be part of drawing the weapon. If the check fails it does not light.</p><p>Chosen when the lightsaber is built, at no cost in time or credits. A lightsaber has one accessory or modification; Tech Specialist and Masterwork Lightsaber each allow another. Afterwards only someone with Quick Modification can change them.</p>"
+    "description": "<p>The hilt has no switch. Lighting the blade takes a DC 5 Use the Force check as a swift action, which can be part of drawing the weapon. If the check fails it does not light.</p><p>Chosen when the lightsaber is built, at no cost in time or credits. A lightsaber has one accessory or modification; Tech Specialist and Masterwork Lightsaber each allow another. Afterwards only someone with Quick Modification can change them.</p>",
+    "lightDc": 5
   },
   "effects": [],
   "folder": null,

@@ -19,6 +19,7 @@ import { promptCheck, forceOnCard } from "./rolls.mjs";
 import { downtimeOn } from "./downtime.mjs";
 import { roomFor } from "./heirloom.mjs";
 import { signatureNeed, onlyThis } from "./techtraits.mjs";
+import { fitsHostSize, hostNumbers, repairBroken } from "./parts.mjs";
 
 const ID = "saga-edition";
 
@@ -122,7 +123,8 @@ export function clashes(u, fitted = []) {
   const out = [];
   const same = String(u.name ?? "").trim().toLowerCase();
   if ( u.alone ) {
-    const others = fitted.filter(x => x.alone === u.alone), room = 1 + fitted.filter(x => x.oneMoreOf === u.alone).length;
+    // (Two of a set that work in different forms of a weapon do not meet.)
+    const others = fitted.filter(x => (x.alone === u.alone) && !(x.inForm && u.inForm && (x.inForm !== u.inForm))), room = 1 + fitted.filter(x => x.oneMoreOf === u.alone).length;
     if ( others.length >= room ) out.push({ key: "alone", data: { other: others.map(x => x.name).join(", ") } });
   }
   if ( (u.once || u.alone) && !out.length && fitted.some(x => String(x.name ?? "").trim().toLowerCase() === same) ) out.push({ key: "once", data: {} });
@@ -201,6 +203,10 @@ export function alteredHost(type, s, own, alters = []) {
     else if ( A.yesNo.includes(key) ) { if ( a.how === "set" ) to = !/^(no|false|0|)$/i.test(text); }
     else if ( A.whenEmpty.includes(key) ) { if ( a.how === "set" ) to = was || text; }
     else if ( key === "size" ) { const sizes = Object.keys(SAGA.sizes); to = stepping ? step(sizes, was, by) : (a.how === "set") && sizes.includes(text) ? text : undefined; }
+    // The type of damage a weapon deals (a crystal that makes a blade burn): set to a type; the second type may be set to none.
+    else if ( (key === "damageType") || (key === "damageTypeAlt") ) { if ( (a.how === "set") && (SAGA.damageTypes.includes(text) || (!text && (key === "damageTypeAlt"))) ) to = text; }
+    // (Whether its two types are dealt together, "and", or one is chosen for each attack, "or".)
+    else if ( key === "damageTypeMode" ) { if ( (a.how === "set") && ["", "and", "or"].includes(text) ) to = text; }
     else if ( key === "armorType" ) to = stepping ? step(SAGA.armorTypes, was, by) : (a.how === "set") && SAGA.armorTypes.includes(text) ? text : undefined;
     else if ( A.ladders[key] ) { const list = A.ladders[key], at = (key === "range") && (was === "simple") ? "pistol" : (was ?? ""); to = stepping ? step(list, at, by) : (a.how === "set") && list.includes(text) ? text : undefined; }
     else {
@@ -242,9 +248,23 @@ export function objectStats(type, s) {
  */
 export function alteredItem(type, s, own, alters = []) {
   const isObject = a => String(a.field ?? "").startsWith("object");
-  const out = alteredHost(type, s, own, alters.filter(a => !isObject(a)));
+  const out = alteredHost(type, s, own, alters.filter(a => !isObject(a) && (a.field !== "skillBonus")));
   const object = objectStats(type, { ...s, ...out });
-  return { ...out, ...object, ...alteredHost(type, { ...s, ...out, ...object }, object, alters.filter(isObject)) };
+  return { ...out, ...object, ...alteredHost(type, { ...s, ...out, ...object }, object, alters.filter(isObject)), ...skillBonusOf(s, alters) };
+}
+
+/**
+ * A line on "skillBonus" (a mastercraft device): each equipment bonus the item gives to skill checks is so much more;
+ * an item that gives none gives that much, as an equipment bonus, on the checks made with it (chosen where the roll is).
+ * @returns {{modifiers?: object[]}} the item's modifiers as they then stand, or nothing when no such line is there
+ */
+export function skillBonusOf(s, alters = [], label = "") {
+  const more = alters.filter(a => (a.field === "skillBonus") && (a.how === "add")).reduce((n, a) => n + (Number(a.value) || 0), 0);
+  if ( !more ) return {};
+  const plain = m => (typeof m?.toObject === "function") ? m.toObject() : { ...m };
+  const own = [...(s.modifiers ?? [])].map(plain), gives = m => String(m.target ?? "").startsWith("skill.") && ["", "equipment"].includes(m.type ?? "") && ((Number(m.value) || 0) > 0);
+  if ( own.some(gives) ) return { modifiers: own.map(m => gives(m) ? { ...m, value: (Number(m.value) || 0) + more } : m) };
+  return { modifiers: [...own, { target: "skill.all", value: more, type: "equipment", condition: label || SAGA.upgrades.alter.withIt, group: "", useSkill: "" }] };
 }
 
 /** The forms a weapon has with those its upgrades give: its own (or a plain one), and one for each form named. */
@@ -288,16 +308,42 @@ export function alterResets(alters = []) {
   return out;
 }
 
+/**
+ * The form of its weapon a fitted part works in: its own `inForm`, which counts only while another part of its set on the
+ * same weapon has a different one (the two crystals of a dual-phase lightsaber). Empty: it works in every form.
+ */
+export function boundForm(s, mates = []) {
+  if ( !s?.inForm || !s.alone ) return "";
+  return mates.some(m => (m.alone === s.alone) && m.inForm && (m.inForm !== s.inForm)) ? s.inForm : "";
+}
+
+/** The form a weapon is in, by what is stored of it: the one chosen, else its first. Empty: it has none. */
+export function formNow(src) {
+  const forms = src?.forms ?? [];
+  return forms.length ? (forms.find(form => form.label === src.form) ?? forms[0]).label : "";
+}
+
+/** The upgrades fitted to an item and switched on that work in the form it is in now. */
+export function workingParts(item) {
+  const actor = item?.parent;
+  if ( !actor?.items || !item.id ) return [];
+  const on = actor.items.filter(u => (u.type === "upgrade") && (u._source?.system?.fittedTo === item.id) && !u._source.system.off);
+  const stored = on.map(u => u._source.system), now = formNow(item._source?.system);
+  return on.filter(u => { const only = boundForm(u._source.system, stored); return !only || (only === now); });
+}
+
+/** The forms of a weapon that are the setting of a part of its own. */
+export function settingsOf(item) {
+  const actor = item?.parent, out = new Set();
+  if ( !actor?.items || !item.id ) return out;
+  const stored = actor.items.filter(u => (u.type === "upgrade") && (u._source?.system?.fittedTo === item.id) && !u._source.system.off).map(u => u._source.system);
+  for ( const s of stored ) { const only = boundForm(s, stored); if ( only ) out.add(only); }
+  return out;
+}
+
 /** The changes of every upgrade fitted to an item and switched on, read from the character's upgrades as stored. */
 export function fittedAlters(item) {
-  const actor = item?.parent, out = [];
-  if ( !actor?.items || !item.id ) return out;
-  for ( const u of actor.items ) {
-    const s = (u.type === "upgrade") ? u._source?.system : null;
-    if ( !s || (s.fittedTo !== item.id) || s.off ) continue;
-    out.push(...(s.alters ?? []));
-  }
-  return out;
+  return workingParts(item).flatMap(u => u._source.system.alters ?? []);
 }
 
 /**
@@ -307,6 +353,33 @@ export function fittedAlters(item) {
  * @param {object} item   { type, name, system }
  * @returns {{key: string, data: object}[]}
  */
+/** Whether an item has what an upgrade asks of it, by key: an armor's bonus to Fortitude Defense, a weapon's stun or ion setting, something that runs on a cell or a pack. */
+export function hostHas(key, type, s) {
+  if ( key === "fortitude" ) return (type === "armor") && ((s.fortitude ?? 0) > 0);
+  if ( key === "stun" ) return (type === "weapon") && !!s.stun;
+  if ( key === "stunOrIon" ) return (type === "weapon") && (!!s.stun || !!s.ion);
+  if ( key === "power" ) return ((s.ammoCapacity ?? 0) > 0) || !!s.ammoType || ((s.charges ?? 0) > 0) || !!s.refillWith;
+  // Held and used in one hand: not armor, one hand on it, and not made for two.
+  if ( key === "oneHand" ) return (type !== "armor") && ((s.hands ?? 1) <= 1) && !s.oneHandPenalty;
+  // A device with an Intelligence score (a computer, a storage device), or with a Strength score (every sized object has one).
+  if ( key === "intelligence" ) return (type === "equipment") && ((s.intelligence ?? 0) > 0);
+  if ( key === "strength" ) return (type === "equipment") && ((s.objectStrength ?? 0) > 0);
+  // A weapon of an earlier age (the GM's tick on the weapon).
+  if ( key === "earlierAge" ) return (type === "weapon") && !!s.earlierAge;
+  // A melee weapon that deals no energy damage, or a ranged one with a stun setting.
+  if ( key === "solidMeleeOrStun" ) return (type === "weapon") && (s.ranged ? !!s.stun : ![s.damageType, s.damageTypeAlt].includes("energy"));
+  return true;
+}
+
+/**
+ * Whether a character's feat for work of a kind (a rule) covers this kind of gear. A feat taken for one kind of gear
+ * (its chosenGear) covers that kind; one with nothing chosen covers all. No such feat at all: not covered.
+ */
+export function featCovers(feats, rule, type) {
+  const mine = [...(feats ?? [])].filter(f => [...(f.system?.rules ?? [])].includes(rule));
+  return mine.length ? mine.some(f => !f.system.chosenGear || (f.system.chosenGear === type)) : false;
+}
+
 export function unfitFor(u, item) {
   const s = item.system ?? {}, out = [];
   const miss = (key, data = {}) => out.push({ key, data });
@@ -325,6 +398,8 @@ export function unfitFor(u, item) {
   if ( u.onlySizeMax && !((size >= 0) && (size <= sizes.indexOf(u.onlySizeMax))) ) miss("sizeMax", { size: u.onlySizeMax });
   if ( has(u.onlyArmor) && !((item.type === "armor") && [...u.onlyArmor].includes(s.armorType)) ) miss("armor", { types: [...u.onlyArmor].join(", ") });
   if ( u.onlyLoaded && !(weapon && (s.ammoCapacity > 0)) ) miss("loaded");
+  // What the item must have about it (SAGA.upgrades.has): a bonus, a setting, something it runs on.
+  for ( const key of (u.onlyHas ?? []) ) if ( !hostHas(key, item.type, s) ) miss(`has.${key}`);
   if ( u.onlyAutofireOnly && !(weapon && s.autofire && !s.single) ) miss("autofireOnly");
   if ( u.onlySingleShot && !(weapon && s.single && !s.area) ) miss("singleShot");
   if ( u.onlyNotLightsaber && weapon && s.lightsaber ) miss("notLightsaber");
@@ -365,10 +440,14 @@ export function upgradeSources(actor, inUse) {
   for ( const u of (actor?.itemTypes?.upgrade ?? []) ) {
     const host = actor.items.get(u.system.fittedTo);
     if ( !host || !inUse(host) || u.system.off ) continue;
-    if ( host.type !== "weapon" ) { out.push(u); continue; }
+    // (A line of a part may exist only on an item of some sizes, and may read a figure of the item it is on: "@host.fortitude".)
+    const lines = (u.system.modifiers ?? []).filter(m => fitsHostSize(m, host.system)).map(m => String(m.formula ?? "").includes("@host.") ? { ...m, formula: hostNumbers(m.formula, host.system) } : m);
+    if ( host.type !== "weapon" ) { out.push((lines.length === (u.system.modifiers ?? []).length) && lines.every((m, i) => m === u.system.modifiers[i]) ? u : { id: u.id, name: u.name, type: u.type, system: Object.create(u.system, { modifiers: { value: lines } }) }); continue; }
+    // (One that works in another form of the weapon than the one it is in counts for nothing now.)
+    if ( u._source?.system?.inForm && !workingParts(host).includes(u) ) continue;
     const tag = new Set([`id:${host.id}`.toLowerCase()]);
-    out.push({ id: u.id, name: u.name, type: u.type, system: Object.create(u.system, { modifiers: { value: (u.system.modifiers ?? []).map(m =>
-      /^(attack|damage)\.|^critRange$/.test(m.target ?? "") ? { ...m, weaponNames: tag } : m) } }) });
+    out.push({ id: u.id, name: u.name, type: u.type, system: Object.create(u.system, { modifiers: { value: lines.map(m =>
+      /^(attack|damage)\.|^critRange$|^answer\.dc$/.test(m.target ?? "") ? { ...m, weaponNames: tag } : m) } }) });
   }
   return out;
 }
@@ -478,7 +557,9 @@ export async function fitUpgrade(actor, upgrade, hostId, { byHand = false, quiet
       await upgrade.update({ "system.off": true, [`flags.${ID}.undo`]: new foundry.data.operators.ForcedDeletion() });
       return say(actor, U("removeFailed", { name: upgrade.name }));
     }
-    await upgrade.update({ "system.fittedTo": "", "system.off": false, [`flags.${ID}.undo`]: new foundry.data.operators.ForcedDeletion() });
+    await upgrade.update({ "system.fittedTo": "", "system.off": false, "system.inForm": "", [`flags.${ID}.undo`]: new foundry.data.operators.ForcedDeletion() });
+    // (The part it shared the weapon's settings with works in every form again.)
+    if ( s.inForm ) for ( const mate of fittedTo(actor, was).filter(u => (u !== upgrade) && u.system.inForm && (u.system.alone === s.alone)) ) await mate.update({ "system.inForm": "" });
     // A shield generator taken off takes its shield with it.
     if ( (s.shieldRating > 0) && (was.type === "armor") && (was.system.shieldRating === s.shieldRating) ) await was.update({ "system.shieldRating": 0, "system.shieldCurrent": 0 });
     await logHistory(was, U("log.removed", { name: upgrade.name }));
@@ -490,10 +571,22 @@ export async function fitUpgrade(actor, upgrade, hostId, { byHand = false, quiet
   const why = unfitWords(s, host);
   if ( why.length ) return refused(U("doesNotFit", { name: upgrade.name, item: host.name, why: why.join("; ") }));
   const others = fittedTo(actor, host).filter(u => u !== upgrade);
-  const clash = clashes({ ...s.toObject(), name: upgrade.name }, [...others.map(u => ({ name: u.name, alone: u.system.alone, oneMoreOf: u.system.oneMoreOf })), ...roomFor(host)]);
+  // A weapon whose second form can hold a part of its own (a dual-phase lightsaber): a second one of a set may take that form's place.
+  // The first then works in the weapon's first form, this one in its second.
+  let second = null;
+  const mates = s.alone ? others.filter(u => u.system.alone === s.alone) : [], ownForms = host._source.system.forms ?? [];
+  if ( host.system.secondSetting && (ownForms.length >= 2) && (mates.length === 1) && (mates[0].name !== upgrade.name) ) {
+    const formA = ownForms[0].label, formB = ownForms[1].label;
+    const yes = await foundry.applications.api.DialogV2.confirm({ window: { title: U("secondTitle"), icon: "fa-solid fa-gem" }, classes: ["saga", "saga-roll-window"], position: { width: 460 }, rejectClose: false,
+      content: `<div class="saga-roll-dialog"><p>${escape(U("secondHint", { item: host.name, first: mates[0].name, second: upgrade.name, formA, formB }))}</p></div>`, yes: { label: U("secondButton") } });
+    if ( yes ) second = { mate: mates[0], formA, formB };
+  }
+  const clash = clashes({ ...s.toObject(), name: upgrade.name, ...(second ? { inForm: second.formB } : {}) }, [...others.map(u => ({ name: u.name, alone: u.system.alone, oneMoreOf: u.system.oneMoreOf, inForm: (u === second?.mate) ? second.formA : u.system.inForm })), ...roomFor(host)]);
   if ( clash.length ) return refused(U("doesNotFit", { name: upgrade.name, item: host.name, why: clash.map(r => U(`unfit.${r.key}`, r.data)).join("; ") }));
   // Work that takes a feat is for whoever has it; done for the character by someone else, nothing is asked.
   if ( !byHand && s.needsRule && !actor.system.rules?.has(s.needsRule) ) return refused(U("needsFeat", { name: upgrade.name, rule: game.i18n.localize(`SAGA.Rule.${s.needsRule}`) }));
+  // A feat taken for one kind of gear does that kind only: a player is refused, the GM is told.
+  if ( !byHand && s.needsRule && !featCovers(actor.itemTypes?.feat, s.needsRule, host.type) ) { ui.notifications.warn(U("wrongGear", { name: upgrade.name, rule: game.i18n.localize(`SAGA.Rule.${s.needsRule}`), kind: game.i18n.localize(`SAGA.Item.gearKind.${host.type}`) })); if ( !game.user.isGM ) return "refused"; }
   const slots = slotCount(host.system, others.map(u => u.system.slots));
   if ( slots.free < s.slots ) return refused(U("noSlots", { item: host.name, free: slots.free, need: s.slots }));
   const need = fitNeed(s, s.cost);
@@ -509,7 +602,8 @@ export async function fitUpgrade(actor, upgrade, hostId, { byHand = false, quiet
   if ( sig.second ) await onlyThis(host);
   const change = hostChange(s, host.type, host.system);
   if ( Object.keys(change.set).length ) await host.update(change.set);
-  await upgrade.update({ "system.fittedTo": host.id, [`flags.${ID}.undo`]: change.undo });
+  if ( second ) await second.mate.update({ "system.inForm": second.formA });
+  await upgrade.update({ "system.fittedTo": host.id, "system.inForm": second ? second.formB : "", [`flags.${ID}.undo`]: change.undo });
   if ( (s.shieldRating > 0) && (host.type === "armor") && (host.system.shieldRating < s.shieldRating) ) await host.update({ "system.shieldRating": s.shieldRating, "system.shieldCurrent": s.shieldRating });
   // The workshop says it all on one receipt.
   return quiet ? true : say(actor, U("fitted", { name: upgrade.name, item: host.name }));
@@ -527,6 +621,8 @@ export async function chargeFor(actor, item, amount, text) {
 export async function gainSlot(actor, item) {
   if ( !actor?.isOwner || !item ) return;
   const s = item.system;
+  // Not working, with no stripping half-done on it (a part of it gave out on a natural 1, a blow broke it): repaired, as any object is.
+  if ( s.broken && !s.pendingStrip ) return repairBroken(actor, item, mechanics);
   // A stripping that went badly is fixed before anything else: another hour, the same cost, the same check.
   if ( s.broken && s.pendingStrip ) {
     const cost = gainCost(s.pendingStrip, item._source.system.cost ?? 0), have = actor.system.credits ?? 0;
@@ -593,7 +689,7 @@ export function upgradesContext(actor) {
     rows: upgrades.map(u => {
       const s = u.system, host = actor.items.get(s.fittedTo);
       const need = installCheck(s.slots, { scratch: s.scratchBuilt });
-      return { id: u.id, name: u.name, img: u.img, slots: s.slots, kind: U(`kind.${s.kind}`), only: s.only, fittedTo: host?.id ?? "",
+      return { id: u.id, name: u.name, img: u.img, slots: s.slots, kind: U(`kind.${s.kind}`), only: s.only, fittedTo: host?.id ?? "", host: host?.name ?? "",
         need: U("needs", { dc: need.dc, time: need.time }),
         fit: host ? "" : U("fitLine", { dc: need.dc, time: need.time }), retry: (!host && u.getFlag(ID, "retry")) ? U("retryLine", { cost: Math.round((s.cost ?? 0) / 2).toLocaleString("en-US") }) : "", scratch: !!s.scratchBuilt, off: !!s.off,
         hosts: { "": U("notFitted"), ...Object.fromEntries(hosts.filter(h => fits(s.kind, h.type)).map(h => { const c = slotsOf(h); return [h.id, `${h.name} (${c.used}/${c.total})`]; })) } };

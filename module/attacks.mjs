@@ -131,7 +131,9 @@ export function sequenceOn(actor, them) {
 export function travelOf(entry) {
   const from = entry?.getFlag?.(ID, "turnFrom"), t = entry?.token;
   if ( !from || !t ) return [];
-  const g = t.parent?.grid.size || 1, at = t._source ?? t, away = Math.round(Math.max(Math.abs(at.x - from.x), Math.abs(at.y - from.y)) / g), pool = entry.getFlag(ID, "actions") ?? {};
+  const g = t.parent?.grid.size || 1, at = t._source ?? t, dx = Math.round(Math.abs(at.x - from.x) / g), dy = Math.round(Math.abs(at.y - from.y) / g),
+    // (Counted as the rules count: a diagonal step is two squares, but the square next door is one square away.)
+    away = (Math.max(dx, dy) <= 1) ? Math.max(dx, dy) : dx + dy, pool = entry.getFlag(ID, "actions") ?? {};
   return travelled(Math.max(away, pool.raw ?? pool.moved ?? 0), away);
 }
 

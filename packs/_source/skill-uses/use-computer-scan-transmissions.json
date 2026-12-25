@@ -1,0 +1,46 @@
+{
+  "_id": "sagaK658511fd424",
+  "name": "Scan Transmissions",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-scan-transmissions",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "learns": "gm",
+    "dcs": [
+      {
+        "label": "Count and identify the transmissions within 50 km",
+        "dc": 15,
+        "auto": ""
+      },
+      {
+        "label": "A broadcast's direction and distance",
+        "dc": 20,
+        "auto": ""
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Sweep the comm bands with the scanner.</p>",
+    "common": false,
+    "effects": []
+  }
+}

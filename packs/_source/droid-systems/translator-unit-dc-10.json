@@ -39,21 +39,14 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "ability.int",
-        "value": 0,
-        "condition": "Translator Unit: DC 10 to identify and understand a form of communication met for the first time",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Lets the droid understand and communicate in many languages, nonverbal ones included. The first time it meets a form of communication it makes a DC 10 Intelligence check to identify and understand it.</p>",
     "builtInWeapons": [],
     "costBasis": "",
-    "part": "translator"
+    "part": "translator",
+    "translatorDc": 10
   },
   "effects": [],
   "folder": null,

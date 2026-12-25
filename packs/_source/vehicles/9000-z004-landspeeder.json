@@ -62,8 +62,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>",
-    "maker": "Ubrikkian"
+    "notes": "",
+    "maker": "Ubrikkian",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "9000 Z004 Landspeeder",

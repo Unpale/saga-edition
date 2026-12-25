@@ -16,7 +16,23 @@
       "kind": "droid",
       "summary": "Its parts are everywhere: a non-droid with Skill Focus (Mechanics) modifies or r"
     },
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "worked.halfTime",
+        "value": 1,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "mechanics-repair",
+          "mechanics-modify-droid"
+        ],
+        "makerFocus": "mechanics",
+        "makerNot": "droid"
+      }
+    ],
     "rules": [],
     "immune": [],
     "effects": []

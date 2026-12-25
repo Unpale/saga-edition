@@ -14,5 +14,8 @@ eq("nothing is light", st(0, 0).state, "light");
 eq("small", st(12, 27, 0.75).state, "heavy");
 eq("large", [st(12, 71, 2).state, st(12, 72, 2).state], ["light", "heavy"]);
 eq("weight", weightOf([{ weight: 2, quantity: 3 }, { weight: 5, carry: "dropped" }, { weight: 1.5 }]), 7.5);
+eq("dragged over normal ground", weightOf([{ weight: 100, carry: "dragged" }, { weight: 4 }], 0.5), 54);
+eq("dragged on wheels", weightOf([{ weight: 100, carry: "dragged" }], 0.2), 20);
+eq("dragged over rough ground", weightOf([{ weight: 100, carry: "dragged" }]), 100);
 eq("fits", [fitsIn(10, 8, 2), fitsIn(10, 8, 2.1), fitsIn(0, 500, 500)], [true, false, true]);
 console.log(pass, "pass", fail, "fail");

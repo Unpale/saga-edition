@@ -38,21 +38,22 @@
         "value": 5,
         "condition": "to sense deception or influence, or when gambling, against a target the Veridicator has scanned for a full round",
         "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "DC 10 to set the Veridicator to a different species",
-        "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "sense deception",
+          "sense influence",
+          "gambling"
+        ]
       }
     ],
     "effects": [],
     "rules": [],
     "description": "<p>Bracelet that reads one target within 6 squares after a full round of scanning, then gives +5 on Perception checks to sense deception or influence, or to gamble against other players. Set for one species at a time; changing it takes a DC 10 Use Computer check.</p>",
     "stackable": false,
-    "size": "fine"
+    "size": "fine",
+    "grantsUses": [
+      "use-computer-set-veridicator-species"
+    ]
   },
   "effects": [],
   "folder": null,

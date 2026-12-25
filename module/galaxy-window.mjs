@@ -15,6 +15,8 @@ const ID = "saga-edition";
 const G = (key, data) => data ? game.i18n.format(`SAGA.Galaxy.${key}`, data) : game.i18n.localize(`SAGA.Galaxy.${key}`);
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 const pct = n => `${Math.round(n * 10000) / 100}%`;
+/** How far in the chart goes: one square of the grid fills the window. */
+const ZOOM_MAX = 40;
 
 /* -------------------------------------------- */
 /*  Drawing                                     */
@@ -156,6 +158,15 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     content.onclick = event => this.#click(event);
     content.onpointerdown = event => this.#grab(event);
     content.oninput = event => systemsInput(this, event);
+    // The keys, once the chart has been clicked: + and - zoom, 0 shows the whole galaxy.
+    this.element.tabIndex = -1;
+    this.element.onkeydown = event => {
+      if ( event.target.closest("input, textarea, select") || event.ctrlKey || event.metaKey || event.altKey ) return;
+      const to = ["+", "="].includes(event.key) ? this.view.k * 1.5 : ["-", "_"].includes(event.key) ? this.view.k / 1.5 : (event.key === "0") ? 1 : null;
+      if ( to === null ) return;
+      event.preventDefault(); event.stopPropagation();
+      this.#zoom(to);
+    };
     // The wheel, or a pinch on a touchpad, zooms about the pointer.
     content.onwheel = event => {
       const chart = event.target.closest(".chart");
@@ -183,7 +194,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     plate.style.transform = `translate(${Math.round(this.view.x)}px, ${Math.round(this.view.y)}px)`;
     chart.querySelector('[data-act="fit"]').disabled = this.view.k <= 1;
     chart.querySelector('[data-act="zoomOut"]').disabled = this.view.k <= 1;
-    chart.querySelector('[data-act="zoomIn"]').disabled = this.view.k >= 8;
+    chart.querySelector('[data-act="zoomIn"]').disabled = this.view.k >= ZOOM_MAX;
     drawSystems(this);
   }
 
@@ -193,7 +204,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     const chart = this.element.querySelector(".chart"), box = chart.getBoundingClientRect(), pad = getComputedStyle(chart), n = key => parseFloat(pad[key]) || 0;
     const middle = { x: box.left + n("paddingLeft") + ((box.width - n("paddingLeft") - n("paddingRight")) / 2), y: box.top + n("paddingTop") + ((box.height - n("paddingTop") - n("paddingBottom")) / 2) };
     const p = event ? { x: event.clientX - middle.x, y: event.clientY - middle.y } : { x: 0, y: 0 };
-    this.#show(zoomAbout(this.view, to, p));
+    this.#show(zoomAbout(this.view, to, p, { max: ZOOM_MAX }));
   }
 
   async #click(event) {
@@ -279,6 +290,7 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
   /** In cartography a world is moved by dragging its mark. */
   #grab(event) {
     const mark = event.target.closest("button[data-world]"), plate = event.target.closest(".plate");
+    if ( !event.target.closest("input, select, textarea") ) this.element.focus({ preventScroll: true });
     if ( event.button !== 0 ) return;
     if ( !this.ui.edit || this.ui.adding || !mark || !plate ) return this.#pan(event);
     const box = plate.getBoundingClientRect(), start = { x: event.clientX, y: event.clientY };

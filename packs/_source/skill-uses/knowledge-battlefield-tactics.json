@@ -29,6 +29,7 @@
     "description": "<p>As the Commander of a Unit in Mass Combat, use your tactical knowledge to grant extra standard actions to other characters in your Unit. Activating it takes three swift actions made on consecutive rounds. The base DC is 20.</p>",
     "common": false,
     "shortcut": "combat",
-    "retryWait": ""
+    "retryWait": "",
+    "learns": "gm"
   }
 }

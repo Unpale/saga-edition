@@ -51,13 +51,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.stealth",
-        "value": 0,
-        "condition": "to have concealment while moving at normal speed"
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
@@ -73,7 +67,9 @@
       "kinds": [],
       "smallest": "",
       "largest": "",
-      "does": [],
+      "does": [
+        "smoke"
+      ],
       "choose": "",
       "lasts": "turnEnd",
       "steps": 0,

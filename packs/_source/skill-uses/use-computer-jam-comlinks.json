@@ -1,0 +1,43 @@
+{
+  "_id": "sagaK213017aac85",
+  "name": "Jam Comlinks",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-jam-comlinks",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 25,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Every comlink signal within 1 km of the droid is jammed.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Switch the jammer on.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Jamming comlinks",
+        "applies": "self",
+        "duration": "manual",
+        "text": "Every comlink within 1 km is jammed, coming in or going out, until the jammer is switched off.",
+        "jamsComms": 667,
+        "atResult": 25
+      }
+    ]
+  }
+}

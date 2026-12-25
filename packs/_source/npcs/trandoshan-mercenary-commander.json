@@ -57,7 +57,7 @@
         "misc": 0
       },
       "will": {
-        "misc": 0
+        "misc": -1
       }
     },
     "skills": {
@@ -80,7 +80,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Trandoshan Scout 7/Bounty Hunter 8</p><p>Dark Side Score 9</p><p><strong>Differences from the printed block</strong></p><ul><li>Will: 27 here, 26 printed</li></ul>"
+    "notes": "<p>Medium Trandoshan Scout 7/Bounty Hunter 8</p><p>Dark Side Score 9</p>"
   },
   "prototypeToken": {
     "name": "Trandoshan Mercenary Commander",

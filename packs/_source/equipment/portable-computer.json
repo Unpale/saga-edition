@@ -37,7 +37,8 @@
     "rules": [],
     "description": "<p>Case-sized computer with Intelligence 14, able to run fairly complex programs.</p>",
     "stackable": false,
-    "size": "tiny"
+    "size": "tiny",
+    "intelligence": 14
   },
   "effects": [],
   "folder": null,

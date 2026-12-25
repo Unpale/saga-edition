@@ -55,7 +55,54 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Laser Cannons: devastating attack penetrating attack triple crit.</p><p>Laser Cannons with Burst Fire: listed at +24, (6d10+12)x2, Devastating Attack, Penetrating Attack, Triple Crit.</p><p>Attack options: Assured Attack, Burst Fire, Devastating Attack, Dirty Fighting, Penetrating Attack, Point-Blank Shot, Prime Shot, Triple Crit, Vehicle Focus (Starfighters).</p><p>Crew: 1 (Unique).</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 30 printed</li><li>Flat-footed: 11 here, 24 printed</li><li>Initiative: +8 here, +17 printed</li><li>Grapple: +22 here, +36 printed</li><li>Laser Cannons: +4 here, +26 printed</li></ul>"
+    "notes": "<p>Not given in the statistics: crew quality (left at the default).</p><p>Laser Cannons: devastating attack penetrating attack triple crit.</p><p>Laser Cannons with Burst Fire: listed at +24, (6d10+12)x2, Devastating Attack, Penetrating Attack, Triple Crit.</p><p>Crew: 1 (Unique).</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 30 printed</li><li>Flat-footed: 11 here, 24 printed</li><li>Initiative: +8 here, +17 printed</li><li>Grapple: +22 here, +36 printed</li><li>Laser Cannons: +4 here, +26 printed</li></ul>",
+    "crewFeats": [
+      {
+        "uuid": "Compendium.saga-edition.feats.Item.sagaF84b38d3f5a9",
+        "name": "Assured Attack",
+        "chosen": ""
+      },
+      {
+        "uuid": "Compendium.saga-edition.feats.Item.sagaFf34d6057a8a",
+        "name": "Burst Fire",
+        "chosen": ""
+      },
+      {
+        "uuid": "Compendium.saga-edition.talents.Item.sagaTb584afd9d00",
+        "name": "Devastating Attack",
+        "chosen": "Heavy Weapons"
+      },
+      {
+        "uuid": "Compendium.saga-edition.talents.Item.sagaT480b8f782c5",
+        "name": "Dirty Fighting",
+        "chosen": ""
+      },
+      {
+        "uuid": "Compendium.saga-edition.talents.Item.sagaT5dbf43d338c",
+        "name": "Penetrating Attack",
+        "chosen": "Heavy Weapons"
+      },
+      {
+        "uuid": "Compendium.saga-edition.feats.Item.sagaF9ae2c99fff3",
+        "name": "Point-Blank Shot",
+        "chosen": ""
+      },
+      {
+        "uuid": "Compendium.saga-edition.feats.Item.sagaF7029da90dfe",
+        "name": "Prime Shot",
+        "chosen": ""
+      },
+      {
+        "uuid": "Compendium.saga-edition.feats.Item.sagaF3a2228d36a7",
+        "name": "Triple Crit",
+        "chosen": "Heavy Weapons"
+      },
+      {
+        "uuid": "Compendium.saga-edition.talents.Item.sagaTaafb0f0907f",
+        "name": "Vehicle Focus",
+        "chosen": "starfighter"
+      }
+    ]
   },
   "prototypeToken": {
     "name": "Dark Squadron TIE Fighter",

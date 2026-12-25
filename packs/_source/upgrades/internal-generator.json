@@ -27,11 +27,29 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.stealth",
-        "value": 0,
-        "condition": "Internal Generator: while powering more than negligible devices, sensor packs and vehicle sensors gain +5 circumstance on Perception or Use Computer checks to detect you",
+        "target": "checked",
+        "value": 5,
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "perception-notice-targets",
+          "perception-search",
+          "use-computer-use-sensors"
+        ],
+        "type": "circumstance"
       }
     ],
     "effects": [],

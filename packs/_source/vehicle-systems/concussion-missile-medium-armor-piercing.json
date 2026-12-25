@@ -51,21 +51,14 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "damage.ranged",
-        "value": 0,
-        "condition": "Armor-piercing concussion missile: Penetration 10 (ignores the first 10 points of damage reduction or Shield Rating)",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
     "description": "<p>Ammunition for a medium concussion missile launcher. Explodes with a 4-square splash radius. It has Penetration 10 (ignores the first 10 points of damage reduction or Shield Rating) but takes -5 on the attack roll.</p>",
     "weaponKind": "missile",
-    "builtIn": []
+    "builtIn": [],
+    "penetration": 10
   },
   "effects": [],
   "folder": null,

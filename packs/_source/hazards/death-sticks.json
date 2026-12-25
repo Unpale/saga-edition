@@ -31,7 +31,7 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Every use after the first shortens the euphoria by 5 minutes. When it ends, use Death Sticks (Addiction).",
+    "special": "Every use after the first shortens the euphoria by 5 minutes.",
     "kinds": [
       "ingested"
     ],
@@ -72,6 +72,7 @@
         "useSkill": ""
       }
     ],
-    "description": "<p>An addictive narcotic that lifts its user for a while and dulls any bond with the Force.</p>"
+    "description": "<p>An addictive narcotic that lifts its user for a while and dulls any bond with the Force.</p>",
+    "then": "Death Sticks (Addiction)"
   }
 }

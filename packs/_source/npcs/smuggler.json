@@ -81,7 +81,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Scoundrel 4/Scout 2/Noble 1</p><p>Dark Side Score 1</p><ul><li>Carries: Corellian YT-1300 Transport</li><li>Carries: Illicit Cargo</li></ul>"
+    "notes": "<p>Medium Scoundrel 4/Scout 2/Noble 1</p><p>Dark Side Score 1</p><ul><li>Carries: @UUID[Compendium.saga-edition.vehicles.Actor.sagaVde8ddd909dd]{Corellian YT-1300 Transport}</li><li>Carries: Illicit Cargo</li></ul>"
   },
   "prototypeToken": {
     "name": "Smuggler",
@@ -1334,7 +1334,7 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "group": "Pistols",
-        "damage": "3d4",
+        "damage": "4d4",
         "damageType": "energy",
         "ranged": true,
         "ignoresDR": false,

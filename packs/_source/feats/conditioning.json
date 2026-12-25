@@ -142,7 +142,15 @@
     "answers": [
       "attacked",
       "power"
-    ]
+    ],
+    "needScores": {
+      "str": 13,
+      "dex": 0,
+      "con": 13,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    }
   },
   "effects": [],
   "folder": null,

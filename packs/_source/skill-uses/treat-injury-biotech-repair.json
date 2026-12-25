@@ -16,16 +16,30 @@
       "Biotech Tool Kit"
     ],
     "only": "",
-    "against": "gm",
+    "against": "dc",
     "dc": 0,
     "defense": "",
     "opposed": "",
-    "dcs": [],
+    "dcs": [
+      {
+        "label": "First Aid",
+        "dc": 15
+      },
+      {
+        "label": "Perform Surgery",
+        "dc": 20
+      },
+      {
+        "label": "Revivify",
+        "dc": 25
+      }
+    ],
     "adjust": [
       {
         "label": "Without the Biotech Specialist feat",
         "value": -5,
-        "to": "check"
+        "to": "check",
+        "auto": "noItem:biotech specialist"
       }
     ],
     "take10": true,

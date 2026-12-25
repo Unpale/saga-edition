@@ -56,7 +56,10 @@
     "onlyNotLightsaber": false,
     "onlyNames": [],
     "onlyCategories": [],
-    "improves": []
+    "improves": [],
+    "onlyHas": [
+      "oneHand"
+    ]
   },
   "effects": [],
   "folder": null,

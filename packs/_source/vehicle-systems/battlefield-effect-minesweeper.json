@@ -59,7 +59,11 @@
         "type": "equipment",
         "condition": "to find mines",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "perception-search",
+          "perception-notice-targets"
+        ]
       }
     ],
     "effects": [],

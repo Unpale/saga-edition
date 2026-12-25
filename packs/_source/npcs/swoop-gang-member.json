@@ -68,7 +68,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 4/Scoundrel 1</p><ul><li>Carries: Nebulon-Q Swoop Racer</li></ul>"
+    "notes": "<p>Medium Nonheroic 4/Scoundrel 1</p><ul><li>Carries: @UUID[Compendium.saga-edition.vehicles.Actor.sagaV613f19b17fb]{Nebulon-Q Swoop Racer}</li></ul>"
   },
   "prototypeToken": {
     "name": "Swoop Gang Member",

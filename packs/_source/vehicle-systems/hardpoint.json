@@ -81,24 +81,36 @@
         "useSkill": ""
       },
       {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Hardpoints: DC 15 and 1 minute to swap a payload",
+        "target": "checkDc",
+        "value": 25,
+        "condition": "an empty hardpoint folded away",
         "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.stealth",
-        "value": 0,
-        "condition": "Hardpoints: an empty hardpoint folds away and takes a DC 25 Perception or Use Computer check, modified by range, to notice",
-        "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "perception-notice-targets",
+          "use-computer-use-sensors"
+        ]
       }
     ],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>An external array of four mounts for missiles, torpedoes, bombs, mines (1 mount each, 2 if limited to Colossal or larger ships) or drop tanks. An array counts as one weapon; arrays with the same load can be fire-linked. Swapping a payload is DC 15 Mechanics and 1 minute. Loaded arrays above the ship's cost modifier, up to twice it, are a heavy load. Each step down the condition track from damage loses half the payload.</p>"
+    "description": "<p>An external array of four mounts for missiles, torpedoes, bombs, mines (1 mount each, 2 if limited to Colossal or larger ships) or drop tanks. An array counts as one weapon; arrays with the same load can be fire-linked. Swapping a payload is DC 15 Mechanics and 1 minute. Loaded arrays above the ship's cost modifier, up to twice it, are a heavy load. Each step down the condition track from damage loses half the payload.</p>",
+    "grantsUses": [
+      "mechanics-swap-hardpoint-payload"
+    ]
   },
   "effects": [],
   "folder": null,

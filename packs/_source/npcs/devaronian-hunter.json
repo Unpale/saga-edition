@@ -68,18 +68,21 @@
     "skills": {
       "climb": {
         "trained": true,
-        "misc": 0
+        "misc": -2
       },
       "jump": {
         "trained": true,
-        "misc": 0
+        "misc": -2
       },
       "perception": {
         "trained": true,
         "misc": 0
+      },
+      "initiative": {
+        "misc": -2
       }
     },
-    "notes": "<p>Medium Devaronian Nonheroic 6/Soldier 5</p><p>Dark Side Score 5</p><p>Special actions: Natural Curiosity</p><p><strong>Differences from the printed block</strong></p><ul><li>Climb: +13 here, +11 printed</li><li>Jump: +13 here, +11 printed</li></ul>"
+    "notes": "<p>Medium Devaronian Nonheroic 6/Soldier 5</p><p>Dark Side Score 5</p><p>Special actions: Natural Curiosity</p>"
   },
   "prototypeToken": {
     "name": "Devaronian Hunter",

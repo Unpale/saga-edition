@@ -141,7 +141,7 @@ export function drawCard(message, html) {
   const pw = message.flags?.["saga-edition"]?.power;
   const left = (mine && pw?.attacks) ? pw.attacks - (pw.attacksMade ?? 0) : 0;
   const strikes = (left > 0) ? [`<button type="button" class="sc-key" data-saga-power-attack="1" data-tooltip="${esc(game.i18n.localize("SAGA.ForcePower.attackTip"))}">${esc((pw.attacks > 1)
-    ? game.i18n.format("SAGA.ForcePower.attackButtonOf", { n: (pw.attacksMade ?? 0) + 1, of: pw.attacks }) : game.i18n.localize("SAGA.ForcePower.attackButton"))}</button>`] : [];
+    ? game.i18n.format("SAGA.ForcePower.attackButtonOf", { n: (pw.attacksMade ?? 0) + 1, of: pw.attacks }) : (pw.attackLabel || game.i18n.localize("SAGA.ForcePower.attackButton")))}</button>`] : [];
   // What this attack sets off, for the one who made it and the one it was made against.
   const all = c.attack ? cardOffers(message) : [], answers = answersOn(message).length;
   const after = all.filter(o => !o.answer).map(o => `<button type="button" class="sc-key" data-saga-card-trigger="${esc(JSON.stringify({ actor: o.actor, other: o.other, item: o.item, index: o.index }))}">${esc(o.label)}</button>`);
@@ -185,18 +185,25 @@ export function drawHazard(message, html) {
     dm ? `<div class="sc-cell"><span class="sc-l">${C("damage")}</span><b class="sc-n dm">${dm.total}</b><small>${esc([gm ? dm.formula : "", ...(said.ignores ?? [])].filter(Boolean).join(" \u00b7 "))}</small></div>` : ""
   ].filter(Boolean);
   const rows = (k.rows ?? []).map(r => {
-    const what = r.immune ? `${H("immune")}${r.by ? ` (${r.by})` : ""}` : a ? C(r.hit ? "hit" : "miss") : H("affected");
-    return `<div class="sc-row"><b>${esc(r.name)}</b><span class="${r.immune ? "" : r.hit ? "bad" : "good"}">${esc(what)}${(gm && a && !r.immune && Number.isFinite(r.defense)) ? ` <small>${r.defense}</small>` : ""}${r.amount ? ` \u00b7 ${r.amount}` : ""}${(r.more && r.amount) ? ` <small>${esc(game.i18n.format("SAGA.Template.twoMore", { n: r.more }))}</small>` : ""}${r.reason ? ` <small>${esc(game.i18n.localize(`SAGA.Area.reason.${r.reason}`))}</small>` : ""}</span></div>`;
+    // (from: the immunity that turned it away; older cards kept it in by.)
+    const from = r.from ?? ((typeof r.by === "string") ? r.by : "");
+    const what = r.spared ? H("spared") : r.immune ? `${H("immune")}${from ? ` (${from})` : ""}` : a ? C(r.hit ? "hit" : "miss") : H("affected");
+    // (Its attack counted for more or less against this creature: said.)
+    const counted = (a && !r.immune && Number.isFinite(r.total) && (r.total !== a.total)) ? ` <small>${esc(H("countsAs", { n: r.total }))}</small>` : "";
+    return `<div class="sc-row"><b>${esc(r.name)}</b><span class="${r.immune ? "" : r.hit ? "bad" : "good"}">${esc(what)}${counted}${(gm && a && !r.immune && Number.isFinite(r.defense)) ? ` <small>${r.defense}</small>` : ""}${r.amount ? ` \u00b7 ${r.amount}` : ""}${(r.more && r.amount) ? ` <small>${esc(game.i18n.format("SAGA.Template.twoMore", { n: r.more }))}</small>` : ""}${r.reason ? ` <small>${esc(game.i18n.localize(`SAGA.Area.reason.${r.reason}`))}</small>` : ""}${r.also?.length ? ` \u00b7 ${esc(r.also.join("; "))}` : ""}</span></div>`;
   }).join("") || (k.nobody ? `<p class="sc-quiet">${esc(game.i18n.localize("SAGA.Area.nobody"))}</p>` : "");
-  const out = [said.onHit ? [H("onHit"), said.onHit] : null, said.onMiss ? [H("onMiss"), said.onMiss] : null, said.recurs ? [H("recurs"), said.recurs] : null].filter(Boolean);
+  const out = [said.onHit ? [H("onHit"), said.onHit] : null, said.onMiss ? [H("onMiss"), said.onMiss] : null, said.recurs ? [H("recurs"), said.recurs] : null, said.then ? [H("thenLabel"), said.then] : null, said.thing ? [H("theThing"), said.thing] : null].filter(Boolean);
   const foot = [
     k.applied ? "" : `<button type="button" class="sc-main" data-saga-hazard-apply="1">${esc(H("apply"))}</button>`,
     ...(k.skills ?? []).map((s, i) => `<button type="button" class="sc-key" data-saga-hazard-skill="${i}" data-tooltip="${esc(s.tip)}">${esc(s.label)}</button>`),
-    k.join ? `<button type="button" class="sc-minor" data-saga-hazard-join="1" data-tooltip="${esc(H("joinTip"))}">${esc(H("join"))}</button>` : ""
+    ...((gm ? k.saidRiders : null) ?? []).map(x => `<button type="button" class="sc-minor" data-saga-hazard-said="${x.i}">${esc(x.label)}</button>`),
+    k.join ? `<button type="button" class="sc-minor" data-saga-hazard-join="1" data-tooltip="${esc(H("joinTip"))}">${esc(H("join"))}</button>` : "",
+    k.endAction ? `<button type="button" class="sc-key" data-saga-hazard-end="1">${esc(H("endBy", { action: game.i18n.localize(`SAGA.Action.${k.endAction}`) }))}</button>` : "",
+    (k.then?.name && gm) ? `<button type="button" class="sc-minor" data-saga-hazard-then="1">${esc(H("thenButton", { name: k.then.name }))}</button>` : ""
   ].filter(Boolean);
   html.classList.add("saga-card-message");
   body.innerHTML = `<div class="saga-card">
-    <header class="sc-head"><b>${esc(k.hazard.name)}${(k.spent > 1) ? ` \u00d7 ${k.spent}` : ""}</b><small>${esc([said.cl, k.again ? H("again") : ""].filter(Boolean).join(" \u00b7 "))}</small></header>
+    <header class="sc-head"><b>${esc(k.hazard.name)}${(k.spent > 1) ? ` \u00d7 ${k.spent}` : ""}</b><small>${esc([said.cl, said.variant, k.again ? H("again") : ""].filter(Boolean).join(" \u00b7 "))}</small></header>
     ${cells.length ? `<div class="sc-cells">${cells.join("")}</div>` : ""}
     ${rows ? `<div class="sc-rows">${rows}</div>` : ""}
     ${(out.length || said.special) ? `<div class="sc-out">${out.map(([label, text]) => `<p><span class="sc-l">${esc(label)}</span> ${esc(text)}</p>`).join("")}${said.special ? `<p class="sc-quiet">${esc(said.special)}</p>` : ""}</div>` : ""}

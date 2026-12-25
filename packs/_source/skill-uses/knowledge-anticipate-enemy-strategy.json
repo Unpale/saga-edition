@@ -30,6 +30,7 @@
     "common": false,
     "shortcut": "combat",
     "retryWait": "",
-    "retryPer": "target"
+    "retryPer": "target",
+    "learns": "gm"
   }
 }

@@ -39,7 +39,10 @@
         "condition": "to find mines and other planted explosives",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "onlyFor": [
+          "search"
+        ]
       }
     ],
     "effects": [],

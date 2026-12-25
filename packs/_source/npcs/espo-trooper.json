@@ -51,10 +51,10 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": 2
       },
       "fortitude": {
-        "misc": 0
+        "misc": -1
       },
       "will": {
         "misc": 0
@@ -71,7 +71,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 6</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 13 here, 15 printed</li><li>Fortitude: 12 here, 11 printed</li></ul>"
+    "notes": "<p>Medium Nonheroic 6</p>"
   },
   "prototypeToken": {
     "name": "Espo Trooper",

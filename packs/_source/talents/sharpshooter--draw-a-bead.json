@@ -55,7 +55,10 @@
         "action": "",
         "markLimit": 1,
         "uses": "1",
-        "usesPer": "round"
+        "usesPer": "round",
+        "markNeeds": [
+          "beyondPointBlank"
+        ]
       }
     ],
     "grantedSkills": [],

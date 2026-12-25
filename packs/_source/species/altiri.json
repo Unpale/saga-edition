@@ -38,7 +38,7 @@
         "target": "skill.persuasion",
         "value": 0,
         "formula": "max(0, @abilities.cha.mod)",
-        "condition": "against Humans and Near-Humans (Visually Striking: Charisma bonus doubled)",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -51,8 +51,11 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
-        "action": ""
+        "action": "",
+        "targetIs": [
+          "species:human",
+          "species:near-human"
+        ]
       }
     ],
     "effects": [],

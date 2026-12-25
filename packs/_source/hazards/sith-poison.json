@@ -38,7 +38,7 @@
         "ends": true
       }
     ],
-    "special": "Five failed attacks in a row neutralize it by themselves.",
+    "special": "",
     "description": "<p>A poison for Force-users: after its first hit it strikes at the will whenever a Force Point is spent.</p>",
     "kinds": [
       "contact",

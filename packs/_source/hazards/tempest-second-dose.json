@@ -31,7 +31,7 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "A creature moved to the bottom of the condition track by this dies. The persistent condition is removed only by 8 hours of rest.",
+    "special": "",
     "kinds": [
       "ingested"
     ],
@@ -39,6 +39,33 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>Too much tempest in one day.</p>"
+    "description": "<p>Too much tempest in one day.</p>",
+    "riders": [
+      {
+        "on": "bottom",
+        "margin": 0,
+        "label": "dies",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": true,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ],
+    "persistentNote": "only 8 hours of rest"
   }
 }

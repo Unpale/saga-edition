@@ -34,6 +34,9 @@ export const blank = () => ({ day: 1, period: null, jobs: [], log: [] });
 /** Everyone in a job: the one doing it, then the helpers. */
 export const crewOf = job => [job.actor, ...(job.helpers ?? [])];
 
+/** The period a stretch of so many days is, from a day on: a part of a day counts as a day. */
+export const periodFor = (day, days, label) => ({ label, from: day, to: day + Math.max(1, Math.ceil(days)) - 1 });
+
 /** The working hours a character has given away on a day, to their own jobs and to those they help with. */
 export function loadOn(state, who, day, { except = "" } = {}) {
   return (state.jobs ?? []).filter(j => (j.id !== except) && crewOf(j).includes(who)).reduce((sum, j) => sum + (Number(j.alloc?.[day]) || 0), 0);
@@ -213,6 +216,13 @@ async function finalTotals(job, who) {
 /** Carry a job out, now that it is known how its checks went. */
 async function carryOut(job, made, totals = [], aid = []) {
   if ( job.kind === "custom" ) return (job.checks > 0) ? D(made.every(Boolean) ? "made" : "failed") : D("spent");
+  // A Force regimen: its hours are over, and its Use the Force check is made now, with what it gives for the next day.
+  if ( job.kind === "regimen" ) {
+    const actor = await fromUuid(job.actor), item = actor?.items.get(job.ref?.item);
+    if ( !item ) return D("gone");
+    await (await import("./force.mjs")).performRegimen(actor, item);
+    return D("regimenDone");
+  }
   return D("gone");
 }
 
@@ -402,8 +412,10 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
 export async function addActivity(actor) {
   if ( !actor?.isOwner ) return;
   const skills = Object.keys(SAGA.skills).map(key => [key, game.i18n.localize(`SAGA.Skill.${key}`)]).sort((a, b) => a[1].localeCompare(b[1]));
+  const regimens = (actor.itemTypes?.forceRegimen ?? []).slice().sort((a, b) => a.name.localeCompare(b.name));
   const picked = await foundry.applications.api.DialogV2.prompt({ window: { title: D("activityTitle", { name: actor.name }), icon: "fa-solid fa-calendar-plus" }, classes: ["saga", "saga-roll-window"], position: { width: 460 }, rejectClose: false,
     content: `<div class="saga-roll-dialog">
+      ${regimens.length ? `<div class="form-group"><label>${escape(D("actRegimen"))}</label><div class="form-fields"><select name="regimen"><option value="">${escape(D("actRegimenNone"))}</option>${regimens.map(r => `<option value="${r.id}">${escape(r.name)}${r.system.time ? ` (${escape(r.system.time)})` : ""}</option>`).join("")}</select></div></div>` : ""}
       <div class="form-group"><label>${escape(D("actWhat"))}</label><div class="form-fields"><input type="text" name="label" placeholder="${escape(D("actWhatHint"))}" autofocus></div></div>
       <div class="form-group"><label>${escape(D("actHours"))}</label><div class="form-fields"><input type="number" name="hours" min="0.25" max="${cap()}" step="0.25" value="${cap()}"></div></div>
       <div class="form-group"><label>${escape(D("actDays"))}</label><div class="form-fields"><input type="number" name="days" min="1" step="1" value="1"></div></div>
@@ -412,6 +424,9 @@ export async function addActivity(actor) {
         <input type="number" name="dc" min="1" step="1" value="15" aria-label="DC" data-tooltip="DC"></div></div>
       <p class="hint">${escape(D("actHint"))}</p></div>`,
     ok: { label: D("activity"), callback: (ev, button) => new foundry.applications.ux.FormDataExtended(button.form).object } });
+  // A Force regimen the character knows: its own hours, and its check when they are over.
+  const regimen = picked?.regimen ? actor.items.get(picked.regimen) : null;
+  if ( regimen ) return schedule({ kind: "regimen", actor: actor.uuid, ref: { actor: actor.uuid, item: regimen.id }, label: regimen.name, hours: Math.min(cap(), SAGA.downtime.regimenHours[regimen.system.time] ?? Math.max(0.25, Number(picked.hours) || 1)), from: stateNow().day, checks: 0, dc: 0, skill: "useTheForce", take10: false, take20: false, shared: false });
   const label = String(picked?.label ?? "").trim();
   if ( !picked || !label ) return picked ? ui.notifications.warn(D("actNeedsName")) : null;
   const hours = Math.min(cap(), Math.max(0.25, Number(picked.hours) || cap())), days = Math.max(1, Math.floor(Number(picked.days) || 1)), from = stateNow().day;
@@ -452,7 +467,24 @@ export function openDowntime() {
 
 /* -------------------------------------------- */
 
+/**
+ * A jump through hyperspace was plotted for the party's ship (the jump's own card, galaxy.mjs): the days it takes are a
+ * period on the calendar from today. (The active GM's client.)
+ */
+async function jumpPeriod(message) {
+  const g = message.flags?.[ID]?.galaxy, uuid = message.flags?.[ID]?.jumped;
+  if ( (g?.kind !== "jump") || !(g.days > 0) || !uuid || !downtimeOn() || !game.users.activeGM?.isSelf ) return;
+  const ship = await fromUuid(uuid);
+  if ( !ship ) return;
+  let chartShip = "";
+  try { chartShip = (await import("./galaxy.mjs")).stateNow().ship ?? ""; } catch ( err ) { chartShip = ""; }
+  const { ours } = await import("./jump.mjs"), crewed = (ship.system?.stations ?? []).some(st => st.actor && fromUuidSync(st.actor)?.hasPlayerOwner);
+  if ( !ours({ chartShip, ship: ship.uuid, playerOwned: ship.hasPlayerOwner || crewed }) ) return;
+  return change(s => ({ ...s, period: periodFor(s.day, g.days, D("jumpLabel")) }));
+}
+
 export function registerDowntime() {
+  Hooks.on("createChatMessage", message => { jumpPeriod(message); });
   game.settings.register(ID, "downtime", { name: "SAGA.Settings.downtime.name", hint: "SAGA.Settings.downtime.hint", scope: "world", config: true, type: Boolean, default: true, requiresReload: true });
   game.settings.register(ID, "downtimeState", { scope: "world", config: false, type: Object, default: blank(),
     onChange: () => {
@@ -482,5 +514,5 @@ export function registerDowntime() {
   }));
 
   // A button for it in the system's menu, for a GM with no sheet open.
-  addTool("sagaDowntime", { title: "SAGA.Downtime.title", icon: "fa-solid fa-calendar-days", when: downtimeOn, open: () => openDowntime() });
+  addTool("sagaDowntime", { group: "downtime", title: "SAGA.Downtime.title", icon: "fa-solid fa-calendar-days", when: downtimeOn, open: () => openDowntime() });
 }

@@ -1,6 +1,6 @@
 {
   "_id": "sagaU88e7a63890b",
-  "name": "Environmental Systems",
+  "name": "Environmental Systems (Cold Weather)",
   "type": "upgrade",
   "img": "icons/svg/upgrade.svg",
   "system": {
@@ -25,20 +25,12 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "defense.fortitude",
-        "value": 0,
-        "condition": "Environmental Systems: immune to the effects of extreme cold or extreme heat (whichever system is fitted)",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Comes as either a cold-weather or a warm-weather system, chosen when fitted. The wearer is immune to the effects of extreme cold or extreme heat, as chosen. Both can be fitted to one suit as two separate upgrades.</p>",
+    "description": "<p>A cold-weather system fitted to a suit of armor: the wearer is immune to the effects of extreme cold. The warm-weather system is an upgrade of its own; one suit can have both.</p>",
     "prefix": "Climate-Controlled",
     "costShare": 0,
     "onlyTypes": [],
@@ -56,7 +48,10 @@
     "onlyNotLightsaber": false,
     "onlyNames": [],
     "onlyCategories": [],
-    "improves": []
+    "improves": [],
+    "immune": [
+      "cold"
+    ]
   },
   "effects": [],
   "folder": null,

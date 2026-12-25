@@ -16,6 +16,9 @@
     "untrainedBonus": 0,
     "language": "Dosh",
     "modifiers": [],
-    "description": "<p>Raised on a world that is not the usual home of your species. Two of its relevant skills become class skills, and you know its language.</p>"
+    "description": "<p>Raised on a world that is not the usual home of your species. Two of its relevant skills become class skills, and you know its language.</p>",
+    "homeOf": [
+      "Trandoshan"
+    ]
   }
 }

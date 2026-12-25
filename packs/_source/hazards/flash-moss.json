@@ -20,7 +20,7 @@
     "steps": 0,
     "persistent": false,
     "prone": false,
-    "effect": "Blinded for 1d6 rounds.",
+    "effect": "",
     "missEffect": "",
     "recurs": "other",
     "recurrence": "Can go off again every 1d6 hours.",
@@ -51,6 +51,34 @@
     "kinds": [
       "contact"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "hit",
+        "margin": 0,
+        "label": "",
+        "statuses": [
+          "blind"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "1d6",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

@@ -32,7 +32,7 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Every 5 rounds it flares up: use Incinerator (Flare).",
+    "special": "",
     "kinds": [
       "heat"
     ],
@@ -40,6 +40,7 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A room-sized furnace for waste.</p>"
+    "description": "<p>A room-sized furnace for waste.</p>",
+    "alongside": "Incinerator (Flare)"
   }
 }

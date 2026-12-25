@@ -48,7 +48,12 @@
         "condition": "to overcome communications jamming",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "onlyFor": [
+          "use-computer-jam-comlinks",
+          "use-computer-access-and-reprogram-electronic-device",
+          "use-computer-electronic-sabotage"
+        ]
       }
     ],
     "effects": [],

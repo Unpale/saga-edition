@@ -53,4 +53,8 @@ eq("no attack trade for one who has it", F.tradesFrom(molds, "A", { feats: new S
 const owed = [{ id: "c", allFeats: ["Coordinated Attack"], allBab: 2, allSpecies: "" }, { id: "k", allFeats: ["Powerful Charge"], allBab: 0, allSpecies: "Akk Dog" }];
 eq("feats owed wait for the attack bonus", [F.featsOwed(owed, { species: "Human", bab: 1 }).length, F.featsOwed(owed, { species: "Human", bab: 2 }).length, F.featsOwed(owed, { species: "akk dog", bab: 2 }).length], [0, 1, 2]);
 eq("a free square", F.besideOf({ x: 100, y: 100 }, [{ x: 0, y: 0, w: 100, h: 100 }, { x: 100, y: 100, w: 100, h: 100 }], 100), { x: 100, y: 0 });
+// A follower sent straight at a creature (Diversion Attack): a square at a time, a diagonal step past the first counting as two.
+eq("straight at its mark: six squares of speed", F.wayToward({ x: 3.5, y: 6.5 }, { x: 12.5, y: 6.5 }, 6).length, 6);
+eq("on the diagonal six squares are three steps", F.wayToward({ x: 0, y: 0 }, { x: 5, y: 5 }, 6), [{ x: 1, y: 1 }, { x: 2, y: 2 }, { x: 3, y: 3 }]);
+eq("no farther than the mark", F.wayToward({ x: 0, y: 0 }, { x: 2, y: 0 }, 6).length, 2);
 console.log(`${pass} pass, ${fail} fail`);

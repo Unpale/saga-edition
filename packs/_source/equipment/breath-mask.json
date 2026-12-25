@@ -39,13 +39,6 @@
         "condition": "Breath Mask: 1 hour of air",
         "group": "",
         "useSkill": ""
-      },
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "DC 10 to replace a Breath Mask's filter or atmosphere canister",
-        "group": "",
-        "useSkill": ""
       }
     ],
     "effects": [],
@@ -56,7 +49,10 @@
     "immune": [
       "inhaledPoison"
     ],
-    "wear": "body"
+    "wear": "body",
+    "grantsUses": [
+      "mechanics-replace-breath-mask-filter"
+    ]
   },
   "effects": [],
   "folder": null,

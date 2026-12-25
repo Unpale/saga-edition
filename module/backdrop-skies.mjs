@@ -44,15 +44,20 @@ export function skyChoice(look, chosen, photos = true) {
  * several skies. A quarter-turn that would need the picture much larger than lying as it is, is not taken.
  * Returns `{ quarter, flipX, flipY, scale, x, y }`: the picture's middle at x, y, drawn `scale` times its size.
  */
-export function skyPlacement(seed, w, h, width, height) {
+export function skyPlacement(seed, w, h, width, height, by = {}) {
   let a = (Math.trunc(Number(seed)) || 1) >>> 0;
   const next = () => { a = (Math.imul(a ^ (a >>> 15), 2246822507) + 0x6D2B79F5) >>> 0; a ^= a >>> 13; return (a >>> 0) / 4294967296; };
   next();
   const need = q => (q % 2) ? Math.max(width / h, height / w) : Math.max(width / w, height / h);
   const least = Math.min(need(0), need(1)), turns = [0, 1, 2, 3].filter(q => need(q) <= least * 1.25);
-  const quarter = turns[Math.floor(next() * turns.length)], scale = need(quarter);
+  // What the GM changed by hand comes on top of what the seed chose: quarter turns, a zoom in hundredths, a shift in hundredths of the map.
+  const quarter = (turns[Math.floor(next() * turns.length)] + (Math.trunc(Number(by.turn)) || 0)) % 4, scale = need(quarter) * Math.max(1, (Number(by.zoom) || 100) / 100);
   const ew = ((quarter % 2) ? h : w) * scale, eh = ((quarter % 2) ? w : h) * scale;
-  return { quarter, flipX: next() < 0.5, flipY: next() < 0.5, scale, x: width / 2 + (next() - 0.5) * (ew - width), y: height / 2 + (next() - 0.5) * (eh - height) };
+  const flipX = next() < 0.5, flipY = next() < 0.5, fx = next(), fy = next();
+  // The picture always covers the map: a shift stops where its edge would come into view.
+  const within = (at, size, extent) => Math.min(extent / 2, Math.max(size - extent / 2, at));
+  return { quarter, flipX, flipY, scale, x: within(width / 2 + (fx - 0.5) * (ew - width) + width * (Number(by.dx) || 0) / 100, width, ew),
+    y: within(height / 2 + (fy - 0.5) * (eh - height) + height * (Number(by.dy) || 0) / 100, height, eh) };
 }
 
 /** How bright a photograph is shown: about half, so the map reads over it, following the scene's brightness. */

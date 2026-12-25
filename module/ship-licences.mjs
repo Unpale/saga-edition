@@ -73,9 +73,11 @@ export function paperNeed(kind, { expedited = false, weapon = null } = {}, p = P
 export const missingFor = (kind, has, p = PAPERS) => (p[kind]?.needs ?? []).filter(k => !has[k]);
 
 /** Why a ship fails its inspection, as far as its sheet shows: systems out of order, illegal ones fitted. [] : nothing against it. */
-export function inspection(systems, p = PAPERS) {
+export function inspection(systems, p = PAPERS, { podsOut = 0, military = false } = {}) {
+  // Escape pods taken out: against the law on anything but a military craft.
+  const pods = ((podsOut > 0) && !military) ? [{ why: "pods", names: [String(podsOut)] }] : [];
   const out = systems.filter(s => s.out).map(s => s.name), illegal = systems.filter(s => ratingOfWords(s.availability, p) === "illegal").map(s => s.name);
-  return [...(out.length ? [{ why: "out", names: out }] : []), ...(illegal.length ? [{ why: "illegal", names: illegal }] : [])];
+  return [...(out.length ? [{ why: "out", names: out }] : []), ...(illegal.length ? [{ why: "illegal", names: illegal }] : []), ...pods];
 }
 
 /** What an application came to: the paper as it is kept. */
@@ -135,7 +137,7 @@ export async function fileFor(kind, actor, ship, { expedited = false } = {}) {
   if ( lots.some(l => l.state === "refused") && warn(P("warn.refused")) ) return false;
   const has = { captain: shown(paperOf(actor, "captain"), now()), operating: shown(paperOf(ship, "operating"), now()) }, lack = missingFor(kind, has);
   if ( lack.length && warn(P("warn.needs", { what: lack.map(k => P(`kind.${k}`)).join(", ") })) ) return false;
-  const faults = (kind === "operating") ? inspection(systemsOf(ship)) : [];
+  const faults = (kind === "operating") ? inspection(systemsOf(ship), undefined, { podsOut: ship.flags?.[ID]?.gained?.podsOut ?? 0, military: ratingOfWords(ship.system?.availability) === "military" }) : [];
   if ( faults.length && warn(P("warn.inspection", { what: faults.map(f => `${P(`fault.${f.why}`)}: ${f.names.join(", ")}`).join("; ") })) ) return false;
   const { promptCheck } = await import("./rolls.mjs"), { settle } = await import("./upgrades.mjs"), { changeCredits } = await import("./ledger.mjs");
   for ( const { need, weapon } of lots ) {

@@ -247,7 +247,7 @@ export function openOrganizations({ id = "", tab = "" } = {}) {
 }
 
 export function registerOrganizationWindow() {
-  addTool("sagaOrg", { title: "SAGA.Org.title", icon: "fa-solid fa-people-roof", open: () => openOrganizations(), when: () => game.user.isGM || organizations().some(visible) });
+  addTool("sagaOrg", { group: "session", title: "SAGA.Org.title", icon: "fa-solid fa-people-roof", open: () => openOrganizations(), when: () => game.user.isGM || organizations().some(visible) });
   onRelay("orgSkill", ({ org, uuid, skill }, user) => actorOf(uuid)?.testUserPermission(user, "OWNER") ? change(org, o => { const m = o.members.find(x => x.uuid === uuid); if ( !m ) return false; m.skill = skill; }) : false);
   let soon = null;
   Hooks.on("saga.orgChanged", () => { clearTimeout(soon); soon = setTimeout(() => { if ( app?.rendered ) app.render(); }, 40); });

@@ -63,10 +63,10 @@
         "naturalArmor": 8
       },
       "fortitude": {
-        "misc": 0
+        "misc": 4
       },
       "will": {
-        "misc": 0
+        "misc": 4
       }
     },
     "skills": {
@@ -77,7 +77,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Subterranean Beast 4</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 12 here, 16 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 13 here, 17 printed — the block adds the beast's level, which beasts do not add to their defenses</li></ul>"
+    "notes": "<p>Medium Subterranean Beast 4</p>"
   },
   "prototypeToken": {
     "name": "Shyrack",
@@ -213,7 +213,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +6 to hit, 1d6+3.</p>"
+        "description": "<p>Listed at +6 to hit, 1d6+3.</p>",
+        "damageMisc": -2
       },
       "_id": "ec94304c9d5dd7eb",
       "folder": null,

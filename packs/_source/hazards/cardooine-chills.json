@@ -45,12 +45,13 @@
         "ends": true
       }
     ],
-    "special": "A creature that has been cured of it cannot catch it again.",
+    "special": "",
     "description": "<p>A common, mostly mild airborne disease.</p>",
     "kinds": [
       "atmosphere",
       "disease"
     ],
-    "grade": null
+    "grade": null,
+    "curedForGood": true
   }
 }

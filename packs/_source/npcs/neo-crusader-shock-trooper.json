@@ -56,7 +56,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": 1
       },
       "fortitude": {
         "misc": 0
@@ -74,9 +74,12 @@
       },
       "pilot": {
         "trained": true
+      },
+      "initiative": {
+        "misc": 8
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 3</p><p>Speed: 4 Squares (Jet Pack)</p><p><strong>Differences from the printed block</strong></p><ul><li>Vibrodagger: +8 here, +7 printed</li><li>Vibroblade: +8 here, +7 printed</li><li>Frag Grenade: +8 here, +4 printed</li><li>Reflex: 21 here, 22 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 3</p><p>Speed: 4 Squares (Jet Pack)</p>"
   },
   "prototypeToken": {
     "name": "Neo-Crusader Shock Trooper",
@@ -1231,7 +1234,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "attackMisc": -1
       },
       "effects": [],
       "folder": null,
@@ -1301,7 +1305,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "attackMisc": -1
       },
       "effects": [],
       "folder": null,
@@ -1374,7 +1379,9 @@
         "form": "",
         "stackable": true,
         "quantity": 2,
-        "plural": "Frag Grenades"
+        "plural": "Frag Grenades",
+        "attackMisc": -4,
+        "damageMisc": -1
       },
       "effects": [],
       "folder": null,

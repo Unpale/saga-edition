@@ -38,7 +38,8 @@ const signed = n => `${n >= 0 ? "+" : "−"}${Math.abs(n)}`;
 
 /** Whether a creature is untouched by a hazard that harms only the living. */
 export function immuneTo(h, target) {
-  return (!!h.livingOnly && (!!target.droid || !!target.vehicle)) || !!immunityTo(h, target);
+  // (One that works through bare skin spares whoever wears armor sealed against the air: `bareSkinOnly`.)
+  return (!!h.livingOnly && (!!target.droid || !!target.vehicle)) || (!!h.bareSkinOnly && !!target.sealed) || !!immunityTo(h, target);
 }
 
 /** The immunity of the creature's that turns the hazard away, by the kinds of effect the hazard is. */
@@ -52,7 +53,8 @@ export function defenseAgainst(h, target) {
   const total = (typeof d === "number") ? d : (d?.total ?? 10);
   // (What guards it against hazards, or against this kind of them, and is not in the figure on its sheet.)
   const more = target.guards?.(h.defense, ["hazard", ...[...(h.kinds ?? [])]]) ?? 0;
-  return total + more - ((h.ignoresEquipment && (typeof d === "object")) ? (d?.armor ?? 0) : 0);
+  // (Armor sealed against the air still counts against one that says so: leeches.)
+  return total + more - ((h.ignoresEquipment && (typeof d === "object") && !(h.sealedCounts && target.sealed)) ? (d?.armor ?? 0) : 0);
 }
 
 /**
@@ -65,15 +67,85 @@ export function defenseAgainst(h, target) {
  */
 export function judgeHazard(h, target, roll, damage = 0) {
   if ( immuneTo(h, target) ) return { immune: true, entry: immunityTo(h, target), hit: false, defense: null, amount: 0, steps: 0 };
-  if ( (h.attack === null) || (h.attack === undefined) || !h.defense || !roll ) return { immune: false, hit: true, defense: null, amount: damage, steps: h.steps ?? 0 };
-  const defense = defenseAgainst(h, target);
+  // What it is to a creature of this kind: left alone, hit without a roll, or attacked so much better or worse.
+  const v = versusFor(h, target);
+  if ( v.immune ) return { immune: true, spared: true, hit: false, defense: null, amount: 0, steps: 0 };
+  if ( v.sure ) roll = null;
+  else if ( roll && v.attack ) roll = { ...roll, total: roll.total + v.attack };
+  if ( (h.attack === null) || (h.attack === undefined) || !h.defense || !roll ) return { immune: false, hit: true, defense: null, amount: damage, steps: h.steps ?? 0, by: null };
+  const defense = defenseAgainst(h, target), told = v.attack ? { total: roll.total } : {};
   // Over an area it goes as any area attack: cover, Evasion, and a roll under 10 against nobody.
   if ( h.area && (h.defense === "reflex") ) {
     const o = areaOutcome({ ...roll, reflex: defense, cover: target.cover ?? "none", evasion: !!target.evasion, beside: !!target.beside });
-    return { immune: false, hit: o.hit, defense, amount: (o.hit || h.halfOnMiss) ? shareOf(damage, o.share) : 0, steps: o.hit ? (h.steps ?? 0) : 0, reason: o.reason };
+    return { immune: false, hit: o.hit, defense, amount: (o.hit || h.halfOnMiss) ? shareOf(damage, o.share) : 0, steps: o.hit ? (h.steps ?? 0) : 0, reason: o.reason, by: o.hit ? roll.total - defense : null, ...told };
   }
   const hit = (roll.natural === 20) || ((roll.natural !== 1) && (roll.total >= defense));
-  return { immune: false, hit, defense, amount: hit ? damage : (h.halfOnMiss ? Math.floor(damage / 2) : 0), steps: hit ? (h.steps ?? 0) : 0 };
+  // (Worn against heat and cold: half the damage and no step on a hit, nothing on a miss.)
+  const has = (list, key) => !!list && (list.has ? list.has(key) : [...list].includes(key));
+  if ( has(target.rules, "halvesTemperature") && [...(h.kinds ?? [])].some(kind => ["heat", "cold"].includes(kind)) ) return { immune: false, hit, defense, amount: hit ? Math.floor(damage / 2) : 0, steps: 0, by: hit ? roll.total - defense : null, reason: "tempered", ...told };
+  // (Evasion against what is no area but can be slipped: half on a hit, nothing on a miss.)
+  if ( h.evasion && target.evasion ) return { immune: false, hit, defense, amount: hit ? Math.floor(damage / 2) : 0, steps: hit ? (h.steps ?? 0) : 0, by: hit ? roll.total - defense : null, reason: "evasion", ...told };
+  return { immune: false, hit, defense, amount: hit ? damage : (h.halfOnMiss ? Math.floor(damage / 2) : 0), steps: hit ? (h.steps ?? 0) : 0, by: hit ? roll.total - defense : null, ...told };
+}
+
+/**
+ * What a hazard is to a creature of a kind (its `versus` lines): every line whose conditions the creature meets counts.
+ * @param {object} target   { species: string[], size, senses: string[], rules: Set|string[], statuses: Set|string[], attackMore }
+ * @returns {{attack: number, immune: boolean, sure: boolean}}
+ */
+export function versusFor(h, target = {}) {
+  const has = (list, key) => !!list && (list.has ? list.has(key) : [...list].includes(key));
+  const order = Object.keys(SAGA.sizes ?? {}), low = s => String(s ?? "").trim().toLowerCase();
+  const out = { attack: target.attackMore ?? 0, immune: false, sure: false, growDice: 0, killsAtThreshold: false };
+  for ( const x of (h.versus ?? []) ) {
+    if ( !(x.species || x.sizeUnder || x.sense || x.rule || x.status || x.armored) ) continue;
+    if ( x.armored && !target.armored ) continue;
+    if ( x.species && !(target.species ?? []).some(name => low(name) === low(x.species)) ) continue;
+    if ( x.sizeUnder && !(target.size && (order.indexOf(target.size) >= 0) && (order.indexOf(target.size) < order.indexOf(x.sizeUnder))) ) continue;
+    if ( x.sense && !(has(target.senses, x.sense) || has(target.rules, x.sense)) ) continue;
+    if ( x.rule && !has(target.rules, x.rule) ) continue;
+    if ( x.status && !has(target.statuses, x.status) ) continue;
+    out.attack += x.attack ?? 0; out.immune ||= !!x.immune; out.sure ||= !!x.sure; out.growDice = Math.max(out.growDice, x.growDice ?? 0); out.killsAtThreshold ||= !!x.killsAtThreshold;
+  }
+  return out;
+}
+
+/**
+ * The lines of "what else it does" that come about for one creature.
+ * @param {object} r       How it fared (judgeHazard): { immune, hit, by, amount }
+ * @param {object} state   The creature once that is done to it: { condition, bottom, hp, hits } (hits: how often it had hit it before)
+ * @returns {object[]}     The riders, each with its place in the list (i)
+ */
+export function ridersFor(h, r, { condition = 0, bottom = 5, hp = null, hits = 0, size = "" } = {}) {
+  if ( !r || r.immune ) return [];
+  const order = Object.keys(SAGA.sizes ?? {}), small = x => !x.sizeUnder || (!!size && (order.indexOf(size) < order.indexOf(x.sizeUnder)));
+  return (h.riders ?? []).map((x, i) => ({ ...x, i })).filter(x => small(x)).filter(x => (x.on === "always")
+    || ((x.on === "hit") && r.hit) || ((x.on === "miss") && !r.hit)
+    || ((x.on === "margin") && r.hit && (r.by !== null) && (r.by !== undefined) && (r.by >= (x.margin ?? 0)))
+    || ((x.on === "damaged") && (r.amount > 0))
+    || ((x.on === "bottom") && r.hit && (condition >= (bottom - (x.margin ?? 0))))
+    || ((x.on === "zero") && (r.amount > 0) && (hp !== null) && (hp <= 0))
+    || ((x.on === "hits") && r.hit && ((hits + 1) === (x.margin ?? 0))));
+}
+
+/** A hazard as it comes one of its ways, with a number added to its damage: what changes of its fields. */
+export function variantOf(h, v = null, plus = 0, moved = 0) {
+  let damage = v?.damage || h.damage || "";
+  // (By the squares its target moved this turn: nothing to one that stayed where it was, so many dice more for each square.)
+  if ( v?.perMoved ) damage = (moved > 0) ? moreDice(damage, v.perMoved * moved) : "";
+  if ( damage && ((v?.times ?? 1) > 1) ) damage = timesDamage(damage, v.times);
+  const add = part => { const s = String(part).trim(); damage = damage ? `${damage} ${/^[-+\u2212]/.test(s) ? `${s[0] === "+" ? "+" : "-"} ${s.slice(1).trim()}` : `+ ${s}`}` : s.replace(/^\+\s*/, ""); };
+  if ( v?.more ) add(v.more);
+  if ( plus ) add((plus > 0) ? `${plus}` : `-${Math.abs(plus)}`);
+  const attacks = (h.attack !== null) && (h.attack !== undefined);
+  return { attack: v?.sure ? null : attacks ? h.attack + (v?.attack ?? 0) : h.attack, damage, damageType: v?.damageType || h.damageType || "", ignoresSR: !!h.ignoresSR || !!v?.ignoresSR, variant: v?.label ?? "", variants: [], plus: "" };
+}
+
+/** What those aboard a craft take of what a hazard did to it: all of it or half of it on a hit, less the craft's damage threshold where it covers them. */
+export function aboardShare(h, r, { threshold = 0, covered = true } = {}) {
+  if ( !h.aboard || !r || r.immune ) return { amount: 0, less: 0 };
+  const base = (h.aboard === "half") ? (r.hit ? Math.floor((r.amount ?? 0) / 2) : 0) : (r.amount ?? 0), less = (h.aboardLess && covered) ? threshold : 0;
+  return { amount: Math.max(0, base - less), less: Math.min(base, less) };
 }
 
 /** Damage for so many of something: each count of dice, and each plain number, that many times. */
@@ -84,12 +156,16 @@ export const moreDice = (formula, n) => n ? String(formula ?? "").replace(/(\d+)
 /** Charges set off together: two dice more each time their number doubles. */
 export const togetherDice = n => (n > 1) ? 2 * Math.floor(Math.log2(n)) : 0;
 
+/** Those that come back when the GM says so (a mark on the creature's sheet), not by the count of a fight. */
+const SAID_BACK = ["minute", "hour", "day", "once", "other"];
 /** Whether a hazard comes back by itself for a creature it has hit. */
 export const lingers = h => ["turnStart", "ownerTurn", "initiative", "forcePoint", "minute", "hour", "day"].includes(h.recurs) || (h.skills ?? []).some(s => s.ends) || !!h.persistent;
 
 /** What a hazard is when it comes back: with no attack roll, against another defense, with neither damage nor steps, where it says so. */
-export function whenBack(h) {
-  const out = { ...h, attack: h.againSure ? null : (h.againAttack ?? h.attack), defense: h.againDefense || h.defense, damage: h.againDamage || h.damage };
+export function whenBack(h, back = 0) {
+  // (Its attack may rise each time it returns: a flood that deepens.)
+  const rises = (h.againAttackPer ?? 0) * (back + 1), base = h.againAttack ?? h.attack;
+  const out = { ...h, attack: h.againSure ? null : (((base === null) || (base === undefined)) ? base : base + rises), defense: h.againDefense || h.defense, damage: h.againDamage || h.damage, steps: h.againSteps || h.steps };
   return h.againHarmless ? { ...out, damage: "", steps: 0, prone: false, grabs: "", setsHazard: "", harmless: true } : out;
 }
 /** What a miss does to one that stays: "ends" it, leaves it to "stay" (or to come back for one it has not hit yet), or nothing (""). */
@@ -113,14 +189,108 @@ const rolledWorse = async (actor, h, roll) => {
   return { dice: again, roll: (again.total < roll.total) ? { natural: again.dice[0].results[0].result, total: again.total } : roll };
 };
 const targetOf = (actor, { area = "", cover = "none" } = {}) => ({ cover: ((cover !== "none") && actor.system.rules?.has("areaCover")) ? "total" : cover, evasion: !!actor.system.rules?.has("evasion"), defenses: actor.system.defenses, droid: !!(actor.system.noConstitution || actor.system.hasDroidSystems), vehicle: actor.type === "vehicle", immune: actor.system.immune ?? [],
+  species: (actor.items ?? []).filter(i => i.type === "species").map(i => i.name), size: actor.system.size ?? "", rules: actor.system.rules ?? new Set(), statuses: actor.statuses ?? new Set(), senses: sensesHad(actor), armored: (actor.items ?? []).some(i => (i.type === "armor") && i.system.equipped),
+  // (Sealed: what it wears keeps the air out. Off the ground: a craft that flies.)
+  sealed: (actor.items ?? []).some(i => (i.type === "armor") && i.system.equipped && [...(i.system.immune ?? [])].some(x => ["vacuum", "atmosphere"].includes(String(x?.kind ?? x?.key ?? x).toLowerCase()))),
+  ...((actor.type === "vehicle") && SAGA.craftIs?.(actor, "flies") ? { rules: new Set([...(actor.system.rules ?? []), "offGround"]) } : {}),
   guards: (defense, kinds) => rollModifiers(actor.system.modifiers?.reminders ?? [], [`defense.${defense}`], "", { skipPlain: true, kinds, when: area ? ["area"] : [] }).bonus });
+const sensesHad = actor => { const s = actor.system.sensed; return !s ? [] : (s instanceof Map) ? [...s.keys()] : Array.isArray(s) ? s.map(x => x.kind ?? x) : Object.keys(s); };
+/** The cause a persistent condition of its making is listed under: its name, with what takes it away. */
+const whyOf = hazard => hazard.system?.persistentNote ? `${hazard.name} (${hazard.system.persistentNote})` : hazard.name;
+/** How much better it attacks a creature because of what it left on it. */
+const attackMoreOn = (actor, hazard) => actor.effects.filter(e => (e.flags?.[ID]?.hazardRider === hazard.name)).reduce((n, e) => n + (e.flags[ID].attackMore ?? 0), 0);
 const touches = (a, b) => (a.x + a.w > b.x + 1) && (a.x < b.x + b.w - 1) && (a.y + a.h > b.y + 1) && (a.y < b.y + b.h - 1);
 const carried = actor => actor.effects.filter(e => e.flags?.[ID]?.hazard);
+/** Whether what was left on a creature ends by itself after its rounds (one that does not goes with the hazard). */
+const timed = e => Number.isFinite(e.duration?.value) && (e.duration.value > 0);
 
 /** Do to one creature what a hazard did to it. */
 export const applyHazard = (actor, hazard, r, o) => applyOne(actor, hazard, r, o);
 
-async function applyOne(actor, hazard, r, { released = false } = {}) {
+async function applyOne(actor, hazard, r, o = {}) {
+  if ( r.immune ) return [];
+  const h = hazard.system, bottom = SAGA.conditionTrack.length - 1;
+  const hits = carried(actor).find(e => e.flags[ID].hazard.name === hazard.name)?.flags[ID].hits ?? 0;
+  // (Put off by something on the creature: all of it waits.)
+  if ( await applyMain(actor, hazard, r, o) ) return [];
+  if ( r.again && h.againHarmless ) return [];
+  // (Damage as high as its damage threshold kills one it says so of: the unconscious in vacuum.)
+  if ( r.dies && !actor.statuses?.has("dead") ) await kills(actor, hazard);
+  // What else it does: first what the roll decides, then what the creature's state after all that decides.
+  const state = () => ({ condition: actor.system.condition ?? 0, bottom, hp: actor.system.hp?.value ?? null, hits, size: actor.system.size ?? "" }), late = ["bottom", "zero"], done = [];
+  for ( const x of ridersFor(h, r, state()).filter(x => !late.includes(x.on)) ) done.push(await ride(actor, hazard, x, o));
+  for ( const x of ridersFor(h, r, state()).filter(x => late.includes(x.on)) ) done.push(await ride(actor, hazard, x, o));
+  return done.filter(Boolean);
+}
+
+/** What a condition is called. */
+const statusName = id => game.i18n.localize(CONFIG.statusEffects.find(s => s.id === id)?.name ?? id);
+/** What a line of "what else it does" is called on the card. */
+const riderWord = x => x.label || [...(x.statuses ?? [])].map(statusName).join(", ") || (x.setsHazard ?? "") || (x.move ? H("movedShort", { n: x.move }) : "") || (x.kills ? H("riderKills") : "") || (x.steps ? H("steps", { steps: Math.abs(x.steps) }) : "") || (x.damage ?? "");
+
+/** One line of what else a hazard does, done to a creature. Returns what the card says of it. */
+async function ride(actor, hazard, x, { released = false } = {}) {
+  const h = hazard.system, Roll = foundry.dice.Roll, said = [riderWord(x)];
+  if ( x.damage && Roll.validate(x.damage) ) { const dice = await new Roll(x.damage).evaluate();
+    await applyDamageTo(actor, dice.total, { ignoreDR: !!h.ignoresDR, ignoreShield: !!h.ignoresSR, types: h.damageType ? [h.damageType] : [] });
+    if ( said[0] !== x.damage ) said.push(`${dice.total}`); else said[0] = H("moreDamage", { n: dice.total }); }
+  const update = {};
+  if ( x.steps && ("condition" in actor.system) ) update["system.condition"] = Math.clamp(actor.system.condition - x.steps, 0, SAGA.conditionTrack.length - 1);
+  if ( x.persistent && ("conditionPersistent" in actor.system) ) Object.assign(update, persistentFor(actor, whyOf(hazard)));
+  if ( Object.keys(update).length ) await actor.update(update);
+  if ( x.prone && !actor.statuses?.has("prone") && !(await import("./effects.mjs")).cannotFall(actor) ) { await actor.toggleStatusEffect("prone", { active: true }); (await import("./effects.mjs")).tellFallen(actor); }
+  if ( x.kills && !actor.statuses?.has("dead") ) await kills(actor, hazard, { final: !!x.final });
+  if ( x.setsHazard ) await sets(actor, hazard, x.setsHazard, released);
+  const token = tokenOf(actor);
+  if ( x.move && token && !(await moved(token, hazard, x)) ) said.push(H("notMoved"));
+  // What it leaves: on the creature for its rounds, or as long as the hazard is.
+  if ( [...(x.statuses ?? [])].length || [...(x.blocksActions ?? [])].length || [...(x.rules ?? [])].length || [...(x.immune ?? [])].length || x.target || x.attackMore ) {
+    const old = actor.effects.filter(e => (e.flags?.[ID]?.hazardRider === hazard.name) && (e.flags[ID].riderKey === x.i)).map(e => e.id);
+    if ( old.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", old);
+    const rounds = x.lasts || ((x.lastsDice && Roll.validate(x.lastsDice)) ? (await new Roll(x.lastsDice).evaluate()).total : 0);
+    const data = { name: x.label ? `${hazard.name}: ${x.label}` : hazard.name, img: hazard.img, description: riderWord(x), statuses: [...(x.statuses ?? [])],
+      flags: { [ID]: { hazardRider: hazard.name, riderKey: x.i, of: hazard.name, attackMore: x.attackMore ?? 0, immune: [...(x.immune ?? [])], blocksActions: [...(x.blocksActions ?? [])], from: hazard.ownerName || hazard.name, fromActor: hazard.owner ?? "", applies: "target",
+        rules: [...(x.rules ?? [])], modifiers: x.target ? [{ target: x.target, value: x.value ?? 0, type: "", condition: "", group: "", useSkill: "" }] : [] } } };
+    if ( rounds > 0 ) {
+      data.duration = { value: rounds, units: "rounds", expiry: "turnStart" };
+      const mine = game.combat?.started ? game.combat.getCombatantsByActor(actor)[0] : null;
+      if ( mine ) data.start = startFor(game.combat, mine);
+      if ( x.lastsDice && !x.lasts ) said.push(H("forRounds", { n: rounds }));
+    }
+    await actor.createEmbeddedDocuments("ActiveEffect", [data]);
+  }
+  return said.filter(Boolean).join(", ");
+}
+
+/** Another hazard comes with it, as if that one had hit. */
+async function sets(actor, hazard, name, released = false) {
+  if ( carried(actor).some(e => e.flags[ID].hazard.name === name) ) return;
+  const found = await hazardByName(name), other = found ? { ...plain(found), owner: hazard.owner, ownerName: hazard.ownerName } : null;
+  if ( !other || immuneTo(other.system, targetOf(actor)) ) return;
+  const dice = other.system.damage && foundry.dice.Roll.validate(other.system.damage) ? await new foundry.dice.Roll(other.system.damage).evaluate() : null;
+  await applyOne(actor, other, { hit: true, amount: dice?.total ?? 0, steps: other.system.steps ?? 0, by: null }, { released });
+}
+
+/** A creature is moved by a hazard: to a square pointed at, no farther than it says, or a random way as far as the walls let it. */
+async function moved(token, hazard, x) {
+  const g = token.parent.grid.size, here = canvas?.ready && (token.parent === canvas.scene);
+  const mid = p => ({ x: p.x + (token.width * g / 2), y: p.y + (token.height * g / 2) });
+  const walled = to => here && !!CONFIG.Canvas.polygonBackends.move.testCollision(mid(token), mid(to), { type: "move", mode: "any" });
+  let at = null;
+  if ( x.moveWay === "random" ) {
+    const way = (await new foundry.dice.Roll("1d8").evaluate()).total - 1, dx = [0, 1, 1, 1, 0, -1, -1, -1][way], dy = [-1, -1, 0, 1, 1, 1, 0, -1][way];
+    for ( let n = x.move; (n > 0) && !at; n-- ) { const to = { x: token.x + (dx * n * g), y: token.y + (dy * n * g) }; if ( !walled(to) ) at = to; }
+  } else if ( (x.moveWay === "flow") && ((await import("./dangers.mjs")).flowAt(token) !== null) ) {
+    // The way its trap room flows, as far as the walls let it.
+    const [dx, dy] = (await import("./ground.mjs")).flowStep((await import("./dangers.mjs")).flowAt(token));
+    for ( let n = x.move; (n > 0) && !at; n-- ) { const to = { x: token.x + (dx * n * g), y: token.y + (dy * n * g) }; if ( !walled(to) ) at = to; }
+  } else if ( here ) at = await (await import("./triggers.mjs")).pickPlace(token, x.move, H("movePick", { what: hazard.name }));
+  if ( !at ) return false;
+  await (await import("./ground.mjs")).displace(token.uuid, at);
+  return true;
+}
+
+async function applyMain(actor, hazard, r, { released = false } = {}) {
   const h = hazard.system;
   if ( r.immune ) return;
   // Something on the creature puts off what is done to it: all of this waits for the end of its next turn.
@@ -136,7 +306,7 @@ async function applyOne(actor, hazard, r, { released = false } = {}) {
   if ( !r.hit ) {
     // One miss is the end of a hazard that says so (a poison): it is gone from the creature, and what it left with it.
     const row = (now?.flags[ID].misses ?? 0) + 1, then = afterMiss(h, { by: (r.defense ?? 0) - (r.total ?? 0), row });
-    if ( now && (then === "ends") ) { await actor.deleteEmbeddedDocuments("ActiveEffect", [now.id]); if ( h.persistent && actor.system.conditionPersistent ) await actor.update(persistentEnds(actor, hazard.name)); }
+    if ( now && (then === "ends") ) { await actor.deleteEmbeddedDocuments("ActiveEffect", [now.id]); if ( h.persistent && actor.system.conditionPersistent ) await actor.update(persistentEnds(actor, whyOf(hazard))); }
     else if ( now && h.endsAfterMisses ) await now.update({ [`flags.${ID}.misses`]: row });
     // (A first miss that was not wide enough: it is on the creature all the same.)
     else if ( !now && !r.immune && (then === "stay") ) await stays(actor, hazard);
@@ -156,7 +326,7 @@ async function applyOne(actor, hazard, r, { released = false } = {}) {
   if ( bottomed ) update["system.condition"] = SAGA.conditionTrack.length - 2;
   // (Some kinds never recover the less for it: radiation, to those bred to it.)
   const shrugs = [...(h.kinds ?? [])].some(kind => actor.items?.some(i => [...(i.system.noPersistentFrom ?? [])].includes(kind)));
-  if ( h.persistent && r.steps && !shrugs && ("conditionPersistent" in actor.system) ) Object.assign(update, persistentFor(actor, hazard.name));
+  if ( h.persistent && r.steps && !shrugs && ("conditionPersistent" in actor.system) ) Object.assign(update, persistentFor(actor, whyOf(hazard)));
   if ( Object.keys(update).length ) await actor.update(update);
   if ( h.prone && !actor.statuses?.has("prone") && !(await import("./effects.mjs")).cannotFall(actor) ) { await actor.toggleStatusEffect("prone", { active: true }); (await import("./effects.mjs")).tellFallen(actor); }
   if ( bottomed && !actor.statuses?.has(h.bottomStatus) ) { await actor.toggleStatusEffect(h.bottomStatus, { active: true }); await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${escape(H("bottomed", { name: actor.name, what: hazard.name }))}</p>` }); }
@@ -166,13 +336,7 @@ async function applyOne(actor, hazard, r, { released = false } = {}) {
   // It kills whatever it leaves with no hit points: a Force Point may still save it.
   if ( h.killsAtZero && actor.system.hp && (actor.system.hp.value <= 0) && !actor.statuses?.has("dead") ) await kills(actor, hazard);
   // Another hazard comes with it, as if that one had hit.
-  if ( h.setsHazard && !carried(actor).some(e => e.flags[ID].hazard.name === h.setsHazard) ) {
-    const found = await hazardByName(h.setsHazard), other = found ? { ...plain(found), owner: hazard.owner, ownerName: hazard.ownerName } : null;
-    if ( other && !immuneTo(other.system, targetOf(actor)) ) {
-      const dice = other.system.damage && foundry.dice.Roll.validate(other.system.damage) ? await new foundry.dice.Roll(other.system.damage).evaluate() : null;
-      await applyOne(actor, other, { hit: true, amount: dice?.total ?? 0, steps: other.system.steps ?? 0 }, { released });
-    }
-  }
+  if ( h.setsHazard ) await sets(actor, hazard, h.setsHazard, released);
   // A hit that takes hold: its owner grabs the creature, or grapples it at once (for whoever runs the owner).
   if ( h.grabs && hazard.owner ) {
     const owner = fromUuidSync(hazard.owner), token = actor.token ?? actor.getActiveTokens()[0]?.document;
@@ -183,7 +347,7 @@ async function applyOne(actor, hazard, r, { released = false } = {}) {
     const old = actor.effects.filter(e => e.flags?.[ID]?.hazardLeft === hazard.name).map(e => e.id);
     if ( old.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", old);
     const data = { name: hazard.name, img: hazard.img, description: h.effect ?? "", statuses: [...(h.statuses ?? [])],
-      flags: { [ID]: { hazardLeft: hazard.name, of: hazard.name, burnsAway: h.burnsAway ?? "", blocksActions: lingers(h) ? [] : [...(h.blocksActions ?? [])], from: hazard.ownerName || hazard.name, fromActor: hazard.owner ?? "", applies: "target", rules: [],
+      flags: { [ID]: { hazardLeft: hazard.name, untilRepaired: !!h.endsRepaired, of: hazard.name, burnsAway: h.burnsAway ?? "", blocksActions: lingers(h) ? [] : [...(h.blocksActions ?? [])], from: hazard.ownerName || hazard.name, fromActor: hazard.owner ?? "", applies: "target", rules: [],
         modifiers: (h.modifiers ?? []).map(m => ({ ...m, versus: (m.versus === "source") ? (hazard.owner ?? "") : (m.versus ?? "") })) } } };
     if ( h.lasts > 0 ) {
       data.duration = { value: h.lasts, units: "rounds", expiry: "turnStart" };
@@ -192,17 +356,20 @@ async function applyOne(actor, hazard, r, { released = false } = {}) {
     }
     await actor.createEmbeddedDocuments("ActiveEffect", [data]);
   }
-  // What stays on the creature: the hazard itself, to come back for it or to be treated.
-  if ( !now && lingers(h) ) await stays(actor, hazard);
+  // What stays on the creature: the hazard itself, to come back for it or to be treated. It keeps count of its hits.
+  if ( !now && lingers(h) ) await stays(actor, hazard, 1);
+  else if ( now ) await now.update({ [`flags.${ID}.hits`]: (now.flags[ID].hits ?? 0) + 1 });
 }
 /** The hazard itself, on the creature. */
-const stays = (actor, hazard) => { const h = hazard.system;
-  return actor.createEmbeddedDocuments("ActiveEffect", [{ name: hazard.name, img: hazard.img, description: [h.recurrence, h.special].filter(Boolean).join(" "), flags: { [ID]: { hazard, of: hazard.name, blocksActions: [...(h.blocksActions ?? [])], modifiers: [], rules: [...(h.carries ?? [])] } } }]); };
+const stays = (actor, hazard, hits = 0) => { const h = hazard.system;
+  return actor.createEmbeddedDocuments("ActiveEffect", [{ name: hazard.name, img: hazard.img, description: [h.recurrence, h.special].filter(Boolean).join(" "), flags: { [ID]: { hazard, hits, of: hazard.name, blocksActions: [...(h.blocksActions ?? [])], modifiers: [], rules: [...(h.carries ?? [])] } } }]); };
 
 /** A creature with no hit points left dies of it. The card is the one a killing blow has: a Force Point still avoids it. */
-async function kills(actor, hazard) {
+async function kills(actor, hazard, { final = false } = {}) {
   if ( actor.statuses?.has("unconscious") ) await actor.toggleStatusEffect("unconscious", { active: false });
   await actor.toggleStatusEffect("dead", { active: true, overlay: true });
+  // (A death no Force Point turns away: the card offers none.)
+  if ( final ) return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<div class="saga-damage-result"><p>${escape(H("killsFinal", { name: actor.name, what: hazard.name }))}</p></div>` });
   const { leaderOf } = await import("./leading.mjs"), saver = leaderOf(actor) ?? actor, may = (saver.system.forcePoints?.value ?? 0) > 0;
   const label = (saver === actor) ? game.i18n.localize("SAGA.Recovery.avoidDeath") : game.i18n.format("SAGA.Follower.saveWithForce", { leader: saver.name });
   return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), flags: { [ID]: may ? { avoidDeath: { actor: actor.uuid } } : {} },
@@ -259,10 +426,13 @@ export async function placeHazard(h, shape, from = null) {
  *                               structure it was put against ({ point, times, ignoreDR }); breach: past the damage threshold of walls and doors; core: the square it
  *                               lands on, outside of which everyone takes a share less
  */
-export async function hazardAttack(source, { tokens = null, again = false, from = null, at = null, trap = false } = {}) {
+export async function hazardAttack(source, { tokens = null, again = false, from = null, at = null, trap = false, back: turns = null } = {}) {
   const hazard = source.system?.toObject || source.uuid ? plain(source) : foundry.utils.deepClone(source);
   // (Kept as it is on what stays: only this return of it goes by its later form.)
-  const h = again ? whenBack(hazard.system) : hazard.system, own = ownsOf(hazard);
+  // (How often it has come back for the creature it stays on: some grow worse each time.)
+  const firstOf = list => { const t = list?.[0]?.document ?? list?.[0]; return t?.actor ?? null; };
+  const kept = (again && firstOf(tokens)) ? carried(firstOf(tokens)).find(e => e.flags[ID].hazard.name === hazard.name) : null, back = turns ?? kept?.flags[ID].returns ?? 0;
+  const h = again ? whenBack(hazard.system, back) : hazard.system, own = ownsOf(hazard);
   const covers = new Map();
   let placed = null;
   if ( h.area && !tokens && !again && (at || canvas?.ready) ) {
@@ -270,15 +440,25 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
     placed = at ? at.area : await placeHazard(h, "", from);
     if ( !placed ) return;
     // Placed farther than it reaches: said, not refused.
-    if ( (h.areaWithin > 0) && from && placed.centre ) { const g = scene.grid.size, f = from.document ?? from, far = Math.round(Math.max(Math.abs(placed.centre.x - (f.x + g / 2)), Math.abs(placed.centre.y - (f.y + g / 2))) / g);
+    if ( (h.areaWithin > 0) && from && placed.centre ) { const g = scene.grid.size, f = from.document ?? from, far = (await import("./threat.mjs")).squaresOff((placed.centre.x - (f.x + g / 2)) / g, (placed.centre.y - (f.y + g / 2)) / g);
       if ( far > h.areaWithin ) ui.notifications.warn(H("tooFar", { name: hazard.name, n: far, most: h.areaWithin })); }
     if ( at?.ground && placed.centre ) { const { roughGround } = await import("./ground.mjs"); await roughGround({ scene: scene.id, centre: placed.centre, radius: h.areaRadius, name: hazard.name, clear: at.ground === "clear" }); if ( at.ground === "clear" ) h.damage = ""; }
+    // (Ground it leaves hard to cross.)
+    if ( h.rough && !at?.ground && placed.centre ) { const { roughGround } = await import("./ground.mjs"); await roughGround({ scene: scene.id, centre: placed.centre, radius: h.areaRadius, name: hazard.name }); }
     const floor = at ? at.level : (canvas.level?.id ?? "");
     tokens = scene.tokens.filter(t => t.actor && (t !== from) && !t.hidden && (!floor || !t.level || (t.level === floor)) && ((t.id === at?.also) || inArea(spaceOf(t), placed, scene.grid.size)));
     for ( const t of tokens ) covers.set(t.id, (placed.kind === "line" && h.area === "cord") ? "none" : placed.centre ? coverFromPoint(placed.centre, t).level : from ? coverForTokens(from, t).level : "none");
   }
   const aimed = (tokens ?? (game.user.targets.size ? [...game.user.targets] : canvas.tokens.controlled)).map(t => t.document ?? t).filter(t => t.actor);
   if ( !aimed.length && !placed ) return ui.notifications.warn(H("noTargets", { name: hazard.name }));
+  // A station's hazard used by hand, not by a trap room: at the level the GM gives it, and whoever may avoid it is asked for that check first
+  // (module/dangers.mjs: it strikes those who fail).
+  if ( !trap && !again && !at && !placed && aimed.length && (h.scales || (h.skills ?? []).some(s => s.avoids)) ) {
+    const went = await (await import("./dangers.mjs")).byHand(hazard, aimed);
+    if ( !went ) return;
+    Object.assign(h, went.system);
+    if ( went.asked ) return;
+  }
   // Damage for each of something: how many is asked, once. (What stays on a creature has its damage already worked out.)
   if ( h.each && h.damage && !again ) {
     const n = await foundry.applications.api.DialogV2.prompt({ window: { title: hazard.name }, rejectClose: false, position: { width: 340 },
@@ -287,6 +467,21 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
     if ( !(n >= 1) ) return;
     const count = Math.min(Math.floor(n), h.eachMax || Infinity);
     h.damage = timesDamage(h.damage, count); h.each = "";
+  }
+  // The way it comes this time, where it has several, and a number that goes on its damage: asked where it is used.
+  if ( !again && ((h.variants ?? []).length || h.plus) ) {
+    const ways = (h.variants ?? []).length ? `<fieldset><legend>${escape(H("whichWay"))}</legend><div class="saga-pills">${[{ label: H("asWritten") }, ...h.variants].map((v, i) =>
+      `<label class="saga-pill"><input type="radio" name="way" value="${i - 1}"${i ? "" : " checked"}><span>${escape(v.label)}</span></label>`).join("")}</div></fieldset>` : "";
+    const plus = h.plus ? `<label class="saga-each"><span>${escape(H("plusAsk", { what: h.plus }))}</span><input type="number" name="plus" value="0" step="1"></label>` : "";
+    // (How far its target moved this turn, for a way that goes by that: what the turn has counted, to be put right by hand.)
+    const went = aimed[0]?.actor ? (fightOn(aimed[0].parent)?.getCombatantsByActor(aimed[0].actor)[0]?.getFlag(ID, "actions")?.moved ?? 0) : 0;
+    const moved = (h.variants ?? []).some(v => v.perMoved) ? `<label class="saga-each"><span>${escape(H("movedAsk"))}</span><input type="number" name="moved" value="${went}" min="0" step="1"></label>` : "";
+    const got = await foundry.applications.api.DialogV2.prompt({ window: { title: hazard.name }, rejectClose: false, position: { width: 440 }, content: ways + plus + moved,
+      ok: { label: H("attackButton"), callback: (event, button) => ({ way: Number(button.form.elements.way?.value ?? -1), plus: Number(button.form.elements.plus?.value ?? 0) || 0, moved: Number(button.form.elements.moved?.value ?? 0) || 0 }) } });
+    if ( !got ) return;
+    const way = (h.variants ?? [])[got.way] ?? null;
+    if ( way?.perMoved && !(got.moved > 0) ) return ui.notifications.info(H("stayedStill", { name: aimed.map(t => t.name).join(", "), what: hazard.name }));
+    Object.assign(h, variantOf(h, way, got.plus, got.moved));
   }
   // Dice that go by the gravity where it happens: that of the scene of whoever it falls on.
   const pull = h.gravityDice ? SAGA.gravity[(aimed[0]?.parent ?? canvas?.scene)?.flags?.[ID]?.gravity]?.die : null;
@@ -300,13 +495,44 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
   // (Breakable walls in the area it fills take its damage.)
   if ( placed && damage?.total ) { const { damageArea } = await import("./walls.mjs"); await damageArea(at?.scene ?? canvas.scene, placed, damage.total, { ignoreDR: !!h.ignoresDR, near: at?.near ?? null, breach: !!at?.breach }); }
   const those = aimed.map(t => ({ scene: t.parent.id, token: t.id, name: t.name })), hurt = (h.area && damage && !again) ? await groupDice(those, h.damage) : those;
-  const twice = [];
+  const twice = [], grown = [];
   for ( const t of aimed ) twice.push(await rolledWorse(t.actor, h, roll));
-  const rows = aimed.map((t, i) => { const mine = twice[i]?.roll ?? roll, { entry, ...j } = judgeHazard(h, { ...targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), beside: !!at?.core && !touches(spaceOf(t), at.core) }, (at?.sure === t.id) ? null : mine, (damage?.total ?? 0) + (hurt[i].more ?? 0));
-    return { ...hurt[i], ...j, total: mine?.total ?? null, ...(again ? { again: true } : {}), ...(twice[i] ? { worse: mine.total } : {}), by: entry ? immunityText(entry) : "" }; });
+  // Coming back for a creature of a kind it grows on (the unconscious in vacuum): dice of its own for it, more each time, and death at its threshold.
+  for ( const t of aimed ) { const v = again ? versusFor(hazard.system, targetOf(t.actor)) : null, on = (v?.growDice > 0) ? carried(t.actor).find(e => e.flags[ID].hazard.name === hazard.name) : null;
+    if ( !on && !(v?.growDice > 0) ) { grown.push(null); continue; }
+    const n = (on?.flags[ID].grown ?? 0) + 1, formula = moreDice(hazard.system.damage || "1d6", v.growDice * (n - 1)), dice = await new foundry.dice.Roll(formula).evaluate();
+    if ( on?.isOwner ) await on.update({ [`flags.${ID}.grown`]: n });
+    grown.push({ n, formula, total: dice.total, dies: v.killsAtThreshold && (dice.total >= (t.actor.system.threshold?.total ?? Infinity)) }); }
+  const rows = aimed.map((t, i) => { const mine = twice[i]?.roll ?? roll, { entry, ...j } = t.actor.effects.some(e => e.flags?.[ID]?.hazardCured === hazard.name) ? { immune: true, spared: true, hit: false, defense: null, amount: 0, steps: 0 } : judgeHazard(h, { ...targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), attackMore: attackMoreOn(t.actor, hazard), beside: !!at?.core && !touches(spaceOf(t), at.core) }, (at?.sure === t.id) ? null : mine, grown[i] ? grown[i].total : (damage?.total ?? 0) + (hurt[i].more ?? 0));
+    if ( grown[i] ) { j.steps = 0; j.grown = grown[i].formula; if ( grown[i].dies && !j.immune ) j.dies = true; }
+    // (by: how far over the defense; from: the immunity that turned it away.)
+    return { ...hurt[i], ...j, total: j.total ?? mine?.total ?? null, ...(again ? { again: true } : {}), ...(twice[i] ? { worse: mine.total } : {}), from: entry ? immunityText(entry) : "" }; });
   // Whoever the user may edit takes it at once; for the rest there is a button.
-  const mine = !rows.length || rows.every((r, i) => aimed[i].actor.isOwner);
-  if ( mine ) for ( const [i, r] of rows.entries() ) await applyOne(aimed[i].actor, hazard, r);
+  const mine = !rows.length || rows.every((r, i) => aimed[i].actor.isOwner), bottom = SAGA.conditionTrack.length - 1;
+  if ( mine ) for ( const [i, r] of rows.entries() ) r.also = (await applyOne(aimed[i].actor, hazard, r)) ?? [];
+  // (Not applied yet: what else it will do, as far as the roll tells.)
+  else for ( const [i, r] of rows.entries() ) { const s = aimed[i].actor.system; r.also = ridersFor(h, r, { condition: Math.min(bottom, (s.condition ?? 0) + Math.abs(r.steps ?? 0)), bottom, hp: s.hp ? s.hp.value - (r.amount ?? 0) : null, size: s.size ?? "",
+    hits: carried(aimed[i].actor).find(e => e.flags[ID].hazard.name === hazard.name)?.flags[ID].hits ?? 0 }).map(riderWord).filter(Boolean); }
+  for ( const [i, r] of rows.entries() ) { if ( r.grown ) (r.also ??= []).unshift(r.grown); if ( r.dies ) r.also.push(H("overThreshold", { name: aimed[i].name, n: r.amount, threshold: aimed[i].actor.system.threshold?.total ?? 0 })); }
+  // Those aboard a craft it struck: their share of it, less the craft's damage threshold where it covers them.
+  if ( h.aboard ) for ( const [i, r] of [...rows.entries()] ) {
+    const craft = aimed[i].actor, seen = new Set();
+    if ( (craft.type !== "vehicle") || r.immune ) continue;
+    for ( const st of (craft.system.stations ?? []) ) {
+      const who = st.actor ? fromUuidSync(st.actor) : null;
+      if ( !who || seen.has(who.uuid) ) continue;
+      seen.add(who.uuid);
+      const share = aboardShare(h, r, { threshold: craft.system.threshold?.total ?? 0, covered: (st.cover || craft.system.cover || "total") !== "none" });
+      if ( share.amount > 0 && who.isOwner ) await applyDamageTo(who, share.amount, { types: [h.aboardType || h.damageType].filter(Boolean) });
+      rows.push({ scene: "", token: "", actor: who.uuid, name: who.name, immune: false, hit: r.hit, defense: null, amount: share.amount, steps: 0, aboard: true, done: who.isOwner,
+        also: [H("aboardRow", { craft: aimed[i].name }), share.less ? H("aboardLessBy", { n: share.less }) : ""].filter(Boolean) });
+    }
+  }
+  if ( kept && kept.parent?.effects?.has(kept.id) && kept.isOwner ) await kept.update({ [`flags.${ID}.returns`]: back + 1 });
+  // The hazard that follows it, and when: rolled once, pressed by the GM on the card.
+  const after = (h.then && !again) ? { name: h.then, rounds: (h.thenAfter && foundry.dice.Roll.validate(h.thenAfter)) ? (await new foundry.dice.Roll(h.thenAfter).evaluate()).total : 0 } : null;
+  if ( after?.rounds && game.combat?.started ) after.round = game.combat.round + after.rounds;
+  const thing = Object.entries(h.object ?? {}).filter(([, n]) => (n !== null) && (n !== undefined)).map(([key, n]) => H(`objectLine.${key}`, { n }));
   const does = [h.steps ? H(h.persistent ? "stepsPersistent" : "steps", { steps: Math.abs(h.steps) }) : "", h.prone ? H("prone") : "", h.effect].filter(Boolean);
   const unusedFacts = [attacks ? H("attackLine", { bonus: signed(h.attack), defense: game.i18n.localize(`SAGA.Defense.${h.defense}`) }) : H("noAttack"), damage ? H("damageLine", { formula: h.damage, total: damage.total }) : "",
     h.ignoresDR ? H("ignoresDR") : "", h.ignoresSR ? H("ignoresSR") : "", h.ignoresEquipment ? H("ignoresEquipment") : ""].filter(Boolean);
@@ -317,9 +543,11 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
     flags: { [ID]: { hazardCard: { hazard, rows, applied: mine, again, nobody: !!placed && !rows.length,
       attack: attacks ? { total: roll.total, natural: roll.natural, bonus: h.attack, defense: game.i18n.localize(`SAGA.Defense.${h.defense}`) } : null,
       damage: damage ? { total: damage.total, formula: h.damage } : null,
-      said: { cl: h.cl ? H("cl", { cl: h.cl }) : "", ignores, onHit: does.join("; "), onMiss: h.missEffect ?? "", recurs: h.recurrence ?? "", special: h.special ?? "" },
+      said: { cl: h.cl ? H("cl", { cl: h.cl }) : "", ignores, onHit: does.join("; "), onMiss: h.missEffect ?? "", recurs: h.recurrence ?? "", special: h.special ?? "", variant: h.variant ?? "", thing: thing.join(" \u00b7 "),
+        then: !after ? "" : after.round ? H("thenInRound", { name: after.name, n: after.rounds, round: after.round }) : after.rounds ? H("thenIn", { name: after.name, n: after.rounds }) : "" },
+      then: after, saidRiders: again ? [] : (h.riders ?? []).map((x, i) => ({ i, label: riderWord(x), on: x.on })).filter(x => x.on === "said"),
       skills: (h.skills ?? []).map(s => ({ label: `${game.i18n.localize(`SAGA.Skill.${s.skill}`)} ${H("dc", { dc: s.dc })}`, tip: [s.text, s.requires ? H("requires", { what: s.requires }) : ""].filter(Boolean).join(" ") })),
-      join: (h.recurs === "initiative") && !!game.combat && !again } } }
+      endAction: h.endAction ?? "", join: (h.recurs === "initiative") && !!fightOn(aimed[0]?.parent ?? at?.scene ?? canvas?.scene) && !again, scene: (aimed[0]?.parent ?? at?.scene ?? canvas?.scene)?.id ?? "" } } }
   // (Posted as its user's own rolls are: blind or private when that is the way they roll now.)
   }, { messageMode: game.settings.get("core", "messageMode") });
 }
@@ -333,6 +561,8 @@ async function rollSkill(hazard, index) {
   // (A plain Strength check: the modifier alone, with what the condition track takes off.)
   const skill = (s.skill === "strength") ? { total: (actor.system.abilities?.str?.mod ?? 0) + (actor.system.conditionPenalty ?? 0), trained: true } : actor.system.skills?.[s.skill];
   if ( !skill ) return;
+  // (One that is a skill use of the system's own: that use, with its own DC and what follows it.)
+  if ( s.use ) { const { findUse, rollUse } = await import("./skilluse.mjs"), use = findUse(s.use, actor); if ( use ) return rollUse(actor, s.skill, use, { prompt: promptCheck }); }
   if ( s.action && !(await takeAction(actor, s.action, { what: hazard.name })) ) return;
   const message = await promptCheck(actor, { mod: skill.total ?? 0, flavor: H("skillFlavor", { skill: game.i18n.localize(`SAGA.Skill.${s.skill}`), name: hazard.name }), targets: (s.skill === "strength") ? ["ability.str"] : [`skill.${s.skill}`, "skill.all"], untrained: !skill.trained,
     use: { resolve: () => ({ dc: { value: s.dc, label: H("dc", { dc: s.dc }) }, notes: [s.text, s.requires ? H("requires", { what: s.requires }) : ""].filter(Boolean) }) } });
@@ -340,15 +570,29 @@ async function rollSkill(hazard, index) {
   if ( !message || !(total >= s.dc) || !s.ends ) return;
   // It is over for whoever was being seen to: the creatures targeted that carry it, or else the one who rolled.
   // (With what it left on them, where that lasts as long as it does: a web's hold.)
-  const onto = a => (a?.effects ?? []).filter(e => (e.flags?.[ID]?.hazard?.name === hazard.name) || (!(hazard.system.lasts > 0) && (e.flags?.[ID]?.hazardLeft === hazard.name)));
+  const onto = a => (a?.effects ?? []).filter(e => (e.flags?.[ID]?.hazard?.name === hazard.name) || (!(hazard.system.lasts > 0) && (e.flags?.[ID]?.hazardLeft === hazard.name)) || ((e.flags?.[ID]?.hazardRider === hazard.name) && !timed(e)));
   const tended = [...game.user.targets].map(t => t.actor).filter(a => a && onto(a).length);
   for ( const who of (tended.length ? tended : [actor]) ) {
     const ids = onto(who).map(e => e.id);
     if ( !ids.length ) continue;
     await relay("endEffects", { actor: who.uuid, ids });
-    if ( hazard.system.persistent && who.isOwner && who.system.conditionPersistent ) await who.update(persistentEnds(who, hazard.name));
+    // (Cured of it once, it never takes hold again: a mark on the creature says so.)
+    if ( hazard.system.curedForGood && who.isOwner ) await who.createEmbeddedDocuments("ActiveEffect", [{ name: H("cured", { name: hazard.name }), img: hazard.img, flags: { [ID]: { hazardCured: hazard.name, modifiers: [], rules: [] } } }]);
+    if ( hazard.system.persistent && who.isOwner && who.system.conditionPersistent ) await who.update(persistentEnds(who, whyOf(hazard)));
     await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${escape(H("ended", { name: hazard.name, who: who.name }))}</p>` });
   }
+}
+
+/** Whoever carries a hazard ends it with an action and no check (flames put out): the user's selected token or character. */
+async function endByAction(hazard) {
+  const actor = canvas.tokens.controlled[0]?.actor ?? game.user.character, action = hazard.system.endAction;
+  const ids = (actor?.effects ?? []).filter(e => (e.flags?.[ID]?.hazard?.name === hazard.name) || ((e.flags?.[ID]?.hazardRider === hazard.name) && !timed(e))).map(e => e.id);
+  if ( !actor?.isOwner || !action ) return ui.notifications.warn(H("whoRolls"));
+  if ( !ids.length ) return ui.notifications.warn(H("notCarried", { name: hazard.name, who: actor.name }));
+  if ( !(await takeAction(actor, action, { what: hazard.name })) ) return;
+  // (Its own to take off: whoever acts here owns the creature.)
+  await actor.deleteEmbeddedDocuments("ActiveEffect", ids);
+  return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${escape(H("ended", { name: hazard.name, who: actor.name }))}</p>` });
 }
 
 /* -------------------------------------------- */
@@ -377,8 +621,16 @@ export async function useOwnedHazard(actor, item) {
     const token = tokenOf(actor);
     if ( !token ) return ui.notifications.warn(H("noToken", { name: actor.name }));
     tokens = nearFor(token, h.reach, h.who).filter(other => (h.who !== "unlike") || !hasLike(other.actor, item));
+    // (Only those it can see.)
+    if ( h.needsSight ) { const { inSight } = await import("./cover.mjs"); tokens = tokens.filter(other => inSight(token, other)); }
     if ( !tokens.length ) return ui.notifications.warn(H("nobodyNear", { name: item.name, squares: h.reach }));
   } else if ( !h.area && !game.user.targets.size && !canvas.tokens.controlled.length ) return ui.notifications.warn(H("noTargets", { name: item.name }));
+  // A single target no farther than it reaches: a player is refused, the GM is told and may go on.
+  if ( (h.range > 0) && !(h.reach > 0) && !h.area && tokenOf(actor) ) {
+    const me = tokenOf(actor), { squaresApart } = await import("./threat.mjs");
+    for ( const t of game.user.targets ) { const n = squaresApart(spaceOf(me), spaceOf(t.document), me.parent.grid.size);
+      if ( n > h.range ) { ui.notifications.warn(H("outOfRange", { name: item.name, most: h.range, target: t.name, n })); if ( !game.user.isGM ) return; } }
+  }
   if ( h.action && !(await takeAction(actor, h.action, { times: h.actionTimes ?? 1, what: item.name })) ) return;
   if ( h.limit ) await item.update({ "system.used": true });
   // (An area of its own is placed on the map, a cone from the creature's side.)
@@ -403,17 +655,19 @@ export async function ridersAfterDamage(roll, actor) {
   if ( !dealer || !weapon || !token ) return;
   // A poison on the blade: this hit carries it, and it is gone.
   const coat = weapon.getFlag(ID, "coated"), { asUsedBy, poisoner } = await import("./poison.mjs");
+  // (A part of the weapon may add to the attack of a poison on it: parts.mjs.)
+  const { poisonMore } = await import("./parts.mjs"), venom = () => { const p = poisoner(dealer); return { ...p, attack: p.attack + poisonMore(weapon) }; };
   if ( coat?.hazard ) {
     await weapon.unsetFlag(ID, "coated");
     const poison = await hazardByName(coat.hazard);
-    if ( poison ) await hazardAttack(asUsedBy(poison, poisoner(dealer)), { tokens: [token] });
+    if ( poison ) await hazardAttack(asUsedBy(poison, venom()), { tokens: [token] });
   }
   // (One of its wielder's own making gets in where the hit meets Fortitude Defense too, and works on each turn from then on.)
   else if ( coat?.inline ) {
     await weapon.unsetFlag(ID, "coated");
     const { kindOf } = await import("./effects.mjs"), { immunitiesAgainst } = await import("./immunity.mjs");
     if ( (kindOf(actor) === "living") && !turnedAway(immunitiesAgainst(actor, dealer), ["poison"]) && ((roll?.total ?? 0) >= (actor.system.defenses?.fortitude?.total ?? Infinity)) ) {
-      const poison = asUsedBy(coat.inline, poisoner(dealer));
+      const poison = asUsedBy(coat.inline, venom());
       for ( const old of actor.effects.filter(e => e.flags?.[ID]?.hazard && (e.flags[ID].of === poison.name)) ) await old.delete();
       await stays(actor, poison);
       await foundry.documents.ChatMessage.implementation.create({ content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Effect.poisoned", { name: token.name, poison: poison.name }))}</p>` });
@@ -433,6 +687,15 @@ export async function ridersAfterDamage(roll, actor) {
     if ( h.waits ) { await actor.createEmbeddedDocuments("ActiveEffect", [{ name: item.name, img: item.img, description: H("waiting", { name: item.name }),
       flags: { [ID]: { waitingHazard: { ...item.toObject(), uuid: item.uuid, owner: dealer.uuid, ownerName: dealer.name }, modifiers: [], rules: [] } } }]); continue; }
     await hazardAttack(h.weaponDice ? { ...item.toObject(), uuid: item.uuid, system: { ...h.toObject(), damage: `${h.weaponDice}${die}` } } : item, { tokens: [token] });
+  }
+  // A part of the weapon that leaves whoever it damages under a hazard (a crystal whose blade sets what it cuts on fire): the hazard is on them
+  // from now, and works as it does on anyone. One who is under it already is not put under it twice.
+  const { workingParts } = await import("./upgrades.mjs");
+  for ( const part of workingParts(weapon) ) {
+    const set = part.system.setsHazard ? await hazardByName(part.system.setsHazard) : null;
+    if ( !set || actor.effects.some(e => e.flags?.[ID]?.hazard && (e.flags[ID].of === set.name)) ) continue;
+    await stays(actor, { ...set.toObject(), uuid: set.uuid });
+    await foundry.documents.ChatMessage.implementation.create({ content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Upgrade.setOn", { name: token.name, hazard: set.name, source: part.name }))}</p>` });
   }
 }
 
@@ -454,11 +717,19 @@ async function auras(combat) {
   }
 }
 
+/** The fight on a scene: the one this user has in the tracker if it is there, or else that scene's own (begun before one that waits). */
+export const fightOn = scene => { const id = scene?.id ?? scene ?? null, on = c => !id || !c.scene || (c.scene.id === id);
+  if ( game.combat && on(game.combat) ) return game.combat;
+  const there = (game.combats?.contents ?? []).filter(c => id && (c.scene?.id === id));
+  return there.find(c => c.started) ?? there[0] ?? game.combat ?? null; };
+
 /** Put a hazard that acts on a count of its own into the turn order. */
-async function joinFight(hazard) {
-  const combat = game.combat;
+async function joinFight(hazard, scene = null) {
+  const combat = fightOn(scene);
   if ( !combat || !game.user.isGM ) return;
   if ( combat.combatants.some(c => c.getFlag(ID, "hazard")?.name === hazard.name) ) return ui.notifications.info(H("joined", { name: hazard.name }));
+  const fixed = hazard.system.initiativeFixed;
+  if ( (fixed !== null) && (fixed !== undefined) ) return combat.createEmbeddedDocuments("Combatant", [{ name: hazard.name, img: hazard.img, initiative: fixed, flags: { [ID]: { hazard } } }]);
   const roll = await new foundry.dice.Roll(`1d20 + ${hazard.system.initiative ?? 0}`).evaluate();
   await combat.createEmbeddedDocuments("Combatant", [{ name: hazard.name, img: hazard.img, initiative: roll.total, flags: { [ID]: { hazard } } }]);
   await roll.toMessage({ speaker: { alias: hazard.name }, flavor: escape(H("joinCard", { name: hazard.name })) });
@@ -490,6 +761,54 @@ export function registerHazards() {
     await scene.createEmbeddedDocuments("Region", [{ name, color: "#3aa0d8", visibility: CONST.REGION_VISIBILITY.ALWAYS,
       shapes: [{ type: "rectangle", x: centre.x - half, y: centre.y - half, width: 2 * half, height: 2 * half }], flags: { [ID]: { device: { hazard, holds, text } } } }]);
   });
+  // One that comes back by the minute, the hour or the day is not counted by the clock: the GM says when, on the creature's own sheet
+  // (the mark of what it carries), and sees there how many times it has hit.
+  Hooks.on("renderActorSheetV2", (sheet, element) => {
+    const actor = sheet.document;
+    for ( const chip of element.querySelectorAll?.(".effect-chip[data-effect-id]") ?? [] ) {
+      const effect = actor?.effects?.get(chip.dataset.effectId), hazard = effect?.flags?.[ID]?.hazard;
+      if ( !hazard || !SAID_BACK.includes(hazard.system?.recurs) || chip.querySelector(".hazard-back") ) continue;
+      const hits = effect.flags[ID].hits ?? 0;
+      if ( hits ) chip.querySelector("a[data-action=removeEffect]")?.insertAdjacentHTML("beforebegin", ` <small class="hazard-hits" data-tooltip="${escape(H("hitsSoFar", { n: hits }))}">${hits}</small>`);
+      if ( !game.user.isGM ) continue;
+      chip.querySelector("a[data-action=removeEffect]")?.insertAdjacentHTML("beforebegin", `<a class="hazard-back" data-tooltip="${escape(H("backNow", { name: hazard.name }))}" aria-label="${escape(H("backNow", { name: hazard.name }))}"><i class="fa-solid fa-rotate-right" inert></i></a>`);
+      chip.querySelector(".hazard-back")?.addEventListener("click", event => { event.preventDefault(); event.stopPropagation();
+        const token = tokenOf(actor);
+        if ( !token ) return ui.notifications.warn(H("backNeedsToken", { name: actor.name }));
+        hazardAttack(effect.flags[ID].hazard, { tokens: [token], again: true }); });
+    }
+  });
+  // A weapon that deals no damage of its own (a tongue that only takes hold): what follows its damage follows its hit, for whoever rolled it.
+  Hooks.on("createChatMessage", (message, options, userId) => {
+    if ( userId !== game.user.id ) return;
+    const r = message.flags?.[ID]?.roll, v = r?.verdict;
+    if ( !r?.item || (v?.kind !== "attack") || !v.target || r.areaIn ) return;
+    const dealer = r.actor ? fromUuidSync(r.actor) : null, weapon = dealer?.items?.get(r.item);
+    if ( (weapon?.type !== "weapon") || weapon.system.damage ) return;
+    if ( (r.natural === 1) || !((r.natural === 20) || (r.total >= v.defense)) ) return;
+    const struck = fromUuidSync(v.target);
+    if ( struck ) ridersAfterDamage(r, struck);
+  });
+  // Under something that turns a natural 1 on an attack roll against its own side (the rule "natural1AtAlly"): the next attack roll of the
+  // encounter must be at an ally. Marked on the creature; the attack that follows is looked at, and said where it was at somebody else.
+  Hooks.on("createChatMessage", async (message, options, userId) => {
+    if ( userId !== game.user.id ) return;
+    const r = message.flags?.[ID]?.roll, v = r?.verdict, actor = r?.actor ? fromUuidSync(r.actor) : null;
+    if ( (v?.kind !== "attack") || !actor?.isOwner || !(actor.system.rules?.has?.("natural1AtAlly") || actor.effects.some(e => e.flags?.[ID]?.mustAttackAlly)) ) return;
+    const Msg = foundry.documents.ChatMessage.implementation, say = text => Msg.create({ speaker: Msg.getSpeaker({ actor }), content: `<p>${escape(text)}</p>` });
+    const mark = actor.effects.find(e => e.flags?.[ID]?.mustAttackAlly), what = mark?.flags[ID].mustAttackAlly ?? carried(actor).find(e => [...(e.flags[ID].hazard.system?.carries ?? [])].includes("natural1AtAlly"))?.name ?? game.i18n.localize("SAGA.Rule.natural1AtAlly");
+    if ( mark ) {
+      const struck = v.target ? fromUuidSync(v.target) : null, mine = tokenOf(actor), theirs = tokenOf(struck?.actor ?? struck);
+      if ( struck && mine && theirs && (theirs.disposition === mine.disposition) && (theirs.id !== mine.id) ) { await mark.delete(); await say(H("allyDone", { name: actor.name, what })); }
+      else await say(H("mustBeAlly", { name: actor.name, what, target: theirs?.name ?? struck?.name ?? "?" }));
+    }
+    else if ( r.natural === 1 ) {
+      await actor.createEmbeddedDocuments("ActiveEffect", [{ name: `${what}: ${H("nextAtAlly")}`, img: "icons/svg/hazard.svg", description: H("nextAtAlly"), flags: { [ID]: { mustAttackAlly: what, modifiers: [], rules: [] } } }]);
+      await say(H("turnsOnAlly", { name: actor.name, what }));
+    }
+  });
+  // (It holds to the end of the encounter.)
+  Hooks.on("deleteCombat", combat => { if ( game.users.activeGM?.isSelf ) for ( const c of combat.combatants ) for ( const e of (c.actor?.effects ?? []).filter(x => x.flags?.[ID]?.mustAttackAlly) ) e.delete(); });
   // Crossing a device's edge: its hazard. Coming in: held, if it holds.
   Hooks.on("moveToken", async (token, movement, options) => {
     if ( !game.users.activeGM?.isSelf || !token.actor || options?.sagaPushed ) return;
@@ -511,7 +830,7 @@ export function registerHazards() {
   Hooks.on("deleteActiveEffect", effect => {
     const gone = effect.flags?.[ID]?.hazard, actor = effect.parent;
     if ( !gone || (gone.system?.lasts > 0) || !game.users.activeGM?.isSelf || !actor?.effects || carried(actor).some(e => e.flags[ID].hazard.name === gone.name) ) return;
-    const left = actor.effects.filter(e => e.flags?.[ID]?.hazardLeft === gone.name).map(e => e.id);
+    const left = actor.effects.filter(e => (e.flags?.[ID]?.hazardLeft === gone.name) || ((e.flags?.[ID]?.hazardRider === gone.name) && !timed(e))).map(e => e.id);
     if ( left.length ) actor.deleteEmbeddedDocuments("ActiveEffect", left);
   });
   // A Force Point spent by somebody who carries a hazard that waits for it (Sith poison).
@@ -525,12 +844,29 @@ export function registerHazards() {
     if ( !card ) return;
     html.querySelector("[data-saga-hazard-apply]")?.addEventListener("click", async event => {
       let done = 0;
-      for ( const r of card.rows ) { const actor = game.scenes.get(r.scene)?.tokens.get(r.token)?.actor; if ( !actor?.isOwner ) continue; await applyOne(actor, card.hazard, r); done++; }
+      for ( const r of card.rows ) {
+        if ( r.aboard ) { const who = r.done ? null : fromUuidSync(r.actor); if ( who?.isOwner && (r.amount > 0) ) { await applyDamageTo(who, r.amount, { types: [card.hazard.system.aboardType || card.hazard.system.damageType].filter(Boolean) }); done++; } continue; }
+        const actor = game.scenes.get(r.scene)?.tokens.get(r.token)?.actor; if ( !actor?.isOwner ) continue; await applyOne(actor, card.hazard, r); done++; }
       if ( !done ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
       event.currentTarget.disabled = true;
     });
     for ( const button of html.querySelectorAll("[data-saga-hazard-skill]") ) button.addEventListener("click", () => rollSkill(card.hazard, Number(button.dataset.sagaHazardSkill)));
-    html.querySelector("[data-saga-hazard-join]")?.addEventListener("click", () => joinFight(card.hazard));
+    // What it does when the GM says so (it has reached the plant: swallowed): to the creature selected, or else targeted.
+    for ( const button of html.querySelectorAll("[data-saga-hazard-said]") ) button.addEventListener("click", async () => {
+      const x = card.hazard.system.riders?.[Number(button.dataset.sagaHazardSaid)], actor = canvas.tokens.controlled[0]?.actor ?? [...game.user.targets][0]?.actor;
+      if ( !x || !actor?.isOwner ) return ui.notifications.warn(H("saidNobody"));
+      const said = await ride(actor, card.hazard, { ...x, i: Number(button.dataset.sagaHazardSaid) });
+      return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${escape(`${actor.name}: ${said || riderWord(x)} (${card.hazard.name})`)}</p>` });
+    });
+    html.querySelector("[data-saga-hazard-join]")?.addEventListener("click", () => joinFight(card.hazard, game.scenes.get(card.scene) ?? null));
+    html.querySelector("[data-saga-hazard-end]")?.addEventListener("click", () => endByAction(card.hazard));
+    // The hazard that follows this one: set against the same creatures, when the GM says its time has come.
+    html.querySelector("[data-saga-hazard-then]")?.addEventListener("click", async () => {
+      const next = await hazardByName(card.then?.name);
+      if ( !next ) return ui.notifications.warn(H("thenMissing", { name: card.then?.name ?? "" }));
+      const those = (card.rows ?? []).map(r => game.scenes.get(r.scene)?.tokens.get(r.token)).filter(Boolean);
+      return hazardAttack(next, those.length ? { tokens: those } : {});
+    });
   });
 
   // The start of a turn: whatever a creature carries that comes back each round attacks it again; and a hazard
@@ -560,6 +896,11 @@ export function registerHazards() {
   });
   Hooks.on("renderChatMessageHTML", (message, html) => {
     const own = message.flags?.[ID]?.hazardTurn;
-    if ( own ) html.querySelector("[data-saga-hazard-turn]")?.addEventListener("click", () => hazardAttack(own, { again: true }));
+    // (Its turns are counted on its place in the turn order: one that grows worse each round does so from its second.)
+    if ( own ) html.querySelector("[data-saga-hazard-turn]")?.addEventListener("click", async () => {
+      const c = game.combat?.combatants.find(x => x.getFlag(ID, "hazard")?.name === own.name), n = c?.getFlag(ID, "turns") ?? 0;
+      if ( c?.isOwner ) await c.setFlag(ID, "turns", n + 1);
+      return hazardAttack(own, { again: true, back: n - 1 });
+    });
   });
 }

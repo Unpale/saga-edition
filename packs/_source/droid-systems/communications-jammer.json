@@ -48,14 +48,12 @@
         "condition": "to slice into a communications system and shut it down, or to keep it jammed against other slicers",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
-      },
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Communications Jammer: DC 25 to jam all comlink signals within 1 km of the droid",
-        "group": "",
-        "useSkill": ""
+        "type": "equipment",
+        "onlyFor": [
+          "use-computer-jam-comlinks",
+          "use-computer-access-and-reprogram-electronic-device",
+          "use-computer-electronic-sabotage"
+        ]
       }
     ],
     "effects": [],
@@ -63,7 +61,10 @@
     "description": "<p>Two ways to jam. Area: a DC 25 Use Computer check blocks incoming and outgoing comlink signals within 1 km of the droid. System: +5 equipment bonus on Use Computer checks to slice into a communications system and shut it down, and to hold it against slicers trying to stop the jamming; once in, the jamming continues until the droid disconnects or is forced out.</p>",
     "builtInWeapons": [],
     "costBasis": "",
-    "part": "communications"
+    "part": "communications",
+    "grantsUses": [
+      "use-computer-jam-comlinks"
+    ]
   },
   "effects": [],
   "folder": null,

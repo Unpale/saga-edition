@@ -39,6 +39,8 @@
     "does": "attack",
     "ignoresShield": true,
     "collides": "failed",
-    "gunnersToo": true
+    "gunnersToo": true,
+    "moves": "past",
+    "movesTimes": 2
   }
 }

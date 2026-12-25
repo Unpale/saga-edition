@@ -76,7 +76,7 @@
         "misc": 0
       },
       "fortitude": {
-        "misc": 0
+        "misc": 1
       },
       "will": {
         "misc": 0
@@ -104,7 +104,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Soldier 5/Scout 1</p><p>Speed: 4 Squares (Jet Pack (Mandalorian Battle Armor))</p><p>Dark Side Score 2</p><ul><li>Carries: Light Energy Shields</li><li>Carries: Repeating Blaster Carbine (Selective Fire; Stripped Stun Setting; Extra Power Source (2), Targeting Scope (Standard)) with Vibrobayonet and Halo Lamp</li><li>Carries: Baldric</li><li>Carries: Sheath</li><li>Carries: Basilisk War Droid</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 22 here, 23 printed</li></ul>"
+    "notes": "<p>Medium Human Soldier 5/Scout 1</p><p>Speed: 4 Squares (Jet Pack (Mandalorian Battle Armor))</p><p>Dark Side Score 2</p><ul><li>Carries: Baldric</li><li>Carries: Sheath</li><li>Carries: @UUID[Compendium.saga-edition.vehicles.Actor.sagaV59ef5c33e3e]{Basilisk War Droid}</li></ul>"
   },
   "prototypeToken": {
     "name": "Neo-Crusader Clan Warrior",
@@ -1694,7 +1694,7 @@
         "thrown": false,
         "reach": 0,
         "carry": "carried",
-        "hands": 1,
+        "hands": 2,
         "container": "",
         "availability": [
           "licensed"
@@ -2195,7 +2195,7 @@
         "thrown": false,
         "reach": 0,
         "carry": "carried",
-        "hands": 1,
+        "hands": 2,
         "container": "",
         "availability": [
           "licensed"
@@ -2465,6 +2465,146 @@
           "givenBy": "cb2c46c6a9d35663"
         }
       }
+    },
+    {
+      "_id": "18e4dc647ca038f7",
+      "name": "Energy Shield, Light (SR 10)",
+      "type": "armor",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "armorType": "light",
+        "reflex": 0,
+        "fortitude": 0,
+        "maxDex": 4,
+        "attuned": false,
+        "powered": false,
+        "upgradeSlots": 1,
+        "noSpeedPenalty": false,
+        "layered": true,
+        "shieldRating": 10,
+        "shieldCurrent": 0,
+        "charges": 5,
+        "chargesLeft": 5,
+        "fit": "medium",
+        "weight": 1,
+        "cost": 2000,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "encounter",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": true,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "damageTaken",
+            "value": 0,
+            "condition": "Active energy shield: its SR applies only against Energy damage; any other damage bypasses it",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "effects": [
+          {
+            "label": "Energy Shield",
+            "applies": "self",
+            "duration": "encounter",
+            "steps": 0,
+            "tempHp": "",
+            "on": "",
+            "rollTarget": "",
+            "group": "",
+            "addTo": "",
+            "text": "{source}'s energy shield is active (one charge used) until the end of the encounter; SR applies only against Energy damage.",
+            "modifiers": [],
+            "action": ""
+          }
+        ],
+        "rules": [],
+        "description": "<p>Gives a Shield Rating that works only against Energy damage; other damage bypasses it. Activate as a swift action, once per encounter; each activation uses one of its typically 5 charges and lasts to the end of the encounter. Its armor check penalty and max Dex apply only while active. Active without Armor Proficiency (Light): -5 Reflex Defense and no Dex bonus to Reflex. Does not reduce speed.</p><p><em>Switching it on is a swift action, uses one charge, and can be done once an encounter. The shield lasts until the encounter ends.</em></p>",
+        "shieldAgainst": [
+          "energy"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 32000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "ec6fdf665ea1749f",
+      "name": "Halo Lamp",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Detection and Surveillance",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 1,
+        "cost": 30,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Handheld light that illuminates a 3-square radius around the holder. Can be fitted to a weapon as an accessory.</p>",
+        "stackable": false,
+        "size": "diminutive"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 33000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
     }
   ],
   "effects": [],

@@ -1,7 +1,9 @@
 <section class="tab saga-tab npc-tab {{tab.cssClass}}" data-group="primary" data-tab="gear">
   <div class="npc-purse">
     <label>&#xE1C0; {{localize "SAGA.Credits"}} <input type="number" name="system.credits" value="{{system.credits}}"></label>
+    <button type="button" class="add{{#if ledger.owe}} due{{/if}}" data-action="openLedger" data-tooltip="{{localize 'SAGA.Ledger.openTip'}}"><i class="fa-solid fa-book-open" inert></i> {{localize "SAGA.Ledger.name"}}{{#if ledger.owe}} <b>{{ledger.count}}</b>{{/if}}</button>
     <span class="hint{{#if load.warn}} warn{{/if}}" data-tooltip="{{load.tip}}">{{totalWeight}} / {{load.heavyAt}} kg</span>
+    {{#if load.dragged}}<select class="drag-on" name="flags.saga-edition.dragOn" aria-label="{{localize 'SAGA.Carry.dragOver'}}" data-tooltip="{{localize 'SAGA.Carry.dragOver'}}">{{selectOptions load.surfaces selected=load.dragOn}}</select>{{/if}}
   </div>
   {{#if powered.length}}
   <div class="block-head"><h3>{{localize "SAGA.Run.heading"}}</h3></div>
@@ -23,6 +25,11 @@
     <button type="button" class="add" data-action="maintainDroid"><i class="fa-solid fa-dice-d20" inert></i> {{localize "SAGA.Skill.endurance"}}</button>
     {{#if droid.running.gm}}<button type="button" class="add" data-action="countRunning" data-tooltip="{{localize 'SAGA.Droid.countTip'}}"><i class="fa-solid fa-clock" inert></i> {{localize (ifThen droid.running.counted "SAGA.Droid.countOff" "SAGA.Droid.countOn")}}</button>{{/if}}</p>
   {{#if droid.running.overdue}}<p class="hint droid-traits warn"><i class="fa-solid fa-triangle-exclamation" inert></i> {{droid.running.overdue}}</p>{{/if}}
+  {{#if droid.quirksOn}}{{#each droidSystems}}{{#if (eq category "quirk")}}{{#if rows.length}}
+  <p class="hint droid-traits"><strong>{{localize label}}</strong> {{#each rows}}{{item.name}}{{#unless @last}}, {{/unless}}{{/each}}
+    {{#each (lookup ../droidFit "quirk")}}<button type="button" class="add" data-action="fitDroid" data-category="quirk" data-skill="{{skill}}"><i class="fa-solid fa-dice-d20" inert></i> {{label}}</button>{{/each}}</p>
+  {{/if}}{{/if}}{{/each}}{{/if}}
+  {{#each droid.quirksBack}}<p class="hint droid-traits">{{text}}{{#if ../droid.gm}} <button type="button" class="add" data-action="fitDroid" data-category="quirkBack" data-skill="{{id}}"><i class="fa-solid fa-rotate-left" inert></i> {{../droid.quirkBackLabel}}</button>{{/if}}</p>{{/each}}
   {{/unless}}{{/if}}
   <div class="block-head"><h3>{{localize "SAGA.Gear.weapons"}}</h3>
     <button type="button" class="add" data-action="createItem" data-type="weapon" data-tooltip="{{localize 'SAGA.Gear.addWeapon'}}"><i class="fa-solid fa-plus" inert></i></button>

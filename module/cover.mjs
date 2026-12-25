@@ -16,6 +16,8 @@
  * coverForTokens() gathers the walls and creatures of a scene for it.
  */
 
+import { coverLines } from "./freeobjects.mjs";
+
 const ID = "saga-edition";
 
 /** Cover levels, from none to total. */
@@ -207,6 +209,8 @@ function sceneInputs(scene, level, exclude = [], sheltered = null) {
     const [x, y, X, Y] = [s.x, s.y, s.x + s.width, s.y + s.height];
     for ( const [a, b, c, d] of [[x, y, X, y], [X, y, X, Y], [X, Y, x, Y], [x, Y, x, y]] ) walls.push({ a: { x: a, y: b }, b: { x: c, y: d }, kind: "low" });
   }
+  // Free-standing objects (module/freeobjects.mjs): a low one is a low wall on each side, a barrier a wall; never the one that is itself attacked.
+  if ( scene.tiles ) walls.push(...coverLines(scene, level, exclude));
   const creatures = scene.tokens.filter(t => !exclude.includes(t) && t.actor && !t.hidden && !t.flags?.[ID]?.thing && (!t.level || !level || (t.level === level)))
     // (One of the target's own side, near it, may be better cover than a body is.)
     .map(t => ({ ...tokenRect(t, grid), better: !!sheltered && (t.disposition === sheltered.disposition) && !!t.actor.system.rules?.has("betterSoftCover") && (squaresOff(tokenRect(t, grid), tokenRect(sheltered, grid), grid) <= 3) }));
@@ -277,7 +281,13 @@ export function flankedBy(attacker, target) {
   return scene.tokens.some(other => (other !== attacker) && (other !== target) && other.actor && !other.hidden && !other.flags?.[ID]?.thing
     && (other.disposition === attacker.disposition) && !other.actor.system.helpless && !other.actor.system.rules?.has("threatensNothing")
     && (!other.level || !attacker.level || (other.level === attacker.level))
-    && flanks(a, stand(other), t)) || partnersFlank(attacker, target, scene, grid);
+    && flanks(a, stand(other), t)) || partnersFlank(attacker, target, scene, grid) || startFlanks(attacker, a, t, scene);
+}
+
+/** One who flanks with the space it stood in when something began (an effect of its own keeps that space): from there and from here. */
+function startFlanks(attacker, a, t, scene) {
+  const was = attacker.actor?.effects?.find(e => e.active && (e.flags?.[ID]?.flanksStart?.scene === scene.id))?.flags[ID].flanksStart;
+  return !!was && ((was.x !== attacker.x) || (was.y !== attacker.y)) && flanks(a, { x: was.x, y: was.y, w: a.w, h: a.h }, t);
 }
 
 /**
@@ -340,6 +350,13 @@ export function armedInSight(actors, target) {
   return actors.filter(a => !a.system.helpless && (a.itemTypes.weapon ?? []).some(w => w.system.ranged && ((w.system.carry === "held") || w.system.natural)))
     .map(a => scene?.tokens.find(t => t.actorId === a.id)).filter(Boolean)
     .filter(t => !target || inSight(t, target));
+}
+
+/** Those of these actors whose ranged weapon in hand is set on autofire (or fires no other way) and who see a point of the scene. */
+export function autofireInSight(actors, point, scene = globalThis.canvas?.scene) {
+  const fires = w => w.system.ranged && ((w.system.carry === "held") || w.system.natural) && w.system.autofire && (w.system.autofireOn || !w.system.single);
+  return actors.filter(a => !a.system.helpless && (a.itemTypes.weapon ?? []).some(fires)).map(a => scene?.tokens.find(t => t.actorId === a.id)).filter(Boolean)
+    .filter(t => inSight(t, { parent: t.parent, x: point.x, y: point.y, width: 0, height: 0, elevation: t.elevation ?? 0 }));
 }
 
 /** Modifiers lent to this creature by allies near enough and in sight (Stalwart Subordinates), with this target. */

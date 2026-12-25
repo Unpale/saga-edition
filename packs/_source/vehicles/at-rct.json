@@ -62,8 +62,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Suppression Cannons: ignore standard 6-square restrictions to stun attacks.</p><p>Special actions: Battlefield Effects.</p>",
-    "maker": "Kuat Drive Yards"
+    "notes": "<p>Suppression Cannons: ignore standard 6-square restrictions to stun attacks.</p>",
+    "maker": "Kuat Drive Yards",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "AT-RCT",

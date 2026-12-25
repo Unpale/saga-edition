@@ -410,6 +410,12 @@ export async function usePart(item) {
 
 /** Called once, at init. */
 export function registerShop() {
+  // A vendor buys a thing from a character: it stands on the vendor's shelf, one of a kind, at its price.
+  onRelay("shopBuy", ({ vendor: id, name, img, price, data, av }) => changeVendor(id, v => {
+    const key = `own:${foundry.utils.randomID(8)}`;
+    (v.own ??= []).push({ key, name, img, price, one: true, data, what: "", shelf: T("ownShelf"), text: "", av: [...(av ?? [])].filter(a => SAGA.availabilities.includes(a)), actor: false });
+    v.stock.push({ k: key, on: true });
+  }));
   onRelay("shopTake", ({ vendor: id, keys, token, name }) => changeVendor(id, v => {
     const at = keys.map(k => ({ s: v.stock.find(x => x.k === k), o: (v.own ?? []).find(x => x.key === k) }));
     if ( !at.every(x => x.s?.on && x.o) ) return;
@@ -417,7 +423,7 @@ export function registerShop() {
   }));
   for ( const key of ["vendors", "vendorPacks"] ) game.settings.register(ID, key, { scope: "world", config: false, type: Object, default: { list: [] }, onChange: () => Hooks.callAll("saga.shopChanged") });
   game.settings.register(ID, "vendorsLocked", { scope: "world", config: false, type: Boolean, default: false, onChange: () => { Hooks.callAll("saga.shopChanged"); ui.controls?.render({ reset: true }); for ( const a of game.actors ) if ( a.sheet?.rendered ) a.sheet.render(); } });
-  addTool("sagaShop", { title: "SAGA.Shop.title", icon: "fa-solid fa-store", when: () => game.user.isGM || !locked(), open: async () => { const W = await import("./shop-window.mjs"); return game.user.isGM ? W.openWorkbench() : W.openMarket(); } });
+  addTool("sagaShop", { group: "downtime", title: "SAGA.Shop.title", icon: "fa-solid fa-store", when: () => game.user.isGM || !locked(), open: async () => { const W = await import("./shop-window.mjs"); return game.user.isGM ? W.openWorkbench() : W.openMarket(); } });
   // The GM calls everyone to the shops, or to one of them.
   Hooks.once("ready", () => game.socket?.on(`system.${ID}`, async ({ shop } = {}) => { if ( shop && !game.user.isGM && !locked() ) (await import("./shop-window.mjs")).openMarket({ vendor: shop.vendor ?? "" }); }));
 }

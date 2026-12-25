@@ -73,7 +73,7 @@
         "misc": -1
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 2</p><ul><li>Carries: Clone Trooper Armor</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 2</p>"
   },
   "prototypeToken": {
     "name": "Clone Trooper with Repeating Blaster",
@@ -1041,7 +1041,7 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "group": "Heavy Weapons",
-        "damage": "3d10",
+        "damage": "3d8",
         "damageType": "energy",
         "ranged": true,
         "ignoresDR": false,

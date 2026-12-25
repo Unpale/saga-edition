@@ -96,6 +96,7 @@
     "opposedUse": "stealth-sneak",
     "answers": [
       "foeStealth"
-    ]
+    ],
+    "learns": "gm"
   }
 }

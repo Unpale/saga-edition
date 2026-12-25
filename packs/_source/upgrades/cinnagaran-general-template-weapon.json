@@ -59,21 +59,30 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "damage.ranged",
-        "value": 0,
-        "condition": "this weapon's damage is both energy and bludgeoning",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",
     "actionTimes": 1,
     "improves": [],
-    "alters": [],
+    "alters": [
+      {
+        "field": "damageTypeAlt",
+        "how": "set",
+        "value": "bludgeoning",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      },
+      {
+        "field": "damageTypeMode",
+        "how": "set",
+        "value": "and",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      }
+    ],
     "description": "<p>The weapon's damage is both energy and bludgeoning.</p>"
   },
   "effects": [],

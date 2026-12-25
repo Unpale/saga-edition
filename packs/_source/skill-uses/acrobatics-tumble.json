@@ -23,14 +23,15 @@
     "take10": false,
     "take20": false,
     "retry": "",
-    "success": "Moving through threatened squares provokes no attacks of opportunity until your next turn.",
+    "success": "Until your next turn, moving through squares an enemy threatens or stands in provokes no attacks of opportunity; each such square costs 2 squares of movement.",
     "failure": "",
     "tiers": [],
     "description": "<p>Move through the threatened area or fighting space of an enemy during your move without provoking an attack of opportunity. Each threatened or occupied square tumbled through costs 2 squares of movement.</p>",
     "common": true,
     "shortcut": "combat",
     "successRules": [
-      "noOpportunity"
+      "noOpportunity",
+      "tumbling"
     ]
   }
 }

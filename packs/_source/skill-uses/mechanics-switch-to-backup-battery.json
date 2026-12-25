@@ -1,0 +1,46 @@
+{
+  "_id": "sagaK0f09d46ac1c",
+  "name": "Switch to the Backup Battery",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-switch-to-backup-battery",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 25,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The ship moves +1 step on the condition track; the battery is drained and must be replaced.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>When ion damage has put the ship at the bottom of the condition track.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "One step up the condition track",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 1,
+        "text": "The battery is drained and must be replaced.",
+        "modifiers": [],
+        "atResult": 25,
+        "atMargin": 0,
+        "atFailBy": null
+      }
+    ]
+  }
+}

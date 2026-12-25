@@ -16,13 +16,7 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.ride",
-        "value": 0,
-        "condition": "you share its special senses while you ride it"
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "applies": "target",
@@ -44,6 +38,9 @@
             "condition": "",
             "formula": "@defenses.will - @recipient.defenses.will"
           }
+        ],
+        "rules": [
+          "sharesSenses"
         ]
       }
     ],

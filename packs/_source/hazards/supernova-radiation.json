@@ -29,7 +29,7 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Use it on those aboard. It lasts until all the ship's persistent conditions are removed.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
@@ -44,6 +44,7 @@
         "useSkill": ""
       }
     ],
-    "description": "<p>Radiation that overloads a ship's computers.</p>"
+    "description": "<p>Radiation that overloads a ship's computers.</p><p>Use it on those aboard.</p><p>It lasts until all the ship's persistent conditions are removed.</p>",
+    "endsRepaired": true
   }
 }

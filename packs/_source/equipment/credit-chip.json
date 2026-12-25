@@ -45,7 +45,8 @@
     "creditsLocked": false,
     "creditsFor": "",
     "creditsForName": "",
-    "creditsWill": 15
+    "creditsWill": 15,
+    "intelligence": 10
   },
   "effects": [],
   "folder": null,

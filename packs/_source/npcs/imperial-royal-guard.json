@@ -68,10 +68,11 @@
         "trained": true
       },
       "perception": {
-        "trained": true
+        "trained": true,
+        "misc": -2
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 6/Elite Trooper 2</p><p>Dark Side Score 5</p><p>Attack options: Rapid Strike</p><ul><li>Carries: Royal Guard Armor</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 6/Elite Trooper 2</p><p>Dark Side Score 5</p><p>Attack options: Rapid Strike</p>"
   },
   "prototypeToken": {
     "name": "Imperial Royal Guard",
@@ -1649,6 +1650,131 @@
       "ownership": {
         "default": 0
       },
+      "flags": {}
+    },
+    {
+      "_id": "ab105d3ca8f7730d",
+      "name": "Ceremonial Armor",
+      "type": "armor",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "armorType": "medium",
+        "reflex": 7,
+        "fortitude": 0,
+        "maxDex": 2,
+        "attuned": false,
+        "powered": false,
+        "upgradeSlots": 1,
+        "noSpeedPenalty": false,
+        "layered": false,
+        "shieldRating": 0,
+        "shieldCurrent": 0,
+        "charges": 0,
+        "chargesLeft": 0,
+        "fit": "medium",
+        "weight": 13,
+        "cost": 5000,
+        "carry": "worn",
+        "hands": 1,
+        "container": "",
+        "availability": [
+          "restricted"
+        ],
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Standard armor with no special rules.</p>",
+        "nickname": "Royal Guard Armor"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 700000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "7720595fb53fdfda",
+      "name": "Helmet Package",
+      "type": "upgrade",
+      "img": "icons/svg/upgrade.svg",
+      "system": {
+        "kind": "armor",
+        "slots": 0,
+        "cost": 4000,
+        "costText": "",
+        "availability": "Common",
+        "only": "",
+        "scratchBuilt": false,
+        "fittedTo": "ab105d3ca8f7730d",
+        "shieldRating": 0,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.perception",
+            "value": 2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "type": "equipment"
+          }
+        ],
+        "effects": [],
+        "rules": [
+          "lowLightVision"
+        ],
+        "action": "",
+        "actionTimes": 1,
+        "description": "<p>Fitted in the armor's helmet. The wearer gains a +2 equipment bonus on Perception checks and low-light vision, and has a hands-free comlink. Fitting it takes 1 hour and a DC 20 Mechanics check.</p>",
+        "prefix": "Helmeted",
+        "costShare": 0,
+        "onlyTypes": [],
+        "onlyWay": "",
+        "onlyGroups": [],
+        "onlyExotic": false,
+        "onlyNotGroups": [],
+        "onlyDamage": [],
+        "onlySizeMin": "",
+        "onlySizeMax": "",
+        "onlyArmor": [],
+        "onlyLoaded": false,
+        "onlyAutofireOnly": false,
+        "onlySingleShot": false,
+        "onlyNotLightsaber": false,
+        "onlyNames": [],
+        "onlyCategories": [],
+        "improves": [],
+        "helmet": true
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
       "flags": {}
     }
   ],

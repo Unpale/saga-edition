@@ -80,48 +80,9 @@
         "type": "equipment"
       },
       {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Low-light vision (with Armor Proficiency (Heavy))",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "type": "equipment"
-      },
-      {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Sealed: survive underwater or in vacuum for up to 24 hours",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
         "target": "skill.treatInjury",
         "value": 0,
-        "condition": "Built-in bacta (full-round action): effective Treat Injury +10 to treat yourself, no -5 self-treatment penalty",
+        "condition": "built-in bacta: the check is made at +10 in place of your own",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -134,8 +95,32 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
-        "action": "fullRound"
+        "when": [
+          "onSelf"
+        ],
+        "action": "fullRound",
+        "skillUse": "treat-injury-first-aid"
+      },
+      {
+        "target": "use.noSelf",
+        "value": 1,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "action": "",
+        "formula": "",
+        "type": "",
+        "skillUse": "treat-injury-first-aid"
       },
       {
         "target": "attack.melee",
@@ -162,7 +147,11 @@
       "lowLightVision"
     ],
     "description": "<p>Sealed for 24 hours underwater or in vacuum; wrist vibroblade; helmet comlink. With Armor Proficiency (Heavy): +2 Perception and low-light vision. Full-round action: built-in bacta gives an effective Treat Injury +10 on yourself, ignoring the -5 self-treatment penalty. Has Vacuum Seals and three more upgrade slots.</p>",
-    "helmet": true
+    "helmet": true,
+    "immune": [
+      "vacuum",
+      "atmosphere"
+    ]
   },
   "effects": [],
   "folder": null,

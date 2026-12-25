@@ -37,12 +37,30 @@
         "ends": false
       }
     ],
-    "special": "An area attack. Add the object's Strength modifier to the damage. Those aboard a vehicle that gives them cover take less by its damage threshold. The damage is doubled if the colliding vehicle is using all-out movement.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A Colossal object, such as an asteroid or a craft with nobody at the controls, running into something. A vehicle that rams on purpose does so from its own sheet.</p>"
+    "description": "<p>A Colossal object, such as an asteroid or a craft with nobody at the controls, running into something. A vehicle that rams on purpose does so from its own sheet.</p>",
+    "variants": [
+      {
+        "label": "All-out movement",
+        "attack": 0,
+        "damage": "",
+        "more": "",
+        "times": 2,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 0
+      }
+    ],
+    "area": "square",
+    "areaRadius": 6,
+    "plus": "the object's Strength modifier",
+    "aboard": "full",
+    "aboardLess": true
   }
 }

@@ -567,6 +567,7 @@ function picture(con, s) {
   if ( con.kind === "wire" ) return wirePicture(con, s);
   if ( con.kind === "power" ) return powerPicture(con, s);
   if ( con.kind === "node" ) return nodePicture(con, s);
+  if ( ["heat", "sonic", "droid"].includes(con.kind) ) return sensorPicture(con, s);
   const g = new PIXI.Graphics(), tone = con.broken ? ALERT : CYAN, panel = con.kind === "panel", w = panel ? s * 0.62 : s, h = panel ? s : s * 0.8;
   g.lineStyle(Math.max(1.5, s * 0.05), con.broken ? ALERT : EDGE, 1).beginFill(HULL, 0.95).drawRoundedRect(-w / 2, -h / 2, w, h, s * 0.08).endFill();
   g.lineStyle(0).beginFill(WELL).drawRect(-w * 0.38, -h * 0.36, w * 0.76, h * (panel ? 0.36 : 0.5)).endFill();
@@ -606,6 +607,19 @@ function nodePicture(con, s) {
   for ( const x of [-0.22, 0.22] ) g.beginFill(EDGE).drawRect(s * x - s * 0.02, -s * 0.12, s * 0.04, s * 0.24).endFill();
   return g;
 }
+/** A sensor of one kind: a round head on a plate, with waves for warmth, rings for sound, and two posts for a droid detector's panels. */
+function sensorPicture(con, s) {
+  const g = new PIXI.Graphics(), dead = con.broken || con.off, tone = dead ? EDGE : CYAN, w = Math.max(1.5, s * 0.05);
+  if ( con.kind === "droid" ) {
+    g.lineStyle(w, con.broken ? ALERT : EDGE, 1).beginFill(HULL, 0.95).drawRoundedRect(-s * 0.16, -s * 0.34, s * 0.32, s * 0.68, s * 0.05).endFill();
+    for ( const y of [-0.2, 0, 0.2] ) g.lineStyle(0).beginFill(tone).drawRect(-s * 0.08, s * y - s * 0.03, s * 0.16, s * 0.06).endFill();
+    return g;
+  }
+  g.lineStyle(w, con.broken ? ALERT : EDGE, 1).beginFill(HULL, 0.95).drawCircle(0, 0, s * 0.34).endFill();
+  if ( con.kind === "sonic" ) { for ( const r of [0.1, 0.19, 0.27] ) g.lineStyle(Math.max(1, s * 0.03), tone, 0.9).arc(0, 0, s * r, -Math.PI * 0.35, Math.PI * 0.35).moveTo(0, 0); g.lineStyle(0).beginFill(tone).drawCircle(-s * 0.08, 0, s * 0.05).endFill(); }
+  else for ( const x of [-0.14, 0, 0.14] ) g.lineStyle(Math.max(1, s * 0.035), tone, 0.9).moveTo(s * x, s * 0.18).bezierCurveTo(s * (x + 0.08), s * 0.06, s * (x - 0.08), -s * 0.06, s * x, -s * 0.18);
+  return g;
+}
 /** A box with a bolt on it: lit while it feeds. */
 function powerPicture(con, s) {
   const g = new PIXI.Graphics(), dead = con.broken || con.off;
@@ -624,7 +638,7 @@ export function drawConsoles() {
   const watched = watchedFrom(scene)?.talk.watch;
   for ( const con of consolesOf(scene).filter(here) ) {
     // (A tripwire nobody found is the GM's to see.)
-    if ( ["wire", "node"].includes(con.kind) && !con.found && !con.broken && !game.user.isGM ) continue;
+    if ( ["wire", "node", "sonic"].includes(con.kind) && !con.found && !con.broken && !game.user.isGM ) continue;
     if ( (con.kind === "camera") && game.user.isGM && (linesShown || (watched === con.id)) ) {
       const eye = eyeOf(scene, con), a = (con.dir ?? 90) * Math.PI / 180, half = SAGA.camera.angle * Math.PI / 360;
       links.lineStyle(Math.max(2, s * 0.04), CYAN, 0.8).beginFill(CYAN, 0.12).moveTo(eye.x, eye.y).arc(eye.x, eye.y, seesOf(con) * scene.grid.size, a - half, a + half).lineTo(eye.x, eye.y).endFill();
@@ -632,6 +646,12 @@ export function drawConsoles() {
     const box = layer.addChild(new PIXI.Container());
     box.sagaConsole = con.id; box.position.set(con.x, con.y);
     box.addChild(picture(con, s));
+    // (A droid detector: its two panels, and the field between them while it works.)
+    if ( (con.kind === "droid") && con.to ) {
+      const field = box.addChildAt(new PIXI.Graphics(), 0), x = con.to.x - con.x, y = con.to.y - con.y;
+      if ( !con.broken && !con.off && !powerless(scene, con) ) field.lineStyle(Math.max(3, s * 0.12), CYAN, 0.28).moveTo(0, 0).lineTo(x, y);
+      field.lineStyle(Math.max(1.5, s * 0.05), EDGE, 1).beginFill(HULL, 0.95).drawRoundedRect(x - s * 0.16, y - s * 0.34, s * 0.32, s * 0.68, s * 0.05).endFill();
+    }
     if ( (con.kind === "wire") && con.to ) {
       const beam = box.addChildAt(new PIXI.Graphics(), 0), x = con.to.x - con.x, y = con.to.y - con.y;
       if ( con.snare ) { if ( !con.broken ) beam.lineStyle(Math.max(1.5, s * 0.035), 0xC4CFDC, 0.8).moveTo(0, 0).lineTo(x, y); }
@@ -702,9 +722,9 @@ export function pickPoint(hint, many = null) {
 export async function placeConsole(kind) {
   const scene = canvas.scene, p = await pickPoint(K("placeHint", { name: K(`kind.${kind}`) }));
   if ( !p || (canvas.scene !== scene) ) return;
-  const aims = ["camera", "wire"].includes(kind), at = aims ? await pickPoint(K((kind === "wire") ? "wireHint" : "aimHint")) : null;
+  const aims = ["camera", "wire", "droid"].includes(kind), at = aims ? await pickPoint(K((kind === "wire") ? "wireHint" : (kind === "droid") ? "droidHint" : "aimHint")) : null;
   if ( aims && !at ) return;
-  const own = (kind === "wire") ? { to: { x: Math.round(at.x), y: Math.round(at.y) }, sets: "alarm", beams: 0, found: false, anyone: false, hurt: 0 } : (kind === "power") ? { whole: false, off: false, out: null } : (kind === "node") ? { found: false, off: false, room: "" } : at ? { spots: "alarm", pans: false, name: K("cameraN", { n: consolesOf(scene).filter(c => c.kind === kind).length + 1 }), dir: wayTo(p, at), sees: SAGA.camera.sees, night: false, hurt: 0 } : {};
+  const own = SAGA.sensors[kind] ? { spots: "alarm", off: false, found: kind !== "sonic", hurt: 0, ...((kind === "droid") ? { to: { x: Math.round(at.x), y: Math.round(at.y) }, passes: "" } : { far: SAGA.sensors[kind].far, room: "", anyone: false }) } : (kind === "wire") ? { to: { x: Math.round(at.x), y: Math.round(at.y) }, sets: "alarm", beams: 0, found: false, anyone: false, hurt: 0 } : (kind === "power") ? { whole: false, off: false, out: null } : (kind === "node") ? { found: false, off: false, room: "" } : at ? { spots: "alarm", pans: false, name: K("cameraN", { n: consolesOf(scene).filter(c => c.kind === kind).length + 1 }), dir: wayTo(p, at), sees: SAGA.camera.sees, night: false, hurt: 0 } : {};
   const id = foundry.utils.randomID();
   await scene.update({ [`flags.${ID}.consoles.${id}`]: { id, kind, name: K(`kind.${kind}`), x: Math.round(p.x), y: Math.round(p.y), level: canvas.level?.id ?? null, voice: pick(Object.keys(VOICES)), access: 1, how: "", start: null, doors: null,
     files: [], switches: [], attitudes: {}, locked: false, broken: "", cameras: true, dark: null, operator: null, users: [], talk: null, feed: [], ...own } });
@@ -718,7 +738,7 @@ export const consoleThing = {
   at(scene, p, within) {
     const half = sizeOf(scene) * 0.6;
     let best = null;
-    for ( const con of consolesOf(scene).filter(c => here(c) && !c.broken && (!["wire", "node"].includes(c.kind) || c.found || game.user.isGM)) ) {
+    for ( const con of consolesOf(scene).filter(c => here(c) && !c.broken && (!["wire", "node", "sonic"].includes(c.kind) || c.found || game.user.isGM)) ) {
       const d = Math.max(0, Math.abs(p.x - con.x) - half, Math.abs(p.y - con.y) - half);
       // (Right on it, it comes before the wall it hangs on.)
       if ( (d <= within) && (!best || (d < best.d)) ) best = { kind: "console", id: con.id, i: 0, d: d ? d : -1, spots: [squareOf(scene, con)] };
@@ -784,5 +804,5 @@ export function registerConsoles() {
     ui.notifications.info(K("doorStuck"));
     if ( !game.user.isGM ) return false;
   });
-  addTool("sagaConsoles", { title: "SAGA.Console.station", icon: "fa-solid fa-server", gm: true, open: () => import("./station.mjs").then(m => m.openStation()) });
+  addTool("sagaConsoles", { group: "scene", title: "SAGA.Console.station", icon: "fa-solid fa-server", gm: true, open: () => import("./station.mjs").then(m => m.openStation()) });
 }

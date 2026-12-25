@@ -52,7 +52,15 @@
     "shortcut": "combat",
     "answers": [
       "power"
-    ]
+    ],
+    "needScores": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 13
+    }
   },
   "effects": [],
   "folder": null,

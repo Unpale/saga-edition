@@ -17,7 +17,9 @@
       "summary": "Its processors are poor: a Persuasion check against its Perception confuses it, "
     },
     "modifiers": [],
-    "rules": [],
+    "rules": [
+      "poorProcessors"
+    ],
     "immune": [],
     "effects": []
   },

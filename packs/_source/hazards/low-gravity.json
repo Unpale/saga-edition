@@ -37,7 +37,7 @@
         "ends": false
       }
     ],
-    "special": "A creature native to low gravity, or with the Spacehound talent, takes no attack penalty. The speed bonus of 1 square is for a speed of 4 to 7; a speed of 8 to 11 gains 2. Falling damage is rolled on d4s.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
@@ -92,6 +92,6 @@
         "useSkill": ""
       }
     ],
-    "description": "<p>Weak gravity: lifting, leaping and walking come easily, aiming does not. It stays on the creature until taken off.</p>"
+    "description": "<p>Weak gravity: lifting, leaping and walking come easily, aiming does not. It stays on the creature until taken off.</p><p>A creature native to low gravity, or with the Spacehound talent, takes no attack penalty.</p><p>The speed bonus of 1 square is for a speed of 4 to 7; a speed of 8 to 11 gains 2.</p><p>Falling damage is rolled on d4s.</p>"
   }
 }

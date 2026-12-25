@@ -1,0 +1,83 @@
+{
+  "_id": "sagaA582baa1ae19",
+  "name": "Sandtrooper Armor",
+  "type": "armor",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "armorType": "light",
+    "reflex": 6,
+    "fortitude": 2,
+    "maxDex": 3,
+    "attuned": false,
+    "powered": false,
+    "upgradeSlots": 1,
+    "noSpeedPenalty": false,
+    "layered": false,
+    "shieldRating": 0,
+    "shieldCurrent": 0,
+    "charges": 0,
+    "chargesLeft": 0,
+    "fit": "medium",
+    "weight": 10,
+    "cost": 18000,
+    "carry": "carried",
+    "hands": 1,
+    "container": "",
+    "availability": [
+      "military",
+      "rare"
+    ],
+    "action": "",
+    "actionTimes": 1,
+    "grantsFeats": [],
+    "requirements": "",
+    "repeatable": false,
+    "limit": "",
+    "maxUses": 1,
+    "usedCount": 0,
+    "used": false,
+    "activatable": false,
+    "active": false,
+    "weaponGroup": "",
+    "chosenSkill": "",
+    "chosenDefense": "reflex",
+    "modifiers": [
+      {
+        "target": "skill.perception",
+        "value": 2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "type": "equipment",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
+      }
+    ],
+    "effects": [],
+    "rules": [
+      "lowLightVision"
+    ],
+    "description": "<p>Stormtrooper Armor made for the heat. A wearer proficient with light armor gains a +2 equipment bonus on Perception checks and low-light vision. Integrated helmet comlink for hands-free communication. The wearer is immune to extreme heat.</p>",
+    "helmet": true,
+    "immune": [
+      "heat"
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

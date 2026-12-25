@@ -1,0 +1,45 @@
+{
+  "_id": "sagaKe9aca51e5bc",
+  "name": "Bypass a Holding Cell's Lock",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-bypass-holding-cell-lock",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "From outside",
+        "dc": 25,
+        "auto": ""
+      },
+      {
+        "label": "From inside",
+        "dc": 30,
+        "auto": ""
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>The cell's walls have DR 10 and 150 hit points.</p>",
+    "common": false,
+    "effects": []
+  }
+}

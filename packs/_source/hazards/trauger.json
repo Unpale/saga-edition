@@ -20,7 +20,7 @@
     "persistent": true,
     "prone": false,
     "effect": "",
-    "missEffect": "Moves the target -1 persistent step on the condition track.",
+    "missEffect": "",
     "recurs": "turnStart",
     "recurrence": "At the start of each of the target's turns while it stays exposed.",
     "initiative": null,
@@ -36,6 +36,32 @@
       "atmosphere",
       "poison"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "1 persistent step",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": -1,
+        "persistent": true,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

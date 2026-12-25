@@ -70,6 +70,9 @@
       },
       "persuasion": {
         "trained": true
+      },
+      "initiative": {
+        "misc": 1
       }
     },
     "notes": "<p>Medium Twi'lek Nonheroic 6/Scout 1/Scoundrel 1/Crime Lord 3</p><p>Dark Side Score 4</p><ul><li>Carries: Cloak</li></ul>"

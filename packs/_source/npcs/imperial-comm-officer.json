@@ -49,7 +49,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": -1
       },
       "fortitude": {
         "misc": 0
@@ -69,7 +69,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 3/Soldier 1</p><p>Dark Side Score 3</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 14 here, 13 printed</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 3/Soldier 1</p><p>Dark Side Score 3</p>"
   },
   "prototypeToken": {
     "name": "Imperial Comm Officer",

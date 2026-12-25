@@ -49,7 +49,10 @@
         "action": "free",
         "uses": "1",
         "usesPer": "encounter",
-        "text": "An ally of {source} ignores your cover."
+        "text": "An ally of {source} ignores your cover.",
+        "markNeeds": [
+          "noCover"
+        ]
       }
     ],
     "grantedSkills": [],

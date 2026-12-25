@@ -62,11 +62,12 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p><p>Also has: Cargo Pod.</p>",
+    "notes": "<p>Also counts as a speeder.</p><p>Also has: Cargo Pod.</p>",
     "kinds": [
       "speeder"
     ],
-    "maker": "SoroSuub"
+    "maker": "SoroSuub",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "Twin-228 Airspeeder",

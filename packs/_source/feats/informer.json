@@ -35,10 +35,6 @@
         "when": [],
         "action": "",
         "keepsSkill": true
-      },
-      {
-        "target": "skill.gatherInformation",
-        "condition": "half the time under favorable conditions; a Gather Information reroll rerolls this check"
       }
     ],
     "effects": [],

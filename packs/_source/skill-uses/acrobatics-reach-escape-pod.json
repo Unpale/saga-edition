@@ -1,0 +1,46 @@
+{
+  "_id": "sagaK3265c4d8a40",
+  "name": "Reach an Escape Pod",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "acrobatics"
+    ],
+    "key": "acrobatics-reach-escape-pod",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "Stuck in the wreck with about an hour of air and heat.",
+    "tiers": [],
+    "description": "<p>For a survivor, when the ship is destroyed.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Stuck in the wreck",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "About an hour of air and heat.",
+        "modifiers": [],
+        "atResult": 0,
+        "atMargin": 0,
+        "atFailBy": 0
+      }
+    ]
+  }
+}

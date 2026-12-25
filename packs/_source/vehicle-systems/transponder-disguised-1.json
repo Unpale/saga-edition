@@ -46,7 +46,7 @@
     "maxUses": 1,
     "usedCount": 0,
     "used": false,
-    "activatable": false,
+    "activatable": true,
     "active": false,
     "weaponGroup": "",
     "chosenSkill": "",
@@ -54,28 +54,17 @@
     "modifiers": [
       {
         "target": "skill.deception",
-        "value": 0,
-        "condition": "Disguised transponder: switched on or off as a swift action; while on, the ship appears to be the mimicked ship",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.deception",
         "value": -5,
-        "condition": "to forge another disguised transponder code, for each disguised transponder already fitted",
+        "condition": "forging another transponder code (each one fitted counts)",
         "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Disguised transponder: installing one first needs a check to access private information for the code of a similar ship",
-        "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "deception-deceive-deceptive-appearance"
+        ]
       }
     ],
     "effects": [],
-    "action": "",
+    "action": "swift",
     "actionTimes": 1,
     "description": "<p>Broadcasts a forged transponder code so the ship reads as a different ship. Switching it on or off is a swift action. Before installing it, make a Use Computer check to access private information for the code of a similar ship, then a Deception check to create a deceptive appearance. Several can be fitted for several identities, at -5 on the Deception check for each one already aboard.</p>"
   },

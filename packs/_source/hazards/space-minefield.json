@@ -37,8 +37,8 @@
         "ends": false
       }
     ],
-    "special": "A square can hold 1d6+3 mines, but each ship is attacked only once per square.",
-    "description": "<p>A field of space mines.</p>",
+    "special": "",
+    "description": "<p>A field of space mines.</p><p>A square can hold 1d6+3 mines, but each ship is attacked only once per square.</p>",
     "kinds": [],
     "grade": null
   }

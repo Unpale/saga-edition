@@ -23,7 +23,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A Force-sensitive member may take talents from the Dathomiri Witch talent tree when they would gain a talent. To join: Female; Native to the planet Dathomir.</p>"
+    "description": "<p>A Force-sensitive member may take talents from the Dathomiri Witch talent tree when they would gain a talent. To join: Female; Native to the planet Dathomir.</p>",
+    "gmJudges": true
   },
   "effects": [],
   "folder": null,

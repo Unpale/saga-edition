@@ -62,24 +62,13 @@
     "modifiers": [
       {
         "target": "attack.all",
-        "value": 0,
+        "value": 1,
         "formula": "",
         "type": "",
-        "condition": "a Force Point spent on this attack rolls a die one step larger (d6 becomes d8, d8 becomes d10)",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "skillUse": "",
-        "kind": "",
-        "keep": "second",
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "state": [],
-        "onlyFor": [],
-        "on": "",
-        "confirm": false,
-        "dice": 0
+        "kind": "forceStep"
       }
     ],
     "effects": [],

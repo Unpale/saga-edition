@@ -28,7 +28,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "With the akk dog next to the target.",
+        "text": "The akk dog stands next to the target.",
         "modifiers": [
           {
             "target": "damage.all",
@@ -42,7 +42,9 @@
           }
         ],
         "action": "free",
-        "endsOn": "damage"
+        "endsOn": "damage",
+        "followerBeside": true,
+        "followerSpecies": "Akk Dog"
       },
       {
         "label": "Paired Maul",

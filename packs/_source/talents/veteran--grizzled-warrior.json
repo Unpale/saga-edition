@@ -17,7 +17,24 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "aid.damage",
+        "value": 0,
+        "formula": "@halfLevel",
+        "condition": "Double the Pain: half your level on the damage of the ally you help",
+        "type": "",
+        "group": "",
+        "useSkill": "",
+        "confirm": true,
+        "when": [
+          "aidAlly"
+        ],
+        "allyWithin": 6,
+        "per": "encounter",
+        "max": 1
+      }
+    ],
     "effects": [
       {
         "label": "Guarded Assault",
@@ -45,31 +62,6 @@
         "grants": "attack"
       },
       {
-        "label": "Double the Pain",
-        "applies": "allies",
-        "duration": "round",
-        "steps": 0,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "",
-        "modifiers": [
-          {
-            "target": "damage.all",
-            "value": 0,
-            "formula": "@halfLevel",
-            "condition": "",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
-        "action": "free",
-        "uses": "1",
-        "endsOn": "damage"
-      },
-      {
         "label": "Defy the Odds",
         "applies": "self",
         "duration": "encounter",
@@ -88,7 +80,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each, as a standard action: Defy the Odds (attack and gain bonus hit points equal to your Constitution score), Double the Pain (Aid Another on an ally's attack within 6 squares adds half your level to its damage), Guarded Assault (attack and gain +2 dodge to Reflex until your next turn starts).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each, as a standard action: Defy the Odds (attack and gain bonus hit points equal to your Constitution score), Double the Pain (Aid Another on an ally's attack within 6 squares adds half your level to its damage), Guarded Assault (attack and gain +2 dodge to Reflex until your next turn starts).</p><p><em>Guarded Assault and Defy the Odds are used from the Talents tab. Double the Pain is ticked in the attack window with Help an ally.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

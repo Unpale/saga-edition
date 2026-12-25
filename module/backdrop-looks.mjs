@@ -42,7 +42,7 @@ export function worldFields(d = {}) {
 
 /** What of such a look can be dragged into place on the map: the world, and each sun it has. */
 export function worldHandles() {
-  return [{ id: "world", x: "x", y: "y", label: T("handle.world") }, { id: "sun1", x: "sun1x", y: "sun1y", label: T("handle.sun1") },
+  return [{ id: "world", x: "x", y: "y", size: "size", label: T("handle.world") }, { id: "sun1", x: "sun1x", y: "sun1y", label: T("handle.sun1") },
     { id: "sun2", x: "sun2x", y: "sun2y", label: T("handle.sun2"), when: { key: "suns", is: 2 } }];
 }
 
@@ -116,10 +116,21 @@ function addWorld(stage, o, more = {}) {
   orbit?.();
   stage.add({ view: system, tick: () => { for ( const c of system.children ) c.tick?.(); orbit?.(); } });
   if ( ringed ) stage.add(ringed.front);
+  stage.pieces.world = { x: world.x, y: world.y, radius: world.radius };
+  suns.forEach((s, i) => { stage.pieces[`sun${i + 1}`] = { x: s.x, y: s.y, radius: stage.short * 0.035 }; });
   return { world, suns, mesh };
 }
 
 /* ---------- A photograph behind a look ---------- */
+
+/** A setting kept with the look but changed on the map, not in the Backdrop tab. */
+const byHand = (key, min, max, step, initial) => ({ key, type: "range", min, max, step, initial, hidden: true, label: "" });
+/** What the GM may change of a photograph by hand: where it lies, how far it is zoomed in, its quarter turns. */
+export const skyByHand = () => [byHand("skyX", -400, 400, 0.5, 0), byHand("skyY", -400, 400, 0.5, 0), byHand("skyZoom", 100, 400, 5, 100), byHand("skyTurn", 0, 3, 1, 0)];
+export const skyHandles = () => [{ id: "sky", x: "skyX", y: "skyY", size: "skyZoom", turn: "skyTurn", label: T("handle.sky") }];
+/** And of the far thing of the Galactic Rim: where it is, its size in hundredths, its turn in degrees. */
+export const farByHand = () => [byHand("farX", -150, 150, 0.5, 0), byHand("farY", -150, 150, 0.5, 0), byHand("farSize", 30, 400, 5, 100), byHand("farTurn", 0, 345, 15, 0)];
+export const farHandles = () => [{ id: "far", x: "farX", y: "farY", size: "farSize", turn: "farTurn", label: T("handle.far") }];
 
 /** The setting "Sky" of a look that has photographs: one of them, or drawn by code. */
 export function skyField(look, first = null) {
@@ -131,9 +142,14 @@ export function skyField(look, first = null) {
 function farSky(stage, look, starry = {}) {
   const sky = skyChoice(look, stage.options.sky, stage.photos);
   if ( !sky || sky.object ) return null;
-  stage.add(photoSky(stage, { src: `${SKY_FOLDER}/${sky.file}`, placement: skyPlacement(seedOf(stage.seed, "sky"), sky.w, sky.h, stage.width, stage.height), w: sky.w, h: sky.h, dim: Math.min(1, 0.5 * (sky.level ?? 1)) }));
+  stage.add(photoSky(stage, { src: `${SKY_FOLDER}/${sky.file}`, placement: skyPlacement(seedOf(stage.seed, "sky"), sky.w, sky.h, stage.width, stage.height, { dx: stage.options.skyX, dy: stage.options.skyY, zoom: stage.options.skyZoom, turn: stage.options.skyTurn }), w: sky.w, h: sky.h, dim: Math.min(1, 0.5 * (sky.level ?? 1)) }));
   // The plate has no stars of its own left: the sky's sharp things are ours, at every zoom.
   stage.add(stars(stage, { over: true, density: sky.stars ?? 0.3, bright: 0.95, hero: 1.2, ...starry }));
+  // How far the photograph can still be shifted each way before its edge would show, in hundredths of the map.
+  const o = stage.options, rest = skyPlacement(seedOf(stage.seed, "sky"), sky.w, sky.h, stage.width, stage.height, { zoom: o.skyZoom, turn: o.skyTurn });
+  const ew = ((rest.quarter % 2) ? sky.h : sky.w) * rest.scale, eh = ((rest.quarter % 2) ? sky.w : sky.h) * rest.scale;
+  stage.pieces.sky = { x: stage.width / 2, y: stage.height / 2, radius: Infinity,
+    room: { x: [(stage.width - ew / 2 - rest.x) / stage.width * 100, (ew / 2 - rest.x) / stage.width * 100], y: [(stage.height - eh / 2 - rest.y) / stage.height * 100, (eh / 2 - rest.y) / stage.height * 100] } };
   return sky;
 }
 
@@ -404,15 +420,17 @@ const LOOKS = {
     return stage.done();
   } },
 
-  galacticRim: { group: "quiet", fields: [skyField("galacticRim")], make(ctx) {
+  galacticRim: { group: "quiet", fields: [skyField("galacticRim"), ...farByHand()], handles: farHandles(), make(ctx) {
     const stage = new Stage(ctx), r = stage.rand("rim"), S = stage.short, angle = r.range(-0.5, 0.5) + (r.chance(0.5) ? Math.PI / 2 : -Math.PI / 2);
     stage.add(stars(stage, { density: 0.42, fade: { angle, at: 0.02, soft: 0.34, amount: 1 }, band: { angle, at: 0.55, width: 0.3, amount: 0.45 }, hero: 0.8 }));
     stage.add(cloud(stage, { shape: { kind: "side", angle, at: 0.36, soft: 0.3 }, scale: 2.0, lo: 0.35, hi: 1.0, gain: 0.16, dust: 0.8, dustLo: 0.45, hue: 0.4, edge: 1.2,
       c0: [0.08, 0.10, 0.22], c1: [0.3, 0.28, 0.4], c2: [0.8, 0.7, 0.6], c3: [0.3, 0.18, 0.3], flow: 0.3 }));
     const n = [-Math.sin(angle), Math.cos(angle)], along = [Math.cos(angle), Math.sin(angle)], off = r.range(-0.25, 0.25);
-    const far = skyChoice("galacticRim", stage.options.sky, stage.photos), size = S * r.range(0.26, 0.34), tilt = r.range(0.35, 0.6), turned = r.range(0, TAU);
+    const o = stage.options, far = skyChoice("galacticRim", o.sky, stage.photos), size = S * r.range(0.26, 0.34) * (Number(o.farSize) || 100) / 100, tilt = r.range(0.35, 0.6), turned = r.range(0, TAU) + (Number(o.farTurn) || 0) * Math.PI / 180;
+    const farAt = { x: stage.width / 2 - n[0] * S * 0.3 + along[0] * S * off + stage.width * (Number(o.farX) || 0) / 100, y: stage.height / 2 - n[1] * S * 0.3 + along[1] * S * off + stage.height * (Number(o.farY) || 0) / 100 };
+    stage.pieces.far = { ...farAt, radius: size * 0.6 };
     stage.add(far ? photoObject(stage, { src: `${SKY_FOLDER}/${far.file}`, size, angle: turned, dim: 0.8 }) : galaxy(stage, { size, tilt, angle: turned, power: 0.75 }),
-      { x: stage.width / 2 - n[0] * S * 0.3 + along[0] * S * off, y: stage.height / 2 - n[1] * S * 0.3 + along[1] * S * off });
+      farAt);
     return stage.done();
   } },
 
@@ -791,5 +809,6 @@ const LOOKS = {
 
 /** Give every look of the system to the framework. */
 export function registerLooks(register) {
-  for ( const [key, def] of Object.entries(LOOKS) ) register(key, { label: T(`looks.${key}`), gain: true, ...(def.fields?.some(f => f.key === "sun1x") ? { handles: worldHandles() } : {}), ...def });
+  for ( const [key, def] of Object.entries(LOOKS) ) register(key, { label: T(`looks.${key}`), gain: true, ...(def.fields?.some(f => f.key === "sun1x") ? { handles: worldHandles() } : {}),
+    ...def, ...((def.fields?.some(f => f.key === "sky") && !def.handles) ? { fields: [...def.fields, ...skyByHand()], handles: skyHandles() } : {}) });
 }

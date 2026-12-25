@@ -43,8 +43,9 @@ const toldTags = (item, ctx) => [item.name, item.system.key, ctx.skill, ...(item
  * @param {Token[]} [o.tokens]        The creatures it was made on
  * @returns {Promise<string[]>}  What was given, by label
  */
-export async function applyByResult(actor, item, { total, success = null, by = 0, tokens = [], given = null, vars = {}, leeway = 0, shield = null }) {
-  const all = (item.system.effects ?? []).map((def, index) => ({ def, index }));
+export async function applyByResult(actor, item, { total, success = null, by = 0, tokens = [], given = null, vars = {}, leeway = 0, shield = null, noTarget = false }) {
+  // (noTarget: it was made on a thing that takes no effects; what would go on its target is left out.)
+  const all = (item.system.effects ?? []).map((def, index) => ({ def, index })).filter(e => !noTarget || (e.def.applies !== "target"));
   const said = [];
   const levels = levelsFor(item.system.effects, formulaData({ system: actor.system, classes: actor.itemTypes?.class ?? [], talents: [] }).levels ?? {});
   if ( levels ) vars = { ...vars, levels };
@@ -53,6 +54,16 @@ export async function applyByResult(actor, item, { total, success = null, by = 0
     said.push(e.def.label || item.name);
     // (A use of something given back: an effect put in place for free does none of what it gives besides, so it is done here.)
     if ( e.def.regainsUse ) await (await import("./triggers.mjs")).giveBesides(actor, item, { label: e.def.label, regainsUse: e.def.regainsUse }, { vars });
+    // (Round 9, L) Shield Rating the result gives back: once for one roll.
+    else if ( e.def.restoresShield && !(given && given[`shield${e.index}`]) ) { if ( given ) given[`shield${e.index}`] = true; await (await import("./triggers.mjs")).giveBesides(actor, item, { label: e.def.label, restoresShield: e.def.restoresShield }, { vars }); }
+    // Movement the result gives (so far of one's speed climbed or swum): put on its maker's place in the turn, to be moved on the map. Once for one roll.
+    else if ( (e.def.grants === "move") && !(given && given[`moved${e.index}`]) ) {
+      if ( given ) given[`moved${e.index}`] = true;
+      // (Climbing where gravity is not the usual: twice as far in low gravity, half as far in high, 1 square at least.)
+      const g = item.system.gravityClimb ? (await import("./skilluse.mjs")).gravityAt(actor) : "", far = e.def.grantSquares || "@speed";
+      const def = (g === "low") ? { ...e.def, grantSquares: `(${far}) * 2` } : (g === "high") ? { ...e.def, grantSquares: `max(1, floor((${far}) / 2))` } : e.def;
+      await (await import("./triggers.mjs")).giveBesides(actor, item, def, { other: (shield ?? tokens[0])?.actor ?? null, vars });
+    }
   };
   // By the total: what the highest result reached gives.
   const reached = all.filter(e => (e.def.atResult > 0) && (total >= e.def.atResult));
@@ -100,11 +111,20 @@ export function standingAt(where) {
   return doc ? (doc.object ?? { actor: doc.actor, document: doc, id: doc.id, name: doc.name }) : null;
 }
 
+/** A jump's landing: pointed at on the map, no farther than the squares cleared; the move is part of the jumper's own movement. */
+async function landLeap(actor, squares, what) {
+  const { tokenIn } = await import("./standing.mjs"), doc = tokenIn(actor);
+  if ( !doc?.object || (doc.parent !== canvas?.scene) || !doc.isOwner ) return;
+  const at = await (await import("./triggers.mjs")).pickPlace(doc, squares, what);
+  if ( at ) await doc.update({ x: at.x, y: at.y });
+}
+
 export async function settleUse(actor, message, total, first = true) {
   const ctx = foundry.utils.deepClone(message.flags?.[ID]?.useResult);
   const item = ctx?.use ? await fromUuid(ctx.use) : null;
   if ( !item || !actor?.isOwner ) return;
-  const tokens = (ctx.targets ?? []).map(t => standingAt(t)).filter(t => t?.actor);
+  // (A free-standing object is no creature to put an effect on: what the use does to it is its own, freeobjects.mjs.)
+  const tokens = (ctx.targets ?? []).map(t => standingAt(t)).filter(t => t?.actor && ((t.document ?? t).flags?.[ID]?.thing?.kind !== "object"));
   if ( !first ) await takeBack(actor, ctx.given, new Set([item.uuid]), tokens);
   ctx.given ??= {};
   const v = message.flags?.[ID]?.roll?.verdict;
@@ -154,7 +174,8 @@ export async function settleUse(actor, message, total, first = true) {
     return message.canUserModify(game.user, "update") ? message.update({ [`flags.${ID}.useResult`]: ctx, [`flags.${ID}.roll.card.outcome`]: [...kept, ...lines] }) : null;
   }
   const said = await applyByResult(actor, item, { total, success, by: (against === null) ? 0 : Math.abs(total - against), tokens, shield, given: ctx.given,
-    vars: { ...once, total, margin: (against === null) ? 0 : total - against, dc: against ?? 0, skill: ctx.skill || "all" }, leeway: (item.type === "skillUse") ? (await import("./skilluse.mjs")).useChange(actor, { name: item.name, key: item.system.key, tags: [...(item.system.tags ?? [])] }, "failBy") : 0 });
+    noTarget: (ctx.targets ?? []).some(t => standingAt(t)?.document?.flags?.[ID]?.thing?.kind === "object"),
+    vars: { ...once, total, margin: (against === null) ? 0 : total - against, dc: against ?? 0, skill: ctx.skill || "all", ...(ctx.madeOn ? { madeOn: ctx.madeOn } : {}) }, leeway: (item.type === "skillUse") ? (await import("./skilluse.mjs")).useChange(actor, { name: item.name, key: item.system.key, tags: [...(item.system.tags ?? [])] }, "failBy") : 0 });
   await drain();
   // A result that stands in place of a defense is taken up from the card of what it answers (triggers.mjs lentButtons): the late cards
   // set against its maker are drawn again, so that it is offered there now and not only when something else redraws them.
@@ -196,9 +217,19 @@ export async function settleUse(actor, message, total, first = true) {
   const card = message.flags?.[ID]?.roll?.card ?? {};
   const base = first ? (card.outcome ?? []) : (ctx.base ?? []);
   ctx.base = base;
+  // What it tells its maker is the GM's to say: the GM is asked, with the check and the rule's line for it (learns.mjs).
+  // (Made in answer to a use set against it, it is settled there: answerOpposed asks.)
+  const answersUse = forCall && !!game.messages.get(message.flags[ID].roll.call)?.flags?.[ID]?.call?.opposes;
+  if ( (item.system.learns === "gm") && !waits && !answersUse ) await (await import("./learns.mjs")).askWhatIsLearned(actor, item, message, { total, success, lines: base,
+    // (A search of a free-standing object: what the GM wrote that it holds is the answer offered.)
+    prefill: success ? (await import("./freeobjects.mjs")).foundIn(message) : "" });
+  // A jump: the squares its result clears; the first time, its landing is pointed at on the map.
+  const leapt = ctx.leap ? (await import("./skilluse.mjs")).leapSquares(total, ctx.leap) : null;
+  if ( leapt !== null ) said.unshift(U((leapt === 1) ? "clearsOne" : "clears", { n: leapt, m: String(leapt * 1.5).replace(/\.0$/, "") }));
+  if ( (leapt > 0) && first && ctx.leap.onMap ) landLeap(actor, leapt, item.name);
   if ( !message.canUserModify(game.user, "update") ) return;
   return message.update({ [`flags.${ID}.useResult`]: ctx,
-    [`flags.${ID}.roll.card.outcome`]: [...base, ...(said.length ? [game.i18n.format("SAGA.ForcePower.given", { name: said.join(", ") })] : [])] });
+    [`flags.${ID}.roll.card.outcome`]: [...base, ...((leapt !== null) ? [said.shift()] : []), ...(said.length ? [game.i18n.format("SAGA.ForcePower.given", { name: said.join(", ") })] : [])] });
 }
 
 /** A key for "this use on this creature", or for the use alone. */
@@ -256,6 +287,15 @@ export async function answerOpposed(call, roll) {
     // (What answers an enemy who failed against one's own check: told to the one who stopped them.)
     if ( !success ) await T.tell(token.actor, roller, ["foiled"], { tags: toldTags(item, ctx), total: theirs });
   });
+  // What the winner learns of it is the GM's to say and to send (learns.mjs): the one who made the use, where the use tells; the one who
+  // answered, where the use they answered with does. The answer the game knows is written for the GM already, and one who was hidden is shown.
+  const L = await import("./learns.mjs"), { tokenIn } = await import("./standing.mjs"), { findUse } = await import("./skilluse.mjs");
+  const placeAt = t => t ? { scene: (t.document ?? t).parent.id, token: (t.document ?? t).id } : null, hid = t => !!(t?.document ?? t)?.hidden;
+  if ( item.system.learns === "gm" ) await L.askWhatIsLearned(roller, item, origin, { total: o.total, success, about: token.id,
+    prefill: success ? `${token.name}: ${item.system.success ?? ""}` : "", reveal: (success && hid(token)) ? { ...placeAt(token), name: token.name } : null });
+  const answer = item.system.opposedUse ? findUse(item.system.opposedUse, token.actor) : null, mine = tokenIn(roller);
+  if ( answer?.learns === "gm" ) await L.askWhatIsLearned(token.actor, answer, origin, { total: roll.total, success: !success, about: `${token.id}.answer`,
+    prefill: !success ? `${mine?.name ?? roller.name}: ${answer.success ?? ""}` : "", reveal: (!success && hid(mine)) ? { ...placeAt(mine), name: mine.name } : null });
   const card = origin.flags?.[ID]?.roll?.card ?? {};
   const line = `${token.name}: ${U(success ? "opposedWon" : "opposedLost", { total: theirs })}${said.length ? ` ${game.i18n.format("SAGA.ForcePower.given", { name: said.join(", ") })}` : ""}`;
   return origin.update({ [`flags.${ID}.useResult.given`]: given, [`flags.${ID}.roll.card.outcome`]: [...(card.outcome ?? []), line] });

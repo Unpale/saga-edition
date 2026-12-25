@@ -69,8 +69,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Mass-Driver Cannon: range not given.</p><p>Payload: 50 Mass-Driver Microprojectailes.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +4 here, +7 printed</li></ul>",
-    "maker": "Kuat Drive Yards"
+    "notes": "<p>Mass-Driver Cannon: range not given.</p><p>Payload: 50 Mass-Driver Microprojectailes.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +4 here, +7 printed</li></ul>",
+    "maker": "Kuat Drive Yards",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "AT-AP",

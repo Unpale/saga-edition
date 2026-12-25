@@ -27,11 +27,26 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Recognition system: DC 30 and 1 minute to fool it; the owner can switch it off as a free action",
+        "target": "checkDc",
+        "value": 30,
+        "condition": "to fool it (1 minute)",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "usecomputer"
+        ]
       }
     ],
     "effects": [],

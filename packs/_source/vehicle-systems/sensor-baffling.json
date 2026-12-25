@@ -57,7 +57,11 @@
         "value": 0,
         "condition": "Sensor baffling: may make Stealth checks without cover or concealment, unless the ship moved more than its speed this turn",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "pilot-starship-stealth",
+          "stealth-sneak"
+        ]
       }
     ],
     "effects": [],

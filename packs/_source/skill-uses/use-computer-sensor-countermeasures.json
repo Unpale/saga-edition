@@ -1,0 +1,35 @@
+{
+  "_id": "sagaK42580e4b8bf",
+  "name": "Sensor Countermeasures",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-sensor-countermeasures",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "opposed",
+    "dc": 0,
+    "defense": "",
+    "opposed": "Perception made through sensor equipment that does not go by sight",
+    "opposedSkill": "perception",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "The droid stays undetected.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Hide from sensors.</p>",
+    "common": false,
+    "effects": []
+  }
+}

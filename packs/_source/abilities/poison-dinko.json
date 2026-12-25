@@ -17,7 +17,8 @@
     ],
     "onDamage": [
       "Bite"
-    ]
+    ],
+    "special": ""
   },
   "flags": {
     "saga-edition": {

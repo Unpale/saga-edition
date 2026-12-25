@@ -98,30 +98,15 @@
         "when": [],
         "action": "",
         "skillUse": "swim-swim"
-      },
-      {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Life support: up to 24 hours in vacuum or any hostile environment",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Sealed life support for up to 24 hours. Magnetic boots let the wearer walk on metal hulls but reduce speed by 2 squares. Propulsion pack: reroll failed Swim checks keeping the better result, Take 10 on Swim even when rushed or threatened, and move without penalty in zero gravity. Has Aquatic Adaptation and Vacuum Seals plus one upgrade slot.</p>"
+    "description": "<p>Sealed life support for up to 24 hours. Magnetic boots let the wearer walk on metal hulls but reduce speed by 2 squares. Propulsion pack: reroll failed Swim checks keeping the better result, Take 10 on Swim even when rushed or threatened, and move without penalty in zero gravity. Has Aquatic Adaptation and Vacuum Seals plus one upgrade slot.</p>",
+    "immune": [
+      "vacuum",
+      "atmosphere"
+    ]
   },
   "effects": [],
   "folder": null,

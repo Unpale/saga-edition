@@ -61,7 +61,9 @@
       {
         "target": "defense.fortitude",
         "value": 0,
-        "condition": "the armor's equipment bonus counts twice against extreme cold",
+        "formula": "@host.fortitude",
+        "type": "",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "versusKinds": [
@@ -71,7 +73,9 @@
       {
         "target": "defense.fortitude",
         "value": 0,
-        "condition": "the armor's equipment bonus does not count against extreme heat",
+        "formula": "0 - @host.fortitude",
+        "type": "",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "versusKinds": [

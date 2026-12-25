@@ -37,7 +37,8 @@
     "rules": [],
     "description": "<p>Forearm-worn computer with Intelligence 12 that does everything a standard datapad does, reads datacards and can be operated with one hand.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "intelligence": 12
   },
   "effects": [],
   "folder": null,

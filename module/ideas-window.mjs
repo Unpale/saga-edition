@@ -291,5 +291,5 @@ export function openIdeas() { if ( !game.user.isGM ) return null; app ??= new Id
 
 export function registerIdeas() {
   game.settings.register(ID, "ideas", { scope: "world", config: false, type: Object, default: {} });
-  addTool("sagaIdeas", { title: "SAGA.Ideas.title", icon: "fa-solid fa-lightbulb", gm: true, open: () => openIdeas() });
+  addTool("sagaIdeas", { group: "session", title: "SAGA.Ideas.title", icon: "fa-solid fa-lightbulb", gm: true, open: () => openIdeas() });
 }

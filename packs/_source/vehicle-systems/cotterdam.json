@@ -51,19 +51,14 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.pilot",
-        "value": 0,
-        "condition": "Cotterdam: DC 15 from each ship's pilot to connect two adjacent ships; failing by 10 or more causes a collision",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A flexible boarding tube, 3 squares long and 1 square wide, that joins the hatches of two Colossal or larger ships so people can cross without vacuum gear. The pilots of both adjacent ships must each make a DC 15 Pilot check to line up; failing by 10 or more causes a collision between them.</p>"
+    "description": "<p>A flexible boarding tube, 3 squares long and 1 square wide, that joins the hatches of two Colossal or larger ships so people can cross without vacuum gear. The pilots of both adjacent ships must each make a DC 15 Pilot check to line up; failing by 10 or more causes a collision between them.</p>",
+    "grantsUses": [
+      "pilot-connect-cotterdam"
+    ]
   },
   "effects": [],
   "folder": null,

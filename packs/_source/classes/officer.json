@@ -101,6 +101,9 @@
       "Influence",
       "Inspiration",
       "Military Tactics"
+    ],
+    "needOrgTypes": [
+      "military"
     ]
   }
 }

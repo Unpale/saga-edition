@@ -45,12 +45,15 @@
         "ends": false
       }
     ],
-    "special": "It tells friend from foe and does not go off for allies of whoever set it.",
+    "special": "",
     "description": "<p>A hidden explosive that hurts whoever is near when it goes off.</p>",
     "kinds": [],
     "grade": null,
     "area": "square",
     "areaRadius": 2,
-    "explosive": "mine"
+    "explosive": "mine",
+    "sparesSetter": true,
+    "senses": 1,
+    "programDc": 10
   }
 }

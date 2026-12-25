@@ -14,7 +14,7 @@
     "time": "",
     "needs": [],
     "only": "",
-    "against": "gm",
+    "against": "result",
     "dc": 0,
     "defense": "",
     "opposed": "",

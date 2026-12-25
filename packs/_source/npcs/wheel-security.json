@@ -59,7 +59,7 @@
         "misc": 0
       },
       "fortitude": {
-        "misc": 0
+        "misc": 1
       },
       "will": {
         "misc": 0
@@ -68,18 +68,18 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 0
+        "misc": -1
       },
       "perception": {
         "trained": true,
-        "misc": 0
+        "misc": -1
       },
       "stealth": {
         "trained": true,
-        "misc": 0
+        "misc": -1
       }
     },
-    "notes": "<p>Medium Human Nonheroic 8/Soldier 3/Elite Trooper 1</p><p>Dark Side Score 1</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 21 here, 22 printed</li><li>Initiative: +13 here, +12 printed</li><li>Perception: +13 here, +12 printed</li><li>Stealth: +13 here, +12 printed</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 8/Soldier 3/Elite Trooper 1</p><p>Dark Side Score 1</p>"
   },
   "prototypeToken": {
     "name": "Wheel Security",

@@ -57,14 +57,20 @@
         "value": 0,
         "condition": "Interrogation chamber: a failed check on the prisoner may be retried after 6 hours of unbroken questioning instead of 24 hours",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "persuasion-intimidate"
+        ]
       },
       {
         "target": "skill.persuasion",
         "value": 0,
         "condition": "Interrogation chamber: by torture (Dark Side Score +1) you may intimidate for information that endangers the prisoner or its allies; on a failure the prisoner lies with +5 on Deception per point you failed by",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "persuasion-intimidate"
+        ]
       }
     ],
     "effects": [],

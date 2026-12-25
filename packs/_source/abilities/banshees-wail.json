@@ -4,7 +4,7 @@
   "type": "hazard",
   "img": "icons/svg/hazard.svg",
   "system": {
-    "description": "<p>As a standard action it makes one attack (+6) against the Will Defense of every creature within 12 squares; each one hit moves -1 step down the condition track. A creature is affected by only one such wail a turn. One that would reach the bottom of the track falls prone and can take no actions instead of falling unconscious. Mind-affecting.</p>",
+    "description": "<p>As a standard action it makes one attack (+6) against the Will Defense of every creature within 12 squares; each one hit moves -1 step down the condition track. A creature is affected by only one such wail a turn. One that would reach the bottom of the track falls prone and can take no actions instead of falling unconscious. Mind-affecting.</p><p>A creature is affected by only one such wail per turn.</p>",
     "action": "standard",
     "attack": 6,
     "defense": "will",
@@ -16,7 +16,7 @@
     "keywords": [
       "Mind-Affecting"
     ],
-    "special": "A creature is affected by only one such wail per turn.",
+    "special": "",
     "bottomStatus": "prone",
     "bottomBlocks": true
   },

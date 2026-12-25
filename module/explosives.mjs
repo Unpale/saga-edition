@@ -9,6 +9,8 @@
  *   setDc    the check to set its detonator; dc: the check to disarm it (SAGA.charges)
  *   place    what the care in placing it does to the structure it lies against: { times, ignoreDR }
  *   gear     the items it was made of, given back when it is picked up; seen: whether the players know of it
+ *   beam     a laser mine's line: { from, to, squares }: the square it lies in, the middle of the square its beam ends at, every square of the line
+ *   program  what a mine that is programmed was told to react to: { within, sizes, least, dc, ok }; ok once the check to program it was made
  *
  * A player's client asks and rolls; the GM's client puts things down, judges the checks and does the explosions. Which gear is a timer or a
  * trigger is the item's own field (`detonator`), and what a mine reacts to its hazard's (`senses`, `fuse`): no names are known here.
@@ -24,7 +26,7 @@ import { takeAction } from "./turn.mjs";
 import { shownTime, leftText, startClock } from "./clock.mjs";
 import { chargeTotal, chargeExtras, askShape, placeHazard, moreDice, togetherDice, hazardByName, hazardAttack, plain } from "./hazards.mjs";
 
-const ID = "saga-edition", USE = "mechanics-handle-explosives";
+const ID = "saga-edition", USE = "mechanics-handle-explosives", PROGRAM = "use-computer-program-mine";
 const X = (key, data) => data ? game.i18n.format(`SAGA.Explosive.${key}`, data) : game.i18n.localize(`SAGA.Explosive.${key}`);
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 const dataOf = region => region?.flags?.[ID]?.explosive ?? null;
@@ -75,6 +77,31 @@ export function rowsOf(squares, grid) {
 
 /* -------------------------------------------- */
 /*  Putting one down                            */
+/** The squares of a laser's line from one square to another, both counted: their upper left corners, in pixels. */
+export function beamSquares(from, to, grid) {
+  const di = Math.round((to.x - from.x) / grid), dj = Math.round((to.y - from.y) / grid), n = Math.max(Math.abs(di), Math.abs(dj));
+  return Array.from({ length: n + 1 }, (_, k) => ({ x: from.x + (Math.round(n ? di * k / n : 0) * grid), y: from.y + (Math.round(n ? dj * k / n : 0) * grid) }));
+}
+
+/** How far the end of a laser's line is from its mine, square to square: the next square is 1, and past that a diagonal step counts as two. */
+export function beamLength(from, to, grid) {
+  const a = Math.abs(Math.round((to.x - from.x) / grid)), d = Math.abs(Math.round((to.y - from.y) / grid));
+  return (Math.max(a, d) <= 1) ? Math.max(a, d) : a + d;
+}
+
+/** Whether a space ({ x, y, w, h } in pixels) lies on any of those squares. */
+export const onBeam = (space, squares, grid) => (squares ?? []).some(q => (space.x < q.x + grid - 1e-6) && (q.x < space.x + space.w - 1e-6) && (space.y < q.y + grid - 1e-6) && (q.y < space.y + space.h - 1e-6));
+
+/**
+ * Whether what came near is what a mine was programmed for: of a size it was told (none told: any), and with it at least so many such
+ * targets within its range. A mine not programmed, or whose programming failed, asks nothing.
+ */
+export function meetsProgram(program, { size = "", count = 1 } = {}) {
+  if ( !program?.ok ) return true;
+  const sizes = [...(program.sizes ?? [])];
+  return (!sizes.length || sizes.includes(size)) && (count >= Math.max(1, program.least || 1));
+}
+
 /* -------------------------------------------- */
 
 const tokenOf = actor => actor?.token ?? actor?.getActiveTokens?.(false, true)?.find(t => t.parent === canvas.scene) ?? null;
@@ -99,6 +126,11 @@ async function askSet({ hazard, actor, most, token, extras = [] }) {
       <div data-for="timer trigger"><h4>${esc(X("hard"))}</h4><div class="chips set">${SAGA.charges.disarmChoices.map((dc, i) => chip("dc", dc, !i, `${dc} <small>${esc(X("setsAt", { dc: setDcFor(dc) }))}</small>`)).join("")}</div></div>
       <h4>${esc(X("against"))}</h4><div class="chips set">${place.map(p => chip("place", p, !p, esc(X(`placing.${p || "no"}`)))).join("")}</div>
       ${extras.length ? `<h4>${esc(X("extra"))}</h4><div class="chips">${extras.map((e, i) => `<label class="saga-chip"><input type="checkbox" name="extra.${i}"><span>${esc(e.short)} <small>+${e.value}d</small></span></label>`).join("")}</div>` : ""}
+      ${mine && (h.programDc > 0) ? `<div data-for="own"><h4>${esc(X("program.title"))}</h4>
+        <div class="form-group"><label>${esc(X("program.within"))}</label><div class="form-fields"><input type="number" name="within" min="0" max="${Math.max(1, h.areaRadius ?? 1)}" step="1" value="${Number.isInteger(h.senses) ? h.senses : 1}"><span class="readout">${esc(X("program.squares"))}</span></div></div>
+        <div class="form-group"><label>${esc(X("program.least"))}</label><div class="form-fields"><input type="number" name="least" min="1" step="1" value="1"><span class="readout">${esc(X("program.targets"))}</span></div></div>
+        <div class="form-group"><label>${esc(X("program.sizes"))}</label></div><div class="chips">${Object.entries(SAGA.sizes).map(([k, v]) => `<label class="saga-chip"><input type="checkbox" name="size.${k}"><span>${esc(game.i18n.localize(v.label))}</span></label>`).join("")}</div>
+        ${actor ? `<p class="hint">${esc(X("program.check", { dc: h.programDc }))}</p>` : ""}</div>` : ""}
       ${askShape(hazard, actor)}</div>`,
     render: (event, dialog) => {
       const form = dialog.element.querySelector("form") ?? dialog.element;
@@ -142,17 +174,49 @@ export async function setExplosive(hazard, { actor = null, item = null, at = nul
     if ( token && (squaresTo(spaceOf(token), spot, canvas.grid.size) > 1) && !refuse(X("beside", { name: actor.name })) ) { if ( at ) return clearArea(); area = null; }
   }
   clearArea();
+  // A laser mine's line: from the square it lies in to a solid surface no farther than its beam reaches.
+  let beam = null;
+  if ( mine && (by === "own") && (s.beam > 0) ) { beam = await pickBeam(area.centre ?? area.origin, s.beam); if ( !beam ) return; }
+  // What a programmed mine is told to react to. (Put down by the GM with nobody setting it, it is as programmed.)
+  const program = (mine && (by === "own") && (s.programDc > 0)) ? { within: Math.max(0, Math.min(Math.max(1, s.areaRadius ?? 1), Math.floor(Number(how.within) || 0))), least: Math.max(1, Math.floor(Number(how.least) || 1)),
+    sizes: Object.keys(SAGA.sizes).filter(k => how[`size.${k}`]), dc: s.programDc, ok: !actor } : null;
   const seconds = (by === "timer") ? Math.min(SAGA.charges.longest, Math.max(1, Number(how.n) || 1) * Number(how.unit)) : (s.fuse ?? 0) * 6;
   if ( by === "own" && actor && !(await takeAction(actor, chargeTotal(actor, "charge.quickMine", "mine") ? "standard" : (item?.system.action || "fullRound"), { what: hazard.name })) ) return;
   const det = checks ? (await detonators(actor, by))[0] : null, dc = Number(how.dc) || SAGA.charges.disarm;
   const id = await relay("explosiveLay", { scene: canvas.scene.id, item: item?.uuid ?? "", count, detonator: det?.uuid ?? "", by, explosive: { hazard: h, area, centre: area.centre ?? area.origin, by, seconds, count, level: canvas.level?.id ?? "",
     state: checks ? "loose" : "armed", end: null, dc, setDc: setDcFor(dc), setter: actor?.uuid ?? "", setterName: actor?.name ?? "", safe: chargeTotal(actor, "charge.safe", s.explosive) > 0, breach: chargeTotal(actor, "charge.breach", s.explosive) > 0,
-    ground: how.ground ?? "", place: { times: 1, ignoreDR: false }, seen: !!actor?.hasPlayerOwner } });
+    ground: how.ground ?? "", place: { times: 1, ignoreDR: false }, seen: !!actor?.hasPlayerOwner, ...(beam ? { beam } : {}), ...(program ? { program } : {}) } });
   if ( typeof id !== "string" ) return;
   if ( added.length ) await (await import("./effects.mjs")).markUsed(actor, added);
   if ( how.place ) await relay("explosivePlace", { scene: canvas.scene.id, id, actor: actor?.uuid ?? "", how: how.place });
   if ( checks ) return rollSet(canvas.scene, id, actor);
+  if ( program && actor ) return rollProgram(canvas.scene, id, actor, program.dc);
 }
+
+/** Where a laser mine's beam ends: a square with a wall at it, no farther from the mine's own square than the beam reaches. Null: called off. */
+async function pickBeam(centre, reach) {
+  const { pickPoint } = await import("./consoles.mjs"), g = canvas.grid.size, corner = p => canvas.grid.getTopLeftPoint(p);
+  const gap = ([x1, y1, x2, y2], p) => { const dx = x2 - x1, dy = y2 - y1, k = Math.min(1, Math.max(0, ((p.x - x1) * dx + (p.y - y1) * dy) / ((dx * dx + dy * dy) || 1))); return Math.hypot(p.x - x1 - dx * k, p.y - y1 - dy * k); };
+  for ( ;; ) {
+    const p = await pickPoint(X("beam.pick", { n: reach }));
+    if ( !p ) return null;
+    // (The mine lies at a corner of the grid: its square is the one of the four there that the beam leaves through.)
+    const to = corner(p), mid = { x: to.x + g / 2, y: to.y + g / 2 }, from = corner({ x: centre.x + Math.sign(mid.x - centre.x) * g / 4, y: centre.y + Math.sign(mid.y - centre.y) * g / 4 });
+    const far = beamLength(from, to, g), solid = !canvas.scene.walls.size || canvas.scene.walls.some(w => w.move && (gap(w.c, mid) <= (g / 2) + 2));
+    if ( !far ) { ui.notifications.warn(X("beam.same")); continue; }
+    if ( (far > reach) && !refuse(X("beam.far", { n: far, most: reach })) ) continue;
+    if ( !solid && !refuse(X("beam.surface")) ) continue;
+    return { from, to: mid, squares: beamSquares(from, to, g) };
+  }
+}
+
+/** The check that programs a mine. */
+async function rollProgram(scene, id, actor, dc) {
+  const { findUse, rollUse } = await import("./skilluse.mjs"), { promptCheck } = await import("./rolls.mjs");
+  return rollUse(actor, "useComputer", findUse(PROGRAM, actor), { prompt: promptCheck, call: { id: `mineProgram:${scene.id}:${id}`, dc, hidden: false } });
+}
+/** What a mine was programmed for, in a line. */
+const programText = p => [X((p.within === 1) ? "program.saysWithinOne" : "program.saysWithin", { n: p.within }), p.sizes?.length ? p.sizes.map(k => game.i18n.localize(SAGA.sizes[k]?.label ?? k)).join(", ") : "", (p.least > 1) ? X("program.saysLeast", { n: p.least }) : ""].filter(Boolean).join(" · ");
 
 /** The check to set its detonator. */
 async function rollSet(scene, id, actor) {
@@ -212,9 +276,10 @@ async function placeWell({ scene: sceneId, id, actor: uuid, how }) {
 const judged = new Map();
 /** The time when this client last looked: a stopped clock does not tick. */
 let lastSeen = 0;
-async function judge(message, again = false) {
-  const r = message.flags?.[ID]?.roll, [what, sceneId, id, deed] = String(r?.call ?? "").split(":");
-  if ( (what !== "explosive") || !game.users.activeGM?.isSelf || !Number.isFinite(r.total) || (again && !(r.total > judged.get(message.id))) ) return;
+export async function judge(message, again = false, here = false) {
+  // (The check that programs a mine goes by a name of its own: `mineProgram:<scene>:<region>`.)
+  const r = message.flags?.[ID]?.roll, [called, sceneId, id, did] = String(r?.call ?? "").split(":"), what = (called === "mineProgram") ? "explosive" : called, deed = (called === "mineProgram") ? "program" : did;
+  if ( (what !== "explosive") || (!here && !game.users.activeGM?.isSelf) || !Number.isFinite(r.total) || (again && !(r.total > judged.get(message.id))) ) return;
   const region = game.scenes.get(sceneId)?.regions.get(id), x = dataOf(region), name = message.speaker?.alias ?? "";
   if ( !x ) return void judged.delete(message.id);
   judged.set(message.id, r.total);
@@ -224,6 +289,11 @@ async function judge(message, again = false) {
     if ( out === "armed" ) { await change(region, started(x)); sfx("chargeSet", { scene: region.parent, gm: !x.seen }); return say(X("armed", { name, what: x.hazard.name })); }
     if ( out === "boom" ) { await say(X("slipped", { name, what: x.hazard.name })); return explode(region); }
     return again ? null : say(X("notSet", { name, what: x.hazard.name }));
+  }
+  if ( deed === "program" ) {
+    if ( !x.program || x.program.ok ) return;
+    if ( r.total >= (x.program.dc || 0) ) { await change(region, { "program.ok": true }); return say(X("program.done", { name, what: x.hazard.name, how: programText(x.program) })); }
+    return again ? null : say(X("program.failed", { name, what: x.hazard.name }));
   }
   if ( x.state !== "armed" ) return;
   const out = disarmResult(r.total, x.dc);
@@ -268,18 +338,48 @@ export function pathOf(movement, grid) {
   return ends.flatMap((p, i) => { const q = ends[i + 1]; if ( !q ) return [p]; const n = Math.max(1, Math.round(Math.max(Math.abs(q.x - p.x), Math.abs(q.y - p.y)) / grid)); return Array.from({ length: n }, (_, k) => ({ x: p.x + (q.x - p.x) * k / n, y: p.y + (q.y - p.y) * k / n })); });
 }
 
+/**
+ * Whether a mine reacts to what came near: only to the kinds it names (`reactsTo`; none named: to anything), and one that tells friend
+ * from foe (`sparesSetter`) not to the side of whoever set it.
+ * @param {object} h     The mine's fields
+ * @param {object} who   { kind: "creature"|"droid"|"vehicle", side, setterSide }: sides as token dispositions, null where unknown
+ */
+export function reactsTo(h, who) {
+  const kinds = [...(h?.reactsTo ?? [])];
+  if ( kinds.length && !kinds.includes(who.kind) ) return false;
+  return !(h?.sparesSetter && (who.setterSide !== null) && (who.setterSide !== undefined) && (who.side === who.setterSide));
+}
+
 /** Somebody came near a mine: the GM says whether it goes off. */
 function stepped(token, movement) {
-  if ( !game.users.activeGM?.isSelf || !token.actor ) return;
-  const grid = token.parent.grid.size, size = { w: token.width * grid, h: token.height * grid }, path = pathOf(movement, grid);
+  if ( game.users.activeGM?.isSelf ) nearMines(token, movement);
+}
+
+/**
+ * The mines a move sets off, each told to the GM on a card with its button. A mine with a beam reacts to whoever enters a square of its
+ * line; any other to whoever comes within its range (as programmed, if it was). What it does not react to passes by.
+ */
+export function nearMines(token, movement) {
+  if ( !token.actor ) return [];
+  const grid = token.parent.grid.size, size = { w: token.width * grid, h: token.height * grid }, path = pathOf(movement, grid), out = [];
+  const kindOf = t => (t.actor.type === "vehicle") ? "vehicle" : (t.actor.system.noConstitution || t.actor.system.hasDroidSystems) ? "droid" : "creature";
   for ( const region of chargesOn(token.parent) ) {
-    const x = dataOf(region), reach = x.hazard.system.senses;
-    if ( (x.by !== "own") || (x.state !== "armed") || !Number.isInteger(reach) ) continue;
-    const zone = { kind: "square", centre: x.centre, radius: Math.max(1, reach) }, inside = p => inArea({ ...p, ...size }, zone, grid);
-    if ( inside(path[0]) || !path.some(inside) ) continue;
-    Msg().create({ whisper: Msg().getWhisperRecipients("GM").map(u => u.id), speaker: { alias: x.hazard.name }, content: `<div class="saga-effect-card"><p>${esc(X("near", { name: token.name, what: x.hazard.name }))}</p>
+    const x = dataOf(region), h = x.hazard.system, beam = x.beam?.squares?.length ? x.beam.squares : null, program = x.program?.ok ? x.program : null, reach = program ? program.within : h.senses;
+    if ( (x.by !== "own") || (x.state !== "armed") || (!beam && !Number.isInteger(reach)) ) continue;
+    // (What it does not react to passes by: a creature over a mine for vehicles, a friend of whoever set a mine that tells them apart.)
+    const setter = x.setter ? fromUuidSync(x.setter) : null, theirs = setter ? (token.parent.tokens.find(t => t.actor === setter) ?? setter.prototypeToken) : null;
+    const counts = t => reactsTo(h, { kind: kindOf(t), side: t.disposition, setterSide: theirs?.disposition ?? null }) && meetsProgram(program, { size: t.actor.system.size ?? "", count: Infinity });
+    if ( !counts(token) ) continue;
+    const zone = { kind: "square", centre: x.centre, radius: Math.max(1, reach ?? 1) }, inside = (p, s = size) => beam ? onBeam({ ...p, ...s }, beam, grid) : inArea({ ...p, ...s }, zone, grid);
+    if ( inside(path[0]) || !path.some(p => inside(p)) ) continue;
+    // (Told to wait for so many: those of the kind it reacts to that are in its range already count with whoever came.)
+    const others = program ? token.parent.tokens.filter(t => (t !== token) && t.actor && !t.hidden && counts(t) && inside({ x: t.x, y: t.y }, { w: t.width * grid, h: t.height * grid })).length : 0;
+    if ( !meetsProgram(program, { size: token.actor.system.size ?? "", count: 1 + others }) ) continue;
+    out.push(region.id);
+    Msg().create({ whisper: Msg().getWhisperRecipients("GM").map(u => u.id), speaker: { alias: x.hazard.name }, content: `<div class="saga-effect-card"><p>${esc(X(beam ? "beam.crossed" : "near", { name: token.name, what: x.hazard.name }))}</p>
       <button type="button" data-saga-explode="${token.parent.id}:${region.id}:${token.id}"><i class="fa-solid fa-burst" inert></i> ${esc(X("setOff"))}</button></div>` });
   }
+  return out;
 }
 
 /* -------------------------------------------- */
@@ -299,6 +399,9 @@ function draw() {
     if ( (!x.seen && !game.user.isGM) || !here(x) ) continue;
     const box = layer.addChild(new PIXI.Container()), g = box.addChild(new PIXI.Graphics()), live = x.state === "armed";
     box.position.set(x.centre.x, x.centre.y); box.sagaCharge = region.id; box.alpha = x.seen ? 1 : 0.65;
+    // (A laser mine's line: a thin thread of light to where it ends, with a point there.)
+    if ( x.beam?.to ) { const to = { x: x.beam.to.x - x.centre.x, y: x.beam.to.y - x.centre.y }, thread = box.addChild(new PIXI.Graphics());
+      thread.lineStyle(Math.max(1, s * 0.035), ALERT, live ? 0.55 : 0.25).moveTo(0, 0).lineTo(to.x, to.y).lineStyle(0).beginFill(ALERT, live ? 0.7 : 0.3).drawCircle(to.x, to.y, s * 0.07).endFill(); }
     g.lineStyle(Math.max(1.5, s * 0.06), live ? ALERT : EDGE, 1).beginFill(HULL, 0.95).drawRoundedRect(-s / 2, -s * 0.36, s, s * 0.72, s * 0.08).endFill();
     g.lineStyle(0).beginFill(0x8C5A3C); for ( let i = 0; i < 3; i++ ) g.drawRect(-s * 0.38 + i * s * 0.27, -s * 0.2, s * 0.21, s * 0.44); g.endFill();
     g.beginFill(live ? ALERT : EDGE).drawCircle(s * 0.36, -s * 0.24, s * 0.09).endFill();
@@ -336,8 +439,8 @@ async function menu(scene, id) {
   const region = scene.regions.get(id), x = dataOf(region), gm = game.user.isGM, { sitter } = await import("./consoles.mjs"), token = sitter(scene), actor = token?.actor ?? null;
   if ( !x ) return;
   const near = token && (squaresTo(spaceOf(token), x.centre, scene.grid.size) <= 1), armed = x.state === "armed", mine = !!x.setter && !!fromUuidSync(x.setter)?.isOwner;
-  const facts = [X(armed ? "isArmed" : "isLoose"), (gm || mine) ? `${X(`by.${x.by}`)}${x.seconds ? ` (${leftText(armed && x.end ? x.end - shownTime() : x.seconds)})` : ""}` : "", (gm || mine) && x.by !== "own" ? X("dcs", { dc: x.dc }) : "", (gm || mine) ? X("damage", { damage: x.hazard.system.damage }) : ""].filter(Boolean);
-  const can = [near && actor && armed ? ["disarm", "fa-scissors"] : null, near && actor && !armed && (x.by !== "own") ? ["set", "fa-screwdriver-wrench"] : null, near && actor && !armed ? ["take", "fa-hand"] : null,
+  const facts = [X(armed ? "isArmed" : "isLoose"), (gm || mine) ? `${X(`by.${x.by}`)}${x.seconds ? ` (${leftText(armed && x.end ? x.end - shownTime() : x.seconds)})` : ""}` : "", (gm || mine) && x.by !== "own" ? X("dcs", { dc: x.dc }) : "", (gm || mine) ? X("damage", { damage: x.hazard.system.damage }) : "", ((gm || mine) && x.program) ? (x.program.ok ? programText(x.program) : X("program.not")) : ""].filter(Boolean);
+  const can = [near && actor && armed ? ["disarm", "fa-scissors"] : null, near && actor && !armed && (x.by !== "own") ? ["set", "fa-screwdriver-wrench"] : null, near && actor && !armed ? ["take", "fa-hand"] : null, near && actor && x.program && !x.program.ok && (gm || mine) ? ["program", "fa-microchip"] : null,
     gm ? [x.seen ? "hide" : "show", x.seen ? "fa-eye-slash" : "fa-eye"] : null, gm && !armed ? ["arm", "fa-toggle-on"] : null, gm ? ["setOff", "fa-burst"] : null, gm ? ["remove", "fa-trash"] : null].filter(Boolean);
   if ( !can.length ) return ui.notifications.info(X("tooFar", { what: region.name }));
   const did = await foundry.applications.api.DialogV2.wait({ window: { title: region.name, icon: "fa-solid fa-bomb" }, classes: ["saga", "saga-roll-window"], position: { width: 400 }, rejectClose: false, content: `<p>${esc(facts.join(" · "))}</p>`,
@@ -349,6 +452,7 @@ async function menu(scene, id) {
     return roll(actor, `explosive:${scene.id}:${id}:disarm`, x.dc, !gm);
   }
   if ( did === "set" ) return roll(actor, `explosive:${scene.id}:${id}:set`, x.setDc, false);
+  if ( did === "program" ) return rollProgram(scene, id, actor, x.program.dc);
   if ( did === "take" ) return relay("explosiveTake", { scene: scene.id, id, actor: actor.uuid });
   if ( did === "setOff" ) return explode(region);
   if ( did === "remove" ) return region.delete();

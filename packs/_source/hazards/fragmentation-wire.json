@@ -38,9 +38,18 @@
         "ends": false
       }
     ],
-    "special": "On a miss it does not go off. Its squares are difficult terrain. Each square of wire has DR 1, 4 hit points, damage threshold 10 and break DC 15. Destroyed wire can no longer immobilize.",
+    "special": "",
     "description": "<p>Wire that goes off when it is disturbed.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "object": {
+      "reflex": null,
+      "fortitude": null,
+      "hp": 4,
+      "dr": 1,
+      "threshold": 10,
+      "breakDc": 15
+    },
+    "rough": true
   }
 }

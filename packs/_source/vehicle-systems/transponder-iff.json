@@ -46,22 +46,14 @@
     "maxUses": 1,
     "usedCount": 0,
     "used": false,
-    "activatable": false,
+    "activatable": true,
     "active": false,
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "IFF transponder: on or off as a swift action; with a unit's IFF codes loaded the ship reads as a friend to its sensors; without them, a check against an enemy ship's computer can be tried",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
-    "action": "",
+    "action": "swift",
     "actionTimes": 1,
     "description": "<p>A blank military friend-or-foe transponder, switched on or off as a swift action. Loaded with a unit's proper IFF codes, the ship reads as a friend on that unit's sensors. Without the codes, a Use Computer check against an enemy ship's computer can be tried instead.</p>"
   },

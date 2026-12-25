@@ -49,7 +49,8 @@
             "used": 0,
             "when": [],
             "action": "",
-            "formula": "min(5, @owned.coordinate)"
+            "formula": "min(5, @owned.coordinate)",
+            "type": "insight"
           }
         ],
         "action": "",

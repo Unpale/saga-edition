@@ -107,25 +107,6 @@
         "skillUse": "swim-swim"
       },
       {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Special Equipment: suffocates unless inside a Celegian life-support chamber",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
         "target": "speed",
         "value": 0,
         "condition": "it can hover"
@@ -140,8 +121,15 @@
     "grantsUses": [
       "use-the-force-telepathy"
     ],
-    "knows": [
-      "Basic (understands)"
+    "knows": [],
+    "understands": [
+      "Basic"
+    ],
+    "needsWorn": [
+      "Celegian Life-Support Chamber: suffocating"
+    ],
+    "givesGear": [
+      "Celegian Life-Support Chamber"
     ]
   },
   "effects": [],

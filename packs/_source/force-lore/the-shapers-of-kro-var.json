@@ -23,7 +23,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A Force-sensitive member may take talents from the Shaper of Kro Var talent tree when they would gain a talent. To join: Native to the planet Kro Var.</p>"
+    "description": "<p>A Force-sensitive member may take talents from the Shaper of Kro Var talent tree when they would gain a talent. To join: Native to the planet Kro Var.</p>",
+    "gmJudges": true
   },
   "effects": [],
   "folder": null,

@@ -43,13 +43,6 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Personality Downloader: check against the droid's Will Defense; takes over in 5 minutes, then an opposed check every 10 minutes to keep control",
-        "group": "",
-        "useSkill": ""
-      },
-      {
         "target": "defense.will",
         "value": 0,
         "condition": "Personality Downloader: a Use Computer check against Will Defense suppresses this droid's personality",
@@ -61,7 +54,10 @@
     "rules": [],
     "description": "<p>Plugged into a droid's data port, it overwrites the droid's personality. The user makes a Use Computer check against the droid's Will Defense; on a success the new personality takes over in 5 minutes. Every 10 minutes after that it must win a Use Computer check opposed by the original personality, using the installer's Use Computer skill, or lose control. A droid with locked access or no reachable port must be persuaded to allow it.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "grantsUses": [
+      "use-computer-download-personality"
+    ]
   },
   "effects": [],
   "folder": null,

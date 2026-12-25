@@ -35,10 +35,6 @@
         "when": [],
         "action": "",
         "keepsSkill": true
-      },
-      {
-        "target": "skill.gatherInformation",
-        "condition": "your Gather Information rerolls apply to this check too"
       }
     ],
     "effects": [],

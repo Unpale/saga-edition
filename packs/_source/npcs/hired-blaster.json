@@ -49,7 +49,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": 3
       },
       "fortitude": {
         "misc": 0
@@ -69,7 +69,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 9/Noble 5</p><p>Dark Side Score 4</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 23 here, 26 printed</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 9/Noble 5</p><p>Dark Side Score 4</p>"
   },
   "prototypeToken": {
     "name": "Hired Blaster",

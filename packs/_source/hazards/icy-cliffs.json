@@ -50,11 +50,12 @@
         "ends": false
       }
     ],
-    "special": "The cliffs must be at least 10 meters high to count as this hazard.",
-    "description": "<p>A sheer face of ice and rock that climbers can easily fall from.</p>",
+    "special": "",
+    "description": "<p>A sheer face of ice and rock that climbers can easily fall from.</p><p>The cliffs must be at least 10 meters high to count as this hazard.</p>",
     "kinds": [],
     "grade": null,
     "each": "3 metres fallen",
-    "eachMax": 20
+    "eachMax": 20,
+    "then": "Falling Damage"
   }
 }

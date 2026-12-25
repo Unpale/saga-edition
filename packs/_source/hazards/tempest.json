@@ -31,7 +31,7 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Take the effect off when the rage ends, then use Tempest (Rage Ends). For a second dose within 24 hours, use Tempest (Second Dose).",
+    "special": "",
     "kinds": [
       "ingested"
     ],
@@ -58,6 +58,7 @@
         "useSkill": ""
       }
     ],
-    "description": "<p>A spice that lets its user fly into a rage.</p>"
+    "description": "<p>A spice that lets its user fly into a rage.</p><p>For a second dose within 24 hours, use Tempest (Second Dose).</p>",
+    "then": "Tempest (Rage Ends)"
   }
 }

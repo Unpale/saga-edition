@@ -78,12 +78,12 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "One more square next to the autofire's area for each follower whose weapon is on autofire and who sees the area.",
+        "text": "One more square next to the autofire's area for each follower whose weapon is on autofire and who sees the area: each is clicked as the attack is made.",
         "modifiers": [
           {
             "target": "area.squares",
-            "value": 0,
-            "formula": "@followersArmed",
+            "value": 1,
+            "perAlly": "followerAutofire",
             "when": [
               "autofire"
             ]

@@ -2,472 +2,187 @@
 
 Things decided on but not built yet.
 
-## Walls
-
-- **Breakable walls.** Only a wall the GM says what it is can break: one of the rules' barriers (bars, permacrete, hull, wooden,
-  metal or blast door), a substance of so many centimetres (glass, wood, metal and the rest), or figures of the GM's own. Area damage
-  (area attacks, explosives and mines placed on the map) hurts each square-long stretch it reaches, less its damage reduction (a
-  lightsaber ignores it), with threshold steps; a stretch disabled or destroyed opens while the rest stands. Mended from the wall's
-  settings. Any wall, door or window is targeted with
-  Foundry's own target tool or key, one 5-foot stretch at a time (a door is one piece), and attacked like anything else (Reflex 5); a Strength check with one
-  targeted, within reach, tries to break it. One that cannot break answers as one too hard does, and its figures are the GM's alone. Out
-  of a fight a blow's note offers to keep at it, the clock moving on, and the GM is told it can be heard. Not done:
-  undoing a blow (mend the wall instead).
 
 ## Station dangers
 
-- **Dangers.** Cameras, tripwires, trap rooms, power boxes, secret doors and crushing doors (`module/dangers.mjs`). A camera or a tripwire watches for the players'
-  characters only. A trap room strikes by where a token's squares are, not its elevation in stairwells. Not done: heat, sonic and droid sensors (a trap room
-  that sets off the alarm stands for them), the power surge of a coupling station, an incinerator's flare every fifth round.
+- **A sonic sensor's range.** Galaxy at War gives a sonic sensor "its range and sensitivity" and no figure (wiki page Sonic Sensors). Each one on the
+  map has its own Reach, set by the GM, or reads a region; a new one starts at 6 squares, the reach of a camera.
+- **Droids masked from detectors.** A droid detector lets by the station's own droids when set so; a droid built to be masked from detectors
+  (Galaxy at War, droid detectors, names no item for it) is let by with the GM's hand: no field says a droid is masked.
 
 ## Workstation: what is still open
 
-- Not tested at the workstation: assistants with the calendar off; the planning windows at a narrow width.
-- The opening crawl has been run with one player, not with several on separate computers.
-- Craft and droids already in a world keep the escape pods and spare points they had: only the compendium was
-  given the new figures.
-- Nothing stops an item's owner, a droid or a craft being used while it is on a project; hired workers on a
-  craft cost nothing; salvaging takes no time on the calendar.
+- Not tested: assistants with the calendar off (the calendar is a world setting of the owner's world); the planning windows at a narrow width.
+- The opening crawl has been run with one player, not with several on separate computers (it needs several computers).
 - A class's prerequisites (feats, talents, systems needed) are not on its sheet in a form that takes a search
   key, so those names are still typed.
 - The chat lines a project posts are not told apart by project when cleaning up after one.
 
-## Gear
-
-- **Carrying.** The load is set against Strength and size: a heavy load, what can be lifted, what can be
-  strained at. A heavy load's skill penalty, speed and running are applied; overloaded, the Dexterity bonus
-  to Reflex Defense goes and speed is 1 square. Not applied: the 1 square being a full-round action, and a
-  dragged load weighing less by the surface (half on normal ground, a fifth on wheels, a tenth with no
-  friction).
-- **Containers.** A container with a "holds (kg)" number refuses what would not fit and shows how full it
-  is. What is stowed still counts toward the load.
-
 ## Skills
 
-- **Skill uses.** 295 uses in the Skill Uses compendium: those anyone may make and those a talent, feat or species
-  trait gives (listed on the item as "skill uses it gives"). A use's result is applied by its effects (hit points,
-  the condition track, conditions put on or taken off, a persistent condition cleared, a carried poison, disease or
-  radiation ended, damage, attitude), again after a Force Point or a reroll. An effect can be for one kind of target
-  only (living, droid, vehicle). Still in words: what a result tells the character (information), movement, and
-  objects as targets (they are not actors).
-- **A DC from elsewhere** is the attack roll just made on the user (Block, Deflect and the like), a formula, or the
-  DC the hazard carried by the target names for that skill (Treat Poison, Disease, Radiation). A surface's DC is
-  still typed in.
-- **Set against another's check.** With a target and a skill named, the other side is asked to roll and each answer
-  settles the use against that creature; where either of two skills may answer, the request has a button for each.
-  Deceive and Alternative Story are set against a check or a defense by the case: the two cases of Deceive are uses
-  of their own.
-- **Aid Another** is a use of every skill: 10 or more gives the creature targeted +2 on its next check of that
-  skill. What a talent or feat changes about it (a larger bonus for some allies, no roll needed) is a note on that
-  roll.
-- **Retries.** A failure is remembered where the use says when it may be tried again; a player is refused, the GM is
-  told and may go on. A day is ended by the sheet's New day button, or by the clock.
-- **What a use needs** must be owned (the GM may roll without); what it uses up is counted (First Aid, Critical Care).
-- **Modifiers for one use.** About 430 are tied to their uses. About 700 conditional skill modifiers are about a
-  circumstance (terrain, a kind of target, an ally near) or an activity no use covers (sensors, dogfights),
-  and stay a choice or a note on that skill's rolls.
-- **Shortcuts.** The combat block lists the uses made in a fight that something of the character's gives them, and the
-  common ones (where a use needs training, with it), each only while it applies (the use's "on the combat block only
-  while": prone, grappling, a lightsaber or weapon in hand, a free hand, riding, aboard a vehicle). Use the Force uses
-  are on the Force tab. Which uses go where is a field on the use.
-- **A skill rolled in another's place** (Force Perception) is rolled as that skill, and can be switched off in the
-  sheet's settings.
-- **Attitude** is the GM's alone: an NPC has one toward everyone and may have its own toward particular characters (both on its
-  sheet, for the GM). Nothing changes it by itself: Change Attitude, Etiquette, Respected Officer, Improve Access and the Falleen's
-  pheromones send the GM a private note (who should turn how, toward whom, and any modifier a player's roll left out) with a button
-  that makes it so. A player's roll never counts the attitude, and is never told it.
+- **Conditional skill modifiers.** Still a choice in the roll window, because nothing on the table holds the fact (20 lines on 13 items): Screech (whether the check needs concentration), Surface Camouflage (whether the scene is out in a desert: scenes and regions carry no kind of ground), Alien Appearance, Faulty System and Paranoid (the quirk's moment, the GM's call), Communication Scanner's +5 (that the message came through it), Xcalq Stealth Pack (whose computer system it is), Croke (which species a piece of gear was made for), Signature Item (which item an opposed check is made with), Electrum Detail (what the listener knows), Stygian-Triprismatic armor (whether the searcher uses sensors), and aboard a craft Hardpoint (-10 with more loaded arrays than the ship's cost modifier: neither number is a field of the craft), Personalized Controls (whom a station was fitted to), Tactical Fire: Battle Standard (inside its area). Poor Vision, Visual Impairment and Audio Glitch are a choice only on Notice Targets and Avoid Surprise.
+- **Rules of gear and talents that stay the GM's call** (the rest of the 51 lines taken off the skills in round 9 are fields now: `tools/authoring/gen-cond-skill-3.mjs`). Force Veil (sensed only within 10 km: no distance in kilometres is held anywhere). Burst Transfer's doubled Binary data (no rule gives an amount of data a round; its half time on Access Information is a field). Watch This (nothing calls a collision for flying through a capital ship's space, so there is nothing to waive). Improved Attack Run (nobody's attack run is checked for a straight line; the card says which rule the pilot flies by). Commander's Prerogative (that turn must use Share Talent or a talent of three trees: what was used in a turn is not recorded; the effect's text says it). Informer's half time (whether conditions are favorable). Droid Socket (the pilot's leave; repairs at the GM's discretion). Anti-Boarding Systems (its doors, turrets and cameras are things the GM puts on a deck map; the craft has the switch). The disguised transponder's two checks before fitting and the IFF transponder without codes (ordinary uses the GM calls for; a forged code is no object).
+- **DCs the rules do not give.** Modify Poison, Refit Antiquated Vehicle or Weapon and Avoid Surprise have no difficulty in their text: the GM names it (on the request for the check, or by rolling it for the character); a player is shown no box to type one in. Question for the owner: should Avoid Surprise be set against the Stealth of the other side by itself when a fight opens (Core Rulebook, Perception, Avoid Surprise; wiki: Perception) — today the GM ticks who is aware in the window that opens the fight.
+- **Aid Another.** Long-Range Spotter does not check that the ally helped can hear and understand the spotter (the 50 squares are measured). A droid of a command station's pool with no comlink or Remote Processor is said so when it is picked, not refused.
+
 ## NPCs and creatures
 
-- **The NPC sheet.** An NPC opens on a sheet of its own: its statistics stay in sight above three tabs (what it does
-  in a fight, what it carries, its skills and the rest), and it is narrow enough to stand beside others. It is
-  another view of the same actor: building one (classes, talents, feats) is done on the full character sheet,
-  which its wrench opens. Feats and talents are added, opened and removed on the creature sheet itself, and each skill has its
-  Trained and Skill Focus boxes and its misc number there. The Challenge Level comes from its classes, or is typed. Species and classes are there too, with a class's levels typed on its tag (shown but not editable for a creature built level by level, whose levels are counted from its history). Not done: no way to paste a statistics block in.
-- **Ready-made NPCs and creatures.** A compendium of 531: 121 beasts (23 of them mounts) and 410 NPCs, each built from the system's own
-  classes, species, feats, talents, powers and gear, with a creature's bite or claws as natural weapons. Hit points,
-  defenses, damage threshold, skills and Challenge Level show the figures of each one's statistics block: where the
-  system works out something else, the difference is in the "misc" of that number (a creature's Reflex difference is
-  its natural armor). Damage reduction (also the kind that counts only against some damage, or even against a lightsaber), and flying,
-  swimming, climbing and burrowing speeds, are on the actor. Not
-  done: every figure is the system's own, with no hidden adjustments; checked against the blocks, 735 of 801 attack lines
-  and 3,003 of 3,259 defenses and skills match, and what is left (the blocks' own mistakes, with their causes) is in
-  `tools/npc-differences.md`; nine have a
-  base attack bonus one off the block's; about 160 kinds of possession with no compendium entry (uniforms, robes,
-  some armors) are named in the notes; named individuals and heroes are left out, as are fan-made pages, squads and
-  droids (which have a compendium of their own). The class of beasts is in the Classes compendium.
-- **Creature abilities.** 117 in the Creature Abilities compendium, on the creatures that have them. One that
-  makes an attack of its own (a poison, a stench, a wail) is a hazard the creature owns: it follows the damage of
-  the weapon it rides on, or attacks whoever starts a turn near, or is used on all within its reach, by its fields.
-  The rest are special abilities: modifiers, effects with a button, hit points regained each turn. Still by hand:
-  - **What follows a creature's grapple.** A bite that grabs, or grapples at once, does so (Improved Grab, Devour,
-    Tentacle Grab, Prehensile Tongue, Web Snare), and Constrict sets the crush damage. Devouring deals its damage at the
-    start of each of the held creature's turns until let go; Envelop deals its damage at the start of the holder's turn to
-    each creature it still holds; the tongue and Gray Fear Moss pull what they hold closer; Drag Away gives a free move
-    after a pin (the pinned creature is carried along); Envelop strikes one it pinned and crushed and still holds; Gray Fear
-    Moss hurts and poisons one pulled against it; Head Butt shoves by the margin of its grapple check; Arboreal Grip stands
-    against pulls.
-  - **The rest act by themselves.** Sonic Blast is a cone from the creature and Web a 4-square area placed on the map;
-    Incredible Strength and Battering Rush double damage, Semi-Corporeal halves it unless it is energy alone, Sonic
-    Vulnerability adds a die; a rage begins when a hit is more than its Will and ends with a persistent step; Shadow Cloak
-    ends with an attack or the turn; Regenerate lies inert, then heals 1 a round (in a fight); Light Susceptibility comes and
-    goes with the light (where lighting is judged: the light concealment setting); Induce Raging Madness waits for the
-    target's next turn; auras check line of sight and strike once for several of a kind; four poisons immobilize instead of
-    knocking out; Overwhelm, Pack Lord and Swarm Attack count only their own kind; the Living Nightmare's slam goes against
-    Will as energy that ignores damage reduction; Nullify Force stops Force use within 6 squares; Web's 20 squares are measured; the slam ignores
-    shields; Battering Rush offers its push. Still by hand: the Prehensile Tongue's hit is a button on the card; Mnggal-Mnggal
-    Seed's and Rakghoul Disease's hours and minutes are words.
-  What a prestige class gives the NPCs who have it (Delay Damage, Command Cover, Serenity, Familiar Foe and the
-  like) is under Prestige classes.
+- **Combat gloves on a ready-made NPC.** Their damage is rolled as the unarmed strike's, so a weapon's damage Misc cannot hold
+  it: the Anjiliac Thug's is 1 short of its block (1d4+7 for 1d4+8). The other 16 with gloves come out as printed.
+- **A weapon that deals no damage, rerolled.** What follows a hit with it (the Prehensile Tongue's grab, the Sarlacc's
+  tentacle) is set off by the attack as first rolled: a reroll that turns a miss into a hit does not set it off, and the
+  card still offers a damage roll for it.
+- **Mnggal-Mnggal Seed, before it hits.** Its attack every 4 hours is made by using the seed again from the creature's sheet,
+  and its +10 after 12 hours is typed into the seed's attack bonus (the hours are not counted: the owner's ruling on long
+  time-tracking).
 
 ## Combat
 
-- **Amounts the player picks.** Power Attack, Power Blast, Melee Defense and Linked Defense ask how many points
-  are traded and do the sum; a Beam Splitter doubles Power Blast's damage from a tick box on the attack. None of them can tell an object from a creature,
-  since objects are not actors: only vehicles are left out.
-- **The attack dialog.** A full attack rolls every attack it comes to. The second weapon of two has its own
-  setting, range and options. A rolled-at-once attack (no dialog) is always a single one.
-- **Turn reminders.** As a creature's turn begins a note says what it is under and how each thing ends. Statuses
-  with no rule line yet are only named: squeezing, shut down, raging, has concealment, and Foundry's own (stunned,
-  paralysed and the rest).
-- **Force techniques and secrets.** Their effects are ways of using a power: those that always count are applied, the
-  rest are chosen in the power's dialog, where their Force Point or Destiny Point is spent. Still only a reminder on
-  their power's roll, because nothing they speak of is worked out by the system: Crucitorn, Dark Rage, Kinetic Combat,
-  Phase, Rebuke, Shatterpoint, Force Trance, Language Absorption. A power's range is measured and a target beyond it is
-  said on the card, never refused. Improved Energy Resistance and Resist Force go on whoever is targeted when chosen.
-  Force Power Mastery and Force Power Adept are tied to every power until the chosen one is typed into them. A power's
-  own square area is 2x2, except for one that stays on the map.
-- **Shield Rating from a power.** Force Shield gives a Shield Rating that is worn down like an energy shield's and
-  lasts until the start of its user's next turn; keeping the power going puts it up again at what the new check
-  gives. With a worn energy shield as well, the better of the two stands; on a vehicle, the better of it and the
-  vehicle's own generator.
-- **A Force power's results.** A power's check puts in place what its result gives, and again after a Force Point
-  or a reroll: by the total, and by how far each creature's defense was beaten. Set against several creatures, each
-  is judged by itself and has its own line and share of the damage. Effects can knock prone, carry conditions, give
-  hit points back, add dice to the power's damage, last a number of rounds and end on the target's turn. Still in
-  words, because no field says it: limiting a creature's actions (said in the note at the start of its turn), what a lightsaber-form power does beyond its attack and that attack's numbers (a disarm, a push, movement; Makashi Riposte's attack dealing half damage on a miss), and Force Whirlwind's fall at the end. A power can be kept going (its action, a new check, a marker on its user that lapses at the end of the next turn); nothing checks that the user has not moved (Lightning Burst). Powers round their user take in whoever stands near enough when used; in a fight, damage that falls on a turn (Hatred, Force Light, Force Whirlwind) is rolled by itself on a card of its own when the turn comes, and applied with its button; out of a fight it is rolled from the power's card as before.
-- **Tags on modifiers.** Modifiers about particular powers or uses are tied to them by tag, so they show only on
-  those rolls. Force Power Adept is tied to every Force power: the power chosen for it is typed into the modifier's
-  "only for" on the character's own copy. A skill use can cost more each time it is used since the last turn began
-  (Block and Deflect, counted together, in a fight only).
-- **Chat cards.** A check or attack, its damage, applying it, rerolls and Force Points are one card; a Force power's
-  outcome and damage are on its check's card; a hazard, a vehicle weapon's shot with its damage, and a request for a
-  check are cards of the same kind; every other message wears the same shell. Applied damage is undone from its note's right-click menu. Not done: a hit judged again after a reroll does not move what the encounter remembers of who hit
-  whom; the many short notes (a vehicle's manoeuvres, recovery, crafting) are plain text in the shell.
-- **Grabbing and grappling.** Grab and Grapple are buttons under a creature's attacks. A grab is an unarmed attack at
-  -5 that leaves the target grabbed until it breaks the grab (a button, a standard action, one grabber for each
-  of its levels). A grapple needs Pin or Trip: the attack, then opposed grapple checks rolled together, then what
-  was chosen: hold, pin, pin and crush, trip, trip and throw, or a light weapon's damage. Held creatures cannot
-  be moved by their players and have -2 on attacks unless with a natural or light weapon; a grapple is slipped
-  with Escape Bonds against the grappler's check. Only one creature is held at a time, up to one size larger.
-  The defender's check is a roll card of its own (a player's creature is asked by a button), and a Force Point or
-  reroll on it works the grapple out again. A pinned creature takes no action (a player is stopped; the GM is told and
-  may go on). A holder carries what it holds when it moves. Pin and Trip in one round is said, not refused. The attacker's
-  check is a card too, and either side's Force Point or reroll works the grapple out again. What answers holds is told by
-  triggers ("holds", "pins", "heldBy", "grabsTwo", "holdingTurnStart", "holdingTurnEnd"): Stun Cloak, Shockweb, Body
-  Spikes, Knock Heads, devouring and the like. Breaking a grab follows its holder's rules (a full-round action, an opposed
-  check); a net or a whip's coil is slipped with Escape Bonds at its DC. Weapons made for it begin a grab or grapple with
-  their own attack (a net at range); a garrote's every attack is a grab. Not done:
-  Martial Arts' larger die is typed into the damage box. A character's own copies of Pin, Crush, Trip and Throw made before this do nothing until the feat
-  is dragged on again.
-- **Reactions.** A creature may take only one reaction to any one action. The slip closes once one is taken; the list under the chat card still offers the rest.
-- **Tumble.** A successful check means the movement after it provokes no attacks of opportunity until the next turn.
-  (To withdraw, set the token's movement to Withdraw.)
-- **Run.** A kind of movement a token can be set to: the first square run takes the whole turn, and going past the
-  run distance on the sheet is said, not stopped. That a run goes in a straight line is not checked.
-- **Tiny, Diminutive and Fine creatures.** Their attack dialog says when they are not yet in the target's space; moving in
-  provokes as leaving any threatened square does. Not refused.
-- **A chosen target.** A talent that names one creature has an effect that marks it (its Use button, with the
-  creature targeted), and what it or its allies get against that creature counts by itself when that creature
-  is targeted. A class can mark too (the Assassin's Mark, from the Core tab). Giving the mark up takes it off and leaves the
-  creature flat-footed against the assassin's next attack; a bonus on an ally's next attack ends with that
-  attack (a damage bonus with the damage roll, so a miss leaves it until its time is up). Given up, the mark is not placed again that encounter. Not done: nothing checks the
-  condition for marking (having damaged the creature, the Perception check made); and a bonus to speed or to
-  a check that has no target (Jedi Quarry) is still a reminder.
-- **Hazards.** A hazard is an item of its own type, with a compendium of 108 (fan-made pages left out; a few with
-  damage the rules give as a multiplier or by the distance fallen have it in words). Used, it attacks a defense of each
-  creature targeted, deals its damage and what else its fields say, and is applied at once. One that comes back
-  each round attacks again by itself at the start of that creature's turn; one with a count of its own joins the
-  turn order and asks for its targets. A suggested skill is a button on its card, and ends it where it says so. A
-  dose of poison that is carried is used as the hazard of its name. Not done: one that comes back by the minute,
-  hour or day is said and not counted; the air a breath mask or suit holds is not counted either, so it makes
-  its wearer immune for as long as it is carried; a suit of armor that comes in a cold or a heat variant, and the
-  upgrade that does the same, give no immunity until one is chosen by hand on the item;
-  what a hazard does beyond damage, steps and being knocked prone is words on its card; only explosives and mines have an
-  area on the map; for any other hazard, who is in it is whoever the GM targets.
-- **The worded-only modifiers.** Five still depend on a sentence, each needing something the system has nothing of
-  (doors and walls with hit points, damage split by type, a Dark Side Score shown to observers, an attack with another's
-  weapon, a biotech penalty); a few more are partly words. All are in `tools/authoring/worded-left.md`.
-- **Followers: what is still in words.** A follower moving at whoever
-  attacks (Diversion Attack) and the squares Autofire Barrage adds are said and done by hand; so is whether an akk dog is next to the target. A follower who crews
-  a vehicle with a turn of its own acts on its leader's turn only; its actions are not counted on the vehicle's.
-- **Minions.** Attract Minion and Attract Superior Minion pick a nonheroic character from the compendium, up to the level
-  they allow; it joins as a character of its own, owned with its master. Its species and the rest are the compendium's.
-
-- **Explosives.** A power pack bomb is made from a Power Pack or Energy Cell's Use: the packs of each die, a Mechanics check, then armed for a secret countdown and set off by the GM (an area attack at +10, a 2-square burst). Thrown like a grenade, where it lands is the GM's to place. Explosives and mines are put down on the map (`module/explosives.mjs`). Not done: what a smart mine or laser trip mine reacts to is the GM's call; a blast through a wall that holds reaches who is behind it only as cover allows.
-- **Copies made before this.** A character's own copies of changed feats and talents keep their old fields until they are added again.
+- **Hazards.** What a hazard does beyond its damage is fields (`tools/authoring/gen-hazard-riders.mjs` prints the table and the list). Left in
+  words, each with its reason in that script's output: a black hole's weapon rules and Enclosed Terrain's protrusions (which of a craft's weapons
+  are lasers, missiles or torpedoes, and the squares a Pilot check is made next to, are in gunnery.mjs and fleet.mjs); the cover a square of
+  space objects gives against attacks into or through it (cover.mjs knows walls and creatures, not regions; the cost of entering is built); a
+  fixed explosive's "whatever it is attached to", and linked mines (explosives.mjs); a falling Gargantuan or Colossal object forced downward
+  (no size two above is printed). By the owner's ruling nothing counts minutes, hours or days or the air a mask holds: such a hazard stays on
+  the creature with the GM's "comes back now". A trap room's ground (difficult, or flowing one way) is worked out by the active GM's page when
+  the room's hazards change; "arctic" and "grip on ice" are rules a creature or its gear is given (no pack entry carries them yet).
+- **Biotech that takes training.** The -5 for using biotech one is not at home with is a rule of its own (a weapon carrying the tag
+  "biotech training"; Yuuzhan Vong are spared it). A ruling is wanted: which devices carry it, and which feats and talents spare their
+  owner. Legacy Era Campaign Guide, Biotech General Template (wiki page "Biotech General Template"): "some Biotech devices may rely on
+  natural power supplies or require specialized training ... Those without such knowledge must apply a -5 penalty to any skill checks or
+  attacks made when using unfamiliar Biotech devices." Today no item of the packs carries the tag, so nobody takes the penalty, and a
+  skill check made with such a device is not touched.
+- **A Bantha Rush in zero gravity.** The rules call it easier and give no number (Core Rulebook, Gravity; wiki page "Gravity"), so nothing
+  is added. All else of `tools/authoring/worded-left.md` applies itself now.
 
 ## Weapons and ammunition
 
-- **Shots a weapon uses in a special way.** The Heavy Variable Blaster's Ascension mode (a tethered dart) is words.
+- **The tether of the Ascension Gun and the Heavy Variable Blaster.** Fired at a point up to 30 squares away, ridden 12 squares at a time, let go
+  (`module/tether.mjs`). Needs a ruling: the rules give the line's speed (12 squares a round) and no action for firing the dart in Ascension mode
+  or for riding the line; today neither takes an action of the turn. The 720 kg the line lifts is not set against what its rider weighs.
 
 ## Gear
 
-- **The workshop.** Gear is modified from a workshop window: a drawing with a socket for each slot, a shop,
-  and a bill that is paid or applied. The drawing is one of five outlines by kind of item (pistol, long gun, blade, armor, device),
-  not a picture of the item. The older list of upgrades on the Gear tab is still there beside it. A weapon's
-  nickname shows on its attack and damage cards; the built name shows on the sheet only.
-- **Workstation.** One shared window (a button in the GM Tools and Party Tools menu, and on the Crafting tab) where everything is
-  built and modified: a project is an item bought, built or brought from a sheet, with the steps the workshop
-  plans; a crafter and trained assistants roll; credits and salvage are paid into it; finished things go to a
-  shared loot. Players own it, so it works with no GM connected, and credits owed to a character whose owner is
-  away wait for them. A project takes one piece of salvage, and only while it still needs credits. Not done:
-  salvaging takes no time on the calendar; a crafter's other work on the old calendar is not counted against
-  the workstation's days; a tool kit is asked for building only (the one requirement the Build Object use
-  names) and no rule in hand asks for a workshop, so there is none; taking 20 is not offered anywhere; the
-  workshop opened from the workstation still shows its shop prices against no credits.
-- **Droids and vehicles at the workstation.** A droid or a vehicle is a project like an item: dragged in from the
-  Actors list, or bought, built (droids) or designed (starships, from a stock frame) through "Start project". Droid
-  systems go on and off by the check for their kind; vehicle systems by emplacement points, cost by size and a
-  work force; Tech Specialist gives its one modification; Starship Designer its customizations and designs.
-  Readings made, each a number in the settings of the code: a customization tried again costs one and a half
-  times the first try ("half again as much"); a droid system that fails to go on is not lost and is tried again
-  for nothing; building a designed ship is paying for its frame, with no time or check, since none is given.
-  More points are had by giving up cargo (so many tons a point, by size), by taking escape pods out of a
-  Colossal or larger craft (a point for each tenth), and on a new design by what its frame gives up (crew, passengers, cargo, supplies), chosen in the
-  design's own window beside the frame itself, each choice showing the number it comes to; the window says what the whole ship comes to (frame, what the
-  project already holds, and the plan), and a design's cost grows by each system fitted; each is
-  done at once, with no check or time, since none is given. Its planning window is the item workshop's, with a
-  rail of emplacement points. A craft has a count of escape pods (space transports, capital ships and stations come with one for every
-  eight aboard; it is a field of the sheet), and a tenth of them go for each point. Eighteen craft have the
-  spare points their own page or the list by name gives them; the rest have 1. Not done: the five spare points
-  of one maker's stock craft, since a craft's maker is not kept; that taking pods out is against the law is
-  said and nothing more; who is "similar" for nonstandard is
-  a mark set by hand; nothing stops a craft or droid being used while it is worked on; hired workers cost
-  nothing; a new actor needs the GM connected unless the player may create actors.
-- **Ledger.** Every change of a character's credits is a line in their ledger, and one character can pay another. A character sheet for a droid or an NPC has no ledger button
-  unless it uses the character sheet's Equipment tab.
-- **Calendar.** It is not only for downtime: the GM ends a day whenever they like. Work that takes a Mechanics check (a step of a job on the bench, hours on a project) is put
-  on a shared calendar of eight working hours a day; others join as helpers, everyone rolls on the day it falls
-  due, and it is decided and done when the GM ends the day. A GM setting switches it off, and help is then typed
-  into the roll. Any activity can be put on it by hand, with a check of any skill or none: it takes the time and says how the
-  check went, and what comes of it is for the table. Helpers join at any time; only one who has rolled cannot
-  leave. Not done: nothing but crafting is carried out for you. Typed in by hand as activities: natural healing over days,
-  droid maintenance, research, and Force regimens; the
-  days have no dates; a hyperspace period is opened by the GM by hand, not by the astrogation check. Fitting
-  one's own gear from the workshop and scavenging go through it too.
-- **Shops.** Vendors only sell. Characters sell their gear from its right-click on the sheet, to nobody in particular. A bought droid or ship part is fitted by dropping it on the craft, with no
-  check or time; through the workstation it is still bought there. A droid part priced on the droid's own locomotion, and
-  anything else the rules give no price, needs one from the GM before it can be sold.
-- **Tech Specialist and Superior Tech modifications.** 24 of them are in the workshop under "Modifications",
-  for weapons, armor and equipment. Not built: the droid and vehicle traits (those are actors, not items the
-  workshop opens); the mastercraft bonus is words only (the device's Strength, durability and break DC are changed); Superior Tech does not check which kind of gear was chosen
-  with the feat; helpers shortening the time and aiding the check are not counted; a weapon given single shots
-  by Selective Fire no longer counts as autofire-only for bracing.
-- **Equipment upgrades.** 70 upgrades, fitted to one item, with slots, stripping and enlarging. What an
-  upgrade changes on its item (dice, shots, ranges, accuracy, settings, size, weight, critical range) is a
-  list of lines on the upgrade that a GM can edit, and is made to the item while it is fitted. An upgrade can also give a weapon another
-  form to switch to (the bayonet ring's "Mounted"); switching takes the action the upgrade says (a move action for the ring). Mounted, the
-  bayonet is a second way to use the weapon it is on: that weapon is Large and has the blade as a form of its
-  own, a melee attack that uses no shots. Items have statistics as objects (damage reduction, hit points,
-  threshold, Strength, break DC) from their size, which upgrades change; nothing rolls an attack on an item or
-  keeps its damage. Equipment has a size for it, set from its weight by the examples in the rules' table of objects (the rules
-  list no size for equipment): a reading, which the GM changes where they see it differently. Still words: an
-  overload switch's explosion; Characters'
-  own copies of upgrades made before this have no such lines until bought again or edited. Powered
-  upgrades (holoshroud, exoskeleton, repulsorlift unit, shockweb, shield generators) run down a round at
-  the start of their owner's turn in combat and switch off when the cell is spent; out of combat nothing is
-  counted. A new cell uses up an Energy Cell that is carried (and asks when there is none); a shockweb's
-  discharge is a button that takes a minute off its cell. An internal generator stores four units; a new cell for an upgrade on the same armor draws on it first, and it
-  fills up again when a day ends on the calendar (not hour by hour). An upgrade's limits are
-  checked where they are fields (ranged or melee, weapon group, damage type, size, armor weight, named
-  items); a limit only in words (slugthrowers, devices with an Intelligence score, held in one hand) is
-  shown and not checked. Stripping and making larger take their credits; a failed fitting leaves the part loose and trying again costs half.
-- **Worn gear.** Visors, masks, cloaks and suits count only while worn. Copies characters had before this count while carried,
-  as they did, until they are added again or "Worn on" is set on them.
-- **Charges and doses.** Gear switched on and off runs on its charges by the round (jet packs, the propulsion pack); gear used
-  so many times counts each use, opens the next of a stack and is filled from what it names (fire paste's 5, a stealth field
-  generator's 5 from a power pack, a hypoinjector's 8 doses). A contact poison can be put on a weapon for its next damaging hit.
-  Medpacs are used up by First Aid, and a healing stimulant allows one more that day. The hypoinjector's dose is said, not
-  chosen: what it holds is the table's to say.
-- **Placed devices.** A force cage, a man trap and a shield cage are put down on the map from their Use button: crossing a
-  cage's edge shocks, coming into a trap holds. Taking one down is deleting its region. A plasma bridge is words.
+- **Droids and vehicles at the workstation.** A droid or a craft whose work is under way cannot be moved on the map; nothing stops its rolls.
+  Escape pods taken out fail the ship's inspection for its Operating License; the fines for being noticed (the rule says "might") are the GM's.
+- **Calendar.** A Force regimen put on the calendar is performed by the GM's client when its day ends: its player does not make the roll.
+  A jump opens its period on the calendar for the party's ship only.
+- **Shops.** A vendor pays the world's sell rate for anything, whatever it trades in; of a stack sold nothing goes on its shelf.
+- **Tech Specialist and Superior Tech modifications.** The yard's before-and-after table does not show the figures of Superior Tech's traits.
+- **An item attacked.** QUESTION for the owner (Core Rulebook, Attack an Object; wiki: Attack an Object): a held, carried or worn object has
+  "a Reflex Defense equal to 10 + the object's size modifier + the Reflex Defense of the holder (not counting armor bonus or natural armor
+  bonus, if any)". Built as written: 10 + size + the holder's whole Reflex Defense less armor and natural armor (a pistol held by somebody
+  of Reflex 14 with +2 armor: 23). The other reading adds only the holder's bonuses to Reflex Defense (13 for that pistol). Which is meant?
+  (`SAGA.objects.reflex`, `itemReflex` in module/itemtargets.mjs.) An overloaded weapon two sizes larger than its wielder cannot be
+  thrown: that it goes off where it is at the end of the turn is a line in its description.
+- **Placed devices.** A plasma bridge's power generator is not a thing on the map: switching the bridge off is its own Use. A cage's or a trap's
+  remote (a portable computer to slice) is words.
 
 ## Backgrounds and destinies
 
-- **Two world settings.** "Destinies" (on by default) and "Optional rule: backgrounds" (off by default): a world may
-  use one, both or neither. With destinies off, the Destiny tab and Destiny Points are not shown, none are gained
-  with a level, a fulfilled destiny's benefits do not count, and a destiny cannot be added. With backgrounds off,
-  a background on a character does nothing and none can be added.
-- **Backgrounds.** 46 in their compendium: 11 events, 11 occupations, 24 planets of origin. A character has one,
-  on the Classes tab, and picks there which of its relevant skills become class skills (one, or two for a planet).
-  An occupation's +2 on untrained checks with its skills is applied. Of the events: Crippled, Enslaved, Exiled's
-  Skill Focus, Conspiracy's rerolls and Widowed's take 20 are applied; Marooned is a choice on the First Aid and
-  Repair rolls; Bankrupt, Disgraced, Imprisoned, Orphaned, Scarred and Exiled's plotting time are words on the
-  roll they touch. Not done: nothing checks that a planet of origin is not the home of the character's species.
+- **Backgrounds.** Imprisoned's black market goods in half the usual time is a line of words: nothing counts the days black market
+  goods take, by the owner's ruling on rules that only track time. Humans are barred from no planet of origin (their species has no one
+  home world); Bakura and Corellia name species the compendium does not have (Kurtzen, Selonian, Drall).
 
-- **Languages.** A character has those its species gives (a list on the species), its background's, and those
-  chosen for it: one for each point of Intelligence bonus, and 1 + the Intelligence modifier more for each
-  Linguist feat. The sheet says how many are chosen of how many allowed; nothing stops going over. Not done:
-  speaking apart from understanding (a species that understands Basic and cannot speak it says so in its entry's
-  name for the language); a droid's languages from its processor or a translator unit.
+- **Languages.** Reading and writing are not kept apart from speaking: two species entries still say "(spoken only)" in the language's
+  name. A language no species in the compendium or the world knows is added to a species' own list first: the search offers nothing typed.
 
 ## Destiny
 
-- **Starship-linked destiny.** Aboard its ship, the Destiny Point dialog offers the ship's uses by the stations held. "A Pilot
-  check succeeds at its best" is said on the card, not applied to the next check.
-- **The legacy destiny.** The named family legacies and what each gives on spending a Destiny Point are left out.
+- **Starship-linked destiny.** "A Pilot check succeeds at its best" makes the die of the next Pilot check count as a 20, from that check's
+  card. Where even that would not reach the DC, giving the best outcome is the GM's.
 
 ## Droids
 
-- **Fitting a system.** Each kind of system has a button for its check on the droid tab (a processor has two): it
-  is rolled by a character trained in the skill, the droid itself at -5. Nothing is fitted or removed by the roll.
-- **Restraining bolt.** Switching it on holds the droid still. Attaching or removing it, and a heuristic droid
-  working its own loose, are skill uses.
-- **Reprogramming, memory wipes and moving a memory to a new chassis** are skill uses against the droid's Will
-  Defense or a DC. What they change on the droid is done by hand.
-- **Shutting down an unwilling droid** is a skill use that shuts it down. That it is grabbed is not checked.
-- **Quirks, reactivating and salvaging** (optional rules, each a GM setting): a waiting quirk comes with the repair (rolled
-  or chosen by the GM), a memory wipe takes software quirks away; reactivating and salvaging are Mechanics uses. Not done:
-  a hardware quirk's own removal (the part replaced or repaired by 10 more than the DC) is the item taken off by hand, and
-  a quirk that comes back 1d12 days after a poor repair is not counted. Overprotective's source is not in the table: read as software.
-- **Stock droid models.** A few things the statistics blocks name have no compendium entry and are listed
-  in the droid's notes instead: the loose tools of a tool kit (circular saw, arc welder), some one-off
-  weapons and systems. The LON-29's block gives base attack +7 where the Officer's rules give +8.
+- **For the owner.** Overprotective's origin is not in the quirk table: it is read as software. A space or gravity mine "has Stealth +5"
+  (Starships of the Galaxy, wiki "Space Mines"): the mines in the compendium are found at DC 15 (the mine taking 10 on its die); say if
+  it should be an opposed roll each time.
+- **Stock droid models.** What a block names that has no rules of its own stays in the droid's notes: the loose tools of a tool kit
+  (circular saw, arc welder), one-off weapons given as "as X with Y". The LON-29's block gives base attack +7 where the Officer's rules give +8.
+
 ## Vehicles
 
-- **Mounts.** A character can get on a beast, is carried along and gets off again; in a fight the mount takes its turn right
-  after its rider's.
-- **Vehicle Systems compendium.** 186 systems.
-  Percentages (reinforced bulkheads, atmospheric thrusters), penetration, mines and jamming are reminders.
-  Weapons whose source names no range table have none set.
-- **Starship maneuvers.** 27 in their compendium, kept on the Starship tab and used from a seat. What each does is a field, and it is
-  done: attacks and runs are made at once with their bonus, dogfights started and left, shields angled, a gunner's hits hamper the
-  target until an engineer repairs them. Still words: where the craft moves. The reaction maneuvers are offered at their moment. A Force Point does
-  not buy one back; Combat Thrusters letting a space transport's pilot use them is not checked.
-- **A whole ship.** Fire all batteries, Focused Fire, Tactical Fire and Battlefield Effects are orders at the top of the Crew tab and
-  at the commander's seat. In words only: Smoker's concealment (a line on the Stealth check says when it is had).
-- **Talents and feats aboard.** Those that bear on a vehicle count by themselves or are offered when they can be used. In words only:
-  the stealth ones.
-- **Craft and droids that differ from their blocks.** Checked 2026-12-21 against the rules: every figure is the system's
-  own, and where a block is wrong its sheet's notes list the difference and, where known, why (a capital ship's grapple with
-  the Colossal size bonus, the trained pilot's +2 left out, a droid's size or Hardened Systems left out of its threshold).
-  Craft with a named ace keep a generic crew, so their blocks' attacks and initiative run higher.
-- **Fighter groups.** Each weapon deals the worst damage of that weapon among the group's craft. Its craft share the leader's space.
-- **Vehicles compendium.** 451 craft: 119 planetary vehicles and 332 starships, each built from its statistics
-  block, with its weapons, shields and hyperdrive as systems and a station for each crew member who fires. The
-  block's own figures are kept on the actor (`flags.saga-edition.listed`); 407 agree with what the system works
-  out for the listed crew, and 44 do not (named pilots, templates, blocks that contradict themselves) and were
-  not fitted. Not done, each for the number of craft given:
-  - **Several of one weapon.** A system of several ("Turbolaser Batteries (5)") fires that many times a round,
-    counted in a fight, from any gunner's seat of its station's name. Craft with up to four of a weapon have a
-    seat for each; a ship with more has one seat, and more are added by hand under the same name.
-  - **What a block names beyond its numbers** is a line in the craft's notes: special actions (a vehicle's Battlefield Effect is chosen
-    by the GM from the compendium, 107 name having one), attack options other than autofire (146), weapon properties (19).
-  - **Kinds.** A craft has a main kind and any others it counts as (36 have one from their blocks); every check of a kind
-    accepts them.
-  - **Weapon ranges.** Each weapon has the range table of what it is; mines, bombs, claws, drills and the like have none.
-  - **Missing from the block (47)**: fighting space at character scale (32: that of its size is used), crew quality where the crew is
-    named (12), cover (7), armor (4). Left at the default, with a note.
-  - **Other ways of moving** are a list on the craft (7 have one: climbing walkers, walking wheel bikes and droid fighters);
-    "immobile in firing mode" is words. **Vehicle templates (7), weaknesses and immunities**: no field.
+- **For the owner.** A craft with a firing mode (AV-7 Antivehicle Cannon, MPTL-2a): the statistics give the two modes and no action for
+  changing between them (wiki "AV-7 Antivehicle Cannon"). Today the pilot's or gunner's Firing mode key costs no action: say what it should cost.
+- **Atmospheric thrusters** add their share at character scale, taken as "in atmosphere"; a fight at character scale in space counts them too.
+- **For the owner.** The A519 Invader's twin laser cannons (Legacy Era Campaign Guide, wiki "A519 Invader Close Support Starfighter"): anyone may
+  fire a burst with them at point-blank or short range, and one who has Burst Fire does so at -2. The page goes on: "Pilots with Burst Fire can
+  also use it for attacks at greater Ranges, but do not benefit from the additional damage indicated below." Today a pilot with the feat fires
+  the feat's own burst beyond short range as with any weapon (-5, two dice more): say if that burst should add no dice there.
+- **A craft's own crew** (the feats and talents its statistics give its crew: "What its own crew knows" on the Crew tab). At a seat nobody
+  sits in they count for a shot's numbers, more attacks, a burst, the critical multiplier and what the damage ignores. What such a crew has
+  as a check of its own (the 181st's Battle Analysis) and a reroll after the dice (Dark Squadron's Assured Attack) come only with a
+  character who has them at that seat.
+- **A harpoon's hold** (Core Rulebook, wiki "Harpoon Gun") has no end in the rule: the effect on the snared walker stays until someone takes it off.
+
 ## The Force
 
-- **Force powers.** 89 powers. Using one rolls Use the Force, sets it against the target's defense where the
-  power has one, shows the band reached and offers its damage. What a band does beyond damage (pushing,
-  healing, conditions, flying) is shown and applied by hand or with the power's effect buttons. Powers set
-  against something other than a defense (an attack roll, an opposed Strength check, the damage dealt) say so
-  and are compared by hand. Maintaining a power, and what a Force Point or Destiny Point adds, are in its
-  Special line. A Force Point is not blocked on a dark side power's check: the card says it may not be spent.
-- **Techniques and secrets on a power.** The card for a power names the techniques and secrets the character
-  has for it; they do not change its roll, range, action or damage. A secret's Use button spends the Force
-  Point or Destiny Point and posts what it does.
-- **Where techniques and secrets come from.** The Force tab shows how many the character's classes and feats give beside
-  how many they have, in red when there are more; nothing is refused.
-- **Regimens.** The band the check reaches gives its own modifiers and effects: bonuses, a talent or feat lent for the day,
-  a use of a power put in the suite, Force Points kept for one kind of roll, a Force Point that is not counted toward the one
-  a round. The cadences take the Dark Side Score off the check.
-- **Traditions.** Joining is never refused: what the character lacks (Force Sensitivity, the species, the Dark Side Score)
-  is said in red under the list. Anything else a tradition asks (being sworn to an empire) is words.
-- **Force Point Recovery** gives the point back when the encounter is deleted from the tracker, to those
-  who were in it from its start.
+- **Force techniques and secrets.** Improved Dark Rage: Dark Rage bars "skills and tasks that need patience or concentration" and nothing
+  says which skills those are, so neither the bar nor the technique that lifts it is enforced (a ruling is wanted: which skills).
+- **Lightsaber-form powers.** Rising Whirlwind's two attacks are not held to two different targets. High Ground Defense knows difficult
+  terrain and a low object only as a region of the map that costs more to cross; a low object nobody marked is the GM's to allow.
+- **Networked Mind and the like.** The network holds only while droid and commander each carry a working comlink and neither is jammed.
+  Jammed is: something on the creature says so (the rule "Its communications are jammed"), it is aboard a craft a com jammer reaches, or
+  it stands on the scene of a droid whose Communications Jammer is switched on (1 km: farther than any map; a creature with no token
+  anywhere is not counted).
+
 
 ## Prestige classes
 
-- **Conditions in words.** A class's "Needs, in words" line (membership of an organisation, having built a
-  lightsaber) is shown and not checked.
-- **Class features.** Every feature does what it says: modifiers, effects with a button on the Core tab (on an NPC's sheet too), goods a class may have, and a choice of its own in the level history (a medic's
-  secret, an officer's shared talent). In words only: where Resources are delivered and the hour Contraband takes; what a prophetic vision shows; that a Shaper is expected to have a Shaper Hand; that a droid
-  linked by Networked Mind counts as seen. The number of allies adjacent for Command Cover comes from the map.
-  A character's own copy of a class made before this keeps its old fields until the class is dragged on again.
+- **Contraband's hour.** The hour of work that obtaining Contraband takes is a line of words, by the owner's ruling on rules that only
+  track time.
+- **A copy made earlier.** A character's own copy of a class made before a change keeps its old fields until the class is dragged on again.
+
 
 ## Content not in the compendiums
 
-The index of missing names was gone through against the rules pages: 309 entries were made (Unleashed Abilities, the
-Elite Trooper's Squad Leader tree, lightsaber crystals and accessories, weapon and armor templates, hazards, mines,
-Near-Humans, beast abilities, hyperdrive rings and sleds, a few NPCs). What was on it under another spelling, fan-made,
-or a named character's own gear was left out. Still missing, each waiting on something the system does not have:
-
-- **Templates.** In the Templates compendium, applied from a creature's right-click menu (sidebar or compendium):
-  packs, swarms and squads; Chrysalis Beast, Sith Abomination, the five Shaped Beast alterations; Dark Side Spirit; the
-  Advanced, Archaic, Antiquated, Living, Junker, Prototype and Refitted vehicle templates; the fifteen droid makers.
-  Taking the trait off undoes it. Still words: maintenance and repair DCs, costs and availability; a Chrysalis beast
-  already Colossal gets its +8 Strength and Constitution but not its +50 damage threshold;
-  a prototype's rolled crew, passenger, cargo, carried-craft and weapon changes (said on its trait); a living craft's
-  dovin basals; a dark side spirit's travel and possession; most droid makers' traits (the once-a-day and
-  once-an-encounter ones are Use buttons).
+Nothing: every rules entry of the index of missing names is in a compendium. Left out on purpose: fan-made entries, names that were
+only another spelling, and the personal gear of named characters.
 
 ## What the added content leaves in words
 
-- **Lightsabers.** Fire damage from the Barab Ingot, extra dice on a critical
-  hit and rerolled damage are reminders. A dual-phase lightsaber cannot hold its second crystal.
-- **Weapon and armor templates.** A damage type added to a weapon is a reminder. Templates that make a weapon exotic
-  offer the -5 as a choice on the attack.
-- **Hazards.** Battlestation hazards are written for a station of challenge level 8; in a trap room they go by the station's level, used by hand they say how to change them. What gravity stress does to a ship's Reflex Defense is set by hand. Periodic
-  damage acts on count 10, which the GM sets in the tracker. A check that avoids a trap is asked for in a trap room; used by hand, it is rolled first.
-- **Near-Humans.** The climate, implant or cybernetic chosen with a trait is not a field.
+- **An armor's own condition track.** A suit that takes a hit for its wearer (Bronzium cast) has hit points and stops working at none; the
+  rule also has it move down a condition track of its own, with penalties to its wearer's Reflex Defense alone (Knights of the Old Republic
+  Campaign Guide; wiki "Bronzium Cast Armor Template"). The system keeps no condition track for an item.
+- **A natural 1 that is rerolled.** A blade put out or a weapon left not working by a natural 1 stays so when a reroll replaces the die.
+- **For the owner.** (1) An Arkanian weapon "used with an ability that consumes more than one shot in a round (such as Rapid Shot or Double
+  Attack)" overheats (wiki "Arkanian General Template"): the system counts the shots that leave it in one turn, autofire among them, and not an
+  attack of opportunity later in the round. Should it count the whole round, or leave autofire out? (2) A trapped grip burns whoever lit the
+  blade "at the start of each of their turns until it is disarmed" (Jedi Academy Training Manual; wiki "Trapped Grip"): the system goes on
+  until the trap is disarmed, also after the blade is switched off or the weapon let go; the GM ends the effect by hand. Should letting go end
+  it? (3) Confusing a Baktoid droid (Scavenger's Guide to Droids; wiki "Baktoid Combat Automata") names no action: the use counts none.
+  Which action is it? (4) A Krath weapon counts its bearer's Dark Side Score as 1 higher while it is carried on the body; the rule says
+  "wielding". (5) A Pressure Grip does nothing of its own here: every blade goes out as it leaves the hand unless a Blade Lock holds it.
+- **Maintenance of advanced, refitted and prototype craft** by the week and the month is a note on the template, by the ruling on long
+  time-tracking.
 
 <!-- npc-gaps:start -->
 ## Lists from the ready-made NPCs and creatures
 
-Written by `tools/authoring/list-npc-gaps.mjs` from the 531 statistics blocks behind the NPCs and Creatures
-compendium. A number in brackets is how many of them have it. On each actor these are only names in its notes.
-
-- **Senses (1).** Named in the notes; nothing is applied to what the creature can see or notice:
-  Poor Vision
-- **Possessions with no compendium entry (158).** Named in the notes of whoever carries them. Some are
-  only clothing; some are armor or weapons the Equipment, Armor and Weapons compendiums lack:
-  Jedi Robes (16); Various Personal Belongings (15); Officer's Uniform (9); Holorecorder (6); Uniform (4);
-  Enforcers (4); Datacards (4); Loincloth (4); Dark Clothing (3); Space Transport (3); Detonator (3); Wing
-  Guard Uniform (3); Holster (3); Sith Robes (3); Starfighter (2); Cloak (2); Tattered Clothes (2);
-  Inquisitor's Robes (2); Joruba Consortium Uniform (2); Tools (2); Fine Clothing (2); Warning Horn (2);
-  Syntherope (2); Credits (2); Satchel (2); Robes (2); Primitive Clothing (2); Villip (2); Dark Robes (2);
-  Dark Jedi Robes (2); Blaster Pistol in Holster (2); Rank Insignia (2); Infra-Goggles (2); Sith Mask (2);
-  Astromech Droid; Agricultural Tools; Blast Helmet and Vest (+4 Reflex) with Integrated Comlink; Datapad with
-  Geographic Data; Inquisitorius Uniform; Videorecorder; Tattered Clothing; Swoop Bike; Multiple Credit Chips;
-  Black Robes; Bounty Hunter's License; Tough-Looking Clothes; Mercenary Uniform; BARC Speeder; SpecForce
-  Uniform; Rebel Commando Uniform; Forged ID Ships and Badges; Mining Equipment; Satchel for Ore Samples;
-  Coveralls; Corellian Security Uniform; Security ID; Ragged and Stained Clothing; Blood-Spattered Robes;
-  Dark-Colored Jedi Robes; Dathomiri Rancor Companion; Traveler's Garb; Diplomat's Robes; Handmaiden's Robes;
-  Eeook Security Uniform; Blaster Rifle (Retractable Stock and Targeting Scope (Standard)) with Vibrobayonet;
-  Shadow Guard Robes; Blank Datacards; Leather Garments; Alliance Uniform; Access Datacards; Expensive
-  Clothes; Datacard; Casual Clothes; Basic Clothing; Imperial Army Uniform; Imperial Medical Uniform;
-  Researcher's Robes; Imperial Missionary Uniform; Royal Guard Armor (As Ceremonial Armor with Helmet Package
-  (+7 Reflex; +2 Perception, Low-Light Vision), Double Vibroblade, Heavy Blaster Pistol, Comlink (Encrypted,
-  Long-Range, Miniaturized, Holo Capability), Utility Belt with Medpac; Droid Caller; 400 unmarked Credits;
-  ISB Uniform or Street Clothes; ISB Uniform; ISB ID; Jawa Robes; Belt with Pouches containing random bits of
-  Technology; Padawan Robes; Loose-Fitting Clothes; Various Trophies of Battle; Credit Chip containing 1000
-  credits; Paramilitary Uniform; Company Insignia; Fetish; Pouches of Strange Powders; Light Energy Shields;
-  Repeating Blaster Carbine (Selective Fire; Stripped Stun Setting; Extra Power Source (2), Targeting Scope
-  (Standard)) with Vibrobayonet and Halo Lamp; Baldric; Sheath; Basilisk War Droid; Whip; Nightsister Robes;
-  Native Garb; Lab Coat; Anti-Jedi Propaganda; Hold-Out Blaster Pistol Vibroblade; Space Transport or Capital
-  Ship; Prison Garb; Ceremonial Uniform; HX2 Antipersonnel Mine; T-65B X-Wing Starfighter; Handmaiden's
-  Outfit; Personal Speeder Bike; Security Pass; Capital Ship; Holoprojector; Beads and Bones; Dirty Robes;
-  Sith Talisman; Sith Interceptor; 10 Datacards; Corellian YT-1300 Transport; Illicit Cargo; Datapad with
-  Maps; Wrist-Blades or Laser Cutters; Sector Ranger Uniform; Assorted Junk; R2-Series Astromech Droid;
-  Vehicle or Starship; Flechette Launcher or Heavy Repeating Blaster; Rebreather; R-2000 Raptor Speeder Bike;
-  Nebulon-Q Swoop Racer; Orange Cloak; Datapad with Inventory Disks; Trade Goods; Blast Vest; Backpack; Pack
-  with Assorted Electronic and Mechanical Equipment; Laborer's Clothing; Desert Garb and Mask; Slave Garb;
-  Worker's Clothes; Work Coveralls; Various Items of Value; Spacer's Clothes; Personal Belongings; Datapad
-  with Datacards; Fine Robes; Viper Swoop Bike; Belt; Belt Pouch; Bespin Guard Uniform; R-4 Recon Droid;
-  Shaper Hand; Various personal belongings
+- **Possessions that stay names in the notes (111).** Each is a line "Carries: ..." in the notes of whoever has it. None is gear
+  with a rule of its own:
+  - Clothing: Jedi Robes (16); Officer's Uniform (9); Uniform (5); Loincloth (4); Dark Clothing (3); Wing Guard Uniform
+    (3); Sith Robes (3); Cloak (2); Tattered Clothes (2); Inquisitor's Robes (2); Joruba Consortium Uniform (2);
+    Fine Clothing (2); Robes (2); Primitive Clothing (2); Dark Robes (2); Dark Jedi Robes (2); Inquisitorius
+    Uniform; Tattered Clothing; Black Robes; Tough-Looking Clothes; Mercenary Uniform; SpecForce Uniform; Rebel
+    Commando Uniform; Coveralls; Corellian Security Uniform; Ragged and Stained Clothing; Blood-Spattered Robes;
+    Dark-Colored Jedi Robes; Traveler's Garb; Diplomat's Robes; Handmaiden's Robes; Eeook Security Uniform;
+    Shadow Guard Robes; Leather Garments; Alliance Uniform; Expensive Clothes; Casual Clothes; Basic Clothing;
+    Imperial Army Uniform; Imperial Medical Uniform; Researcher's Robes; Imperial Missionary Uniform; ISB
+    Uniform or Street Clothes; ISB Uniform; Jawa Robes; Padawan Robes; Loose-Fitting Clothes; Paramilitary
+    Uniform; Nightsister Robes; Native Garb; Lab Coat; Prison Garb; Ceremonial Uniform; Handmaiden's Outfit;
+    Dirty Robes; Sector Ranger Uniform; Orange Cloak; Laborer's Clothing; Desert Garb and Mask; Slave Garb;
+    Worker's Clothes; Work Coveralls; Spacer's Clothes; Fine Robes; Bespin Guard Uniform
+  - Bags, belts and sheaths (the rules give them no cost, weight or use; the Backpack's page has none either):
+    Satchel (2); Satchel for Ore Samples; Belt with Pouches containing random bits of Technology; Baldric;
+    Sheath; Backpack; Pack with Assorted Electronic and Mechanical Equipment; Belt; Belt Pouch
+  - Craft, droids and followers of no named model (a named one is a link to its compendium entry):
+    Enforcers (4); Space Transport (3); Starfighter (2); Astromech Droid; Swoop Bike; Dathomiri Rancor
+    Companion; Space Transport or Capital Ship; Personal Speeder Bike; Capital Ship; Vehicle or Starship; R-4
+    Recon Droid
+  - Papers, keepsakes and goods: Various Personal Belongings (15); Warning Horn (2); Credits of no stated sum; Rank Insignia (2); Infra-Goggles (2: the low-light vision they give is on the actor); Sith
+    Mask (2); Agricultural Tools; Bounty Hunter's License; Forged ID Ships and Badges; Mining Equipment;
+    Security ID; Access Datacards; ISB ID; Various Trophies of Battle; Company Insignia; Fetish; Pouches of
+    Strange Powders; Anti-Jedi Propaganda; Security Pass; Beads and Bones; Illicit Cargo; Assorted Junk; Trade
+    Goods; Various Items of Value; Personal Belongings; Various personal belongings
 <!-- npc-gaps:end -->

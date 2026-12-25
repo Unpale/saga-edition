@@ -21,7 +21,7 @@
     "persistent": false,
     "prone": false,
     "effect": "Frozen in carbonite: unconscious, and can take no actions until thawed.",
-    "missEffect": "No damage, but the creature is frozen all the same.",
+    "missEffect": "",
     "recurs": "",
     "recurrence": "",
     "initiative": null,
@@ -39,7 +39,7 @@
         "ends": false
       }
     ],
-    "special": "The slab has 70 hit points and DR 10, and protects whoever is inside even in vacuum. For coming out of it, use Carbonite Freezing Chamber (Thawed). Written for a station of CL 8. For another, the attack bonus is 2 + CL, the damage dice average 10 + half the CL, and skill DCs not given as a fixed number change with the CL.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [
@@ -53,6 +53,77 @@
       "move",
       "swift"
     ],
-    "scales": true
+    "scales": true,
+    "riders": [
+      {
+        "on": "hit",
+        "margin": 0,
+        "label": "sealed in the slab",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [
+          "vacuum",
+          "atmosphere"
+        ],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      },
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "frozen all the same",
+        "statuses": [
+          "unconscious"
+        ],
+        "blocksActions": [
+          "standard",
+          "move",
+          "swift"
+        ],
+        "rules": [],
+        "immune": [
+          "vacuum",
+          "atmosphere"
+        ],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ],
+    "object": {
+      "reflex": null,
+      "fortitude": null,
+      "hp": 70,
+      "dr": 10,
+      "threshold": null,
+      "breakDc": null
+    },
+    "then": "Carbonite Freezing Chamber (Thawed)"
   }
 }

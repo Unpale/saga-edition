@@ -27,6 +27,7 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Determine whether someone is under the influence of a mind-affecting Force power or another method of coercion, when the effect is not obvious.</p>",
-    "common": true
+    "common": true,
+    "learns": "gm"
   }
 }

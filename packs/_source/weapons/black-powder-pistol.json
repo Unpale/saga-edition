@@ -60,25 +60,6 @@
         "used": 0,
         "when": [],
         "action": "fullRound"
-      },
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Black-Powder Pistol ammunition (trained only): after a DC 20 Perception check to forage, 1 hour and DC 15 makes 5 shots, +5 shots per 5 points over the DC",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
@@ -106,7 +87,10 @@
     "generator": "",
     "onGenerator": false,
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "grantsUses": [
+      "mechanics-make-black-powder-shot"
+    ]
   },
   "effects": [],
   "folder": null,

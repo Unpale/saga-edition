@@ -56,8 +56,14 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
-        "action": ""
+        "action": "",
+        "onlyFor": [
+          "mechanics-repair",
+          "mechanics-jury-rig",
+          "mechanics-build-object",
+          "mechanics-modify-droid",
+          "mechanics-disable-device"
+        ]
       },
       {
         "target": "skill.jump",

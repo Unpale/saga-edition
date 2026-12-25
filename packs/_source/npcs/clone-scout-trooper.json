@@ -75,7 +75,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6</p><ul><li>Carries: Clone Scout Trooper Armor</li><li>Carries: BARC Speeder</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6</p><ul><li>Carries: @UUID[Compendium.saga-edition.vehicles.Actor.sagaV86bdd7a71dc]{BARC Speeder}</li></ul>"
   },
   "prototypeToken": {
     "name": "Clone Scout Trooper",

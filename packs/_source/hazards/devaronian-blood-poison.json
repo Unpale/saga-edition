@@ -38,12 +38,50 @@
         "ends": true
       }
     ],
-    "special": "If the target reaches a condition track step that would normally halve its speed, it is immobilized instead.",
+    "special": "",
     "description": "<p>A crystal that is poisonous to touch and slows the victim down.</p>",
     "kinds": [
       "contact",
       "poison"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "bottom",
+        "margin": 1,
+        "label": "immobilized, not slowed",
+        "statuses": [
+          "immobilized"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ],
+    "modifiers": [
+      {
+        "target": "halfSpeed",
+        "value": 1,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ]
   }
 }

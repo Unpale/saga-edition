@@ -83,7 +83,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Scoundrel 7</p><ul><li>Carries: R-2000 Raptor Speeder Bike</li></ul>"
+    "notes": "<p>Medium Scoundrel 7</p><ul><li>Carries: @UUID[Compendium.saga-edition.vehicles.Actor.sagaVa09bee8faa4]{R-2000 Raptor Speeder Bike}</li></ul>"
   },
   "prototypeToken": {
     "name": "Swoop Gang Leader",

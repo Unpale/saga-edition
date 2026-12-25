@@ -60,7 +60,7 @@
     "needDarkSideWis": false,
     "needDroid": false,
     "needSpecies": "",
-    "needSpecial": "Must have built their own lightsaber.",
+    "needSpecial": "",
     "features": [],
     "techniqueLevels": [
       "2",
@@ -71,6 +71,7 @@
     ],
     "secretLevels": [],
     "modifiers": [],
-    "description": "<p>A lightsaber-wielding Force user with a full attack progression, a wide choice of talent trees and a Force technique at every even level.</p>"
+    "description": "<p>A lightsaber-wielding Force user with a full attack progression, a wide choice of talent trees and a Force technique at every even level.</p>",
+    "needBuiltLightsaber": true
   }
 }

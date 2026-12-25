@@ -44,8 +44,8 @@
         "ends": false
       }
     ],
-    "special": "Assumes the ship is crossing a net covering the whole planet. If the mines cover only some squares instead, they trigger when a ship enters a mine's square or one next to it, and do not recur.",
-    "description": "<p>Hidden mines that home in on approaching ships and explode.</p>",
+    "special": "",
+    "description": "<p>Hidden mines that home in on approaching ships and explode.</p><p>Assumes the ship is crossing a net covering the whole planet.</p><p>If the mines cover only some squares instead, they trigger when a ship enters a mine's square or one next to it, and do not recur.</p>",
     "kinds": [],
     "grade": null
   }

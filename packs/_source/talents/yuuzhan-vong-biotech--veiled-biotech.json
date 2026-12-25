@@ -21,7 +21,10 @@
         "keep": "second",
         "max": 1,
         "condition": "to conceal biotech or bio-implants",
-        "type": "competence"
+        "type": "competence",
+        "onlyFor": [
+          "deception-deceive-deceptive-appearance"
+        ]
       },
       {
         "target": "skill.stealth",

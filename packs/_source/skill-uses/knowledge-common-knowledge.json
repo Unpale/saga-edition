@@ -34,6 +34,7 @@
     "tiers": [],
     "description": "<p>Answer a basic question about a subject within the field of study of the Knowledge skill used.</p>",
     "common": true,
-    "retryWait": ""
+    "retryWait": "",
+    "learns": "gm"
   }
 }

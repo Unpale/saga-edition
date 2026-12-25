@@ -68,7 +68,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Quarren Nonheroic 5</p><ul><li>Carries: Trident</li></ul>"
+    "notes": "<p>Medium Quarren Nonheroic 5</p>"
   },
   "prototypeToken": {
     "name": "Quarren Isolationist",
@@ -595,7 +595,8 @@
         "group": "Simple Weapons",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +6 to hit, 1d8+4.</p>"
+        "description": "<p>Listed at +6 to hit, 1d8+4.</p>",
+        "damageMisc": 2
       },
       "_id": "92e6aaf2b4c61ce1",
       "folder": null,

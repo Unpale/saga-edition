@@ -1113,7 +1113,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "damageMisc": -1
       },
       "effects": [],
       "folder": null,

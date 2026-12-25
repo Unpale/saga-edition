@@ -17,8 +17,8 @@
     "steps": 0,
     "persistent": false,
     "prone": false,
-    "effect": "Pulls the target 20 squares toward the breach.",
-    "missEffect": "Pulls the target 10 squares toward the breach.",
+    "effect": "",
+    "missEffect": "",
     "recurs": "once",
     "recurrence": "Resolves when triggered.",
     "initiative": null,
@@ -36,9 +36,60 @@
         "ends": false
       }
     ],
-    "special": "A creature pulled into the breached square is blown out into vacuum and faces the Vacuum hazard.",
+    "special": "",
     "description": "<p>A breach in a pressurized building that sucks everyone nearby toward the hole.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "hit",
+        "margin": 0,
+        "label": "pulled 20 squares toward the breach",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 20,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      },
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "pulled 10 squares toward the breach",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 10,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ],
+    "then": "Vacuum"
   }
 }

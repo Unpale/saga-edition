@@ -37,12 +37,13 @@
         "ends": false
       }
     ],
-    "special": "Resolved as a collision: add the object's Strength modifier to the damage.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A Gargantuan object nobody had charted, straight ahead.</p>"
+    "description": "<p>A Gargantuan object nobody had charted, straight ahead.</p>",
+    "plus": "the object's Strength modifier"
   }
 }

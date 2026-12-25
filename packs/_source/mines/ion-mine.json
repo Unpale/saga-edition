@@ -53,6 +53,10 @@
     "area": "burst",
     "areaRadius": 2,
     "explosive": "mine",
-    "senses": 0
+    "senses": 0,
+    "reactsTo": [
+      "droid",
+      "vehicle"
+    ]
   }
 }

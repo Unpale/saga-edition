@@ -62,10 +62,10 @@
         "naturalArmor": 8
       },
       "fortitude": {
-        "misc": 0
+        "misc": 3
       },
       "will": {
-        "misc": 0
+        "misc": 4
       }
     },
     "skills": {
@@ -83,7 +83,7 @@
       },
       "perception": {
         "trained": true,
-        "misc": 0
+        "misc": 1
       },
       "stealth": {
         "trained": false,
@@ -91,10 +91,10 @@
       },
       "survival": {
         "trained": true,
-        "misc": 0
+        "misc": -4
       }
     },
-    "notes": "<p>Medium (Shaped Beast Template) Beast 10</p><p><strong>Differences from the printed block</strong></p><ul><li>Club: +15 here, +17 printed</li><li>Fortitude: 16 here, 19 printed</li><li>Will: 12 here, 16 printed</li><li>Perception: +12 here, +13 printed</li><li>Survival: +12 here, +8 printed</li></ul>"
+    "notes": "<p>Medium (Shaped Beast Template) Beast 10</p>"
   },
   "prototypeToken": {
     "name": "Shaped Gundark",
@@ -526,7 +526,9 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +17 to hit, 2d6+16.</p>"
+        "description": "<p>Listed at +17 to hit, 2d6+16.</p>",
+        "attackMisc": 2,
+        "damageMisc": 3
       },
       "_id": "a025f3b67413253e",
       "folder": null,
@@ -545,7 +547,8 @@
         "keywords": [
           "Crush"
         ],
-        "crushDamage": "3d6+13"
+        "crushDamage": "3d6+13",
+        "special": ""
       },
       "folder": null,
       "sort": 10000

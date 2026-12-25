@@ -51,19 +51,12 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.pilot",
-        "value": 0,
-        "condition": "Fuel converters: 1 hour spent gathering fuel in realspace restores one unit of fuel",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>If the pilot spends at least 1 hour gathering fuel in realspace, the ship regains one unit of fuel: enough for one day of realspace travel, one hour in atmosphere or combat, or one hyperspace jump. The ship still needs normal refuelling in port.</p>"
+    "description": "<p>If the pilot spends at least 1 hour gathering fuel in realspace, the ship regains one unit of fuel: enough for one day of realspace travel, one hour in atmosphere or combat, or one hyperspace jump. The ship still needs normal refuelling in port.</p>",
+    "gathersFuel": 1
   },
   "effects": [],
   "folder": null,

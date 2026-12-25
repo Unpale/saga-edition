@@ -9,7 +9,8 @@
     "onDamage": [
       "Tail Slap"
     ],
-    "prone": true
+    "prone": true,
+    "special": ""
   },
   "flags": {
     "saga-edition": {

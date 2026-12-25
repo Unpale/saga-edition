@@ -83,7 +83,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Plasma Beam Cutter: range not given.</p><p>Special actions: Plasma Beam Cutter.</p>",
+    "notes": "",
     "escapePods": 2,
     "maker": "Corellian Engineering Corporation",
     "emplacement": 5
@@ -180,10 +180,12 @@
         "damage": "",
         "multiplier": 1,
         "range": "",
-        "tractor": true,
+        "tractor": false,
         "guided": false,
         "damageType": "energy",
-        "emplacementPoints": 1
+        "emplacementPoints": 1,
+        "bores": true,
+        "drainsPower": true
       },
       "effects": [],
       "folder": null,

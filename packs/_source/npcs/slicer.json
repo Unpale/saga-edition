@@ -68,7 +68,7 @@
       },
       "gatherInformation": {
         "trained": true,
-        "misc": 0
+        "misc": 7
       },
       "knowledgeGalacticLore": {
         "trained": true
@@ -81,13 +81,13 @@
       },
       "persuasion": {
         "trained": true,
-        "misc": 0
+        "misc": 1
       },
       "useComputer": {
         "trained": true
       }
     },
-    "notes": "<p>Medium Scoundrel 5</p><ul><li>Carries: 10 Datacards</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Gather Information: +8 here, +15 printed</li><li>Persuasion: +8 here, +9 printed</li></ul>"
+    "notes": "<p>Medium Scoundrel 5</p>"
   },
   "prototypeToken": {
     "name": "Slicer",
@@ -1130,6 +1130,56 @@
       "effects": [],
       "folder": null,
       "sort": 18000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "2f9ec2cf2499ea88",
+      "name": "Blank Datacards (10)",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Computers and Storage",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.1,
+        "cost": 10,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A set of 10 storage cards (Intelligence 2) used as external storage for a computer; data on them cannot be viewed or edited without one.</p>",
+        "stackable": true,
+        "size": "fine",
+        "plural": "Packs of Blank Datacards (10)"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 19000,
       "ownership": {
         "default": 0
       },

@@ -62,12 +62,13 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 17 here, 16 printed</li><li>Laser Cannon: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
+    "notes": "<p>Also counts as a speeder.</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 17 here, 16 printed</li><li>Laser Cannon: +6 here, +4 printed — the block leaves out the trained pilot's +2 with the pilot's own weapons</li></ul>",
     "kinds": [
       "speeder",
       "speederBike"
     ],
-    "maker": "Aratech Repulsor Company"
+    "maker": "Aratech Repulsor Company",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "74-M Speeder Bike",

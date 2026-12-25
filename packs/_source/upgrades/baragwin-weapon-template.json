@@ -61,9 +61,12 @@
       {
         "target": "damage.all",
         "value": 0,
-        "condition": "on a critical hit add 1 extra die of damage after multiplying",
+        "condition": "1 die more, added once the damage is doubled",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "on": "crit",
+        "dice": 1,
+        "afterCrit": true
       }
     ],
     "effects": [],

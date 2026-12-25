@@ -1,0 +1,37 @@
+{
+  "_id": "sagaKafd80c3f8f8",
+  "name": "Medisensor Reading",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "treatInjury"
+    ],
+    "key": "treat-injury-medisensor-reading",
+    "granted": true,
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "gm",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "learns": "gm",
+    "reach": 1,
+    "scan": "wounds",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>On an adjacent creature: its hit points, its place on the condition track and whether disease, poison or radiation is in it.</p>",
+    "common": false,
+    "effects": []
+  }
+}

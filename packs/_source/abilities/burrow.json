@@ -27,7 +27,8 @@
         "ends": true
       }
     ],
-    "setsHazard": "Death Seed Plague"
+    "setsHazard": "Death Seed Plague",
+    "special": ""
   },
   "flags": {
     "saga-edition": {

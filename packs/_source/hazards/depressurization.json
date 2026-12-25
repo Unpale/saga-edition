@@ -37,11 +37,13 @@
         "ends": false
       }
     ],
-    "special": "After 1d6+4 rounds the air is gone and the area becomes a Vacuum hazard.",
+    "special": "",
     "description": "<p>Air rushing out of a compartment that has been opened to space.</p>",
     "kinds": [
       "atmosphere"
     ],
-    "grade": null
+    "grade": null,
+    "then": "Vacuum",
+    "thenAfter": "1d6+4"
   }
 }

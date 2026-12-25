@@ -1,0 +1,60 @@
+{
+  "_id": "sagaHz5c0a11e001",
+  "name": "Space Mine",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Area",
+      "Artificial"
+    ],
+    "environment": "Space",
+    "attack": 5,
+    "defense": "reflex",
+    "damage": "7d10 * 2",
+    "damageType": "energy",
+    "halfOnMiss": true,
+    "steps": 0,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "once",
+    "recurrence": "Goes off once.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": false,
+    "ignoresEquipment": false,
+    "ignoresDR": false,
+    "ignoresSR": false,
+    "skills": [
+      {
+        "skill": "perception",
+        "dc": 15,
+        "requires": "",
+        "text": "The pilot about to enter its square notices it (the mine hides at Stealth +5, taken here as 10 on its die) and may pick another square.",
+        "ends": false
+      },
+      {
+        "skill": "useComputer",
+        "dc": 15,
+        "requires": "",
+        "text": "The system operator notices it the same way.",
+        "ends": false
+      }
+    ],
+    "special": "",
+    "description": "<p>A mine left in a ship's wake. It attacks every ship in its square when one enters: full damage on a hit, half on a miss.</p>",
+    "kinds": [],
+    "grade": null,
+    "area": "square",
+    "areaRadius": 1,
+    "explosive": "mine",
+    "senses": 0,
+    "trigger": "A ship enters its square: an area attack on every ship there.",
+    "reactsTo": [
+      "vehicle"
+    ]
+  }
+}

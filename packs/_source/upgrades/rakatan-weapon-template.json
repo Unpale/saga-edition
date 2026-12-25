@@ -65,14 +65,6 @@
         "group": "",
         "useSkill": "",
         "type": "equipment"
-      },
-      {
-        "target": "attack.all",
-        "value": -5,
-        "condition": "not proficient with this exotic weapon (Rakata need no feat; leave it if the penalty is already counted)",
-        "group": "",
-        "useSkill": "",
-        "confirm": true
       }
     ],
     "effects": [],
@@ -104,9 +96,20 @@
         "on": "",
         "cap": 0,
         "form": ""
+      },
+      {
+        "field": "exotic",
+        "how": "set",
+        "value": "yes",
+        "on": "",
+        "cap": 0,
+        "form": ""
       }
     ],
-    "description": "<p>The weapon's damage dice are one size larger, to a maximum of d12, and attacks with it gain a +1 equipment bonus. It counts as an exotic weapon for proficiency, except for a Rakata.</p>"
+    "description": "<p>The weapon's damage dice are one size larger, to a maximum of d12, and attacks with it gain a +1 equipment bonus. It counts as an exotic weapon for proficiency, except for a Rakata.</p>",
+    "nativeTo": [
+      "Rakata"
+    ]
   },
   "effects": [],
   "folder": null,

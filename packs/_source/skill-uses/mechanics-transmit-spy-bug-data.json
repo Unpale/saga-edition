@@ -1,0 +1,34 @@
+{
+  "_id": "sagaKefe7a590ca9",
+  "name": "Transmit a Spy Bug's Data",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-transmit-spy-bug-data",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 25,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Send what the bug recorded over a connector or a comlink.</p>",
+    "common": false,
+    "effects": []
+  }
+}

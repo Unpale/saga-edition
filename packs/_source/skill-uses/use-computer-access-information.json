@@ -48,6 +48,7 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Connect to a network or use a computer whose memory holds the data, then search for information on one topic. Connecting from a computer already linked to an Indifferent, Friendly or Helpful network is a full-round action with no check; connecting from a remote computer needs a DC 10 check. The search takes a set time by type of information, with the check made at the end. Secret information can only be reached on a computer that is Helpful to you.</p>",
-    "common": true
+    "common": true,
+    "learns": "gm"
   }
 }

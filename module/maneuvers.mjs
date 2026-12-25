@@ -17,7 +17,7 @@
  */
 import { SAGA } from "./config.mjs";
 import { takeAction } from "./turn.mjs";
-import { craftToken, around, sizeRank, tierAt, change, putOn, craftEffect, under } from "./fleet.mjs";
+import { craftToken, around, sizeRank, tierAt, change, putOn, craftEffect, under, moveSpots, nearestSpot, spaceIn } from "./fleet.mjs";
 import { fireWeapon, targeted, pickWeapon, offerShots, nearer } from "./gunnery.mjs";
 import { vehicleView, crewNumbers, occupantOf, isVehicle, crewCheck, settle, collide, crewManeuvers } from "./vehicle.mjs";
 import { relay } from "./relay.mjs";
@@ -228,12 +228,33 @@ export async function whichOf(tokens, title) {
   return got ? tokens.find(t => t.id === got.id) : null;
 }
 
+/**
+ * A maneuver that takes the craft somewhere: whoever flies it picks the spot on the map, among those its move allows, and the craft is put there.
+ * (Its fields "moves" and "movesTimes"; called off, the craft stays where it is and is moved by hand.) False: the target is out of its reach.
+ */
+export async function moveCraft(vehicle, crew, item, target) {
+  const m = item.system, mine = craftToken(vehicle);
+  if ( !m.moves || !mine || !canvas?.ready || (canvas.scene !== mine.parent) ) return null;
+  if ( (m.moves !== "free") && (!target || (target.parent !== mine.parent)) ) return null;
+  const g = mine.parent.grid.size, me = spaceIn(mine), them = (m.moves === "free") ? null : spaceIn(target);
+  const n = Math.floor(vehicleView(vehicle).speed * (m.movesTimes || (crew.has("fullThrottle") ? R().fullThrottle : R().allOutSpeed)));
+  const spots = moveSpots(m.moves, me, them, n);
+  if ( !spots.length ) { ui.notifications.warn(V("maneuver.outOfReach", { name: item.name, target: target?.name ?? "", craft: vehicle.name, n })); return false; }
+  const { placeToken } = await import("./placement.mjs");
+  const spot = await placeToken({ token: mine, hint: V("maneuver.pickSpot", { name: item.name, craft: vehicle.name, n }),
+    snap: p => { const s = nearestSpot(spots, me, { i: p.x / g, j: p.y / g }); return { x: s.i * g, y: s.j * g }; } });
+  if ( spot ) await relay("pushToken", { uuid: mine.uuid, x: spot.x, y: spot.y });
+  return spot;
+}
+
 /** What the maneuver does with the result reached. */
 async function act(vehicle, crew, item, tier, { weapon, target, station, miss = null }) {
   const m = item.system, them = target?.actor ?? null;
   const set = changes => vehicle.update(Object.fromEntries(Object.entries(changes).map(([key, value]) => [`system.state.${key}`, value])));
   switch ( m.does ) {
     case "attack": {
+      // (Its move first: it attacks as it passes.)
+      await moveCraft(vehicle, crew, item, target);
       const shot = await fireWeapon(vehicle, weapon, vehicleView(vehicle), { from: station, strike: { name: item.name, attack: tier?.attack ?? 0, dice: tier?.dice ?? 0, ignoresShield: m.ignoresShield, spreads: m.spreads, collides: m.collides === "undestroyed", free: true } });
       // The gunners who waited for this fire with the pilot.
       const seats = m.gunnersToo ? vehicle.system.stations.filter(st => (st.role === "gunner") && (st.id !== station.id) && lookup(st.actor)) : [];
@@ -243,8 +264,8 @@ async function act(vehicle, crew, item, tier, { weapon, target, station, miss = 
       if ( (m.collides === "undestroyed") && (roll?.verdict?.kind === "attack") && (roll.natural !== 20) && ((roll.natural === 1) || (roll.total < roll.verdict.defense)) ) await collide(vehicle, crew, target);
       return shot;
     }
-    case "attackRun": await set({ attackRun: true, moved: true, fullStop: false, shotDue: "free" }); return fireWeapon(vehicle, weapon, vehicleView(vehicle), { from: station });
-    case "allOut": return set({ allOut: true, moved: true, fullStop: false });
+    case "attackRun": await set({ attackRun: true, moved: true, fullStop: false, shotDue: "free" }); await moveCraft(vehicle, crew, item, target); return fireWeapon(vehicle, weapon, vehicleView(vehicle), { from: station });
+    case "allOut": await set({ allOut: true, moved: true, fullStop: false }); return moveCraft(vehicle, crew, item, target);
     case "dogfight":
       if ( under(them, "noDogfight") ) return say(vehicle, V("refuse.slipsBy", { name: them.name }));
       if ( !(await dogfight(vehicle, crew, "dogfight", { extra: tier?.check ?? 0, name: item.name })) ) return false;

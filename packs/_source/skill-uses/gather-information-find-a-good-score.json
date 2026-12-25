@@ -31,6 +31,7 @@
     "dcFrom": "formula",
     "dcFormula": "10 + @level",
     "takes": "1",
-    "takesUnit": "hour"
+    "takesUnit": "hour",
+    "learns": "gm"
   }
 }

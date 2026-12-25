@@ -19,3 +19,12 @@
 .saga-backdrop-credits a { color: var(--saga-cyan, #6ad3e6); }
 
 .saga-backdrop-credits { max-height: 70vh; overflow-y: auto; }
+
+/* Move the Backdrop: the strip that says the tool is on. */
+#saga-backdrop-move { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 0.9rem; padding: 0.45rem 0.8rem;
+  background: var(--saga-panel, #222c3b); border: 1px solid var(--saga-accent, #6ad3e6); box-shadow: 0 2px 12px #000a; color: var(--saga-text, #dfe7f2); max-width: 92vw; }
+#saga-backdrop-move h3 { margin: 0; border: 0; font-size: 1rem; white-space: nowrap; color: var(--saga-accent, #6ad3e6); }
+#saga-backdrop-move p { margin: 0; white-space: nowrap; }
+#saga-backdrop-move p.how { opacity: 0.8; font-size: 0.85rem; }
+#saga-backdrop-move .buttons { display: flex; gap: 0.35rem; }
+#saga-backdrop-move button { width: auto; white-space: nowrap; padding: 0 0.6rem; }

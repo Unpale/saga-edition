@@ -11,7 +11,8 @@
     "keywords": [
       "Crush"
     ],
-    "crushDamage": "3d6+13"
+    "crushDamage": "3d6+13",
+    "special": ""
   },
   "flags": {
     "saga-edition": {

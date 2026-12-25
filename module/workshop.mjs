@@ -19,6 +19,7 @@ import { weaponNumbers, rollContext } from "./rolls.mjs";
 import { describeModifier } from "./modifiers.mjs";
 import { logHistory } from "./history.mjs";
 import { roomFor } from "./heirloom.mjs";
+import { objectNote, mendable, repairItem } from "./itemtargets.mjs";
 import { SAGA } from "./config.mjs";
 import { SCHEMATICS, schematicFor, SOCKET_SPOTS } from "./schematics.mjs";
 
@@ -146,9 +147,9 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
     position: { width: 980, height: 700 }
   };
 
-  constructor({ actor, item, onPlan = null }) {
+  constructor({ actor, item, onPlan = null, funds = null }) {
     super({ id: `saga-workshop-${item.id}` });
-    this.actor = actor; this.item = item; this.onPlan = onPlan;
+    this.actor = actor; this.item = item; this.onPlan = onPlan; this.funds = funds;
     this.basket = []; this.query = ""; this.selfFit = false; this.shown = "all"; this.misfits = false; this.scratch = false;
     // Planning a job for someone else to do: what is to come off and what room is to be made, in the order asked for.
     this.planning = !!onPlan; this.plan = [];
@@ -172,7 +173,8 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
     const base = item._source.system.cost ?? 0;
     const planned = strips.length ? { type: item.type, name: item.name, system: { ...s.toObject(), stripped: [...(s.stripped ?? []), ...strips] } } : item;
     const names = namesOf(item);
-    const credits = actor.system.credits ?? 0;
+    // At the workstation the money is the project's: what was paid into it and is not yet used.
+    const credits = this.funds ? this.funds() : (actor.system.credits ?? 0);
     const b = bill(this.basket, credits, count.free);
     const room = count.free - b.slots;
     // The name it would have with what is in the basket fitted too.
@@ -289,7 +291,7 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
               <button type="button" data-dice data-tooltip="${escape(W("diceTip"))}"><i class="fa-solid fa-dice" inert></i></button></span></label>
             <p class="built"><span>${escape(W("builtName"))}</span><strong>${escape(preview)}</strong>${(preview !== names.built) ? `<small>${escape(W("afterFitting"))}</small>` : ""}</p>
           </div>
-          <div class="purse" data-tooltip="${escape(W("creditsTip"))}"><span>${creditText(signed(credits))}</span><small>${escape(W("credits"))}</small></div>
+          <div class="purse" data-tooltip="${escape(W(this.funds ? "fundsTip" : "creditsTip"))}"><span>${creditText(signed(credits))}</span><small>${escape(W(this.funds ? "funds" : "credits"))}</small></div>
         </header>
         <div class="stage ${kind}">
           <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -312,7 +314,8 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
         <footer class="bench-foot">
           ${stripped.length ? `<span class="stripped" data-tooltip="${escape(W("strippedTip"))}"><i class="fa-solid fa-scissors" inert></i> ${escape(stripped.join("; "))}</span>` : ""}
           ${s.broken ? `<span class="broken"><i class="fa-solid fa-triangle-exclamation" inert></i> ${escape(W("broken"))}</span>` : ""}
-          <button type="button" data-gain ${(canGain || s.broken) ? "" : "disabled"} data-tooltip="${escape(W(s.broken ? "fixTip" : "gainTip"))}"><i class="fa-solid fa-screwdriver-wrench" inert></i> ${escape(W(s.broken ? "fix" : "gain"))}</button>
+          ${objectNote(item) ? `<span class="broken">${escape(objectNote(item))}</span>${mendable(item) ? `<button type="button" data-repair data-tooltip="${escape(game.i18n.localize("SAGA.ItemTarget.repairTip"))}"><i class="fa-solid fa-hammer" inert></i> ${escape(game.i18n.localize("SAGA.ItemTarget.repair"))}</button>` : ""}` : ""}
+          <button type="button" data-gain ${(canGain || (s.broken && s.pendingStrip)) ? "" : "disabled"} data-tooltip="${escape(W((s.broken && s.pendingStrip) ? "fixTip" : "gainTip"))}"><i class="fa-solid fa-screwdriver-wrench" inert></i> ${escape(W((s.broken && s.pendingStrip) ? "fix" : "gain"))}</button>
         </footer>
       </section>
       <section class="shop">
@@ -397,6 +400,7 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
       if ( u ) this.plan.push({ kind: "remove", id: u.id, name: u.name, slots: u.system.slots, scratch: !!u.system.scratchBuilt, rough: false });
       return this.render();
     }
+    if ( at("[data-repair]") ) { await repairItem(this.actor, this.item); return this.render(); }
     if ( at("[data-gain]") ) { await gainSlot(this.actor, this.item); return this.render(); }
     if ( at("[data-add]") ) {
       const key = at("[data-add]").dataset.add;
@@ -497,11 +501,11 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
 const open = new Map();
 
 /** Open the workshop for one of a character's items. */
-export function openWorkshop(actor, item, { onPlan = null } = {}) {
+export function openWorkshop(actor, item, { onPlan = null, funds = null } = {}) {
   if ( !actor || !item || !HOSTS.includes(item.type) || item.system.useOnly ) return null;
   if ( !actor.isOwner ) { ui.notifications.warn("SAGA.Roll.notYours", { localize: true }); return null; }
   let app = open.get(item.id);
-  if ( !app || !app.rendered ) { app = new Workshop({ actor, item, onPlan }); open.set(item.id, app); }
+  if ( !app || !app.rendered ) { app = new Workshop({ actor, item, onPlan, funds }); open.set(item.id, app); }
   app.render({ force: true });
   return app;
 }

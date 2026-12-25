@@ -53,7 +53,7 @@
       {
         "label": "Vaapad talent: flat-footed",
         "applies": "target",
-        "duration": "round",
+        "duration": "thisTurn",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -63,35 +63,44 @@
         "text": "Flat-footed against {source} until the end of the turn of {source}.",
         "modifiers": [],
         "flatFooted": true,
-        "endsOn": "attack"
+        "needsItem": "Vaapad",
+        "atResult": 1
       },
       {
         "label": "DC 20: move half your speed",
         "applies": "self",
         "duration": "round",
-        "text": "Move half your speed.",
-        "atResult": 20
+        "text": "Move half your speed; if where you stood and where you stand flank the target, it is flanked for the attack.",
+        "atResult": 20,
+        "flanksFromStart": true,
+        "endsOn": "attack"
       },
       {
         "label": "DC 25: move your speed",
         "applies": "self",
         "duration": "round",
-        "text": "Move your speed.",
-        "atResult": 25
+        "text": "Move your speed; if where you stood and where you stand flank the target, it is flanked for the attack.",
+        "atResult": 25,
+        "flanksFromStart": true,
+        "endsOn": "attack"
       },
       {
         "label": "DC 30: move your speed +2",
         "applies": "self",
         "duration": "round",
-        "text": "Move your speed +2.",
-        "atResult": 30
+        "text": "Move your speed +2; if where you stood and where you stand flank the target, it is flanked for the attack.",
+        "atResult": 30,
+        "flanksFromStart": true,
+        "endsOn": "attack"
       },
       {
         "label": "DC 35: move your speed +4",
         "applies": "self",
         "duration": "round",
-        "text": "Move your speed +4.",
-        "atResult": 35
+        "text": "Move your speed +4; if where you stood and where you stand flank the target, it is flanked for the attack.",
+        "atResult": 35,
+        "flanksFromStart": true,
+        "endsOn": "attack"
       },
       {
         "label": "Move",

@@ -148,6 +148,10 @@
       <label class="grow"><span>{{localize "SAGA.Edit.targetClasses"}}</span>
         <input type="text" data-path="{{path}}.targetClasses" data-dtype="List" value="{{targetClassesText}}" placeholder="Jedi, Jedi Knight"></label>
     </div>
+    <div class="mod-line">
+      <label class="grow"><span>{{localize "SAGA.Edit.targetIs"}}</span>
+        <input type="text" data-path="{{path}}.targetIs" data-dtype="List" value="{{targetIsText}}" placeholder="species:human, org:enforcement"></label>
+    </div>
     <div class="mod-line">{{#each extraFields}}{{#if check}}<label class="check"><input type="checkbox" data-path="{{path}}" data-dtype="Boolean" {{checked value}}><span>{{label}}</span></label>{{else if choices}}<label><span>{{label}}</span><select data-path="{{path}}">{{selectOptions choices selected=value}}</select></label>{{else}}<label><span>{{label}}</span><input type="{{#if number}}number{{else}}text{{/if}}" data-path="{{path}}"{{#if number}} step="1" data-dtype="Number"{{/if}}{{#if list}} data-dtype="List"{{/if}} value="{{value}}" placeholder="{{place}}"></label>{{/if}}{{/each}}</div>
     <div class="mod-line">
       <label class="grow"><span>{{localize "SAGA.Edit.weaponNames"}}</span>

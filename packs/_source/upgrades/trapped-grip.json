@@ -59,29 +59,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "speed",
-        "value": 0,
-        "formula": "",
-        "type": "",
-        "condition": "trapped lightsaber: disarm the trap (a free action) as you light it, or take 1d6 energy damage then and at the start of each of your turns until you do",
-        "group": "",
-        "useSkill": "",
-        "skillUse": "",
-        "kind": "",
-        "keep": "second",
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "state": [],
-        "onlyFor": [],
-        "on": "",
-        "confirm": false,
-        "dice": 0
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",
@@ -89,7 +67,10 @@
     "improves": [],
     "alters": [],
     "formAction": "",
-    "description": "<p>Whoever lights the blade without first disarming the trap takes 1d6 energy damage, and again at the start of each of their turns until it is disarmed. Disarming it is a free action made as part of lighting the weapon. A DC 20 Perception check finds the trap and how to disarm it.</p><p>Chosen when the lightsaber is built, at no cost in time or credits. A lightsaber has one accessory or modification; Tech Specialist and Masterwork Lightsaber each allow another. Afterwards only someone with Quick Modification can change them.</p>"
+    "description": "<p>Whoever lights the blade without first disarming the trap takes 1d6 energy damage, and again at the start of each of their turns until it is disarmed. Disarming it is a free action made as part of lighting the weapon. A DC 20 Perception check finds the trap and how to disarm it.</p><p>Chosen when the lightsaber is built, at no cost in time or credits. A lightsaber has one accessory or modification; Tech Specialist and Masterwork Lightsaber each allow another. Afterwards only someone with Quick Modification can change them.</p>",
+    "trapDamage": "1d6",
+    "trapType": "energy",
+    "trapDc": 20
   },
   "effects": [],
   "folder": null,

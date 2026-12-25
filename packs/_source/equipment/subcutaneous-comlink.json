@@ -36,7 +36,9 @@
     "chosenDefense": "reflex",
     "modifiers": [],
     "effects": [],
-    "rules": [],
+    "rules": [
+      "comlink"
+    ],
     "description": "<p>A comlink implanted at the host's ears and throat. The host hears transmissions directly and can send by barely vocalising, so can use the comlink without making any sound others can hear.</p>",
     "stackable": false,
     "bodyPart": "voice"

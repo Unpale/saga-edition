@@ -58,8 +58,8 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
-        "action": ""
+        "action": "",
+        "skillUse": "stealth-snipe"
       }
     ],
     "effects": [],

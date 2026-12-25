@@ -15,34 +15,14 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "darkvision: ignore concealment and total concealment from darkness",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [
       "darkvision"
     ],
-    "description": "<p>You gain darkvision: ignore concealment, including total concealment, from darkness. You cannot see colors in total darkness.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>You gain darkvision: ignore concealment, including total concealment, from darkness. You cannot see colors in total darkness.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

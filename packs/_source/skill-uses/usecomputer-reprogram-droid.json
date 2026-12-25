@@ -11,21 +11,15 @@
     "trained": true,
     "action": "",
     "actionTimes": 1,
-    "time": "30 minutes",
+    "time": "10 minutes; 30 for a feat or talent",
     "needs": [],
-    "only": "The droid is shut down for the work, unless it reprograms itself (it is then helpless until done). Factory-set skills, feats and talents cannot be changed.",
+    "only": "The droid is shut down for the work, unless it reprograms itself (it is then helpless until done).",
     "against": "defense",
     "dc": 0,
     "defense": "will",
     "opposed": "",
     "dcs": [],
     "adjust": [
-      {
-        "label": "A feat or talent",
-        "value": -5,
-        "to": "check",
-        "auto": ""
-      },
       {
         "label": "Droid reprogramming itself",
         "value": -5,
@@ -39,13 +33,14 @@
     "success": "The droid obeys a new master, its stored data is copied, a trained skill, feat or talent is changed, or chosen memories are erased.",
     "failure": "",
     "tiers": [],
-    "description": "<p>Reprogram a droid: give it a new master, copy what its memory holds, change a trained skill, feat or talent it gained beyond its factory settings, or erase chosen memories. To put in a skill you must be trained in it, and a feat or talent you must have, or else buy the package for it.</p>",
+    "description": "<p>Reprogram a droid: give it a new master, copy what its memory holds, change a trained skill, a feat or a talent, or erase chosen memories. What is to change is chosen before the check. To put in a skill you must be trained in it, and a feat or talent you must have, or else the package for it is bought (100 credits for a skill, 1,000 for a feat or talent). A feat or talent takes 30 minutes and -5 on the check.</p>",
     "common": false,
     "effects": [],
     "effectKinds": [
       "reprogram"
     ],
     "takes": "30",
-    "takesUnit": "minute"
+    "takesUnit": "minute",
+    "droidWork": "reprogram"
   }
 }

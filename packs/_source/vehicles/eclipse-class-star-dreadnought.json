@@ -237,7 +237,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Superlaser: range not given.</p><p>Attack options: Focused Fire (3x3 Squares).</p><p>Special actions: Tactical Fire.</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 182 here, 184 printed</li><li>Grapple: +209 here, +194 printed — the block uses the Colossal size bonus, not its own size's</li><li>Superlaser: +7 here, +15 printed</li></ul>",
+    "notes": "<p>Superlaser: range not given.</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 182 here, 184 printed</li><li>Grapple: +209 here, +194 printed — the block uses the Colossal size bonus, not its own size's</li><li>Superlaser: +7 here, +15 printed</li></ul>",
     "escapePods": 107831
   },
   "prototypeToken": {

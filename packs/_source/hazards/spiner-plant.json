@@ -52,12 +52,13 @@
         "ends": false
       }
     ],
-    "special": "Its thorns deliver Plant Toxin.",
+    "special": "",
     "description": "<p>A plant that fires poisoned thorns at anything that brushes it.</p>",
     "kinds": [
       "contact",
       "poison"
     ],
-    "grade": null
+    "grade": null,
+    "setsHazard": "Plant Toxin"
   }
 }

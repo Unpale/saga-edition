@@ -92,13 +92,13 @@
       },
       "swim": {
         "trained": true,
-        "misc": 0
+        "misc": 7
       },
       "useComputer": {
         "trained": true
       }
     },
-    "notes": "<p>Medium Mon Calamari Scoundrel 7</p><ul><li>Carries: Various Personal Belongings</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Heavy Blaster Pistol: +7 here, +8 printed</li><li>Swim: +8 here, +15 printed</li></ul>"
+    "notes": "<p>Medium Mon Calamari Scoundrel 7</p><ul><li>Carries: Various Personal Belongings</li></ul>"
   },
   "prototypeToken": {
     "name": "Mon Calamari Outlaw Tech",
@@ -1159,7 +1159,8 @@
         "quantity": 1,
         "tags": [
           "blaster"
-        ]
+        ],
+        "attackMisc": 1
       },
       "effects": [],
       "folder": null,

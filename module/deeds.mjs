@@ -24,7 +24,7 @@ const D = (key, data) => data ? game.i18n.format(`SAGA.Deed.${key}`, data) : gam
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 
 /** The fields that are deeds. */
-export const DEEDS = ["blastDamage", "hurtsNear", "redirects", "grazes", "duel", "startsFight", "takesWeapon", "turnsInto", "setsHazard", "tramples", "extendsPower", "banksAim", "lowerTier", "leads", "buildsWeapon", "makesItem", "laysWire", "sharesTalent", "placesCover", "failsWeapon", "packBomb", ...SKILL_DEEDS, ...ATTACK_DEEDS];
+export const DEEDS = ["blastDamage", "hurtsNear", "redirects", "grazes", "duel", "startsFight", "takesWeapon", "travelsTo", "possesses", "turnsInto", "setsHazard", "tramples", "extendsPower", "banksAim", "lowerTier", "leads", "buildsWeapon", "makesItem", "laysWire", "sharesTalent", "placesCover", "failsWeapon", "packBomb", ...SKILL_DEEDS, ...ATTACK_DEEDS];
 export const isDeed = def => DEEDS.some(key => !!def?.[key]);
 
 const tokenOf = actor => tokenIn(actor);
@@ -60,6 +60,9 @@ export async function doDeed(actor, item, def, { other = null, weapon = "", vars
   if ( def.duel ) return duel(actor, item, mine);
   if ( def.startsFight ) return relay("openFight", { actor: actor.uuid, scene: mine?.parent?.id ?? "" });
   if ( def.takesWeapon ) return takeWeapon(actor, item, other);
+  // (A spirit goes where the dark side is present, or enters a body: spirit.mjs.)
+  if ( def.travelsTo ) return (await import("./spirit.mjs")).travel(actor, item, def);
+  if ( def.possesses ) return (await import("./spirit.mjs")).possess(actor, item, def);
   if ( def.turnsInto ) return turnInto(actor, item, def.turnsInto);
   if ( def.setsHazard ) return burn(actor, item, def, theirs);
   if ( def.tramples ) return trample(actor, item);
@@ -176,6 +179,9 @@ async function takeWeapon(actor, item, other) {
   if ( !held.length ) return ui.notifications.warn(D("nothingHeld", { name: other?.name ?? "?" }));
   const { pickFrom } = await import("./picker.mjs"), got = (held.length === 1) ? held[0] : other.items.get((await pickFrom(held.map(w => ({ id: w.id, name: w.name, img: w.img, words: "" })), { title: item.name }))?.id);
   if ( !got ) return;
+  // (One that hangs by a cord cannot be caught: it drops, and stays with its wielder.)
+  const cord = (await import("./parts.mjs")).tetheredBy(got);
+  if ( cord ) { await relay("dropItem", { item: got.uuid }); return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${esc(game.i18n.format("SAGA.Part.hangs", { weapon: got.name, source: cord.name, name: actor.name }))}</p>` }); }
   const data = got.toObject(); delete data._id; data.system.carry = "held";
   await relay("loseItem", { item: got.uuid });
   const [made] = await actor.createEmbeddedDocuments("Item", [data]), { rollWeaponAttack } = await import("./rolls.mjs");
@@ -201,9 +207,11 @@ async function turnInto(actor, item, into) {
 
 /** A hazard set on a creature: fire that catches, at its own attack bonus or at one its maker lends it. */
 async function burn(actor, item, def, token) {
-  const { hazardByName, hazardAttack } = await import("./hazards.mjs"), h = token ? await hazardByName(def.setsHazard) : null;
+  // (One of its maker's own, a creature's toxin, before the world's and the packs': it is then its maker's attack.)
+  const want = String(def.setsHazard ?? "").trim().toLowerCase(), own = token ? (actor.items.find(i => (i.type === "hazard") && (i !== item) && (i.name.trim().toLowerCase() === want)) ?? null) : null;
+  const { hazardByName, hazardAttack } = await import("./hazards.mjs"), h = own ?? (token ? await hazardByName(def.setsHazard) : null);
   if ( !h ) return;
-  const plain = { name: h.name, img: h.img, uuid: h.uuid, owner: "", ownerName: "", system: h.system.toObject() }, bonus = adds(actor, "hazard.attack", [h.name, item.name]);
+  const plain = { name: h.name, img: h.img, uuid: h.uuid, owner: own ? actor.uuid : "", ownerName: own ? actor.name : "", system: h.system.toObject() }, bonus = adds(actor, "hazard.attack", [h.name, item.name]);
   if ( bonus ) plain.system.attack = bonus;
   return hazardAttack(plain, { tokens: [token] });
 }

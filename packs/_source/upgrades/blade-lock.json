@@ -59,29 +59,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "formula": "",
-        "type": "",
-        "condition": "with the blade locked (a swift action), it stays lit when thrown",
-        "group": "",
-        "useSkill": "",
-        "skillUse": "",
-        "kind": "",
-        "keep": "second",
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "state": [],
-        "onlyFor": [],
-        "on": "",
-        "confirm": false,
-        "dice": 0
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",
@@ -89,7 +67,8 @@
     "improves": [],
     "alters": [],
     "formAction": "",
-    "description": "<p>A swift action locks the blade on, so that a jolt such as being thrown does not put it out; another swift action unlocks it. Putting out a locked blade so takes two swift actions.</p><p>Chosen when the lightsaber is built, at no cost in time or credits. A lightsaber has one accessory or modification; Tech Specialist and Masterwork Lightsaber each allow another. Afterwards only someone with Quick Modification can change them.</p>"
+    "description": "<p>A swift action locks the blade on, so that a jolt such as being thrown does not put it out; another swift action unlocks it. Putting out a locked blade so takes two swift actions.</p><p>Chosen when the lightsaber is built, at no cost in time or credits. A lightsaber has one accessory or modification; Tech Specialist and Masterwork Lightsaber each allow another. Afterwards only someone with Quick Modification can change them.</p>",
+    "bladeLock": true
   },
   "effects": [],
   "folder": null,

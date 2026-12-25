@@ -298,16 +298,20 @@
       "type": "hazard",
       "img": "icons/svg/hazard.svg",
       "system": {
-        "description": "<p>A living creature its Sting damages also moves -1 persistent step down the condition track. One its Sting brings to 0 hit points dies, unless it spends a Force Point to fall unconscious instead.</p>",
+        "description": "<p>Its natural attack is poisonous: a hit whose attack roll also reaches the target's Fortitude Defense deals 2 more dice of the weapon's damage and moves the target 2 persistent steps down the condition track, until Treat Injury treats the poison.</p>",
         "defense": "",
-        "steps": -1,
+        "steps": -2,
         "persistent": true,
         "livingOnly": true,
         "onDamage": [
-          "Sting"
+          "*"
         ],
         "special": "",
-        "killsAtZero": true
+        "versusAttackRoll": "fortitude",
+        "weaponDice": 2,
+        "kinds": [
+          "poison"
+        ]
       },
       "folder": null,
       "sort": 6000
@@ -350,7 +354,7 @@
           "Grapple"
         ],
         "effect": "Webbed; it can be pulled into the spider's square (standard action, opposed Grapple check).",
-        "special": "Range 6 squares. Webbing: 5 hit points, DR 15/slashing, break DC 25. Escape: opposed Grapple check.",
+        "special": "",
         "grabs": "grab",
         "effects": [
           {
@@ -362,7 +366,16 @@
             "pulls": 99,
             "pullsInto": true
           }
-        ]
+        ],
+        "range": 6,
+        "object": {
+          "reflex": null,
+          "fortitude": null,
+          "hp": 5,
+          "dr": 15,
+          "threshold": null,
+          "breakDc": 25
+        }
       },
       "folder": null,
       "sort": 8000

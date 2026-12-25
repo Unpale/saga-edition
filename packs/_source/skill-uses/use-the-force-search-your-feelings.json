@@ -29,6 +29,7 @@
     "description": "<p>Learn whether a contemplated action will have favorable or unfavorable results for you in the immediate future, 10 minutes or less. The answer ignores long-term consequences; the Gamemaster judges the immediate consequence from what is known of the circumstances.</p>",
     "common": true,
     "granted": false,
-    "shortcut": "force"
+    "shortcut": "force",
+    "learns": "gm"
   }
 }

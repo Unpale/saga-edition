@@ -50,9 +50,63 @@
         "ends": false
       }
     ],
-    "special": "If the attack beats Reflex Defense by 5 or more, the target is grabbed and dragged 2 squares per round toward the bottom; a target that reaches the bottom is swallowed.",
+    "special": "",
     "description": "<p>A pit holding a huge buried creature that grabs and swallows prey.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "margin",
+        "margin": 5,
+        "label": "grabbed and dragged 2 squares down",
+        "statuses": [
+          "grabbed"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 2,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      },
+      {
+        "on": "said",
+        "margin": 0,
+        "label": "reaches the bottom: swallowed",
+        "statuses": [
+          "immobilized"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

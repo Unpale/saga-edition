@@ -1,6 +1,7 @@
 /**
  * Things that are not creatures, targeted and attacked like any other target: for now a square-long stretch of wall, a door, a
- * window, or a console (module/consoles.mjs). (Another kind of thing needs only its own entry in THINGS.)
+ * window, a console (module/consoles.mjs), or a free-standing object such as a crate or a machine (module/freeobjects.mjs). (Another kind of
+ * thing needs only its own entry in THINGS.)
  *
  * Foundry targets tokens alone. Clicking a wall with the target tool (or pressing the target key over it) therefore has the GM's
  * client put a stand-in there: a hidden, unseen token beside the stretch, on the attacker's side, which becomes the target. Being
@@ -19,10 +20,13 @@ import { THING_REFLEX as REFLEX } from "./data/things.mjs";
 import { wallStats, sections, besides, hitStretch, setStretch } from "./walls.mjs";
 import { consoleThing } from "./consoles.mjs";
 import { missileThing, isMissile } from "./missiles.mjs";
+import { itemThing, registerItemTargets } from "./itemtargets.mjs";
+import { objectThing, registerFreeObjects } from "./freeobjects.mjs";
 
 const ID = "saga-edition";
-// (Inside a sentence, a thing's name is an ordinary word: "the door".)
-const O = (key, data) => data ? game.i18n.format(`SAGA.Thing.${key}`, { ...data, name: String(data.name ?? "").toLowerCase() }) : game.i18n.localize(`SAGA.Thing.${key}`);
+// (Inside a sentence, a thing's name is an ordinary word: "the door". A name of the GM's own, with capitals or figures past its first letter, stands as written.)
+const worded = name => /[A-Z0-9]/.test(name.slice(1)) ? name : name.toLowerCase();
+const O = (key, data) => data ? game.i18n.format(`SAGA.Thing.${key}`, { ...data, name: worded(String(data.name ?? "")) }) : game.i18n.localize(`SAGA.Thing.${key}`);
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 /** The longest a character keeps at a thing by themselves, in rounds (an hour), and a stand-in nobody uses is kept, in milliseconds. */
 const KEEP_AT_MOST = 600, STALE = 20 * 60 * 1000;
@@ -109,7 +113,11 @@ const THINGS = {
   },
   console: consoleThing,
   // (A missile has a token of its own that everyone sees: it is only hurt as a thing is.)
-  missile: missileThing
+  missile: missileThing,
+  // (Something a creature holds, wears or carries, chosen in the attack window: module/itemtargets.mjs.)
+  item: itemThing,
+  // (A crate, a boulder, a machine: a tile of the scene with figures of its own: module/freeobjects.mjs.)
+  object: objectThing
 };
 
 /* -------------------------------------------- */
@@ -204,7 +212,7 @@ export async function hurtThing(actor, amount, { ignoreDR = false, lessDR = 0, k
   if ( !THINGS[thing.kind]?.name(token.parent, thing) ) return;
   const weapon = (by && source.item) ? (await import("./rolls.mjs")).weaponOf(by, source.item) : null;
   return relay("hurtThing", { token: token.uuid, amount, ion, ignoreDR: ignoreDR || !!weapon?.system?.lightsaber, lessDR, message, name: by?.name ?? "", by: by?.uuid ?? "", weapon: source?.item ?? "",
-    keep: (weapon && !weapon.system.ranged && !inFight(by)) ? { actor: source.actor, item: source.item } : null, quiet: inFight(by) });
+    keep: (weapon && !weapon.system.ranged && !inFight(by) && !THINGS[thing.kind].noKeep) ? { actor: source.actor, item: source.item } : null, quiet: inFight(by) });
 }
 
 /** What is said of it, to everyone: that it gives way, takes damage, or does not give. */
@@ -226,12 +234,12 @@ async function hurtNow({ token: uuid, amount, ion = false, ignoreDR, lessDR, nam
   }
   const state = kind.state(scene, thing), r = blow(state, amount, { ignoreDR, lessDR: (lessDR ?? 0) + weakened(scene, thing) }), name = token.name;
   await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: name }, flags: { [ID]: (keep && !r.down) ? { keepAt: { ...keep, token: uuid } } : {} },
-    content: `<div class="saga-effect-card"><p>${esc(outcome(name, r))}</p></div>` });
-  if ( !quiet ) await hush(who, name);
+    content: `<div class="saga-effect-card"><p>${esc(kind.outcome ? kind.outcome(scene, thing, r) : outcome(name, r))}</p></div>` });
+  if ( !quiet && !kind.noKeep ) await hush(who, name);
   // Destroyed outright, whoever did it may have something that hurts those beside it.
   if ( r.destroyed && by ) await (await import("./deeds.mjs")).hurtBesideThing(fromUuidSync(by), weapon, token);
   // (Broken, its stand-in goes with it: see the hook on walls.)
-  if ( state && r.dealt ) await kind.set(scene, thing, r);
+  if ( state && (r.dealt || r.down) ) await kind.set(scene, thing, r);
 }
 
 /** The GM alone is told that it can be heard, out of a fight. */
@@ -259,7 +267,7 @@ async function keepAt({ token: uuid, actor: auuid, item }) {
     now = { ...now, taken: r.taken, steps: r.steps };
   }
   await say(O(r.down ? "keptGaveWay" : "keptStands", { who: actor.name, name, weapon: weapon.name, time: roundsText(rounds) }));
-  await kind.set(scene, thing, { ...now, down: r.down });
+  await kind.set(scene, thing, { ...now, down: r.down, destroyed: !!r.destroyed });
   await game.time.advance(rounds * 6);
 }
 
@@ -268,7 +276,8 @@ export async function forceThing(actor, message) {
   const targets = [...game.user.targets], token = (targets.length === 1) ? targets[0].document : null, me = actor.token ?? actor.getActiveTokens(false, true)[0], total = message?.flags?.[ID]?.roll?.total;
   if ( !thingOf(token) || !me || (me.parent !== token.parent) || !Number.isFinite(total) ) return;
   const { reachOf, squaresApart } = await import("./threat.mjs"), { spaceOf } = await import("./cover.mjs");
-  if ( squaresApart(spaceOf(me), spaceOf(token), me.parent.grid.size) > reachOf(actor) - 1 ) return ui.notifications.warn(O("tooFar", { name: token.name }));
+  // (What stands for a wall lies in the square before it, where whoever breaks it stands; a thing that fills a square of its own is one square away.)
+  if ( squaresApart(spaceOf(me), spaceOf(token), me.parent.grid.size) > reachOf(actor) - (THINGS[thingOf(token).kind]?.box ? 0 : 1) ) return ui.notifications.warn(O("tooFar", { name: token.name }));
   if ( inFight(actor) ) { const { takeAction } = await import("./turn.mjs"); if ( !(await takeAction(actor, "standard", { what: token.name })) ) return; }
   return relay("forceThing", { token: token.uuid, total, who: actor.name, quiet: inFight(actor) });
 }
@@ -277,9 +286,10 @@ async function forceNow({ token: uuid, total, who, quiet }) {
   const token = await fromUuid(uuid), thing = thingOf(token), kind = THINGS[thing?.kind];
   if ( !kind ) return;
   const state = kind.state(token.parent, thing), dc = state?.stats.breakDc ? state.stats.breakDc + (SAGA.conditionTrack[Math.min(state.steps, SAGA.conditionTrack.length - 1)]?.penalty ?? 0) : null, ok = (dc !== null) && (total >= dc);
-  await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: token.name }, content: `<div class="saga-effect-card"><p>${esc(O(ok ? "givesWay" : "holds", { name: token.name }))}</p></div>` });
+  await foundry.documents.ChatMessage.implementation.create({ speaker: { alias: token.name }, content: `<div class="saga-effect-card"><p>${esc(kind.forced ? kind.forced(token.parent, thing, ok) : O(ok ? "givesWay" : "holds", { name: token.name }))}</p></div>` });
   if ( !quiet ) await hush(who, token.name);
-  if ( ok ) await kind.set(token.parent, thing, { taken: state.taken, steps: state.steps, down: true });
+  // (Broken by force: a thing that tells being disabled from being destroyed reads `broke`.)
+  if ( ok ) await kind.set(token.parent, thing, { taken: state.taken, steps: state.steps, down: true, broke: true });
 }
 
 /* -------------------------------------------- */
@@ -309,6 +319,8 @@ export function configureThings() {
 }
 
 export function registerThings() {
+  registerItemTargets();
+  registerFreeObjects();
   onRelay("standIn", standIn);
   onRelay("hurtThing", hurtNow);
   onRelay("forceThing", forceNow);

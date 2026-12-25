@@ -73,6 +73,9 @@
       },
       "useComputer": {
         "trained": true
+      },
+      "initiative": {
+        "misc": -2
       }
     },
     "notes": "<p>Medium Human Scoundrel 7/Master Privateer 1</p><p>Dark Side Score 2</p><ul><li>Carries: Space Transport</li></ul>"

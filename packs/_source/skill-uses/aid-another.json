@@ -47,10 +47,10 @@
     "take10": false,
     "take20": true,
     "retry": "",
-    "success": "The character you help has +2 on their next check of the same skill.",
+    "success": "The character you help has +2 on their next check of the same skill or ability.",
     "failure": "",
     "tiers": [],
-    "description": "<p>Help another character with a check by making the same kind of check yourself. On a result of 10 or more they have +2 on their own check. Target the character you help.</p>",
+    "description": "<p>Help another character with a check by making the same kind of check yourself. On a result of 10 or more they have +2 on their own check. Target the character you help. For an ability check, target them and roll the ability from your sheet. You cannot Take 10 on it.</p>",
     "common": true,
     "effects": [
       {

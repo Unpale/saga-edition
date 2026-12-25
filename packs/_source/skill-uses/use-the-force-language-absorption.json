@@ -1,0 +1,64 @@
+{
+  "_id": "sagaLangAbsorbUs",
+  "name": "Language Absorption",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-language-absorption",
+    "trained": false,
+    "action": "standard",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Language Absorption technique; target Intelligence 2 or higher, not Yuuzhan Vong",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Same planet",
+        "dc": 15
+      },
+      {
+        "label": "Same system",
+        "dc": 20
+      },
+      {
+        "label": "Same region or quadrant of the galaxy",
+        "dc": 25
+      },
+      {
+        "label": "Different region or quadrant of the galaxy",
+        "dc": 30
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You take one language from the target’s mind: you speak and understand it for 24 hours.",
+    "failure": "Against an unwilling target, you cannot link with or telepathically contact that target for 24 hours unless it becomes willing.",
+    "tiers": [],
+    "description": "<p>As Telepathy, to take a language from another creature’s mind: the DC depends on the distance, and against an unwilling target the check must meet its Will Defense or the distance DC, whichever is higher. On a success you speak and understand one of its languages for 24 hours.</p>",
+    "common": false,
+    "effectKinds": [
+      "telepathy"
+    ],
+    "granted": true,
+    "shortcut": "force",
+    "learns": "",
+    "effects": [
+      {
+        "label": "A language for a day",
+        "applies": "self",
+        "duration": "day",
+        "atMargin": 0,
+        "lendsLanguage": true
+      }
+    ]
+  }
+}

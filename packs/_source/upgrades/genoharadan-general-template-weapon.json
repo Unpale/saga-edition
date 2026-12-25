@@ -68,20 +68,6 @@
         "when": [
           "stun"
         ]
-      },
-      {
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "a contact poison on this weapon gains a +2 equipment bonus on its attack roll",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "attack.all",
-        "value": 0,
-        "condition": "on a natural 1 this weapon is disabled until repaired",
-        "group": "",
-        "useSkill": ""
       }
     ],
     "effects": [],
@@ -90,7 +76,12 @@
     "actionTimes": 1,
     "improves": [],
     "alters": [],
-    "description": "<p>On a melee weapon, the attack roll of a contact poison applied to it gains a +2 equipment bonus. On a ranged weapon, attacks set to stun gain a +1 equipment bonus. The weapon is disabled until repaired when an attack roll with it is a natural 1.</p>"
+    "description": "<p>On a melee weapon, the attack roll of a contact poison applied to it gains a +2 equipment bonus. On a ranged weapon, attacks set to stun gain a +1 equipment bonus. The weapon is disabled until repaired when an attack roll with it is a natural 1.</p>",
+    "onlyHas": [
+      "solidMeleeOrStun"
+    ],
+    "poisonAttack": 2,
+    "fumble": "disabled"
   },
   "effects": [],
   "folder": null,

@@ -54,7 +54,7 @@
         "misc": 0
       },
       "fortitude": {
-        "misc": 0
+        "misc": -10
       },
       "will": {
         "misc": 0
@@ -80,7 +80,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Scout 7/Force Adept 5</p><p>Dark Side Score 16</p><ul><li>Carries: Whip</li><li>Carries: Nightsister Robes</li><li>Attack: Whip* +12 (2-Square Reach) (2d4+5)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 26 here, 16 printed</li></ul>"
+    "notes": "<p>Medium Scout 7/Force Adept 5</p><p>Dark Side Score 16</p><ul><li>Carries: Nightsister Robes</li></ul>"
   },
   "prototypeToken": {
     "name": "Nightsister of Dathomir",
@@ -2245,6 +2245,26 @@
         "default": 0
       },
       "flags": {}
+    },
+    {
+      "name": "Whip",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "2d4",
+        "damageType": "bludgeoning",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "reach": 2,
+        "description": "<p>Listed at +12 to hit, 2d4+5, with a reach of 2 squares.</p>"
+      },
+      "_id": "4e73e01b7224fca0",
+      "folder": null,
+      "sort": 31000
     }
   ],
   "effects": [],

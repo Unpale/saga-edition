@@ -58,6 +58,19 @@
         "attitude": 0,
         "flatFooted": false,
         "blocksUse": false
+      },
+      {
+        "label": "In a Force trance",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "text": "",
+        "modifiers": [],
+        "statuses": [
+          "forceTrance"
+        ],
+        "atMargin": 0,
+        "atFailBy": null
       }
     ]
   }

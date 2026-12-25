@@ -44,7 +44,15 @@
     "usedCount": 0,
     "action": "fullRound",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needScores": {
+      "str": 0,
+      "dex": 0,
+      "con": 13,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    }
   },
   "effects": [],
   "folder": null,

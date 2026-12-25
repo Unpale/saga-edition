@@ -190,10 +190,35 @@ export function joinedLines(own, added) {
     return like ? { ...plain(m), nearSquares: like.nearSquares, nearWho: like.nearWho ?? "", nearOnly: like.nearOnly ?? "" } : m; })];
 }
 
+/**
+ * What a creature adds to the +2 of the help it gives (aid.given), on a roll with these tags ("attack", or the skill). plain adds up
+ * with anything. typed is the best of each named type, kept apart: Rapport and Coordinate are both insight bonuses, so the better of
+ * the two counts, and what is given keeps its type so that it does not add to an insight bonus the helped one already has.
+ */
+export function aidGiven(source, tags = [], helped = null) {
+  // (Between two droids run by one Remote Processor, what asks for that counts: "sameProcessor".)
+  const link = processorOf(source), when = (helped && link && (helped !== source) && (link === processorOf(helped))) ? ["sameProcessor"] : [];
+  const m = source?.system?.modifiers ?? {}, typed = Object.fromEntries(Object.entries(m.byType?.["aid.given"] ?? {}).filter(([type, n]) => (n > 0) && !["circumstance", "dodge"].includes(type)));
+  const tied = rollModifiers(m.reminders ?? [], ["aid.given"], "", { when, tags: tags.map(t => String(t ?? "").toLowerCase()).filter(Boolean) }).bonus;
+  return { plain: (m.totals?.["aid.given"] ?? 0) - Object.values(typed).reduce((a, b) => a + b, 0) + tied, typed };
+}
+
+/** ... as one number added to a roll the helped one has already made (help given as a reaction): a typed part counts only by what it is over their own bonus of that type to that number. */
+export function aidOnRoll(source, helped, target, tags = []) {
+  const given = aidGiven(source, tags, helped), have = helped?.system?.modifiers?.byType?.[target] ?? {};
+  return given.plain + Object.entries(given.typed).reduce((sum, [type, n]) => sum + Math.max(0, n - (have[type] ?? 0)), 0);
+}
+
+/** The Remote Processor a droid takes its orders from: whoever carries the one its receiver is linked to (a droid system with link "receiver"). */
+export const processorOf = actor => actor?.items?.find?.(i => (i.type === "droidSystem") && (i.system?.link === "receiver") && i.system.linkedTo)?.system.linkedTo ?? "";
+
+/** The tag of the roll a line of help is for: an attack, or the skill. */
+const aidTag = (m, skill) => String(m.target ?? "").startsWith("attack") ? "attack" : String(skill || String(m.target ?? "").replace(/^skill\./, "").replace(/^(all|@skill)$/, ""));
+
 export function effectData(item, def, source, { amount = 0, target = "", vars = {} } = {}) {
-  // (What its user adds to the help they give, for a use that is help.)
-  const aid = [...(item.system?.tags ?? [])].includes("aid") ? (source.system.modifiers?.totals?.["aid.given"] ?? 0) + rollModifiers(source.system.modifiers?.reminders ?? [], ["aid.given"], "", { tags: [String(vars.skill ?? "").toLowerCase()] }).bonus : 0;
-  const numbers = { ...sourceData(source, item), aidMore: aid, ...vars, amount };
+  // (What its user adds to the help they give, for a line that asks for it ("@aidMore"): the part with no type goes into that line.)
+  const asksAid = (def.modifiers ?? []).find(m => String(m.formula ?? "").includes("@aidMore")), aid = asksAid ? aidGiven(source, [aidTag(asksAid, vars.skill)], target ? (doc => doc?.actor ?? doc)(fromUuidSync(target)) : null) : { plain: 0, typed: {} };
+  const numbers = { ...sourceData(source, item), aidMore: aid.plain, ...vars, amount };
   const named = text => (text ?? "").replaceAll("{source}", source.name);
   // Bonuses of a type its giver gives higher (Authority): type to how much.
   // (To droids alone, or to vehicles: added as it is put on one, in applyTo.)
@@ -209,11 +234,14 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
     .flatMap(other => (other.system.effects ?? []).filter(e => e.addTo && (e.addTo === item.name)
       // (Some only for a friend who has the same feat, and some only with certain skills.)
       && (!e.onlyShared || (target && !!fromUuidSync(target)?.items?.some(i => (i.type === other.type) && (i.name === other.name))))
-      && (!(vars.skill && [...(e.triggerTags ?? [])].length) || [...e.triggerTags].some(t => String(t).toLowerCase() === String(vars.skill).toLowerCase()))));
+      && (!(vars.skill && [...(e.triggerTags ?? [])].length) || [...e.triggerTags].some(t => String((t === "@chosen") ? (other.system.chosenSkill || "?") : t).toLowerCase() === String(vars.skill).toLowerCase()))
+      // (Round 9, U: "@chosen" is the skill chosen on the item itself: its user is trained in it, and a friend who shares it has it for the same skill.)
+      && (![...(e.triggerTags ?? [])].includes("@chosen") || (!!source.system.skills?.[other.system.chosenSkill]?.trained && (!e.onlyShared || !!fromUuidSync(target)?.items?.some(i => (i.type === other.type) && (i.name === other.name) && (i.system.chosenSkill === other.system.chosenSkill)))))));
   def = {
     ...def,
     text: [def.text, ...extras.map(e => e.text)].filter(Boolean).join(" "),
-    modifiers: joinedLines(def.modifiers ?? [], extras.flatMap(e => e.modifiers ?? []))
+    // (The typed parts of the help given are lines of their own beside the line that asked, each with its type.)
+    modifiers: [...joinedLines(def.modifiers ?? [], extras.flatMap(e => e.modifiers ?? [])), ...(asksAid ? Object.entries(aid.typed).map(([type, value]) => ({ ...plain(asksAid), value, formula: "", type })) : [])]
   };
   // Its user's own modifier for whichever skill its carrier rolls, where that is the better one.
   if ( def.lendsSkills ) def = { ...def, modifiers: [...def.modifiers, ...Object.keys(SAGA.skills).filter(k => k !== "useTheForce").map(k => ({ target: `skill.${k}`, value: 0, formula: `max(0, @skills.${k} - @recipient.skills.${k})`, condition: game.i18n.format("SAGA.Effect.lentSkill", { name: source.name }), type: "" }))] };
@@ -228,13 +256,13 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       modifiers: (def.modifiers ?? []).map(m => ({
         ...plain(m),
         // (The item's chosen defense or skill; "skill.@skill" is the skill of the check that gave the effect.)
-        target: ((m.target === "defense.@chosen") && def.theyPay) ? m.target : ((m.target === "defense.@chosen") ? `defense.${item.system?.chosenDefense || "reflex"}` : ((m.target === "skill.@chosen") && item.system?.chosenSkill) ? `skill.${item.system.chosenSkill}` : String(m.target ?? "")).replace("@skill", vars.skill ?? "all"),
+        target: ((m.target === "defense.@chosen") && def.theyPay) ? m.target : ((m.target === "defense.@chosen") ? `defense.${item.system?.chosenDefense || "reflex"}` : ((m.target === "skill.@chosen") && item.system?.chosenSkill) ? `skill.${item.system.chosenSkill}` : String(m.target ?? "")).replace(String(vars.skill ?? "").startsWith("ability.") ? "skill.@skill" : "@skill", vars.skill ?? "all"),
         value: (def.growsWhenHurt || def.eachRound) ? 0 : (() => { const v = (m.value ?? 0) + (m.formula ? evalFormula(m.formula, numbers) : 0); return v + ((v > 0) ? (gives[String(m.type ?? "").toLowerCase()] ?? 0) : 0); })(),
         formula: "",
         ...(untyped ? { type: "" } : {}),
         condition: named(m.condition),
         // "versus the source" is whoever used it; "versus the target" is the creature it was aimed at.
-        versus: m.versus === "source" ? source.uuid : m.versus === "notSource" ? `!${source.uuid}` : m.versus === "target" ? target : (m.versus ?? ""),
+        versus: m.versus === "source" ? source.uuid : m.versus === "notSource" ? `!${source.uuid}` : m.versus === "target" ? target : (m.versus === "madeOn") ? (vars.madeOn ?? "") : (m.versus ?? ""),
         markOf: m.markOf === "source" ? source.uuid : (m.markOf ?? "")
       })),
       rules: [...(def.rules ?? []), ...extras.flatMap(e => [...(e.rules ?? [])])],
@@ -248,6 +276,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       // The kinds of effect it is (a power's descriptors among them), for what ends effects of a kind.
       kinds: [...new Set([...(def.strikeKinds ?? []), ...((item.type === "forcePower") ? (SAGA.effectKinds ?? []).filter(k => [...(item.system?.descriptors ?? [])].some(d => String(d).toLowerCase().replace(/[^a-z]/g, "") === k.toLowerCase())) : [])])],
       rerollsInitiative: (item.type === "skillUse") ? (def.rerollsInitiative ?? "") : "", tempAtHalf: !!def.tempHalf, noEscape: !!def.noEscape, attackProvokes: !!def.attackProvokes, holdsUpTo: def.holdsUpTo ?? 0, wardsWeapon: def.wardsWeapon ?? 0, locksWeapons: [...(def.locksWeapons ?? [])], turnDamageDown: def.turnDamageDown ? readyDice(def.turnDamageDown, numbers) : "", turnDamageDownType: def.turnDamageDownType ?? "", bottomStatus: def.bottomStatus ?? "", harmLess: def.thresholdLess ?? 0, bottomAttitude: def.bottomAttitude ?? "",
+      seenBy: def.seenByGiver ? source.uuid : "", needsComlink: !!def.needsComlink, jamsComms: def.jamsComms ?? 0, language: def.lendsLanguage ? (vars.language ?? "") : "",
       takesPlaceOf: def.takesPlaceOf ?? "", endsWhen: [...(def.endsWhen ?? [])],
       persistent: !!def.persistent || (!!def.stepsAfter && (useMore(source, item, "stepsPersistent") > 0)), endsWhenChosen: !!def.endsWhenChosen, nextDamage: def.nextDamage ?? "", endsWhenHurt: !!def.endsWhenHurt, proneAfter: !!def.proneAfter, endsWhenStruck: !!def.endsWhenStruck, allConcealed: def.allConcealed ?? "", barsAnswers: [...(def.barsAnswers ?? [])], powerSteps: def.powerSteps ?? 0, givesConcealment: !!def.givesConcealment, givesTotalConcealment: !!def.givesTotalConcealment, concealsAlso: def.concealsAlso ?? "", noOpportunityOn: !!def.noOpportunityOn, noOpportunityBeside: !!def.noOpportunityBeside, bars: def.noAttackOn ? { on: def.noAttackOn, within: def.noAttackWithin ?? 0, still: !!def.stillOpportunity, coverFrees: !!def.coverFrees } : null, endsWhenTried: def.endsWhenTried ?? "", losesEverywhere: [...(def.losesEverywhere ?? [])], endsAtTop: !!def.endsAtTop, endsAtFullHp: !!def.endsAtFullHp, costsSwift: def.costsSwift ?? "", turnTempHp: def.turnTempHp ? Math.max(0, Math.floor(evalFormula(def.turnTempHp, numbers))) : 0, givesTo, turnHealMost: def.turnHealMost ? Math.floor(evalFormula(def.turnHealMost, numbers)) : 0, attackSteps: def.attackSteps ?? 0, blocksUse: !!def.blocksUse, allowsAgain: def.allowsAgain ?? "", freesGrapple: !!def.freesGrapple, delaysDamage: !!def.delaysDamage, shieldMax: def.shieldRating ?? 0, shieldNow: def.shieldRating ?? 0, prone: !!def.prone, removes: [...(def.removes ?? [])], clearsPersistent: !!def.clearsPersistent, endsHazards: [...(def.endsHazards ?? [])], heal: def.heal ? { formula: def.heal, data: numbers } : null, anchor: def.anchor ?? "",
       atMargin: def.atMargin ?? null,
@@ -263,7 +292,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       byGM: !!globalThis.game?.user?.isGM,
       // Set off by what happened, it is renewed and never counted twice.
       renews: !!def.trigger || (def.stackTo > 0), stackTo: def.growsWhenHurt ? 0 : (def.stackTo ?? 0),
-      tempts: !!def.tempts, endsTogether: !!def.endsTogether && !source.system.rules?.has("hazeStays"), flanksFrom: !!def.flanksFrom, flanksWith: def.flanksWith ?? "", harmKind: def.damageKind ?? "", sizeStep: def.sizeStep ?? 0,
+      tempts: !!def.tempts, endsTogether: !!def.endsTogether && !source.system.rules?.has("hazeStays"), flanksFrom: !!def.flanksFrom, flanksStart: def.flanksFromStart ? (t => t ? { x: t.x, y: t.y, scene: t.parent?.id ?? "" } : null)(source.getActiveTokens?.(false, true)[0]) : null, flanksWith: def.flanksWith ?? "", harmKind: def.damageKind ?? "", sizeStep: def.sizeStep ?? 0,
       eachRound: def.eachRound ? { modifiers: (def.modifiers ?? []).map(m => ({ ...plain(m), value: (m.value ?? 0) + (m.formula ? evalFormula(m.formula, numbers) : 0), formula: "" })) } : null,
       // What it takes off its carrier's attack rolls; that it grows with each hurt; whose levels its amounts are of.
       losesTypes: [...(def.losesTypes ?? [])], grows: def.growsWhenHurt ? { most: def.stackTo || 1, each: (def.modifiers ?? []).map(m => m.value ?? 0) } : null,
@@ -278,7 +307,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       ...(def.holds ? { hold: { by: source.uuid, byName: source.name, kind: def.holds, check: def.holdDc || null, breakAction: "standard", opposed: false } } : {}),
       turnSteps: def.turnSteps ?? 0, suffocates: !!def.suffocates, whileHeld: !!def.whileHeld,
       // What it does each turn of whoever it is on, and the action it costs them.
-      turnDamage: def.turnDamage ? readyDice(def.turnDamage, numbers) : "", turnHeal: def.turnHeal ? fillDice(def.turnHeal, numbers) : "", turnWhen: def.turnWhen ?? "start", turnDamageType: def.turnDamageType ?? "", losesAction: def.losesAction ?? "", blocksActions: [...(def.blocksActions ?? [])],
+      turnDamage: def.turnDamage ? readyDice(def.turnDamage, numbers) : "", turnHeal: def.turnHeal ? fillDice(def.turnHeal, numbers) : "", turnWhen: def.turnWhen ?? "start", turnOnce: !!def.turnOnce, stepStatus: def.stepStatus ?? "", stepStatusAt: def.stepStatusAt ?? 0, turnDamageType: def.turnDamageType ?? "", losesAction: def.losesAction ?? "", blocksActions: [...(def.blocksActions ?? [])],
       // Whose side gave it: what counts for "your allies" against the one carrying it goes by this.
       side: String((craftToken(vehicleOf(source)) ?? tokenIn(source))?.disposition ?? ""),
       // What gives a mark up is not itself a mark.
@@ -328,7 +357,7 @@ const countsFirst = def => (def.applies === "self") && answersDamage(def) && !!(
 /** Whether an effect definition leaves anything behind, or only acts at the moment it is used. */
 /** Whether a weapon runs on a cell, a power pack or a generator. */
 const onPower = s => !!s.lightsaber || /cell|pack|generator/i.test(s.ammoType ?? "") || (s.damageType === "energy");
-const lingers = def => !!(def.openToTarget || def.turnForce || def.barsPower || def.keepsDie || def.lendsOwnDefense || def.cannotNotice || def.placesGun || def.roughAround || def.proneAfter || def.endsWhenStruck || def.allConcealed || [...(def.barsAnswers ?? [])].length || def.powerSteps || def.holds || def.noEscape || def.attackProvokes || def.wardsWeapon || [...(def.locksWeapons ?? [])].length || def.turnSteps || def.suffocates || def.stepsAfter || def.sizeStep || def.eachRound || [...(def.losesTypes ?? [])].length || def.growsWhenHurt || def.shotFrom || def.turnDamage || def.turnHeal || def.givesTotalConcealment || def.givesConcealment || def.noOpportunityOn || def.noAttackOn || def.endsWhenTried || [...(def.losesEverywhere ?? [])].length || def.endsAtTop || def.endsAtFullHp || def.costsSwift || def.turnTempHp || def.attackSteps || def.losesAction || [...(def.blocksActions ?? [])].length) || !((def.bladeOut || def.stopsMove || def.grants || def.regains || def.pushes || def.givesAction || def.restoresShield || def.makesRough || def.swaps || def.addsToRoll || def.negates || def.setsInitiative || def.swapsInitiative || def.makesReroll || def.undoesPush || def.forgetsRepeat || def.forgoesPowers || def.makesPersistent || def.strikes || isDeed(def) || answersDamage(def)) && !def.text && !def.nextDamage && !(def.modifiers ?? []).length && ![...(def.statuses ?? [])].length) && !!((def.modifiers ?? []).length || def.nextDamage || def.blocksUse || def.delaysDamage || def.shieldRating || [...(def.statuses ?? [])].length || def.text || (def.duration && (def.duration !== "manual")));
+const lingers = def => !!(def.openToTarget || def.turnForce || def.barsPower || def.keepsDie || def.lendsOwnDefense || def.cannotNotice || def.placesGun || def.roughAround || def.proneAfter || def.endsWhenStruck || def.allConcealed || [...(def.barsAnswers ?? [])].length || def.powerSteps || def.holds || def.noEscape || def.attackProvokes || def.wardsWeapon || [...(def.locksWeapons ?? [])].length || def.turnSteps || def.stepStatus || def.suffocates || def.stepsAfter || def.sizeStep || def.eachRound || [...(def.losesTypes ?? [])].length || def.growsWhenHurt || def.shotFrom || def.turnDamage || def.turnHeal || def.givesTotalConcealment || def.givesConcealment || def.noOpportunityOn || def.noAttackOn || def.endsWhenTried || [...(def.losesEverywhere ?? [])].length || def.endsAtTop || def.endsAtFullHp || def.costsSwift || def.turnTempHp || def.attackSteps || def.losesAction || [...(def.blocksActions ?? [])].length) || !((def.bladeOut || def.stopsMove || def.grants || def.regains || def.pushes || def.givesAction || def.restoresShield || def.makesRough || def.swaps || def.addsToRoll || def.negates || def.setsInitiative || def.swapsInitiative || def.makesReroll || def.undoesPush || def.forgetsRepeat || def.forgoesPowers || def.makesPersistent || def.strikes || isDeed(def) || answersDamage(def)) && !def.text && !def.nextDamage && !(def.modifiers ?? []).length && ![...(def.statuses ?? [])].length) && !!((def.modifiers ?? []).length || def.nextDamage || def.blocksUse || def.delaysDamage || def.shieldRating || [...(def.statuses ?? [])].length || def.text || (def.duration && (def.duration !== "manual")));
 
 /** The numbers of the one using an effect, for formulas. */
 function sourceData(source, item) {
@@ -437,6 +466,8 @@ async function applyTo(actor, data, steps, keep, tempHp = null, { released = fal
       await actor.update({ "system.persistentFrom": left, "system.conditionPersistent": left.length > 0 }); }
   }
   if ( f.clearsPersistent && actor.system.conditionPersistent ) await actor.update({ "system.conditionPersistent": false });
+  // (What a hazard left on it until it is repaired goes with them: a ship strained by gravity. parts.mjs)
+  if ( f.clearsPersistent ) await (await import("./parts.mjs")).repairedNow(actor);
   if ( f.freesGrapple ) { const { slipFree } = await import("./grapple.mjs"); await slipFree(actor); }
   // Damage it deals at once, and a change in how the creature stands toward the party.
   if ( f.harm > 0 ) await applyDamageTo(actor, f.harm, { ...(f.harmKind ? { ...(["stun", "ion"].includes(f.harmKind) ? { kind: f.harmKind } : {}), types: [f.harmKind] } : {}), lessThreshold: f.harmLess ?? 0 });
@@ -501,6 +532,31 @@ export const tempLeft = (temp, given) => Math.max(0, (temp ?? 0) - Math.max(0, g
 export const sameEffects = (effects, data) => { const f = data?.flags?.[ID];
   return (!data?.origin || !f?.fromActor) ? [] : [...(effects ?? [])].filter(e => (e.origin === data.origin) && (e.name === data.name) && (e.flags?.[ID]?.fromActor === f.fromActor)); };
 
+/** Whether a creature counts as in another's line of sight whatever stands between them: something that one put on it says so (seenByGiver). */
+/**
+ * Whether two can reach each other by comlink: each has a working one, and neither's communications are jammed.
+ * @param {{comlink: boolean, jammed: boolean}} a
+ * @param {{comlink: boolean, jammed: boolean}} b
+ */
+// (The craft whose com jammer reaches a craft: vehicle.mjs knows, and is loaded after this.)
+let jammerOf = null;
+globalThis.Hooks?.once?.("ready", () => import("./vehicle.mjs").then(m => { jammerOf = m.comJammer; }).catch(() => {}));
+export const comlinkHolds = (a, b) => !!a?.comlink && !!b?.comlink && !a.jammed && !b.jammed;
+/**
+ * What a creature has for that: a working comlink on its body (something with the rule "comlink" that is not broken), and whether it
+ * is jammed: something on it says so (the rule "commsJammed"), it is aboard a craft that a com jammer reaches, or it stands within the
+ * reach of a jammer somebody on its scene has switched on (an effect with `jamsComms`, squares, on the one who carries the jammer).
+ */
+export const jammerNear = (mine, tokens = []) => !!mine && tokens.some(t => { const g = mine.parent?.grid?.size || 100, far = Math.hypot((t.x + ((t.width ?? 1) * g / 2)) - (mine.x + ((mine.width ?? 1) * g / 2)), (t.y + ((t.height ?? 1) * g / 2)) - (mine.y + ((mine.height ?? 1) * g / 2))) / g;
+  return !!t.actor?.effects?.some(e => e.active && ((e.flags?.[ID]?.jamsComms ?? 0) > 0) && (far <= e.flags[ID].jamsComms)); });
+export function comlinkOf(actor) {
+  const works = i => !!i.system?.rules?.has?.("comlink") && !i.system.broken && !i.system.rejected && ((i.type === "droidSystem") || ["held", "worn", "carried"].includes(i.system.carry ?? "carried"));
+  let craft = null;
+  try { const uuid = actor?.flags?.[ID]?.vehicle; craft = uuid ? fromUuidSync(uuid) : null; } catch { craft = null; }
+  return { comlink: [...(actor?.items ?? [])].some(works), jammed: !!actor?.system?.rules?.has?.("commsJammed") || !!(craft && jammerOf?.(craft)) || (mine => jammerNear(mine, [...(mine?.parent?.tokens ?? [])]))(tokenIn(actor)) };
+}
+export const countsSeen = (target, by) => !!by && !!target?.effects?.some(e => e.active && (e.flags?.[ID]?.seenBy === by.uuid) && (!e.flags[ID].needsComlink || comlinkHolds(comlinkOf(target), comlinkOf(by))));
+
 /** Whether a creature is flat-footed against one attacker because of something that attacker put on it. */
 export function flatFootedTo(target, attacker) {
   return !!target?.effects?.some(e => e.active && (e.flags?.[ID]?.flatFootedTo === attacker?.uuid));
@@ -544,7 +600,10 @@ export async function endSpentEffects(actor, kind, marks = [], { keep = false, r
   const onTarget = e => opensCarrier(flag(e), kind);
   // One tied to a marked creature is used only by a roll against that creature.
   const counted = e => { const tied = (flag(e).modifiers ?? []).filter(m => m.marked); return !tied.length || tied.some(m => marks.includes(m.markOf ? `${m.markOf}|${m.markedBy}` : m.markedBy)); };
-  const ending = actor.effects.filter(e => e.active && ((flag(e).endsOn === kind) || ((kind === "attack") && (flag(e).endsOn === "attackOrCheck"))) && !onTarget(e) && counted(e) && fits(e) && (!tags || bearsOn(e, tags)));
+  // One whose every line is against one creature (help with an attack on that enemy) is used only by a roll against that creature.
+  const aimed = [...(game.user?.targets ?? [])].map(t => t.actor?.uuid).filter(Boolean);
+  const forThese = e => { const lines = flag(e).modifiers ?? []; return !lines.length || !lines.every(m => m.versus && !String(m.versus).startsWith("!")) || lines.some(m => aimed.includes(m.versus)); };
+  const ending = actor.effects.filter(e => e.active && ((flag(e).endsOn === kind) || ((kind === "attack") && (flag(e).endsOn === "attackOrCheck"))) && !onTarget(e) && counted(e) && forThese(e) && fits(e) && (!tags || bearsOn(e, tags)));
   const carried = ending.map(e => ({ name: e.name, ...((flag(e).amount > 0) ? { of: flag(e).of, amount: flag(e).amount } : {}), modifiers: (flag(e).modifiers ?? []).filter(m => /^(damage|ignore)\./.test(m.target ?? "")) })).filter(c => c.modifiers.length || c.amount);
   // (Asked only what they would carry to the damage roll: they are not yet used up.)
   if ( keep ) return carried;
@@ -698,7 +757,8 @@ export const tellFallen = actor => import("./triggers.mjs").then(T => T.fire(act
  * and where each of those is a choice ticked on the roll (confirm), only when this roll counted it.
  */
 export function spentByCheck(modifiers, skill, counted) {
-  const bearing = (modifiers ?? []).filter(m => [`skill.${skill}`, "skill.all"].includes(m.target));
+  // (An ability check is told as "ability.<key>": only what is for that ability bears on it.)
+  const bearing = (modifiers ?? []).filter(m => String(skill).startsWith("ability.") ? (m.target === skill) : [`skill.${skill}`, "skill.all"].includes(m.target));
   return !!bearing.length && (counted || !bearing.every(m => m.confirm));
 }
 
@@ -713,6 +773,8 @@ export async function endCheckEffects(actor, skill, sources = null) {
 
 export async function useEffect(actor, item, index, { amount: preset = 0, free = false, tokens = null, waive = false, given = null, endsOn = "", asTarget = false, alsoSelf = false, vars = {}, trigger = false, weapon = "", note = "", attacker = null } = {}) {
   let def = item.system.effects?.[index];
+  // Gear that is not working (disabled by damage, or a stripping gone wrong) does nothing: a player is refused, the GM is told and may go on.
+  if ( !free && !trigger && item?.system?.broken && ["weapon", "armor", "equipment"].includes(item.type) ) { ui.notifications.warn(game.i18n.format("SAGA.Upgrade.brokenNoUse", { item: item.name })); if ( !game.user.isGM ) return null; }
   // A check made once and kept (a haze): while its result is held the same press costs nothing and rolls nothing; it judges whoever is targeted now.
   const held = (!free && !trigger && def?.keepsResult) ? heldResult(actor, item) : null;
   if ( held ) return judgeByHeld(actor, item, held);
@@ -728,7 +790,12 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     ui.notifications.warn(game.i18n.format("SAGA.Effect.markStands", { name: item.name }));
     if ( !game.user.isGM ) return false;
   }
-  // A device put down on the map.
+  // Something that holds doses (a hypoinjector): which dose it gives, or one more put in (module/doses.mjs).
+  if ( !trigger && (item?.system?.holdsDoses > 0) ) return (await import("./doses.mjs")).useDoses(actor, item);
+  // A tether fired at a point, ridden or let go (module/tether.mjs).
+  if ( def?.tether > 0 ) return (await import("./tether.mjs")).useTether(actor, item, index, def);
+  // A device put down on the map, or taken down again; a strip laid between two points (module/devices.mjs).
+  if ( (def?.placeSide > 0) || (def?.placeWide > 0) ) return (await import("./devices.mjs")).useDevice(actor, item, def);
   if ( def?.placeSide > 0 ) {
     if ( !canvas?.ready ) return false;
     const { placeArea } = await import("./placement.mjs"), at = await placeArea({ kind: "square", radius: def.placeSide / 2, token: actor.getActiveTokens?.()[0]?.document ?? null, hint: game.i18n.format("SAGA.Device.place", { name: item.name }) });
@@ -742,6 +809,12 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   if ( def?.windShare && !trigger && !free ) return (await import("./damage.mjs")).catchSecondWind(actor);
   // One of its user's things is named their signature device. A talent chosen for this one is lent: chosen now, where it has not been.
   if ( def?.designates && !free ) return (await import("./techtraits.mjs")).designate(actor, item);
+  // A language taken from the mind of the one it is used on: chosen among those that one has and its user has not, and had while it lasts.
+  if ( def?.lendsLanguage ) {
+    const them = (tokens?.[0] ?? [...(game.user.targets ?? [])][0])?.actor ?? null, name = them ? await (await import("./languages.mjs")).takeLanguage(actor, them) : null;
+    if ( !name ) return false;
+    def = { ...def, applies: "self", label: game.i18n.format("SAGA.Language.lent", { language: name }) }; vars = { ...vars, language: name }; tokens = [];
+  }
   if ( String(def?.lendsTalent ?? "").startsWith("@picked") ) {
     const P = await import("./talentpicks.mjs"), lends = P.pickedName(def.lendsTalent, item.system.picked);
     if ( !lends ) return P.pickTalents(actor, item);
@@ -796,18 +869,29 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     if ( !(await pickTarget(actor, def.label ? `${item.name}: ${def.label}` : item.name)) ) return;
   }
   // Near enough, in sight, trained as it asks. (What something set off is given whoever did that.)
-  if ( !free && !trigger && (def.applies === "target") && ((def.within > 0) || def.inSight || def.onlyTrained) && !(await import("./minddeeds.mjs")).mayReach(actor, item, def, (tokens ?? [...game.user.targets]).filter(t => t.actor && (t.actor !== actor))) ) return;
+  if ( !free && !trigger && (def.applies === "target") && ((def.within > 0) || def.inSight || def.onlyTrained) ) {
+    // (One that counts as in its user's sight, by something its user put on it, is not asked to be seen.)
+    const aimed = (tokens ?? [...game.user.targets]).filter(t => t.actor && (t.actor !== actor)), { mayReach } = await import("./minddeeds.mjs");
+    const seen = def.inSight ? aimed.filter(t => countsSeen(t.actor, actor)) : [];
+    if ( !mayReach(actor, item, def, aimed.filter(t => !seen.includes(t))) || (seen.length && !mayReach(actor, item, { ...def, inSight: false }, seen)) ) return;
+  }
   // What the creature it goes on must be: flanked by its user, touched by the dark side, living, of one side. A player is refused, the GM told.
   if ( !free && !trigger && (def.applies === "target") && [...(def.targetNeeds ?? [])].length ) {
     const me = tokenIn(actor);
     let short = false;
     for ( const t of (tokens ?? [...game.user.targets]).filter(t => t.actor && (t.actor !== actor)) ) {
       const doc = t.document ?? t, same = me ? (doc.disposition === me.disposition) : null;
-      const lacks = targetLacks(def.targetNeeds, { flanked: !!me && !!doc?.parent && flankedBy(me, doc), darkSide: (t.actor.system.darkSide ?? 0) >= 1, living: kindOf(t.actor) === "living", ally: same !== false, enemy: same !== true });
+      const lacks = targetLacks(def.targetNeeds, { flanked: !!me && !!doc?.parent && flankedBy(me, doc), darkSide: (t.actor.system.darkSideTargeted ?? t.actor.system.darkSide ?? 0) >= 1, living: kindOf(t.actor) === "living", ally: same !== false, enemy: same !== true });
       for ( const key of lacks ) ui.notifications.warn(`${item.name}: ${game.i18n.format(`SAGA.Effect.targetNot.${key}`, { name: t.name ?? doc.name, user: actor.name })}`);
       short ||= lacks.length > 0;
     }
     if ( short && !game.user.isGM ) return false;
+  }
+  // Help for a creature whose allies cannot aid it (Cast Suspicion): a player is refused, the GM told.
+  if ( (def.modifiers ?? []).some(m => String(m.formula ?? "").includes("@aidMore")) ) {
+    const barred = (tokens ?? [...game.user.targets]).filter(t => t.actor && (t.actor !== actor) && t.actor.system?.rules?.has("cannotBeAided"));
+    for ( const t of barred ) ui.notifications.warn(game.i18n.format("SAGA.Situation.cannotBeAided", { name: t.name ?? t.document?.name ?? t.actor.name }));
+    if ( barred.length && !game.user.isGM ) return false;
   }
   // Set off by one creature and going on another: the ally it was about, or one pointed at. Called off, nothing is used.
   const aimedFirst = tokens;
@@ -827,6 +911,8 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     if ( got && me && ((def.landsOn === "ally") !== (got.document.disposition === me.disposition)) ) ui.notifications.warn(game.i18n.format((def.landsOn === "ally") ? "SAGA.Effect.notAlly" : "SAGA.Effect.notFoe", { name: got.name }));
     tokens = about ? [{ actor: about, document: doc, id: doc?.id ?? "", name: doc?.name ?? about.name }] : [got];
   }
+  // What it asks of the creature it singles out (damaged by its user, in sight ...: marking.mjs): a player is refused, the GM is told.
+  if ( [...(def.markNeeds ?? [])].length && !free && !trigger && (def.applies === "target") && !(await import("./marking.mjs")).mayMark(actor, item, def, tokens ?? [...game.user.targets]) ) return false;
   // An amount the user picks: asked for before anything is spent. Called off, nothing is used.
   let amount = 0;
   if ( def.amountMax ) {
@@ -924,6 +1010,12 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     // (What holds only while its giver is near reaches as much farther.)
     if ( far > def.within ) def = { ...def, modifiers: [...(def.modifiers ?? [])].map(m => (m.nearOnly === "giver") ? { ...plain(m), nearSquares: m.nearSquares + far - def.within } : m) };
   }
+  // (Only those its user is hidden from: it has concealment from them as they stand, or its token is hidden and none of them has noticed it. With nobody such, nothing is given and no use is spent.)
+  if ( around && def.onlyUnseenBy ) {
+    const me = tokenIn(actor), { concealmentForTokens } = await import("./concealment.mjs"), doc = t => t.document ?? t;
+    around = me ? around.filter(t => (me.hidden && !(me.flags?.[ID]?.noticedBy ?? []).includes(t.actor?.uuid)) || (concealmentForTokens(doc(t), me).level !== "none")) : [];
+    if ( !around.length ) return false;
+  }
   let aimedAt = (around ?? tokens ?? [...game.user.targets]).filter(token => token.actor);
   // For allies, or for enemies, and aimed by hand: one of the other side is not among them. A player's is left out; the GM is told.
   if ( !around && !tokens && !free && ["allies", "enemies"].includes(def.applies) ) {
@@ -947,7 +1039,9 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   // For creatures of one kind only: the rest get nothing of it.
   if ( def.onlyKind ) {
     // (Mechanical: a droid or a vehicle.)
-    const fits = a => (def.onlyKind === "mechanical") ? ["droid", "vehicle"].includes(kindOf(a)) : (kindOf(a) === def.onlyKind);
+    // (Round 9, L: what is for the living alone reaches droids too for one whose talent says so of this power: "effect.alsoDroids".)
+    const droidsToo = (def.onlyKind === "living") && (((actor.system.modifiers?.totals?.["effect.alsoDroids"] ?? 0) + rollModifiers(actor.system.modifiers?.reminders ?? [], ["effect.alsoDroids"], "", { tags: [String(item?.name ?? "").toLowerCase()] }).bonus) > 0);
+    const fits = a => (def.onlyKind === "mechanical") ? ["droid", "vehicle"].includes(kindOf(a)) : ((kindOf(a) === def.onlyKind) || (droidsToo && (kindOf(a) === "droid")));
     if ( def.applies === "self" ) { if ( !fits(actor) ) return false; }
     else { aimedAt = aimedAt.filter(token => fits(token.actor)); if ( free && !aimedAt.length ) return false; }
   }
@@ -976,6 +1070,13 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     if ( !vars.followersArmed ) return ui.notifications.warn(game.i18n.format("SAGA.Follower.noneArmed", { name: def.label || item.name }));
   }
   if ( (def.modifiers ?? []).some(m => String(m.formula).includes("@followerStr")) ) vars = { ...vars, followerStr: Math.max(...followersOf(actor).map(a => a.system.abilities.str.mod), 0) };
+  // Only with a follower of its user's next to the creature aimed at (of one species, where it names one): a player is refused, the GM is told and may go on. Its Strength is the one counted.
+  if ( def.followerBeside ) {
+    const { followersBeside } = await import("./deeds.mjs"), kind = String(def.followerSpecies ?? "").trim().toLowerCase(), them = aimedAt[0]?.actor ?? null;
+    const near = them ? followersBeside(actor, them).filter(f => !kind || (f.itemTypes.species ?? []).some(s => s.name.trim().toLowerCase() === kind)) : [];
+    if ( !near.length ) { ui.notifications.warn(game.i18n.format("SAGA.Follower.noneBeside", { name: def.label || item.name, kind: def.followerSpecies || game.i18n.localize("SAGA.Follower.aFollower"), target: aimedAt[0]?.name ?? game.i18n.localize("SAGA.Follower.theTarget") })); if ( !game.user.isGM ) return; }
+    else vars = { ...vars, followerStr: Math.max(...near.map(a => a.system.abilities.str.mod)) };
+  }
   let after = null;
   let data = effectData(item, def, actor, { amount, vars, target: aimedAt[0]?.actor.uuid ?? "" });
   const lend = d => {
@@ -1064,6 +1165,8 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     // (A d20 rolled now and kept: its number is part of its name.)
     if ( def.keepsDie ) { const n = await (await import("./minddeeds.mjs")).keepDie(actor, item); vars = { ...vars, keptDie: n }; def = { ...def, label: [def.label, n].filter(Boolean).join(": ") }; }
     await (await import("./example.mjs")).noteUse(actor, item);
+    // What it shows is the GM's to say: the GM is asked, and the answer goes to whoever plays the character.
+    if ( def.gmTells ) await (await import("./learns.mjs")).askWhatIsLearned(actor, { name: def.label ? `${item.name}: ${def.label}` : item.name }, null, { total: null, success: null, lines: [def.text].filter(Boolean) });
     // (Its amount is its item's uses from now on: set after the item's own use is counted.)
     if ( def.setsItemUses && amount ) await item.update({ "system.maxUses": amount, "system.usedCount": 0, "system.used": false, [`flags.${ID}.ritual`]: true });
     if ( count ) await item.setFlag(ID, `uses.${count.key}`, { n: count.used + 1, per: def.usesPer || "encounter", at: momentOf(def.usesPer, actor) });
@@ -1075,7 +1178,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     if ( def.poisonAttack ) { await (await import("./poison.mjs")).coatOwn(actor, item, def); return true; }
     // What it gives besides: an attack, a move, a power back. Once the effect itself is in place.
     const other = aimedAt[0]?.actor ?? null, gifts = () => import("./triggers.mjs").then(T => T.giveBesides(actor, item, def, { other, weapon, note, attacker, vars: { ...vars, amount } }));
-    if ( def.bladeOut || def.stopsMove || def.takesForce || def.pushesAround || def.placesBeyond || def.regainsUse || def.strikeOnHit || def.undoesSteps || def.raisesDarkSide || def.attunesArmor || [...(def.endsKinds ?? [])].length || def.grants || def.regains || def.pushes || def.pushesFormula || def.givesAction || def.restoresShield || def.makesRough || def.swaps || def.addsToRoll || def.negates || def.setsInitiative || def.swapsInitiative || def.makesReroll || def.undoesPush || def.forgetsRepeat || def.forgoesPowers || def.strikes || isDeed(def) || answersDamage(def) ) { if ( countsFirst(def) ) after = gifts; else setTimeout(gifts, 60); }
+    if ( def.bladeOut || def.stopsMove || def.takesForce || def.pushesAround || def.placesBeyond || def.regainsUse || def.strikeOnHit || def.undoesSteps || def.raisesDarkSide || def.attunesArmor || [...(def.endsKinds ?? [])].length || def.grants || def.regains || def.pushes || def.pushesFormula || def.givesAction || def.restoresShield || def.makesRough || def.swaps || def.addsToRoll || def.negates || def.setsInitiative || def.swapsInitiative || def.makesReroll || def.undoesPush || def.forgetsRepeat || def.forgoesPowers || def.strikes || def.tellsGm || isDeed(def) || answersDamage(def) ) { if ( countsFirst(def) ) after = gifts; else setTimeout(gifts, 60); }
   }
   // An attack of its own: what it does waits for the attack to hit.
   if ( def.strikeOnHit && !free ) return true;

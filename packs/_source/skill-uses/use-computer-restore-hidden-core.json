@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK99c3a98ab1e",
+  "name": "Restore from a Hidden Core",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-restore-hidden-core",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "after 1d6 days",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>After a memory wipe, at 1d20 + 10 or the droid's own modifier if that is higher.</p>",
+    "common": false,
+    "effects": []
+  }
+}

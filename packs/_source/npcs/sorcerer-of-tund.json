@@ -58,7 +58,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": 1
       },
       "fortitude": {
         "misc": 0
@@ -97,7 +97,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Diminutive Croke Noble 7/Force Adept 4</p><p>Dark Side Score 10</p><p>Special actions: Illusionary Form</p><ul><li>Species not in the compendium: Croke</li><li>Carries: Force Talisman</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 26 here, 27 printed</li><li>Perception: +19 here, +13 printed</li></ul>"
+    "notes": "<p>Diminutive Croke Noble 7/Force Adept 4</p><p>Dark Side Score 10</p><p>Special actions: Illusionary Form</p><ul><li>Species not in the compendium: Croke</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Perception: +19 here, +13 printed — Force Perception rolls Use the Force in its place</li></ul>"
   },
   "prototypeToken": {
     "name": "Sorcerer of Tund",

@@ -23,7 +23,11 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>This tradition has no talent tree of its own. To join: Must be a sworn defender of The Fel Empire.</p>"
+    "description": "<p>This tradition has no talent tree of its own. To join: Must be a sworn defender of The Fel Empire.</p>",
+    "needOrgTypes": [
+      "military",
+      "force"
+    ]
   },
   "effects": [],
   "folder": null,

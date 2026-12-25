@@ -40,10 +40,49 @@ export async function logEvent(actor, type, targets) {
   if ( type === "damage" ) { const hurt = new Set(entry.getFlag(ID, "hurtAll") ?? []); for ( const target of targets ) hurt.add(target.uuid); await entry.setFlag(ID, "hurtAll", [...hurt]); }
 }
 
+/**
+ * An attack already logged turned out otherwise (a reroll or a Force Point made a miss of a hit, or a hit of a miss): its last entry
+ * on that creature is put right, so that what is asked of the log later goes by the result that stands.
+ */
+export async function amendEvent(actor, type, target) {
+  const combat = running(), entry = entryOf(combat, actor);
+  if ( !entry?.isOwner || !target ) return;
+  const log = [...(entry.getFlag(ID, "log") ?? [])];
+  const at = log.findLastIndex(e => (e.t === target.uuid) && ["attack", "miss"].includes(e.type) && ((e.a ?? actor.uuid) === actor.uuid));
+  if ( at < 0 ) return logEvent(actor, type, [target]);
+  if ( log[at].type === type ) return;
+  log[at] = { ...log[at], type };
+  await entry.setFlag(ID, "log", log);
+}
+
 /** Whether a creature has damaged another at any time in the fight now under way. */
 export function damagedThisFight(actor, them) {
   const combat = running(actor), entry = entryOf(combat, actor);
   return !!entry && (entry.getFlag(ID, "hurtAll") ?? []).includes(them?.uuid);
+}
+
+/* -------------------------------------------- */
+/*  What marking a creature asks                */
+/* -------------------------------------------- */
+
+/** What an effect may ask of the creature it is put on (its `markNeeds`). */
+export const MARK_NEEDS = ["damaged", "hit", "inSight", "beyondPointBlank", "noCover"];
+
+/** Those of an effect's conditions that are known not to hold. What cannot be told (no fight, no map) is not held against it. */
+export const markUnmet = (needs, facts) => [...(needs ?? [])].filter(n => MARK_NEEDS.includes(n) && (facts?.[n] === false));
+
+/**
+ * What is known of a creature another would mark: whether that one has damaged it, and whether its last attack on it hit, since its
+ * own latest turn began, from the log; sight, cover and distance are the caller's, from the map.
+ * @returns {{damaged?: boolean, hit?: boolean}}
+ */
+export function markFacts(actor, them) {
+  const combat = running(actor), mine = entryOf(combat, actor);
+  if ( !mine || !them ) return {};
+  const since = (mine.getFlag(ID, "turns") ?? {}).now ?? -1;
+  const log = (mine.getFlag(ID, "log") ?? []).filter(e => (e.t === them.uuid) && (e.s >= since) && ((e.a ?? actor.uuid) === actor.uuid));
+  const struck = log.filter(e => ["attack", "miss"].includes(e.type));
+  return { damaged: log.some(e => e.type === "damage"), hit: !!struck.length && (struck.at(-1).type === "attack") };
 }
 
 /** A combatant's turn begins: remember when, and when the one before began. */

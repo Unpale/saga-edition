@@ -49,6 +49,7 @@
       "telepathy"
     ],
     "granted": false,
-    "shortcut": "force"
+    "shortcut": "force",
+    "learns": "gm"
   }
 }

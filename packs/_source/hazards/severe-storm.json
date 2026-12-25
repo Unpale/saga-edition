@@ -29,7 +29,7 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Use it on the pilot. The storm also gives Very Poor Visibility.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
@@ -44,6 +44,7 @@
         "useSkill": ""
       }
     ],
-    "description": "<p>Weather that nobody should fly in. It stays on the pilot until taken off.</p>"
+    "description": "<p>Weather that nobody should fly in. It stays on the pilot until taken off.</p><p>Use it on the pilot.</p>",
+    "then": "Very Poor Visibility"
   }
 }

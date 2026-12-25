@@ -41,6 +41,36 @@
     "tiers": [],
     "description": "<p>Swim a quarter of your speed as a move action or half your speed as a full-round action, rolling once per round. The DC depends on the water.</p>",
     "common": true,
-    "retryWait": "round"
+    "retryWait": "round",
+    "effects": [
+      {
+        "label": "Swim a quarter of your speed",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false,
+        "grants": "move",
+        "grantSquares": "max(1, floor(@speed / 4))"
+      }
+    ]
   }
 }

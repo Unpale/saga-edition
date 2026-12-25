@@ -35,7 +35,9 @@ export function immuneTo(list, kinds = [], grade = null) {
 
 /** What a creature is immune to when this one does it: a mind open to its friends is not closed to what they mean well. */
 export function immunitiesAgainst(them, by) {
-  const list = them?.system?.immune ?? [];
+  let list = them?.system?.immune ?? [];
+  // (One whose Force powers reach droids' minds (the rule "droidMinds"): what a droid is immune to as a droid no longer covers a Force power.)
+  if ( by?.system?.rules?.has?.("droidMinds") ) list = list.map(e => ((e.key === "mindAffecting") && (e.from === "droid")) ? { ...e, key: "mindAffectingOther" } : e);
   if ( !them?.system?.rules?.has("openMind") || !by ) return list;
   const side = a => (a.token ?? a.getActiveTokens?.(false, true)[0] ?? a.prototypeToken)?.disposition;
   return (side(them) === side(by)) ? list.filter(e => !["mindAffecting", "mindAffectingPower"].includes(e.key)) : list;

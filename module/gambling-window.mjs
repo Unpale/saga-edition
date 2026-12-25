@@ -679,7 +679,7 @@ export function registerGamble() {
   Hooks.on("createChatMessage", count);
   Hooks.on("updateChatMessage", count);
   Hooks.once("ready", follow);
-  addTool("sagaGamble", { title: "SAGA.Gamble.title", icon: "fa-solid fa-diamond", when: () => game.user.isGM || inSight(playing()), open: () => openGamble() });
+  addTool("sagaGamble", { group: "downtime", title: "SAGA.Gamble.title", icon: "fa-solid fa-diamond", when: () => game.user.isGM || inSight(playing()), open: () => openGamble() });
 }
 /** Nothing is changed, and whoever asked hears why. */
 const stay = why => { throw Object.assign(new Error(why), { stay: why }); };

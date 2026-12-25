@@ -17,7 +17,7 @@
     "steps": 0,
     "persistent": false,
     "prone": false,
-    "effect": "The target is stuck and cannot leave its square until it succeeds on a DC 15 Strength check.",
+    "effect": "",
     "missEffect": "",
     "recurs": "turnStart",
     "recurrence": "At the start of each of the target's turns while it stays on the mud.",
@@ -48,11 +48,46 @@
         "requires": "",
         "text": "Knows how to pull free; +2 circumstance bonus on the Strength check to escape.",
         "ends": false
+      },
+      {
+        "skill": "strength",
+        "dc": 15,
+        "requires": "",
+        "text": "Pulls free of the mud.",
+        "ends": true
       }
     ],
     "special": "",
     "description": "<p>Thick mud that grips and holds anyone who steps in.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "hit",
+        "margin": 0,
+        "label": "stuck in the mud",
+        "statuses": [
+          "immobilized"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

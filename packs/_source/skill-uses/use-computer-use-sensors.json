@@ -66,6 +66,7 @@
     ],
     "success": "You find the target.",
     "tiers": [],
-    "description": "<p>Find another craft with the ship's sensors. Against a target that is hiding, the check is set against its Stealth check; otherwise the DC goes by the target's size. On a starship-scale map the check takes -5 for every 10 squares to the target, and -5 against a target that is powered down or gives off no energy. Obstacles, cloaks, jammers and sensor masks make it harder.</p>"
+    "description": "<p>Find another craft with the ship's sensors. Against a target that is hiding, the check is set against its Stealth check; otherwise the DC goes by the target's size. On a starship-scale map the check takes -5 for every 10 squares to the target, and -5 against a target that is powered down or gives off no energy. Obstacles, cloaks, jammers and sensor masks make it harder.</p>",
+    "learns": "gm"
   }
 }

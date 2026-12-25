@@ -17,8 +17,8 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "",
-        "applies": "allies",
+        "label": "Linked",
+        "applies": "target",
         "duration": "encounter",
         "steps": 0,
         "tempHp": "",
@@ -28,7 +28,11 @@
         "addTo": "",
         "text": "Linked with {source}: may aid each other on Use the Force checks as a reaction within 12 squares.",
         "modifiers": [],
-        "action": "standard"
+        "action": "standard",
+        "within": 12,
+        "inSight": true,
+        "onlyTrained": "useTheForce",
+        "lendsTalent": "Link"
       },
       {
         "label": "Aided your partner",
@@ -48,13 +52,14 @@
         "triggerNear": 12,
         "checkSkill": "useTheForce",
         "checkDc": "10",
-        "addsToRoll": "2"
+        "addsToRoll": "2 + @aidMore",
+        "triggerBound": "Link: Linked"
       }
     ],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, link with a willing ally trained in Use the Force within 12 squares in sight for the encounter. While within 12 squares, you can aid each other on Use the Force checks as a reaction; the aider takes -5 on Use the Force until the end of its next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, link with a willing ally trained in Use the Force within 12 squares in sight for the encounter. While within 12 squares, you can aid each other on Use the Force checks as a reaction; the aider takes -5 on Use the Force until the end of its next turn.</p><p><em>Target the ally and press Use. While linked, each of you is offered the aid when the other makes a Use the Force check.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

@@ -15,8 +15,8 @@
 
 import { isLit, warnOut } from "./blades.mjs";
 import { addTool } from "./toolbar.mjs";
-import { concealmentForTokens } from "./concealment.mjs";
-import { classKeys, rollModifiers, rollOptions } from "./modifiers.mjs";
+import { concealmentForTokens, lightAt } from "./concealment.mjs";
+import { barredBy, classKeys, rollModifiers, rollOptions } from "./modifiers.mjs";
 import { SAGA } from "./config.mjs";
 import { actionIcon } from "./actions.mjs";
 import { perceives } from "./mindfields.mjs";
@@ -30,6 +30,7 @@ import { aboardLines } from "./fleet.mjs";
 import { turnContext } from "./turn.mjs";
 
 import { attitudeOf } from "./attitude.mjs";
+import { lastHurt } from "./allies.mjs";
 
 const ID = "saga-edition";
 const PACK = `${ID}.skill-uses`;
@@ -169,6 +170,9 @@ export function grantedKeys(actor) {
   const out = new Set();
   for ( const item of (actor?.items ?? []) ) for ( const key of (item.system.grantsUses ?? []) ) out.add(key);
   for ( const feat of (actor?.system?.namedFeats ?? []) ) for ( const key of feat.system.grantsUses ) out.add(key);
+  // (Aboard a craft: what its systems give its crew, a hyperdrive ring's docking or a holding cell's lock.)
+  const craft = (actor && (actor.type !== "vehicle")) ? vehicleOf(actor) : null;
+  for ( const item of (craft?.items ?? []) ) for ( const key of (item.system.grantsUses ?? []) ) out.add(key);
   return out;
 }
 
@@ -208,6 +212,25 @@ export function shortcutsFor(actor, where) {
 
 /** Movement in one round set against a speed: "movedOverDouble" for more than twice the speed, "movedOverSpeed" for more than the speed, else "". */
 export const movedBand = (moved, speed) => (moved > 2 * speed) ? "movedOverDouble" : (moved > speed) ? "movedOverSpeed" : "";
+
+/**
+ * A jump: the squares a result clears. So many points of the result clear one square ("per": 4.5 for a long jump, DC 3 a meter; 18 for
+ * a high jump, DC 12 a meter); without the running start the DC is doubled, with a pole it is halved.
+ */
+/** A DC that is a roll ("1d20 + 10"): its dice thrown with the game's own randomness, the rest worked out. Null: not a formula. */
+export function rolledDc(formula, random = () => CONFIG.Dice.randomUniform()) {
+  const thrown = String(formula ?? "").replace(/(\d*)d(\d+)/gi, (all, n, faces) => { let sum = 0; for ( let i = 0; i < (Number(n) || 1); i++ ) sum += Math.max(1, Math.ceil((1 - random()) * Number(faces))); return String(sum); });
+  return /^[0-9+\-*/ ().]+$/.test(thrown) && /\d/.test(thrown) ? evalFormula(thrown, {}) : null;
+}
+// (A running start that counts only for a jump of so many squares or less (`within`): a longer one is made standing, and clears that much at least.)
+export const leapSquares = (total, { per = 0, start = true, pole = false, more = 0, within = 0 } = {}) => (per > 0) ? Math.max(0, (by => start ? by(1) : (within > 0) ? ((by(1) <= within) ? by(1) : Math.max(by(2), within)) : by(2))(k => Math.max(0, Math.floor(total / (per * k * (pole ? 0.5 : 1))))) + (more || 0)) : 0;
+
+/** What gravity makes of a Climb DC and of the squares climbed: low gravity halves the DC and doubles the movement, high gravity doubles the DC and halves the movement (1 square at least). */
+export const gravityDc = (dc, gravity) => (gravity === "low") ? Math.floor(dc / 2) : (gravity === "high") ? dc * 2 : dc;
+export const gravitySquares = (n, gravity) => (gravity === "low") ? n * 2 : (gravity === "high") ? Math.max(1, Math.floor(n / 2)) : n;
+
+/** The gravity where a creature stands, when it is not the usual: "low", "high", "zero", or "". */
+export const gravityAt = actor => { const g = tokenIn(actor)?.parent?.flags?.[ID]?.gravity; return (g && (g !== "normal")) ? g : ""; };
 
 /** Whether a row that holds by itself does: true, false, or null when only the player can say. */
 function autoHolds(auto, actor, them) {
@@ -258,12 +281,21 @@ const helpedSurely = (them, skill) => !!them && (((them.system.modifiers?.totals
 /** Where a check is made, as far as anything asks: aboard a starship (the scene is marked so, or its maker is in one). */
 export function whereFacts(actor) {
   const scene = tokenIn(actor)?.parent, craft = actor ? vehicleOf(actor) : null;
-  return (scene?.flags?.[ID]?.aboardStarship || (craft && SAGA.vehicleKinds?.[craft.system?.kind]?.starship)) ? ["aboardStarship"] : [];
+  // (Round 9, L: no gravity in the scene; riding a mount; standing in poor light or darkness, where the scene's light is judged.)
+  const more = [];
+  if ( scene?.flags?.[ID]?.gravity === "zero" ) more.push("zeroGravity");
+  if ( actor && mountOf(actor) ) more.push("mounted");
+  const token = tokenIn(actor), light = (token?.object && scene) ? lightAt(scene, token.object.center) : null;
+  if ( (light === "dim") || (light === "dark") ) more.push("inPoorLight");
+  return [...((scene?.flags?.[ID]?.aboardStarship || (craft && SAGA.vehicleKinds?.[craft.system?.kind]?.starship)) ? ["aboardStarship"] : []), ...more];
 }
 
 /** What is known of a check by itself: whom it is made on, where, and whether the skill is trained. */
 export function factsAbout(actor, them, skill) {
   const out = [...(skill && !skill.trained ? ["untrainedSkill"] : []), ...whereFacts(actor)];
+  // How far its maker has moved this turn of a fight, against its speed (turn.mjs counts it): "movedOverSpeed", "movedOverDouble".
+  const mine = actor ? turnContext(actor) : null, band = (mine && (mine.speed > 0)) ? movedBand(mine.moved, mine.speed) : "";
+  if ( band ) out.push(band);
   if ( them === actor ) out.push("onSelf");
   if ( !them || (them === actor) ) return out;
   const t = them.system, droid = !!(t.hasDroidSystems || t.noConstitution);
@@ -271,10 +303,12 @@ export function factsAbout(actor, them, skill) {
   // (No cleverer than a beast: an Intelligence of 1 or 2.)
   else if ( (t.abilities?.int?.value ?? 10) <= 2 ) out.push("targetAnimal");
   if ( t.condition > 0 ) out.push("targetConditionDown");
-  if ( t.darkSide > 0 ) out.push("targetDarkSide");
+  if ( (t.darkSideTargeted ?? t.darkSide) > 0 ) out.push("targetDarkSide");
   out.push(...classKeys(them));
   if ( t.rules?.has("forceSensitivity") ) out.push("targetForce");
   if ( t.helpless ) out.push("targetHelpless");
+  // (It has moved on its last turn of this fight.)
+  if ( (turnContext(them)?.moved ?? 0) > 0 ) out.push("targetMoved");
   const a = tokenIn(actor), b = tokenIn(them);
   if ( a && b && (a.parent === b.parent) && (squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) <= 1) ) out.push("adjacent");
   if ( a && b && (a.parent === b.parent) && (a.disposition !== b.disposition) ) out.push("unwilling");
@@ -305,7 +339,7 @@ export const turnNow = () => { const c = game.combat; return (c?.started) ? `${c
 
 /** What does not fit about the creature a use is made on (its reach, its kind, its attitude), and a use made already this turn. */
 function targetFacts(actor, use, them) {
-  const out = [], asks = use.reach || use.targetKind || use.attitudeAtLeast || use.inSight || use.needsHold;
+  const out = [], asks = use.reach || use.targetKind || use.targetRule || use.attitudeAtLeast || use.inSight || use.needsHold;
   if ( asks && (!them || (them === actor)) ) out.push(U("noTarget"));
   else if ( asks ) {
     const a = tokenIn(actor), b = tokenIn(them);
@@ -318,6 +352,8 @@ function targetFacts(actor, use, them) {
     const beast = classKeys(them).includes("class:beast") || (!droid && ((t.abilities?.int?.value ?? 10) <= 2));
     const fits = { beast, droid, living: !droid && !t.noConstitution }[use.targetKind] ?? true;
     if ( !fits ) out.push(U("notKind", { name: them.name, kind: U(`targetKinds.${use.targetKind}`) }));
+    // (Round 9, T) Only on a creature with a rule of its own (a droid of a make that leaves it open to this).
+    if ( use.targetRule && !t.rules?.has?.(use.targetRule) ) out.push(U("notRule", { name: them.name, rule: game.i18n.localize(`SAGA.Rule.${use.targetRule}`) }));
     // (Said to the GM only: a player is not told how a creature stands toward them.)
     const order = SAGA.attitudes, need = order.indexOf(use.attitudeAtLeast), now = attitudeOf(them, actor), has = order.indexOf(now);
     if ( game.user.isGM && (need >= 0) && (has < need) ) out.push(U("attitudeLow", { name: them.name, attitude: game.i18n.localize(`SAGA.Attitude.${now}`), need: game.i18n.localize(`SAGA.Attitude.${use.attitudeAtLeast}`) }));
@@ -335,6 +371,13 @@ export function missingItems(actor, use) {
   // (What is used up by a use counts only while one is left.)
   const used = [...(use.consumes ?? [])].map(n => String(n).toLowerCase());
   const have = actor.items.filter(item => THINGS.has(item.type) && (!used.some(n => item.name.toLowerCase().includes(n)) || ((item.system.quantity ?? 1) > 0))).map(item => item.name.toLowerCase());
+  // (Round 9, U) What a thing counts as (its `servesAs`): its holder's own, and the systems of the craft they are aboard. `servesOn`: only for
+  // a use made on somebody with that status. One that stands for what is used up counts while its payload lasts.
+  const onWhom = [...(game.user?.targets ?? [])][0]?.actor ?? null;
+  for ( const item of [...actor.items, ...(((actor.type !== "vehicle") ? vehicleOf(actor) : null)?.items ?? [])] ) {
+    if ( !(item.system.servesAs?.size > 0) || item.system.broken || item.flags?.[ID]?.out || (item.system.servesOn && !onWhom?.statuses?.has(item.system.servesOn)) ) continue;
+    for ( const name of item.system.servesAs ) { const n = String(name).toLowerCase(); if ( !used.some(u => n.includes(u)) || !(item.system.ammoCapacity > 0) || (item.system.ammoLeft > 0) ) have.push(n); }
+  }
   // ("Rangefinder | Electrobinoculars": either will do.)
   return [...(use.needs ?? [])].filter(name => !name.split("|").some(one => have.some(owned => owned.includes(one.trim().toLowerCase())))).map(needText);
 }
@@ -347,7 +390,11 @@ export function missingItems(actor, use) {
 function useForDialog(actor, use, call = null, trained = false, them = null, skill = "", spent = () => false) {
   const missing = (use && !useChange(actor, use, "noNeeds")) ? missingItems(actor, use) : [];
   const change = what => use ? useChange(actor, use, what, (what === "sure") ? factsAbout(actor, them, { trained }) : []) : 0;
-  const minutes = change("minutes"), spanNow = !use ? "" : minutes ? U("takesMinutes", { n: minutes }) : (use.time && change("halfTime")) ? U("halfTime", { time: use.time }) : use.time;
+  // (Round 9, T) Work on a creature that a line of its own makes quicker ("worked.halfTime", for these uses): half the time for one with the Skill Focus
+  // the line names who is not of the kind it rules out. It is the same halving as the maker's own, never a second one.
+  const theirHalf = !!use?.time && !!them && (them !== actor) && (them.system.modifiers?.reminders ?? []).some(r => { const line = them.items.get(r.item)?.system.modifiers?.[r.index];
+    return (r.target === "worked.halfTime") && (r.value > 0) && (r.onlyFor ?? []).some(t => [use.key, String(use.name).toLowerCase()].includes(t)) && (!line?.makerFocus || !!actor.system.skills?.[line.makerFocus]?.focus) && (!line?.makerNot || ((actor.system.hasDroidSystems ? "droid" : "living") !== line.makerNot)); });
+  const minutes = change("minutes"), spanNow = !use ? "" : minutes ? U("takesMinutes", { n: minutes }) : (use.time && (change("halfTime") || theirHalf)) ? U("halfTime", { time: use.time }) : use.time;
   // Rounds since it died, where the use is for the newly dead.
   const deadFor = (use?.deadWithin && them?.statuses?.has("dead") && Number.isFinite(them.system.downAt)) ? Math.max(0, Math.round((game.time.worldTime - them.system.downAt) / (CONFIG.time.roundTime || 6))) : null;
   const facts = use ? [spanNow, deadFor === null ? "" : U("deadFor", { n: deadFor, most: use.deadWithin + change("deadWithin") }), use.only, use.retry ? U("retry", { text: use.retry }) : "", ...missing.map(name => U("missing", { name }))].filter(Boolean) : [];
@@ -363,21 +410,39 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   const worked = (use?.dcFrom === "formula" && use.dcFormula) ? evalFormula(use.dcFormula, { ...formulaData({ system: actor.system, classes: actor.itemTypes?.class ?? [], talents: [] }),
     target: them ? { level: them.system.level, halfLevel: them.system.halfLevel, threshold: them.system.threshold?.total ?? 0, conMod: them.system.abilities?.con?.mod ?? 0, intMod: them.system.abilities?.int?.mod ?? 0,
       will: them.system.defenses?.will?.total ?? 0, reflex: them.system.defenses?.reflex?.total ?? 0, fortitude: them.system.defenses?.fortitude?.total ?? 0, darkSide: them.system.darkSide ?? 0 } : {} }) : null;
-  const dcRows = (use && !given && (worked === null)) ? (use.dcs ?? []) : [];
+  // (Round 9, L) A DC that something of the creature or the craft it is made on sets for this check ("checkDc", for these uses or this skill): a row of its own, taken unless another is picked.
+  const theirKeys = use ? [use.key, use.name, ...(use.tags ?? []), skill].map(t => String(t).toLowerCase()) : [];
+  const theirDcs = (use && !given && (worked === null) && them && (them !== actor)) ? (((them.type === "vehicle") ? them.system.craftModifiers : them.system.modifiers)?.reminders ?? []).filter(r => (r.target === "checkDc") && (r.value > 0) && (r.onlyFor ?? []).some(t => theirKeys.includes(t))).map(r => ({ label: `${them.name}, ${r.source}${r.condition ? `: ${r.condition}` : ""}`, dc: r.value, auto: "always" })) : [];
+  const dcRows = (use && !given && (worked === null)) ? [...(use.dcs ?? []), ...theirDcs] : [];
   // A row that holds by itself is not asked about: it counts, or it is left out.
   const every = use ? (use.adjust ?? []).map((a, i) => ({ ...a, i, holds: autoHolds(a.auto, actor, them) })).filter(a => !(given && a.to === "dc") && !((a.value < 0) && (a.to !== "dc") && (change("noAdjust") || ((a.auto === "self") && change("noSelf"))))) : [];
   const adjust = every.filter(a => a.holds === null), sure = every.filter(a => a.holds === true);
   const rowNow = dcRows.findIndex(r => autoHolds(r.auto, actor, them) === true);
-  const asksDc = use && !given && (worked === null) && (["dc", "gm"].includes(use.against) || (use.dcFrom === "attack"));
-  const offered = lastAttack ? lastAttack.flags[ID].roll.total + harderBy(lastAttack, use) : hazardDc ? hazardDc : heldDc ? heldDc : (!dcRows.length && use?.dc) ? use.dc : "";
+  // A difficulty that is the GM's to name is the GM's to type: a player rolls and the GM judges it, or asks for the check with its DC.
+  const gmNames = !!use && (use.against === "gm") && !given && !game.user.isGM;
+  // The damage just taken, where that is the DC.
+  const hurtDc = (use?.dcFrom === "damage") ? lastHurt(actor) : 0;
+  // Climbing where gravity is not the usual; and a jump's running start, known from the turn's movement in a fight (null: its maker says).
+  const gravity = (use?.gravityClimb && ["low", "high"].includes(gravityAt(actor))) ? gravityAt(actor) : "";
+  const leaps = (use?.leapPer > 0), ranUp = !leaps ? true : (!(use.leapRunUp > 0) || (change("runUp") === 1)) ? true : (() => { const t = turnContext(actor); return t ? (t.moved >= use.leapRunUp) : null; })();
+  let lastLeap = null;
+  const asksDc = use && !given && (worked === null) && !gmNames && (["dc", "gm"].includes(use.against) || (use.dcFrom === "attack"));
+  const offered = lastAttack ? lastAttack.flags[ID].roll.total + harderBy(lastAttack, use) : hurtDc ? hurtDc : hazardDc ? hazardDc : heldDc ? heldDc : (!dcRows.length && use?.dc) ? use.dc : "";
   const signed = n => `${n >= 0 ? "+" : "−"}${Math.abs(n)}`;
   if ( guarded ) facts.push(U(actor.system.rules?.has("shieldsAllies") ? "forAlly" : "forAllyForce", { name: guarded.name }));
   // Whom it is made on, where the use says: what does not fit is said, not refused.
   if ( use ) facts.push(...targetFacts(actor, use, them));
+  // (Round 9, L) What something of theirs makes of a jump: a running start they need not take, squares added to what is cleared.
+  const runUp = use ? change("runUp") : 0, farther = use ? change("squares") : 0;
+  if ( runUp ) facts.push(U((runUp > 1) ? "runUpWithin" : "runUp", { n: runUp }));
+  if ( farther ) facts.push(U("squaresMore", { n: farther }));
   // Used before since the character's last turn began: each time costs the next one.
   const times = use ? repeats(actor, use).times : 0;
   if ( times ) facts.push(U("repeatedFact", { penalty: signed(use.repeatPenalty * times), times }));
   if ( worked !== null ) facts.push(U("dcIs", { dc: worked }));
+  if ( gmNames ) facts.push(U("gmNames"));
+  if ( gravity ) facts.push(U(`gravity.${gravity}`));
+  if ( leaps && (use.leapRunUp > 0) && (ranUp !== null) ) facts.push(U(ranUp ? "runUpYes" : "runUpNo", { n: use.leapRunUp }));
   if ( hazardDc ) facts.push(U("dcHazard", { names: borne.map(h => h.name).join(", "), dc: hazardDc }));
   for ( const a of sure ) facts.push(`${signed(a.value)}${a.to === "dc" ? ` ${U((use?.against === "defense") ? "toDefense" : "toDc")}` : ""} ${a.label}`);
   // What the character has that lets this use take another action (a talent, a technique). Many of them
@@ -427,7 +492,10 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
     ${dcRows.length ? `<div class="cover-line"><span class="who">${U("difficulty")}</span><select name="use.row">${use.dc ? `<option value="">${escape(U("usual", { dc: use.dc }))}</option>` : ""}
       ${dcRows.map((r, i) => `<option value="${i}"${i === rowNow ? " selected" : ""}>${escape(r.label)} (${r.dc})</option>`).join("")}</select></div>` : ""}
     ${asksDc ? `<div class="cover-line"><span class="who">${U((use.dcFrom === "attack") ? "attackRoll" : dcRows.length ? "otherDc" : "dc")}</span><input type="number" name="use.typed" value="${offered}" step="1"></div>` : ""}
+    ${(use.dcPer > 0) ? `<div class="cover-line"><span class="who">${escape(use.dcPerLabel || U("dc"))} (+${use.dcPer})</span><input type="number" name="use.count" value="0" min="0" step="1"></div>` : ""}
     ${adjust.map(a => `<label class="saga-tick"><input type="checkbox" name="use.adjust.${a.i}"><span>${signed(a.value)} ${escape(a.to === "dc" ? U((use?.against === "defense") ? "toDefense" : "toDc") : "")} ${escape(a.label)}</span></label>`).join("")}
+    ${(leaps && (ranUp === null)) ? `<label class="saga-tick"><input type="checkbox" name="use.runUp" checked><span>${escape(U("leapStart", { n: use.leapRunUp }))}</span></label>` : ""}
+    ${(leaps && use.leapPole) ? `<label class="saga-tick"><input type="checkbox" name="use.pole"><span>${escape(U("pole"))}</span></label>` : ""}
     ${halves ? `<label class="saga-tick"><input type="checkbox" name="use.halved"><span>${escape(U("halved"))}</span></label>` : ""}
     ${wider ? `<label class="saga-tick"><input type="checkbox" name="use.several"><span>${escape(U(wider.costsForce ? "severalForce" : "several", { n: wider.value, source: wider.source }))}</span></label>` : ""}
     ${(use.against === "opposed") ? `<p class="hint">${escape(U("opposed", { what: use.opposed }))}</p>` : ""}
@@ -435,7 +503,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   // Results that come easier to some: the row's own number is lower for them.
   const tiers = (use?.tiers ?? []).map(t => (t.covered && use) ? { ...t, dc: t.dc - change("coverTier") } : t);
   return {
-    key: use?.key ?? "", took: () => took, widened: () => widened,
+    key: use?.key ?? "", took: () => took, widened: () => widened, leap: () => lastLeap,
     // (Done that way to this creature today.)
     done: async () => { if ( took?.perTarget && them && actor.isOwner ) await actor.setFlag(ID, doneTo(took), game.time.worldTime); },
     when: [...(use ? [`use:${use.key}`] : []), ...about], action: actionOf(null), actionOf, actionTimes: use?.actionTimes ?? 1,
@@ -457,7 +525,11 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
     versus: (use?.against === "defense") ? use.defense : (use?.against === "dc") ? false : null, kinds: use ? [...(use.effectKinds ?? [])] : [], html, call: call?.id ?? null,
     resolve: (picked = {}) => {
       const ticked = [...adjust.filter(a => picked[`use.adjust.${a.i}`]).map(a => a.i), ...sure.map(a => a.i)];
-      const d = use ? useDifficulty(use, { row: (worked !== null) ? "" : (picked["use.row"] ?? ((rowNow >= 0) ? String(rowNow) : "")), typed: (worked !== null) ? worked : (picked["use.typed"] ?? (asksDc ? offered : "")), adjust: ticked }) : { dc: null, label: "", check: [] };
+      const d = use ? useDifficulty(theirDcs.length ? { ...use, dcs: dcRows } : use, { row: (worked !== null) ? "" : (picked["use.row"] ?? ((rowNow >= 0) ? String(rowNow) : "")), typed: (worked !== null) ? worked : (picked["use.typed"] ?? (asksDc ? offered : "")), adjust: ticked }) : { dc: null, label: "", check: [] };
+      // (Round 9, U: a DC that rises with a number given as it is rolled.)
+      if ( (use?.dcPer > 0) && (d.dc !== null) ) d.dc += use.dcPer * Math.max(0, Math.floor(Number(picked["use.count"]) || 0));
+      // (... and a DC that is itself a roll, made now: a device's own check.)
+      if ( use?.dcRoll && !given ) { const theirs = rolledDc(use.dcRoll); if ( theirs !== null ) { d.dc = theirs; d.label = `${use.dcRoll}: ${theirs}`; } }
       // The GM's DC stands; one they kept to themselves is not put on the card.
       const hurry = others[pickedWay(picked)];
       // What the creature it is made on makes of it.
@@ -468,6 +540,8 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
       const eased = (use && !given && (d.dc !== null)) ? useChange(actor, use, "dc") : 0;
       if ( eased ) d.dc += eased;
       if ( use && !given && (d.dc !== null) && (change("dcHalf") || heard) ) d.dc = Math.floor(d.dc / 2);
+      if ( gravity && !given && (d.dc !== null) ) d.dc = gravityDc(d.dc, gravity);
+      if ( leaps ) lastLeap = { per: use.leapPer, start: (ranUp === null) ? (picked["use.runUp"] !== false) : ranUp, pole: !!use.leapPole && !!picked["use.pole"], onMap: !!use.leapOnMap, more: farther || 0, within: (runUp > 1) ? runUp : 0 };
       if ( picked["use.halved"] ) for ( const c of d.check ) if ( c.value < 0 ) c.value = Math.min(-1, Math.ceil(c.value / 2));
       const dc = given ? (call.hidden ? null : call.dc) : d.dc;
       const judged = given ? call.dc : d.dc;
@@ -478,7 +552,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
         fixed: [...d.check, ...(hurry?.hurried ? [{ value: hurry.hurried, label: hurry.source }] : []), ...(onThem ? [{ value: onThem, label: them.name }] : []), ...(times ? [{ value: Math.min(0, use.repeatPenalty + useChange(actor, use, "repeat")) * times, label: U("repeated", { times }) }] : [])], notes: [...(use?.against === "opposed" ? [U("opposed", { what: use.opposed })] : []), ...missing.map(name => U("missing", { name })), ...harder.map(a => `${signed(a.value)} ${U("toDefense")} ${a.label}`)],
         // (Help that cannot fail counts whatever was rolled.)
         dc: (dc === null) ? null : { value: dc, label: given ? "" : d.label, sure: !!change("sure") || !!use && [...(use.tags ?? [])].includes("aid") && ((actor.system.modifiers?.totals?.["aid.sure"] ?? 0) > 0 || helpedSurely(them, skill)) },
-        outcome: use ? total => useOutcome({ ...use, tiers }, change("sure") ? Math.max(total, Math.min(...tiers.map(t => t.dc), Infinity) === Infinity ? total : Math.min(...tiers.map(t => t.dc))) : total, (given && call.hidden) ? null : judged) : null,
+        outcome: use ? total => useOutcome({ ...use, tiers }, change("sure") ? Math.max(total, Math.min(...tiers.map(t => t.dc), Infinity) === Infinity ? (judged ?? total) : Math.min(...tiers.map(t => t.dc))) : total, (given && call.hidden) ? null : judged) : null,
         // What succeeding switches on for a while.
         gains: (use && ([...(use.successRules ?? [])].length || tiers.some(t => [...(t.rules ?? [])].length)))
           ? { name: use.name, text: use.success ?? "", least: (change("sure") && tiers.length) ? Math.min(...tiers.map(t => t.dc)) : 0, dc: judged ?? null, rules: [...(use.successRules ?? [])], trained: !!trained,
@@ -534,6 +608,9 @@ function repeats(actor, use) {
  */
 export async function rollUse(actor, skill, use, { prompt, fast = false, call = null, on = null, paid = false } = {}) {
   if ( (skill === "useTheForce") && !(await import("./creatures.mjs")).mayUseForce(actor) ) return;
+  // Something of theirs rules the skill out (a quirk, a species): a player is refused, the GM is told and may go on.
+  const never = barredBy(actor.system.modifiers?.reminders, skill, use ? [use.name, use.key, ...(use.tags ?? [])] : []);
+  if ( never ) { ui.notifications.warn(U("barredSkill", { name: actor.name, skill: game.i18n.localize(`SAGA.Skill.${skill}`), source: never.source })); if ( !game.user.isGM ) return; }
   const s = actor.system.skills[skill];
   // Another skill rolled in this one's place (a talent's doing): the check is that skill's, with all that is its own.
   // One that stands in for a single use is looked at here, and taken when it is the better of the two.
@@ -554,7 +631,30 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
     for ( const t of foes ) t.object.setTarget(true, { releaseOthers: false });
     if ( !foes.length ) return ui.notifications.warn(U("noEnemies", { name: use.name }));
   }
-  const aimed = [...(game.user.targets ?? [])].filter(token => token.actor);
+  let aimed = [...(game.user.targets ?? [])].filter(token => token.actor);
+  // Help with a friend's attack on the creature targeted (Clone Wars Campaign Guide, Perception: Long-Range Spotter): the friend is picked on
+  // the map, as for help from the attack window; what the result gives goes on that friend and counts against that creature alone. How far
+  // it must be from both is measured: a player is refused, the GM told.
+  let spotted = null;
+  if ( use?.aidsAttackOn && !on ) {
+    spotted = aimed.find(t => t.actor !== actor) ?? null;
+    if ( !spotted ) return ui.notifications.warn(U("spotNeedsTarget", { name: use.name }));
+    const { pickTarget } = await import("./effects.mjs"), friend = await pickTarget(actor, game.i18n.localize("SAGA.Situation.helpWhom"));
+    if ( !friend?.actor || (friend.actor === spotted.actor) ) return;
+    const sd = spotted.document ?? spotted, far = t => (t && (t.parent === sd.parent)) ? squaresApart(placeOf(t), placeOf(sd), sd.parent.grid.size) : null;
+    const near = (use.apartAtLeast > 0) ? [me, friend.document ?? friend].map(far).filter(n => (n !== null) && (n < use.apartAtLeast)) : [];
+    if ( near.length ) { ui.notifications.warn(U("spotTooNear", { name: spotted.name, n: use.apartAtLeast, at: Math.min(...near) })); if ( !game.user.isGM ) return; }
+    aimed = [friend];
+  }
+  // Made on the pool of its user's command station: every droid of the pool that stands on a map (droid.mjs poolFor).
+  if ( use?.onPool && !on ) {
+    const pool = await (await import("./droid.mjs")).poolFor(actor);
+    if ( pool === null ) return;
+    aimed = pool.map(a => tokenIn(a)).filter(Boolean).map(doc => ({ actor: doc.actor, id: doc.id, document: doc, name: doc.name }));
+    if ( !aimed.length ) { ui.notifications.warn(U("noPool", { name: use.name })); if ( !game.user.isGM ) return; }
+  }
+  // Made on a free-standing object (a machine to disable, a thing to repair): what it is set against is the object's own (freeobjects.mjs).
+  if ( use && !call ) call = (await import("./freeobjects.mjs")).callFor(use, aimed);
   // Whom it is made on: the creature targeted, or the one the sheet it was rolled from belongs to.
   const them = on ?? aimed[0]?.actor ?? null;
   const facts = factsAbout(actor, them, s), { isSpent: optionSpent, markUsed, itemSpent, spendItemUse } = await import("./effects.mjs");
@@ -642,8 +742,10 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   if ( ally && !actor.system.rules?.has("shieldsAllies") ) { const { spendForcePoint } = await import("./forcepoints.mjs"); if ( !(await spendForcePoint(actor)) ) return; }
   // Work on a trait of something of one's own, or on a thing that is paid by its cost: which, before anything is rolled.
   // (traitwork.mjs: a droid or vehicle as the signature device and a biotech trait besides what techtraits.mjs does; some of it rolls nothing.)
-  const work = use?.traitWork ? await (await import("./traitwork.mjs")).planWork(actor, use) : null;
-  if ( use?.traitWork && !work ) return;
+  const work = use?.traitWork ? await (await import("./traitwork.mjs")).planWork(actor, use) : use?.droidWork ? await (await import("./droid.mjs")).planDroidWork(actor, use, them) : null;
+  if ( (use?.traitWork || use?.droidWork) && !work ) return;
+  // (Work on a droid's programming may make the check harder, or settle its DC: droid.mjs.)
+  if ( work?.use ) use = work.use;
   let thing = null;
   if ( use?.worksOn?.length || use?.worksOn?.size ) {
     const list = [...use.worksOn].flatMap(type => actor.itemTypes?.[type] ?? []).filter(i => !i.system.natural), craft = (them?.type === "vehicle") ? them : null;
@@ -680,7 +782,8 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
     for ( const name of (use.consumes ?? []) ) {
       const want = String(name).toLowerCase(), fits = actor.items.filter(i => i.name.toLowerCase().includes(want) && ((i.system.quantity ?? 0) > 0));
       const item = fits.find(i => chosen.includes(i.name.toLowerCase())) ?? fits.find(i => i.name.toLowerCase() === want) ?? fits[0];
-      if ( !item ) continue;
+      // (Round 9, U: nothing of their own left: a thing that counts as it and has a payload gives one of that, a medical bed its charge.)
+      if ( !item ) { const stands = [...actor.items, ...(vehicleOf(actor)?.items ?? [])].find(i => [...(i.system.servesAs ?? [])].some(n => String(n).toLowerCase().includes(want)) && (i.system.ammoLeft > 0)); if ( stands?.isOwner ) await stands.update({ "system.ammoLeft": stands.system.ammoLeft - 1 }); continue; }
       if ( item.system.quantity > 1 ) await item.update({ "system.quantity": item.system.quantity - 1 });
       else await item.delete();
     }
@@ -689,9 +792,16 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
     const struck = answered, shield = ally ? tokenIn(ally) : null;
     // (The attack it answers: whatever follows from that, a shot sent on or a word to its maker, reads it there. A name given already stands.)
     if ( struck && !message.flags?.[ID]?.answers ) message.sagaAnswers = struck.id;
-    await message.update({ ...((struck && !message.flags?.[ID]?.answers) ? { [`flags.${ID}.answers`]: struck.id } : {}), [`flags.${ID}.useResult`]: { use: use.uuid, key: use.key, skill: rolled, ...(use.openTo ? { openTo: use.openTo } : {}), attacker: struck?.flags[ID].roll.actor ?? "", ...(shield ? { shield: { scene: shield.parent.id, token: shield.id } } : {}), targets: (asked?.widened() ? [...game.user.targets].filter(token => token.actor) : aimed).map(token => ({ scene: token.document.parent.id, token: token.id })) } });
+    await message.update({ ...((struck && !message.flags?.[ID]?.answers) ? { [`flags.${ID}.answers`]: struck.id } : {}), [`flags.${ID}.useResult`]: { use: use.uuid, key: use.key, skill: rolled, ...(spotted ? { madeOn: spotted.actor.uuid } : {}), ...(use.openTo ? { openTo: use.openTo } : {}), attacker: struck?.flags[ID].roll.actor ?? "", ...(asked?.leap?.() ? { leap: asked.leap() } : {}), ...(shield ? { shield: { scene: shield.parent.id, token: shield.id } } : {}), targets: (asked?.widened() ? [...game.user.targets].filter(token => token.actor) : aimed).map(token => ({ scene: token.document.parent.id, token: token.id })) } });
     const { settleUse } = await import("./useresults.mjs");
     await settleUse(actor, message, message.flags?.[ID]?.roll?.total ?? message.rolls?.[0]?.total ?? 0, true);
+    // (The friend helped is a craft: its gunners read what waits for their next shot at that target from the craft itself, gunnery.mjs.)
+    const craft = (spotted && (aimed[0]?.actor?.type === "vehicle")) ? aimed[0].actor : null, r = message.flags?.[ID]?.roll;
+    if ( craft && r?.verdict && ((r.total ?? 0) >= (r.verdict.dc ?? Infinity)) ) {
+      const { aidGiven } = await import("./effects.mjs"), given = aidGiven(actor, ["attack"], craft), value = SAGA.aidBonus + given.plain + Object.values(given.typed).reduce((a, b) => a + b, 0);
+      if ( craft.isOwner ) await craft.setFlag(ID, "helped", [...(craft.flags?.[ID]?.helped ?? []), { value, on: (spotted.document ?? spotted).uuid, by: actor.uuid }]);
+      ui.notifications[craft.isOwner ? "info" : "warn"](U("spotted", { friend: craft.name, bonus: `+${value}`, foe: spotted.name }));
+    }
   }
   // Its giver's use is spent. (What success sets off of the giver's own is let through although it is Used: see followsOwnUse.)
   if ( message && giver && actor.isOwner ) await spendItemUse(giver);
@@ -705,6 +815,39 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   if ( message && use?.takesUnit && !asked?.took()?.action && actor.isOwner ) await (await import("./clock.mjs")).spendTime(actor, use, { take20: /^20\b/.test(message.rolls?.[0]?.formula ?? "") });
   // How often each use is rolled is kept on the character: the panel can put the most rolled first.
   if ( message && use && actor.isOwner ) await actor.setFlag(ID, `useCounts.${use.key}`, (actor.getFlag(ID, `useCounts.${use.key}`) ?? 0) + 1);
+  return message;
+}
+
+/**
+ * Aid Another on an ability check (Core Rulebook, Aid Another: the helper makes "the same kind of skill check or ability check"; 10 or
+ * more gives +2; no Take 10): asked where the ability is rolled, when another creature that is no enemy is targeted. The check is the
+ * helper's own of that ability; what the use gives is for the helped one's next check of it ("skill.@skill" becomes "ability.<key>").
+ * Undefined: nothing to ask, the plain check goes on. Null: called off.
+ */
+/** A check of an ability was made: what lasted until the next one of it is used up. */
+export async function endAbilityEffects(actor, key, message = null) {
+  const { endCheckEffects } = await import("./effects.mjs");
+  return endCheckEffects(actor, `ability.${key}`, message ? ((game.messages.get(message.id) ?? message).flags?.[ID]?.roll?.sources ?? null) : null);
+}
+
+export async function rollAbilityAid(actor, key, { prompt, fast = false } = {}) {
+  const use = findUse("aid-another", actor), me = tokenIn(actor);
+  const aimed = [...(game.user.targets ?? [])].filter(t => t.actor && (t.actor !== actor) && ["character", "npc"].includes(t.actor.type) && (!me || ((t.document.disposition * me.disposition) >= 0)));
+  if ( !use || !aimed.length || fast ) return undefined;
+  const ability = game.i18n.localize(SAGA.abilities[key]), label = game.i18n.format("SAGA.Roll.AbilityCheck", { ability }), them = aimed[0].actor;
+  const which = await foundry.applications.api.DialogV2.wait({ window: { title: label }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: "",
+    buttons: [{ action: "plain", label, default: true }, { action: "aid", label: U("abilityAid", { name: aimed[0].name }) }] });
+  if ( !which ) return null;
+  if ( which !== "aid" ) return undefined;
+  const { isSpent } = await import("./effects.mjs"), s = actor.system, asked = useForDialog(actor, use, null, false, them, "", isSpent);
+  const message = await prompt(actor, { mod: s.abilities[key].mod + s.conditionPenalty + (s.modifiers.totals[`ability.${key}`] ?? 0), flavor: `${label}: ${use.name}`, targets: [`ability.${key}`], use: asked });
+  if ( !message ) return null;
+  await asked.done();
+  if ( actor.isOwner ) {
+    await message.update({ [`flags.${ID}.useResult`]: { use: use.uuid, key: use.key, skill: `ability.${key}`, attacker: "", targets: aimed.slice(0, 1).map(token => ({ scene: token.document.parent.id, token: token.id })) } });
+    const { settleUse } = await import("./useresults.mjs");
+    await settleUse(actor, message, message.flags?.[ID]?.roll?.total ?? message.rolls?.[0]?.total ?? 0, true);
+  }
   return message;
 }
 
@@ -984,7 +1127,9 @@ function renderCall(message, html) {
       if ( made?.flags?.[ID]?.roll && made.canUserModify(game.user, "update") ) await made.update({ [`flags.${ID}.roll.call`]: message.id });
       return made ?? null;
     }
-    return rollUse(actor, skill, (call.use && (skill === call.skill)) ? findUse(call.use, actor) : null, { prompt: promptCheck, fast: event.shiftKey, call: { id: message.id, dc: call.dc, hidden: call.hidden } });
+    // (Help asked for by whoever is helped, a talent of theirs: it is given as a reaction, at no action of the helper's turn.)
+    const asked = (call.use && (skill === call.skill)) ? findUse(call.use, actor) : null;
+    return rollUse(actor, skill, (asked && whom) ? { ...asked, action: "reaction" } : asked, { prompt: promptCheck, fast: event.shiftKey, call: { id: message.id, dc: call.dc, hidden: call.hidden } });
   });
 }
 
@@ -994,6 +1139,7 @@ export function registerSkillUses() {
   // What goes with it and lives in files of its own.
   import("./traitwork.mjs").then(m => m.registerTraitWork());
   import("./nativeair.mjs").then(m => m.registerNativeAir());
+  import("./learns.mjs").then(m => m.registerLearns());
   Hooks.once("ready", loadUses);
   // A use changed in the compendium is read again.
   for ( const hook of ["createItem", "updateItem", "deleteItem"] ) Hooks.on(hook, item => { if ( (item.type === "skillUse") && (item.pack === PACK) ) loadUses(); });
@@ -1009,5 +1155,5 @@ export function registerSkillUses() {
   Hooks.on("createChatMessage", answered);
   // (A check named as the answer only once it was made: a pilot's, for the craft.)
   Hooks.on("updateChatMessage", (message, changed) => { if ( changed.flags?.[ID]?.roll?.call ) answered(message); });
-  addTool("sagaCallCheck", { title: "SAGA.SkillUse.call.title", icon: "fa-solid fa-bullhorn", gm: true, open: () => openUsePanel(null) });
+  addTool("sagaCallCheck", { group: "encounter", title: "SAGA.SkillUse.call.title", icon: "fa-solid fa-bullhorn", gm: true, open: () => openUsePanel(null) });
 }

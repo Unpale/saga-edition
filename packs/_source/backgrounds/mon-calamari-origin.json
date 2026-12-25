@@ -17,6 +17,10 @@
     "language": "",
     "modifiers": [],
     "description": "<p>Raised on a world that is not the usual home of your species. Two of its relevant skills become class skills, and you know one of its two languages, Mon Calamarian or Quarrenese: add the one you choose to your languages.</p>",
-    "extraLanguages": 1
+    "extraLanguages": 1,
+    "homeOf": [
+      "Mon Calamari",
+      "Quarren"
+    ]
   }
 }

@@ -45,9 +45,12 @@
         "value": 0,
         "formula": "",
         "type": "",
-        "condition": "Honest: it cannot make Deception checks",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "barred",
+        "action": "",
+        "per": ""
       }
     ],
     "effects": [],

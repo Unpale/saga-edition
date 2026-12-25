@@ -21,8 +21,8 @@
     "steps": 0,
     "persistent": false,
     "prone": false,
-    "effect": "Thrown 6 squares in a random direction.",
-    "missEffect": "Thrown 3 squares in a random direction.",
+    "effect": "",
+    "missEffect": "",
     "recurs": "once",
     "recurrence": "Once per mine, when triggered.",
     "initiative": null,
@@ -40,11 +40,61 @@
         "ends": false
       }
     ],
-    "special": "Each mine fills 1 square. Place at least one mine per hero, more on large battlefields.",
-    "description": "<p>Hidden, unmarked mines that blow up under those who walk over them.</p>",
+    "special": "",
+    "description": "<p>Hidden, unmarked mines that blow up under those who walk over them.</p><p>Each mine fills 1 square.</p><p>Place at least one mine per hero, more on large battlefields.</p>",
     "kinds": [
       "contact"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "hit",
+        "margin": 0,
+        "label": "thrown 6 squares",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 6,
+        "moveWay": "random",
+        "setsHazard": "",
+        "attackMore": 0
+      },
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "thrown 3 squares",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 3,
+        "moveWay": "random",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

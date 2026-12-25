@@ -8,7 +8,8 @@ import { STARSHIPS } from "./organization-data.mjs";
 import { T, escape, cr, products, productOf, vendors, vendor, changeVendors, changeVendor, blankVendor, packs, packStock, savePack, dropPack, withStock, filtered, drawn, licenceOf, priceFor, costTo, waiveFees, forSale,
   haggle, haggleBonus, mayHaggle, haggleDc, bargainOf, haggledBy, clearHaggling, sizeName, snapshot, docOf, checkout, callPlayers, locked, setLocked, mayDeal } from "./shop.mjs";
 
-const ID = "saga-edition", SHOWN = 400;
+import { sellable, saleOf, sell } from "./selling.mjs";
+const ID = "saga-edition", SHOWN = 400, SELL = "#sell";
 const sign = n => `${n < 0 ? "−" : "+"}${Math.abs(n)}`;
 const D2 = () => foundry.applications.api.DialogV2;
 const form = (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object;
@@ -120,13 +121,14 @@ class Market extends ShopWindow {
       }).join("") || `<p class="hint none">${escape(T(shut ? "closed" : "noVendors"))}</p>`}</div></div>`;
     }
     const wares = forSale(v, all), shelves = [...new Set(wares.map(p => p.shelf))].sort();
-    if ( !shelves.includes(this.shelf) ) this.shelf = "";
+    if ( !shelves.includes(this.shelf) && !(this.shelf === SELL && actor && !v.issue) ) this.shelf = "";
+    const mine = (actor && !v.issue) ? actor.items.filter(sellable) : [];
     return `<div class="sh shop">${bar(`<button type="button" data-do="leave"><i class="fa-solid fa-chevron-left" inert></i> ${escape(T("allVendors"))}</button><b>${escape(v.name)}</b>${v.discount > 0 ? `<em class="off">${escape(T("off", { n: v.discount }))}</em>` : ""}`)}
       <div class="sh-cols">
         <aside class="keeper scrolls" data-keep="keeper"><img src="${escape(v.img)}" alt="">${v.keeper ? `<strong>${escape(v.keeper)}</strong>` : ""}<p>${escape(v.text)}</p>
           ${mayHaggle(v) ? `<p class="mood ${v.mood}">${escape(T(`mood.${v.mood}`))}</p>` : v.issue ? "" : `<p class="mood">${escape(T("noHaggling"))}</p>`}
-          <nav>${[["", T("everything"), wares.length], ...shelves.map(s => [s, s, wares.filter(p => p.shelf === s).length])].map(([k, label, n]) => `<button type="button" class="line${this.shelf === k ? " on" : ""}" data-do="shelf" data-k="${escape(k)}"><span>${escape(label)}</span><small>${n}</small></button>`).join("")}${shopLines(v)}</nav></aside>
-        <section class="wares"><div class="seek"><input type="search" data-f="find" value="${escape(this.find)}" placeholder="${escape(T("search"))}" autocomplete="off"></div><ul class="scrolls" data-keep="wares">${this.#rows(v, wares, actor)}</ul></section>
+          <nav>${[["", T("everything"), wares.length], ...shelves.map(s => [s, s, wares.filter(p => p.shelf === s).length])].map(([k, label, n]) => `<button type="button" class="line${this.shelf === k ? " on" : ""}" data-do="shelf" data-k="${escape(k)}"><span>${escape(label)}</span><small>${n}</small></button>`).join("")}${(actor && !v.issue) ? `<button type="button" class="line${this.shelf === SELL ? " on" : ""}" data-do="shelf" data-k="${SELL}"><span><i class="fa-solid fa-coins" inert></i> ${escape(T("sellYours"))}</span><small>${mine.length}</small></button>` : ""}${shopLines(v)}</nav></aside>
+        <section class="wares"><div class="seek"><input type="search" data-f="find" value="${escape(this.find)}" placeholder="${escape(T("search"))}" autocomplete="off"></div><ul class="scrolls" data-keep="wares">${this.shelf === SELL ? this.#mine(mine) : this.#rows(v, wares, actor)}</ul></section>
         <aside class="slip">${this.#bill(v, all, actor)}</aside>
       </div></div>`;
   }
@@ -140,6 +142,14 @@ class Market extends ShopWindow {
         <span class="price">${c.price < c.was ? `<s>${escape(cr(c.was))}</s> ` : ""}${escape(cr(c.price))}</span><button type="button" class="put" data-do="add" data-k="${escape(p.key)}" aria-label="${escape(T("addOne", { name: p.name }))}">${n ? `<b>${n}</b>` : ""}<i class="fa-solid fa-plus" inert></i></button>
         ${p.one ? `<span class="one">${escape(T("onlyOne"))}</span>` : ""}${this.open === p.key ? this.detail : ""}</li>`;
     }).join("") + (list.length > SHOWN ? `<li class="more hint">${escape(T("more", { n: list.length - SHOWN }))}</li>` : "") || `<li class="hint none">${escape(T("nothing"))}</li>`;
+  }
+
+  /** What the character could sell here: each thing they carry that has a price, and what it fetches. */
+  #mine(list) {
+    const low = this.find.trim().toLowerCase();
+    return list.filter(i => !low || i.name.toLowerCase().includes(low)).sort((a, b) => a.name.localeCompare(b.name)).map(i => { const n = i.system.quantity ?? 1;
+      return `<li class="ware"><img src="${escape(i.img)}" alt="" loading="lazy"><span class="name">${escape(i.name)}${n > 1 ? ` <small>${n}</small>` : ""}</span>
+        <span class="price">${escape(cr(saleOf(i, 1)))}</span><button type="button" class="put" data-do="sell" data-k="${i.id}" aria-label="${escape(T("sellThis", { name: i.name }))}" data-tooltip="${escape(T("sellThis", { name: i.name }))}"><i class="fa-solid fa-coins" inert></i></button></li>`; }).join("") || `<li class="hint none">${escape(T("sellNone"))}</li>`;
   }
 
   /** What is in the cart and still for sale. */
@@ -184,6 +194,7 @@ class Market extends ShopWindow {
       case "look": await this.look(k, v); break;
       case "add": this.cart[k] = productOf(all, v, k)?.one ? 1 : (this.cart[k] ?? 0) + 1; break;
       case "less": this.cart[k] = Math.max(0, (this.cart[k] ?? 0) - 1); break;
+      case "sell": if ( v && actor?.items.get(k) ) await sell(actor, actor.items.get(k), null, { to: v }); break;
       case "drop": delete this.cart[k]; break;
       case "haggle": case "calm": if ( v && actor ) { const b = await haggle(actor, v, productOf(all, v, k), { calm: what === "calm" }); if ( !b ) return; this.fresh = k; await this.render(); this.fresh = ""; return; } break;
       case "pay": if ( v && actor && await checkout(actor, v, this.#lines(v, all)) ) { this.carts[`${v.id}|${actor.id}`] = {}; if ( !v.issue ) ui.notifications.info(T("thanks", { name: v.keeper || v.name })); } break;

@@ -32,20 +32,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Force Detector: 5 rounds and DC 15 to learn whether the target has the Force Sensitivity feat",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Tests a living being for Force sensitivity. Using it takes 5 rounds and a DC 15 Use Computer check; on a success it shows whether the target has the Force Sensitivity feat.</p>",
     "stackable": false,
-    "size": "small"
+    "size": "small",
+    "grantsUses": [
+      "use-computer-force-detector-reading"
+    ]
   },
   "effects": [],
   "folder": null,

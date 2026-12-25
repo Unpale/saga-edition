@@ -978,7 +978,8 @@
         "quantity": 1,
         "tags": [
           "blaster"
-        ]
+        ],
+        "damageMisc": 2
       },
       "effects": [],
       "folder": null,

@@ -80,45 +80,6 @@
         "against": [
           "energy"
         ]
-      },
-      {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Low-light vision (with Armor Proficiency (Heavy))",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "type": "equipment"
-      },
-      {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Life support for up to 24 hours in vacuum or hostile environments",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
@@ -126,7 +87,11 @@
       "lowLightVision"
     ],
     "description": "<p>DR 2 against Energy attacks. Helmet gives comlink and low-light vision with Armor Proficiency (Heavy). Up to 24 hours of life support in vacuum or hostile environments.</p>",
-    "helmet": true
+    "helmet": true,
+    "immune": [
+      "vacuum",
+      "atmosphere"
+    ]
   },
   "effects": [],
   "folder": null,

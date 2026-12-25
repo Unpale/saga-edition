@@ -53,24 +53,35 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.pilot",
-        "value": 0,
-        "condition": "Concealed hangar: a vehicle enters or leaves the bay with two full-round actions",
+        "target": "checkDc",
+        "value": 30,
+        "condition": "to spot it from outside",
         "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.stealth",
-        "value": 0,
-        "condition": "Concealed hangar: spotting it from outside the ship takes a DC 30 Perception check; a thorough internal search reveals it",
-        "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "perception-notice-targets",
+          "perception-search"
+        ]
       }
     ],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A hangar hidden from outside view, with space worked out as for a standard Hangar Bay (cost modifier divided by 50 units; Huge 1, Gargantuan 5, Colossal 20). Recognising it from outside takes a DC 30 Perception check, though a thorough search inside the ship finds it. Entering or leaving takes a vehicle two full-round actions.</p>"
+    "description": "<p>A hangar hidden from outside view, with space worked out as for a standard Hangar Bay (cost modifier divided by 50 units; Huge 1, Gargantuan 5, Colossal 20). Recognising it from outside takes a DC 30 Perception check, though a thorough search inside the ship finds it. Entering or leaving takes a vehicle two full-round actions.</p>",
+    "bayAction": "fullRound",
+    "bayTimes": 2
   },
   "effects": [],
   "folder": null,

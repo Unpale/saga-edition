@@ -34,8 +34,8 @@
         "ends": true
       }
     ],
-    "special": "A creature killed by radiation can be revived, but reviving it does not remove the radiation; that must be treated separately.",
-    "description": "<p>Mild radiation exposure; the attack ignores damage reduction and shield rating.</p>",
+    "special": "",
+    "description": "<p>Mild radiation exposure; the attack ignores damage reduction and shield rating.</p><p>A creature killed by radiation can be revived, but reviving it does not remove the radiation; that must be treated separately.</p>",
     "kinds": [
       "radiation"
     ],

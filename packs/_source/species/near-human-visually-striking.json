@@ -44,7 +44,7 @@
         "value": 0,
         "formula": "max(0, @abilities.cha.mod)",
         "type": "",
-        "condition": "against Humans, Near-Humans and similar humanoids (Visually Striking: Charisma bonus doubled)",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -57,8 +57,11 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
-        "action": ""
+        "action": "",
+        "targetIs": [
+          "species:human",
+          "species:near-human"
+        ]
       }
     ],
     "effects": [],

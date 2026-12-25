@@ -41,29 +41,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.pilot",
-        "value": 0,
-        "condition": "Droid Socket: may pilot or copilot with the pilot's permission (not needed if the pilot is unconscious); weapons and unapproved jumps are locked unless the pilot overrides",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Droid Socket: may use the ship's computer, sensors, communications, shields and hyperdrive through the socket",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Droid Socket: limited jury-rig and repair checks on the ship's systems, at the Gamemaster's discretion",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Astromech droids only. From the socket the droid can pilot or copilot (with the pilot's permission, not needed if the pilot is unconscious), run shields as system operator, reroute power as engineer, make limited Mechanics repairs, use the ship's computer, comms, sensors and hyperdrive, and trigger ejection with permission (the droid is launched at speed 12). Firing weapons and unapproved hyperspace jumps are locked unless the pilot overrides.</p>",

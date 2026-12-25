@@ -790,7 +790,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +17 to hit, 2d6+15.</p>"
+        "description": "<p>Listed at +17 to hit, 2d6+15.</p>",
+        "damageMisc": 1
       },
       "_id": "244cf94ff44861a9",
       "folder": null,
@@ -809,7 +810,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>2 of them. Listed at +17 to hit, 1d8+15.</p>"
+        "description": "<p>2 of them. Listed at +17 to hit, 1d8+15.</p>",
+        "damageMisc": 1
       },
       "_id": "502235f848498772",
       "folder": null,
@@ -916,7 +918,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "damageMisc": 5
       },
       "effects": [],
       "folder": null,

@@ -40,7 +40,11 @@
         "value": 15,
         "condition": "to hide an HX2 Antipersonnel Mine while emplacing it",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "stealth-conceal-item",
+          "mechanics-handle-explosives"
+        ]
       }
     ],
     "effects": [],

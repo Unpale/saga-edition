@@ -23,7 +23,8 @@
         "damage": "3d8",
         "damageKind": "force"
       }
-    ]
+    ],
+    "special": ""
   },
   "flags": {
     "saga-edition": {

@@ -23,7 +23,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A Force-sensitive member may take talents from the White Current Adept talent tree when they would gain a talent. To join: Special.</p>"
+    "description": "<p>A Force-sensitive member may take talents from the White Current Adept talent tree when they would gain a talent. To join: Special.</p>",
+    "gmJudges": true
   },
   "effects": [],
   "folder": null,

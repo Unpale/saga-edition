@@ -28,12 +28,16 @@
   {{#if tongues.allowed}}<span class="hint{{#if tongues.over}} overdue{{/if}}">{{localize "SAGA.Language.count" chosen=tongues.chosen allowed=tongues.allowed}}</span>{{/if}}
   <button type="button" class="roll" data-action="addLanguage"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Language.add"}}</button></div>
 <div class="saga-senses">
-  {{#each tongues.given}}<span class="sense" data-tooltip="{{localize 'SAGA.Language.from' source=from}}">{{name}}</span>{{/each}}
+  {{#each tongues.given}}<span class="sense{{#unless speaks}} heard{{/unless}}" data-tooltip="{{tip}}">{{#unless speaks}}<i class="fa-solid fa-ear-listen" inert></i> {{/unless}}{{name}}</span>{{/each}}
   {{#each tongues.own}}
-  <span class="sense own">
-    <input type="text" list="saga-languages-{{@root.actor.id}}" data-language data-index="{{index}}" value="{{name}}" aria-label="{{localize 'SAGA.Language.name'}}">
+  <span class="sense own{{#unless speaks}} heard{{/unless}}">
+    <a data-action="toggleHeard" data-index="{{index}}" data-tooltip="{{tip}}" aria-label="{{tip}}"><i class="fa-solid {{#if speaks}}fa-comment{{else}}fa-ear-listen{{/if}}" inert></i></a>
+    <span class="name">{{name}}</span>
     <a data-action="removeLanguage" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}" aria-label="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-xmark" inert></i></a>
   </span>
   {{/each}}
-  <datalist id="saga-languages-{{actor.id}}">{{#each tongues.common}}<option value="{{this}}"></option>{{/each}}</datalist>
+  {{#if tongues.translator}}
+  <button type="button" class="roll" data-action="translateLanguage" data-tooltip="{{localize 'SAGA.Language.translateTip' dc=tongues.translator.dc}}"><i class="fa-solid fa-language" inert></i> {{tongues.translator.name}}</button>
+  {{#each tongues.translator.failed}}<span class="sense own heard" data-tooltip="{{localize 'SAGA.Language.unknownToUnit'}}"><s>{{this}}</s> <a data-action="forgetTranslated" data-name="{{this}}" data-tooltip="{{localize 'COMMON.Delete'}}" aria-label="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-xmark" inert></i></a></span>{{/each}}
+  {{/if}}
 </div>

@@ -18,7 +18,7 @@
     ],
     "recurs": "turnStart",
     "recurrence": "2d4 acid damage at the start of each of its turns, with no attack roll, until washed off or treated.",
-    "special": "Range 5 squares, one target.",
+    "special": "",
     "skills": [
       {
         "skill": "treatInjury",
@@ -29,7 +29,8 @@
       }
     ],
     "damageType": "acid",
-    "againSure": true
+    "againSure": true,
+    "range": 5
   },
   "flags": {
     "saga-edition": {

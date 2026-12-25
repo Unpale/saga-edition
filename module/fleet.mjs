@@ -23,10 +23,11 @@ const ID = "saga-edition";
 /*  Pure parts                                  */
 /* -------------------------------------------- */
 
-/** How many squares apart two spaces are: beside each other is 1, sharing a square is 0. */
+/** How many squares apart two spaces are: beside each other is 1 (a corner too), sharing a square is 0; beyond that a diagonal step counts as two. */
 export function apart(a, b) {
-  const gap = Math.max(a.i - (b.i + b.w), b.i - (a.i + a.w), a.j - (b.j + b.h), b.j - (a.j + a.h));
-  return (gap < 0) ? 0 : Math.round(gap) + 1;
+  const off = gap => (gap < -1e-6) ? 0 : Math.round(gap) + 1;
+  const across = off(Math.max(a.i - (b.i + b.w), b.i - (a.i + a.w))), down = off(Math.max(a.j - (b.j + b.h), b.j - (a.j + a.h)));
+  return (Math.max(across, down) <= 1) ? Math.max(across, down) : across + down;
 }
 
 /** Whether a space is reached by an area this many squares round another: any of it, or (wholly) all of it. */
@@ -53,6 +54,40 @@ export function blockSquares(at, n) {
 /** Whether a space covers any of these squares. */
 export const onSquares = (space, squares) => squares.some(s => (s.i + 1 > space.i + 1e-6) && (s.i < space.i + space.w - 1e-6)
   && (s.j + 1 > space.j + 1e-6) && (s.j < space.j + space.h - 1e-6));
+
+/**
+ * Where a craft may come to rest when something moves it so many squares (top left corners, in squares):
+ *   free     anywhere within reach
+ *   toward   on the straight line at the other craft, as far as alongside it
+ *   through  on that line, beyond the other craft's space
+ *   past     anywhere within reach clear of the other craft's space, the straight way there crossing it
+ */
+export function moveSpots(kind, me, them, squares) {
+  const out = [], n = Math.max(0, Math.floor(squares));
+  const clear = s => !them || (s.i + me.w <= them.i + 1e-6) || (s.i >= them.i + them.w - 1e-6) || (s.j + me.h <= them.j + 1e-6) || (s.j >= them.j + them.h - 1e-6);
+  if ( (kind === "free") || (kind === "past") ) {
+    const crosses = s => { for ( let k = 1; k < 24; k++ ) { const x = me.i + (me.w / 2) + ((s.i - me.i) * k / 24), y = me.j + (me.h / 2) + ((s.j - me.j) * k / 24);
+      if ( (x > them.i) && (x < them.i + them.w) && (y > them.j) && (y < them.j + them.h) ) return true; } return false; };
+    for ( let di = -n; di <= n; di++ ) for ( let dj = -n; dj <= n; dj++ ) {
+      const s = { i: me.i + di, j: me.j + dj };
+      if ( (di || dj) && ((kind === "free") || (them && clear(s) && crosses(s))) ) out.push(s);
+    }
+    return out;
+  }
+  if ( !them ) return out;
+  const di = (them.i + (them.w / 2)) - (me.i + (me.w / 2)), dj = (them.j + (them.h / 2)) - (me.j + (me.h / 2)), steps = Math.max(Math.abs(di), Math.abs(dj));
+  if ( !steps ) return out;
+  let met = false;
+  for ( let k = 1; k <= n; k++ ) {
+    const s = { i: me.i + Math.round(di / steps * k), j: me.j + Math.round(dj / steps * k) };
+    if ( !clear(s) ) { met = true; if ( kind === "toward" ) break; continue; }
+    if ( (kind === "toward") || met ) out.push(s);
+  }
+  return out;
+}
+
+/** Of those spots, the one whose middle is nearest a point of the map (in squares). Null: there is none. */
+export const nearestSpot = (spots, me, at) => spots.reduce((best, s) => (!best || (Math.hypot(s.i + (me.w / 2) - at.i, s.j + (me.h / 2) - at.j) < Math.hypot(best.i + (me.w / 2) - at.i, best.j + (me.h / 2) - at.j))) ? s : best, null);
 
 /** The best of a maneuver's results that a number reaches. Null: none. */
 export function tierAt(tiers, value) {
@@ -503,6 +538,36 @@ export function registerFleet() {
   for ( const hook of ["createToken", "deleteToken"] ) Hooks.on(hook, () => soon());
   Hooks.on("updateActor", (actor, changed) => { const f = changed.flags?.[ID]; if ( f && Object.keys(f).some(key => /tactic/.test(key)) ) soon(); });
   Hooks.on("deleteItem", item => { if ( (item.type === "vehicleSystem") && (item.system.category === "tactic") ) soon(); });
+  // A smoke screen (an area that does "smoke"): whoever of the creatures inside makes a Stealth check has concealment while the smoke is on them.
+  Hooks.on("createActiveEffect", (effect, options, userId) => {
+    const f = effect.flags?.[ID], actor = effect.parent;
+    if ( (userId !== game.user.id) || !(f?.fleet ?? []).includes("smoke") || !actor || isVehicle(actor) ) return;
+    const ship = lookup(String(f.tactic ?? "").split("|")[0]);
+    foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), flags: { [ID]: { smoke: { actor: actor.uuid, effect: effect.id } } },
+      content: `<div class="saga-effect-card"><p>${foundry.utils.escapeHTML(V("did.inSmoke", { name: actor.name, ship: ship?.name ?? effect.name }))}</p><button type="button" data-saga-smoke><i class="fa-solid fa-dice-d20" inert></i> ${foundry.utils.escapeHTML(V("did.smokeCheck"))}</button></div>` });
+  });
+  Hooks.on("deleteActiveEffect", (effect, options, userId) => {
+    if ( (userId !== game.user.id) || !(effect.flags?.[ID]?.fleet ?? []).includes("smoke") ) return;
+    const mine = [...(effect.parent?.effects ?? [])].filter(e => e.flags?.[ID]?.smokeOf === effect.id).map(e => e.id);
+    if ( mine.length ) effect.parent.deleteEmbeddedDocuments("ActiveEffect", mine);
+  });
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    const smoke = message.flags?.[ID]?.smoke, button = smoke ? html.querySelector("[data-saga-smoke]") : null;
+    if ( button ) button.addEventListener("click", async () => {
+      const actor = lookup(smoke.actor);
+      if ( !actor?.isOwner ) return ui.notifications.warn("SAGA.Roll.notYours", { localize: true });
+      if ( !actor.effects.has(smoke.effect) ) return ui.notifications.warn(V("refuse.noSmoke", { name: actor.name }));
+      const { rollUse, findUse } = await import("./skilluse.mjs"), { promptCheck } = await import("./rolls.mjs");
+      const card = await rollUse(actor, "stealth", findUse("stealth-sneak", actor), { prompt: promptCheck });
+      const total = card?.flags?.[ID]?.roll?.total;
+      if ( !Number.isFinite(total) ) return;
+      // (Concealment from everyone, kept until the smoke is no longer on them.)
+      const had = [...actor.effects].filter(e => e.flags?.[ID]?.smokeOf === smoke.effect).map(e => e.id);
+      if ( had.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", had);
+      await actor.createEmbeddedDocuments("ActiveEffect", [{ name: V("did.smokeHides"), img: "icons/svg/blind.svg", statuses: ["concealed"], flags: { [ID]: { smokeOf: smoke.effect } } }]);
+      return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${foundry.utils.escapeHTML(V("did.smokeHidden", { name: actor.name, total }))}</p>` });
+    });
+  });
   Hooks.on("renderChatMessageHTML", (message, html) => {
     const pick = message.flags?.[ID]?.tacticPick;
     if ( pick ) for ( const button of html.querySelectorAll("[data-saga-tactic-pick]") ) button.addEventListener("click", async () => {

@@ -48,13 +48,6 @@
         "condition": "Tactician Battle Computer: standard action to give +2 on the next attack to allies up to Intelligence modifier (minimum 1)",
         "group": "",
         "useSkill": ""
-      },
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Tactician Battle Computer: DC 20 to restart it after the droid picks up a weapon without a transceiver",
-        "group": "",
-        "useSkill": ""
       }
     ],
     "effects": [
@@ -83,7 +76,10 @@
     "rules": [],
     "description": "<p>As a standard action the droid analyses the fight and gives a +2 bonus on the next attack roll of a number of allies equal to its Intelligence modifier (minimum 1); an ally loses it if it has not attacked by the end of its next turn. Works only with ranged weapons fitted with its transceivers. If the droid picks up a weapon without one, the computer shuts down until restarted with a DC 20 Mechanics check.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "grantsUses": [
+      "mechanics-restart-battle-computer"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -68,10 +68,11 @@
         "trained": true
       },
       "perception": {
-        "trained": true
+        "trained": true,
+        "misc": -2
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 6/Elite Trooper 6</p><p>Dark Side Score 13</p><ul><li>Carries: Royal Guard Armor (As Ceremonial Armor with Helmet Package (+7 Reflex; +2 Perception, Low-Light Vision), Double Vibroblade, Heavy Blaster Pistol, Comlink (Encrypted, Long-Range, Miniaturized, Holo Capability), Utility Belt with Medpac</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Perception: +18 here, +16 printed</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 6/Elite Trooper 6</p><p>Dark Side Score 13</p>"
   },
   "prototypeToken": {
     "name": "Imperial Sovereign Protector",
@@ -1893,6 +1894,105 @@
       "effects": [],
       "folder": null,
       "sort": 0,
+      "flags": {}
+    },
+    {
+      "_id": "a96cb7220de1cc19",
+      "name": "Comlink, Long-Range",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Communications",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 1,
+        "cost": 250,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Transceiver with a range of 200 km or high orbit; needs a backpack-sized comset unless miniaturized to wrist size. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
+        "stackable": false,
+        "size": "diminutive"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 701000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "af5a2f60413d6737",
+      "name": "Utility Belt",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Tools",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 4,
+        "cost": 500,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A belt of ten pouches, each holding up to 0.5 kg. As sold it holds three ration packs, a medpac, a tool kit, a power pack, an energy cell, a glow rod, a short-range comlink and a liquid cable dispenser with a small grappling hook.</p>",
+        "stackable": false,
+        "size": "tiny",
+        "hazard": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 778000,
+      "ownership": {
+        "default": 0
+      },
       "flags": {}
     }
   ],

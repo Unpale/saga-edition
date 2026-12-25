@@ -39,7 +39,10 @@
         "condition": "to locate surveillance devices within 6 squares while the detector is active",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "onlyFor": [
+          "search"
+        ]
       }
     ],
     "effects": [],

@@ -32,12 +32,21 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "A buffer in the tunnel has 10 hit points: if one is damaged, use Power Diffusion Tunnel (Damaged Buffer).",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A corridor of buffers through which surplus power is bled off.</p>"
+    "description": "<p>A corridor of buffers through which surplus power is bled off.</p>",
+    "object": {
+      "reflex": null,
+      "fortitude": null,
+      "hp": 10,
+      "dr": null,
+      "threshold": null,
+      "breakDc": null
+    },
+    "then": "Power Diffusion Tunnel (Damaged Buffer)"
   }
 }

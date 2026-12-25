@@ -23,10 +23,14 @@
     "take10": true,
     "take20": true,
     "retry": "",
-    "success": "You clear a height in meters equal to your result divided by 12; a pole halves the DC and the lack of a 4-square running start doubles it.",
+    "success": "You clear 1 square (1.5 m) of height for every 18 points of the result; half as high without a 4-square running start, twice as high with a pole. The distance is part of your movement.",
     "failure": "",
     "tiers": [],
     "description": "<p>Make a running jump upward. The DC is the height cleared in meters times 12 (18 for a 1.5 m square). The DC is halved if you vault with a pole of sufficient height and doubled without a running start of at least 4 squares. Distance jumped counts against your movement for the round. Taking 20 is only possible when falling carries no danger.</p>",
-    "common": true
+    "common": true,
+    "leapPer": 18,
+    "leapRunUp": 4,
+    "leapPole": true,
+    "leapOnMap": false
   }
 }

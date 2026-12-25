@@ -53,6 +53,7 @@
     "description": "<p>Unearth major news stories and popular local rumors. A higher result, together with 50 credits in bribes, gives the detailed unclassified facts of a story or tells whether a rumor is true. Each check represents 1d6 hours of asking around; a trained character may halve that time by raising the DC by 10, declared before rolling. A successful Haggle can cut the cost.</p>",
     "common": true,
     "takes": "1d6",
-    "takesUnit": "hour"
+    "takesUnit": "hour",
+    "learns": "gm"
   }
 }

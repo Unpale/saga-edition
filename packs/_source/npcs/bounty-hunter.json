@@ -66,7 +66,7 @@
     "skills": {
       "perception": {
         "trained": true,
-        "misc": 0
+        "misc": 2
       },
       "survival": {
         "trained": true
@@ -1603,7 +1603,8 @@
         ],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "damageMisc": 1
       },
       "effects": [],
       "folder": null,

@@ -58,7 +58,10 @@
         "condition": "to gain information using the HoloNet transceiver",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "onlyFor": [
+          "use-computer-access-information"
+        ]
       }
     ],
     "effects": [],

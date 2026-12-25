@@ -29,6 +29,7 @@
     "description": "<p>Detect the hole in the Force created by one or more Yuuzhan Vong near you.</p>",
     "common": true,
     "granted": false,
-    "shortcut": "force"
+    "shortcut": "force",
+    "learns": "gm"
   }
 }

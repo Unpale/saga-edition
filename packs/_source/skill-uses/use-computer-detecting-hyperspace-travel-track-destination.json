@@ -33,6 +33,7 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Measure the residual radiation left by a ship that has fled into hyperspace, along with its angle of departure, to work out its most likely destination. The radiation lingers for several hours; each hour since the jump raises the DC by 5.</p>",
-    "common": false
+    "common": false,
+    "learns": "gm"
   }
 }

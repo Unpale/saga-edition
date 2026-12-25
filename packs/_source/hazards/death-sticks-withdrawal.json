@@ -39,7 +39,7 @@
         "ends": true
       }
     ],
-    "special": "Short of breaking the addiction, only another death stick removes the persistent condition.",
+    "special": "",
     "kinds": [
       "ingested"
     ],
@@ -47,6 +47,7 @@
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>What an addict suffers without the drug.</p>"
+    "description": "<p>What an addict suffers without the drug.</p>",
+    "persistentNote": "only another death stick, short of breaking the addiction"
   }
 }

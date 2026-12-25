@@ -39,6 +39,7 @@
     "retryPer": "target",
     "consumes": [],
     "effects": [],
-    "reach": 1
+    "reach": 1,
+    "learns": "gm"
   }
 }

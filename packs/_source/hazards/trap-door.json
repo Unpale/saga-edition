@@ -54,14 +54,15 @@
         "ends": false
       }
     ],
-    "special": "It may lead to a cell, or to something worse. The skill DCs are for a station of CL 8 and change with the CL.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A hatch in the floor that drops trespassers into another part of the station.</p>",
+    "description": "<p>A hatch in the floor that drops trespassers into another part of the station.</p><p>It may lead to a cell, or to something worse.</p>",
     "scales": true,
-    "inZone": "enter"
+    "inZone": "enter",
+    "then": "Falling Damage"
   }
 }

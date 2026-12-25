@@ -49,13 +49,13 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": 1
       },
       "fortitude": {
-        "misc": 0
+        "misc": -10
       },
       "will": {
-        "misc": 0
+        "misc": -8
       }
     },
     "skills": {
@@ -81,7 +81,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Scout 5/Scoundrel 5/Force Adept 5</p><p>Dark Side Score 12</p><ul><li>Carries: Greater Force Talisman</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 31 here, 32 printed</li><li>Fortitude: 29 here, 19 printed</li><li>Will: 30 here, 22 printed</li></ul>"
+    "notes": "<p>Medium Human Scout 5/Scoundrel 5/Force Adept 5</p><p>Dark Side Score 12</p>"
   },
   "prototypeToken": {
     "name": "Emperor's Hand",

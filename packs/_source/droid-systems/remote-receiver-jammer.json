@@ -41,15 +41,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Remote Receiver Jammer (standard action): compare the result to the Will Defense of each droid with a remote receiver and no backup processor; if it equals or beats it, that droid takes no actions and is flat-footed until its next turn. Repeat each turn",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Remote Receiver Jammer",
@@ -68,7 +60,10 @@
     "rules": [],
     "description": "<p>Standard action: make a Use Computer check that affects every droid with a remote receiver and no backup processor (the jammer's range is very short). At the start of each affected droid's turn, if the check equals or beats its Will Defense, that droid can take no actions and is flat-footed until the start of its next turn. The jammer must be activated again each turn with a new check.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "grantsUses": [
+      "use-computer-jam-remote-receivers"
+    ]
   },
   "effects": [],
   "folder": null,

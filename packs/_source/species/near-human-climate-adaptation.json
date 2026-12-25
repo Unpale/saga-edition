@@ -90,7 +90,9 @@
     "actionTimes": 1,
     "knows": [
       "Basic"
-    ]
+    ],
+    "picks": "climate",
+    "chosen": ""
   },
   "effects": [],
   "folder": null,

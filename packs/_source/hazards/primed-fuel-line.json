@@ -45,11 +45,19 @@
         "ends": false
       }
     ],
-    "special": "Can be set off by an attack (Reflex Defense 20, DR 5, 10 hit points). Characters next to the doors or on the lower level have cover against the blast (+5 to Reflex Defense, no damage on a miss).",
-    "description": "<p>A fuel line rigged to explode when someone walks beneath it.</p>",
+    "special": "",
+    "description": "<p>A fuel line rigged to explode when someone walks beneath it.</p><p>Characters next to the doors or on the lower level have cover against the blast (+5 to Reflex Defense, no damage on a miss).</p>",
     "kinds": [
       "contact"
     ],
-    "grade": null
+    "grade": null,
+    "object": {
+      "reflex": 20,
+      "fortitude": null,
+      "hp": 10,
+      "dr": 5,
+      "threshold": null,
+      "breakDc": null
+    }
   }
 }

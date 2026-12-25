@@ -59,13 +59,13 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": 1
       },
       "fortitude": {
         "misc": 0
       },
       "will": {
-        "misc": 0
+        "misc": -1
       }
     },
     "skills": {
@@ -80,7 +80,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Large Human Nonheroic 6/Soldier 4/Scoundrel 1</p><p>Dark Side Score 4</p><ul><li>Carries: Wrist-Blades or Laser Cutters</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 21 here, 22 printed</li><li>Will: 17 here, 16 printed</li></ul>"
+    "notes": "<p>Large Human Nonheroic 6/Soldier 4/Scoundrel 1</p><p>Dark Side Score 4</p>"
   },
   "prototypeToken": {
     "name": "Spacetrooper",
@@ -1781,7 +1781,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +10 to hit, 2d6+2.</p>"
+        "description": "<p>Listed at +10 to hit, 2d6+2.</p>",
+        "damageMisc": -2
       },
       "_id": "b61026ada34a397e",
       "folder": null,
@@ -1800,7 +1801,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +10 to hit, 2d6+2.</p>"
+        "description": "<p>Listed at +10 to hit, 2d6+2.</p>",
+        "damageMisc": -2
       },
       "_id": "2b9a407505b77cf3",
       "folder": null,

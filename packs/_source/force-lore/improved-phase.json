@@ -17,23 +17,14 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "Improved Phase: one move action may end in an occupied square; the turn must still end in a legal, unoccupied square",
-        "group": "",
-        "useSkill": "",
-        "onlyFor": [
-          "Phase"
-        ]
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
     "description": "<p>While using Phase, one of your move actions may end in an occupied square. You must still finish your turn in a legal, unoccupied square.</p>",
-    "rules": []
+    "rules": [
+      "phaseStopsInside"
+    ]
   },
   "effects": [],
   "folder": null,

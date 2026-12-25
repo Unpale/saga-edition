@@ -78,7 +78,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Zabrak Scoundrel 4</p><p>Dark Side Score 4</p><p>Attack options: Sneak Attack (+2d6)</p><ul><li>Carries: Baton</li><li>Carries: Cloak</li></ul>"
+    "notes": "<p>Medium Zabrak Scoundrel 4</p><p>Dark Side Score 4</p><p>Attack options: Sneak Attack (+2d6)</p><ul><li>Carries: Cloak</li></ul>"
   },
   "prototypeToken": {
     "name": "Assassin (CL 4)",

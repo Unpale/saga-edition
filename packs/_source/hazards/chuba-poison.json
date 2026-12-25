@@ -38,12 +38,39 @@
         "ends": true
       }
     ],
-    "special": "If the attack beats Fortitude by 10 or more, the step is a persistent condition that lasts until three separate DC 20 Treat Injury checks succeed.",
+    "special": "",
     "description": "<p>An ingested poison that can bring on a stroke.</p>",
     "kinds": [
       "ingested",
       "poison"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "margin",
+        "margin": 10,
+        "label": "the step is persistent",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": true,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ],
+    "persistentNote": "until three separate DC 20 Treat Injury checks succeed"
   }
 }

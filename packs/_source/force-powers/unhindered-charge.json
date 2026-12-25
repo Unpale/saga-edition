@@ -181,7 +181,7 @@
     ],
     "description": "<p>Lightsaber form power. You move toward an enemy, ignoring difficult terrain and low obstacles, for a distance set by the check. If you end within reach of that enemy you may make one lightsaber melee attack against it.</p>",
     "attacks": 1,
-    "range": 1
+    "range": 0
   },
   "effects": [],
   "folder": null,

@@ -51,19 +51,14 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.acrobatics",
-        "value": 0,
-        "condition": "Escape pods: when the ship is destroyed, a surviving character makes a DC 20 Acrobatics check to reach a pod; on a failure they are stuck in wreckage with about an hour of air and heat",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A bay of upgraded escape craft: it holds a number of large lifeboats equal to the ship's cost modifier divided by 100, and several bays can be fitted. Each lifeboat supports up to 50 Medium creatures for 2 months, carries survival gear, and has a Class 15 hyperdrive with fuel for one jump. When the ship is destroyed, a survivor not already aboard a pod needs a DC 20 Acrobatics check to reach one.</p>"
+    "description": "<p>A bay of upgraded escape craft: it holds a number of large lifeboats equal to the ship's cost modifier divided by 100, and several bays can be fitted. Each lifeboat supports up to 50 Medium creatures for 2 months, carries survival gear, and has a Class 15 hyperdrive with fuel for one jump. When the ship is destroyed, a survivor not already aboard a pod needs a DC 20 Acrobatics check to reach one.</p>",
+    "grantsUses": [
+      "acrobatics-reach-escape-pod"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -36,9 +36,37 @@
         "ends": false
       }
     ],
-    "special": "If the attack beats Reflex Defense by 5 or more, the target is also immobilized beneath the snow.",
+    "special": "",
     "description": "<p>A slide of snow and ice set off by noise that buries those in its path.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "margin",
+        "margin": 5,
+        "label": "buried under the snow",
+        "statuses": [
+          "immobilized"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

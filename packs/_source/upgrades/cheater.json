@@ -46,7 +46,11 @@
         "value": 0,
         "condition": "Cheater: opposed by observers' Perception to hide its use; add the size bonus of the item it is built into (+10 for a Fine item)",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "deception-cheat",
+          "stealth-sleight-of-hand"
+        ]
       }
     ],
     "effects": [],

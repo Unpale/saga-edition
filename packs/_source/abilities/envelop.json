@@ -31,7 +31,8 @@
         "whileHeld": true,
         "holdsUpTo": 4
       }
-    ]
+    ],
+    "special": ""
   },
   "flags": {
     "saga-edition": {

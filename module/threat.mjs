@@ -27,10 +27,15 @@ const ID = "saga-edition";
 /*  Pure parts                                  */
 /* -------------------------------------------- */
 
-/** How many squares apart two spaces are: next to each other is 1, sharing a square is 0. Spaces are { x, y, w, h } in pixels. */
+/**
+ * How many squares apart two spaces are: next to each other is 1 (corner to corner too), sharing a square is 0. Beyond that every
+ * diagonal step counts as two squares, as the rules count along a diagonal: so many across and so many down are added.
+ * Spaces are { x, y, w, h } in pixels.
+ */
 export function squaresApart(a, b, grid) {
-  const gap = Math.max(a.x - (b.x + b.w), b.x - (a.x + a.w), a.y - (b.y + b.h), b.y - (a.y + a.h));
-  return gap < 0 ? 0 : Math.round(gap / grid) + 1;
+  const off = gap => (gap < -1e-6) ? 0 : Math.round(gap / grid) + 1;
+  const across = off(Math.max(a.x - (b.x + b.w), b.x - (a.x + a.w))), down = off(Math.max(a.y - (b.y + b.h), b.y - (a.y + a.h)));
+  return (Math.max(across, down) <= 1) ? Math.max(across, down) : across + down;
 }
 
 /**
@@ -59,6 +64,15 @@ export function canOpportunity(weapon, rules = []) {
 export function opportunityLimit(rules = [], dexMod = 0) {
   const has = key => (rules instanceof Set) ? rules.has(key) : rules.includes(key);
   return 1 + (has("combatReflexes") ? Math.max(0, dexMod) : 0);
+}
+
+/**
+ * How far one place is from another, in squares, by so many across and so many down: the next square is 1 (a corner too); beyond that
+ * every diagonal step counts as two, so the two are added.
+ */
+export function squaresOff(across, down) {
+  const a = Math.abs(across), d = Math.abs(down);
+  return (Math.max(a, d) <= 1) ? Math.round(Math.max(a, d)) : Math.round(a + d);
 }
 
 /**

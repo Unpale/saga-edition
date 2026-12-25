@@ -67,6 +67,9 @@
       },
       "useComputer": {
         "trained": true
+      },
+      "initiative": {
+        "misc": -1
       }
     },
     "notes": "<p>Medium Human Nonheroic 4/Soldier 4</p><ul><li>Carries: Uniform</li></ul>"

@@ -43,9 +43,35 @@
         "ends": false
       }
     ],
-    "special": "A creature brought to 0 hit points by the plant takes -10 on Endurance checks while within 3 squares of it.",
+    "special": "",
     "description": "<p>A large predatory plant that strikes at anything that comes near.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "zero",
+        "margin": 0,
+        "label": "-10 on Endurance checks within 3 squares of the plant",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "skill.endurance",
+        "value": -10,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

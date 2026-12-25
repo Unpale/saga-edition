@@ -29,12 +29,22 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Its squares are difficult terrain. Each square of wire has DR 1, 4 hit points, damage threshold 20 and break DC 30. A target with Evasion takes half damage on a hit and none on a miss.",
+    "special": "",
     "description": "<p>Coils of wire that cut and hold whoever tries to pass.</p>",
     "kinds": [],
     "grade": null,
     "statuses": [
       "immobilized"
-    ]
+    ],
+    "object": {
+      "reflex": null,
+      "fortitude": null,
+      "hp": 4,
+      "dr": 1,
+      "threshold": 20,
+      "breakDc": 30
+    },
+    "evasion": true,
+    "rough": true
   }
 }

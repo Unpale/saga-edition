@@ -20,7 +20,7 @@
     "damage": "",
     "steps": 0,
     "recurs": "minute",
-    "recurrence": "On a hit, every five minutes until it is treated.",
+    "recurrence": "Every five minutes until it is treated. The GM says when, with the mark on the creature's sheet, which counts the hits.",
     "livingOnly": true,
     "onDamage": [
       "Bite"
@@ -41,7 +41,33 @@
         "ends": true
       }
     ],
-    "special": "After three successful attacks the target becomes a rakghoul of its own size."
+    "special": "",
+    "riders": [
+      {
+        "on": "hits",
+        "margin": 3,
+        "label": "becomes a rakghoul of its own size",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   },
   "flags": {
     "saga-edition": {

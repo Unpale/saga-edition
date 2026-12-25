@@ -7,13 +7,17 @@
     "description": "<p>Its long jumps of 4 squares or less need no running start and do not double the DC. When it jumps into or next to an enemy's square it may attack that enemy at once; on a hit it may Trip it as a free action that does not provoke attacks of opportunity.</p>",
     "modifiers": [
       {
-        "target": "skill.jump",
-        "value": 0,
+        "target": "use.runUp",
+        "value": 4,
         "formula": "",
-        "condition": "Pounce: long jump of 4 squares or less needs no running start; DC not doubled",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "type": ""
+        "type": "",
+        "kind": "",
+        "action": "",
+        "per": "",
+        "skillUse": "jump-long-jump"
       }
     ],
     "effects": [

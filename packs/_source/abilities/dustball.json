@@ -4,7 +4,7 @@
   "type": "hazard",
   "img": "icons/svg/hazard.svg",
   "system": {
-    "description": "<p>On dusty, dirty or sandy ground, every square it passes through and those next to them give concealment until the end of its next turn; standing still, it must spend a move action to do this. The cloud attacks everyone within it at +5 against Fortitude Defense; those hit are blinded for as long as they stay in it. For Desert creatures.</p>",
+    "description": "<p>On dusty, dirty or sandy ground, every square it passes through and those next to them give concealment until the end of its next turn; standing still, it must spend a move action to do this. The cloud attacks everyone within it at +5 against Fortitude Defense; those hit are blinded for as long as they stay in it. For Desert creatures.</p><p>Part of its movement, or a move action if it stays where it is.</p><p>The cloud gives concealment until the end of its next turn.</p><p>Target those within it.</p>",
     "attack": 5,
     "defense": "fortitude",
     "statuses": [
@@ -14,7 +14,7 @@
       "Area"
     ],
     "effect": "Blinded while in the cloud.",
-    "special": "Part of its movement, or a move action if it stays where it is. The cloud gives concealment until the end of its next turn. Target those within it."
+    "special": ""
   },
   "flags": {
     "saga-edition": {

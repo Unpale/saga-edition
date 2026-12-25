@@ -58,7 +58,7 @@
         "naturalArmor": 3
       },
       "fortitude": {
-        "misc": 0
+        "misc": -4
       },
       "will": {
         "misc": 0
@@ -67,7 +67,7 @@
     "skills": {
       "endurance": {
         "trained": true,
-        "misc": 0
+        "misc": -4
       },
       "perception": {
         "trained": true
@@ -75,9 +75,12 @@
       "stealth": {
         "trained": false,
         "misc": 0
+      },
+      "initiative": {
+        "misc": 1
       }
     },
-    "notes": "<p>Large Desert (Pack) Beast 3</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 16 here, 12 printed</li><li>Endurance: +12 here, +8 printed</li></ul>"
+    "notes": "<p>Large Desert (Pack) Beast 3</p>"
   },
   "prototypeToken": {
     "name": "Womp Rat Pack",

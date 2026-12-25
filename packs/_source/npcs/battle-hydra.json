@@ -63,22 +63,22 @@
         "naturalArmor": 14
       },
       "fortitude": {
-        "misc": 0
+        "misc": 9
       },
       "will": {
-        "misc": 0
+        "misc": 9
       }
     },
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 0
+        "misc": -1
       },
       "perception": {
         "trained": true
       }
     },
-    "notes": "<p>Large Airborne Beast 9</p><ul><li>Attack: Sting +12 (2-Square Reach) (1d6+7) plus Poison</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Bite: +13 here, +12 printed</li><li>Claws: +13 here, +12 printed</li><li>Fortitude: 13 here, 22 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 10 here, 19 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Initiative: +16 here, +15 printed</li></ul>"
+    "notes": "<p>Large Airborne Beast 9</p>"
   },
   "prototypeToken": {
     "name": "Battle Hydra",
@@ -252,7 +252,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>2 of them. Listed at +12 to hit, 1d8+7.</p>"
+        "description": "<p>2 of them. Listed at +12 to hit, 1d8+7.</p>",
+        "attackMisc": -1
       },
       "_id": "4e8a9592e4f0af83",
       "folder": null,
@@ -271,7 +272,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>2 of them. Listed at +12 to hit, 1d6+7.</p>"
+        "description": "<p>2 of them. Listed at +12 to hit, 1d6+7.</p>",
+        "attackMisc": -1
       },
       "_id": "fd70ef8e9c3545a3",
       "folder": null,
@@ -351,10 +353,31 @@
             "text": "Ends the poison.",
             "ends": true
           }
-        ]
+        ],
+        "special": ""
       },
       "folder": null,
       "sort": 9000
+    },
+    {
+      "name": "Sting",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "1d6",
+        "damageType": "piercing",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "reach": 2,
+        "description": "<p>Listed at +12 to hit, 1d6+7, with a reach of 2 squares.</p>"
+      },
+      "_id": "0b7b56cae2b43e04",
+      "folder": null,
+      "sort": 10000
     }
   ],
   "effects": [],

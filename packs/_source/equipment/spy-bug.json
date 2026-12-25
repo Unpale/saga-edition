@@ -32,21 +32,16 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "DC 25 to transmit a Spy Bug's recorded data by electronic connector or comlink",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Diminutive living recorder that captures sights and sounds within 20 squares of where it is placed and works as a holorecorder. On retrieval, the last 24 hours can be extracted; sending the data through electronics or a comlink takes a DC 25 Mechanics check. Sensors read it as a life form, not a device.</p>",
     "stackable": true,
     "size": "diminutive",
-    "plural": "Spy Bugs"
+    "plural": "Spy Bugs",
+    "grantsUses": [
+      "mechanics-transmit-spy-bug-data"
+    ]
   },
   "effects": [],
   "folder": null,

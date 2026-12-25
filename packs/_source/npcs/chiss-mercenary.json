@@ -1286,7 +1286,8 @@
         "quantity": 1,
         "tags": [
           "blaster"
-        ]
+        ],
+        "damageMisc": -1
       },
       "effects": [],
       "folder": null,

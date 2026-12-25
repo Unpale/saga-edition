@@ -14,7 +14,10 @@
         "vehicle"
       ],
       "kind": "vehicle",
-      "summary": "Harder to repair, weekly maintenance"
+      "summary": "Harder to repair, weekly maintenance",
+      "availability": "Rare",
+      "usedOnly": true,
+      "usedPercent": 20
     },
     "modifiers": [
       {

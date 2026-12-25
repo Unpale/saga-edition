@@ -1,0 +1,77 @@
+{
+  "_id": "sagaKf8f13b33b59",
+  "name": "Coordinate a Droid Pool",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-coordinate-droid-pool",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 0,
+    "defense": "",
+    "opposed": "",
+    "dcs": [
+      {
+        "label": "Coordinate the pool",
+        "dc": 15,
+        "auto": ""
+      },
+      {
+        "label": "Locate a trackable droid of the pool",
+        "dc": 5,
+        "auto": ""
+      }
+    ],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "At 15 or more, each droid of the pool that aids succeeds by itself and gives +3.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Work the droids tied to the command station.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "Coordinated",
+        "applies": "target",
+        "duration": "encounter",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "Aiding another succeeds by itself and gives +3.",
+        "atResult": 15,
+        "modifiers": [
+          {
+            "target": "aid.given",
+            "value": 1,
+            "formula": "",
+            "condition": "",
+            "type": ""
+          },
+          {
+            "target": "aid.sure",
+            "value": 1,
+            "formula": "",
+            "condition": "",
+            "type": ""
+          }
+        ]
+      }
+    ],
+    "learns": "gm",
+    "onPool": true
+  }
+}

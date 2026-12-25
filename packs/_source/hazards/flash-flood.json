@@ -50,9 +50,12 @@
         "ends": false
       }
     ],
-    "special": "The flood gains a cumulative +1 to attack for each round after the first. The water is knee-high after 3 rounds, waist-high after 5 and over a human's head after 10; from then on the area is flooded and the GM may use normal swimming or the Flooded River hazard.",
+    "special": "",
     "description": "<p>Water that rises across the ground within moments, knocking people over.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "againAttackPer": 1,
+    "then": "Flooded River",
+    "thenAfter": "10"
   }
 }

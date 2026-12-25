@@ -62,12 +62,13 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Also counts as a speeder.</p><p>Special actions: Battlefield Effects.</p>",
+    "notes": "<p>Also counts as a speeder.</p>",
     "kinds": [
       "speeder",
       "speederBike"
     ],
-    "maker": "Aratech Repulsor Company"
+    "maker": "Aratech Repulsor Company",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "Urban Navigator Speeder Bike",

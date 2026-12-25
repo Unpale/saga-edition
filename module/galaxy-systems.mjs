@@ -10,7 +10,7 @@
  */
 import { stateNow, save, worldOf, withWorld, withoutWorld, courseTo, cleanWorld } from "./galaxy.mjs";
 import { groundOf, knownSpot, territoryOf } from "./galaxy-chart.mjs";
-import { toPicture, toGrid, squareName } from "./galaxy-grid.mjs";
+import { toPicture, toGrid, squareName, discLight } from "./galaxy-grid.mjs";
 
 const ID = "saga-edition";
 const S = (key, data) => data ? game.i18n.format(`SAGA.Galaxy.sys.${key}`, data) : game.i18n.localize(`SAGA.Galaxy.sys.${key}`);
@@ -136,7 +136,7 @@ function lens(win) {
   const chart = win.element?.querySelector(".chart"), plate = chart?.querySelector(".plate");
   if ( !plate ) return null;
   const c = chart.getBoundingClientRect(), p = plate.getBoundingClientRect();
-  return { chart, w: c.width, h: c.height, at: q => ({ x: p.left - c.left + (q.x * p.width), y: p.top - c.top + (q.y * p.height) }), wide: p.width };
+  return { chart, w: c.width, h: c.height, at: q => ({ x: p.left - c.left + (q.x * p.width), y: p.top - c.top + (q.y * p.height) }), back: q => ({ x: (q.x - (p.left - c.left)) / p.width, y: (q.y - (p.top - c.top)) / p.height }), wide: p.width };
 }
 
 /** The points, the names where there is room for them, and the rings: after every change of the view. */
@@ -148,10 +148,23 @@ export function drawSystems(win) {
   const g = canvas.getContext("2d");
   g.setTransform(ratio, 0, 0, ratio, 0, 0); g.clearRect(0, 0, L.w, L.h);
   const place = e => L.at(toPicture(frame, e)), square = frame ? L.wide * frame.sx : 0;
+  // Close in, the disc's picture is soft: stars of the part in view are drawn here, the same ones every time (one to a cell of the grid, finer cells the closer the view).
+  if ( frame && (groundOf(data).kind === "drawn") && (square >= 150) ) {
+    const per = Math.min(64, 2 ** Math.floor(Math.log2(square / 18))), a = toGrid(frame, L.back({ x: 0, y: 0 })), z = toGrid(frame, L.back({ x: L.w, y: L.h })), span = { w: z.x - a.x, h: z.y - a.y };
+    const hash = (i, j) => { let n = (Math.imul(i, 374761393) + Math.imul(j, 668265263) + per) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return (n ^ (n >>> 16)) >>> 0; };
+    const fade = Math.min(1, (square - 150) / 250);
+    for ( let j = Math.floor(a.y * per); j <= Math.ceil((a.y + span.h) * per); j++ ) for ( let i = Math.floor(a.x * per); i <= Math.ceil((a.x + span.w) * per); i++ ) {
+      const h = hash(i, j), gx = (i + ((h & 255) / 255)) / per, gy = (j + (((h >>> 8) & 255) / 255)) / per, lit = discLight({ x: gx, y: gy }).v;
+      if ( (((h >>> 16) & 255) / 255) > 0.25 + (lit * 0.6) ) continue;
+      const p = place({ x: gx, y: gy }), big = ((h >>> 24) & 15) === 0;
+      g.fillStyle = `rgba(226, 236, 255, ${((0.22 + ((((h >>> 20) & 15) / 15) * 0.5)) * fade).toFixed(2)})`;
+      g.fillRect(p.x, p.y, big ? 1.8 : 1.1, big ? 1.8 : 1.1);
+    }
+  }
   if ( frame && gaz && everything(win) ) {
     const on = new Set(data.worlds.flatMap(w => [w.known ? `k:${w.known}` : "", `n:${w.name.toLowerCase()}`]).filter(Boolean));
     const shownOnChart = e => e.known.some(k => on.has(`k:${k}`)) || on.has(`n:${e.name.toLowerCase()}`);
-    const size = Math.max(1.1, Math.min(2.4, square / 60)), seen = [];
+    const size = Math.max(1.1, Math.min(3.4, 1 + (square / 160))), seen = [];
     g.fillStyle = "rgba(196, 220, 255, 0.62)";
     g.beginPath();
     for ( const e of gaz ) {
@@ -167,9 +180,10 @@ export function drawSystems(win) {
     for ( const { e, p } of seen ) if ( st.picks.has(e.name) ) g.strokeRect(p.x - 5, p.y - 5, 10, 10);
     // Names, once a square is wide enough to hold some: each only where it touches no other and no marked world's.
     if ( square >= 64 ) {
-      g.font = "10px Signika, sans-serif"; g.textBaseline = "middle";
+      const type = (square >= 420) ? 12 : (square >= 180) ? 11 : 10;
+      g.font = `${type}px Signika, sans-serif`; g.textBaseline = "middle";
       const held = data.worlds.map(w => { const p = L.at(w); return { x: p.x - 8, y: p.y - 9, w: 16 + (w.name.length * 7), h: 18 }; });
-      const boxes = seen.map(({ e, p }) => ({ x: p.x + 5, y: p.y - 6, w: g.measureText(e.name).width + 4, h: 12 }));
+      const boxes = seen.map(({ e, p }) => ({ x: p.x + 5, y: p.y - 6, w: g.measureText(e.name).width + 4, h: type + 2 }));
       const keep = uncrowded([...held, ...boxes]).filter(i => i >= held.length).map(i => i - held.length);
       g.shadowColor = "rgba(2, 6, 14, 0.95)"; g.shadowBlur = 3; g.fillStyle = "rgba(214, 228, 250, 0.86)";
       for ( const i of keep ) g.fillText(seen[i].e.name, seen[i].p.x + 6, seen[i].p.y);
@@ -188,8 +202,8 @@ export function drawSystems(win) {
     if ( !el ) { el = document.createElement((game.user.isGM && (r.kind === "point")) ? "button" : "div"); el.className = `sysring ${r.kind} new`; el.dataset.name = key; el.dataset.ring = r.name; el.innerHTML = `<i></i><span></span>`; if ( el.tagName === "BUTTON" ) { el.type = "button"; el.dataset.tooltip = S("unpoint"); } layer.append(el); setTimeout(() => el.classList.remove("new"), 2600); }
     have.delete(key);
     el.style.left = `${Math.round(p.x * 10) / 10}px`; el.style.top = `${Math.round(p.y * 10) / 10}px`;
-    // (A marked world has its own name on the chart already.)
-    el.querySelector("span").textContent = w ? "" : r.name;
+    // (A marked world the viewer found has its own name on the chart already; what the GM points out is always named.)
+    el.querySelector("span").textContent = (w && (r.kind !== "point")) ? "" : r.name;
     if ( !w && !(gaz && everything(win)) ) { g.fillStyle = "rgba(196, 220, 255, 0.9)"; g.beginPath(); g.arc(p.x, p.y, 2.2, 0, 6.3); g.fill(); }
   }
   for ( const el of have.values() ) el.remove();

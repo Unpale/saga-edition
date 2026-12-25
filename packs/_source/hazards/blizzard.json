@@ -44,11 +44,39 @@
         "ends": false
       }
     ],
-    "special": "Everything inside the blizzard has concealment.",
+    "special": "",
     "description": "<p>A heavy snowstorm that wears down travelers and hides them from view.</p>",
     "kinds": [
       "atmosphere"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "always",
+        "margin": 0,
+        "label": "concealment in the blizzard",
+        "statuses": [
+          "concealed"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

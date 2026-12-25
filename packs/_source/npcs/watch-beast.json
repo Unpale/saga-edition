@@ -71,14 +71,17 @@
     "skills": {
       "perception": {
         "trained": true,
-        "misc": 0
+        "misc": -3
       },
       "survival": {
         "trained": true,
-        "misc": 0
+        "misc": -3
+      },
+      "initiative": {
+        "misc": -3
       }
     },
-    "notes": "<p>Huge Beast 10</p><p><strong>Differences from the printed block</strong></p><ul><li>Perception: +19 here, +16 printed</li><li>Survival: +14 here, +11 printed</li></ul>"
+    "notes": "<p>Huge Beast 10</p>"
   },
   "prototypeToken": {
     "name": "Watch-Beast",

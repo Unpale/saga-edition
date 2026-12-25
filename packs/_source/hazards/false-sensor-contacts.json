@@ -29,7 +29,7 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Use it on the navigator.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
@@ -39,11 +39,12 @@
         "target": "skill.useComputer",
         "value": -5,
         "type": "",
-        "condition": "to plot a course out of the radiation",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "skillUse": "use-computer-astrogate"
       }
     ],
-    "description": "<p>Radiation that makes the sensors report what is not there.</p>"
+    "description": "<p>Radiation that makes the sensors report what is not there.</p><p>Use it on the navigator.</p>"
   }
 }

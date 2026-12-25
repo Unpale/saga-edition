@@ -41,9 +41,9 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.all",
+        "target": "grapple.versusTrip",
         "value": 5,
-        "condition": "stability bonus on checks to resist being knocked prone (stacks with Extra Legs)",
+        "condition": "",
         "group": "",
         "useSkill": ""
       },

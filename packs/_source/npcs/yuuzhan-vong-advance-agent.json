@@ -1369,7 +1369,8 @@
         "plural": "Thud Bugs",
         "tags": [
           "biotech"
-        ]
+        ],
+        "damageMisc": -1
       },
       "effects": [],
       "folder": null,

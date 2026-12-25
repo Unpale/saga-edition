@@ -29,11 +29,22 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Speed returns to normal after the creature spends at least 1 round out of the gas.",
+    "special": "",
     "description": "<p>A coolant gas that fills an area quickly and harms those who breathe it.</p>",
     "kinds": [
       "atmosphere"
     ],
-    "grade": null
+    "grade": null,
+    "modifiers": [
+      {
+        "target": "speed",
+        "value": -1,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ],
+    "lasts": 1
   }
 }

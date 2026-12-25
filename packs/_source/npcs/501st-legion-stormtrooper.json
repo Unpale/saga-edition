@@ -77,7 +77,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Nonheroic 9/Soldier 1/Elite Trooper 2</p><p>Dark Side Score 5</p><p><strong>Differences from the printed block</strong></p><ul><li>Frag Grenade: +10 here, +9 printed</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 9/Soldier 1/Elite Trooper 2</p><p>Dark Side Score 5</p>"
   },
   "prototypeToken": {
     "name": "501st Legion Stormtrooper",
@@ -1474,7 +1474,8 @@
         "form": "",
         "stackable": true,
         "quantity": 1,
-        "plural": "Frag Grenades"
+        "plural": "Frag Grenades",
+        "attackMisc": -1
       },
       "effects": [],
       "folder": null,

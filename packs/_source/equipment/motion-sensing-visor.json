@@ -36,10 +36,13 @@
       {
         "target": "skill.perception",
         "value": 5,
-        "condition": "against a target that moved at least 1 square since your last turn",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "when": [
+          "targetMoved"
+        ]
       },
       {
         "target": "damageTaken",

@@ -21,7 +21,7 @@
     "persistent": false,
     "prone": true,
     "effect": "",
-    "missEffect": "It still lands prone.",
+    "missEffect": "",
     "recurs": "",
     "recurrence": "",
     "initiative": null,
@@ -31,12 +31,38 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "The damage is falling damage: a station's chasm is usually twice its CL in squares deep. For any other depth use Falling Damage.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>An open shaft running down into the depths of a station.</p>"
+    "description": "<p>An open shaft running down into the depths of a station.</p><p>The damage is falling damage: a station's chasm is usually twice its CL in squares deep.</p><p>For any other depth use Falling Damage.</p>",
+    "riders": [
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "lands prone",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": true,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

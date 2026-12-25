@@ -31,7 +31,9 @@
       "standard",
       "move",
       "swift"
-    ]
+    ],
+    "special": "",
+    "bareSkinOnly": true
   },
   "flags": {
     "saga-edition": {

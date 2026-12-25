@@ -1084,7 +1084,7 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "group": "Advanced Melee Weapons",
-        "damage": "2d6",
+        "damage": "2d8",
         "damage2": "2d6",
         "damageType": "bludgeoning",
         "damageTypeAlt": "energy",
@@ -1159,7 +1159,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "damageMisc": -1
       },
       "effects": [],
       "folder": null,

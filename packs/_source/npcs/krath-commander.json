@@ -78,7 +78,7 @@
       },
       "pilot": {
         "trained": true,
-        "misc": 0
+        "misc": 1
       },
       "treatInjury": {
         "trained": true
@@ -90,7 +90,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Noble 2/Soldier 4</p><p>Dark Side Score 13</p><ul><li>Carries: Krath Battle Armor</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Pilot: +9 here, +10 printed</li></ul>"
+    "notes": "<p>Medium Human Noble 2/Soldier 4</p><p>Dark Side Score 13</p>"
   },
   "prototypeToken": {
     "name": "Krath Commander",

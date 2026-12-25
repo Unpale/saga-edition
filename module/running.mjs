@@ -73,10 +73,10 @@ export async function useCharge(actor, upgrade) {
 }
 
 /** A round passes for everything of a character's that is running. */
-export async function tickRunning(actor) {
+export async function tickRunning(actor, rounds = 1) {
   for ( const u of (actor?.itemTypes?.upgrade ?? []) ) {
     if ( !isRunning(actor, u) ) continue;
-    const s = u.system, left = Math.max(0, (s.runLeft ?? 0) - 1);
+    const s = u.system, left = Math.max(0, (s.runLeft ?? 0) - Math.max(1, rounds));
     if ( left > 0 ) { await u.update({ "system.runLeft": left }); continue; }
     // Its cell is spent: it goes off.
     await u.update({ "system.runLeft": 0, ...(s.activatable ? { "system.active": false } : {}) });
@@ -100,13 +100,30 @@ export function poweredContext(actor) {
 /**
  * A day passes: every energy store fills up again. (A unit comes back each hour, and a store holds only a few.)
  */
-export async function rechargeStores() {
+export async function rechargeStores(units = Infinity) {
   for ( const actor of game.actors ) for ( const u of (actor.itemTypes?.upgrade ?? []) ) {
-    if ( (u.system.stores > 0) && ((u.system.storesLeft ?? 0) < u.system.stores) ) await u.update({ "system.storesLeft": u.system.stores });
+    if ( (u.system.stores > 0) && ((u.system.storesLeft ?? 0) < u.system.stores) ) await u.update({ "system.storesLeft": Math.min(u.system.stores, (u.system.storesLeft ?? 0) + units) });
   }
 }
 
+/** The rounds that go by in a stretch of the world's time, and the whole hours it crosses: pure. */
+export const passed = (from, to, round = 6) => ({ rounds: Math.max(0, Math.floor((to - from) / round)), hours: Math.max(0, Math.floor(to / 3600) - Math.floor(from / 3600)) });
+
+/**
+ * The world's clock moved on outside a fight: what is running uses its rounds, and goes off when its cell is spent; each
+ * whole hour gives an energy store a unit back. (In a fight the turns count instead.) Run by the active GM's client.
+ */
+export async function timePassed(from, to) {
+  const { rounds, hours } = passed(from, to);
+  if ( rounds > 0 ) for ( const actor of game.actors ) if ( (actor.itemTypes?.upgrade ?? []).some(u => isRunning(actor, u)) ) await tickRunning(actor, rounds);
+  if ( hours > 0 ) await rechargeStores(hours);
+}
+
 export function registerRunning() {
+  Hooks.on("updateWorldTime", (now, delta) => {
+    if ( !(delta > 0) || !game.users.activeGM?.isSelf || game.combats?.some(c => c.started) ) return;
+    timePassed(now - delta, now);
+  });
   // The start of a turn uses a round of whatever its owner has running. One client does it: the GM's.
   Hooks.on("updateCombat", (combat, changed, options) => {
     if ( !(("turn" in changed) || ("round" in changed)) || (options?.direction === -1) || !combat.started ) return;

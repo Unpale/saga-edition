@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK87358ac897b",
+  "name": "Add Holographic Games",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "use-computer-add-holographic-games",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "Ten more games are stored.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Load more games into the game system.</p>",
+    "common": false,
+    "effects": []
+  }
+}

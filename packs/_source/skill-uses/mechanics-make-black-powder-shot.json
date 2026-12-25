@@ -1,0 +1,34 @@
+{
+  "_id": "sagaKcf685552b80",
+  "name": "Make Black-Powder Shot",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-make-black-powder-shot",
+    "granted": true,
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 hour",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "5 shots, and 5 more for every 5 points over the DC.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>After a DC 20 Perception check to forage for what is needed.</p>",
+    "common": false,
+    "effects": []
+  }
+}

@@ -175,5 +175,5 @@ export function openChallenges() { if ( !game.user.isGM ) return null; app ??= n
 export function registerChallenges() {
   game.settings.register(ID, "challenges", { scope: "world", config: false, type: Object, default: {} });
   registerRuns();
-  addTool("sagaChallenge", { title: "SAGA.Challenge.builder", icon: "fa-solid fa-list-check", gm: true, open: () => openChallenges() });
+  addTool("sagaChallenge", { group: "encounter", title: "SAGA.Challenge.builder", icon: "fa-solid fa-list-check", gm: true, open: () => openChallenges() });
 }

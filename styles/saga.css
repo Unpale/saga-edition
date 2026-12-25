@@ -2281,6 +2281,8 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga.sheet.actor.npc .npc-tab .block-head { margin-top: 10px; }
 .saga.sheet.actor.npc .npc-tab .block-head:first-child { margin-top: 0; }
 .saga.sheet.actor.npc .npc-tab .block-head .add { width: 26px; height: 24px; padding: 0; }
+.saga.sheet.actor.npc .npc-tab .block-head .bab-misc { width: 40px; height: 22px; margin-left: 4px; text-align: center; }
+.saga.sheet.actor.npc .npc-tab .attacks .attack-misc { width: 36px; height: 22px; flex: 0 0 36px; text-align: center; }
 .saga.sheet.actor.npc .npc-purse { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
 .saga.sheet.actor.npc .npc-purse label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--saga-dim); }
 .saga.sheet.actor.npc .npc-purse input { width: 96px; }
@@ -2314,6 +2316,9 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga.sheet.actor .saga-senses { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 2px 0 8px; }
 .saga.sheet.actor .saga-senses .sense { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid var(--saga-line); border-radius: 12px; font-size: 12px; background: var(--saga-well); color: var(--saga-text); }
 .saga.sheet.actor .saga-senses .sense.own { padding: 1px 6px 1px 2px; border-color: var(--saga-amber); }
+.saga.sheet.actor .saga-senses .sense.heard { border-style: dashed; color: var(--saga-dim); }
+.saga.sheet.actor .saga-senses .sense.own .name { padding: 0 2px; }
+.saga.sheet.actor .saga-senses .sense.own a[data-action=toggleHeard] { padding: 0 3px; }
 .saga.sheet.actor .saga-senses .sense select { height: 22px; width: auto; border: 0; background: transparent; font-size: 12px; }
 .saga.sheet.actor .saga-senses .sense input { width: 44px; height: 20px; text-align: center; font-size: 12px; }
 .saga.sheet.actor .saga-senses .sense .unit { color: var(--saga-dim); font-size: 11px; }
@@ -4391,3 +4396,38 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 /* An upgrade stands in under its weapon. */
 .saga .vehicle-systems .is-refit { margin-left: 28px; }
 .saga .vehicle-systems select[data-item-field="fittedTo"] { width: 200px; }
+
+/* ---- GM Tools / Party Tools (module/toolbar.mjs): Foundry's column of tool buttons, dressed as a list while this menu is the open control. ---- */
+/* The colours are Foundry's own for whichever of its schemes is on, so it reads in both, with the system's look on or off. */
+#ui-left:has(#scene-controls .saga-tools) #ui-left-column-1 { width: calc(var(--control-size) + 8px + 228px + var(--saga-tools-shift, 0px)); }
+#scene-controls:has(.saga-tools) { overflow: visible; min-height: 0; }
+#scene-controls .saga-tools { flex-wrap: nowrap; align-self: flex-start; align-content: flex-start; justify-content: flex-start; gap: 1px; width: 228px; height: auto; max-height: 100%; padding: 6px; overflow: hidden auto; scrollbar-width: thin;
+  border: 1px solid var(--color-cool-4, #302831); border-radius: 3px; background: var(--sidebar-background, rgba(11, 10, 19, 0.9)); color: var(--color-text-primary, #efe6d8); pointer-events: all; }
+#scene-controls .saga-tools > li { flex: none; width: 100%; list-style: none; }
+#scene-controls .saga-tools > li[hidden] { display: none; }
+#scene-controls .saga-tools button.tool { width: 100%; height: 28px; min-height: 28px; flex: none; justify-content: flex-start; gap: 0; padding: 0 6px 0 0; border-color: transparent; background: none; color: inherit; font-size: 14px; text-align: left; }
+#scene-controls .saga-tools button.tool::before { flex: none; width: 30px; text-align: center; opacity: 0.85; }
+#scene-controls .saga-tools button.tool .saga-tool-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: "Saga Credit", "Signika", "Segoe UI", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; }
+#scene-controls .saga-tools button.tool:hover { background: var(--sidebar-entry-hover-bg, rgba(255, 255, 255, 0.1)); border-color: transparent; color: var(--color-text-emphatic, #f7f3e8); }
+#scene-controls .saga-tools button.tool:hover::before { color: var(--color-warm-1, #ee9b3a); opacity: 1; }
+#scene-controls .saga-tools button.tool[aria-pressed="true"] { border-color: var(--color-warm-1, #ee9b3a); background: none; color: inherit; }
+#scene-controls .saga-tools button.tool:focus-visible { outline: 2px solid var(--color-warm-1, #ee9b3a); outline-offset: -2px; }
+#scene-controls .saga-tools .saga-tools-caption { display: flex; align-items: center; gap: 7px; margin: 9px 0 2px; padding: 0 4px; font-family: "Saga Credit", "Bruno Ace", "Signika", sans-serif; font-size: 10px; letter-spacing: 0.16em; line-height: 1.4; text-transform: uppercase; color: var(--color-text-subtle, #9f8475); pointer-events: none; }
+#scene-controls .saga-tools .saga-tools-caption::before { content: ""; flex: none; width: 3px; height: 10px; background: var(--color-warm-1, #ee9b3a); }
+#scene-controls .saga-tools .saga-tools-caption::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, currentColor, transparent); opacity: 0.45; }
+#scene-controls .saga-tools .saga-tools-search { position: sticky; top: -6px; z-index: 1; margin: -6px -6px 2px; padding: 6px 6px 4px; background: inherit; }
+#scene-controls .saga-tools .saga-tools-search input { width: 100%; height: 26px; font-size: 13px; }
+#scene-controls .saga-tools .notification-pip { display: none; }
+
+/* Place an Object (module/freeobjects.mjs): the kinds as chips with their picture, the figures as a row of small fields. */
+.saga-object-window .saga-object-kinds { margin-bottom: 8px; }
+.saga-object-window .saga-object-kinds img { border: 0; vertical-align: -6px; }
+.saga-object-figures { flex-wrap: wrap; gap: 4px 8px; }
+.saga-object-figures label { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; }
+.saga-object-figures input[type=number] { width: 4.5em; flex: none; }
+.saga-object-figures .readout { flex: none; padding: 0 6px; }
+.saga-object-config textarea, .saga-object-window textarea { width: 100%; min-height: 3em; resize: vertical; }
+.saga-roll-dialog.saga-object-form:not(.saga-attack) .form-group { display: grid; grid-template-columns: 124px 1fr; align-items: center; gap: 2px 8px; margin: 4px 0; }
+.saga-roll-dialog.saga-object-form:not(.saga-attack) .form-group > label { margin: 0; }
+.saga-roll-dialog.saga-object-form:not(.saga-attack) .form-group .hint { grid-column: 2; margin: 0; }
+.saga-roll-dialog.saga-object-form:not(.saga-attack) .form-group.stacked { align-items: start; }

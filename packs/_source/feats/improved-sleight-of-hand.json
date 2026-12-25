@@ -68,7 +68,15 @@
     "actionTimes": 1,
     "grantsUses": [
       "deception-improved-sleight-of-hand"
-    ]
+    ],
+    "needScores": {
+      "str": 0,
+      "dex": 15,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    }
   },
   "effects": [],
   "folder": null,

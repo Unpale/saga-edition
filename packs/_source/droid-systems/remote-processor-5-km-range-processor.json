@@ -54,7 +54,8 @@
     "rules": [],
     "description": "<p>An external brain that runs droids fitted with a Remote Receiver out to 5 km. A droid run this way has no processor of its own and takes a -2 penalty to its Dexterity.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "link": "processor"
   },
   "effects": [],
   "folder": null,

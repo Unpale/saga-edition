@@ -78,45 +78,6 @@
         "abilityBelow": 0,
         "abilityAtLeast": 0,
         "forItem": ""
-      },
-      {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Low-light vision (helmet package, with Armor Proficiency (Medium))",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "type": "equipment"
-      },
-      {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Life support for up to 24 hours",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
@@ -127,7 +88,11 @@
     "givesGear": [
       "Built-in Jet Pack (4 Squares)"
     ],
-    "helmet": true
+    "helmet": true,
+    "immune": [
+      "vacuum",
+      "atmosphere"
+    ]
   },
   "effects": [],
   "folder": null,

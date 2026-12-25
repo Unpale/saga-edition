@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK2bb4db7ac96",
+  "name": "Replace a Breath Mask Filter",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-replace-breath-mask-filter",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 10,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Change the mask's filter or its atmosphere canister.</p>",
+    "common": false,
+    "effects": []
+  }
+}

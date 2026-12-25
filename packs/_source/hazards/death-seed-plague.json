@@ -36,11 +36,47 @@
         "ends": true
       }
     ],
-    "special": "The page gives no statistics block; the numbers come from its text. The daily attack is given as 1d20+1 and the defense is not named; it is taken as Fortitude because diseases attack Fortitude. A creature moved to the bottom of the condition track dies.",
-    "description": "<p>A parasitic disease passed on by a droch bite that keeps working each day until cured.</p>",
+    "special": "",
+    "description": "<p>A parasitic disease passed on by a droch bite that keeps working each day until cured.</p><p>The page gives no statistics block; the numbers come from its text.</p><p>The daily attack is given as 1d20+1 and the defense is not named; it is taken as Fortitude because diseases attack Fortitude.</p>",
     "kinds": [
       "disease"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "bottom",
+        "margin": 0,
+        "label": "dies",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": true,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ],
+    "modifiers": [
+      {
+        "target": "defense.fortitude",
+        "value": -5,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ]
   }
 }

@@ -45,6 +45,7 @@
       "senseForce"
     ],
     "granted": false,
-    "shortcut": "force"
+    "shortcut": "force",
+    "learns": "gm"
   }
 }

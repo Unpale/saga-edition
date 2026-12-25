@@ -60,4 +60,6 @@ eq("a name that starts with it comes first", found("pistol"), ["Pistol Grip Scop
 eq("by what it is", found("melee"), ["Vibroblade"]);
 eq("by kind", [found("bla", "armor"), found("", "upgrades"), found("zzz")], [["Blast Helmet and Vest"], ["Pistol Grip Scope"], []]);
 eq("nothing typed: everything", found("").length, 5);
+eq("a jump of 3.5 days from day 4 is days 4 to 7", d.periodFor(4, 3.5, "In hyperspace"), { label: "In hyperspace", from: 4, to: 7 });
+eq("a jump of half a day is that day", d.periodFor(4, 0.5, "x"), { label: "x", from: 4, to: 4 });
 console.log(bad ? `${bad} of ${n} failed` : `${n} passed`); process.exit(bad ? 1 : 0);

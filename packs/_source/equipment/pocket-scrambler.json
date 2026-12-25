@@ -34,11 +34,26 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Pocket Scrambler: intercepted messages need a DC 30 Use Computer check to decrypt",
+        "target": "checkDc",
+        "value": 30,
+        "condition": "to decrypt an intercepted message",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "usecomputer"
+        ]
       }
     ],
     "effects": [],

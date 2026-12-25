@@ -14,12 +14,56 @@
     "time": "full-round action (full speed) or move action (half speed)",
     "needs": [],
     "only": "",
-    "against": "gm",
+    "against": "dc",
     "dc": 0,
     "defense": "",
     "opposed": "",
-    "dcs": [],
+    "dcs": [
+      {
+        "label": "Slope too steep to walk; knotted rope with wall to brace on",
+        "dc": 0
+      },
+      {
+        "label": "Rope with wall to brace on, or knotted rope",
+        "dc": 5
+      },
+      {
+        "label": "Ledges to hold and stand on (very rough wall)",
+        "dc": 10
+      },
+      {
+        "label": "Adequate handholds and footholds; tree; unknotted rope",
+        "dc": 15
+      },
+      {
+        "label": "Uneven surface with narrow holds",
+        "dc": 20
+      },
+      {
+        "label": "Rough surface (natural rock or brick wall)",
+        "dc": 25
+      },
+      {
+        "label": "Overhang or ceiling with handholds only",
+        "dc": 25
+      }
+    ],
     "adjust": [
+      {
+        "label": "Can brace against two opposite walls",
+        "value": -10,
+        "to": "dc"
+      },
+      {
+        "label": "Corner with perpendicular walls to brace on",
+        "value": -5,
+        "to": "dc"
+      },
+      {
+        "label": "Slippery surface",
+        "value": 5,
+        "to": "dc"
+      },
       {
         "label": "Accelerated climbing",
         "value": -5,
@@ -33,6 +77,70 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Climb faster than normal at -5 on Climb checks: your full speed as a full-round action, or half your speed as a move action. The DC is that of the surface climbed.</p>",
-    "common": true
+    "common": true,
+    "effects": [
+      {
+        "label": "Climb your speed",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": 0,
+        "atFailBy": null,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false,
+        "grants": "move",
+        "grantSquares": "@speed"
+      },
+      {
+        "label": "Climbing",
+        "applies": "self",
+        "duration": "round",
+        "steps": 0,
+        "text": "No Dexterity bonus to Reflex Defense; opponents get +2 on attacks against you.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": -2,
+            "condition": "",
+            "group": "",
+            "useSkill": "",
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": ""
+          }
+        ],
+        "rules": [
+          "climbing"
+        ],
+        "atMargin": 0,
+        "atFailBy": null
+      }
+    ],
+    "gravityClimb": true
   }
 }

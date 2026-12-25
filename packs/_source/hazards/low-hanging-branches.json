@@ -36,9 +36,22 @@
         "ends": false
       }
     ],
-    "special": "Against a target riding a mount or in a vehicle without total cover, the damage is 2d10 x2.",
+    "special": "",
     "description": "<p>Thorny branches hanging across a path that strike those moving past.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "variants": [
+      {
+        "label": "Riding a mount, or in a vehicle without total cover",
+        "attack": 0,
+        "damage": "2d10",
+        "more": "",
+        "times": 2,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 0
+      }
+    ]
   }
 }

@@ -32,20 +32,16 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.treatInjury",
-        "value": 0,
-        "condition": "Counts as a medical kit only for a target currently in a Force trance",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Counts as a medical kit for Treat Injury, but only when the patient is currently in a Force trance.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "servesAs": [
+      "Medical Kit"
+    ],
+    "servesOn": "forceTrance"
   },
   "effects": [],
   "folder": null,

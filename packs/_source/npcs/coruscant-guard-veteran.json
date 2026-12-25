@@ -72,7 +72,7 @@
         "misc": 0
       }
     },
-    "notes": "<p>Medium Human Nonheroic 6/Soldier 6</p><p>Dark Side Score 6</p><ul><li>Carries: Coruscant Guard Armor</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 6/Soldier 6</p><p>Dark Side Score 6</p>"
   },
   "prototypeToken": {
     "name": "Coruscant Guard Veteran",
@@ -1330,7 +1330,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "damageMisc": -1
       },
       "effects": [],
       "folder": null,

@@ -78,6 +78,9 @@
       },
       "stealth": {
         "trained": true
+      },
+      "initiative": {
+        "misc": 5
       }
     },
     "notes": "<p>Medium Human Nonheroic 6/Scout 7</p><p>Dark Side Score 3</p><ul><li>Carries: ISB ID</li></ul>"

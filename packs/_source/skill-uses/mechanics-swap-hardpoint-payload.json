@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK6632619a2d8",
+  "name": "Swap a Hardpoint's Payload",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-swap-hardpoint-payload",
+    "granted": true,
+    "trained": false,
+    "action": "",
+    "actionTimes": 1,
+    "time": "1 minute",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Change what a hardpoint carries.</p>",
+    "common": false,
+    "effects": []
+  }
+}

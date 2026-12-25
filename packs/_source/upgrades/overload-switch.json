@@ -25,27 +25,12 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": -5,
-        "condition": "when throwing the overloaded weapon (improvised thrown weapon)",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "damage.ranged",
-        "value": 0,
-        "condition": "Overload switch (swift action): thrown weapon explodes in a 2-square burst for double its normal damage dice as energy damage and is destroyed",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>As a swift action, set the weapon to explode. It becomes an improvised thrown weapon (-5 on the ranged attack) with a 2-square burst, dealing energy damage equal to double its normal damage dice. A weapon two or more sizes larger than you cannot be thrown and detonates at the end of your turn. The weapon is destroyed.</p>",
+    "description": "<p>As a swift action, set the weapon to explode (its Overloaded form). It is then an improvised thrown weapon (-5 on the ranged attack) with a 2-square burst, dealing energy damage equal to double its normal damage dice, and it is destroyed. A weapon two or more sizes larger than you cannot be thrown: it goes off where it is at the end of your turn.</p>",
     "prefix": "Overloadable",
     "costShare": 0,
     "onlyTypes": [],
@@ -67,7 +52,20 @@
     "onlyNotLightsaber": false,
     "onlyNames": [],
     "onlyCategories": [],
-    "improves": []
+    "improves": [],
+    "overloadRadius": 2,
+    "overloadAttack": -5,
+    "formAction": "swift",
+    "alters": [
+      {
+        "field": "damage",
+        "how": "diceTimes",
+        "value": "2",
+        "on": "",
+        "cap": 0,
+        "form": "Overloaded"
+      }
+    ]
   },
   "effects": [],
   "folder": null,

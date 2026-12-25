@@ -52,6 +52,9 @@
     "area": "square",
     "areaRadius": 3,
     "explosive": "mine",
-    "senses": 1
+    "senses": 1,
+    "reactsTo": [
+      "vehicle"
+    ]
   }
 }

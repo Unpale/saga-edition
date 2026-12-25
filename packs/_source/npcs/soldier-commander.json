@@ -66,7 +66,7 @@
       },
       "initiative": {
         "trained": true,
-        "misc": 0
+        "misc": 10
       },
       "perception": {
         "trained": true
@@ -75,7 +75,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 6/Soldier 3/Officer 1</p><ul><li>Carries: Uniform</li><li>Carries: Rank Insignia</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +2 here, +12 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
+    "notes": "<p>Medium Nonheroic 6/Soldier 3/Officer 1</p><ul><li>Carries: Uniform</li><li>Carries: Rank Insignia</li></ul>"
   },
   "prototypeToken": {
     "name": "Soldier Commander",

@@ -62,7 +62,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 33 here, 43 printed</li></ul>"
+    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Damage threshold: 33 here, 43 printed</li></ul>",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "AT-CT",

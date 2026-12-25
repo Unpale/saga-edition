@@ -673,7 +673,8 @@
         "generator": "",
         "onGenerator": false,
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "damageMisc": 2
       },
       "effects": [],
       "folder": null,

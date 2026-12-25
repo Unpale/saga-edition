@@ -53,13 +53,26 @@
         "ends": false
       }
     ],
-    "special": "Whatever it is attached to is hit automatically. A mine that was dropped or thrown attacks at +0 instead of +10.",
+    "special": "Whatever it is attached to is hit automatically.",
     "description": "<p>A hidden explosive that hurts whoever is near when it goes off.</p>",
     "kinds": [],
     "grade": null,
     "area": "burst",
     "areaRadius": 4,
     "explosive": "mine",
-    "senses": 1
+    "senses": 1,
+    "variants": [
+      {
+        "label": "Dropped or thrown",
+        "attack": -10,
+        "damage": "",
+        "more": "",
+        "times": 1,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 0
+      }
+    ]
   }
 }

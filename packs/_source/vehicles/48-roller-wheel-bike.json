@@ -62,8 +62,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>",
-    "maker": "Gallis-Tech"
+    "notes": "",
+    "maker": "Gallis-Tech",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "48 Roller Wheel Bike",

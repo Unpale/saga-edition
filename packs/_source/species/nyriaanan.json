@@ -37,27 +37,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Low-Light Vision: ignores concealment (but not total concealment) from darkness",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Nyriaanan.</p><p>Bonus Class Skill: Survival is always a class skill. Bonus Feat: one extra feat at 1st level. Low-Light Vision: ignores concealment (not total concealment) from darkness.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus class skills can be trained whatever the character's classes. Its bonus feat is offered at 1st level in the level history. Other traits show as reminders on the rolls they can affect.</em></p>",
     "maxUses": 1,

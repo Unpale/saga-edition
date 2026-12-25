@@ -12,7 +12,7 @@
       "Grapple"
     ],
     "effect": "Webbed; it can be pulled into the spider's square (standard action, opposed Grapple check).",
-    "special": "Range 6 squares. Webbing: 5 hit points, DR 15/slashing, break DC 25. Escape: opposed Grapple check.",
+    "special": "",
     "grabs": "grab",
     "effects": [
       {
@@ -24,7 +24,16 @@
         "pulls": 99,
         "pullsInto": true
       }
-    ]
+    ],
+    "range": 6,
+    "object": {
+      "reflex": null,
+      "fortitude": null,
+      "hp": 5,
+      "dr": 15,
+      "threshold": null,
+      "breakDc": 25
+    }
   },
   "flags": {
     "saga-edition": {

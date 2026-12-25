@@ -50,7 +50,7 @@
         "ends": false
       }
     ],
-    "special": "If the attack misses, the target can leave its square.",
+    "special": "",
     "description": "<p>Shifting sand that traps those standing in it.</p>",
     "kinds": [],
     "grade": null,

@@ -27,18 +27,59 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.mechanics",
-        "value": 0,
-        "condition": "Diagnostics System: +2 equipment bonus on Mechanics checks made on this armor (by anyone)",
+        "target": "checked",
+        "value": 2,
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "formula": "",
+        "kind": "",
+        "action": "",
+        "type": "equipment",
+        "per": "",
+        "onlyFor": [
+          "treat-injury-biotech-repair",
+          "treat-injury-biotech-surgery",
+          "treat-injury-critical-care",
+          "treat-injury-cybernetic-surgery",
+          "treat-injury-dull-the-pain",
+          "treat-injury-first-aid",
+          "treat-injury-long-term-care",
+          "treat-injury-medical-miracle",
+          "treat-injury-perform-surgery",
+          "treat-injury-revivify",
+          "treat-injury-temporary-mending",
+          "treat-injury-treat-acid",
+          "treat-injury-treat-disease",
+          "treat-injury-treat-poison",
+          "treat-injury-treat-radiation",
+          "treat-injury-treat-space-sickness",
+          "treat-injury-triage-scan"
+        ]
       },
       {
-        "target": "skill.treatInjury",
-        "value": 0,
-        "condition": "Diagnostics System: +2 equipment bonus on Treat Injury checks made on the wearer (by anyone)",
+        "target": "checked",
+        "value": 2,
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": "",
+        "onlyFor": [
+          "mechanics-repair",
+          "mechanics-jury-rig"
+        ],
+        "type": "equipment"
       }
     ],
     "effects": [],

@@ -61,25 +61,16 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "attack.melee",
-        "value": 0,
+        "target": "answer.dc",
+        "value": 2,
         "formula": "",
         "type": "",
-        "condition": "the target takes -2 on its Use the Force check to Block this attack",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "skillUse": "",
-        "kind": "",
-        "keep": "second",
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "state": [],
-        "onlyFor": [],
-        "on": "",
-        "confirm": false,
-        "dice": 0
+        "onlyFor": [
+          "use-the-force-block"
+        ]
       }
     ],
     "effects": [],

@@ -1969,19 +1969,16 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "attack.all",
-            "value": 0,
-            "condition": "Synchronized Fire Circuits: Aid Another for a droid on the same Remote Processor grants +5 instead of +2",
-            "group": "",
-            "useSkill": ""
-          },
-          {
-            "target": "skill.all",
-            "value": 0,
-            "condition": "Synchronized Fire Circuits: Aid Another for a droid on the same Remote Processor grants +5 instead of +2",
+            "target": "aid.given",
+            "value": 3,
+            "formula": "",
+            "type": "",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "skillUse": "aid-another"
+            "when": [
+              "sameProcessor"
+            ]
           }
         ],
         "effects": [],

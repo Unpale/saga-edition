@@ -57,7 +57,7 @@
         "misc": 0
       },
       "will": {
-        "misc": 0
+        "misc": -1
       }
     },
     "skills": {
@@ -81,7 +81,8 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Scoundrel 5/Noble 4/Ace Pilot 2</p><ul><li>Carries: Hold-Out Blaster Pistol Vibroblade</li><li>Carries: Space Transport or Capital Ship</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Vibroblade: +10 here, +9 printed</li><li>Blaster Pistol: +9 here, +8 printed</li><li>Hold-Out Blaster Pistol: +9 here, +8 printed</li><li>Will: 24 here, 23 printed</li></ul>"
+    "notes": "<p>Medium Scoundrel 5/Noble 4/Ace Pilot 2</p><ul><li>Carries: Space Transport or Capital Ship</li></ul>",
+    "babMisc": -1
   },
   "prototypeToken": {
     "name": "Pirate Captain",
@@ -1568,7 +1569,7 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "group": "Pistols",
-        "damage": "3d6",
+        "damage": "3d8",
         "damageType": "energy",
         "ranged": true,
         "ignoresDR": false,
@@ -1633,7 +1634,8 @@
         "quantity": 1,
         "tags": [
           "blaster"
-        ]
+        ],
+        "damageMisc": -2
       },
       "effects": [],
       "folder": null,
@@ -1945,7 +1947,7 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "group": "Pistols",
-        "damage": "3d4",
+        "damage": "3d6",
         "damageType": "energy",
         "ranged": true,
         "ignoresDR": false,

@@ -1,6 +1,7 @@
 import { SAGA } from "../config.mjs";
 import { BaseItemData, automation } from "./item.mjs";
-import { vehicleView, occupantOf, crewNumbers } from "../vehicle.mjs";
+import { vehicleView, occupantOf, crewNumbers, bestPercent, withPercent } from "../vehicle.mjs";
+import { immunitiesOf } from "../immunity.mjs";
 import { craftModifiers } from "../fleet.mjs";
 
 const f = foundry.data.fields;
@@ -80,10 +81,28 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
         dogfightWith: new f.StringField({ required: true, blank: true, initial: "" }),
         shotDue: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "free", "swift"] }),
         gunnersHindered: new f.BooleanField(),
-        speedBoost: int("", 0, { min: 0 }),
+        speedBoost: int("", 0, { min: 0 }), firing: new f.BooleanField(),
+        // Which of its pilot's swift choices it has now (boostSpeed, boostShield, boostDice below).
+        boost: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "speed", "shield", "dice"] }),
         // The vehicle whose tractor beam holds this one.
         heldBy: new f.StringField({ required: true, blank: true, initial: "" })
       }),
+      // What its statistics name beyond its numbers. It may have a Battlefield Effect (one, chosen before the fight from the compendium's).
+      battlefield: new f.BooleanField({ label: "SAGA.Vehicle.battlefield" }),
+      // A weapon platform with a firing mode: set up to fire it cannot move, and under way its weapons cannot fire (state.firing).
+      firingMode: new f.BooleanField({ label: "SAGA.Vehicle.firingMode" }),
+      // Damage of these kinds is doubled against it (ion vulnerability). What it is immune to; flown by a droid brain, it is immune as a droid is.
+      weakTo: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.damageTypes.map(key => [key, `SAGA.DamageType.${key}`])) }), { label: "SAGA.Vehicle.weakTo" }),
+      immunities: new f.SetField(new f.StringField({ choices: Object.fromEntries(Object.keys(SAGA.immunities).map(key => [key, `SAGA.Immune.name.${key}`])) }), { label: "SAGA.Vehicle.immunities" }),
+      droidBrain: new f.BooleanField({ label: "SAGA.Vehicle.droidBrain" }),
+      // What the crew its statistics give it knows: feats and talents (uuids), each with the weapon group or kind of craft chosen for it. They count at a seat nobody sits in.
+      crewFeats: new f.ArrayField(new f.SchemaField({ uuid: new f.StringField({ required: true, blank: true, initial: "" }), name: new f.StringField({ required: true, blank: true, initial: "" }), chosen: new f.StringField({ required: true, blank: true, initial: "" }) })),
+      // Ramming, it deals this in place of the collision damage of its size (blank: by size), and so many dice more when another craft with such a figure has rammed the same target this round.
+      ramDamage: text("SAGA.Vehicle.ramDamage"), ramTogether: int("SAGA.Vehicle.ramTogether", 0, { min: 0 }),
+      // A zone its commander sets as a standard action: one square within so many squares (0: it has none). A shot at a single target there has this on the attack and so many dice more.
+      zoneReach: int("SAGA.Vehicle.zoneReach", 0, { min: 0 }), zoneAttack: int("SAGA.Vehicle.zoneAttack"), zoneDice: int("SAGA.Vehicle.zoneDice", 0, { min: 0 }),
+      // What its pilot gives it as a swift action, one at a time (state.boost): squares of speed at starship scale, Shield Rating, dice with its weapon that only wears shields.
+      boostSpeed: int("SAGA.Vehicle.boostSpeed", 0, { min: 0 }), boostShield: int("SAGA.Vehicle.boostShield", 0, { min: 0 }), boostDice: int("SAGA.Vehicle.boostDice", 0, { min: 0 }),
       // Emplacement points the stock design leaves unused, for what is added to it.
       emplacement: int("SAGA.Vehicle.emplacement", 1, { min: 0 }),
       // A persistent condition: regulating power does not shift it. It lasts until the vehicle is repaired.
@@ -126,13 +145,21 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
   /** Vehicles are affected by ion damage as droids are. */
   get noConstitution() { return (this.unit?.kind !== "troops") || this.unit.droid; }
   get hasDroidSystems() { return false; }
+  /** Its pilot has a swift choice of what the craft does best. */
+  get boosts() { return (this.boostSpeed > 0) || (this.boostShield > 0) || (this.boostDice > 0); }
 
   /** @override */
   prepareDerivedData() {
     const view = () => vehicleView(this.parent);
+    // Bulkheads made stronger add a share of the hit points it was built with: the best of those fitted since (they do not stack).
+    const systems = this.parent?.itemTypes?.vehicleSystem ?? [];
+    this.hp.own = this.hp.max;
+    this.hp.max = withPercent(this.hp.max, bestPercent(systems, "hpPercent"));
     // What a token on the map moves by: its speed at the scale in use, and its other ways of moving (character scale).
     const main = (this.scale === "starship") ? (this.speed?.starship ?? 0) : (this.speed?.character ?? 0);
-    this.movement = { total: main, modes: (this.scale === "starship") ? {} : Object.fromEntries((this.speeds ?? []).filter(s => (s.squares > 0) && (s.mode !== "walk")).map(s => [s.mode, s.squares])) };
+    // (Four steps down the condition track anything moves at half speed, a craft too: never under 1 where it moves at all.)
+    const slowed = !!SAGA.conditionTrack[this.condition]?.halfSpeed, pace = n => (slowed && (n > 0)) ? Math.max(1, Math.floor(n / 2)) : n;
+    this.movement = { total: pace(main), halved: slowed, modes: (this.scale === "starship") ? {} : Object.fromEntries((this.speeds ?? []).filter(s => (s.squares > 0) && (s.mode !== "walk")).map(s => [s.mode, pace(s.squares)])) };
     // What the rest of the system reads from an actor. Each is worked out when read, since it depends on the
     // crew, who are other actors and may not be ready when this one is prepared.
     const lazy = (name, get) => Object.defineProperty(this, name, { get, configurable: true, enumerable: false });
@@ -145,6 +172,7 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
     // What of the pilot's holds for the craft: evading an area attack.
     lazy("rules", () => { const n = crewNumbers(this.parent, occupantOf(this.parent, "pilot")); if ( this.unit.kind === "troops" ) return new Set(((this.unit.strength === "advantaged") && this.unit.qualities.has("allTerrain")) ? ["surefooted"] : []); return new Set((n.has("evasion") || (n.has("vehicularEvasion") && (this.state.moved || this.state.movedLast))) ? ["evasion"] : []); });
     lazy("craftModifiers", () => craftModifiers(this.parent));
+    lazy("immune", () => immunitiesOf({ droid: !!this.droidBrain, own: [...(this.immunities ?? [])].map(kind => ({ kind })), sources: (this.parent?.itemTypes?.trait ?? []).map(i => ({ name: i.name, keys: i.system.immune ?? [] })) }));
     lazy("conditionPenalty", () => SAGA.conditionTrack[this.condition]?.penalty ?? 0);
   }
 }
@@ -157,6 +185,8 @@ export class VehicleSystemData extends BaseItemData {
   static defineSchema() {
     return {
       category: choice("SAGA.VehicleSystem.category", SAGA.vehicleSystemCategories, "SAGA.VehicleSystem.categories", "other"),
+      // Fitted and working, it makes the craft count as this kind as well for what a kind can do (Combat Thrusters: a starfighter's dogfights and maneuvers).
+      countsAs: choice("SAGA.VehicleSystem.countsAs", ["", ...Object.keys(SAGA.vehicleKinds)], "SAGA.Vehicle.kinds"),
       quantity: int("SAGA.Item.Quantity", 1, { min: 0 }),
       cost: text("SAGA.Item.Cost"),
       emplacementPoints: int("SAGA.VehicleSystem.emplacementPoints", 0, { min: 0 }),
@@ -195,6 +225,48 @@ export class VehicleSystemData extends BaseItemData {
       tractor: new f.BooleanField({ label: "SAGA.VehicleSystem.tractor" }),
       // A weapon that wears shields down and does nothing else: damage past the Shield Rating lowers it by this much (0: an ordinary weapon).
       wearsShield: int("SAGA.VehicleSystem.wearsShield", 0, { min: 0 }),
+      // What its damage ignores of damage reduction and of a Shield Rating (0: none); a second load it may fire instead, worse aimed and
+      // ignoring more (armor-piercing missiles); a shot that ignores the Shield Rating altogether; the one scale it can be fired at.
+      penetration: int("SAGA.VehicleSystem.penetration", 0, { min: 0 }),
+      pierce: new f.SchemaField({ attack: int("SAGA.VehicleSystem.pierceAttack"), penetration: int("SAGA.VehicleSystem.piercePenetration", 0, { min: 0 }) }),
+      ignoresShield: new f.BooleanField({ label: "SAGA.VehicleSystem.ignoresShield" }),
+      scaleOnly: choice("SAGA.VehicleSystem.scaleOnly", ["", "character", "starship"], "SAGA.VehicleSystem.scales"),
+      // A burst of its own, for whoever fires it: out to so many range bands (0: none; 2: point-blank and short), this on the attack, so many dice more;
+      // and what the attack takes instead for one who has a burst of their own.
+      burstOwn: new f.SchemaField({ bands: int("SAGA.VehicleSystem.burstBands", 0, { min: 0, max: 4 }), attack: int("SAGA.VehicleSystem.burstAttack"), dice: int("SAGA.VehicleSystem.burstDice", 0, { min: 0 }), trained: int("SAGA.VehicleSystem.burstTrained") }),
+      // It bores into a ship: a hit on one alongside fastens the craft to it; after that it is a grapple check, dealt as damage past the shields, until the hull gives.
+      bores: new f.BooleanField({ label: "SAGA.VehicleSystem.bores" }),
+      // Using it takes the craft's shields and its other weapons until its pilot's next turn.
+      drainsPower: new f.BooleanField({ label: "SAGA.VehicleSystem.drainsPower" }),
+      // It snares what it hits: an opposed grapple check, and the one snared needs a Pilot check against it to move. The kinds of craft it can be used on (none: any).
+      snares: new f.BooleanField({ label: "SAGA.VehicleSystem.snares" }),
+      onlyAgainst: new f.SetField(new f.StringField({ choices: Object.fromEntries(Object.keys(SAGA.vehicleKinds).map(key => [key, `SAGA.Vehicle.kinds.${key}`])) }), { label: "SAGA.VehicleSystem.onlyAgainst" }),
+      // A launcher that lays mines: the hazard a mine is (its uuid), put down on the map as it is fired; the action that takes.
+      lays: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.VehicleSystem.lays" }),
+      laysAction: choice("SAGA.VehicleSystem.laysAction", ["swift", "standard"], "SAGA.Action", "swift"),
+      // Fitted after the craft was built, it adds this share (per cent) to its hit points, or to its speed at character scale (in atmosphere).
+      // Of several, the best counts.
+      hpPercent: int("SAGA.VehicleSystem.hpPercent", 0, { min: 0 }),
+      speedPercent: int("SAGA.VehicleSystem.speedPercent", 0, { min: 0 }),
+      // A com jammer: while it works (switched on, where it can be switched), sending or receiving a message within so many squares takes a harder check, aboard it too.
+      comJam: int("SAGA.VehicleSystem.comJam", 0, { min: 0 }),
+      // What a fitted thing does by itself (module/fitted.mjs). A hangar bay: the action a craft enters or leaves it with, and how many of them.
+      bayAction: choice("SAGA.Fitted.field.bayAction", ["", "move", "fullRound"], "SAGA.Fitted.bay"),
+      bayTimes: int("SAGA.Fitted.field.bayTimes", 2, { min: 1 }),
+      // Switched on, the craft flies itself with a crew of this quality and does nothing but move.
+      selfFlies: choice("SAGA.Fitted.field.selfFlies", ["", ...Object.keys(SAGA.crewQuality)], "SAGA.Vehicle.qualities"),
+      // A repair team that goes to work by itself as the craft moves down the condition track: its Mechanics modifier, the DC, the steps a
+      // success gives back, and its chance in a hundred of being lost when damage did it (dc 0: no team).
+      repairTeam: new f.SchemaField({ bonus: int("SAGA.Fitted.field.teamBonus"), dc: int("SAGA.Fitted.field.teamDc", 0, { min: 0 }), steps: int("SAGA.Fitted.field.teamSteps", 1, { min: 0 }), lost: int("SAGA.Fitted.field.teamLost", 0, { min: 0, max: 100 }) }),
+      // Units of fuel an hour of gathering gives back (ship upkeep).
+      gathersFuel: int("SAGA.Fitted.field.gathersFuel", 0, { min: 0 }),
+      // A keel made for ramming: more damage for each die of a ram, half of what a collision deals to the craft itself, and a ram that moves
+      // its target down the condition track locks the two together.
+      ramPerDie: int("SAGA.Fitted.field.ramPerDie", 0, { min: 0 }),
+      collisionHalf: new f.BooleanField({ label: "SAGA.Fitted.field.collisionHalf" }),
+      ramLocks: new f.BooleanField({ label: "SAGA.Fitted.field.ramLocks" }),
+      // Fitting it: a check failed by 10 or more wrecks this of the craft (its speed: the sublight drive).
+      fitWrecks: choice("SAGA.Fitted.field.fitWrecks", ["", "shields", "hyperdrive", "speed"], "SAGA.Fitted.wrecks"),
       // A drive that sets how fast the vehicle is at starship scale (0: it does not). The best of the vehicle's own speed and its drives' counts.
       driveSpeed: int("SAGA.VehicleSystem.driveSpeed", 0, { min: 0 }),
       // A hyperdrive: its class, the multiplier of travel time (0: not a hyperdrive).

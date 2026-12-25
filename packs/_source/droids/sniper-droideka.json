@@ -1096,7 +1096,8 @@
         "rules": [],
         "description": "<p>Lets a droid with no internal processor take its instructions from one Remote Processor at a time. Linking it to a different Remote Processor takes a DC 20 Mechanics check and a tool kit.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "link": "receiver"
       },
       "effects": [],
       "folder": null,

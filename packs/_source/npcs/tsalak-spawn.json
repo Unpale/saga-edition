@@ -308,7 +308,8 @@
           "mindAffecting"
         ],
         "effect": "It must at once attack its nearest ally, if possible.",
-        "versusAttackRoll": "will"
+        "versusAttackRoll": "will",
+        "special": ""
       },
       "folder": null,
       "sort": 6000

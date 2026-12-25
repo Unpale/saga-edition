@@ -65,14 +65,18 @@
     },
     "skills": {
       "endurance": {
-        "trained": true
+        "trained": true,
+        "misc": 10
       },
       "perception": {
         "trained": true,
         "misc": 0
+      },
+      "initiative": {
+        "misc": 10
       }
     },
-    "notes": "<p>Medium Human Nonheroic 4/Scout 4</p><p>Dark Side Score 2</p><ul><li>Carries: Swamptrooper Armor</li><li>Carries: Flechette Launcher or Heavy Repeating Blaster</li><li>Carries: Rebreather</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Flechette Launcher: +8 here, +7 printed</li><li>Endurance: +0 here, +10 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 4/Scout 4</p><p>Dark Side Score 2</p>"
   },
   "prototypeToken": {
     "name": "Swamptrooper",
@@ -1076,7 +1080,8 @@
         "generator": "",
         "onGenerator": false,
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "attackMisc": -1
       },
       "effects": [],
       "folder": null,
@@ -1307,6 +1312,63 @@
       "effects": [],
       "folder": null,
       "sort": 0,
+      "flags": {}
+    },
+    {
+      "_id": "3278ed47907e835a",
+      "name": "Aquata Breather",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Life Support",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.2,
+        "cost": 350,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.swim",
+            "value": 0,
+            "condition": "Aquata Breather: up to 2 hours of breathable air underwater",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Mouthpiece that supplies up to 2 hours of breathable air underwater.</p>",
+        "stackable": false,
+        "size": "fine"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 19000,
+      "ownership": {
+        "default": 0
+      },
       "flags": {}
     }
   ],

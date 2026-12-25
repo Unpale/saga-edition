@@ -55,7 +55,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "T8 Loading Vehicle",

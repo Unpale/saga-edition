@@ -75,7 +75,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Small Ewok Nonheroic 3/Scout 2</p><ul><li>Carries: Small Axe</li><li>Carries: Leather Garments</li></ul>"
+    "notes": "<p>Small Ewok Nonheroic 3/Scout 2</p><ul><li>Carries: Leather Garments</li></ul>"
   },
   "prototypeToken": {
     "name": "Ewok Scout",
@@ -878,7 +878,8 @@
         "form": "",
         "stackable": true,
         "quantity": 1,
-        "plural": "Knives"
+        "plural": "Knives",
+        "damageMisc": 1
       },
       "effects": [],
       "folder": null,
@@ -901,7 +902,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +4 to hit, 1d6+3.</p>"
+        "description": "<p>Listed at +4 to hit, 1d6+3.</p>",
+        "damageMisc": 1
       },
       "_id": "156a2b017789ad6b",
       "folder": null,

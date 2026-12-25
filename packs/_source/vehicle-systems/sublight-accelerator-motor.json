@@ -55,16 +55,32 @@
       {
         "target": "skill.pilot",
         "value": 5,
-        "condition": "to increase the vehicle's speed",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "skillUse": "pilot-increase-vehicle-speed"
       },
       {
         "target": "skill.pilot",
-        "value": 0,
-        "condition": "SLAM: the bonus to increase speed is +10 instead of +5 when using all-out movement",
+        "value": 5,
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "allOut"
+        ],
+        "action": "",
+        "skillUse": "pilot-increase-vehicle-speed"
       }
     ],
     "effects": [],

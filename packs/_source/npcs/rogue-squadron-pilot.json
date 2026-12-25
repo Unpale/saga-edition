@@ -78,7 +78,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Scoundrel 3/Soldier 4/Ace Pilot 1</p><ul><li>Carries: T-65B X-Wing Starfighter</li><li>Attack: Weapon System +7 (+1d_) with Rapid Shot</li></ul>"
+    "notes": "<p>Medium Human Scoundrel 3/Soldier 4/Ace Pilot 1</p><ul><li>Carries: @UUID[Compendium.saga-edition.vehicles.Actor.sagaV3f0e20a2a45]{T-65B X-Wing Starfighter}</li><li>Attack: Weapon System +7 (+1d_) with Rapid Shot</li></ul>"
   },
   "prototypeToken": {
     "name": "Rogue Squadron Pilot",

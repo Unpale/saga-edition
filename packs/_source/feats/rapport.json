@@ -20,33 +20,26 @@
         "target": "aid.given",
         "value": 2,
         "type": "insight",
-        "onlyFor": [
-          "attack"
-        ]
+        "onlyFor": []
       }
     ],
-    "effects": [
-      {
-        "applies": "target",
-        "addTo": "Aid Another",
-        "text": "Extra +2 insight from Rapport (not with Coordinate).",
-        "modifiers": [
-          {
-            "target": "skill.@skill",
-            "value": 2,
-            "type": "insight"
-          }
-        ]
-      }
-    ],
+    "effects": [],
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you Aid Another, the character you assist gains an extra +2 insight bonus on that skill check or attack roll. Does not stack with the Noble's Coordinate talent.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you Aid Another, the character you assist gains an extra +2 insight bonus on that skill check or attack roll. Does not stack with the Noble's Coordinate talent.</p><p><em>Applied automatically to the help you give.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needScores": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 13,
+      "cha": 0
+    }
   },
   "effects": [],
   "folder": null,

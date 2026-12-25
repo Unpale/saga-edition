@@ -39,7 +39,11 @@
         "condition": "to detect hidden creatures, machines or hazards that generate heat",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "onlyFor": [
+          "search",
+          "notice targets"
+        ]
       }
     ],
     "effects": [],

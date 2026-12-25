@@ -11,7 +11,7 @@
     ],
     "grabs": "grapple",
     "trigger": "Its bite hits a creature small enough to swallow.",
-    "special": "With the grapple won, it begins to devour the creature.",
+    "special": "",
     "effects": [
       {
         "applies": "target",

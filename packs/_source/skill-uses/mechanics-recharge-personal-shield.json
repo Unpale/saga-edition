@@ -1,0 +1,47 @@
+{
+  "_id": "sagaK109f165e364",
+  "name": "Recharge a Personal Shield",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "mechanics"
+    ],
+    "key": "mechanics-recharge-personal-shield",
+    "granted": true,
+    "trained": false,
+    "action": "swift",
+    "actionTimes": 3,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 20,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": true,
+    "retry": "",
+    "success": "5 points of lost Shield Rating come back, up to its usual value.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>Three swift actions, in one round or in rounds that follow one another.</p>",
+    "common": false,
+    "effects": [
+      {
+        "label": "5 points of Shield Rating back",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "text": "",
+        "modifiers": [],
+        "atResult": 20,
+        "atMargin": 0,
+        "atFailBy": null,
+        "restoresShield": 5
+      }
+    ]
+  }
+}

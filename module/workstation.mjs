@@ -19,7 +19,8 @@
 import { addTool } from "./toolbar.mjs";
 import { SAGA } from "./config.mjs";
 import { creditText } from "./config.mjs";
-import { downtimeOn, stateNow } from "./downtime.mjs";
+import { downtimeOn, stateNow, loadOn, schedule } from "./downtime.mjs";
+import { featCovers } from "./upgrades.mjs";
 import { fitUpgrade, fitNeed, installCheck, roughTime, rollMechanics, settle, afterCard } from "./upgrades.mjs";
 import { BUILDABLE, buildNeed, buildDc, materialsCost, pickBuildable } from "./projects.mjs";
 import { openWorkshop } from "./workshop.mjs";
@@ -27,6 +28,7 @@ import { promptCheck, rollCheck } from "./rolls.mjs";
 import { changeCredits } from "./ledger.mjs";
 import { logHistory } from "./history.mjs";
 import { relay, onRelay } from "./relay.mjs";
+import { baseCost, droidPartCost, nonstandardOn } from "./yard.mjs";
 import { YARD, yardSubject, isVehicle, yardLabel, yardPrice, yardNeed, yardRefusal, yardSettle, openYard, workForce, costOf, frameData } from "./yard.mjs";
 import { droidCost } from "./droid.mjs";
 import { pickFrom } from "./picker.mjs";
@@ -90,10 +92,20 @@ export function refunds(p) {
  * When work of so many hours is over, for a project whose earlier work ends at `busy` ({ day, used }).
  * @returns {{ready: number, busy: object}} ready: the day by which it is decided (once the day before has ended)
  */
-export function clock(busy, today, hours, cap = 8) {
-  const from = (busy && (busy.day >= today)) ? busy : { day: today, used: 0 };
-  const total = from.used + Math.max(0, hours);
-  return { ready: from.day + Math.max(1, Math.ceil(total / cap)), busy: { day: from.day + Math.floor(total / cap), used: total % cap } };
+export function clock(busy, today, hours, cap = 8, load = () => 0) {
+  // (load: the hours of a day already given to other work, on the calendar or on another project.)
+  let { day, used } = (busy && (busy.day >= today)) ? busy : { day: today, used: 0 };
+  let left = Math.max(0, hours), last = day;
+  const taken = d => Math.max(0, Number(load(d)) || 0);
+  for ( let guard = 0; (left > 1e-9) && (guard < 4000); guard++ ) {
+    const free = cap - used - taken(day);
+    if ( free <= 1e-9 ) { day++; used = 0; continue; }
+    const take = Math.min(free, left);
+    used += take; left -= take; last = day;
+    if ( left > 1e-9 ) { day++; used = 0; }
+  }
+  if ( (used + taken(day)) >= (cap - 1e-9) ) { day++; used = 0; }
+  return { ready: last + 1, busy: { day, used: Math.round(used * 100) / 100 } };
 }
 
 /** What the assistants add to a check: so much for each who made theirs. */
@@ -122,6 +134,8 @@ function change(fn) {
 const onProject = (id, fn) => change(st => { const p = st.projects.find(x => x.id === id); return p ? fn(p, st) : null; });
 
 const today = () => stateNow().day ?? 1;
+/** The hours of a day a crafter has already given away: to what is on the calendar, and to other projects whose work they rolled for. */
+const loadFor = (who, pid) => { const st = stateNow(), others = read().projects.filter(r => (r.id !== pid) && who && (r.crafter === who) && r.busy); return day => (who ? loadOn(st, who, day) : 0) + sum(others.filter(r => r.busy.day >= day), r => (day < r.busy.day) ? SAGA.station.perDay : r.busy.used); };
 const say = (text, actor = null) => foundry.documents.ChatMessage.implementation.create({ speaker: actor ? foundry.documents.ChatMessage.implementation.getSpeaker({ actor }) : { alias: S("name") }, content: `<p>${escape(text)}</p>` });
 const warn = text => { ui.notifications.warn(text); return null; };
 const note = (p, text) => { p.log = [...(p.log ?? []), { day: today(), text }]; };
@@ -202,15 +216,49 @@ async function claim() {
 
 const asStep = s => ({ id: foundry.utils.randomID(), kind: s.kind ?? "fit", uuid: s.uuid ?? "", name: s.name ?? "", price: s.price ?? 0, slots: s.slots ?? 0, scratch: !!s.scratch, what: s.what ?? "", rough: !!s.rough, part: s.part ?? "", state: "todo", tries: 0, charged: 0, aids: [] });
 
-async function open(item, mode, steps = []) {
+async function open(item, mode, steps = [], { plan = true } = {}) {
   const about = (item.documentName === "Actor") ? { actor: item.uuid, item: "" } : { item: item.id };
   const p = { id: foundry.utils.randomID(), name: item.name, img: item.img, ...about, mode, by: me(), crafter: "", helpers: [], steps, funds: [], salvage: [], busy: null, log: [], day: today() };
   await item.setFlag(ID, about.actor ? "atStation" : "held", p.id);
   await change(st => { note(p, S("started", { who: p.by, item: p.name })); st.projects.push(p); });
   await say(S("started", { who: p.by, item: p.name }));
   app?.show(p.id);
-  if ( about.actor || HOSTS.includes(item.type) ) planFor(p.id);
+  if ( plan && (about.actor || HOSTS.includes(item.type)) ) planFor(p.id);
   return p;
+}
+
+/**
+ * A droid's or a craft's part that someone carries is put on it: that is work like any other fitting, so the part goes to
+ * the workstation's shelf and the fitting becomes a step of a project on that droid or craft (its check and its time, for
+ * no more credits: the part is there). The GM may fit it at once instead.
+ * @param {Actor} actor    The droid or the craft
+ * @param {Item} bag       The part as it is carried
+ * @param {Item} source    The system it is
+ * @returns {Promise<boolean>} true: it went to the workstation (or was called off), and nothing is to be fitted now
+ */
+export async function partToStation(actor, bag, source) {
+  const W = station();
+  if ( !W || !yardSubject(actor) || !actor.isOwner ) return false;
+  if ( game.user.isGM ) {
+    const how = await foundry.applications.api.DialogV2.wait({ window: { title: source.name, icon: "fa-solid fa-screwdriver-wrench" }, rejectClose: false,
+      content: `<p>${escape(S("partAsk", { part: source.name, name: actor.name }))}</p>`,
+      buttons: [{ action: "station", label: S("partStation"), icon: "fa-solid fa-screwdriver-wrench", default: true }, { action: "now", label: S("partNow"), icon: "fa-solid fa-bolt" }] });
+    if ( how === "now" ) return false;
+    if ( how !== "station" ) return true;
+  }
+  const v = isVehicle(actor), s = source.system;
+  const step = v ? { kind: "vfit", uuid: source.uuid, name: source.name, ep: s.emplacementPoints ?? 0, base: baseCost(actor, s), nonstandard: nonstandardOn(actor, s) }
+    : { kind: "dfit", uuid: source.uuid, name: source.name, category: s.category, base: droidPartCost(actor, s, source.name), tool: false, weapon: false };
+  const p = read().projects.find(x => x.actor === actor.uuid) ?? await open(actor, "own", [], { plan: false });
+  if ( !p ) return true;
+  const data = source.toObject(); delete data._id;
+  await W.createEmbeddedDocuments("Item", [data]);
+  await onProject(p.id, q => { q.steps.push({ ...step, id: foundry.utils.randomID(), state: "todo", tries: 0, charged: 0, aids: [] }); note(q, S("partPlanned", { who: me(), part: source.name })); });
+  const { usePart } = await import("./shop.mjs");
+  await usePart(bag);
+  ui.notifications.info(S("partSent", { part: source.name, name: actor.name }));
+  openWorkstation()?.show?.(p.id);
+  return true;
 }
 
 /** Start a project on a droid or a vehicle someone has. */
@@ -320,7 +368,7 @@ export function planFor(pid) {
   const onFrame = key => onProject(pid, q => { const b = q.steps.find(s => (s.kind === "buy") && (s.state !== "done")); if ( b ) { b.name = S(`frame.${key}`); b.price = SAGA.yard.frames[key].cost; } });
   if ( actor ) return openYard(actor, { project: p, onFrame, onPlan: steps => onProject(pid, q => { q.steps.push(...steps.map(raw)); note(q, S("planned", { who: me() })); }) });
   if ( !item || !HOSTS.includes(item.type) ) return null;
-  return openWorkshop(W, item, { onPlan: steps => onProject(pid, q => { q.steps.push(...steps.map(asStep)); note(q, S("planned", { who: me() })); }) });
+  return openWorkshop(W, item, { funds: () => { const q = read().projects.find(x => x.id === pid); return q ? totals(q, s => priceNow(W, q, s)).free : 0; }, onPlan: steps => onProject(pid, q => { q.steps.push(...steps.map(asStep)); note(q, S("planned", { who: me() })); }) });
 }
 
 /** Take a step off the plan. What it has cost already stays spent; a part it left loose goes to the loot. */
@@ -502,6 +550,8 @@ export async function salvageLoot(item) {
   if ( !station().items.get(item.id) ) return;
   await item.delete();
   await change(st => { st.salvage.push({ id: foundry.utils.randomID(), name, img, value: worth, by: actor.name }); });
+  // Scavenging takes an hour: it is the salvager's on the calendar.
+  if ( downtimeOn() ) await schedule({ kind: "custom", actor: actor.uuid, ref: { actor: actor.uuid }, label: title, hours: SAGA.station.salvageHours, from: today(), checks: 0, dc: 0, skill: "perception", take10: false, take20: false, shared: false });
   return say(S("salvaged", { name: actor.name, item: name, total, each, worth: cr(worth) }), actor);
 }
 
@@ -519,10 +569,11 @@ async function stepNeed(step, quick = false) {
   const kind = step.kind ?? "fit", T = SAGA.upgrades.timeHours;
   if ( quick && ["fit", "remove"].includes(kind) ) { const base = await stepNeed(step); return { ...base, hours: T["1 minute"], quick: true }; }
   if ( kind === "strip" ) return { dc: SAGA.upgrades.strip.dc, hours: (step.state === "failed") ? 1 : SAGA.upgrades.strip.hours, take10: true, shared: false };
-  if ( kind === "remove" ) { const r = installCheck(step.slots, { scratch: step.scratch, remove: true }); return { dc: r.dc, hours: T[step.rough ? roughTime(r.time) : r.time] ?? 1, take10: true, shared: false }; }
+  if ( kind === "remove" ) { const r = installCheck(step.slots, { scratch: step.scratch, remove: true }); return { dc: r.dc, hours: T[step.rough ? roughTime(r.time) : r.time] ?? 1, take10: true, take20: !step.rough, shared: false }; }
   const s = (await fromUuid(step.uuid))?.system ?? {};
   const need = fitNeed({ slots: step.slots, scratchBuilt: step.scratch, fitDc: s.fitDc, fitDaysPer: s.fitDaysPer }, step.price);
-  return { dc: need.dc, hours: need.days ? need.days * SAGA.station.perDay : (T[need.time] ?? 1), take10: !(s.fitDc > 0), shared: s.fitDc > 0 };
+  // (Only those with Tech Specialist may assist an advanced modification.)
+  return { dc: need.dc, hours: need.days ? need.days * SAGA.station.perDay : (T[need.time] ?? 1), take10: !(s.fitDc > 0), shared: s.fitDc > 0, helperRule: (s.needsRule === SAGA.yard.superior.rule) ? SAGA.yard.superior.helperRule : "" };
 }
 
 /** Whether its crafter may swap a part on this item in a minute: a lightsaber they made, and the rule for it (Quick Modification). */
@@ -540,11 +591,17 @@ async function needOf(p, step, item) {
   return { ...need, dc: sig.dc, take10: need.take10 || sig.take10 };
 }
 
+/** The helpers of a project who count for a step: all of them, or those who have what the work asks of a helper (Superior Tech: Tech Specialist). */
+export const helpersFor = (helpers, need, has = uuid => !!fromUuidSync(uuid)?.system?.rules?.has(need.helperRule)) => need?.helperRule ? [...(helpers ?? [])].filter(has) : [...(helpers ?? [])];
+
 /** An assistant's check for the step in hand. */
 export async function assist(pid, uuid) {
   const p = read().projects.find(x => x.id === pid), step = p?.steps.find(s => s.state !== "done"), helper = await fromUuid(uuid);
   if ( !step || !helper || (step.aids ?? []).some(a => a.who === uuid) ) return;
   if ( !helper.isOwner ) return warn(S("notOwner", { name: helper.name }));
+  // Work that only some may assist: a player is refused, the GM is told and may go on.
+  const asked = (await needOf(p, step, station().items.get(p.item)))?.helperRule;
+  if ( asked && !helper.system.rules?.has(asked) ) { warn(S("helperNeeds", { name: helper.name, rule: game.i18n.localize(`SAGA.Rule.${asked}`).split(":")[0] })); if ( !game.user.isGM ) return; }
   const message = await rollMechanics(helper, S("assisting", { step: `${labelOf(step)} (${p.name})` }), { take10: true, take20: false, dc: SAGA.downtime.aid.dc });
   if ( !message ) return;
   const total = afterCard(message, helper);
@@ -552,7 +609,7 @@ export async function assist(pid, uuid) {
 }
 
 /** The crafter's try at the step in hand. */
-export async function work(pid, { take10 = false } = {}) {
+export async function work(pid, { take10 = false, take20 = false } = {}) {
   const W = station(), p = read().projects.find(x => x.id === pid), step = p?.steps.find(s => s.state !== "done");
   if ( !step || step.roll ) return;
   const item = W.items.get(p.item), kind = step.kind;
@@ -565,7 +622,7 @@ export async function work(pid, { take10 = false } = {}) {
     const no = yardRefusal(p, step, actorOf(p), crafterOf(p));
     if ( no ) return warn(no);
     if ( !downtimeOn() || !need.hours ) return settleStep(pid, step.id, true, { who: me(), plain: true });
-    return onProject(pid, q => { const s = q.steps.find(x => x.id === step.id); if ( !s || s.roll ) return; const c = clock(q.busy, today(), need.hours, SAGA.station.perDay); s.roll = { total: 0, dc: 0, by: "", who: me(), ready: c.ready, plain: true }; q.busy = c.busy; });
+    return onProject(pid, q => { const s = q.steps.find(x => x.id === step.id); if ( !s || s.roll ) return; const c = clock(q.busy, today(), need.hours, SAGA.station.perDay, loadFor(q.crafter, q.id)); s.roll = { total: 0, dc: 0, by: "", who: me(), ready: c.ready, plain: true }; q.busy = c.busy; });
   }
   const crafter = p.crafter ? await fromUuid(p.crafter) : null;
   if ( !crafter ) return warn(S("noCrafter"));
@@ -577,9 +634,14 @@ export async function work(pid, { take10 = false } = {}) {
     if ( !source ) return warn(S("partGone", { name: step.name }));
     const rule = source.system.needsRule;
     if ( rule && !crafter.system.rules?.has(rule) ) return warn(S("needsFeat", { name: step.name, rule: game.i18n.localize(`SAGA.Rule.${rule}`) }));
+    // A feat taken for one kind of gear does that kind only: a player is refused, the GM is told.
+    if ( rule && item && !featCovers(crafter.itemTypes?.feat, rule, item.type) ) { ui.notifications.warn(game.i18n.format("SAGA.Upgrade.wrongGear", { name: step.name, rule: game.i18n.localize(`SAGA.Rule.${rule}`), kind: game.i18n.localize(`SAGA.Item.gearKind.${item.type}`) })); if ( !game.user.isGM ) return null; }
   }
   if ( YARD.has(kind) ) { const no = yardRefusal(p, step, actorOf(p), crafter); if ( no ) return warn(no); }
   if ( take10 && !need.take10 ) return;
+  // Taking 20 is for work whose failure costs nothing (a part taken off with care): twenty times as long.
+  if ( take20 && !need.take20 ) return;
+  if ( take20 ) need.hours *= SAGA.station.take20Times;
   // A second check that goes with the Mechanics one (a droid's processor): made first, and both must be made.
   let also = true;
   for ( const key of (need.skills ?? []).filter(k => k !== "mechanics") ) {
@@ -597,17 +659,17 @@ export async function work(pid, { take10 = false } = {}) {
     const roll = take10 ? null : await new foundry.dice.Roll(`${n}d20`).evaluate();
     const totals_ = take10 ? Array(n).fill(10 + skill.total) : roll.dice[0].results.map(r => r.result + skill.total);
     if ( roll ) await roll.toMessage({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: crafter }), flavor: `${escape(title)}: ${escape(S("workDay", { n, mod: signed(skill.total) }))}` });
-    return onProject(pid, q => { const s = q.steps.find(x => x.id === step.id); if ( !s || s.roll ) return; const c = clock(q.busy, today(), n, cap); s.roll = { totals: totals_, dc: need.dc, by: crafter.uuid, who: crafter.name, ready: c.ready }; q.busy = c.busy; });
+    return onProject(pid, q => { const s = q.steps.find(x => x.id === step.id); if ( !s || s.roll ) return; const c = clock(q.busy, today(), n, cap, loadFor(q.crafter, q.id)); s.roll = { totals: totals_, dc: need.dc, by: crafter.uuid, who: crafter.name, ready: c.ready }; q.busy = c.busy; });
   }
-  const message = take10 ? await rollCheck(crafter, { mod: skill.total, flavor: title, targets: ["skill.mechanics", "skill.all"], choices: { mode: "take10" } })
+  const message = (take10 || take20) ? await rollCheck(crafter, { mod: skill.total, flavor: title, targets: ["skill.mechanics", "skill.all"], choices: { mode: take20 ? "take20" : "take10" } })
     : await rollMechanics(crafter, title, { take10: false, take20: false, lines: [S("against", { dc: need.dc })] });
   if ( !message ) return;
   if ( tracked ) {
-    const hours = need.shared ? Math.ceil(need.hours / (1 + p.helpers.length)) : need.hours;
-    return onProject(pid, q => { const s = q.steps.find(x => x.id === step.id); if ( !s || s.roll ) return; const c = clock(q.busy, today(), hours, SAGA.station.perDay); s.roll = { total: afterCard(message, crafter), msg: message.id, dc: need.dc, by: crafter.uuid, who: crafter.name, ready: c.ready, also }; q.busy = c.busy; });
+    const hours = need.shared ? Math.ceil(need.hours / (1 + helpersFor(p.helpers, need).length)) : need.hours;
+    return onProject(pid, q => { const s = q.steps.find(x => x.id === step.id); if ( !s || s.roll ) return; const c = clock(q.busy, today(), hours, SAGA.station.perDay, loadFor(q.crafter, q.id)); s.roll = { total: afterCard(message, crafter), msg: message.id, dc: need.dc, by: crafter.uuid, who: crafter.name, ready: c.ready, also }; q.busy = c.busy; });
   }
   const aid = aidOf(read().projects.find(x => x.id === pid)?.steps.find(s => s.id === step.id) ?? step, SAGA.downtime.aid);
-  const total = take10 ? afterCard(message, crafter) : await settle(message, crafter, { title, text: now => S("shortBy", { total: now + aid, dc: need.dc, by: need.dc - now - aid }), enough: now => (now + aid) >= need.dc });
+  const total = (take10 || take20) ? afterCard(message, crafter) : await settle(message, crafter, { title, text: now => S("shortBy", { total: now + aid, dc: need.dc, by: need.dc - now - aid }), enough: now => (now + aid) >= need.dc });
   return settleStep(pid, step.id, also && ((total + aid) >= need.dc), { total, aid, dc: need.dc, who: crafter.name, crafter });
 }
 
@@ -737,7 +799,7 @@ class Workstation extends foundry.applications.api.ApplicationV2 {
       const sub = [!need || need.noCheck ? S("bought") : ((need.skills ?? []).length > 1) ? S("dcTwo", { dc: need.dc }) : S("dc", { dc: need.dc }), (step.kind === "build") ? `${S("work", { built: step.built ?? 0, need: step.need })} · ${S("eachHour")}` : (need && need.hours) ? span(need.shared ? Math.ceil(need.hours / (1 + p.helpers.length)) : need.hours) : "", price ? `${creditText(cr(price))}` : ""].filter(Boolean).join(" · ");
       const cap = SAGA.station.perDay, left = Math.max(1, Math.min((p.busy && (p.busy.day >= today())) ? cap - p.busy.used : cap, (step.need ?? cap) - (step.built ?? 0)));
       const buttons = step.roll ? "" : !need ? `<button type="button" class="primary" data-work>${escape(S("pay"))}</button>` : need.noCheck ? `<button type="button" class="primary" data-work>${escape(S("go"))}</button>`
-        : `${need.take10 ? `<button type="button" data-work="10">${escape(S("take10"))}</button>` : ""}<button type="button" class="primary" data-work>${escape(((step.kind === "build") && tracked) ? S("workDay", { n: left, mod: signed(mod) }) : S("roll", { mod: signed(mod) }))}</button>`;
+        : `${need.take10 ? `<button type="button" data-work="10">${escape(S("take10"))}</button>` : ""}${need.take20 ? `<button type="button" data-work="20" data-tooltip="${escape(S("take20Tip", { time: span(need.hours * SAGA.station.take20Times) }))}">${escape(S("take20"))}</button>` : ""}<button type="button" class="primary" data-work>${escape(((step.kind === "build") && tracked) ? S("workDay", { n: left, mod: signed(mod) }) : S("roll", { mod: signed(mod) }))}</button>`;
       const rule = (step.kind === "fit") ? (await fromUuid(step.uuid))?.system.needsRule : "";
       const warnings = [YARD.has(step.kind) ? yardRefusal(p, step, actorOf(p), crafter) : "", (rule && crafter && !crafter.system.rules?.has(rule)) ? S("needsFeat", { name: step.name, rule: game.i18n.localize(`SAGA.Rule.${rule}`) }) : "", (price > t.free) ? S("short", { step: labelOf(step), price: cr(price), free: cr(Math.max(0, t.free)) }) : "", (need && !need.noCheck && !crafter) ? S("noCrafter") : "", (SAGA.station.kit.includes(step.kind) && !W.system.toolKit) ? S("noKit") : ""].filter(Boolean);
       lines.push(`<li class="now"><div class="what"><strong>${label}</strong><small>${escape(sub)}</small>
@@ -767,7 +829,7 @@ class Workstation extends foundry.applications.api.ApplicationV2 {
         if ( step.roll ) { ready = Math.max(ready, step.roll.ready); continue; }
         const n = await needOf(p, step, item);
         if ( !n ) continue;
-        const hours = (step.kind === "build") ? Math.ceil(Math.max(0, step.need - (step.built ?? 0)) / SAGA.station.buildAverage) : n.shared ? Math.ceil(n.hours / (1 + p.helpers.length)) : n.hours;
+        const hours = (step.kind === "build") ? Math.ceil(Math.max(0, step.need - (step.built ?? 0)) / SAGA.station.buildAverage) : n.shared ? Math.ceil(n.hours / (1 + helpersFor(p.helpers, n).length)) : n.hours;
         if ( step.kind === "build" ) about = true;
         const c = clock(busy, today(), hours, SAGA.station.perDay); busy = c.busy; ready = Math.max(ready, c.ready);
       }
@@ -897,7 +959,7 @@ class Workstation extends foundry.applications.api.ApplicationV2 {
     if ( at("[data-cancel]") ) return cancel(this.at);
     if ( at("[data-drop-step]") ) return dropStep(this.at, at("[data-drop-step]").dataset.dropStep);
     if ( at("[data-chip]") ) return chipIn(this.at);
-    if ( at("[data-work]") ) { const b = at("[data-work]"); b.disabled = true; try { await work(this.at, { take10: b.dataset.work === "10" }); } finally { b.disabled = false; } return; }
+    if ( at("[data-work]") ) { const b = at("[data-work]"); b.disabled = true; try { await work(this.at, { take10: b.dataset.work === "10", take20: b.dataset.work === "20" }); } finally { b.disabled = false; } return; }
     if ( at("[data-helper]") ) return assist(this.at, at("[data-helper]").dataset.face);
   };
 }
@@ -911,14 +973,23 @@ export function openWorkstation() {
   return app;
 }
 
+/** The project a droid or a craft is on, while work on it is under way (a step rolled for and not yet decided). Null: it is free. */
+export const underWork = actor => { const id = actor?.flags?.[ID]?.atStation; const p = id ? (station()?.getFlag(ID, "station")?.projects ?? []).find(x => x.id === id) : null; return (p?.steps ?? []).some(s => s.roll) ? p : null; };
+
 export function registerWorkstation() {
+  // A droid or a craft that is being worked on stays where it is: a player's move of it is refused, the GM is told.
+  Hooks.on("preUpdateToken", (token, changed, options, userId) => {
+    if ( (userId !== game.user.id) || !(("x" in changed) || ("y" in changed)) || !underWork(token.actor) ) return;
+    ui.notifications.warn(S("underWork", { name: token.name }));
+    if ( !game.user.isGM ) return false;
+  });
   // A maker who takes a new name: what they made keeps it, for when they are gone.
   Hooks.on("updateActor", async (actor, changed) => {
     if ( !("name" in changed) || !game.users.activeGM?.isSelf ) return;
     const items = [...game.items, ...game.actors.contents.flatMap(a => [...a.items])].filter(i => i.system?.madeBy === actor.uuid);
     for ( const i of items ) if ( i.system.madeByName !== actor.name ) await i.update({ "system.madeByName": actor.name });
   });
-  addTool("sagaWorkstation", { title: "SAGA.Station.title", icon: "fa-solid fa-screwdriver-wrench", open: () => openWorkstation() });
+  addTool("sagaWorkstation", { group: "downtime", title: "SAGA.Station.title", icon: "fa-solid fa-screwdriver-wrench", open: () => openWorkstation() });
   onRelay("stationActor", async data => (await foundry.documents.Actor.implementation.create(data))?.id ?? false);
   Hooks.once("ready", async () => {
     // There is one, made by the GM the first time, and everyone owns it.

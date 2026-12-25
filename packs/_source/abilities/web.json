@@ -36,7 +36,8 @@
         "ends": true
       }
     ],
-    "burnsAway": "1d6"
+    "burnsAway": "1d6",
+    "special": ""
   },
   "flags": {
     "saga-edition": {

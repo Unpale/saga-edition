@@ -2,7 +2,7 @@
   {{#if senses.line}}<p class="npc-senses"><b>{{localize "SAGA.Sense.title"}}</b> {{senses.line}}</p>{{/if}}
   {{#if immune.line}}<p class="npc-senses"><b>{{localize "SAGA.Immune.title"}}</b> {{immune.line}}</p>{{/if}}
   <div class="block-head"><h3>{{localize "SAGA.Attacks"}}</h3>
-    {{#if fixedBab}}<span class="inline"{{#if system.hasClasses}} data-tooltip="{{localize 'SAGA.Class.fromClasses'}}"{{/if}}>{{localize "SAGA.BAB"}} <strong class="derived">+{{system.bab}}</strong></span>
+    {{#if fixedBab}}<span class="inline"{{#if system.hasClasses}} data-tooltip="{{localize 'SAGA.Class.fromClasses'}}"{{/if}}>{{localize "SAGA.BAB"}} <strong class="derived">+{{system.bab}}</strong>{{#if system.hasClasses}}{{#if editable}} <input type="number" class="bab-misc" name="system.babMisc" value="{{system.babMisc}}" aria-label="{{localize 'SAGA.Misc'}}" data-tooltip="{{localize 'SAGA.Misc'}}">{{/if}}{{/if}}</span>
     {{else}}<label class="inline">{{localize "SAGA.BAB"}} <input type="number" name="system.bab" value="{{system.bab}}"></label>{{/if}}
   </div>
   <ol class="item-list attacks">

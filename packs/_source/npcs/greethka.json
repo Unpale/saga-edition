@@ -453,7 +453,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +12 to hit, 1d8+19.</p>"
+        "description": "<p>Listed at +12 to hit, 1d8+19.</p>",
+        "damageMisc": 11
       },
       "_id": "ec4cc217d8659981",
       "folder": null,
@@ -468,14 +469,24 @@
         "description": "<p>Cannot drown in water and makes no Swim checks.</p>",
         "modifiers": [
           {
-            "target": "skill.swim",
-            "value": 0,
+            "target": "use.sure",
+            "value": 1,
             "formula": "",
-            "condition": "Aquatic: no check needed to swim; cannot drown",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "type": ""
+            "type": "",
+            "kind": "",
+            "action": "",
+            "per": "",
+            "onlyFor": [
+              "swim-swim",
+              "endurance-swim-tread-water"
+            ]
           }
+        ],
+        "immune": [
+          "drowning"
         ]
       },
       "folder": null,
@@ -514,7 +525,8 @@
             "whileHeld": true,
             "holdsUpTo": 4
           }
-        ]
+        ],
+        "special": ""
       },
       "folder": null,
       "sort": 11000

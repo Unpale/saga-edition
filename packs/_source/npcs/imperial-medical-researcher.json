@@ -70,6 +70,9 @@
       },
       "treatInjury": {
         "trained": true
+      },
+      "initiative": {
+        "misc": 10
       }
     },
     "notes": "<p>Medium Human Nonheroic 3</p><p>Dark Side Score 3</p><ul><li>Carries: Researcher's Robes</li></ul>"

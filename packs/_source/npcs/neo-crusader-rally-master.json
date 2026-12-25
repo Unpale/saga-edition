@@ -74,9 +74,12 @@
       },
       "pilot": {
         "trained": true
+      },
+      "initiative": {
+        "misc": 10
       }
     },
-    "notes": "<p>Medium Human Nonheroic 3/Noble 3/Soldier 2</p><p>Speed: 6 Squares (Jet Pack)</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 17 here, 18 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 3/Noble 3/Soldier 2</p><p>Speed: 6 Squares (Jet Pack)</p>"
   },
   "prototypeToken": {
     "name": "Neo-Crusader Rally Master",

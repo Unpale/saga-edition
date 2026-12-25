@@ -62,14 +62,14 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 0
+        "misc": -4
       },
       "perception": {
         "trained": true,
-        "misc": 0
+        "misc": -4
       }
     },
-    "notes": "<p>Huge Beast 8</p><ul><li>Attack: Tail Slap +16 (2-Square Reach) (2d6+10, See Below)</li><li>Attack: Tail Slap +11* (2-Square Reach) (2d6+20, See Below)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +8 here, +4 printed</li><li>Perception: +8 here, +4 printed</li></ul>"
+    "notes": "<p>Huge Beast 8</p>"
   },
   "prototypeToken": {
     "name": "Horax",
@@ -339,7 +339,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +16 to hit, 2d6+10.</p>"
+        "description": "<p>Listed at +16 to hit, 2d6+10.</p>",
+        "damageMisc": -4
       },
       "_id": "4cac1b448a9651b3",
       "folder": null,
@@ -356,10 +357,32 @@
         "onDamage": [
           "Tail Slap"
         ],
-        "prone": true
+        "prone": true,
+        "special": ""
       },
       "folder": null,
       "sort": 6000
+    },
+    {
+      "name": "Tail Slap",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "2d6",
+        "damageType": "bludgeoning",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "reach": 2,
+        "description": "<p>Listed at +16 to hit, 2d6+10, with a reach of 2 squares.</p>",
+        "damageMisc": -4
+      },
+      "_id": "6364afc90fea1a2d",
+      "folder": null,
+      "sort": 7000
     }
   ],
   "effects": [],

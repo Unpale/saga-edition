@@ -29,12 +29,13 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "The persistent condition is removed only by at least 24 hours in normal gravity.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A body used to weightlessness has to carry its own weight again.</p>"
+    "description": "<p>A body used to weightlessness has to carry its own weight again.</p>",
+    "persistentNote": "only 24 hours or more in normal gravity"
   }
 }

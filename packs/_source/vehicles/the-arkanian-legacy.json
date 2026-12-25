@@ -139,7 +139,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Attack options: Focused Fire (2x2 Squares).</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 15 printed</li><li>Fortitude: 50 here, 40 printed</li><li>Damage threshold: 250 here, 240 printed</li><li>Grapple: +72 here, +34 printed</li></ul>",
+    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 16 here, 15 printed</li><li>Fortitude: 50 here, 40 printed</li><li>Damage threshold: 250 here, 240 printed</li><li>Grapple: +72 here, +34 printed</li></ul>",
     "escapePods": 13125,
     "maker": "The Adasca BioMechanical Corporation of Arkania"
   },

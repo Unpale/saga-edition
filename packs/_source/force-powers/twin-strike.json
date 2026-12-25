@@ -198,11 +198,35 @@
         "atResult": 15,
         "endsOn": "attack",
         "cost": ""
+      },
+      {
+        "label": "Jar'Kai: Lightsaber Defense tripled",
+        "applies": "self",
+        "duration": "turnEnd",
+        "atResult": 1,
+        "needsItem": "Jar'Kai",
+        "text": "With two lightsabers in hand, Lightsaber Defense gives three times its bonus.",
+        "modifiers": [
+          {
+            "target": "defense.reflex",
+            "value": 0,
+            "formula": "min(3, @owned.lightsaberDefense)",
+            "type": "",
+            "condition": "",
+            "state": [
+              "holdingTwoLightsabers"
+            ],
+            "under": [
+              "Lightsaber Defense"
+            ]
+          }
+        ]
       }
     ],
     "description": "<p>Lightsaber form power. You make one lightsaber melee attack; if it hits, you add the base damage of your other lightsaber to the damage roll. Higher checks add a Force bonus to the attack roll.</p>",
     "attacks": 1,
-    "range": 1
+    "range": 1,
+    "needsState": "holdingTwoLightsabers"
   },
   "effects": [],
   "folder": null,

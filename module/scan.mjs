@@ -46,7 +46,9 @@ export const SENSOR_RULES = {
   sneakSizes: 2,
   // A battlestation's sensors: how exact they are by its challenge level. Each takes in all before it.
   station: [{ from: 1, key: "low" }, { from: 5, key: "moderate" }, { from: 9, key: "medium" }, { from: 13, key: "heavy" }, { from: 17, key: "exact" }],
-  stealth: { size: { medium: 0, large: -5, huge: -10, gargantuan: -15, colossal: -20, colossalFrigate: -20, colossalCruiser: -20, colossalStation: -20 }, untrainedPilot: -5 }
+  stealth: { size: { medium: 0, large: -5, huge: -10, gargantuan: -15, colossal: -20, colossalFrigate: -20, colossalCruiser: -20, colossalStation: -20 }, untrainedPilot: -5,
+    // Sneaking at speed: moved more than its speed this round, or more than twice it.
+    moved: { over: -5, double: -10 } }
 };
 
 /* -------------------------------------------- */
@@ -142,10 +144,11 @@ export function weaponSystems(systems) {
 }
 
 /** What a pilot adds to the Stealth check that hides a starship. */
-export function stealthParts({ size, dex = 0, trainedPilot = true, sneak = false }) {
+export function stealthParts({ size, dex = 0, trainedPilot = true, sneak = false, moved = "" }) {
   const counted = sneak ? smallerSize(size, SENSOR_RULES.sneakSizes) : size;
   const parts = [{ key: sneak ? "sizeSneak" : "size", value: SENSOR_RULES.stealth.size[counted] ?? 0 }, { key: "dex", value: dex }];
   if ( !trainedPilot ) parts.push({ key: "untrained", value: SENSOR_RULES.stealth.untrainedPilot });
+  if ( SENSOR_RULES.stealth.moved[moved] ) parts.push({ key: `moved.${moved}`, value: SENSOR_RULES.stealth.moved[moved] });
   return { bonus: parts.reduce((sum, p) => sum + p.value, 0), parts: parts.filter(p => p.value) };
 }
 
@@ -288,7 +291,14 @@ async function hide(vehicle, crew, label) {
     if ( !how ) return null;
     if ( how === "stop" ) { await vehicle.unsetFlag(ID, "hiding"); return Msg().create({ speaker: Msg().getSpeaker({ actor: vehicle }), content: `<p>${escape(B("hide.ended", { name: vehicle.name }))}</p>` }); }
   }
-  const view = vehicleView(vehicle), parts = stealthParts({ size: vehicle.system.size, dex: view.dex, trainedPilot: crew.trained("pilot"), sneak: crew.has("vehicleSneak") });
+  // At all-out speed it has moved more than its speed: how far is the pilot's to say (the penalty for sneaking at speed).
+  let moved = "";
+  if ( vehicle.system.state.allOut ) {
+    moved = await foundry.applications.api.DialogV2.wait({ window: { title: label, icon: "fa-solid fa-forward-fast" }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: `<p>${escape(B("hide.movedAsk", { name: vehicle.name }))}</p>`,
+      buttons: ["over", "double"].map((key, i) => ({ action: key, default: !i, label: `${B(`part.moved.${key}`)} ${signed(SENSOR_RULES.stealth.moved[key])}` })) });
+    if ( !moved ) return null;
+  }
+  const view = vehicleView(vehicle), parts = stealthParts({ size: vehicle.system.size, dex: view.dex, trainedPilot: crew.trained("pilot"), sneak: crew.has("vehicleSneak"), moved });
   const r = await crewCheck(vehicle, crew, { skill: "stealth", role: "pilot", extra: parts.bonus, title: label, use: SENSOR_RULES.uses.hide, tags: ["Starship stealth"],
     lines: [...parts.parts.map(p => `${B(`part.${p.key}`)} ${signed(p.value)}`), B("hide.needs")] });
   if ( !r?.message ) return null;

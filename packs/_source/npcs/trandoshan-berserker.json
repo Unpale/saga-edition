@@ -49,13 +49,13 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 0
+        "misc": -5
       },
       "fortitude": {
         "misc": 0
       },
       "will": {
-        "misc": 0
+        "misc": -1
       }
     },
     "skills": {
@@ -66,7 +66,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Trandoshan Soldier 7/Elite Trooper 3</p><p>Dark Side Score 10</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 27 here, 22 printed</li><li>Will: 21 here, 20 printed</li></ul>"
+    "notes": "<p>Medium Trandoshan Soldier 7/Elite Trooper 3</p><p>Dark Side Score 10</p>"
   },
   "prototypeToken": {
     "name": "Trandoshan Berserker",

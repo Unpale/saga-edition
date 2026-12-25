@@ -27,6 +27,7 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Work out which direction is north, where cardinal directions have meaning.</p>",
-    "common": true
+    "common": true,
+    "learns": "gm"
   }
 }

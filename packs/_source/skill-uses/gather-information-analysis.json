@@ -40,6 +40,7 @@
     "description": "<p>Once per day, after data has been gathered by earlier Gather Information checks of your own or others, make a further check to analyze it. The base DC is 15 and the check is modified by the reliability of the source: especially complete data from a reliable source may give a +10 competence bonus, incomplete data from a questionable source a -5 to -10 penalty.</p>",
     "common": false,
     "retryWait": "day",
-    "retryPer": "use"
+    "retryPer": "use",
+    "learns": "gm"
   }
 }

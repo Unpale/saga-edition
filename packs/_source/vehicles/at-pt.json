@@ -62,8 +62,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Grenade Launcher: range not given.</p><p>Special actions: Battlefield Effects.</p>",
-    "maker": "Kuat Drive Yards"
+    "notes": "<p>Grenade Launcher: range not given.</p>",
+    "maker": "Kuat Drive Yards",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "AT-PT",

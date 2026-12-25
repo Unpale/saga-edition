@@ -39,20 +39,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "DC 10 at a Droid Recharge Station to read a droid's hit points, condition track position and system status",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Recharges a droid in about 1 hour and needs an outside power source; public stations charge 20 credits per recharge. A DC 10 Use Computer check runs diagnostics showing the droid's hit points, condition track position and the status of its systems, appendages and tools. On a starship, a docked droid is secured for travel. Built for all droids up to a set size, or for one degree or model.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "grantsUses": [
+      "use-computer-read-droid-status"
+    ]
   },
   "effects": [],
   "folder": null,

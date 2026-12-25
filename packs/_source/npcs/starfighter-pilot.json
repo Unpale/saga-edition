@@ -71,7 +71,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Nonheroic 4/Scout 4</p><ul><li>Carries: R2-Series Astromech Droid</li><li>Carries: Vehicle or Starship</li></ul>"
+    "notes": "<p>Medium Nonheroic 4/Scout 4</p><ul><li>Carries: @UUID[Compendium.saga-edition.droids.Actor.sagaNcc31c67b5d0]{R2-Series Astromech Droid}</li><li>Carries: Vehicle or Starship</li></ul>"
   },
   "prototypeToken": {
     "name": "Starfighter Pilot",

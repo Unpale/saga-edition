@@ -45,9 +45,29 @@
         "value": -2,
         "formula": "",
         "type": "",
-        "condition": "Visual Impairment: relying on sight",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "perception-search",
+          "perception-spotter",
+          "perception-long-range-spotter",
+          "perception-sizing-up",
+          "perception-surveillance"
+        ]
+      },
+      {
+        "target": "skill.perception",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "noticing by sight",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "perception-notice-targets",
+          "perception-avoid-surprise"
+        ]
       }
     ],
     "effects": [],

@@ -39,21 +39,16 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.perception",
-        "value": 0,
-        "condition": "Remote Viewer: may perceive through the detached sensor up to 12 squares away (speed 4, Reflex 18, Fortitude 12; 30 minutes, then 1 hour recharge)",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>A detachable audio and visual sensor on a small repulsorlift that otherwise serves as one of the droid's normal sensors. Sent out, it can go up to 12 squares from the droid, with speed 4, Reflex Defense 18 and Fortitude Defense 12. It runs for 30 minutes and then needs 1 hour to recharge.</p>",
     "builtInWeapons": [],
     "costBasis": "",
-    "part": "sensors"
+    "part": "sensors",
+    "grantsUses": [
+      "perception-remote-viewer"
+    ]
   },
   "effects": [],
   "folder": null,

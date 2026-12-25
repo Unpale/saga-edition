@@ -453,16 +453,77 @@ async function takeAnyTime(id) {
 /** Not this time. (They stay on the cards in the chat.) */
 export const turnAside = ids => { for ( const id of ids ) settled.add(id); };
 
+/* -------------------------------------------- */
+/*  One reaction to one action                  */
+/* -------------------------------------------- */
+
+/** How many reactions each creature has taken to each action, on this screen: "<message>~<actor>" to their names. */
+const reacted = new Map();
+
+/** Whether one more reaction may be taken to the same action: one, or two with something unused that allows a second. */
+export const mayReactAgain = (taken, second) => taken < (second ? 2 : 1);
+
+/** The action a message belongs to: a note of damage, and the card of what that damage set off, go back to the attack that dealt it. */
+function actionOf(message) {
+  let m = message;
+  for ( let i = 0; (i < 3) && m; i++ ) {
+    const f = m.flags?.[ID] ?? {}, up = f.triggers?.note || f.dealt?.opts?.message || f.dealt?.opts?.source?.message || f.answers, next = (up && (up !== m.id)) ? game.messages.get(up) : null;
+    if ( !next ) break;
+    m = next;
+  }
+  return m?.id ?? "";
+}
+
+/** Whether what is offered is a reaction: the effect's action, the skill use's, or the item's own. */
+function isReaction(o) {
+  const actor = safe(o.actor);
+  if ( o.use ) return String(findUse(o.use, actor)?.action ?? "") === "reaction";
+  const item = (o.from ? safe(o.from) : actor)?.items?.get(o.item), def = item?.system.effects?.[o.index];
+  return (def?.action === "reaction") || ((o.how === "item") && !def?.action && (item?.system.action === "reaction"));
+}
+
+const reactedKey = (message, actor) => `${actionOf(message)}~${actor?.id}`;
+const secondOf = actor => (actor?.items ?? []).find(i => i.system.rules?.has?.("secondReaction") && !i.system.used) ?? null;
+
+/**
+ * A creature may take a single reaction to any one action or effect. A second one is said: a player is refused, the GM goes on.
+ * With something that allows two answers to one thing, the second spends that thing's use.
+ * @returns {Promise<boolean>}  Whether it goes ahead
+ */
+export async function reactionGate(message, o) {
+  const who = safe(o?.actor);
+  if ( !message || !who || !isReaction(o) ) return true;
+  const key = reactedKey(message, who), had = reacted.get(key) ?? [], twice = secondOf(who), label = String(o.label ?? "");
+  if ( had.length && !mayReactAgain(had.length, !!twice) ) {
+    ui.notifications.warn(H("oneReaction", { name: who.name, what: had.join(", ") }));
+    if ( !game.user.isGM ) return false;
+  }
+  else if ( had.length && twice ) await spendItemUse(twice);
+  reacted.set(key, [...had, label]);
+  return true;
+}
+
+/** The same for a button pressed on a card itself: a card of what something set off (by its place there), or an attack's own offer. */
+export function gateTrigger(message, index) {
+  const t = message?.flags?.[ID]?.triggers, o = t?.list?.[index];
+  return o ? reactionGate(message, { actor: t.actor, ...o, how: "trigger", label: o.label ?? safe(t.actor)?.items?.get(o.item)?.name ?? "" }) : Promise.resolve(true);
+}
+export const gateCardOffer = (message, o) => reactionGate(message, { ...o, how: "card", label: o.label ?? safe(o.actor)?.items?.get(o.item)?.name ?? "" });
+
+/** Whether a player's creature has no reaction left to this: its buttons under the card are shut. */
+const shut = id => { const o = offers.get(id), message = o ? messageOrMoment(o.message) : null, who = o ? safe(o.actor) : null;
+  return !!(message && who && isReaction(o) && !mayReactAgain((reacted.get(reactedKey(message, who)) ?? []).length, !!secondOf(who))); };
+
 /** One of them is taken. */
 export async function takeAnswer(id) {
   if ( id.startsWith("any:") ) return takeAnyTime(id);
   const o = offers.get(id), message = o ? messageOrMoment(o.message) : null;
   if ( !message ) return;
   // (With something that allows two answers to one thing, the first leaves it open; the second spends that thing's use.)
-  const who = fromUuidSync(o.actor), key = `${message.id}~${who?.id}`, twice = (who?.items ?? []).find(i => i.system.rules?.has?.("secondReaction") && !i.system.used);
-  if ( answeredOnce.has(key) ) { if ( twice ) await spendItemUse(twice); settled.add(key); }
-  else if ( twice ) answeredOnce.add(key);
-  else settled.add(key);
+  const who = fromUuidSync(o.actor), key = `${message.id}~${who?.id}`, twice = secondOf(who);
+  if ( !(await reactionGate(message, o)) ) return;
+  if ( answeredOnce.has(key) || !twice ) settled.add(key);
+  else answeredOnce.add(key);
   Hooks.callAll("saga.answered", message);
   if ( o.how === "master" ) return relay("redirectAttack", { message: message.id, to: o.actor, why: o.why, onlyIfHit: false });
   if ( o.how === "item" ) return useItem(o);
@@ -483,7 +544,9 @@ function trayOf(message) {
   const all = whole.has(message.id) || (list.length <= 4), shown = all ? list : list.slice(0, 3);
   const tray = document.createElement("div");
   tray.className = "saga-tray";
-  tray.innerHTML = shown.map(o => `<button type="button" data-offer="${o.id}" ${o.gone ? "disabled" : ""} data-tooltip="${esc(o.tip)}">${esc(o.label)}<small>${esc(o.gone ? H("used") : o.note)}</small></button>`).join("") + (all ? "" : `<button type="button" class="rest" data-rest>${esc(H("more", { n: list.length - 3 }))}</button>`);
+  // (One reaction to one action: once one is taken the rest are shut for a player; the GM may still press and is told.)
+  const over = o => !o.gone && shut(o.id);
+  tray.innerHTML = shown.map(o => `<button type="button" data-offer="${o.id}" ${(o.gone || (over(o) && !game.user.isGM)) ? "disabled" : ""} data-tooltip="${esc(over(o) ? H("oneReactionTip") : o.tip)}">${esc(o.label)}<small>${esc(o.gone ? H("used") : over(o) ? H("reacted") : o.note)}</small></button>`).join("") + (all ? "" : `<button type="button" class="rest" data-rest>${esc(H("more", { n: list.length - 3 }))}</button>`);
   tray.addEventListener("click", event => {
     const b = event.target.closest("button");
     if ( !b ) return;

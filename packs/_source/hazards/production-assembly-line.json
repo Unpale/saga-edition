@@ -50,9 +50,37 @@
         "ends": true
       }
     ],
-    "special": "If the attack beats Reflex Defense by 5 or more, the target is pinned, and the hazard gets +5 on attacks against it until it breaks free.",
+    "special": "",
     "description": "<p>Heavy industrial machinery running at full speed.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "margin",
+        "margin": 5,
+        "label": "pinned in the machinery",
+        "statuses": [
+          "pinned"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 5
+      }
+    ]
   }
 }

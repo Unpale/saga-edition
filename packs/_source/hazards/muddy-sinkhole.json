@@ -39,6 +39,7 @@
     "special": "",
     "description": "<p>A hidden hole in soft ground with a layer of sludge at the bottom.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "then": "Falling Damage"
   }
 }

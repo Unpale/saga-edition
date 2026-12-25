@@ -34,11 +34,23 @@
         "useSkill": ""
       },
       {
-        "target": "skill.acrobatics",
-        "value": 0,
-        "condition": "Gyro: +5 stability bonus on checks to resist being knocked prone",
+        "target": "grapple.versusTrip",
+        "value": 5,
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [],
+        "action": ""
       }
     ],
     "effects": [],

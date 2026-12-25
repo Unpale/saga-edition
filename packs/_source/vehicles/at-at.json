@@ -83,8 +83,9 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +44 here, +42 printed</li></ul>",
-    "maker": "Kuat Drive Yards"
+    "notes": "<p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +44 here, +42 printed</li></ul>",
+    "maker": "Kuat Drive Yards",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "AT-AT",

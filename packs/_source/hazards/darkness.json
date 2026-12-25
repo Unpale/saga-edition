@@ -29,7 +29,7 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Darkvision ignores this. Low-light vision does not help without any light. On a scene whose light is judged, concealment is already worked out from the light.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [
@@ -55,6 +55,21 @@
         "useSkill": ""
       }
     ],
-    "description": "<p>No light to see by: the creature is blinded until it has some. It stays on the creature until taken off.</p>"
+    "description": "<p>No light to see by: the creature is blinded until it has some. It stays on the creature until taken off.</p><p>On a scene whose light is judged, concealment is already worked out from the light.</p>",
+    "versus": [
+      {
+        "species": "",
+        "sizeUnder": "",
+        "sense": "darkvision",
+        "rule": "",
+        "status": "",
+        "armored": false,
+        "attack": 0,
+        "immune": true,
+        "sure": false,
+        "growDice": 0,
+        "killsAtThreshold": false
+      }
+    ]
   }
 }

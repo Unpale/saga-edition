@@ -16,7 +16,10 @@
       "kind": "vehicle",
       "summary": "CL −2, threshold −25%, attacks −2",
       "clPlus": -2,
-      "thresholdPercent": -25
+      "thresholdPercent": -25,
+      "availability": "Rare",
+      "usedOnly": true,
+      "noUsedPercent": 60
     },
     "modifiers": [
       {

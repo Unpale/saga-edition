@@ -1088,7 +1088,8 @@
         "rules": [],
         "description": "<p>Lets a droid with no internal processor take its instructions from one Remote Processor at a time. Linking it to a different Remote Processor takes a DC 20 Mechanics check and a tool kit.</p>",
         "builtInWeapons": [],
-        "costBasis": ""
+        "costBasis": "",
+        "link": "receiver"
       },
       "effects": [],
       "folder": null,
@@ -1199,19 +1200,16 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "attack.all",
-            "value": 0,
-            "condition": "Synchronized Fire Circuits: Aid Another for a droid on the same Remote Processor grants +5 instead of +2",
-            "group": "",
-            "useSkill": ""
-          },
-          {
-            "target": "skill.all",
-            "value": 0,
-            "condition": "Synchronized Fire Circuits: Aid Another for a droid on the same Remote Processor grants +5 instead of +2",
+            "target": "aid.given",
+            "value": 3,
+            "formula": "",
+            "type": "",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "skillUse": "aid-another"
+            "when": [
+              "sameProcessor"
+            ]
           }
         ],
         "effects": [],

@@ -29,6 +29,7 @@
     "description": "<p>Erase a droid's memory, a class level at a time, back toward its factory state.</p>",
     "common": false,
     "effects": [],
-    "wipesQuirks": true
+    "wipesQuirks": true,
+    "droidWork": "wipe"
   }
 }

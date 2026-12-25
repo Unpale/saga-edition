@@ -146,7 +146,7 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Projectile Launcher: range not given.</p><p>Pseudograv Projector: range not given.</p><p>Pseudograv Projector: 2x2 or 3x3 squares (starship scale).</p><p>Attack options: Focused Fire (2x2 Squares).</p><p>Defenses: Living Shield Blisters (See Below).</p><p>Also has: Living Shield Blisters.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +72 here, +62 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
+    "notes": "<p>Projectile Launcher: range not given.</p><p>Pseudograv Projector: range not given.</p><p>Pseudograv Projector: 2x2 or 3x3 squares (starship scale).</p><p>Defenses: Living Shield Blisters (See Below).</p><p>Also has: Living Shield Blisters.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +72 here, +62 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
     "escapePods": 250,
     "maker": "Arized"
   },

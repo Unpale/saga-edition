@@ -45,9 +45,25 @@
         "value": -2,
         "formula": "",
         "type": "",
-        "condition": "Audio Glitch: relying on hearing",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "onlyFor": [
+          "perception-eavesdrop"
+        ]
+      },
+      {
+        "target": "skill.perception",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "noticing by ear",
+        "group": "",
+        "useSkill": "",
+        "onlyFor": [
+          "perception-notice-targets",
+          "perception-avoid-surprise"
+        ]
       }
     ],
     "effects": [],

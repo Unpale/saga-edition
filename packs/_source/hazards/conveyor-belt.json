@@ -40,7 +40,7 @@
         "avoids": true
       }
     ],
-    "special": "Moving with the belt is at twice the normal rate, moving against it at half.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [
@@ -48,6 +48,8 @@
     ],
     "lasts": 1,
     "modifiers": [],
-    "description": "<p>A moving belt that carries its riders along and unbalances them.</p>"
+    "description": "<p>A moving belt that carries its riders along and unbalances them.</p>",
+    "flowWith": 0.5,
+    "flowAgainst": 2
   }
 }

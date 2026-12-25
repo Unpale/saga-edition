@@ -162,6 +162,8 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const easy = eased?.only.length ? shareOf(eased.only, types, typed) : null;
   if ( eased ) amount = (easy === null) ? Math.floor(amount / 2) : Math.max(0, amount - Math.ceil(Math.min(easy, amount) / 2));
   if ( easy !== null ) typed = typed.map(p => eased.only.includes(p.type) ? { ...p, amount: Math.floor(p.amount / 2) } : p);
+  // A craft weak to this kind of damage (ion vulnerability: its field weakTo) takes twice as much of it.
+  if ( (amount > 0) && (actor.type === "vehicle") && [...(s.weakTo ?? [])].some(t => (t === kind) || types.includes(t)) ) amount *= 2;
   // Something on the creature puts its next damage off: kept on that effect until the end of its next turn.
   const delay = (amount > 0) ? actor.effects.find(e => e.flags?.["saga-edition"]?.delaysDamage && !e.flags["saga-edition"].held) : null;
   if ( delay ) {
@@ -181,7 +183,10 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const wards = (amount > 0) ? actor.effects.filter(e => wardCounts(e.flags?.["saga-edition"], { from, message, isAttack: attackCard === "attack" })) : [];
   // (Autofire that is turned aside still comes through: half of it on a hit, none on a miss.)
   const warded = !wards.length ? "" : wards.some(e => e.flags["saga-edition"].nextDamage === "none") || (wards.some(e => e.flags["saga-edition"].nextDamage === "autofire") && !(when.includes("autofire") && areaHit)) ? "none" : "half";
+  let toSuit = "";
   if ( warded ) {
+    // (Turned away by a suit that takes the hit in its wearer's place, by a part of it: the suit takes it. parts.mjs)
+    if ( warded === "none" ) toSuit = await (await import("./parts.mjs")).hitToItem(actor, wards.find(e => e.flags["saga-edition"].nextDamage === "none"), amount, { lightsaber: !!ignoreDR });
     amount = (warded === "none") ? 0 : Math.floor(amount / 2);
     await actor.deleteEmbeddedDocuments("ActiveEffect", wards.map(e => e.id));
     // (Stopped outright: whoever dealt it may have something that answers that.)
@@ -285,6 +290,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   if ( again?.why ) lines.push(t("again", { why: again.why }));
   if ( spared ) lines.push(game.i18n.format("SAGA.Apprentice.spared", { name: actor.name }));
   if ( warded ) lines.push(t((warded === "none") ? "wardedNone" : "wardedHalf", { effect: (wards.find(e => e.flags["saga-edition"].nextDamage === warded) ?? wards[0]).name }));
+  if ( toSuit ) lines.push(toSuit);
   if ( ignoreDR && (s.dr > 0) ) lines.push(t("ignoredDR", { dr: s.dr }));
   else if ( r.reduced ) lines.push(t("reduced", { reduced: r.reduced }));
   if ( r.fromTemp ) lines.push(t("fromTemp", { fromTemp: r.fromTemp }));

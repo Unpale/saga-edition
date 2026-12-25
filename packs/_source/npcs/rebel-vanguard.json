@@ -61,13 +61,16 @@
     "skills": {
       "endurance": {
         "trained": true,
-        "misc": 0
+        "misc": 10
       },
       "mechanics": {
         "trained": true
+      },
+      "initiative": {
+        "misc": 10
       }
     },
-    "notes": "<p>Medium Human Nonheroic 3</p><ul><li>Carries: HX2 Antipersonnel Mine</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Endurance: -3 here, +7 printed — heavily loaded by what it carries, which the block leaves out</li></ul>"
+    "notes": "<p>Medium Human Nonheroic 3</p>"
   },
   "prototypeToken": {
     "name": "Rebel Vanguard",
@@ -799,6 +802,67 @@
       "effects": [],
       "folder": null,
       "sort": 13000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "4bf1c5d78014ecf8",
+      "name": "HX2 Antipersonnel Mine",
+      "type": "equipment",
+      "img": "icons/svg/explosion.svg",
+      "system": {
+        "category": "Explosives",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 1,
+        "cost": 750,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [
+          "military"
+        ],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "fullRound",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "skill.stealth",
+            "value": 15,
+            "condition": "to hide an HX2 Antipersonnel Mine while emplacing it",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Sticks to walls, vehicles and the like. Carefully emplaced (a full-round action) it can be hidden with a Stealth check at +15, and arms itself at the end of its setter's next turn. Dropped (a swift action) or thrown (a standard action) it needs no Mechanics check, but attacks at +0 and arms only once no target is within 1 square. It deals 6d6 energy damage to everyone in a 4-square burst, with no attack roll.</p>",
+        "stackable": true,
+        "size": "small",
+        "hazard": "HX2 Antipersonnel Mine",
+        "plural": "HX2 Antipersonnel Mines"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 14000,
       "ownership": {
         "default": 0
       },

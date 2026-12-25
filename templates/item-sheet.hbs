@@ -105,6 +105,75 @@
     </div></div>
     {{/each}}
   </section>
+  <section class="field-card alters" data-section="hazardRiders">
+    <div class="editor-head"><h3>{{localize "SAGA.Hazard.ridersTitle"}}</h3>
+      {{#if canHazard}}<a class="editor-add" data-action="addRow" data-list="riders"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Hazard.riderAdd"}}</a>{{/if}}</div>
+    {{#each hazardRiders}}
+    <div class="mod-row"><div class="mod-line">
+      <label><span>{{localize "SAGA.Hazard.riderWhen"}}</span><select data-path="{{path}}.on">{{selectOptions @root.riderOn selected=r.on}}</select></label>
+      <label><span>{{localize "SAGA.Hazard.riderMargin"}}</span><input type="number" min="0" data-path="{{path}}.margin" data-dtype="Number" value="{{r.margin}}"></label>
+      <label class="grow"><span>{{localize "SAGA.Hazard.riderLabel"}}</span><input type="text" data-path="{{path}}.label" value="{{r.label}}"></label>
+      <a class="mod-delete" data-action="deleteRow" data-list="riders" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
+    </div><div class="mod-line">
+      <label class="grow"><span>{{localize "SAGA.Hazard.riderStatuses"}}</span><input type="text" data-path="{{path}}.statuses" data-dtype="List" value="{{statuses}}"></label>
+      <label class="grow"><span>{{localize "SAGA.Hazard.riderBlocks"}}</span><input type="text" data-path="{{path}}.blocksActions" data-dtype="List" value="{{blocks}}"></label>
+      <label class="grow"><span>{{localize "SAGA.Hazard.riderRules"}}</span><input type="text" data-path="{{path}}.rules" data-dtype="List" value="{{rules}}"></label>
+    </div><div class="mod-line">
+      <label class="grow"><span>{{localize "SAGA.Hazard.riderTarget"}}</span><input type="text" data-path="{{path}}.target" value="{{r.target}}"></label>
+      <label><span>{{localize "SAGA.Hazard.riderValue"}}</span><input type="number" data-path="{{path}}.value" data-dtype="Number" value="{{r.value}}"></label>
+      <label><span>{{localize "SAGA.Hazard.riderLasts"}}</span><input type="number" min="0" data-path="{{path}}.lasts" data-dtype="Number" value="{{r.lasts}}"></label>
+      <label><span>{{localize "SAGA.Hazard.riderLastsDice"}}</span><input type="text" data-path="{{path}}.lastsDice" value="{{r.lastsDice}}"></label>
+      <label><span>{{localize "SAGA.Hazard.riderAttackMore"}}</span><input type="number" data-path="{{path}}.attackMore" data-dtype="Number" value="{{r.attackMore}}"></label>
+    </div><div class="mod-line">
+      <label><span>{{localize "SAGA.Hazard.riderSteps"}}</span><input type="number" max="0" data-path="{{path}}.steps" data-dtype="Number" value="{{r.steps}}"></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.persistent" data-dtype="Boolean" {{checked r.persistent}}><span>{{localize "SAGA.Hazard.riderPersistent"}}</span></label>
+      <label><span>{{localize "SAGA.Hazard.riderDamage"}}</span><input type="text" data-path="{{path}}.damage" value="{{r.damage}}"></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.prone" data-dtype="Boolean" {{checked r.prone}}><span>{{localize "SAGA.Hazard.riderProne"}}</span></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.kills" data-dtype="Boolean" {{checked r.kills}}><span>{{localize "SAGA.Hazard.riderKills"}}</span></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.final" data-dtype="Boolean" {{checked r.final}}><span>{{localize "SAGA.Hazard.riderFinal"}}</span></label>
+    </div><div class="mod-line">
+      <label><span>{{localize "SAGA.Hazard.riderMove"}}</span><input type="number" min="0" data-path="{{path}}.move" data-dtype="Number" value="{{r.move}}"></label>
+      <label><span>{{localize "SAGA.Hazard.riderMoveWay"}}</span><select data-path="{{path}}.moveWay">{{selectOptions @root.moveWays selected=r.moveWay}}</select></label>
+      <label class="grow"><span>{{localize "SAGA.Hazard.riderSets"}}</span><input type="text" data-path="{{path}}.setsHazard" value="{{r.setsHazard}}"></label>
+    </div></div>
+    {{/each}}
+  </section>
+  <section class="field-card alters" data-section="hazardVariants">
+    <div class="editor-head"><h3>{{localize "SAGA.Hazard.variantsTitle"}}</h3>
+      {{#if canHazard}}<a class="editor-add" data-action="addRow" data-list="variants"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Hazard.variantAdd"}}</a>{{/if}}</div>
+    {{#each hazardVariants}}
+    <div class="mod-row"><div class="mod-line">
+      <label class="grow"><span>{{localize "SAGA.Hazard.variantLabel"}}</span><input type="text" data-path="{{path}}.label" value="{{v.label}}"></label>
+      <label><span>{{localize "SAGA.Hazard.variantAttack"}}</span><input type="number" data-path="{{path}}.attack" data-dtype="Number" value="{{v.attack}}"></label>
+      <label><span>{{localize "SAGA.Hazard.variantDamage"}}</span><input type="text" data-path="{{path}}.damage" value="{{v.damage}}"></label>
+      <label><span>{{localize "SAGA.Hazard.variantMore"}}</span><input type="text" data-path="{{path}}.more" value="{{v.more}}"></label>
+      <label><span>{{localize "SAGA.Hazard.variantTimes"}}</span><input type="number" min="1" data-path="{{path}}.times" data-dtype="Number" value="{{v.times}}"></label>
+      <label><span>{{localize "SAGA.Hazard.variantType"}}</span><input type="text" data-path="{{path}}.damageType" value="{{v.damageType}}"></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.ignoresSR" data-dtype="Boolean" {{checked v.ignoresSR}}><span>{{localize "SAGA.Hazard.field.ignoresSR"}}</span></label>
+      <label><span>{{localize "SAGA.Hazard.variantPerMoved"}}</span><input type="number" min="0" data-path="{{path}}.perMoved" data-dtype="Number" value="{{v.perMoved}}"></label>
+      <a class="mod-delete" data-action="deleteRow" data-list="variants" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
+    </div></div>
+    {{/each}}
+  </section>
+  <section class="field-card alters" data-section="hazardVersus">
+    <div class="editor-head"><h3>{{localize "SAGA.Hazard.versusTitle"}}</h3>
+      {{#if canHazard}}<a class="editor-add" data-action="addRow" data-list="versus"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Hazard.versusAdd"}}</a>{{/if}}</div>
+    {{#each hazardVersus}}
+    <div class="mod-row"><div class="mod-line">
+      <label><span>{{localize "SAGA.Hazard.versusSpecies"}}</span><input type="text" data-path="{{path}}.species" value="{{v.species}}"></label>
+      <label><span>{{localize "SAGA.Hazard.versusSize"}}</span><input type="text" data-path="{{path}}.sizeUnder" value="{{v.sizeUnder}}"></label>
+      <label><span>{{localize "SAGA.Hazard.versusSense"}}</span><input type="text" data-path="{{path}}.sense" value="{{v.sense}}"></label>
+      <label><span>{{localize "SAGA.Hazard.versusRule"}}</span><input type="text" data-path="{{path}}.rule" value="{{v.rule}}"></label>
+      <label><span>{{localize "SAGA.Hazard.versusStatus"}}</span><input type="text" data-path="{{path}}.status" value="{{v.status}}"></label>
+      <label><span>{{localize "SAGA.Hazard.variantAttack"}}</span><input type="number" data-path="{{path}}.attack" data-dtype="Number" value="{{v.attack}}"></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.immune" data-dtype="Boolean" {{checked v.immune}}><span>{{localize "SAGA.Hazard.versusImmune"}}</span></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.sure" data-dtype="Boolean" {{checked v.sure}}><span>{{localize "SAGA.Hazard.versusSure"}}</span></label>
+      <label><span>{{localize "SAGA.Hazard.versusGrow"}}</span><input type="number" min="0" data-path="{{path}}.growDice" data-dtype="Number" value="{{v.growDice}}"></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.killsAtThreshold" data-dtype="Boolean" {{checked v.killsAtThreshold}}><span>{{localize "SAGA.Hazard.versusKills"}}</span></label>
+      <a class="mod-delete" data-action="deleteRow" data-list="versus" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
+    </div></div>
+    {{/each}}
+  </section>
   {{/if}}
   {{#if alterFields}}
   <section class="field-card alters" data-section="alters">
@@ -233,6 +302,8 @@
         <input type="number" step="1" min="0" data-path="{{path}}.atLeast" data-dtype="Number" value="{{c.atLeast}}"></label>
       <label><span>{{localize "SAGA.Edit.whileBab"}}</span>
         <input type="number" step="1" min="0" data-path="{{path}}.bab" data-dtype="Number" value="{{c.bab}}"></label>
+      <label class="grow"><span>{{localize "SAGA.Edit.chosenNeeds"}}</span>
+        <input type="text" data-path="{{path}}.chosenNeeds" value="{{c.chosenNeeds}}" placeholder="Exotic Weapon Proficiency"></label>
       <a class="mod-delete" data-action="deleteRow" data-list="conditionalFeats" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
     </div></div>
     {{/each}}

@@ -37,12 +37,13 @@
         "ends": true
       }
     ],
-    "special": "A victim reaching the helpless step of the condition track from this poison is blinded instead of unconscious or helpless.",
+    "special": "",
     "description": "<p>An ingested poison that paralyzes and blinds.</p>",
     "kinds": [
       "ingested",
       "poison"
     ],
-    "grade": null
+    "grade": null,
+    "bottomStatus": "blind"
   }
 }

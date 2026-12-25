@@ -16,30 +16,11 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.ride",
-        "value": 0,
-        "type": "",
-        "condition": "a beast you made indifferent or friendly counts as domesticated for you, and can be ridden if at least one size larger",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "grantedSkills": [],
-    "rules": [],
+    "rules": [
+      "ridesCharmed"
+    ],
     "description": "<p>A beast whose attitude you shift to indifferent or friendly counts as domesticated for you, and can be ridden if it is at least one size larger than you.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
     "maxUses": 1,
     "usedCount": 0,

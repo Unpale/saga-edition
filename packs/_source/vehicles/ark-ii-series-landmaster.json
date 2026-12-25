@@ -69,7 +69,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>"
+    "notes": "",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "ARK-II Series Landmaster",

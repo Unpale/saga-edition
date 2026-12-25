@@ -85,6 +85,8 @@
       }
     ],
     "description": "<p>You make an all-out move at once and are harder to pull into a dogfight while doing it.</p>",
-    "does": "allOut"
+    "does": "allOut",
+    "moves": "free",
+    "movesTimes": 0
   }
 }

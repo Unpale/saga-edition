@@ -1,0 +1,34 @@
+{
+  "_id": "sagaK31f90c6e25c",
+  "name": "Receive a Shared Memory",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useTheForce"
+    ],
+    "key": "use-the-force-receive-a-memory",
+    "granted": false,
+    "trained": true,
+    "action": "reaction",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "Requires the Force Sensitivity feat; a Caamasi beside you shares the memory",
+    "against": "dc",
+    "dc": 15,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "You receive the memory as the Caamasi lived it.",
+    "failure": "",
+    "tiers": [],
+    "description": "<p>A Force-user who is no Caamasi takes in a memory a Caamasi shares.</p>",
+    "common": false,
+    "effects": []
+  }
+}

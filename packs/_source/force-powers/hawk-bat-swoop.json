@@ -178,7 +178,7 @@
     ],
     "description": "<p>Lightsaber form power. You move a number of squares set by the check without provoking attacks of opportunity; if you end adjacent to an enemy you may make one lightsaber melee attack against it.</p>",
     "attacks": 1,
-    "range": 1
+    "range": 0
   },
   "effects": [],
   "folder": null,

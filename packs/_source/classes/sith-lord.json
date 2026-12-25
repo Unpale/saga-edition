@@ -44,7 +44,7 @@
     "needDarkSideWis": true,
     "needDroid": false,
     "needSpecies": "",
-    "needSpecial": "If the Dark Side Score falls below the Wisdom score, all class features and talents of this class are lost until the two are equal again.",
+    "needSpecial": "",
     "features": [
       {
         "level": 1,

@@ -80,30 +80,15 @@
         "used": 0,
         "when": [],
         "action": "swift"
-      },
-      {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Survive up to 24 hours in vacuum or hostile environments",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Survive up to 24 hours in vacuum or hostile environments. With Armor Proficiency (Heavy): +2 equipment bonus to Strength, and jump jets (Swift Action) that allow normal speed in zero gravity but cannot lift you in normal gravity.</p>"
+    "description": "<p>Survive up to 24 hours in vacuum or hostile environments. With Armor Proficiency (Heavy): +2 equipment bonus to Strength, and jump jets (Swift Action) that allow normal speed in zero gravity but cannot lift you in normal gravity.</p>",
+    "immune": [
+      "vacuum",
+      "atmosphere"
+    ]
   },
   "effects": [],
   "folder": null,

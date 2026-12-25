@@ -43,13 +43,6 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Hidden Core: DC 20 to restore after a memory wipe, at 1d20 + 10 or own modifier if higher; retry every 1d6 days",
-        "group": "",
-        "useSkill": ""
-      },
-      {
         "target": "defense.will",
         "value": 0,
         "condition": "Hidden Core: a searcher's Use Computer check against Will Defense finds it (Will Defense 30 for the double-cost version)",
@@ -61,7 +54,10 @@
     "rules": [],
     "description": "<p>A concealed backup of the droid's personality and key data. 1d6 days after a memory wipe it restores itself on a DC 20 Use Computer check (1d20 + 10, or the droid's Use Computer modifier if higher), retrying every 1d6 days on a failure. Finding it takes a Use Computer check against the droid's Will Defense by someone who says they are looking for it or for anything suspicious. At double cost the check is against Will Defense 30.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "grantsUses": [
+      "use-computer-restore-hidden-core"
+    ]
   },
   "effects": [],
   "folder": null,

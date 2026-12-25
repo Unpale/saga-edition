@@ -170,14 +170,28 @@
         "description": "<p>Reproduces long sequences of sounds it has heard exactly, with no Deception check, but cannot alter them.</p>",
         "modifiers": [
           {
-            "target": "skill.deception",
-            "value": 0,
-            "formula": "",
-            "condition": "Mimicry: copies a heard sound exactly with no check; cannot alter it",
+            "target": "use.sure",
+            "value": 1,
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "type": ""
+            "kind": "",
+            "keep": "second",
+            "rerollBonus": 0,
+            "dropCompetence": false,
+            "dieFrom": 0,
+            "dieTo": 0,
+            "dieAs": 0,
+            "per": "",
+            "max": 1,
+            "used": 0,
+            "when": [],
+            "action": "",
+            "skillUse": "deception-mimic-a-sound"
           }
+        ],
+        "grantsUses": [
+          "deception-mimic-a-sound"
         ]
       },
       "folder": null,

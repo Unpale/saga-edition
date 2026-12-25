@@ -64,7 +64,24 @@ function registerRecoveryAtEnd() {
   });
 }
 
+/**
+ * Whether a planet of origin is one a character of this species may not take: it is that species' own home world.
+ * `homeOf`: the species the planet is home to (a background's field); `species`: the character's.
+ */
+export const isHomeWorld = (homeOf, species) => !!String(species ?? "").trim() && [...(homeOf ?? [])].some(name => String(name).trim().toLowerCase() === String(species).trim().toLowerCase());
+
 export function registerForcePoints() {
+  // A planet of origin is a world its character was raised on that is not the home of their species: taking one's own home world, or a
+  // species whose home the character's planet of origin is, is refused to a player; the GM is told and it stands.
+  Hooks.on("preCreateItem", (item, data, options, userId) => {
+    const actor = item.parent;
+    if ( (userId !== game.user.id) || !(actor instanceof foundry.documents.Actor) || !SAGA.options?.backgrounds || !["background", "species"].includes(item.type) ) return;
+    const planets = (item.type === "background") ? [item] : (actor.itemTypes?.background ?? []), species = (item.type === "species") ? item.name : (actor.system.speciesName || actor.itemTypes?.species?.[0]?.name || "");
+    const home = planets.find(b => (b.system.category === "planet") && isHomeWorld(b.system.homeOf, species));
+    if ( !home ) return;
+    ui.notifications.warn(game.i18n.format("SAGA.Background.homeWorld", { planet: home.name, species }));
+    if ( !game.user.isGM ) return false;
+  });
   registerRecoveryAtEnd();
   SAGA.options ??= {};
   const refresh = () => {
@@ -111,6 +128,16 @@ export function spentThisRound(actor) {
 }
 
 /**
+ * Whether a Force Point may not be spent on a roll with these tags: the Use the Force check of a power (its card's tags name the power's
+ * descriptors) that is of the dark side, or of the light side for one with a Dark Side Score. Returns the descriptor, or "".
+ */
+export function barredOnPower(tags, darkSide = 0) {
+  const low = [...(tags ?? [])].map(t => String(t).toLowerCase().replace(/[^a-z]/g, ""));
+  if ( !low.includes("forcepower") ) return "";
+  return low.includes("darkside") ? "darkSide" : (low.includes("lightside") && (darkSide >= 1)) ? "lightSide" : "";
+}
+
+/**
  * Take one Force Point from the character. Only one may be spent in a round unless something says
  * otherwise, so a second one in the same round is asked about first.
  * @param {object} [o.item]   The talent it is spent on: a dark side site may pay for it instead
@@ -120,6 +147,13 @@ export async function spendForcePoint(actor, { ask = true, uncounted = false, ta
   const have = actor.system.forcePoints?.value ?? 0;
   // Kept from spending any.
   if ( actor.system.rules?.has("noForcePoints") ) { ui.notifications.warn("SAGA.Force.none", { localize: true }); return false; }
+  // On the Use the Force check of a [Dark Side] power none may be spent, nor on a [Light Side] power's by one with a Dark Side Score
+  // (Core Rulebook, Force powers, descriptors): a player is refused, the GM told.
+  const barred = barredOnPower(tags, actor.system.darkSide ?? 0);
+  if ( barred ) {
+    ui.notifications.warn(game.i18n.format("SAGA.ForceLore.refuse.powerCheck", { side: game.i18n.localize(`SAGA.ForcePower.descriptor.${barred}`), score: (barred === "lightSide") ? game.i18n.localize("SAGA.ForceLore.refuse.withScore") : "" }));
+    if ( !game.user.isGM ) return false;
+  }
   // One that is for this alone, and gone with the day: spent before any other.
   const kept = (actor.items ?? []).find(i => !i.system.used && (i.system.modifiers ?? []).some(m => (m.target === "force.reserve") && (m.value > 0) && [...(m.onlyFor ?? [])].some(t => tags.includes(String(t).toLowerCase()))));
   if ( kept ) {

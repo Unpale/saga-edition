@@ -14,7 +14,8 @@
     "blocksActions": [
       "standard",
       "swift"
-    ]
+    ],
+    "special": ""
   },
   "flags": {
     "saga-edition": {

@@ -33,3 +33,5 @@ t("a bend before the stretch does not count", T.straightStretch(way([0, 0, 0], [
 t("a diagonal is straight", T.straightStretch(way([0, 0, 0], [100, 100, 5], [200, 200, 5]), 10), true);
 t("there and back is not", T.straightStretch(way([0, 0, 0], [200, 0, 10], [100, 0, 5]), 15), false);
 t("too short a path tells nothing", T.straightStretch(way([0, 0, 0], [100, 0, 5]), 15), null);
+// (A run is one straight stretch: the same test as a charge's.)
+t("a run that turns", T.straightStretch(way([0, 0, 0], [600, 0, 30], [600, 600, 30]), 60), false);

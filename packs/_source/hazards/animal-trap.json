@@ -51,11 +51,12 @@
         "ends": false
       }
     ],
-    "special": "The persistent condition cannot be recovered until the victim rests for at least 1 hour in a normal environment.",
+    "special": "",
     "description": "<p>A hidden snare that clamps onto whoever steps into it.</p>",
     "kinds": [
       "contact"
     ],
-    "grade": null
+    "grade": null,
+    "persistentNote": "until 1 hour of rest in a normal environment"
   }
 }

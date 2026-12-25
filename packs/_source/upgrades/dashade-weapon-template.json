@@ -64,13 +64,6 @@
         "condition": "",
         "group": "",
         "useSkill": ""
-      },
-      {
-        "target": "damage.all",
-        "value": 0,
-        "condition": "a target this weapon moves down the condition track can spend only 2 swift actions a turn on recovering, until back to normal",
-        "group": "",
-        "useSkill": ""
       }
     ],
     "effects": [
@@ -80,8 +73,20 @@
         "applies": "target",
         "duration": "manual",
         "steps": 0,
-        "text": "Can spend only 2 swift actions a turn on recovering, until every step down the condition track is gone.",
-        "modifiers": []
+        "text": "Only 2 swift actions a turn can go to recovering, until every step down the condition track is gone.",
+        "modifiers": [
+          {
+            "target": "recover.most",
+            "value": 2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ],
+        "trigger": "threshold",
+        "endsAtTop": true
       }
     ],
     "rules": [],

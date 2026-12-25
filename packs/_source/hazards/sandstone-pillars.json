@@ -50,8 +50,8 @@
         "ends": false
       }
     ],
-    "special": "A path across a gap is made of 1d4+2 pillars.",
-    "description": "<p>Worn stone columns that sway and crumble under someone crossing them.</p>",
+    "special": "",
+    "description": "<p>Worn stone columns that sway and crumble under someone crossing them.</p><p>A path across a gap is made of 1d4+2 pillars.</p>",
     "kinds": [],
     "grade": null
   }

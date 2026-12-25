@@ -37,12 +37,13 @@
         "ends": false
       }
     ],
-    "special": "Resolved as a collision: add the object's Strength modifier to the damage. It may be a vessel with a disabled hyperdrive, its crew perhaps still alive.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A Colossal object nobody had charted, straight ahead.</p>"
+    "description": "<p>A Colossal object nobody had charted, straight ahead.</p><p>It may be a vessel with a disabled hyperdrive, its crew perhaps still alive.</p>",
+    "plus": "the object's Strength modifier"
   }
 }

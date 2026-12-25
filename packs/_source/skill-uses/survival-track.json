@@ -96,6 +96,7 @@
     "failure": "",
     "tiers": [],
     "description": "<p>Find tracks or follow them. The DC depends on the surface, adjusted for circumstances and the size of the largest creature tracked. Check again whenever the trail becomes hard to follow, such as when other tracks cross it or terrain or conditions change. You move at half speed while tracking, or at normal speed with a -5 penalty.</p>",
-    "common": true
+    "common": true,
+    "learns": "gm"
   }
 }

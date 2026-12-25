@@ -51,19 +51,14 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.pilot",
-        "value": 0,
-        "condition": "Cockpit ejection: DC 20 when the ship is destroyed; success means the cockpit's occupants take no damage, failure means they take half the damage over the damage threshold as normal; the cockpit then acts as an escape pod",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>When the ship is destroyed the pilot makes a DC 20 Pilot check. On a success the cockpit ejects and those inside take no damage from the destruction; on a failure they take the usual half of the damage over the ship's damage threshold before it separates. The ejected cockpit then serves as an escape pod.</p>"
+    "description": "<p>When the ship is destroyed the pilot makes a DC 20 Pilot check. On a success the cockpit ejects and those inside take no damage from the destruction; on a failure they take the usual half of the damage over the ship's damage threshold before it separates. The ejected cockpit then serves as an escape pod.</p>",
+    "grantsUses": [
+      "pilot-eject-cockpit"
+    ]
   },
   "effects": [],
   "folder": null,

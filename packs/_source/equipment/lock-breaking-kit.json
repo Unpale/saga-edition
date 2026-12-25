@@ -48,7 +48,11 @@
         "condition": "to bypass a door or airlock on a starship",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "when": [
+          "aboardStarship"
+        ],
+        "confirm": true
       }
     ],
     "effects": [],

@@ -83,8 +83,15 @@
         "cover": ""
       }
     ],
-    "notes": "<p>It cannot move.</p><p>Fighting space at character scale not given: that of its size is used.</p><p>Attack options: Double Attack (Heavy Weapons).</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +53 here, +48 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
-    "maker": "Kuat Drive Yards"
+    "notes": "<p>It cannot move.</p><p>Fighting space at character scale not given: that of its size is used.</p><p><strong>Differences from the printed block</strong></p><ul><li>Grapple: +53 here, +48 printed — the block uses the Colossal size bonus, not its own size's</li></ul>",
+    "maker": "Kuat Drive Yards",
+    "crewFeats": [
+      {
+        "uuid": "Compendium.saga-edition.feats.Item.sagaF732c8eef4e4",
+        "name": "Double Attack",
+        "chosen": "Heavy Weapons"
+      }
+    ]
   },
   "prototypeToken": {
     "name": "V-150 Planet Defender",

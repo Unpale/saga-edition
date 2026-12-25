@@ -72,7 +72,7 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 0
+        "misc": 1
       },
       "survival": {
         "trained": true
@@ -84,7 +84,7 @@
         "misc": -2
       }
     },
-    "notes": "<p>Huge Aquatic Beast 13</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +11 here, +12 printed</li></ul>"
+    "notes": "<p>Huge Aquatic Beast 13</p>"
   },
   "prototypeToken": {
     "name": "Beck-tori",
@@ -790,14 +790,24 @@
         "description": "<p>Cannot drown in water and makes no Swim checks.</p>",
         "modifiers": [
           {
-            "target": "skill.swim",
-            "value": 0,
+            "target": "use.sure",
+            "value": 1,
             "formula": "",
-            "condition": "Aquatic: no check needed to swim; cannot drown",
+            "condition": "",
             "group": "",
             "useSkill": "",
-            "type": ""
+            "type": "",
+            "kind": "",
+            "action": "",
+            "per": "",
+            "onlyFor": [
+              "swim-swim",
+              "endurance-swim-tread-water"
+            ]
           }
+        ],
+        "immune": [
+          "drowning"
         ]
       },
       "folder": null,
@@ -809,14 +819,36 @@
       "type": "hazard",
       "img": "icons/svg/hazard.svg",
       "system": {
-        "description": "<p>When its bite hits a Large or smaller creature, it may make a grapple check at its full bonus as a free action; if that succeeds, it begins devouring the creature.</p>",
+        "description": "<p>When its bite hits a Large or smaller creature, it may make a grapple check at its full bonus as a free action; if that succeeds, it begins devouring the creature, which takes 1d8+12 damage at the start of each of its turns, before it acts. At 0 hit points the creature is swallowed, and takes 1d6 acid damage at the start of each of its turns instead.</p><p>It cannot bite while devouring: only once it lets go (a free action) or has swallowed the creature.</p>",
         "defense": "",
         "onDamage": [
           "Bite"
         ],
         "grabs": "grapple",
         "trigger": "Its bite hits a creature small enough to swallow.",
-        "special": "With the grapple won, it begins to devour the creature."
+        "special": "",
+        "effects": [
+          {
+            "applies": "target",
+            "duration": "manual",
+            "label": "Being devoured",
+            "trigger": "holds",
+            "triggerTags": [
+              "grapple"
+            ],
+            "turnDamage": "1d8+12",
+            "turnWhen": "start",
+            "whileHeld": true,
+            "sizeUpTo": "large",
+            "turnDamageType": "none",
+            "turnDamageDown": "1d6",
+            "turnDamageDownType": "acid",
+            "locksWeapons": [
+              "Bite"
+            ]
+          }
+        ],
+        "sizeUpTo": "large"
       },
       "folder": null,
       "sort": 12000

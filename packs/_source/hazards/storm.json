@@ -29,7 +29,7 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Use it on the pilot. The storm also gives Poor Visibility.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
@@ -44,6 +44,7 @@
         "useSkill": ""
       }
     ],
-    "description": "<p>Ordinary bad weather for flying. It stays on the pilot until taken off.</p>"
+    "description": "<p>Ordinary bad weather for flying. It stays on the pilot until taken off.</p><p>Use it on the pilot.</p>",
+    "then": "Poor Visibility"
   }
 }

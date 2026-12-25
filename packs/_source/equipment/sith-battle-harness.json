@@ -36,10 +36,13 @@
       {
         "target": "skill.ride",
         "value": 2,
-        "condition": "while riding a mount fitted with this harness",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "when": [
+          "mounted"
+        ]
       },
       {
         "target": "defense.reflex",

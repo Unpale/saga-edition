@@ -600,12 +600,12 @@
       "type": "hazard",
       "img": "icons/svg/hazard.svg",
       "system": {
-        "description": "<p>When its bite hits a Huge or smaller creature, it may make a grapple check at its full bonus as a free action; if that succeeds it begins devouring the creature, which takes 1d8+22 damage at the start of each of its turns before acting. At 0 hit points the creature is swallowed and takes 1d6 acid damage at the start of each of its turns.</p>",
+        "description": "<p>When its bite hits a Huge or smaller creature, it may make a grapple check at its full bonus as a free action; if that succeeds, it begins devouring the creature, which takes 1d8+22 damage at the start of each of its turns, before it acts. At 0 hit points the creature is swallowed, and takes 1d6 acid damage at the start of each of its turns instead.</p><p>It cannot bite while devouring: only once it lets go (a free action) or has swallowed the creature.</p>",
         "defense": "",
-        "damage": "1d8+22",
-        "recurs": "turnStart",
-        "trigger": "Start of the devoured creature's first turn after its bite hit and a won free grapple check (Huge or smaller).",
-        "special": "Once swallowed (0 hit points), it takes 1d6 acid damage at the start of each of its turns instead.",
+        "damage": "",
+        "recurs": "",
+        "trigger": "Its bite hits a Huge or smaller creature.",
+        "special": "",
         "effects": [
           {
             "applies": "target",
@@ -625,9 +625,21 @@
             ],
             "turnDamage": "1d8+22",
             "turnWhen": "start",
-            "whileHeld": true
+            "whileHeld": true,
+            "sizeUpTo": "huge",
+            "turnDamageType": "none",
+            "turnDamageDown": "1d6",
+            "turnDamageDownType": "acid",
+            "locksWeapons": [
+              "Bite"
+            ]
           }
-        ]
+        ],
+        "onDamage": [
+          "Bite"
+        ],
+        "grabs": "grapple",
+        "sizeUpTo": "huge"
       },
       "folder": null,
       "sort": 12000

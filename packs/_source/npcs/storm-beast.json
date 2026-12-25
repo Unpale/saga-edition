@@ -64,7 +64,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Beast 8</p><p>Dark Side Score 8</p><p><strong>Differences from the printed block</strong></p><ul><li>Sonic Blast: +7 here, +8 printed</li></ul>"
+    "notes": "<p>Medium Beast 8</p><p>Dark Side Score 8</p>"
   },
   "prototypeToken": {
     "name": "Storm Beast",
@@ -360,7 +360,8 @@
         "group": "",
         "carry": "held",
         "hands": 0,
-        "description": "<p>Listed at +8 to hit, 2d6+4 (Sonic.</p>"
+        "description": "<p>Listed at +8 to hit, 2d6+4 (Sonic.</p>",
+        "attackMisc": 1
       },
       "_id": "6d96ddb4d1162799",
       "folder": null,
@@ -386,7 +387,8 @@
         "area": "cone",
         "areaRadius": 6,
         "areaAttack": true,
-        "damageType": "sonic"
+        "damageType": "sonic",
+        "special": ""
       },
       "folder": null,
       "sort": 7000

@@ -9,7 +9,8 @@
     "defense": "fortitude",
     "trigger": "A creature enters the gas area left where it was killed.",
     "recurrence": "Each time a creature enters the area.",
-    "damage": "2d6"
+    "damage": "2d6",
+    "special": ""
   },
   "flags": {
     "saga-edition": {

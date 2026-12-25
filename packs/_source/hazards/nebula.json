@@ -37,11 +37,37 @@
         "ends": false
       }
     ],
-    "special": "If the attack beats Fortitude Defense by 5 or more, one system of the GM's choice stops working and cannot be repaired until the ship leaves the nebula.",
+    "special": "",
     "description": "<p>A cloud of dust and gas that clogs a starship's systems.</p>",
     "kinds": [
       "atmosphere"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "margin",
+        "margin": 5,
+        "label": "one system of the GM's choice stops working until the ship leaves the nebula",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

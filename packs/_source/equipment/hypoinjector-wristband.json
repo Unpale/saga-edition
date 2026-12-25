@@ -39,15 +39,16 @@
         "applies": "self",
         "duration": "manual",
         "modifiers": [],
-        "text": "One dose of what it holds is injected. Refilling takes a standard action a dose, or 4 rounds for all."
+        "text": "Which dose is injected is chosen from those loaded; a dose carried is loaded with a standard action."
       }
     ],
     "rules": [],
     "description": "<p>Holds up to 8 doses of vaccines, antidotes or other medication and automatically injects the right one when it detects a harmful substance in the wearer that it can counter. Refilling takes a standard action per dose, or 4 rounds for all. Its two energy cells last 5 days of constant use.</p>",
     "stackable": false,
     "size": "fine",
-    "charges": 8,
-    "chargesLeft": 8
+    "charges": 0,
+    "chargesLeft": 0,
+    "holdsDoses": 8
   },
   "effects": [],
   "folder": null,

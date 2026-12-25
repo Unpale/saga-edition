@@ -45,11 +45,39 @@
         "ends": false
       }
     ],
-    "special": "Everything in the storm has concealment. A target in a sealed protective suit is unaffected.",
+    "special": "",
     "description": "<p>Wind-driven sand that scours exposed skin and hides everything from view.</p>",
     "kinds": [
       "atmosphere"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "always",
+        "margin": 0,
+        "label": "concealment in the storm",
+        "statuses": [
+          "concealed"
+        ],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

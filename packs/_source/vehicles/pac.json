@@ -62,7 +62,8 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Crew: 2 OOM-Series Battle Droids (Skilled Crew Quality).</p><p>Special actions: Battlefield Effects.</p>"
+    "notes": "<p>Crew: 2 OOM-Series Battle Droids (Skilled Crew Quality).</p>",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "PAC",

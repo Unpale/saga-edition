@@ -80,7 +80,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Near-Human (Echani) Scout 1/Soldier 4</p><ul><li>Carries: Handmaiden's Robes</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Quarterstaff: +5 here, +7 printed</li></ul>"
+    "notes": "<p>Medium Near-Human (Echani) Scout 1/Soldier 4</p><ul><li>Carries: Handmaiden's Robes</li></ul>"
   },
   "prototypeToken": {
     "name": "Echani Handmaiden",
@@ -1149,7 +1149,8 @@
         "quantity": 2,
         "tags": [
           "blaster"
-        ]
+        ],
+        "damageMisc": 1
       },
       "effects": [],
       "folder": null,
@@ -1219,7 +1220,8 @@
         "forms": [],
         "form": "",
         "stackable": false,
-        "quantity": 1
+        "quantity": 1,
+        "attackMisc": 2
       },
       "effects": [],
       "folder": null,

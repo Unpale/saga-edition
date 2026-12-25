@@ -20,7 +20,7 @@
     "persistent": false,
     "prone": false,
     "effect": "",
-    "missEffect": "Moves the target -1 step on the condition track.",
+    "missEffect": "",
     "recurs": "turnStart",
     "recurrence": "At the start of each of the target's turns until treated.",
     "initiative": null,
@@ -38,13 +38,63 @@
         "ends": true
       }
     ],
-    "special": "A creature that takes full damage loses any limb touching the poison (roll randomly if contact is not otherwise clear).",
+    "special": "",
     "description": "<p>A powdered chemical weapon that breaks down living tissue.</p>",
     "kinds": [
       "contact",
       "inhaled",
       "poison"
     ],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "hit",
+        "margin": 0,
+        "label": "loses any limb that touched it (at random if unclear)",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      },
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": -1,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

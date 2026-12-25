@@ -40,27 +40,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Biohazard Suit: 1 hour of air",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Immunity to all atmospheric hazards, inhaled poisons, and diseases spread by inhalation or contact. Holds 1 hour of breathable air before the filter and canister need replacing.</p>",

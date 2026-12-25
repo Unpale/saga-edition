@@ -14,38 +14,21 @@
     "active": false,
     "weaponGroup": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.deception",
-        "value": 0,
-        "condition": "swift action after a Use the Force check: conceal the Force use",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "swift"
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you make a Use the Force check, make a Deception check as a swift action to hide that you used the Force. Normal complexity modifiers apply.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you make a Use the Force check, make a Deception check as a swift action to hide that you used the Force. Normal complexity modifiers apply.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,
     "openTo": "",
     "action": "swift",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "grantsUses": [
+      "deception-conceal-force-use"
+    ]
   },
   "effects": [],
   "folder": null,

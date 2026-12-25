@@ -1197,7 +1197,8 @@
         "generator": "",
         "onGenerator": false,
         "stackable": false,
-        "quantity": 20
+        "quantity": 20,
+        "damageMisc": -1
       },
       "effects": [],
       "folder": null,

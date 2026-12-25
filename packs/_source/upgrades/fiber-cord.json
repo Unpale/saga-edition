@@ -59,31 +59,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "defense.reflex",
-        "value": 0,
-        "formula": "",
-        "type": "",
-        "condition": "disarmed of this lightsaber, it hangs by its cord: whoever disarmed you cannot catch it or call it to hand",
-        "group": "",
-        "useSkill": "",
-        "skillUse": "",
-        "kind": "",
-        "keep": "second",
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [
-          "disarm"
-        ],
-        "state": [],
-        "onlyFor": [],
-        "on": "",
-        "confirm": false,
-        "dice": 0
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "action": "",
@@ -91,7 +67,8 @@
     "improves": [],
     "alters": [],
     "formAction": "",
-    "description": "<p>The hilt is tied to a piece of armor or a metal gauntlet. When the wielder is disarmed, the one who did it cannot catch the weapon or call it to hand, not even with Force Disarm. The weapon still counts as dropped and takes an action to pick up, but hangs by the cord until then.</p><p>Chosen when the lightsaber is built, at no cost in time or credits. A lightsaber has one accessory or modification; Tech Specialist and Masterwork Lightsaber each allow another. Afterwards only someone with Quick Modification can change them.</p>"
+    "description": "<p>The hilt is tied to a piece of armor or a metal gauntlet. When the wielder is disarmed, the one who did it cannot catch the weapon or call it to hand, not even with Force Disarm. The weapon still counts as dropped and takes an action to pick up, but hangs by the cord until then.</p><p>Chosen when the lightsaber is built, at no cost in time or credits. A lightsaber has one accessory or modification; Tech Specialist and Masterwork Lightsaber each allow another. Afterwards only someone with Quick Modification can change them.</p>",
+    "tethered": true
   },
   "effects": [],
   "folder": null,

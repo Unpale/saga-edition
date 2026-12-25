@@ -32,15 +32,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Com Scrambler: sending a signal into or out of its 20 km radius needs a check opposed by its Use Computer +10, repeated every minute",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Backpack-mounted jammer that blocks all comlinks, HoloNet signals and droid remote receivers (friendly ones too) in a 20 km radius. Getting a signal in or out takes a Use Computer check opposed by the scrambler's Use Computer +10, repeated every minute.</p><p><em>Data types N/A.</em></p>",

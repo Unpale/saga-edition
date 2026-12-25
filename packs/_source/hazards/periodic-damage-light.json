@@ -29,12 +29,13 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "In the turn order, set its count to 10.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>A light burst that comes round again and again along a known path, such as static in a nebula or a hauler on its route.</p>"
+    "description": "<p>A light burst that comes round again and again along a known path, such as static in a nebula or a hauler on its route.</p>",
+    "initiativeFixed": 10
   }
 }

@@ -305,7 +305,8 @@
             "text": "Ends the poison.",
             "ends": true
           }
-        ]
+        ],
+        "special": ""
       },
       "folder": null,
       "sort": 7000

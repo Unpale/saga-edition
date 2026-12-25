@@ -37,7 +37,7 @@
         "ends": false
       }
     ],
-    "special": "A creature native to high gravity, or with the Spacehound talent, takes no attack penalty. The speed penalty of 2 squares is for a speed of 5 to 8; a speed of 4 loses 1. Falling damage is rolled on d8s.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
@@ -92,6 +92,6 @@
         "useSkill": ""
       }
     ],
-    "description": "<p>Strong gravity that makes every movement and every load heavier. It stays on the creature until taken off.</p>"
+    "description": "<p>Strong gravity that makes every movement and every load heavier. It stays on the creature until taken off.</p><p>A creature native to high gravity, or with the Spacehound talent, takes no attack penalty.</p><p>The speed penalty of 2 squares is for a speed of 5 to 8; a speed of 4 loses 1.</p><p>Falling damage is rolled on d8s.</p>"
   }
 }

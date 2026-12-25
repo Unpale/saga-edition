@@ -779,7 +779,8 @@
             "damage": "3d8",
             "damageKind": "force"
           }
-        ]
+        ],
+        "special": ""
       },
       "folder": null,
       "sort": 12000
@@ -800,7 +801,8 @@
         "againDefense": "will",
         "againDamage": "3d8",
         "halfOnMiss": true,
-        "damageType": "force"
+        "damageType": "force",
+        "special": ""
       },
       "folder": null,
       "sort": 13000

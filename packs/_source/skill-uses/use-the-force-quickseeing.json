@@ -39,6 +39,7 @@
     "retryPer": "target",
     "consumes": [],
     "effects": [],
-    "spendsPower": "Farseeing"
+    "spendsPower": "Farseeing",
+    "learns": "gm"
   }
 }

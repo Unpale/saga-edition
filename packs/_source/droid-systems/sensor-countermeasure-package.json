@@ -39,21 +39,16 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Sensor Countermeasure Package: roll to avoid detection; equal or beat a Perception check made through non-visual sensor equipment and the droid stays undetected",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Jams incoming sensor signals. The droid may make a Use Computer check to avoid detection: if the result equals or beats a Perception check made to detect it through non-visual sensor equipment, it stays undetected.</p>",
     "builtInWeapons": [],
     "costBasis": "",
-    "part": "sensors"
+    "part": "sensors",
+    "grantsUses": [
+      "use-computer-sensor-countermeasures"
+    ]
   },
   "effects": [],
   "folder": null,

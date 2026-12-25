@@ -23,7 +23,11 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>This tradition has no talent tree of its own. To join: Visions or Farseeing.</p>"
+    "description": "<p>This tradition has no talent tree of its own. To join: Visions or Farseeing.</p>",
+    "needItems": [
+      "Visions",
+      "Farseeing"
+    ]
   },
   "effects": [],
   "folder": null,

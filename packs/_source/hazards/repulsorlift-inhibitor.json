@@ -38,9 +38,19 @@
         "ends": false
       }
     ],
-    "special": "Its power source lasts up to 2 months.",
-    "description": "<p>A buried device that disables repulsorlift engines above it.</p>",
+    "special": "",
+    "description": "<p>A buried device that disables repulsorlift engines above it.</p><p>Its power source lasts up to 2 months.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "modifiers": [
+      {
+        "target": "halfSpeed",
+        "value": 1,
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": ""
+      }
+    ]
   }
 }

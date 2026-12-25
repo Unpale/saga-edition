@@ -62,10 +62,10 @@
         "naturalArmor": 10
       },
       "fortitude": {
-        "misc": 0
+        "misc": 9
       },
       "will": {
-        "misc": 0
+        "misc": 9
       }
     },
     "skills": {
@@ -76,7 +76,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Beast 9</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 14 here, 23 printed — the block adds the beast's level, which beasts do not add to their defenses</li><li>Will: 13 here, 22 printed — the block adds the beast's level, which beasts do not add to their defenses</li></ul>"
+    "notes": "<p>Medium Beast 9</p>"
   },
   "prototypeToken": {
     "name": "Nighthunter",

@@ -49,10 +49,19 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Force Point: two creatures at once",
+        "applies": "self",
+        "duration": "manual",
+        "cost": "forcePoint",
+        "cardNote": "Force Point: up to two creatures are tracked at the same time."
+      }
+    ],
     "description": "<p>You pick up the trail of one creature you name, provided its trail is in your line of sight. For up to 1 hour you can track it without making Survival checks. The check sets how long ago the creature may have passed through the area.</p>",
     "selfOnly": true,
-    "range": 0
+    "range": 0,
+    "learns": "gm"
   },
   "effects": [],
   "folder": null,

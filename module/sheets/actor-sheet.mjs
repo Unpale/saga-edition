@@ -10,6 +10,7 @@ import { grappleContext, grab, grapple, breakGrab, release } from "../grapple.mj
 import { noPower, newCell, useCharge, poweredContext } from "../running.mjs";
 import { openDowntime, downtimeOn, stateNow } from "../downtime.mjs";
 import { rollCheck, rollWeaponAttack, rollWeaponDamage, weaponNumbers, promptCheck, unarmedStrike } from "../rolls.mjs";
+import { objectNote } from "../itemtargets.mjs";
 import { catchSecondWind } from "../damage.mjs";
 import { browseCompendium } from "../browse.mjs";
 import { onLevelsCompleted, useForcePoint } from "../forcepoints.mjs";
@@ -47,6 +48,7 @@ import { commanderOf } from "../leading.mjs";
 import { apprenticesContext, apprenticeAct } from "../apprentice.mjs";
 import { parseNeeds } from "../worngear.mjs";
 import { isDroid, partsOf, partCategories, droidMayUseUntrained, droidContext, repairDroid, toggleShutDown, rechargeDroid, fitDroidSystem, maintenanceCheck, countRunning } from "../droid.mjs";
+import { languageContext, addLanguage, toggleHeard, removeLanguage, translate, forgetTranslated } from "../languages.mjs";
 import { destinyContext, grantDestinyBonus, applyDestinyPenalty, fulfilDestiny, spendDestinyPoint, mayTakeDestiny, nobleSacrifice, offerVengeance } from "../destiny.mjs";
 import { weaponHandling } from "../range.mjs";
 import { senseLabels } from "../senses.mjs";
@@ -109,6 +111,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       releaseHold: SagaActorSheet.#releaseHold,
       addLanguage: SagaActorSheet.#addLanguage,
       removeLanguage: SagaActorSheet.#removeLanguage,
+      toggleHeard: SagaActorSheet.#toggleHeard,
+      translateLanguage: SagaActorSheet.#translateLanguage,
+      forgetTranslated: SagaActorSheet.#forgetTranslated,
       resetAbility: SagaActorSheet.#resetAbility,
       addSpeed: SagaActorSheet.#addSpeed,
       removeSpeed: SagaActorSheet.#removeSpeed,
@@ -314,7 +319,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     context.destiniesOn = SAGA.options?.destinies !== false;
     context.grapple = grappleContext(actor);
     context.riding = ridingContext(actor);
-    context.tongues = { ...(system.tongues ?? { given: [], own: [], allowed: 0, chosen: 0 }), common: SAGA.commonLanguages, over: (system.tongues?.chosen ?? 0) > (system.tongues?.allowed ?? 0) };
+    context.tongues = languageContext(actor);
     // The background, where that rule is in use: its relevant skills as a choice of so many.
     context.backgroundsOn = !!SAGA.options?.backgrounds;
     // One taken while the rule was in use is still listed, doing nothing, so that it can be removed.
@@ -588,6 +593,8 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     // On the creature sheet they stand with its other abilities.
     if ( this.actor.type === "npc" ) context.creatureAbilities = [...(context.creatureAbilities ?? []), ...context.classUses.map(u => ({ id: u.id, name: u.label, action: this.actor.items.get(u.id)?.system.effects[u.index]?.action ?? "", note: this.actor.items.get(u.id)?.name ?? "", classUse: true, effects: [{ index: u.index, label: game.i18n.localize("SAGA.Trait.use") }] }))];
     context.load = { ...load, label: G(`state.${load.state}`), warn: load.heavy,
+      dragged: [...this.actor.items].some(i => i.system.carry === "dragged"), dragOn: this.actor.flags?.["saga-edition"]?.dragOn ?? SAGA.carry.dragOn,
+      surfaces: Object.fromEntries(Object.keys(SAGA.carry.drag).map(k => [k, game.i18n.localize(`SAGA.Carry.dragOn.${k}`)])),
       tip: [G("heavyAt", load), G("lift", load), G("strain", load), ...(load.heavy ? [G("heavyCost", { penalty: SAGA.carry.skillPenalty, skills: SAGA.carry.skills.map(key => game.i18n.localize(`SAGA.Skill.${key}`)).join(", ") })] : []),
         ...(load.overloaded ? [G("overloadedCost")] : []), ...(load.state === "tooMuch" ? [G("tooMuchCost")] : [])].join("<br>") };
     // What each container holds against what it can.
@@ -607,6 +614,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       if ( row.item.type !== "armor" ) { options["held:1"] = C("held1"); options["held:2"] = C("held2"); }
       if ( row.item.type !== "weapon" ) options.worn = C("worn");
       options.carried = C("carried");
+      options.dragged = C("dragged");
       for ( const box of containers ) if ( box.item.id !== row.item.id ) options[`stowed:${box.item.id}`] = game.i18n.format("SAGA.Carry.stowedIn", { name: box.item.name });
       options.dropped = C("dropped");
       row.carryValue = s.carry === "held" ? `held:${s.hands}` : (s.carry === "stowed" ? `stowed:${s.container}` : s.carry);
@@ -949,6 +957,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         ammo: (item.type === "weapon") ? ammoView(this.actor, item) : null,
         modes: (item.type === "weapon") ? modeView(item) : null,
         broken: !!item.system.broken,
+        objectNote: objectNote(item),
         unlicensed: unlicensed(item),
         // A stack has its count on the row, with a step either way.
         stack: (["equipment", "weapon"].includes(item.type) && item.system.stackable) ? { count: item.system.quantity ?? 0, none: !(item.system.quantity > 0), fixed: !!item.system.useOnly && !game.user.isGM } : null,
@@ -1060,6 +1069,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     // A droid part bought in a shop becomes the system it is once it is put on a droid.
     if ( item.getFlag?.("saga-edition", "part") && isDroid(this.actor) ) {
       const { partOf, usePart } = await import("../shop.mjs"), system = await partOf(item, "droidSystem");
+      if ( system && await (await import("../workstation.mjs")).partToStation(this.actor, item, system) ) return null;
       if ( system ) { const made = await this._onDropItem(event, system); if ( made ) await usePart(item); return made; }
     }
     // Some species are only for followers.
@@ -1107,11 +1117,27 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         if ( !got ) return null;
         data.system.weaponGroup = got.id;
       }
+      // The climate it is adapted to, or the cybernetic enhancement or bio-implant it begins with: chosen now, and kept on the species.
+      let begins = null;
+      if ( (data.system.picks === "climate") && !data.system.chosen ) {
+        const pick = await foundry.applications.api.DialogV2.wait({ window: { title: item.name }, rejectClose: false, content: `<p>${foundry.utils.escapeHTML(game.i18n.localize("SAGA.Species.climateAsk"))}</p>`,
+          buttons: CONFIG.SAGA.climates.map(key => ({ action: key, label: game.i18n.localize(`SAGA.Species.climate.${key}`), callback: () => key })) });
+        if ( !pick ) return null;
+        data.system.chosen = pick;
+      }
+      if ( ["cybernetic", "bioImplant"].includes(data.system.picks) && !data.system.chosen ) {
+        const gear = game.packs.get("saga-edition.equipment"), all = await gear?.getIndex({ fields: ["img", "system.implant", "system.category"] }) ?? [];
+        const got = await (await import("../picker.mjs")).pickFrom([...all].filter(e => e.system?.implant === data.system.picks).map(e => ({ id: e._id, name: e.name, img: e.img, words: e.system.category ?? "" })), { title: item.name });
+        if ( !got ) return null;
+        begins = (await gear.getDocument(got.id))?.toObject() ?? null;
+        if ( begins ) { delete begins._id; data.system.chosen = begins.name; }
+      }
       // Scores all its members have: written over the character's own only when told to.
       const scores = Object.fromEntries([...String(data.system.startingScores ?? "").matchAll(/\b(str|dex|con|int|wis|cha)\s+(\d+)/gi)].map(m => [m[1].toLowerCase(), Number(m[2])]));
       const setScores = Object.keys(scores).length && await foundry.applications.api.DialogV2.confirm({ window: { title: item.name }, rejectClose: false,
         content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Species.scoresAsk", { scores: Object.entries(scores).map(([k, v]) => `${game.i18n.localize(`SAGA.Ability.${k}`)} ${v}`).join(", ") }))}</p>` });
       const made = await this.actor.createEmbeddedDocuments("Item", [data]);
+      if ( begins ) await this.actor.createEmbeddedDocuments("Item", [begins]);
       if ( setScores ) await this.actor.update(Object.fromEntries(Object.entries(scores).map(([k, v]) => [`system.abilities.${k}.value`, v])));
       old.push(...this.actor.itemTypes.weapon.filter(w => w.getFlag("saga-edition", "fromSpecies")).map(w => w.id));
       if ( old.length ) await this.actor.deleteEmbeddedDocuments("Item", old);
@@ -1242,6 +1268,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     const system = this.actor.system;
     const { rollStandIn, whereFacts } = await import("../skilluse.mjs"), stood = event.shiftKey ? undefined : await rollStandIn(this.actor, `ability.${key}`);
     if ( stood !== undefined ) return stood;
+    // Another creature targeted: the check may be made to help theirs (Aid Another, for an ability check as for a skill's).
+    const { rollAbilityAid, endAbilityEffects } = await import("../skilluse.mjs"), aided = await rollAbilityAid(this.actor, key, { prompt: promptCheck, fast: event.shiftKey });
+    if ( aided !== undefined ) return aided;
     const message = await promptCheck(this.actor, {
       // An ability check is the die and the ability's modifier (Core Rulebook, Abilities: "Ability Checks"): no level in it.
       mod: system.abilities[key].mod + system.conditionPenalty
@@ -1252,6 +1281,8 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       use: { when: whereFacts(this.actor) },
       fast: event.shiftKey
     });
+    // What was waiting for the next check of this ability is used up.
+    if ( message ) await endAbilityEffects(this.actor, key, message);
     // Strength, with a wall or the like targeted: an attempt to break it.
     if ( (key === "str") && message ) await (await import("../objects.mjs")).forceThing(this.actor, message);
     return message;
@@ -1417,8 +1448,12 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   static #grapple() { return grapple(this.actor); }
   static #breakGrab() { return breakGrab(this.actor); }
   static #releaseHold(event, target) { return release(this.actor, game.scenes.get(target.dataset.scene)?.tokens.get(target.dataset.token) ?? null); }
-  static #addLanguage() { return this.actor.update({ "system.languages": [...(this.actor._source.system.languages ?? []), ""] }); }
-  static #removeLanguage(event, target) { const list = [...(this.actor._source.system.languages ?? [])]; list.splice(Number(target.dataset.index), 1); return this.actor.update({ "system.languages": list }); }
+  // Languages are chosen by search, never typed; one more than allowed is refused to a player (languages.mjs).
+  static #addLanguage() { return addLanguage(this.actor); }
+  static #removeLanguage(event, target) { return removeLanguage(this.actor, Number(target.dataset.index)); }
+  static #toggleHeard(event, target) { return toggleHeard(this.actor, Number(target.dataset.index)); }
+  static #translateLanguage() { return translate(this.actor); }
+  static #forgetTranslated(event, target) { return forgetTranslated(this.actor, target.dataset.name); }
 
   /** A spent ability is ready again. */
   static #resetAbility(event, target) { return this.#item(target)?.update({ "system.used": false }); }

@@ -51,8 +51,8 @@
         "ends": false
       }
     ],
-    "special": "Each egg that bursts leaves an Avka Young in its square.",
-    "description": "<p>Stone-like eggs that burst violently when someone comes close, spraying shell fragments.</p>",
+    "special": "",
+    "description": "<p>Stone-like eggs that burst violently when someone comes close, spraying shell fragments.</p><p>Each egg that bursts leaves an Avka Young in its square.</p>",
     "kinds": [],
     "grade": null
   }

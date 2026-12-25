@@ -32,20 +32,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.useComputer",
-        "value": 0,
-        "condition": "Vox-Box: DC 10 to change its preset phrases",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Audio playback unit with 12 preset spoken phrases, one per button, for those who understand a language but cannot speak it. Changing the phrases takes a DC 10 Use Computer check.</p><p><em>Data types Audio.</em></p>",
     "stackable": false,
-    "size": "fine"
+    "size": "fine",
+    "grantsUses": [
+      "use-computer-change-vox-box-phrases"
+    ]
   },
   "effects": [],
   "folder": null,

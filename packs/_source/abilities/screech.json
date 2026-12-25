@@ -57,7 +57,8 @@
         "when": [],
         "action": ""
       }
-    ]
+    ],
+    "special": ""
   },
   "flags": {
     "saga-edition": {

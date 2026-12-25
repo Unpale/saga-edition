@@ -27,7 +27,8 @@
         "text": "Ends the poison.",
         "ends": true
       }
-    ]
+    ],
+    "special": ""
   },
   "flags": {
     "saga-edition": {

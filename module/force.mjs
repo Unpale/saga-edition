@@ -17,7 +17,7 @@ import { SAGA } from "./config.mjs";
 import { promptCheck, rollWeaponAttack, rollCheck } from "./rolls.mjs";
 import { applyRuleEffect, useEffect, usesOf, spendItemUse } from "./effects.mjs";
 import { spendForcePoint } from "./forcepoints.mjs";
-import { takeAction } from "./turn.mjs";
+import { takeAction, turnContext } from "./turn.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 import { immuneTo, immunitiesAgainst, immunityText } from "./immunity.mjs";
@@ -32,7 +32,8 @@ import { strengthCheck, squaresBack, driveBack } from "./contest.mjs";
 import { guardOf, hasItem, isShape } from "./powerfields.mjs";
 import { disarmAfter, disarmFlag, drainFrom, powerAnswered, rebuke, registerPowerDeeds } from "./powerdeeds.mjs";
 import { givenTo } from "./useresults.mjs";
-import { kindOf, pickTarget } from "./effects.mjs";
+import { kindOf, pickTarget, countsSeen } from "./effects.mjs";
+import { orgTypesOf } from "./prestige.mjs";
 import { inArea } from "./area.mjs";
 
 const ID = "saga-edition";
@@ -65,13 +66,58 @@ export function regimenBlocked({ benefitSince = null, failedAt = null, now }) {
  * Whether a character may join a tradition, from the fields the tradition sets.
  * @returns {""|"sensitive"|"species"|"darkSide"} why not, or "" when they may
  */
-export function traditionRefusal({ sensitive, species = "", darkSide = 0 }, { species: wanted = "", darkSide: least = 0 }) {
+export function traditionRefusal({ sensitive, species = "", darkSide = 0, orgTypes = [], owned = [] }, { species: wanted = "", darkSide: least = 0, needOrgTypes = [], needItems = [], gmJudges = false }) {
   if ( !sensitive ) return "sensitive";
+  const low = list => [...(list ?? [])].map(s => String(s).trim().toLowerCase()).filter(Boolean);
   const allowed = wanted.split(/,|\bor\b/i).map(s => s.trim().toLowerCase()).filter(Boolean);
   if ( allowed.length && !allowed.includes(species.trim().toLowerCase()) ) return "species";
   if ( darkSide < least ) return "darkSide";
-  return "";
+  // Membership of an organization of a kind, one of the powers or talents it names, and last what only the GM can judge.
+  if ( low(needOrgTypes).length && !low(needOrgTypes).some(k => low(orgTypes).includes(k)) ) return "organization";
+  if ( low(needItems).length && !low(needItems).some(n => low(owned).includes(n)) ) return "items";
+  return gmJudges ? "gm" : "";
 }
+
+/**
+ * Whether the user of a power has moved since it was used: its token is no longer where it stood then, or it has moved this turn.
+ * `at`: { x, y, scene } kept on the power's marker; `token`: { x, y, parent: { id } }; `movedNow`: squares moved this turn.
+ */
+export const hasMoved = (at, token, movedNow = 0) => (movedNow > 0) || (!!at && !!token && ((token.x !== at.x) || (token.y !== at.y) || ((token.parent?.id ?? "") !== at.scene)));
+
+/**
+ * What a weapon wielded by a power attacks and hurts with: base attack bonus + the ability the power names (+ what was paid for), and
+ * the weapon's own dice + half the heroic level + that ability. Nothing else of its wielder's counts.
+ */
+export function wieldedNumbers({ bab = 0, mod = 0, heroic = 0, bonus = 0, damage = "" } = {}) {
+  const more = Math.floor(heroic / 2) + mod;
+  return { attackFixed: bab + mod + bonus, damage: !more ? damage : `${damage} ${(more < 0) ? "-" : "+"} ${Math.abs(more)}` };
+}
+
+/**
+ * The places a creature can be pulled to beside another: every place of its own size on the grid that touches the other's space and
+ * overlaps nobody, nearest to where it stands first. All of { x, y, width, height } in pixels and squares as a token has them.
+ */
+export function besideSpaces(user, mover, others = [], grid = 100) {
+  const w = mover.width ?? 1, h = mover.height ?? 1, uw = user.width ?? 1, uh = user.height ?? 1, out = [];
+  const overlaps = (a, b) => (a.x < b.x + ((b.width ?? 1) * grid)) && (b.x < a.x + ((a.width ?? 1) * grid)) && (a.y < b.y + ((b.height ?? 1) * grid)) && (b.y < a.y + ((a.height ?? 1) * grid));
+  for ( let i = -w; i <= uw; i++ ) for ( let j = -h; j <= uh; j++ ) {
+    const at = { x: user.x + (i * grid), y: user.y + (j * grid), width: w, height: h };
+    if ( overlaps(at, user) || others.some(o => overlaps(at, o)) ) continue;
+    out.push({ x: at.x, y: at.y, far: squaresOff((at.x - mover.x) / grid, (at.y - mover.y) / grid) });
+  }
+  return out.sort((a, b) => (a.far - b.far) || (a.y - b.y) || (a.x - b.x));
+}
+
+/** The Force powers an item for one power may be chosen for: those its owner knows, less those another of the same thing already has. */
+export function powersToChoose(known = [], taken = []) {
+  const gone = new Set(taken.map(n => String(n).trim().toLowerCase()).filter(Boolean)), seen = new Set();
+  return known.map(n => String(n).trim()).filter(n => n && !gone.has(n.toLowerCase()) && !seen.has(n.toLowerCase()) && seen.add(n.toLowerCase())).sort((a, b) => a.localeCompare(b));
+}
+
+/** Whether a character has as many Force techniques, secrets or regimens as its classes and feats give: one more is one too many. */
+/** Whether the powers that lack every tied descriptor are more than the places not tied to one (suite of `allowed`, `tied`: descriptor to places). */
+export const tiedShort = (allowed, tied, loose) => loose > Math.max(0, allowed - Object.values(tied ?? {}).reduce((a, b) => a + b, 0));
+export const loreFull = (allowed, have) => Number.isFinite(allowed) && (have >= allowed);
 
 /**
  * What a Force power does at a check result.
@@ -99,7 +145,7 @@ export function powerOutcome(tiers, total, beat, { damage = "", halfOnMiss = fal
  */
 /** Whom an area round a token takes in: everyone, its enemies, its allies, or those the dark side has touched. */
 const takesIn = (mine, who) => ({ enemies: t => t.disposition !== mine.disposition, allies: t => t.disposition === mine.disposition,
-  droids: t => !!t.actor && (kindOf(t.actor) === "droid"), darkSide: t => (t.actor?.system.darkSide ?? 0) >= 1 }[who] ?? (() => true));
+  droids: t => !!t.actor && (kindOf(t.actor) === "droid"), darkSide: t => (t.actor?.system.darkSideTargeted ?? t.actor?.system.darkSide ?? 0) >= 1 }[who] ?? (() => true));
 
 /**
  * Damage of a power that falls later: rolled when its moment comes, on a card of its own with a line for each
@@ -111,7 +157,7 @@ export async function pulse(actor, p, tokens, line) {
   const rows = tokens.map(t => ({ scene: t.parent.id, token: t.id, name: t.name, cover: "none", share: "full", label: "", note: "" }));
   // What comes with it goes on each creature it reaches.
   for ( const g of p.gives ?? [] ) {
-    const from = unleashedAt(g.item) ?? await fromUuid(g.item), on = tokens.map(t => t.object).filter(Boolean);
+    const from = unleashedAt(g.item) ?? await fromUuid(g.item), on = tokens.map(standIn).filter(t => t?.actor);
     if ( from && on.length ) await useEffect(actor, from, g.index, { free: true, tokens: on, vars: { total: p.total ?? 0 } });
   }
   return roll.toMessage({
@@ -126,6 +172,13 @@ export async function pulse(actor, p, tokens, line) {
 /** What was true of the attack a power answered. */
 const answeredWhen = id => [...(game.messages.get(id ?? "")?.flags?.[ID]?.roll?.when ?? [])];
 
+/** A token as the effects take their targets: the one on the map, or where its scene is not the one in view its document in the same shape. */
+const standIn = doc => doc ? (doc.object ?? { actor: doc.actor, document: doc, id: doc.id, name: doc.name }) : null;
+/** The scene a creature's token stands on. */
+const hereScene = actor => (actor?.token ?? actor?.getActiveTokens?.(false, true)[0])?.parent ?? game.scenes.find(s => s.tokens.some(t => t.actor === actor)) ?? null;
+/** Its user's token: on the scene in view, or on the scene named (that of whoever it was used on). */
+const userToken = (actor, scene = null) => actor?.token ?? actor?.getActiveTokens?.(false, true)[0] ?? (scene ?? hereScene(actor))?.tokens.find(t => t.actor === actor) ?? null;
+
 function judgePower(actor, token, s, total, natural, kinds, area = null, chosen = [], tags = []) {
   const them = token.actor, wide = chosen.some(d => d.asAreaAttack), half = s.halfOnMiss || wide || chosen.some(d => d.missesHalf), key = wide ? "reflex" : s.versus;
   const entry = immuneTo(immunitiesAgainst(them, actor), [...kinds, `${key}Defense`]);
@@ -136,7 +189,7 @@ function judgePower(actor, token, s, total, natural, kinds, area = null, chosen 
   const notes = size ? [game.i18n.format("SAGA.ForcePower.sizeNote", { bonus: size })] : [];
   if ( s.areaAttack || wide ) {
     // An area placed away from its user is judged from its centre, as a burst is; a cone, or no placed area, from its user.
-    const from = actor.token ?? actor.getActiveTokens?.()[0]?.document ?? null;
+    const from = userToken(actor, token.document.parent);
     const cover = area?.centre ? coverFromPoint(area.centre, token.document).level
       : (from && (from.parent === token.document.parent)) ? coverForTokens(from, token.document).level : "none";
     const r = areaOutcome({ total, natural: null, minimum: 0, reflex: defense, cover, evasion: !!them.system.rules?.has("evasion"), coverBonus: key === "reflex", halfOnMiss: half });
@@ -174,9 +227,12 @@ async function holdOn(actor, { effect, power, dc }, note = null, index = 0) {
 async function powerAttack(message) {
   const p = message.flags?.[ID]?.power, actor = p ? fromUuidSync(p.actor) : null;
   if ( !actor?.isOwner || !((p.attacks ?? 0) > (p.attacksMade ?? 0)) ) return;
-  const sabers = (actor.itemTypes.weapon ?? []).filter(w => w.system.lightsaber && (w.system.carry === "held"));
-  if ( !sabers.length ) return ui.notifications.warn(P("noLightsaber", { name: actor.name }));
-  const weapon = sabers[(p.attacksMade ?? 0) % sabers.length];
+  // (A power that wields weapons by itself attacks with one of those: chosen, where it has several.)
+  const power = p.ctx?.item ? fromUuidSync(p.ctx.item) : null, wielded = power?.system?.wields ? wieldedOf(actor, power.id) : null;
+  const sabers = wielded ?? (actor.itemTypes.weapon ?? []).filter(w => w.system.lightsaber && (w.system.carry === "held"));
+  if ( !sabers.length ) return ui.notifications.warn(P(wielded ? "noWeaponToWield" : "noLightsaber", { name: actor.name }));
+  let weapon = sabers[(p.attacksMade ?? 0) % sabers.length];
+  if ( wielded && (wielded.length > 1) ) { const { pickFrom } = await import("./picker.mjs"), got = await pickFrom(wielded.map(w => ({ id: w.id, name: w.name, img: w.img, words: w.system.damage ?? "" })), { title: p.name }); if ( !got ) return; weapon = actor.items.get(got.id); }
   const made = await rollWeaponAttack(actor, weapon, { granted: { tags: [p.name, "form attack"], as: p.attackAs ?? "" } });
   if ( !made || !message.canUserModify(game.user, "update") ) return;
   // Whether it hit is kept: some things wait for every attack to have hit.
@@ -197,6 +253,64 @@ async function powerAttack(message) {
   for ( const e of given ) await useEffect(actor, item, e.index, { free: true });
   const card = message.flags[ID].roll?.card ?? {};
   await message.update({ [`flags.${ID}.roll.card.outcome`]: [...(card.outcome ?? []), P("allHit"), P("given", { name: given.map(e => e.def.label || item.name).join(", ") })] });
+}
+
+/** The weapons a power of this creature's wields by itself: copies of its own, there while the power is kept going. */
+const wieldedOf = (actor, id) => actor.items.filter(i => i.flags?.[ID]?.wieldedBy === id);
+const dropWielded = async (actor, id) => { const gone = wieldedOf(actor, id).map(i => i.id); if ( gone.length ) await actor.deleteEmbeddedDocuments("Item", gone); };
+const hereOf = actor => { const t = actor.getActiveTokens?.(false, true)[0] ?? null; return t ? { x: t.x, y: t.y, scene: t.parent?.id ?? "" } : null; };
+
+/**
+ * A power takes up one-handed melee weapons its user has in hand (one, and as many more as a technique allows) and fights with them:
+ * each is there as an attack of its own with the power's numbers for as long as the power is kept going. Kept going, the numbers
+ * are worked out again. Returns a line for the card.
+ */
+async function wieldWeapons(actor, item, { more = 0, bonus = 0, maintain = false } = {}) {
+  const s = item.system, sys = actor.system, mod = sys.abilities?.[s.wields]?.mod ?? 0;
+  const numbers = (damage, plus) => wieldedNumbers({ bab: sys.bab ?? 0, mod, heroic: sys.damageLevel ?? sys.heroicLevel ?? 0, bonus: plus, damage });
+  if ( maintain ) {
+    const mine = wieldedOf(actor, item.id);
+    if ( mine.length ) await actor.updateEmbeddedDocuments("Item", mine.map(i => { const n = numbers(i.flags[ID].wieldBase ?? i.system.damage, i.flags[ID].wieldBonus ?? 0); return { _id: i.id, "system.attackFixed": n.attackFixed, "system.damage": n.damage }; }));
+    return "";
+  }
+  await dropWielded(actor, item.id);
+  const can = (actor.itemTypes.weapon ?? []).filter(w => !w.system.ranged && !w.system.natural && (w.system.carry === "held") && ((w.system.hands ?? 1) < 2) && !w.flags?.[ID]?.wieldedBy);
+  if ( !can.length ) return P("noWeaponToWield", { name: actor.name });
+  let chosen = can;
+  if ( can.length > 1 + more ) {
+    const { pickFrom } = await import("./picker.mjs"); chosen = [];
+    while ( chosen.length < 1 + more ) {
+      const got = await pickFrom(can.filter(w => !chosen.includes(w)).map(w => ({ id: w.id, name: w.name, img: w.img, words: w.system.damage ?? "" })), { title: P("wieldWhich", { name: item.name }) });
+      if ( !got ) break;
+      chosen.push(actor.items.get(got.id));
+    }
+    if ( !chosen.length ) chosen = [can[0]];
+  }
+  await actor.createEmbeddedDocuments("Item", chosen.map(w => {
+    const d = w.toObject(), n = numbers(w.system.damage, bonus); delete d._id;
+    d.name = P("wieldedName", { weapon: w.name, power: item.name });
+    // (It hangs in the air up to 12 squares off, and strikes whoever is beside it: its reach from its user is that.)
+    Object.assign(d.system, { attackFixed: n.attackFixed, plainDamage: true, damage: n.damage, mounted: true, carry: "carried", weight: 0, reach: (s.range || 12) + 1 });
+    d.flags = { ...(d.flags ?? {}), [ID]: { ...(d.flags?.[ID] ?? {}), wieldedBy: item.id, wieldOf: w.id, wieldBase: w.system.damage, wieldBonus: bonus } };
+    return d;
+  }));
+  return P("wieldsLine", { name: item.name, weapons: chosen.map(w => w.name).join(", ") });
+}
+
+/** Whether a thing is for one Force power of its owner's choosing: something of it says "@chosenPower", or it takes a descriptor off one. */
+export const asksPower = item => { const s = item?.toObject?.().system ?? item?.system ?? {}; return [...(s.rules ?? [])].includes("dropsDescriptor") || JSON.stringify([s.modifiers ?? [], s.effects ?? []]).includes("@chosenPower"); };
+
+/** Choose the power such a thing is for, by search among the powers its owner knows. Never typed: nobody knows how a name was written down. */
+export async function choosePower(item) {
+  const actor = item?.parent;
+  if ( !(actor instanceof foundry.documents.Actor) || !item.isOwner ) return null;
+  const others = actor.items.filter(i => (i !== item) && (i.type === item.type) && (i.name === item.name)).map(i => i.system.chosenPower ?? "");
+  const names = powersToChoose((actor.itemTypes.forcePower ?? []).map(p => p.name), others);
+  if ( !names.length ) { ui.notifications.info(F("noPowerToChoose", { name: item.name })); return null; }
+  const { pickFrom } = await import("./picker.mjs"), img = n => actor.itemTypes.forcePower.find(p => p.name === n)?.img;
+  const got = await pickFrom(names.map(n => ({ id: n, name: n, img: img(n), words: "" })), { title: F("choosePower", { name: item.name }) });
+  if ( got ) await item.update({ "system.chosenPower": got.name });
+  return got?.name ?? null;
 }
 
 const F = (key, data) => data ? game.i18n.format(`SAGA.ForceLore.${key}`, data) : game.i18n.localize(`SAGA.ForceLore.${key}`);
@@ -254,13 +368,26 @@ export async function useSecret(actor, item) {
   return say(actor, `<p><strong>${escape(item.name)}</strong>${cost ? ` <small>(${escape(F(cost === "force" ? "spentForce" : "spentDestiny"))})</small>` : ""}</p>${item.system.description ?? ""}`);
 }
 
-/** What a character lacks for a tradition they belong to, in words, or "": shown on the sheet, never refused. */
-export function traditionWarning(actor, item) {
-  const why = traditionRefusal({ sensitive: !!actor.system.rules?.has("forceSensitivity"), species: actor.system.speciesName ?? "", darkSide: actor.system.darkSide ?? 0 }, item.system);
-  return why ? F(`refuse.${why}`, { name: item.name, species: item.system.species, darkSide: item.system.darkSide }) : "";
+/** What a character lacks for a tradition, in words, or "": shown on the sheet, and said when it joins (a player is refused, the GM told). */
+export function traditionWarning(actor, item, { joined = true } = {}) {
+  const why = traditionRefusal({ sensitive: !!actor.system.rules?.has("forceSensitivity"), species: actor.system.speciesName ?? "", darkSide: actor.system.darkSide ?? 0, orgTypes: orgTypesOf(actor),
+    owned: [...(actor.itemTypes?.forcePower ?? []), ...(actor.itemTypes?.talent ?? []), ...(actor.itemTypes?.feat ?? [])].map(i => i.name) }, item.system);
+  // (What the GM judged as it joined is settled: it is not said again on the sheet.)
+  if ( !why || (joined && (why === "gm")) ) return "";
+  return F(`refuse.${why}`, { name: item.name, species: item.system.species, darkSide: item.system.darkSide, kinds: [...(item.system.needOrgTypes ?? [])].join(", "), items: [...(item.system.needItems ?? [])].join(", "), requirements: item.system.requirements });
 }
-/** Joining a tradition is never refused: what is lacking shows on the sheet. */
-export const mayJoinTradition = () => true;
+/** Joining a tradition without what it asks: a player is refused, the GM is told and it stands. */
+let saidOfJoining = { key: "", at: 0 };
+export function mayJoinTradition(actor, item) {
+  const why = traditionWarning(actor, item, { joined: false }), key = `${actor.uuid}|${item.name}`;
+  // (Asked twice for one joining, by the sheet and as the item is made: said once.)
+  if ( why && !((saidOfJoining.key === key) && (Date.now() - saidOfJoining.at < 3000)) ) ui.notifications.warn(why);
+  saidOfJoining = { key, at: Date.now() };
+  return !why || game.user.isGM;
+}
+
+/** How many Force techniques, secrets or regimens a character may have: null where nothing counts them. */
+const loreAllowed = (actor, type) => ({ forceTechnique: actor.system.forceTechniquesAllowed, forceSecret: actor.system.forceSecretsAllowed, forceRegimen: actor.system.modifiers?.totals?.forceRegimens || 0 })[type] ?? null;
 
 /** What the Force tab shows of a character's regimens: whether one's benefit is running. */
 export function regimenContext(actor) {
@@ -273,7 +400,7 @@ export function regimenContext(actor) {
 /*  Force powers                                */
 /* -------------------------------------------- */
 
-import { squaresApart } from "./threat.mjs";
+import { squaresApart, squaresOff } from "./threat.mjs";
 import { oneStepLower } from "./mindfields.mjs";
 const P = (key, data) => data ? game.i18n.format(`SAGA.ForcePower.${key}`, data) : game.i18n.localize(`SAGA.ForcePower.${key}`);
 
@@ -298,7 +425,7 @@ export function powerOptions(actor, item) {
     standardOrMove: () => ["standard", "move"].includes(s.action), ofATurn: () => ["swift", "move", "standard"].includes(s.action), selfOnly: () => !!s.selfOnly, ranged: () => (s.range ?? 0) > 1
   };
   const fits = def => [...(def.needs ?? [])].every(key => holds[key]?.() ?? true) && (!def.needsItem || hasItem(actor.items, def.needsItem));
-  const changes = def => !!(def.aroundTarget || def.sharesWithin || def.fullDamage || def.setEndsOn || def.onTarget || def.alsoSelf || def.ignoresCondition || def.saysTarget || def.setAction || def.setMaintain || def.setArea || def.areaTimes || def.damageTimes || def.checkBonus || def.defensePenalty || def.addsDescriptor || def.ignoreDR || def.moreTargets || def.rangeTimes || def.rangeAny || def.moveAnywhere || def.onVehicle || def.contestEvery || def.contestNoSize || def.contestTimes || def.missesHalf || def.lastsTimes || def.harmsWeapon || def.rerollsPower);
+  const changes = def => !!(def.aroundTarget || def.sharesWithin || def.fullDamage || def.setEndsOn || def.onTarget || def.alsoSelf || def.ignoresCondition || def.saysTarget || def.setAction || def.setMaintain || def.setArea || def.areaTimes || def.damageTimes || def.checkBonus || def.defensePenalty || def.addsDescriptor || def.ignoreDR || def.moreTargets || def.rangeTimes || def.rangeAny || def.moveAnywhere || def.onVehicle || def.contestEvery || def.contestNoSize || def.contestTimes || def.missesHalf || def.lastsTimes || def.harmsWeapon || def.rerollsPower || def.wieldsMore);
   // (Its own options: those with a price, and the alternatives its user picks one of.)
   const own = (s.effects ?? []).map((def, index) => ({ from: item, def, index, own: true })).filter(o => (o.def.cost || o.def.optional) && !o.def.trigger);
   const lore = [...(actor.itemTypes.forceTechnique ?? []).filter(l => (l.system.power ?? "").trim().toLowerCase() === name), ...(actor.itemTypes.forceSecret ?? [])]
@@ -349,7 +476,7 @@ function powerShape(s, always, picks = []) {
 }
 
 /** Whether a power can work on somebody as far as seeing and hearing go: in its user's sight, or able to hear. */
-const canReach = (s, from, to) => (!s.needsSight || (from === to) || inSight(from, to)) && !(s.needsHearing && to.actor?.statuses?.has("deaf"));
+const canReach = (s, from, to) => (!s.needsSight || (from === to) || inSight(from, to) || countsSeen(to.actor, from.actor)) && !(s.needsHearing && to.actor?.statuses?.has("deaf"));
 
 /**
  * Choose whom a power is aimed at, up to so many, from those on the map within its reach: those targeted already come
@@ -402,7 +529,18 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
   // The Force power of another's that this one is set against.
   const answered = (s.rebukes && !maintain) ? powerAnswered(actor, answering, Math.max(0, ...bearing.map(o => o.from.system.answersWithin ?? 0), ...(actor.itemTypes.forceTechnique ?? []).filter(l => ((l.system.power ?? "").trim().toLowerCase() === item.name.trim().toLowerCase()) && [...(l.system.answers ?? [])].includes("allyPower")).map(l => l.system.answersWithin || 12))) : null;
   if ( maintain && !(keeping && marker().length) ) return ui.notifications.warn(P("notMaintained", { name: item.name }));
+  // Kept going only by one who has not moved since it was used (where it stood then is on its marker; this turn's movement is the turn's own
+  // record): a player is refused, the GM is told and may go on.
+  if ( maintain && s.keepNeedsStill && hasMoved(kept.at, actor.getActiveTokens?.(false, true)[0] ?? null, turnContext(actor)?.moved ?? 0) ) {
+    ui.notifications.warn(P("movedSince", { name: actor.name, power: item.name }));
+    if ( !game.user.isGM ) return;
+  }
   if ( s.spent && !maintain ) return ui.notifications.warn(P("isSpent", { name: item.name }));
+  // Only for one in the state it names (two lightsabers in hand): a player is refused, the GM is told and may go on.
+  if ( s.needsState && !maintain && !actor.system.states?.has(s.needsState) ) {
+    ui.notifications.warn(P("notInState", { name: actor.name, power: item.name, state: game.i18n.localize(`SAGA.State.${s.needsState}`) }));
+    if ( !game.user.isGM ) return;
+  }
   // Not on one who has already held out against it, where something keeps it from being tried on them again.
   const mind = await import("./minddeeds.mjs");
   if ( !s.area && !plain && mind.refusedPower(actor, item.name, game.user.targets) ) return;
@@ -581,7 +719,8 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   const s = item.system;
   const { maintain = false, kinds = [], area = null } = ctx;
   const natural = message.flags?.[ID]?.roll?.natural ?? 0;
-  const all = (ctx.targets ?? []).map(t => game.scenes.get(t.scene)?.tokens.get(t.token)?.object).filter(t => t?.actor);
+  // (Worked out again on whichever screen is asked to, which may show another scene: a creature is then taken by its token's document.)
+  const all = (ctx.targets ?? []).map(t => standIn(game.scenes.get(t.scene)?.tokens.get(t.token))).filter(t => t?.actor);
   // (Those who turned it aside are left out of it; with nobody left it comes to nothing.)
   const aimed = all.filter(t => !(ctx.spared ?? []).includes(t.id)), aside = (all.length > 0) && !aimed.length;
   const target = aimed[0] ?? null;
@@ -667,9 +806,9 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     const n = squaresApart(placeOf(mine.document), placeOf(t.document), mine.document.parent.grid.size);
     if ( n > reach ) once.push(P("outOfReach", { name: t.name, n, reach }));
   }
-  if ( fresh && s.needsSight && (incoming === null) && mine && canvas?.ready ) for ( const t of aimed.filter(x => (x.document !== mine.document) && (x.document.parent === mine.document.parent)) ) if ( !inSight(mine.document, t.document) ) once.push(P("outOfSight", { name: t.name }));
+  if ( fresh && s.needsSight && (incoming === null) && mine && canvas?.ready ) for ( const t of aimed.filter(x => (x.document !== mine.document) && (x.document.parent === mine.document.parent)) ) if ( !inSight(mine.document, t.document) && !countsSeen(t.actor, actor) ) once.push(P("outOfSight", { name: t.name }));
   if ( out.works ) lines.push(out.tier ? P("reaches", { dc: out.tier.dc }) : P("works"));
-  else lines.push(out.half ? P("halfOnly", { name: target?.name ?? "" }) : (s.tiers?.length && !regimenTier(s.toObject().tiers, reached)) ? P("tooLow", { dc: Math.min(...s.tiers.map(t => t.dc)) }) : P("resisted", { name: target?.name ?? "" }));
+  else lines.push(out.half ? P("halfOnly", { name: target?.name ?? "" }) : (s.tiers?.length && !regimenTier(s.toObject().tiers, reached)) ? P("tooLow", { dc: Math.min(...s.tiers.map(t => t.dc)) }) : P((s.attacks && !aside && (!s.tiers?.length || regimenTier(s.toObject().tiers, reached))) ? "resistedAttack" : "resisted", { name: (target ?? all[0])?.name ?? "" }));
   const body = out.works ? (out.tier?.text || s.description || "") : "";
   // Shared with friends who stand near: what the result gives its user goes on them too.
   const sharing = (paid?.def?.sharesWithin && out.works) ? (await import("./triggers.mjs")).nearTo(actor, paid.def.sharesWithin, "allies") : [];
@@ -692,7 +831,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     if ( m.immune || (n === (had.n ?? 0)) ) { if ( had.line ) lines.push(had.line); continue; }
     if ( had.n ) await relay("pushToken", { uuid: m.token.document.uuid, x: had.x, y: had.y });
     had.n = n;
-    had.line = !n ? "" : await driveBack(actor, m.token.document, { from: actor.token ?? actor.getActiveTokens?.(false, true)[0] ?? null, n, name: item.name,
+    had.line = !n ? "" : await driveBack(actor, m.token.document, { from: userToken(actor, m.token.document.parent), n, name: item.name,
       damage: had.hurt ? "" : (s.pushDamage || used.map(o => o.def.contestDamage).filter(Boolean).at(-1) || ""), extra: used.map(o => o.def.addsDamage).filter(Boolean).join(" + "), perSquare: used.some(o => o.def.contestPerSquare) });
     if ( had.line ) lines.push(had.line);
   }
@@ -713,7 +852,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     const side = out.tier?.size || (2 * area.radius);
     if ( (side !== 2 * area.radius) && canvas?.ready ) filled = await placeArea({ kind: "square", radius: side / 2, hint: P("placeFilled", { name: item.name, n: side }) });
     // (Called off: it keeps the corner nearest the one put down.)
-    if ( !filled ) { const g = canvas.scene.grid.size, off = ((side - (2 * area.radius)) % 2) ? g / 2 : 0;
+    if ( !filled ) { const g = (target?.document.parent ?? hereScene(actor) ?? canvas.scene).grid.size, off = ((side - (2 * area.radius)) % 2) ? g / 2 : 0;
       filled = { kind: "square", radius: side / 2, centre: { x: area.centre.x + off, y: area.centre.y + off } }; }
   }
   // The Force Point spent on the power itself: what it buys, if the power worked, and none can now be added to the roll.
@@ -752,7 +891,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     if ( mine ) for ( const e of actor.effects.filter(x => (x.origin === item.uuid) && (x.flags?.[ID]?.shieldMax > 0)) ) await e.update({ start: startFor(game.combat, mine) });
   }
   if ( (keeps || s.damageWhen || ctx.last) && !ctx.reflected ) {
-    const old = marker().map(e => e.id);
+    const old = marker().map(e => e.id), stood = marker()[0]?.flags?.[ID]?.at ?? hereOf(actor);
     // Kept going more easily, for so many rounds: counted down each time it is kept going.
     const ease = (paid?.def?.maintainFor && first && !maintain) ? Math.max(1, evalFormula(paid.def.maintainFor, formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: [] }))) : Math.max(0, (marker()[0]?.flags?.[ID]?.easedFor ?? 0) - ((maintain && first) ? 1 : 0)), eased = !!marker()[0]?.flags?.[ID]?.easedFor;
     const nowKeeps = ctx.last ? "" : (!first && marker().length) ? marker()[0].flags[ID].maintainAction : (eased && !ease) ? s.maintain : keeps;
@@ -768,13 +907,24 @@ export async function settlePower(actor, item, message, total, ctx, first = true
       await actor.createEmbeddedDocuments("ActiveEffect", [{ name: keeps ? P("maintaining", { name: item.name }) : item.name, img: item.img, origin: item.uuid,
         description: keeps ? P("maintainRemind") : "",
         duration: { ...EFFECT_DURATIONS.turnEnd, ...((out.tier?.rounds > 1) ? { value: out.tier.rounds - 1 } : {}) }, ...(mine ? { start: startFor(game.combat, mine) } : {}),
-        flags: { [ID]: { maintains: item.id, power: item.name, boughtFor, easedFor: ease, maintainAction: nowKeeps ?? "", hurtCheck: !!s.maintainHurt, applies: "self", last: !!ctx.last, chosen: ctx.chosen ?? [], on: ctx.targets ?? [] } } }]);
+        flags: { [ID]: { maintains: item.id, power: item.name, boughtFor, easedFor: ease, maintainAction: nowKeeps ?? "", hurtCheck: !!s.maintainHurt, applies: "self", last: !!ctx.last, chosen: ctx.chosen ?? [], on: ctx.targets ?? [], at: stood } } }]);
       if ( keeps ) lines.push(P("keptGoing", { name: item.name }));
     }
+  }
+  // A weapon it wields by itself: there to attack with for as long as the power is kept going, and gone when it no longer is.
+  if ( s.wields && first && !ctx.reflected ) {
+    if ( out.works && marker().length ) { const line = await wieldWeapons(actor, item, { more: used.reduce((n, o) => n + (o.def.wieldsMore || 0), 0), bonus: used.reduce((n, o) => n + (o.def.wieldAttack || 0), 0), maintain }); if ( line ) lines.push(line); }
+    else await dropWielded(actor, item.id);
   }
   if ( fresh && (natural === 20) && !maintain ) {
     if ( game.combat?.started && game.combat.combatants.some(c => c.actor === actor) ) { await actor.setFlag(ID, "regainAtTurnEnd", true); once.push(P("natural20Later")); }
     else { await regainPowers(actor); once.push(P("natural20Now")); }
+  }
+  // A lower natural roll that gives some of them back (a line "power.regainOn" of a crystal in the lightsaber in hand): those of the descriptors it names, at the same moment.
+  else if ( fresh && !maintain ) {
+    const { regainOn, regainSome } = await import("./parts.mjs"), part = regainOn(actor, natural);
+    if ( part && game.combat?.started && game.combat.combatants.some(c => c.actor === actor) ) { if ( !actor.getFlag(ID, "regainAtTurnEnd") ) await actor.setFlag(ID, "regainAtTurnEnd", { wanted: part.wanted }); once.push(game.i18n.format("SAGA.Part.regainLater", { source: part.source, natural })); }
+    else if ( part ) { setTimeout(() => regainSome(actor, part.wanted), 600); once.push(game.i18n.format("SAGA.Part.regainNow", { source: part.source, natural })); }
   }
   // More dice by what was chosen: every count of dice in it is multiplied, rounded down.
   const times = used.reduce((n, o) => n * (o.def.damageTimes || 1), 1);
@@ -782,7 +932,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   const plain = (instead || out.damage) && foundry.dice.Roll.validate(instead || out.damage) ? (instead || out.damage) : "";
   const timed = text => (times === 1) ? text : text.replace(/(\d+)d(\d+)/g, (m, n, d) => `${Math.max(1, Math.floor(Number(n) * times))}d${d}`), base = timed(plain);
   // Dice the paid option adds go into the power's own damage roll.
-  const touched = [...(aimed.some(t => (t.actor.system.darkSide ?? 0) >= 1) ? ["targetDarkSide"] : []), ...(aimed.some(t => t.actor.statuses?.has("flatFooted") || flatFootedTo(t.actor, actor)) ? ["targetFlatFooted"] : []), ...(dark ? ["darkSidePower"] : [])], words = [item.name, "force power", ...(s.descriptors ?? []), ...(s.tags ?? [])].map(t => String(t).toLowerCase());
+  const touched = [...(aimed.some(t => (t.actor.system.darkSideTargeted ?? t.actor.system.darkSide ?? 0) >= 1) ? ["targetDarkSide"] : []), ...(aimed.some(t => t.actor.statuses?.has("flatFooted") || flatFootedTo(t.actor, actor)) ? ["targetFlatFooted"] : []), ...(dark ? ["darkSidePower"] : [])], words = [item.name, "force power", ...(s.descriptors ?? []), ...(s.tags ?? [])].map(t => String(t).toLowerCase());
   const bears = rollModifiers(actor.system.modifiers?.reminders ?? [], ["power.damage"], "", { tags: words, when: touched }), flat = bears.bonus + (actor.system.modifiers?.totals?.["power.damage"] ?? 0);
   const more = !out.works ? "" : [...used.map(o => o.def.addsDamage ? readyDice(o.def.addsDamage.replace(/@die/g, plain.match(/d(\d+)/)?.[1] ?? "6"), formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: actor.itemTypes.talent ?? [], tree: o.from.system.tree })) : ""), ...bears.extra, flat ? String(flat) : ""].filter(part => part && foundry.dice.Roll.validate(part)).join(" + ");
   const whole = used.reduce((n, o) => n * (o.def.totalTimes || 1), 1) * ((s.critDoubles && (natural === 20)) ? 2 : 1), summed = (base && more) ? `${base} + ${more}` : base;
@@ -797,7 +947,7 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   await markWards();
   // In a fight, damage that falls on a later moment waits for it: kept with the marker on the user, rolled then.
   const later = (s.damageWhen && dice && game.combat?.started && marker().length) ? s.damageWhen : "";
-  if ( filled && marker().length ) await relay("standingPower", { scene: canvas.scene.id, marker: marker()[0].uuid, name: item.name, area: filled, placed: area, conceals: !!s.conceals });
+  if ( filled && marker().length ) await relay("standingPower", { scene: (hereScene(actor) ?? target?.document.parent ?? canvas.scene).id, marker: marker()[0].uuid, name: item.name, area: filled, placed: area, conceals: !!s.conceals });
   if ( later ) {
     const on = (many ? many.filter(m => m.beat).map(m => m.token) : ((target && (beat !== false)) ? [target] : [])).map(t => ({ scene: t.document.parent.id, token: t.id }));
     // What goes on each creature as the damage reaches it: the highest result's, and what was chosen or always counts.
@@ -806,6 +956,8 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     await marker()[0].update({ [`flags.${ID}.pulse`]: { gives, total, of: item.uuid, dice, when: later, area: ctx.shape?.area ?? s.area, radius: ctx.shape?.radius ?? s.areaRadius, who: ctx.shape?.who ?? s.areaWho, targets: on, type: s.damageType ?? "", each: !s.versus && !s.stays, stays: !!filled, power: item.name, round: game.combat.round } });
     lines.push(P(`later.${later}`, { dice, name: actor.name }));
   }
+  // What its result shows is the GM's to say: asked with the check and the band's own line (worked out again, the open card is brought up to date).
+  if ( (s.learns === "gm") && !maintain && !aside ) await (await import("./learns.mjs")).askWhatIsLearned(actor, item, message, { total, success: out.works, lines: [out.works ? (out.tier?.text ?? "") : "", ...used.filter(o => o.def.cardNote).map(o => o.def.cardNote)] });
   const struck = many ? many.filter(m => m.beat).map(m => m.token) : (beat === false) ? [] : aimed;
   if ( !maintain && !aside ) setTimeout(() => import("./triggers.mjs").then(T => T.afterCheck(message, actor, { success: out.works, tokens: out.works ? struck : aimed, tags: [...T.powerTags(item), ...kinds, ...((natural === 20) ? ["natural20"] : [])], versus: s.versus || "", total, power: true, powerName: item.name, when: beaten ? answeredWhen(ctx.shot) : [],
     held: (many && out.works) ? many.filter(m => !m.beat && !m.immune).map(m => m.token) : [] })), 300);
@@ -833,7 +985,8 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     [`flags.${ID}.power`]: { actor: actor.uuid, name: item.name, dice: (later || (s.hurls && !wide)) ? "" : dice, half: out.half, stun: used.some(o => o.def.asStun), ion: !!s.ion, type: s.damageType ?? "", full: used.some(o => o.def.fullDamage), ignoreDR: used.some(o => o.def.ignoreDR), area: rows ?? [], areaAttack: !!(s.areaAttack || used.some(o => o.def.asAreaAttack)),
       hurl: flung, turn: back?.turn ?? null, fights: ctx.fights ? { ...ctx.fights, done: !!ctx.fought } : null, missHalf: !!s.attacksMissHalf || used.some(o => o.def.missesHalf), disarms: (s.disarms && !s.versus) ? disarmAfter(s, total, harms) : null,
       // The attacks it grants, once a result is reached (whether or not a defense was beaten), and how many were made.
-      attackAs: used.some(o => o.def.atCharge) ? "charge" : "", attacks: (s.attacks && (!s.tiers?.length || regimenTier(s.toObject().tiers, reached))) ? s.attacks : 0, attacksMade: message.flags?.[ID]?.power?.attacksMade ?? 0,
+      attackLabel: s.wields ? P("wieldAttack") : "",
+      attackAs: used.some(o => o.def.atCharge) ? "charge" : "", attacks: (s.attacks && (!s.tiers?.length || regimenTier(s.toObject().tiers, reached))) ? s.attacks : (s.wields && out.works && !maintain && wieldedOf(actor, item.id).length) ? 1 : 0, attacksMade: message.flags?.[ID]?.power?.attacksMade ?? 0,
       base: said, once, ctx: { ...ctx, item: item.uuid }, targets: (ctx.targets ?? []).filter(t => !(ctx.spared ?? []).includes(t.token)) } });
 }
 
@@ -919,11 +1072,29 @@ async function moveByPower(actor, item, total, used, target, note = {}) {
   const most = band.sizeUpTo ? order[Math.min(order.length - 1, order.indexOf(band.sizeUpTo) + used.reduce((n, o) => n + (o.def.sizeMore || 0), 0))] : "";
   if ( most && (order.indexOf(size) > order.indexOf(most)) ) return P("tooBigToMove", { name: token.name, size: game.i18n.localize(SAGA.sizes[most]?.label ?? most) });
   const anywhere = used.some(o => o.def.moveAnywhere), far = anywhere ? Infinity : band.movesTarget * used.reduce((n, o) => n * (o.def.moveTimes || 1), 1);
-  const { pickPlace } = await import("./triggers.mjs"), at = await pickPlace(token.document, far, item.name);
+  const { pickPlace } = await import("./triggers.mjs");
+  let at = null;
+  if ( band.pullsBeside ) {
+    // Pulled to its user's side: into the nearest free place there, or the one its user points at where what was chosen lets them. With
+    // no place beside its user that can hold it, it is not moved.
+    const mine = actor.getActiveTokens?.(false, true)[0] ?? null, doc = token.document;
+    if ( !mine || (mine.parent !== doc.parent) ) return "";
+    const spaces = besideSpaces(mine, doc, mine.parent.tokens.filter(t => (t !== doc) && (t !== mine) && !t.hidden), mine.parent.grid.size);
+    if ( !spaces.length ) return P("noSpaceBeside", { name: token.name, user: actor.name });
+    at = spaces[0];
+    if ( used.some(o => o.def.choosesSpace) && (spaces.length > 1) ) {
+      const got = await pickPlace(doc, Infinity, item.name);
+      if ( got ) at = [...spaces].sort((a, b) => Math.hypot(a.x - got.x, a.y - got.y) - Math.hypot(b.x - got.x, b.y - got.y))[0];
+    }
+    if ( (at.x === doc.x) && (at.y === doc.y) ) return "";
+  }
+  else at = await pickPlace(token.document, far, item.name);
   if ( !at ) return "";
   note.moved = true;
+  // (How far, counted before it is moved: afterwards it stands where it was put.)
+  const squares = squaresOff((at.x - token.document.x) / canvas.grid.size, (at.y - token.document.y) / canvas.grid.size);
   await relay("pushToken", { uuid: token.document.uuid, x: at.x, y: at.y });
-  return P("movedBy", { name: token.name, n: Math.max(Math.abs(at.x - token.document.x), Math.abs(at.y - token.document.y)) / canvas.grid.size });
+  return P("movedBy", { name: token.name, n: squares });
 }
 
 /** A Shield Rating its user was given goes on the vehicle they are aboard; the vehicle's own and this do not add up. */
@@ -959,6 +1130,54 @@ export async function regainPowers(actor) {
 /** Powers come back at the end of a turn after a natural 20, and when the fight is over. Called once, at init. */
 export function registerForce() {
   registerPowerDeeds();
+  // One Force technique, secret or regimen more than a character's classes and feats give: a player is refused, the GM told. A tradition
+  // joined without what it asks: the same. (What an effect lends for a while is not counted; an NPC is the GM's to build.)
+  Hooks.on("preCreateItem", (item, data, options, userId) => {
+    const actor = item.parent;
+    if ( (userId !== game.user.id) || !(actor instanceof foundry.documents.Actor) || (actor.type !== "character") || item.flags?.[ID]?.fromEffect || options?.sagaLent ) return;
+    if ( item.type === "forceTradition" ) return mayJoinTradition(actor, item) ? undefined : false;
+    // (Round 9, U) Places in the suite that hold only powers of one descriptor: a power without it that would take one is refused a player.
+    if ( item.type === "forcePower" ) {
+      const tied = actor.system.forcePowersTied ?? {}, descs = Object.keys(tied);
+      const loose = [...(actor.itemTypes.forcePower ?? []), item].filter(p => !descs.some(d => [...(p.system.descriptors ?? [])].includes(d))).length;
+      if ( !descs.length || !tiedShort(actor.system.forcePowersAllowed ?? 0, tied, loose) ) return;
+      ui.notifications.warn(game.i18n.format("SAGA.Fitted.tied", { name: item.name, n: Object.values(tied).reduce((a, b) => a + b, 0), kind: descs.map(d => game.i18n.localize(`SAGA.ForcePower.descriptor.${d}`)).join(", ") }));
+      return game.user.isGM ? undefined : false;
+    }
+    const allowed = loreAllowed(actor, item.type);
+    if ( allowed === null ) return;
+    const have = (actor.itemTypes?.[item.type] ?? []).filter(i => !i.flags?.[ID]?.fromEffect).length;
+    if ( !loreFull(allowed, have) ) return;
+    ui.notifications.warn(F("refuse.tooMany", { name: item.name, allowed, have }));
+    if ( !game.user.isGM ) return false;
+  });
+  // Something that is for one Force power of its owner's choosing: chosen by search among the powers they know, as it is added and from its
+  // own sheet. The field is never typed in on a character's own copy.
+  Hooks.on("createItem", (item, options, userId) => {
+    if ( (userId !== game.user.id) || !(item.parent instanceof foundry.documents.Actor) || item.system.chosenPower || !asksPower(item) || !(item.parent.itemTypes.forcePower ?? []).length ) return;
+    choosePower(item);
+  });
+  Hooks.on("renderSagaItemSheet", (app, element) => {
+    const item = app.document ?? app.item, input = element?.querySelector?.("input[name='system.chosenPower']");
+    if ( !input || !(item?.parent instanceof foundry.documents.Actor) ) return;
+    input.readOnly = true; input.placeholder = F("choosePowerHint");
+    if ( input.nextElementSibling?.dataset?.find !== undefined ) input.nextElementSibling.remove();
+    if ( !item.isOwner || input.disabled ) return;
+    const button = document.createElement("a");
+    button.dataset.find = ""; button.className = "find-name"; button.setAttribute("role", "button"); button.tabIndex = 0;
+    button.dataset.tooltip = F("choosePower", { name: item.name }); button.setAttribute("aria-label", button.dataset.tooltip);
+    button.innerHTML = '<i class="fa-solid fa-magnifying-glass" inert></i>';
+    const open = event => { event.preventDefault(); event.stopPropagation(); choosePower(item); };
+    button.addEventListener("click", open); input.addEventListener("click", open);
+    button.addEventListener("keydown", event => { if ( event.key === "Enter" ) open(event); });
+    input.after(button);
+  });
+  // A power no longer kept going lets go of the weapons it wielded. (Done by whoever ended it: they run the creature, or are the GM.)
+  Hooks.on("deleteActiveEffect", (effect, options, userId) => {
+    const actor = effect.parent, id = effect.flags?.[ID]?.maintains;
+    if ( (userId !== game.user.id) || options?.sagaKeep || !id || !(actor instanceof foundry.documents.Actor) || !actor.isOwner ) return;
+    dropWielded(actor, id);
+  });
   onRelay("lendPower", async ({ to, from, keep = false, spends = false }) => {
     const taker = await fromUuid(to), power = await fromUuid(from);
     if ( !taker || !power ) return;
@@ -979,9 +1198,11 @@ export function registerForce() {
     for ( const c of combat.combatants ) {
       const actor = c.actor;
       if ( !actor?.flags?.[ID]?.regainAtTurnEnd || (combat.combatant?.actor === actor) ) continue;
+      const due = actor.flags[ID].regainAtTurnEnd;
       await actor.unsetFlag(ID, "regainAtTurnEnd");
-      const count = await regainPowers(actor);
-      if ( count ) tell(actor, "regainedTurn", count);
+      // (Some of them only, where a lower natural roll gave them back: parts.mjs.)
+      const count = due?.wanted ? await (await import("./parts.mjs")).regainSome(actor, due.wanted) : await regainPowers(actor);
+      if ( count ) tell(actor, due?.wanted ? "regainedSome" : "regainedTurn", count);
     }
   });
   // Damage of a power that falls on a turn: on whoever starts its turn in the power's area, or on its targets

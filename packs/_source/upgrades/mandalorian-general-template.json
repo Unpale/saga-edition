@@ -67,7 +67,11 @@
         "condition": "to repair or modify this item",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "onlyFor": [
+          "mechanics-repair",
+          "mechanics-build-object"
+        ]
       }
     ],
     "effects": [],

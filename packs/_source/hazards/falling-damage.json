@@ -19,7 +19,7 @@
     "persistent": false,
     "prone": true,
     "effect": "",
-    "missEffect": "A creature or droid still lands prone.",
+    "missEffect": "",
     "recurs": "",
     "recurrence": "",
     "initiative": null,
@@ -44,13 +44,39 @@
         "ends": false
       }
     ],
-    "special": "A fall of more than 60 meters counts as 60 meters when it is being shortened.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>Hitting the ground after a fall.</p>",
-    "gravityDice": true
+    "description": "<p>Hitting the ground after a fall.</p><p>A fall of more than 60 meters counts as 60 meters when it is being shortened.</p>",
+    "gravityDice": true,
+    "riders": [
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "lands prone",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": true,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

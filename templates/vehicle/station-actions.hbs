@@ -14,7 +14,7 @@
 {{#if maneuvers.length}}
 <div class="station-actions maneuvers">
   {{#each maneuvers}}
-  <button type="button" class="turn-slot{{#if spent}} is-used{{/if}}{{#if flying}} is-on{{/if}}" data-action="crewAct" data-act="maneuver" data-item="{{id}}" data-tooltip="{{tip}}" {{#if blocked}}disabled{{/if}}>
+  <button type="button" class="turn-slot{{#if spent}} is-used{{/if}}{{#if flying}} is-on{{/if}}" data-action="crewAct" data-act="maneuver" data-item="{{id}}" data-tooltip="{{tip}}" {{#if blocked}}{{#unless regain}}disabled{{/unless}}{{/if}}>
     <i class="fa-solid {{#if pattern}}fa-chess-board{{else}}fa-shuttle-space{{/if}}" inert></i> {{name}} {{#if aimed}}<small>{{aimed}}</small>{{/if}} {{{sagaAction action}}}</button>
   {{/each}}
 </div>

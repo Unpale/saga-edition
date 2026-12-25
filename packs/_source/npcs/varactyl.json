@@ -286,7 +286,8 @@
           "Tail Lash"
         ],
         "grabs": "grapple",
-        "trigger": "Its tail lash hits."
+        "trigger": "Its tail lash hits.",
+        "special": ""
       },
       "folder": null,
       "sort": 8000

@@ -76,6 +76,9 @@
       },
       "useComputer": {
         "trained": true
+      },
+      "initiative": {
+        "misc": -1
       }
     },
     "notes": "<p>Medium Human Nonheroic 3</p><p>Dark Side Score 1</p>"

@@ -44,9 +44,14 @@
       {
         "target": "skill.treatInjury",
         "value": 0,
-        "condition": "May attempt trained-only applications even if untrained; cannot be worn with a helmet or other headgear",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "formula": "",
+        "kind": "untrained",
+        "action": "",
+        "type": "",
+        "per": ""
       }
     ],
     "effects": [],

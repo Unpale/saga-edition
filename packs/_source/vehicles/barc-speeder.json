@@ -62,11 +62,12 @@
         "cover": ""
       }
     ],
-    "notes": "<p>Special actions: Battlefield Effects.</p>",
+    "notes": "",
     "kinds": [
       "speederBike"
     ],
-    "maker": "Aratech Repulsor Company"
+    "maker": "Aratech Repulsor Company",
+    "battlefield": true
   },
   "prototypeToken": {
     "name": "BARC Speeder",

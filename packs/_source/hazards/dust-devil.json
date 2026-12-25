@@ -44,9 +44,35 @@
         "ends": false
       }
     ],
-    "special": "If the attack beats Reflex Defense by 5 or more, at the end of the round the target is pulled in and thrown 12 squares, taking an extra 3d8 damage on landing.",
+    "special": "",
     "description": "<p>A whirlwind of sand and dust that hurls those it catches.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "riders": [
+      {
+        "on": "margin",
+        "margin": 5,
+        "label": "pulled in and thrown 12 squares",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "3d8",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 12,
+        "moveWay": "random",
+        "setsHazard": "",
+        "attackMore": 0
+      }
+    ]
   }
 }

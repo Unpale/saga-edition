@@ -213,6 +213,15 @@ eq("half as bright, following the scene's brightness", [skyDim(1), skyDim(0.5), 
 globalThis.foundry.utils.escapeHTML ??= s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const shown = creditsHTML(SKIES, ROCKS);
 eq("the credits window names every maker", [...SKIES, ROCKS].filter(s => !shown.includes(s.credit.replace(/&/g, "&amp;"))).map(s => s.file), []);
+{ const { skyPlacement } = await import(at("backdrop-skies.mjs"));
+  const p0 = skyPlacement(9, 2000, 1000, 4000, 3000), p1 = skyPlacement(9, 2000, 1000, 4000, 3000, { dx: 0, dy: 0, zoom: 100, turn: 0 }), p2 = skyPlacement(9, 2000, 1000, 4000, 3000, { zoom: 200 }), p3 = skyPlacement(9, 2000, 1000, 4000, 3000, { dx: 400, dy: -400, zoom: 150, turn: 1 });
+  eq("a photograph nobody moved by hand lies where its seed put it", p1, p0);
+  eq("zoomed in by hand it is twice as large", p2.scale, p0.scale * 2);
+  const covers = p => { const ew = ((p.quarter % 2) ? 1000 : 2000) * p.scale, eh = ((p.quarter % 2) ? 2000 : 1000) * p.scale; return (p.x - ew / 2 <= 1e-6) && (p.x + ew / 2 >= 4000 - 1e-6) && (p.y - eh / 2 <= 1e-6) && (p.y + eh / 2 >= 3000 - 1e-6); };
+  eq("however far it is shifted and however turned, it still covers the map", [covers(p0), covers(p2), covers(p3), p3.quarter === (p0.quarter + 1) % 4], [true, true, true, true]); }
+{ const def = { fields: [{ key: "skyX", type: "range", min: -400, max: 400, step: 0.5, initial: 0, hidden: true }, { key: "skyZoom", type: "range", min: 100, max: 400, step: 5, initial: 100, hidden: true }], handles: [{ id: "sky", x: "skyX", y: "skyX", size: "skyZoom", turn: "skyTurn", label: "x" }] };
+  eq("a setting made on the map is kept with the look, within its limits", optionsFor(def, { skyX: 12.5, skyZoom: 900 }), { skyX: 12.5, skyZoom: 400 });
+  eq("a handle names what the wheel and the key change", [handlesOf(def, optionsFor(def, {}), 100, 100)[0].sizeKey, handlesOf(def, optionsFor(def, {}), 100, 100)[0].turnKey], ["skyZoom", "skyTurn"]); }
 let seen = null; registerBackdrop("photoProbe", { label: "x", make(ctx) { seen = ctx.photos; return { view: {} }; } });
 makeBackdrop({ kind: "photoProbe" }, { width: 1, height: 1, PIXI: {}, photos: false });
 eq("a look is told when photographs are switched off", seen, false);

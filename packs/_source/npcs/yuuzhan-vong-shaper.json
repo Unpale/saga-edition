@@ -69,17 +69,17 @@
       },
       "perception": {
         "trained": true,
-        "misc": 0
+        "misc": 5
       },
       "persuasion": {
         "trained": true,
-        "misc": 0
+        "misc": 1
       },
       "treatInjury": {
         "trained": true
       }
     },
-    "notes": "<p>Medium Yuuzhan Vong Nonheroic 6/Noble 1/Shaper 6</p><ul><li>Carries: Shaper Hand</li><li>Carries: Villip</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Perception: +13 here, +18 printed</li><li>Persuasion: +12 here, +13 printed</li></ul>"
+    "notes": "<p>Medium Yuuzhan Vong Nonheroic 6/Noble 1/Shaper 6</p>"
   },
   "prototypeToken": {
     "name": "Yuuzhan Vong Shaper",
@@ -1076,6 +1076,116 @@
       "effects": [],
       "folder": null,
       "sort": 16000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "9c83635b35361310",
+      "name": "Shaper Hand",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Bio-Implants",
+        "implant": "bioImplant",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0,
+        "cost": 0,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [
+          {
+            "target": "use.noNeeds",
+            "value": 1,
+            "condition": "",
+            "onlyFor": [
+              "treat-injury-biotech-repair"
+            ]
+          }
+        ],
+        "effects": [],
+        "rules": [],
+        "description": "<p>A living hand with shaping tools grown into it, taken in place of one of the shaper's own. It serves in place of a biotech tool kit.</p>",
+        "stackable": false,
+        "tags": [
+          "biotech"
+        ]
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 17000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {}
+    },
+    {
+      "_id": "8f6c69c5aa8c1637",
+      "name": "Comlink, Short-Range",
+      "type": "equipment",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "category": "Communications",
+        "implant": "",
+        "rejection": 0,
+        "surgeryCost": 0,
+        "rejected": false,
+        "quantity": 1,
+        "weight": 0.1,
+        "cost": 25,
+        "carry": "carried",
+        "hands": 1,
+        "container": "",
+        "availability": [],
+        "isContainer": false,
+        "capacity": 0,
+        "action": "",
+        "actionTimes": 1,
+        "grantsFeats": [],
+        "requirements": "",
+        "repeatable": false,
+        "limit": "",
+        "maxUses": 1,
+        "usedCount": 0,
+        "used": false,
+        "activatable": false,
+        "active": false,
+        "weaponGroup": "",
+        "chosenSkill": "",
+        "chosenDefense": "reflex",
+        "modifiers": [],
+        "effects": [],
+        "rules": [],
+        "description": "<p>Personal transceiver with a range of 50 km or low orbit; can be built into a helmet or armor. Optional upgrades: encryption (+10 to the Use Computer DC to intercept your transmissions), video, or holo capability. As a swift action it can send an emergency code that summons local security.</p><p><em>Data types Audio, Video, Holo.</em></p>",
+        "stackable": false,
+        "size": "fine",
+        "nickname": "Villip"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 18000,
       "ownership": {
         "default": 0
       },

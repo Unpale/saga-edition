@@ -72,7 +72,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Colossal Beast 13</p><p>Speed: Immobile</p><ul><li>Attack: Tentacle Grab (9) +25 (See Below)</li></ul>"
+    "notes": "<p>Colossal Beast 13</p><p>Speed: Immobile</p>"
   },
   "prototypeToken": {
     "name": "Sarlacc",
@@ -437,10 +437,39 @@
         ],
         "grabs": "grapple",
         "trigger": "A tentacle hits a Huge or smaller creature.",
-        "special": "Each round after, an opposed grapple check moves the creature 1 square closer to its maw."
+        "special": "",
+        "effects": [
+          {
+            "applies": "target",
+            "duration": "manual",
+            "label": "Pulled toward the maw",
+            "trigger": "holdingTurnStart",
+            "pulls": 1
+          }
+        ],
+        "sizeUpTo": "huge"
       },
       "folder": null,
       "sort": 9000
+    },
+    {
+      "name": "Tentacle",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "natural": true,
+        "ranged": false,
+        "range": "",
+        "damage": "",
+        "damageType": "",
+        "group": "",
+        "carry": "held",
+        "hands": 0,
+        "description": "<p>Nine of them, listed at +18 to hit. A tentacle deals no damage: what it hits is grappled.</p>"
+      },
+      "_id": "376249a4a41673fb",
+      "folder": null,
+      "sort": 10000
     }
   ],
   "effects": [],

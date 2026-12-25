@@ -29,7 +29,7 @@
     "ignoresDR": false,
     "ignoresSR": false,
     "skills": [],
-    "special": "Darkvision and low-light vision ignore this concealment. On a scene whose light is judged, concealment is already worked out from the light.",
+    "special": "",
     "kinds": [],
     "grade": null,
     "statuses": [
@@ -37,6 +37,34 @@
     ],
     "lasts": 0,
     "modifiers": [],
-    "description": "<p>Shadowy light that makes whoever stands in it harder to see. It stays on the creature until taken off.</p>"
+    "description": "<p>Shadowy light that makes whoever stands in it harder to see. It stays on the creature until taken off.</p><p>On a scene whose light is judged, concealment is already worked out from the light.</p>",
+    "versus": [
+      {
+        "species": "",
+        "sizeUnder": "",
+        "sense": "darkvision",
+        "rule": "",
+        "status": "",
+        "armored": false,
+        "attack": 0,
+        "immune": true,
+        "sure": false,
+        "growDice": 0,
+        "killsAtThreshold": false
+      },
+      {
+        "species": "",
+        "sizeUnder": "",
+        "sense": "lowLightVision",
+        "rule": "",
+        "status": "",
+        "armored": false,
+        "attack": 0,
+        "immune": true,
+        "sure": false,
+        "growDice": 0,
+        "killsAtThreshold": false
+      }
+    ]
   }
 }
