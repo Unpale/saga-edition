@@ -365,7 +365,7 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
     const logged = state.log?.[0];
     return `<div class="saga-cal">
       <header class="cal-top"><div class="day${cal.on ? " dated" : ""}"><small>${escape(cal.on ? (over(day) || D("today")) : D("dayShort"))}</small><b>${escape(stamp(day))}</b>${cal.on ? `<span class="year">${escape([game.i18n.format("SAGA.Calendar.yearOf", { n: dated(day).year }), cal.era].filter(Boolean).join(" "))}</span>` : ""}</div>
-        <div class="period">${state.period ? `<strong>${escape(state.period.label)}</strong><span>${escape(D("periodOf", { n: day - state.period.from + 1, of: state.period.to - state.period.from + 1 }))}</span>` : `<span>${escape(D("noPeriod"))}</span>`}</div>
+        <div class="period">${state.period ? `<strong>${escape(state.period.label)}</strong><span>${escape(D("periodOf", { n: day - state.period.from + 1, of: state.period.to - state.period.from + 1 }))}</span>` : ""}</div>
         ${gm ? `<div class="tools">
           <button type="button" data-period data-tooltip="${escape(D("periodTip"))}"><i class="fa-solid fa-flag" inert></i> ${escape(D(state.period ? "periodEnd" : "periodOpen"))}</button>
           <button type="button" data-skip data-tooltip="${escape(D("skipTip"))}"><i class="fa-solid fa-forward-fast" inert></i> ${escape(D("skip"))}</button>
@@ -377,7 +377,7 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
           ${ahead.length ? `<section><h3>${escape(D("aheadHead"))}</h3>${ahead.map(card).join("")}</section>` : ""}
           ${logged?.lines?.length ? `<section class="log"><h3>${escape(D("logHead", { day: dayWord(logged.day, true) }))}</h3><ul>${logged.lines.map(l => `<li><strong>${escape(l.who)}</strong> ${escape(l.label)} <em>${escape(l.outcome)}</em></li>`).join("")}</ul></section>` : ""}
         </div>
-        <aside class="cal-add"><h3>${escape(D("addHead"))}</h3><p class="hint">${escape(D("addHint", { cap: cap() }))}</p>${adders.join("") || `<p class="none">${escape(D("noCharacter"))}</p>`}</aside>
+        <aside class="cal-add"><h3>${escape(D("addHead"))}</h3>${adders.join("") || `<p class="none">${escape(D("noCharacter"))}</p>`}</aside>
       </div></div>`;
   }
 
@@ -425,8 +425,7 @@ export async function addActivity(actor) {
       <div class="form-group"><label>${escape(D("actDays"))}</label><div class="form-fields"><input type="number" name="days" min="1" step="1" value="1"></div></div>
       <div class="form-group"><label>${escape(D("actCheck"))}</label><div class="form-fields"><select name="check"><option value="none">${escape(D("actNone"))}</option><option value="each">${escape(D("actEach"))}</option><option value="end">${escape(D("actEnd"))}</option></select></div></div>
       <div class="form-group"><label>${escape(D("actSkill"))}</label><div class="form-fields"><select name="skill">${skills.map(([key, label]) => `<option value="${key}">${escape(label)}</option>`).join("")}</select>
-        <input type="number" name="dc" min="1" step="1" value="15" aria-label="DC" data-tooltip="DC"></div></div>
-      <p class="hint">${escape(D("actHint"))}</p></div>`,
+        <input type="number" name="dc" min="1" step="1" value="15" aria-label="DC" data-tooltip="DC"></div></div></div>`,
     ok: { label: D("activity"), callback: (ev, button) => new foundry.applications.ux.FormDataExtended(button.form).object } });
   // A Force regimen the character knows: its own hours, and its check when they are over.
   const regimen = picked?.regimen ? actor.items.get(picked.regimen) : null;
@@ -444,7 +443,7 @@ export async function addActivity(actor) {
 /** The GM names a stretch of days: typed, or a hyperspace jump of 1d6 days times the ship's hyperdrive multiplier. */
 async function openPeriod() {
   const picked = await foundry.applications.api.DialogV2.wait({ window: { title: D("periodOpen"), icon: "fa-solid fa-flag" }, classes: ["saga", "saga-roll-window"], position: { width: 460 }, rejectClose: false,
-    content: `<div class="saga-roll-dialog"><p class="hint">${escape(D("periodHint"))}</p>
+    content: `<div class="saga-roll-dialog">
       <div class="form-group"><label>${escape(D("periodLabel"))}</label><div class="form-fields"><input type="text" name="label" placeholder="${escape(D("periodLabelHint"))}"></div></div>
       <div class="form-group"><label>${escape(D("periodDays"))}</label><div class="form-fields"><input type="number" name="days" min="1" step="1" value="1"></div></div>
       <div class="form-group"><label>${escape(D("hyperdrive"))}</label><div class="form-fields"><input type="number" name="multiplier" min="0.25" step="0.25" value="1"></div></div></div>`,
