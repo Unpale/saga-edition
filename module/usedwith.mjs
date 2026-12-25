@@ -3,7 +3,6 @@
  *
  *   withThis, withChosen    the roll is made with the thing the line is on, or with the one chosen on it (its `chosenItem`)
  *   usingChosen             the thing chosen is in use: held, worn, piloted, or what the roll is made with
- *   notMadeForMe            the roll is made with gear whose makers did not make it for its user's species (its `madeFor`)
  *   bySight, byHearing      which of the two a Perception check goes by
  *   opposedCheck            the check is set against another's; plainCheck: no use of the skill was named, so nothing tells
  *   inAquatic, inArctic, inDesert, inSubterranean   the kind of ground the scene, or the region stood in, is said to be
@@ -24,14 +23,11 @@ const GEAR = new Set(["weapon", "armor", "equipment"]), THINGS = new Set([...GEA
 /** The fact a line of an item asks for, with the item it means. */
 export const tiedTo = (key, id, chosen = "", leaning = "") => ({ leansWell: (leaning === "well") ? "" : "never", leansIll: (leaning === "ill") ? "" : "never", withThis: `with:${id}`, withChosen: `with:${chosen || "?"}`, usingChosen: `using:${chosen || "?"}`, fittedHere: `fitted:${id}`, strangerHere: `stranger:${id}` })[key] ?? key;
 
-/** Whether a thing was made for this species. A species with variants in brackets is also its plain self. */
-export const madeForSpecies = (madeFor, species) => { const mine = [low(species), low(String(species ?? "").split("(")[0])]; return [...(madeFor ?? [])].some(n => mine.includes(low(n))); };
-
 /** The facts of a roll made with a thing. */
 export function factsOfThing(item, species = "") {
   if ( !item ) return [];
   const id = item.id ?? item._id;
-  return [`with:${id}`, `using:${id}`, ...((GEAR.has(item.type) && !item.system?.natural && !madeForSpecies(item.system?.madeFor, species)) ? ["notMadeForMe"] : [])];
+  return [`with:${id}`, `using:${id}`];
 }
 
 /** What is in use without anybody saying so: what is in hand, what is worn. */
@@ -48,11 +44,11 @@ const open = (reminders, targets, { tags = [], when = [] } = {}, asked) => (remi
  * @param {string[]} [o.needs]  What the use rolled needs, by name ("Medpac | Medical Kit")
  */
 export function thingsFor(reminders, targets, items, { tags = [], when = [], needs = [] } = {}) {
-  const named = k => /^(with|using):/.test(k), lines = open(reminders, targets, { tags, when }, k => named(k) || (k === "notMadeForMe"));
+  const named = k => /^(with|using):/.test(k), lines = open(reminders, targets, { tags, when }, named);
   if ( !lines.length ) return [];
-  const any = lines.some(r => has(r, k => k === "notMadeForMe")), ids = new Set(lines.flatMap(r => [...(r.when ?? []), ...(r.whenAny ?? [])]).filter(k => named(k) && !when.includes(k)).map(k => k.slice(k.indexOf(":") + 1)));
+  const ids = new Set(lines.flatMap(r => [...(r.when ?? []), ...(r.whenAny ?? [])]).filter(k => named(k) && !when.includes(k)).map(k => k.slice(k.indexOf(":") + 1)));
   const wanted = needs.flatMap(n => String(n).split("|")).map(low).filter(Boolean);
-  const list = [...(items ?? [])].filter(i => THINGS.has(i.type) && !i.system?.broken && !i.system?.natural && !["stowed", "dropped"].includes(i.system?.carry) && (ids.has(i.id ?? i._id) || (any && GEAR.has(i.type))));
+  const list = [...(items ?? [])].filter(i => THINGS.has(i.type) && !i.system?.broken && !i.system?.natural && !["stowed", "dropped"].includes(i.system?.carry) && ids.has(i.id ?? i._id));
   const fits = i => wanted.some(n => [low(i.name), ...[...(i.system?.servesAs ?? [])].map(low)].some(c => c.includes(n)));
   const now = list.find(fits) ?? null;
   return list.map(item => ({ item, now: item === now }));

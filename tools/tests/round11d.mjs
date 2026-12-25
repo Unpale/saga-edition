@@ -10,12 +10,9 @@ const doc = (pack, name) => JSON.parse(fs.readFileSync(path.join(sys, "packs/_so
 
 // Lines of real items, collected as an actor's are, and rolled with the facts a roll has.
 const roll = (d, target, when, more = {}) => { const it = { id: "x1", name: d.name, type: d.type, system: { ...d.system, ...more } }, r = M.collectModifiers([it]); return (r.totals[target] ?? 0) + M.rollModifiers(r.reminders, [target], "", { when, tags: more.tags ?? [] }).bonus; };
-// A species that takes -5 with gear not made for it: no published species has the rule, the field stays for one that does.
-const other = { name: "Test Species", system: { modifiers: [{"target":"attack.all","value":-5,"condition":"","group":"","useSkill":"","kind":"","keep":"second","rerollBonus":0,"dropCompetence":false,"dieFrom":0,"dieTo":0,"dieAs":0,"per":"","max":1,"used":0,"when":["notMadeForMe"],"action":""},{"target":"skill.all","value":-5,"condition":"","group":"","useSkill":"","kind":"","keep":"second","rerollBonus":0,"dropCompetence":false,"dieFrom":0,"dieTo":0,"dieAs":0,"per":"","max":1,"used":0,"when":["notMadeForMe"],"action":""},{"target":"ability.str","value":-5,"condition":"","when":["notMadeForMe"]},{"target":"ability.dex","value":-5,"condition":"","when":["notMadeForMe"]},{"target":"ability.con","value":-5,"condition":"","when":["notMadeForMe"]},{"target":"ability.int","value":-5,"condition":"","when":["notMadeForMe"]},{"target":"ability.wis","value":-5,"condition":"","when":["notMadeForMe"]},{"target":"ability.cha","value":-5,"condition":"","when":["notMadeForMe"]}] } };
 const sig = doc("talents", "bounty-hunter--signature-item"), fault = doc("droid-systems", "faulty-system"), alien = doc("droid-systems", "alien-appearance"), paranoid = doc("droid-systems", "paranoid");
 eq("signature item: opposed and in use", [roll(sig, "skill.all", ["using:g1", "opposedCheck"], { chosenItem: "g1" }) >= 2, roll(sig, "skill.all", ["using:g1"], { chosenItem: "g1" }), roll(sig, "skill.all", ["using:g2", "opposedCheck"], { chosenItem: "g1" })], [true, 0, 0]);
 eq("faulty system: with the chosen thing", [["with:f1"], ["with:f2"], []].map(w => roll(fault, "skill.mechanics", w, { chosenItem: "f1" }) || roll(fault, "skill.all", w, { chosenItem: "f1" })), [-5, 0, 0]);
-eq("gear not made for a species", [roll(other, "skill.all", ["notMadeForMe"]), roll(other, "attack.melee", ["notMadeForMe"]), roll(other, "skill.all", [])], [-5, -5, 0]);
 eq("desert", [roll(doc("abilities", "surface-camouflage"), "skill.stealth", ["inDesert"]), roll(doc("abilities", "surface-camouflage"), "skill.stealth", ["inArctic"])], [5, 0]);
 eq("alien appearance", [roll(alien, "skill.deception", []), roll(alien, "skill.deception", ["targetDroid"])], [-2, 0]);
 eq("paranoid leans", ["", "well", "ill"].map(leaning => roll(paranoid, "skill.perception", [], { leaning })), [0, 2, -2]);
@@ -26,11 +23,10 @@ eq("controls to measure", [roll(fit, "skill.pilot", ["fitted:x1"]), roll(fit, "s
 eq("heavy load", [roll(doc("vehicle-systems", "hardpoint"), "skill.pilot", ["heavyLoad"]), roll(doc("vehicle-systems", "hardpoint"), "skill.initiative", [])], [-10, 0]);
 
 // The things a roll may be made with.
-const things = [{ id: "a", name: "Medpac", type: "equipment", system: { carry: "carried", madeFor: ["Test Species"] } }, { id: "b", name: "Tool Kit", type: "equipment", system: { carry: "carried" } }];
-const rem = M.collectModifiers([{ id: "s", name: "Test Species", type: "species", system: other.system }]).reminders;
-eq("offered, the needed one first", U.thingsFor(rem, ["skill.mechanics", "skill.all"], things, { needs: ["Tool Kit"] }).map(t => [t.item.id, t.now]), [["a", false], ["b", true]]);
+const things = [{ id: "a", name: "Medpac", type: "equipment", system: { carry: "carried" } }, { id: "b", name: "Tool Kit", type: "equipment", system: { carry: "carried" } }];
+const rem = M.collectModifiers([{ id: "s", name: fault.name, type: fault.type, system: { ...fault.system, chosenItem: "b" } }]).reminders;
+eq("offered: the thing a line names", U.thingsFor(rem, ["skill.mechanics", "skill.all"], things, { needs: ["Tool Kit"] }).map(t => [t.item.id, t.now]), [["b", true]]);
 eq("not offered to others", U.thingsFor([], ["skill.mechanics", "skill.all"], things), []);
-eq("made for them", [U.factsOfThing(things[0], "Test Species").includes("notMadeForMe"), U.factsOfThing(things[1], "Test Species").includes("notMadeForMe")], [false, true]);
 eq("sense left", [U.senseLeft({ blind: true }), U.senseLeft({ deaf: true }), U.senseLeft({ clear: false }), U.senseLeft({})], ["byHearing", "bySight", "byHearing", ""]);
 eq("ground", SAGA.grounds.map(U.groundFact), ["inAquatic", "inArctic", "inDesert", "inSubterranean"]);
 

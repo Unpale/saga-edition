@@ -67,8 +67,6 @@ const physical = (carry = "carried") => ({
   hands: new f.NumberField({ required: true, nullable: false, integer: true, initial: 1, min: 0, max: 2, label: "SAGA.Item.Hands" }),
   // While stowed: the container it is in, by that item's id.
   container: new f.StringField({ required: true, blank: true, initial: "" }),
-  // The species it was made for, where that matters to whoever uses it (empty: made for people of the usual build).
-  madeFor: new f.SetField(new f.StringField(), { label: "SAGA.Item.MadeFor" }),
   // Who made it: the character who built it at the workstation (by actor uuid, so a new name follows), with the name they had
   // then, for when they are gone. Empty: made by nobody known (bought, found, or made by the GM).
   madeBy: new f.StringField({ required: true, blank: true, initial: "" }),

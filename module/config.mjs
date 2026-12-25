@@ -486,7 +486,7 @@ SAGA.modifierWhen = ["movedTwo", "awayTwo", "awayThree", "hitBefore", "hitBefore
   "melee", "ranged", "unarmed", "natural", "lightsaber", "exotic", "light", "oneHanded", "twoHanded", "doubleWeapon", "ion",
   "energy", "bludgeoning", "piercing", "slashing",
   // What the roll is made with, and the ground it is made on: module/usedwith.mjs.
-  "withThis", "withChosen", "usingChosen", "notMadeForMe", "bySight", "byHearing", "opposedCheck", "plainCheck", "inAquatic", "inArctic", "inDesert", "inSubterranean", "onHomeWorld", "targetKnowsElectrum",
+  "withThis", "withChosen", "usingChosen", "bySight", "byHearing", "opposedCheck", "plainCheck", "inAquatic", "inArctic", "inDesert", "inSubterranean", "onHomeWorld", "targetKnowsElectrum",
   // A craft's controls made to one person's measure, and its load of arrays: module/craftload.mjs.
   "fittedHere", "strangerHere", "heavyLoad", "allianceSystem",
   // Which way the thing the line is on leans just now (its `leaning`).
