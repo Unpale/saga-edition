@@ -96,6 +96,8 @@ Ahakista|K3|o
 Ahch-To|E13|u|4.483|12.713
 Aikhibba|P13|m
 Ailon|N12|i|13.584|11.437
+Ajan Kloss|L5|o|11.557|4.986
+Akiva|P6|o|15.098|5.522
 Akrit'tar|T9|o|19.901|8.331
 Akuria|M5|o|12.339|4.121
 Alakatha|M16|m
@@ -196,6 +198,7 @@ Atollon|U7|o
 Ator|M10|c
 Atorra|Q5|o
 Atravis|L19|o|11.711|18.458
+Atrisia|J12|c|9.67|11.868
 Atron|L18|m
 Attahox|P12|e|15.744|11.171
 Atzerri|M13|i|12.892|12.945
@@ -244,6 +247,7 @@ Bastion|K3|o|10.105|2.537
 Bastooine|I17|m
 Bator Bai|L18|m
 Batorine|J9|l
+Batuu|H15|o
 Baummu|U8|o
 Bavva|K18|o
 Begeren|R4|o
@@ -256,6 +260,7 @@ Belkadan|L1|o|11.618|0.912
 Bellassa|M11|c|12.826|10.53
 Belnar|M9|l
 Belsavis|L18|o|11.402|17.168
+Belshar Othacuu|J7|m|9.271|6.38
 Beltrix III|M14|i
 Bendeluum|K18|o
 Bengat|J8|i
@@ -315,6 +320,7 @@ Bpfassh|M19|o
 Brentaal|L9|c|11.603|8.643
 Bresnia|Q14|m
 Brevost|O15|e
+Bri'ahl|I17|o|8.557|16.739
 Brigia|T6|o
 Brochiib|S3|w
 Brodo Asogi|J4|o
@@ -641,6 +647,7 @@ Ession|S4|o
 Etti|S4|o
 Euceron|Q7|m
 Excarga|T16|o|19.326|15.582
+Exegol|F7|u|5.02|6.631
 Exodeen|M12|l|12.984|11.081
 Fabrin|O12|e
 Fadden|N11|i
@@ -705,7 +712,7 @@ Ganath|R12|h
 Gand|T8|o|19.721|7.226
 Gandeal|M12|c
 Gandolo|M5|o
-Gannaria|H15|o
+Gannaria|H15|o|7.123|14.558
 Ganthel|L9|c
 Garel|U7|o
 Gargon|O7|o
@@ -835,6 +842,7 @@ Illoud|O9|e
 Ilos|R10|h
 Ilos Minor|R10|h
 Ilum|G7|u|6.868|6.548
+Imdaar|J6|o|9.673|5.406
 Immalia|K8|e
 Imynusoph|J21|o|9.943|20.244
 Indellian|K18|o
@@ -970,6 +978,7 @@ Khubeaie|R17|o
 Kidiet Olgo|L9|c
 Kidriff|M8|e
 Kiffu|L14|i|11.277|13.314
+Kijimi|R8|m|17.487|7.304
 Kile|S7|o
 Kimm Aurek|L18|m
 Kimm Besh|L18|m
@@ -1004,6 +1013,7 @@ Kokash|J10|c
 Kol Huro|N4|o
 Kolanda Station|S14|o
 Komnor|S8|o
+Koori IV|K16|m|10.396|15.877
 Kooriva|M14|i|12.581|13.246
 Kor Anjiliac|S11|h
 Kor Besadii|S10|h
@@ -1406,6 +1416,7 @@ Parcelus Minor|O12|e
 Parkis|M10|l
 Parshoone|J4|w
 Parthovian Cluster|T4|w
+Pasaana|O12|e|14.998|11.99
 Pasmin|S6|o
 Patitite Pattuna|L7|m
 Paulking|U8|o
@@ -1542,6 +1553,7 @@ Rettna|Q11|m
 Reuss|P18|o|15.65|17.465
 Revyia|L2|o
 Reytha|O12|e
+Rhamalai|I19|o|8.385|18.562
 Rhelg|R5|o
 Rhen Var|R6|o
 Rhigar|E9|u
@@ -1598,6 +1610,7 @@ Saffalore|S4|o
 Sagar|N13|i
 Saijo|K20|o|10.019|19.545
 Saila Na|K18|o
+Saki|S11|o|18.722|10.289
 Sakidopa|S11|h
 Sakiduba|S11|h
 Sakifwanna|T11|h
@@ -1651,7 +1664,7 @@ Sestria|M13|c
 Sev Tok|Q11|m
 Sevarcos|N19|o|13.289|18.176
 Seyugi|M11|c
-Shadda-Bi Boran|O18|o
+Shadda-Bi Boran|O18|o|14.233|17.06
 Shador|Q13|m
 Shalam|M7|i
 Sharb|F8|u
@@ -1686,6 +1699,7 @@ Silken|O20|w
 Simoom|L18|m
 Simpla|P5|o
 Sinsang|L4|o
+Sinta|Q11|m|16.556|10.839
 Sinton|I7|m
 Sionia|S10|h
 Sirpar|R17|o
@@ -1771,6 +1785,7 @@ Tar Mordren|K16|e
 Tarabba|M19|o
 Taral V|U7|o
 Targon|U7|w
+Targonn|U7|w|20.621|6.882
 Tarhassan|O11|e
 Taris|N7|o|13.715|6.1
 Tarmidia|O13|e
@@ -1977,6 +1992,7 @@ Vena|P9|e|15.008|8.42
 Venaari|O8|m
 Vendaxa|O14|e|14.198|13.567
 Venestria|K4|o
+Vengler|H17|o|7.488|16.231
 Venjagga|K9|l
 Ventooine|P3|o|15.748|2.787
 Veragi|L3|o

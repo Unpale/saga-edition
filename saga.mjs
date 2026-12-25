@@ -41,7 +41,6 @@ import { registerFireModes } from "./module/firemode.mjs";
 import { registerHistory } from "./module/history.mjs";
 import { registerRelay } from "./module/relay.mjs";
 import { registerLedger } from "./module/ledger.mjs";
-import { registerSelling } from "./module/selling.mjs";
 import { registerSabers } from "./module/sabers.mjs";
 import { registerShop } from "./module/shop.mjs";
 import { registerOrganizations } from "./module/organizations.mjs";
@@ -198,7 +197,6 @@ Hooks.once("init", () => {
   registerHistory();
   registerRelay();
   registerLedger();
-  registerSelling();
   registerSabers();
   registerShop();
   registerOrganizations();

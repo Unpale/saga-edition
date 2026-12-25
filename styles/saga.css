@@ -4530,3 +4530,6 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-cal .cal-month td.period { box-shadow: inset 0 2px 0 rgba(120, 160, 220, 0.55); }
 .saga-cal .cal-month td small { display: block; margin-top: 3px; font-size: 10px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--saga-cyan, #7fd4e8); }
 .saga-cal .cal-month tr, .saga-cal .cal-month tbody tr:nth-child(even) { background: none; }
+.saga-cal .cal-month td small.countdown { color: var(--saga-amber, #e8b04a); }
+.saga-cal .cal-month td small.visit { color: var(--saga-dim, #93a0b4); }
+.saga-cal .cal-month td small.licence { color: var(--saga-ink, #dfe6f0); }

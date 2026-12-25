@@ -351,10 +351,24 @@ export async function performRegimen(actor, item) {
     const sure = await foundry.applications.api.DialogV2.confirm({ window: { title: item.name }, content: `<p>${escape(F("oneADay", { name: flags.regimenName ?? "" }))}</p>`, rejectClose: false });
     if ( !sure ) return;
   }
+  const message = await rollRegimen(actor, item);
+  return applyRegimen(actor, item, message?.rolls?.[0]?.total ?? 0, { why });
+}
+
+/** What a regimen's Use the Force check is rolled with: the skill, less the Dark Side Score where the regimen says so. */
+export const regimenMod = (actor, item) => (actor.system.skills.useTheForce.total ?? 0) - (item.system.darkSidePenalty ? (actor.system.darkSide ?? 0) : 0);
+
+/** A regimen's check, by whoever performs it. The card it makes. */
+export async function rollRegimen(actor, item) {
   const s = item.system, dark = s.darkSidePenalty ? (actor.system.darkSide ?? 0) : 0;
-  const message = await rollCheck(actor, { mod: actor.system.skills.useTheForce.total - dark, flavor: `${item.name} (${game.i18n.localize("TYPES.Item.forceRegimen")})`,
+  return rollCheck(actor, { mod: regimenMod(actor, item), flavor: `${item.name} (${game.i18n.localize("TYPES.Item.forceRegimen")})`,
     targets: ["skill.useTheForce", "skill.all"], choices: { tags: ["force regimen", item.name.trim().toLowerCase()], notes: [s.time && F("takes", { time: s.time }), s.needs && F("needs", { needs: s.needs }), dark && F("darkPenalty", { n: dark })].filter(Boolean) } });
-  const total = message?.rolls?.[0]?.total ?? 0;
+}
+
+/** What a regimen's check came to: what its band gives until the next day, or the day's failure. */
+export async function applyRegimen(actor, item, total, { why = null } = {}) {
+  const s = item.system, now = game.time.worldTime, flags = actor.flags?.[ID] ?? {};
+  why ??= regimenBlocked({ benefitSince: flags.regimenAt ?? null, failedAt: null, now });
   const tier = regimenTier(s.tiers, total);
   if ( !tier ) {
     await actor.update({ [`flags.${ID}.regimenFailed.${item.id}`]: now });

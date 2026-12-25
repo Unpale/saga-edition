@@ -48,17 +48,11 @@ Things decided on but not built yet.
 
 ## Gear
 
-- **Droids and vehicles at the workstation.** A droid or a craft whose work is under way cannot be moved on the map; nothing stops its rolls.
-  Escape pods taken out fail the ship's inspection for its Operating License; the fines for being noticed (the rule says "might") are the GM's.
-- **Calendar.** A Force regimen put on the calendar is performed by the GM's client when its day ends: its player does not make the roll.
-  A jump opens its period on the calendar for the party's ship only.
-- **Shops.** A vendor pays the world's sell rate for anything, whatever it trades in; of a stack sold nothing goes on its shelf.
+- **Escape pods.** Escape pods taken out fail the ship's inspection for its Operating License; the fines for being noticed (the rule says "might") are the GM's.
+- **Calendar.** A jump opens its period on the calendar for the party's ship only.
+- **Shops.** Of a stack sold to a vendor nothing goes on its shelf.
 - **Tech Specialist and Superior Tech modifications.** The yard's before-and-after table does not show the figures of Superior Tech's traits.
-- **An item attacked.** QUESTION for the owner (Core Rulebook, Attack an Object; wiki: Attack an Object): a held, carried or worn object has
-  "a Reflex Defense equal to 10 + the object's size modifier + the Reflex Defense of the holder (not counting armor bonus or natural armor
-  bonus, if any)". Built as written: 10 + size + the holder's whole Reflex Defense less armor and natural armor (a pistol held by somebody
-  of Reflex 14 with +2 armor: 23). The other reading adds only the holder's bonuses to Reflex Defense (13 for that pistol). Which is meant?
-  (`SAGA.objects.reflex`, `itemReflex` in module/itemtargets.mjs.) An overloaded weapon two sizes larger than its wielder cannot be
+- **An overloaded weapon.** An overloaded weapon two sizes larger than its wielder cannot be
   thrown: that it goes off where it is at the end of the turn is a line in its description.
 - **Placed devices.** A plasma bridge's power generator is not a thing on the map: switching the bridge off is its own Use. A cage's or a trap's
   remote (a portable computer to slice) is words.
@@ -79,7 +73,6 @@ Things decided on but not built yet.
 
 ## Droids
 
-- **For the owner.** Overprotective's origin is not in the quirk table: it is read as software.
 - **Stock droid models.** What a block names that has no rules of its own stays in the droid's notes: the loose tools of a tool kit
   (circular saw, arc welder), one-off weapons given as "as X with Y". The LON-29's block gives base attack +7 where the Officer's rules give +8.
 
@@ -116,7 +109,6 @@ only another spelling, and the personal gear of named characters.
 
 ## What the added content leaves in words
 
-- **A natural 1 that is rerolled.** A blade put out or a weapon left not working by a natural 1 stays so when a reroll replaces the die.
 - **A Pressure Grip** does nothing of its own here: every blade goes out as it leaves the hand unless a Blade Lock holds it.
 - **Maintenance of advanced, refitted and prototype craft** by the week and the month is a note on the template, by the ruling on long
   time-tracking.

@@ -699,7 +699,7 @@ or with `{price}` in a string that already has the sign in front. Never "cr" or 
 
 A right-click on a weapon, armor, equipment or a loose upgrade with a price offers to sell it: "Sell Medpac for ⁊50",
 or for a stack "Sell Medpacs…" with how many (all of them to begin with) and the price as the number changes. It
-fetches the world setting `sellRate` (percent, 50 by default, a reading: the rules give no figure) of its cost, with its
+fetches half of its cost (`SELL_SHARE` in selling.mjs, no setting), with its
 fitted upgrades when the whole of it goes. The credits come through `changeCredits`, and the GM gets a private note.
 Players cannot sell while the shops are closed. Stackable gear has `plural` ("Medpacs", "Doses of Sith Poison").
 
@@ -2341,7 +2341,7 @@ The picture is made once per client, the same every time. Change the values toge
 territory's extent found by its colour, its edge followed and thinned; neighbours share the very same points along a border; a territory in several regions is several entries of one name; one the map shows only as a cloud has no
 outline); `territoryAt`, `middleOf`. An optional layer of the chart with no effect in the rules: the "Territories" key beside the zoom keys (`groundView`, `ui.territories`, each viewer's own, off at first) draws the outlines as fine
 lines with the names inside (the `big` ones at the whole view, the rest from the middle view on), and a world's record names the territory it lies in (`territoryOf`, read-only). They are drawn as tinted zones with crisp edges, their names in spaced capitals along their curves (each letter set out from the name's middle by `--fit`, the plate's fitted width, so a name keeps its
-**Every system** (galaxy-gazetteer.mjs, galaxy-systems.mjs). The gazetteer is every named system a map of the galaxy lists with its grid square (2,032: the listing the first map's site publishes, plus the known worlds it lacks), packed one line a system (name|square|region letter) and loaded only
+**Every system** (galaxy-gazetteer.mjs, galaxy-systems.mjs). The gazetteer is every named system a map of the galaxy lists with its grid square (2,048: 16 that the map prints and the listing lacks, and 2,032 of the listing the first map's site publishes, plus the known worlds it lacks), packed one line a system (name|square|region letter) and loaded only
 when the chart asks (`systems()`); a system stands inside its square by its name (`setOut`: a cell of its own, in the square's share of its region where one is free; `approx`), a known world where the chart puts it (`ALSO`: systems the listing names otherwise). Three levels of
 showing, kept apart: the worlds on the chart (the `galaxy` setting, what players always see); "Every System", the GM's own (`ui.every`); "Show Everything to the Players" and the highlights ("Point It Out"), which live only in memory and go over the system's socket
 (`galaxyShown`, `galaxyAsk` from a player who came later, `galaxyOver` from a GM's client that has just started): nothing of them is ever saved, the full map ends when the GM closes the chart, and a reload of the GM ends both. The points and their names are drawn on one

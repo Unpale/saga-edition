@@ -1618,10 +1618,6 @@
         "own": "The players' side only",
         "none": "Nobody's"
       },
-      "sellRate": {
-        "name": "What gear sells for",
-        "hint": "The share of an item's cost a character gets for selling it, in percent. The rules give no figure; 50 is a reading."
-      },
       "apprentices": {
         "name": "Optional rule: padawans and apprentices",
         "hint": "A hero of 8th level or more may train an apprentice who gains levels beside them and is knighted in time. Off: nobody new can be taken on; one already in training goes on."
@@ -5612,7 +5608,9 @@
       "gone": "no longer there",
       "builtLine": "{made} of {n} hours made, {built} built",
       "pageMonth": "The Month",
-      "pageWork": "Work by Day"
+      "pageWork": "Work by Day",
+      "chipCheck": "its check falls due",
+      "markLicence": "Licence: {item}"
     },
     "Creature": {
       "lit": "{name} is in the light: two persistent steps down the condition track.",

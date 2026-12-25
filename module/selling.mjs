@@ -1,6 +1,6 @@
 /**
  * Selling a piece of gear: a right-click on it in the sheet offers "Sell it for so much", and after "are you sure?" it is
- * gone and the credits are the character's. What it fetches is a share of what it cost (a GM setting; with its fitted
+ * gone and the credits are the character's. What it fetches is half of what it cost (with its fitted
  * upgrades, when the whole of it is sold). One of a stack, or all of it. A player cannot sell while the GM has the shops
  * closed. The GM is told, as of a purchase.
  */
@@ -18,10 +18,13 @@ export const stillOn = item => item?.system?.holdsCredits ? Math.max(0, Number(i
 /** A route the party charted themselves (navdata.mjs) fetches what the GM says it is worth, no more and no less; nothing while the GM has said nothing. */
 export const chartedWorth = item => (item?.flags?.[ID]?.nav?.source === "mapped") ? Math.max(0, Math.floor(Number(item.flags[ID].nav.worth) || 0)) : 0;
 
+/** A thing sells for half of what it costs, to a vendor or to nobody in particular. */
+export const SELL_SHARE = 0.5;
+
 /** What so many of it fetch, in whole credits. */
 export function saleOf(item, count = 1) {
   if ( item?.flags?.[ID]?.nav?.source === "mapped" ) return chartedWorth(item) * count;
-  const rate = (Number(game.settings.get(ID, "sellRate")) || 0) / 100, all = count >= (item.system.quantity ?? 1);
+  const rate = SELL_SHARE, all = count >= (item.system.quantity ?? 1);
   const fitted = all ? (item.parent?.items ?? []).filter(u => (u.type === "upgrade") && (u.system.fittedTo === item.id)) : [];
   const worth = ((Number(item.system.cost) || 0) * count) + fitted.reduce((sum, u) => sum + (Number(u.system.cost) || 0), 0);
   return Math.floor(worth * rate);
@@ -87,8 +90,3 @@ export function sellMenu(sheet) {
     } });
 }
 
-/** Called once, at init. */
-export function registerSelling() {
-  game.settings.register(ID, "sellRate", { name: "SAGA.Settings.sellRate.name", hint: "SAGA.Settings.sellRate.hint", scope: "world", config: true, type: Number, default: 50,
-    range: { min: 0, max: 100, step: 5 } });
-}

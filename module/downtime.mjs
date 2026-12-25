@@ -180,13 +180,36 @@ async function rollMany(actor, job, { aid = false } = {}) {
   return { totals, messages };
 }
 
+/**
+ * What falls on each day besides the day's work: { day: [{ label, kind }] }. Pure: it is given what there is.
+ * @param {object[]} o.countdowns  { label, end } in seconds of the world's clock
+ * @param {object[]} o.licences    { label, at } a licence on its way
+ * @param {object[]} o.visits      { label, time } an arrival at a world
+ */
+export function datedMarks({ jobs = [], countdowns = [], licences = [], visits = [] } = {}) {
+  const on = seconds => Math.floor(Math.max(0, Number(seconds) || 0) / 86400) + 1, out = {};
+  const put = (day, label, kind) => { if ( label ) (out[day] ??= []).push({ label, kind }); };
+  // What is still to come first: a day's cell has room for two.
+  for ( const c of countdowns ) put(on(c.end), c.label, "countdown");
+  for ( const j of jobs ) put(j.end, j.label, "job");
+  for ( const l of licences ) put(on(l.at), l.label, "licence");
+  for ( const v of visits ) put(on(v.time), v.label, "visit");
+  return out;
+}
+
 /** Make a character's roll for a job, and have it written down. The skill is the job's own: Mechanics unless it says another. */
 export async function rollFor(job, who) {
   const actor = await fromUuid(who);
   if ( !actor?.isOwner || job.rolls?.[who] || !(job.checks > 0) ) return;
   const aid = who !== job.actor;
   let made;
-  if ( job.checks > 1 ) made = await rollMany(actor, job, { aid });
+  // A Force regimen: its own check, made by whoever performs it, as from the sheet.
+  if ( job.kind === "regimen" ) {
+    const item = actor.items.get(job.ref?.item), message = item ? await (await import("./force.mjs")).rollRegimen(actor, item) : null;
+    if ( !message ) return;
+    made = { totals: [message.flags?.[ID]?.roll?.total ?? message.rolls?.[0]?.total ?? 0], messages: [message.id] };
+  }
+  else if ( job.checks > 1 ) made = await rollMany(actor, job, { aid });
   else {
     const { promptCheck } = await import("./rolls.mjs");
     const key = job.skill || "mechanics", skill = skillOf(actor, job), dc = aid ? SAGA.downtime.aid.dc : null;
@@ -217,11 +240,11 @@ async function finalTotals(job, who) {
 /** Carry a job out, now that it is known how its checks went. */
 async function carryOut(job, made, totals = [], aid = []) {
   if ( job.kind === "custom" ) return (job.checks > 0) ? D(made.every(Boolean) ? "made" : "failed") : D("spent");
-  // A Force regimen: its hours are over, and its Use the Force check is made now, with what it gives for the next day.
+  // A Force regimen: its hours are over, and what its Use the Force check came to gives its band for the next day.
   if ( job.kind === "regimen" ) {
     const actor = await fromUuid(job.actor), item = actor?.items.get(job.ref?.item);
     if ( !item ) return D("gone");
-    await (await import("./force.mjs")).performRegimen(actor, item);
+    await (await import("./force.mjs")).applyRegimen(actor, item, totals[0] ?? 0);
     return D("regimenDone");
   }
   return D("gone");
@@ -240,7 +263,7 @@ export async function advance() {
     for ( const who of crewOf(job) ) {
       let totals = await finalTotals(job, who);
       if ( !totals && !(job.checks > 0) ) totals = [];
-      if ( !totals ) { const actor = await fromUuid(who), mod = skillOf(actor, job).total ?? 0; const roll = await new foundry.dice.Roll(`${job.checks}d20`).evaluate(); totals = roll.dice[0].results.map(r => r.result + mod); rolled.push(actor?.name ?? "?"); }
+      if ( !totals ) { const actor = await fromUuid(who), item = (job.kind === "regimen") ? actor?.items.get(job.ref?.item) : null, mod = item ? (await import("./force.mjs")).regimenMod(actor, item) : (skillOf(actor, job).total ?? 0); const roll = await new foundry.dice.Roll(`${job.checks}d20`).evaluate(); totals = roll.dice[0].results.map(r => r.result + mod); rolled.push(actor?.name ?? "?"); }
       job.rolls[who] = { ...(job.rolls[who] ?? {}), totals };
     }
     const { made, aid } = judge(job, job.rolls[job.actor].totals, (job.helpers ?? []).map(h => job.rolls[h].totals));
@@ -329,7 +352,7 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
     const last = Math.max(day + 6, ...state.jobs.map(j => j.end), state.period?.to ?? 0), days = Array.from({ length: Math.min(14, last - day + 1) }, (x, i) => day + i);
     const inPeriod = d => state.period && (d >= state.period.from) && (d <= state.period.to);
     const chip = (job, who, d) => { const checks = (job.end === d) && (job.checks > 0), help = who !== job.actor;
-      return `<span class="chip${checks ? " due" : ""}${help ? " help" : ""}" data-tooltip="${escape([job.label, hoursWord(job.alloc[d]), checks ? D("chipDue", { dc: job.dc }) : "", help ? D("helper") : ""].filter(Boolean).join(" – "))}">${checks ? '<i class="fa-solid fa-dice-d20" inert></i>' : ""}<span>${escape(job.label)}</span><b>${Math.round(job.alloc[d] * 10) / 10}h</b></span>`; };
+      return `<span class="chip${checks ? " due" : ""}${help ? " help" : ""}" data-tooltip="${escape([job.label, hoursWord(job.alloc[d]), checks ? D((job.dc > 0) ? "chipDue" : "chipCheck", { dc: job.dc }) : "", help ? D("helper") : ""].filter(Boolean).join(" – "))}">${checks ? '<i class="fa-solid fa-dice-d20" inert></i>' : ""}<span>${escape(job.label)}</span><b>${Math.round(job.alloc[d] * 10) / 10}h</b></span>`; };
     // With dates: each day by its date, the day of the week over it where it has a name; today's corner has the year too.
     const cal = calendar(), dated = d => cal.on ? dateOf(d, cal) : null;
     const stamp = d => cal.on ? dateWords(dated(d), cal) : String(d), over = d => cal.on ? (cal.weekdays[dated(d).weekday - 1] ?? "") : D("dayShort");
@@ -369,10 +392,15 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
     // The month as a page: seven days to a row, today marked, the period's days, and what ends on each day.
     const monthHTML = () => {
       const pg = monthPage(day, cal, this.monthOff), cells = [];
+      const galaxy = game.settings.get(ID, "galaxy") ?? {}, mine = game.actors.filter(a => a.isOwner);
+      const marks = datedMarks({ jobs: state.jobs,
+        countdowns: (game.settings.get(ID, "countdowns") ?? []).filter(c => gm || c.shown),
+        licences: mine.flatMap(a => a.items.filter(i => i.flags?.[ID]?.licenceDue).map(i => ({ label: D("markLicence", { item: i.name }), at: i.flags[ID].licenceDue.at }))),
+        visits: (galaxy.visits ?? []).map(v => ({ label: (galaxy.worlds ?? []).find(w => w.id === v.world)?.name ?? "", time: v.time })) });
       for ( let i = 0; i < pg.lead; i++ ) cells.push(`<td class="out"></td>`);
       for ( let i = 0; i < pg.length; i++ ) {
-        const d = pg.first + i, ends = state.jobs.filter(j => j.end === d);
-        cells.push(`<td class="${[(d === day) ? "today" : "", (d < day) ? "past" : "", inPeriod(d) ? "period" : ""].filter(Boolean).join(" ")}"><b>${i + 1}</b>${ends.slice(0, 2).map(j => `<small>${escape(j.label)}</small>`).join("")}${(ends.length > 2) ? `<small class="more">+${ends.length - 2}</small>` : ""}</td>`);
+        const d = pg.first + i, ends = marks[d] ?? [];
+        cells.push(`<td class="${[(d === day) ? "today" : "", (d < day) ? "past" : "", inPeriod(d) ? "period" : ""].filter(Boolean).join(" ")}"><b>${i + 1}</b>${ends.slice(0, 2).map(j => `<small class="${j.kind}" data-tooltip="${escape(j.label)}">${escape(j.label)}</small>`).join("")}${(ends.length > 2) ? `<small class="more" data-tooltip="${escape(ends.slice(2).map(j => j.label).join(", "))}">+${ends.length - 2}</small>` : ""}</td>`);
       }
       while ( cells.length % 7 ) cells.push(`<td class="out"></td>`);
       const rows = []; for ( let i = 0; i < cells.length; i += 7 ) rows.push(`<tr>${cells.slice(i, i + 7).join("")}</tr>`);
@@ -453,7 +481,7 @@ export async function addActivity(actor) {
     ok: { label: D("activity"), callback: (ev, button) => new foundry.applications.ux.FormDataExtended(button.form).object } });
   // A Force regimen the character knows: its own hours, and its check when they are over.
   const regimen = picked?.regimen ? actor.items.get(picked.regimen) : null;
-  if ( regimen ) return schedule({ kind: "regimen", actor: actor.uuid, ref: { actor: actor.uuid, item: regimen.id }, label: regimen.name, hours: Math.min(cap(), SAGA.downtime.regimenHours[regimen.system.time] ?? Math.max(0.25, Number(picked.hours) || 1)), from: stateNow().day, checks: 0, dc: 0, skill: "useTheForce", take10: false, take20: false, shared: false });
+  if ( regimen ) return schedule({ kind: "regimen", actor: actor.uuid, ref: { actor: actor.uuid, item: regimen.id }, label: regimen.name, hours: Math.min(cap(), SAGA.downtime.regimenHours[regimen.system.time] ?? Math.max(0.25, Number(picked.hours) || 1)), from: stateNow().day, checks: 1, dc: 0, skill: "useTheForce", take10: false, take20: false, shared: false });
   const label = String(picked?.label ?? "").trim();
   if ( !picked || !label ) return picked ? ui.notifications.warn(D("actNeedsName")) : null;
   const hours = Math.min(cap(), Math.max(0.25, Number(picked.hours) || cap())), days = Math.max(1, Math.floor(Number(picked.days) || 1)), from = stateNow().day;

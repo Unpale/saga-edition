@@ -32,4 +32,9 @@ eq("as many as its classes give", [f.loreFull(1, 0), f.loreFull(1, 1), f.loreFul
   eq("no Force Point on that check", [FP.barredOnPower(["Force Lightning", "force power", "darkSide"], 0), FP.barredOnPower(["Vital Transfer", "force power", "lightSide"], 0), FP.barredOnPower(["Vital Transfer", "force power", "lightSide"], 2), FP.barredOnPower(["force power"], 5), FP.barredOnPower(["darkSide"], 0), FP.barredOnPower([], 0)], ["darkSide", "", "lightSide", "", "", ""]); }
 { const PR = await import(pathToFileURL(path.join(process.argv[2], "module/prestige.mjs")));
   eq("a prestige class's membership and lightsaber", [PR.prestigeUnmet({ needOrgTypes: ["military"] }, { orgTypes: ["business"] }).map(u => u.key), PR.prestigeUnmet({ needOrgTypes: ["military"] }, { orgTypes: ["military"] }), PR.prestigeUnmet({ needBuiltLightsaber: true }, {}).map(u => u.key), PR.prestigeUnmet({ needBuiltLightsaber: true }, { builtLightsaber: true })], [["organization"], [], ["builtLightsaber"], []]); }
+// A regimen's check: the skill, less the Dark Side Score where the regimen says so. The calendar's roll and the sheet's are the same one.
+{ const who = { system: { darkSide: 3, skills: { useTheForce: { total: 12 } } } };
+  eq("regimen modifier", [f.regimenMod(who, { system: { darkSidePenalty: true } }), f.regimenMod(who, { system: { darkSidePenalty: false } })], [9, 12]);
+  const fs = await import("node:fs"), dt = fs.readFileSync(path.join(process.argv[2], "module/downtime.mjs"), "utf8");
+  eq("the calendar's regimen is rolled by its performer and applied at the day's end", [/job\.kind === "regimen"[\s\S]{0,200}rollRegimen\(actor, item\)/.test(dt), /applyRegimen\(actor, item, totals\[0\]/.test(dt), /kind: "regimen"[^\n]*checks: 1/.test(dt)], [true, true, true]); }
 console.log(bad ? `${bad} of ${n} failed` : `force lore: ${n} pass`);

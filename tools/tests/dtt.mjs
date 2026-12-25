@@ -62,4 +62,8 @@ eq("by kind", [found("bla", "armor"), found("", "upgrades"), found("zzz")], [["B
 eq("nothing typed: everything", found("").length, 5);
 eq("a jump of 3.5 days from day 4 is days 4 to 7", d.periodFor(4, 3.5, "In hyperspace"), { label: "In hyperspace", from: 4, to: 7 });
 eq("a jump of half a day is that day", d.periodFor(4, 0.5, "x"), { label: "x", from: 4, to: 4 });
+// What falls on a day of the month page: deadlines first, then work, licences, arrivals; each on the day of the clock it falls on.
+eq("marks of the month", d.datedMarks({ jobs: [{ end: 2, label: "Build" }], countdowns: [{ end: 3996, label: "Wipe" }, { end: 86400 + 5, label: "Dawn" }], licences: [{ at: 86400 * 2, label: "Licence: Rifle" }], visits: [{ time: 10, label: "Tatooine" }, { time: 86400, label: "" }] }),
+  { 1: [{ label: "Wipe", kind: "countdown" }, { label: "Tatooine", kind: "visit" }], 2: [{ label: "Dawn", kind: "countdown" }, { label: "Build", kind: "job" }], 3: [{ label: "Licence: Rifle", kind: "licence" }] });
+eq("nothing: no marks", d.datedMarks(), {});
 console.log(bad ? `${bad} of ${n} failed` : `${n} passed`); process.exit(bad ? 1 : 0);
