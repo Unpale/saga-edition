@@ -13424,7 +13424,7 @@
     "Calendar": {
       "title": "Galactic Standard Calendar",
       "menu": "Set the Date",
-      "hint": "Twelve months and a seven-day week, 368 days to the year. Say what today's date is, and name the months and days as your campaign does.",
+      "hint": "Twelve months and a seven-day week, 368 days to the year. Say what today's date is.",
       "day": "day {n}",
       "dayHead": "Day {n}",
       "show": "The Clock Shows",
@@ -13432,21 +13432,18 @@
       "showDays": "Day numbers",
       "today": "Today",
       "year": "Year",
-      "era": "Era, such as BBY",
-      "count": "Years Count",
-      "countUp": "Upward",
-      "countDown": "Downward",
+      "era": "Era",
       "month": "Month and Day",
       "dayOfMonth": "Day of the month",
       "weekday": "Day of the Week",
-      "months": "Months",
+      "months": "Days in Each Month",
       "weekdays": "Days of the Week",
       "name": "Name",
-      "monthName": "Name of month {n}",
       "monthDays": "Days in month {n}",
       "weekdayName": "Name of day {n}",
       "sum": "{n} days",
-      "save": "Set the Date"
+      "save": "Set the Date",
+      "yearOf": "Year {n}"
     }
   }
 }

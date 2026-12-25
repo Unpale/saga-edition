@@ -100,6 +100,8 @@ ok("the one who did most is marked, in words too", html.includes(`class="top" da
 ok("nothing is a dash", html.includes(`<td class="zero">–</td>`));
 ok("headlines escaped, first one leads", html.includes(`class="lead"><small>Trade</small><p>Ore &lt;b></p>`) && html.includes(`<article class=""><p>Two</p>`));
 ok("one page: nothing to turn", !html.includes("data-turn"));
+ok("the game's date stands by the news", S.briefingHTML({ n: 5, today: "21/03/13", last: b.record.last, news: [{ from: "", text: "x" }] }, words).includes("<span>21/03/13 · "));
+ok("with no news it stands by the session line", S.briefingHTML({ n: 5, today: "21/03/13", last: b.record.last, news: [] }, words).includes(`<span class="ss-today">21/03/13</span>`));
 const turned = S.briefingHTML({ n: 2, last: b.record.last, news: [], turn: { older: true, newer: false } }, words);
 ok("pages: earlier and later, the end one off", turned.includes(`data-turn="older" data-tooltip="older" aria-label="older"`) && turned.includes(`data-turn="newer" disabled`));
 const bare = S.briefingHTML({ n: 1, last: null, news: [] }, words);

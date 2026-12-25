@@ -13,6 +13,7 @@ import { addTool } from "./toolbar.mjs";
 import { creditText } from "./config.mjs";
 import { leaderOf, masterOf } from "./leading.mjs";
 import * as S from "./session-tally.mjs";
+import { calendar, dayWord } from "./calendar.mjs";
 
 const ID = "saga-edition";
 const T = (key, data) => data ? game.i18n.format(`SAGA.Session.${key}`, data) : game.i18n.localize(`SAGA.Session.${key}`);
@@ -116,7 +117,8 @@ class Briefing extends foundry.applications.api.ApplicationV2 {
     // (The heroes as they are now on the newest page; as they were then on an older one.)
     if ( !this.back ) for ( const row of (last?.rows ?? []) ) { const a = game.actors.get(row.id); if ( a ) faces[row.id] = { name: a.name, img: a.img }; }
     const date = last?.began ? new Date(last.began).toLocaleDateString(game.i18n.lang, { day: "numeric", month: "long", ...((new Date(last.began).getFullYear() !== new Date().getFullYear()) ? { year: "numeric" } : {}) }) : "";
-    return S.briefingHTML({ n: page.n, date, last, news: page.news, faces, turn: (all.length > 1) ? { older: this.back < all.length - 1, newer: this.back > 0 } : null }, { t: T, esc, figure });
+    const today = (!this.back && calendar().on) ? dayWord(Math.floor(Math.max(0, game.time.worldTime) / 86400) + 1, true, true) : "";
+    return S.briefingHTML({ n: page.n, date, today, last, news: page.news, faces, turn: (all.length > 1) ? { older: this.back < all.length - 1, newer: this.back > 0 } : null }, { t: T, esc, figure });
   }
 
   /** @override */

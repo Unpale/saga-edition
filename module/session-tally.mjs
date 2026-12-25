@@ -173,11 +173,11 @@ export function leaders(rows = []) {
 
 /**
  * The screen as HTML.
- * @param {object} view  { n, date, last, news: [{ from, text }], faces: { [hero id]: { name, img } } (as they are now),
+ * @param {object} view  { n, date, today (the game's date, "" for none), last, news: [{ from, text }], faces: { [hero id]: { name, img } } (as they are now),
  *                       turn: { older, newer } (whether there is a session to page to; left out when there is one page only) }
  * @param {object} with  t(key, data): the words; esc(text); figure(key, n): a number as written (credits with their sign)
  */
-export function briefingHTML({ n = 0, date = "", last = null, news = [], faces = {}, turn = null } = {}, { t, esc, figure }) {
+export function briefingHTML({ n = 0, date = "", today = "", last = null, news = [], faces = {}, turn = null } = {}, { t, esc, figure }) {
   const some = hasDeeds(last), rows = last?.rows ?? [], best = leaders(rows), lead = news[0], rest = news.slice(1);
   const cell = (r, k) => {
     const v = r[k] ?? 0, top = best[k] === r.id;
@@ -193,8 +193,8 @@ export function briefingHTML({ n = 0, date = "", last = null, news = [], faces =
   // (What was counted before any session was begun has no number.)
   const line = (last && (last.n > 0)) ? (date ? t("when", { n: last.n, date }) : t("session", { n: last.n })) : (last && some) ? t("before") : "";
   return `<div class="ss-body${lead ? "" : " alone"}">
-    <section class="ss-last"><header><h2>${esc(t("last"))}</h2><div class="ss-when">${turn ? key("older", turn.older) : ""}${line ? `<span>${esc(line)}</span>` : ""}${turn ? key("newer", turn.newer) : ""}</div></header>${deeds}</section>
+    <section class="ss-last"><header><h2>${esc(t("last"))}</h2><div class="ss-when">${turn ? key("older", turn.older) : ""}${line ? `<span>${esc(line)}</span>` : ""}${turn ? key("newer", turn.newer) : ""}${(today && !lead) ? `<span class="ss-today">${esc(today)}</span>` : ""}</div></header>${deeds}</section>
     ${lead ? `<aside class="ss-news" aria-label="${esc(t("news"))}"><div class="ss-feed">${item(lead, "lead")}${rest.map(e => item(e)).join("")}</div>
-      <footer><i></i><b>${esc(t("news"))}</b>${n > 0 ? `<span>${esc(t("session", { n }))}</span>` : ""}</footer></aside>` : ""}
+      <footer><i></i><b>${esc(t("news"))}</b>${(today || (n > 0)) ? `<span>${esc([today, (n > 0) ? t("session", { n }) : ""].filter(Boolean).join(" · "))}</span>` : ""}</footer></aside>` : ""}
   </div>`;
 }

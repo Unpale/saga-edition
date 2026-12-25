@@ -18,7 +18,7 @@
  *     The GM may also open a period of days with a name: a hyperspace jump, a week in port.
  */
 import { addTool } from "./toolbar.mjs";
-import { dayWord } from "./calendar.mjs";
+import { dayWord, calendar, dateOf, dateWords } from "./calendar.mjs";
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 
@@ -326,7 +326,10 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
     const inPeriod = d => state.period && (d >= state.period.from) && (d <= state.period.to);
     const chip = (job, who, d) => { const checks = (job.end === d) && (job.checks > 0), help = who !== job.actor;
       return `<span class="chip${checks ? " due" : ""}${help ? " help" : ""}" data-tooltip="${escape([job.label, hoursWord(job.alloc[d]), checks ? D("chipDue", { dc: job.dc }) : "", help ? D("helper") : ""].filter(Boolean).join(" – "))}">${checks ? '<i class="fa-solid fa-dice-d20" inert></i>' : ""}<span>${escape(job.label)}</span><b>${Math.round(job.alloc[d] * 10) / 10}h</b></span>`; };
-    const grid = `<div class="cal-grid"><table><thead><tr><th class="who"></th>${days.map(d => `<th class="${d === day ? "today" : ""}${inPeriod(d) ? " period" : ""}"><small>${escape(D((d === day) ? "today" : "dayShort"))}</small><b>${d}</b></th>`).join("")}</tr></thead><tbody>
+    // With dates: each day by its date, the day of the week over it where it has a name; today's corner has the year too.
+    const cal = calendar(), dated = d => cal.on ? dateOf(d, cal) : null;
+    const stamp = d => cal.on ? dateWords(dated(d), cal) : String(d), over = d => cal.on ? (cal.weekdays[dated(d).weekday - 1] ?? "") : D("dayShort");
+    const grid = `<div class="cal-grid"><table><thead><tr><th class="who"></th>${days.map(d => `<th class="${d === day ? "today" : ""}${inPeriod(d) ? " period" : ""}"><small>${escape((d === day) ? D("today") : over(d))}</small><b>${escape(stamp(d))}</b></th>`).join("")}</tr></thead><tbody>
       ${[...shown].map(([who, name]) => `<tr><th class="who">${escape(name)}</th>${days.map(d => { const h = loadOn(state, who, d), jobs = state.jobs.filter(j => crewOf(j).includes(who) && j.alloc?.[d]);
         return `<td class="${d === day ? "today" : ""}${inPeriod(d) ? " period" : ""}${h >= cap() ? " full" : ""}">${jobs.map(j => chip(j, who, d)).join("")}${h ? `<em data-tooltip="${escape(D("load", { h: Math.round(h * 100) / 100, cap: cap() }))}"><i style="width:${Math.min(100, Math.round(100 * h / cap()))}%"></i></em>` : ""}</td>`; }).join("")}</tr>`).join("") || `<tr><td colspan="${days.length + 1}" class="none">${escape(D("nobody"))}</td></tr>`}</tbody></table></div>`;
 
@@ -361,7 +364,7 @@ class Downtime extends foundry.applications.api.ApplicationV2 {
     });
     const logged = state.log?.[0];
     return `<div class="saga-cal">
-      <header class="cal-top"><div class="day"><small>${escape(D("dayShort"))}</small><b>${day}</b></div>
+      <header class="cal-top"><div class="day${cal.on ? " dated" : ""}"><small>${escape(cal.on ? (over(day) || D("today")) : D("dayShort"))}</small><b>${escape(stamp(day))}</b>${cal.on ? `<span class="year">${escape([game.i18n.format("SAGA.Calendar.yearOf", { n: dated(day).year }), cal.era].filter(Boolean).join(" "))}</span>` : ""}</div>
         <div class="period">${state.period ? `<strong>${escape(state.period.label)}</strong><span>${escape(D("periodOf", { n: day - state.period.from + 1, of: state.period.to - state.period.from + 1 }))}</span>` : `<span>${escape(D("noPeriod"))}</span>`}</div>
         ${gm ? `<div class="tools">
           <button type="button" data-period data-tooltip="${escape(D("periodTip"))}"><i class="fa-solid fa-flag" inert></i> ${escape(D(state.period ? "periodEnd" : "periodOpen"))}</button>

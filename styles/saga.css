@@ -4485,8 +4485,10 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-art-group-scene { --art: url("../icons/tools/group-scene.svg"); }
 
 /* The calendar's set-up: the months and the days of the week as rows of number, name and length. */
-.saga-calendar-setup .months { display: grid; grid-template-columns: repeat(2, 1.6rem 1fr 3.6rem); gap: 4px 8px; align-items: center; }
+.saga-calendar-setup .months { display: grid; grid-template-columns: repeat(6, 1.6rem 1fr); gap: 4px 8px; align-items: center; }
 .saga-calendar-setup .weekdays { display: grid; grid-template-columns: repeat(2, 1.6rem 1fr); gap: 4px 8px; align-items: center; }
 .saga-calendar-setup .n { text-align: right; opacity: .7; font-variant-numeric: tabular-nums; }
 .saga-calendar-setup h4 .sum { font-weight: normal; opacity: .75; margin-left: .5em; }
 .saga-calendar-setup h4 .sum.off { color: var(--saga-warn, #e2a33c); opacity: 1; }
+.saga-cal .cal-top .day .year { font-size: 10px; letter-spacing: 0.08em; color: var(--saga-amber, #e8b04a); opacity: .85; margin-top: 4px; white-space: nowrap; }
+.saga-cal .cal-grid th small:empty::before { content: "\00a0"; }
