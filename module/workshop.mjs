@@ -20,6 +20,7 @@ import { describeModifier } from "./modifiers.mjs";
 import { logHistory } from "./history.mjs";
 import { roomFor } from "./heirloom.mjs";
 import { SAGA } from "./config.mjs";
+import { SCHEMATICS, schematicFor } from "./schematics.mjs";
 
 const ID = "saga-edition";
 const HOSTS = ["weapon", "armor", "equipment"];
@@ -113,32 +114,8 @@ export function namesOf(item) {
 /*  Schematics                                  */
 /* -------------------------------------------- */
 
-/**
- * The drawing behind the sockets, by what the item is. Each is a simple outline on a 400 x 220 field; "at"
- * is where on the outline each socket's lead ends, in order.
- */
-const SCHEMATICS = {
-  pistol: { at: [[70, 96], [175, 78], [285, 150], [150, 114], [236, 126], [205, 96]],
-    art: `<path d="M48 84h214l18 8h34v20h-22l-10 10 22 66-10 8h-40l-10-8-12-52h-36l-8-12H48z"/><path d="M232 122c4 18 14 26 30 26"/><path d="M48 96h-14v-8h14"/><path d="M96 84v-8h70v8"/><path d="M246 136l8 28"/><path d="M62 86v24M74 86v24"/><path d="M108 92h44M108 100h44"/><path d="M214 112v14q0 12 14 12h18"/><path d="M256 134l12 40h20l-12-40z"/><circle cx="296" cy="98" r="4"/>` },
-  rifle: { at: [[34, 100], [150, 82], [232, 140], [110, 112], [205, 124], [330, 108]],
-    art: `<path d="M26 94h170l14-10h58l16 10h34l52 6v34l-48 2-20-14h-30l10 44-8 8h-28l-8-8-10-36h-30l-10-12H26z"/><path d="M26 100h-12v-6h12"/><path d="M108 84v-10h66v10"/><path d="M200 122c4 14 12 20 26 20"/><path d="M82 114l-10 34h18l8-34"/><path d="M40 96v12M52 96v12"/><path d="M120 98h60M120 106h60"/><path d="M300 112h60"/><circle cx="246" cy="104" r="4"/><path d="M196 122v10q0 10 12 10h16"/>` },
-  melee: { at: [[60, 66], [150, 96], [246, 122], [300, 148], [340, 176], [200, 110]],
-    art: `<path d="M32 44l196 62-14 20L40 62z"/><path d="M228 96l22 10-20 34-22-10z"/><path d="M236 122l96 44-10 20-96-46z"/><path d="M332 166l14 6-10 20-14-6z"/><path d="M70 62l120 40"/>` },
-  armor: { at: [[200, 40], [200, 108], [128, 96], [272, 96], [200, 168], [150, 150]],
-    art: `<path d="M176 22h48l10 16v22l-12 12h-44l-12-12V38z"/><path d="M178 44h44"/><path d="M166 72l-46 14-18 46 22 10 20-30v64l12 14h88l12-14v-64l20 30 22-10-18-46-46-14z"/><path d="M168 112h64"/><path d="M200 112v82"/><path d="M156 170h88"/><path d="M186 30h28"/><path d="M176 126h20v14h-20z"/><circle cx="226" cy="132" r="6"/><path d="M130 100l16 6M270 100l-16 6"/>` },
-  gear: { at: [[124, 70], [276, 70], [124, 150], [276, 150], [200, 110], [200, 52]],
-    art: `<path d="M112 56h176l14 14v80l-14 14H112l-14-14V70z"/><path d="M130 76h84v44h-84z"/><path d="M232 80h44M232 96h44M232 112h28"/><circle cx="150" cy="142" r="8"/><circle cx="180" cy="142" r="8"/><path d="M228 136h48v12h-48z"/><path d="M176 56V44h48v12"/>` }
-};
-
 /** Where the sockets sit around the drawing, in order (per cent of the stage). */
 const SOCKET_SPOTS = [[4, 6], [70, 6], [70, 70], [4, 70], [37, 78], [37, 0]];
-
-function schematicFor(item) {
-  if ( item.type === "armor" ) return "armor";
-  if ( item.type === "equipment" ) return "gear";
-  if ( !item.system.ranged ) return "melee";
-  return /pistol/i.test(item.system.group ?? "") ? "pistol" : "rifle";
-}
 
 /* -------------------------------------------- */
 /*  The window                                  */

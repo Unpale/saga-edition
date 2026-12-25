@@ -17,6 +17,7 @@
 import { SAGA } from "./config.mjs";
 import { creditText } from "./config.mjs";
 import { droidCost } from "./droid.mjs";
+import { YARD_ART, YARD_KIND } from "./schematics.mjs";
 import { isRefit, isHost, hostOf, refitsOn, refitPrice, countOf, systemCost, hostsFor, askHost } from "./refit.mjs";
 
 const ID = "saga-edition";
@@ -317,15 +318,7 @@ async function loadCatalog(key) {
 }
 
 /** Line drawings for the blueprint, one for each kind of thing worked on. Plain shapes, drawn on a 400 by 200 field. */
-const ART = {
-  starfighter: `<path d="M40 100l90-14 60-22h70l40 16 60 20-60 20-40 16h-70l-60-22z"/><path d="M150 64l-30-34h40l30 34M150 136l-30 34h40l30-34"/><path d="M250 92h40v16h-40z"/><path d="M40 100h-22"/>`,
-  transport: `<path d="M60 100c0-34 50-56 130-56h70c50 0 90 22 90 56s-40 56-90 56h-70c-80 0-130-22-130-56z"/><path d="M300 80h44v40h-44z"/><path d="M110 76h120M110 124h120"/><path d="M60 100H36"/>`,
-  capital: `<path d="M24 100l250-52h70l32 22v60l-32 22h-70z"/><path d="M250 62v-24h44v24M120 82h130M120 118h130"/><path d="M344 84h20v32h-20z"/>`,
-  speeder: `<path d="M50 112l40-26h170l60 14 30 12-30 14H90z"/><path d="M150 86l14-22h70l16 22"/><path d="M90 126l-12 20h60l8-20M250 126l8 20h50l-10-20"/>`,
-  walker: `<path d="M130 40h150l20 26v40l-20 16H130l-20-16V66z"/><path d="M150 122l-30 50h-24M260 122l30 50h24M205 122v50"/><path d="M300 78h40v14h-40z"/>`,
-  droid: `<path d="M160 34h80l14 18v34l-14 16h-80l-14-16V52z"/><path d="M176 62h14M210 62h14"/><path d="M150 102h100l12 60H138z"/><path d="M138 116l-34 36M262 116l34 36M172 162v22M228 162v22"/>`
-};
-const artFor = actor => !isVehicle(actor) ? "droid" : ({ starfighter: "starfighter", airspeeder: "starfighter", spaceTransport: "transport", capitalShip: "capital", spaceStation: "capital", walker: "walker" })[actor.system.kind] ?? "speeder";
+const artFor = actor => !isVehicle(actor) ? "droid" : (YARD_KIND[actor.system.kind] ?? "speeder");
 
 /** Cargo as a number of tons, from the words it is kept in. Null: it cannot be read. */
 export function cargoTons(text) {
@@ -579,7 +572,7 @@ class Yard extends foundry.applications.api.ApplicationV2 {
         <header class="plate"><div class="names">${this.designing ? `<input type="text" class="designname" data-name value="${escape(actor.name)}" aria-label="${escape(Y("designName"))}">` : `<p class="built">${escape(actor.name)}</p>`}<small>${escape(v ? `${game.i18n.localize(`SAGA.Vehicle.kinds.${s.kind}`)} · ${Y("costMod")} ×${costMod(actor)}` : `${Y("degree")} ${degree ?? ""}`)}</small></div>
           <div class="purse"><span>${cr(whole)}</span><small>${escape(Y(frameKey ? "wholeShip" : already ? "wholeProject" : "planCost"))}</small></div></header>
         <div class="stage yardstage"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><pattern id="${gid}" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" class="grid"/></pattern></defs>
-          <rect width="400" height="200" fill="url(#${gid})"/><g class="art">${ART[artFor(actor)]}</g></svg>
+          <rect width="400" height="200" fill="url(#${gid})"/><g class="art">${YARD_ART[artFor(actor)]}</g></svg>
           <ul class="fittedtags">${fitted}</ul></div>
         ${rail}
         ${trades}
