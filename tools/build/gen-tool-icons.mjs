@@ -56,7 +56,7 @@ const ICONS = {
   // The Session's own button: the opening lines running away under the stars.
   "group-session": L("M2.500 21h19M4.600 17.300h14.800M6.400 14h11.200M7.900 11.100h8.200M9.100 8.600h5.800") + L("M5 4.500h.01M12 3h.01M19 5h.01M16 2.500h.01M8.500 5.500h.01"),
   // Encounters' own button: two lightsabers crossed.
-  "group-encounter": L("M4 2.500 14.800 13.300M20 2.500 9.200 13.300") + F("M15.200 12.700l4.800 4.800-1.600 1.600-4.800-4.800zM8.800 12.700 4 17.500l1.600 1.600 4.800-4.800z"),
+  "group-encounter": '<path style="stroke-width:3" d="M4.500 3 13 11.500M19.500 3 11 11.500"/>' + L("M15.400 12.300 20 16.900 18.400 18.500 13.800 13.900zM8.600 12.300 4 16.900 5.600 18.500 10.200 13.900z") + L("M19.200 17.700l1.300 1.300M4.800 17.700 3.500 19"),
   // Time and Trade's own button: a chrono over a credit chip.
   "group-downtime": C(8.5, 8, 5.7) + L("M8.500 4.800V8l2.300 1.500") + L("M11.500 15.500h9a1.500 1.500 0 0 1 1.500 1.500v3a1.500 1.500 0 0 1-1.500 1.500h-9a1.500 1.500 0 0 1-1.500-1.500v-3a1.500 1.500 0 0 1 1.500-1.500z") + F("M12 17.300h2.600v2.400H12z") + L("M17 17.700h3M17 19.500h2"),
   // Space Travel's own button: the run from one world to another.
