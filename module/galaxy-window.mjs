@@ -40,11 +40,13 @@ function plateHTML(data, ui, now) {
     const x = (from.x + (dest.x - from.x) * gone) * W, y = (from.y + (dest.y - from.y) * gone) * H, turn = Math.atan2((dest.y - from.y) * H, (dest.x - from.x) * W) * 180 / Math.PI;
     craft = `<g transform="translate(${Math.round(x * 10) / 10} ${Math.round(y * 10) / 10}) rotate(${Math.round(turn)})"><g class="craft"><path d="M-46 0 L-10 0" /><path class="hull" d="M9 0 L-7 -5.5 L-3 0 L-7 5.5 Z" /></g></g>`;
   }
-  const marks = data.worlds.map(w => {
+  // Worlds that share a dot: the second has its name on the other side, further ones a line lower each pair.
+  const marks = data.worlds.map((w, at) => {
+    const shared = data.worlds.slice(0, at).filter(o => (Math.abs(o.x - w.x) < 0.003) && (Math.abs(o.y - w.y) < 0.003)).length;
     const days = visitsOf(data, w.id).map(dayOf), here = (w.id === data.at) && (course?.state !== "jump");
-    const cls = ["world", here ? "here" : "", (dest?.id === w.id) ? "dest" : "", days.length ? "seen" : "", (ui.sel === w.id) ? "sel" : "", (w.x > 0.8) ? "left" : "", markTier(w)].filter(Boolean).join(" ");
+    const cls = ["world", here ? "here" : "", (dest?.id === w.id) ? "dest" : "", days.length ? "seen" : "", (ui.sel === w.id) ? "sel" : "", ((w.x > 0.8) !== ((shared % 2) === 1)) ? "left" : "", markTier(w)].filter(Boolean).join(" ");
     const said = [w.name, here ? G("here") : "", (dest?.id === w.id) ? G("destination") : "", days.length ? G("arrivedDay", { n: days.at(-1) }) : ""].filter(Boolean).join(", ");
-    return `<button type="button" class="${cls}" style="left:${pct(w.x)};top:${pct(w.y)}" data-world="${esc(w.id)}" aria-label="${esc(said)}" aria-pressed="${ui.sel === w.id}"><i class="mark" inert></i><span class="lbl"><span class="n">${esc(w.name)}</span>${days.length ? `<small>${esc(G("day", { n: days.at(-1) }))}</small>` : ""}</span></button>`;
+    return `<button type="button" class="${cls}" style="left:${pct(w.x)};top:${pct(w.y)}" data-world="${esc(w.id)}" aria-label="${esc(said)}" aria-pressed="${ui.sel === w.id}"><i class="mark" inert></i><span class="lbl"${(shared > 1) ? ` style="translate:0 ${Math.floor(shared / 2) * 20}px"` : ""}><span class="n">${esc(w.name)}</span>${days.length ? `<small>${esc(G("day", { n: days.at(-1) }))}</small>` : ""}</span></button>`;
   }).join("");
   return `<div class="plate ${ground.kind}${ui.adding ? " adding" : ""}${ui.edit ? " editing" : ""}" style="aspect-ratio:${W} / ${H};--r:${Math.round((W / H) * 1000) / 1000}">
     ${data.map.img ? `<img class="sky" src="${esc(data.map.img)}" alt="" draggable="false">` : ""}
