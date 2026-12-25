@@ -175,8 +175,9 @@ export function groundHTML(data, ui = {}) {
     const path = lane.path?.length ? lanePath(lane) : eased(lanePath(lane)), d = smoothPath(path, at), m = midway(path), q = m ? toPicture(f, m) : null;
     lanes += `<path class="lane" d="${d}" /><path class="lane-hit" d="${d}" data-tooltip="${esc(lane.name)}"><title>${esc(lane.name)}</title></path>`;
     if ( q ) { const i = Math.max(1, path.findIndex(p => (p.x === m.x) && (p.y === m.y)) + 1 || Math.round(path.length / 2)), p0 = at(path[Math.max(0, i - 2)]), p1 = at(path[Math.min(path.length - 1, i)]);
-      let turn = (Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180) / Math.PI; if ( turn > 90 ) turn -= 180; if ( turn < -90 ) turn += 180;
-      names += `<span class="ll t${drawn ? 0 : 1}" style="left:${pct(q.x)};top:${pct(q.y)};--turn:${Math.round(turn)}deg">${esc(lane.name)}</span>`; }
+      // Its name runs along the line itself, about its middle, read left to right (the line is laid backwards for it where it runs the other way).
+      const back = p1.x < p0.x, id = `saga-lane-${lane.id}`;
+      lanes += `<path id="${id}" class="lane-way" d="${back ? smoothPath([...path].reverse(), at) : d}" /><text class="lane-name t${drawn ? 0 : 1}" dy="-0.5em"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${esc(lane.name)}</textPath></text>`; }
   }
   // The known worlds the GM has not marked yet: only on the drawn galaxy, where nothing else shows them.
   let worlds = "";

@@ -10,6 +10,10 @@
 .saga-galaxy .ground .band { stroke: color-mix(in srgb, var(--saga-cyan) 26%, transparent); stroke-width: 1; }
 .saga-galaxy .ground .band.last, .saga-galaxy .ground .band.edge { stroke-dasharray: 2 6; }
 .saga-galaxy .ground .lane { stroke: color-mix(in srgb, var(--saga-text) 46%, transparent); stroke-width: 1.3; stroke-linecap: round; }
+.saga-galaxy .ground .lane-way { stroke: none; fill: none; }
+.saga-galaxy .ground .lane-name { font-family: var(--saga-body); font-size: var(--lane-type, 12px); font-style: italic; fill: var(--saga-text); stroke: #0b1017; stroke-width: calc(var(--lane-type, 12px) * 0.28); paint-order: stroke; stroke-linejoin: round; pointer-events: none; }
+.saga-galaxy .plate.drawn .ground .lane-name { font-style: normal; font-weight: 600; letter-spacing: 0.06em; fill: #f0c4ff; stroke: #01030a; }
+.saga-galaxy .plate:not([data-tier="1"], [data-tier="2"]) .ground .lane-name.t1 { display: none; }
 .saga-galaxy .ground .lane-hit { stroke: transparent; stroke-width: 12; pointer-events: stroke; }
 .saga-galaxy .ground .lane:has(+ .lane-hit:hover) { stroke: var(--saga-text); stroke-width: 1.8; }
 .saga-galaxy .plate .ground-words { position: absolute; inset: 0; overflow: hidden; pointer-events: none; font-size: 11px; line-height: 1.15; white-space: nowrap; }

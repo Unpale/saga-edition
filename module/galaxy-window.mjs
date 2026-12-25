@@ -198,6 +198,9 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     const fit = { w: plate.offsetWidth, h: plate.offsetHeight }, room = { w: chart.clientWidth, h: chart.clientHeight };
     this.view = panWithin(view, fit, room); this.fit = fit;
     plate.style.setProperty("--k", this.view.k);
+    // A lane's name is written in the drawing's own units: this keeps it one size on the screen at every zoom.
+    const ground = plate.querySelector("svg.ground");
+    if ( ground ) ground.style.setProperty("--lane-type", `${Math.round((11.5 * ground.viewBox.baseVal.width / (fit.w * this.view.k)) * 1000) / 1000}px`);
     plate.style.setProperty("--fit", `${fit.w}px`); plate.style.setProperty("--fith", `${fit.h}px`);
     plate.dataset.tier = (this.view.k < 1.7) ? 0 : (this.view.k < 3.4) ? 1 : 2;
     plate.style.transform = `translate(${Math.round(this.view.x)}px, ${Math.round(this.view.y)}px)`;
