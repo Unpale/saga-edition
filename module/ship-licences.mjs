@@ -93,6 +93,7 @@ const Msg = () => foundry.documents.ChatMessage.implementation;
 const cr = n => game.i18n.format("SAGA.Shop.credits", { n: Math.round(n).toLocaleString("en-US") });
 const lookup = uuid => { try { return uuid ? fromUuidSync(uuid) : null; } catch { return null; } };
 const now = () => game.time.worldTime;
+const hoursWords = n => game.i18n.format((n === 1) ? "SAGA.Clock.hourOne" : "SAGA.Clock.hours", { n });
 const daysWords = n => game.i18n.format((n === 1) ? "SAGA.Clock.dayOne" : "SAGA.Clock.days", { n });
 export const paperOf = (doc, kind) => doc?.flags?.[ID]?.papers?.[kind] ?? null;
 /** The ship a person's papers are about: the one they have a station aboard. */
@@ -121,7 +122,7 @@ export function stateText(doc, kind) {
 function paperText(paper) {
   const state = paperState(paper, now());
   if ( state === "forged" ) return P("state.forged", { n: paper.forged });
-  if ( ["coming", "refused"].includes(state) ) return P(`state.${state}`, { time: game.i18n.format("SAGA.Clock.hours", { n: Math.max(1, Math.ceil((paper.due.at - now()) / 3600)) }) });
+  if ( ["coming", "refused"].includes(state) ) return P(`state.${state}`, { time: hoursWords(Math.max(1, Math.ceil((paper.due.at - now()) / 3600))) });
   return P(`state.${state}`);
 }
 

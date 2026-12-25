@@ -509,11 +509,13 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
     return { ...hurt[i], ...j, total: j.total ?? mine?.total ?? null, ...(again ? { again: true } : {}), ...(twice[i] ? { worse: mine.total } : {}), from: entry ? immunityText(entry) : "" }; });
   // Whoever the user may edit takes it at once; for the rest there is a button.
   const mine = !rows.length || rows.every((r, i) => aimed[i].actor.isOwner), bottom = SAGA.conditionTrack.length - 1;
-  if ( mine ) for ( const [i, r] of rows.entries() ) r.also = (await applyOne(aimed[i].actor, hazard, r)) ?? [];
-  // (Not applied yet: what else it will do, as far as the roll tells.)
-  else for ( const [i, r] of rows.entries() ) { const s = aimed[i].actor.system; r.also = ridersFor(h, r, { condition: Math.min(bottom, (s.condition ?? 0) + Math.abs(r.steps ?? 0)), bottom, hp: s.hp ? s.hp.value - (r.amount ?? 0) : null, size: s.size ?? "",
+  // (What else it will do, as far as the roll tells: on the card from the start. Where it is applied here that is done once the card is
+  // posted, so that every note of it comes after the card and waits for the card's dice: see `linking`.)
+  const todo = [], over = (i, r) => H("overThreshold", { name: aimed[i].name, n: r.amount, threshold: aimed[i].actor.system.threshold?.total ?? 0 });
+  if ( mine ) for ( const [i, r] of rows.entries() ) todo.push(async () => { r.also = [...(r.grown ? [r.grown] : []), ...((await applyOne(aimed[i].actor, hazard, r)) ?? []), ...(r.dies ? [over(i, r)] : [])]; });
+  for ( const [i, r] of rows.entries() ) { const s = aimed[i].actor.system; r.also = ridersFor(h, r, { condition: Math.min(bottom, (s.condition ?? 0) + Math.abs(r.steps ?? 0)), bottom, hp: s.hp ? s.hp.value - (r.amount ?? 0) : null, size: s.size ?? "",
     hits: carried(aimed[i].actor).find(e => e.flags[ID].hazard.name === hazard.name)?.flags[ID].hits ?? 0 }).map(riderWord).filter(Boolean); }
-  for ( const [i, r] of rows.entries() ) { if ( r.grown ) (r.also ??= []).unshift(r.grown); if ( r.dies ) r.also.push(H("overThreshold", { name: aimed[i].name, n: r.amount, threshold: aimed[i].actor.system.threshold?.total ?? 0 })); }
+  for ( const [i, r] of rows.entries() ) { if ( r.grown ) (r.also ??= []).unshift(r.grown); if ( r.dies ) r.also.push(over(i, r)); }
   // Those aboard a craft it struck: their share of it, less the craft's damage threshold where it covers them.
   if ( h.aboard ) for ( const [i, r] of [...rows.entries()] ) {
     const craft = aimed[i].actor, seen = new Set();
@@ -523,7 +525,7 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
       if ( !who || seen.has(who.uuid) ) continue;
       seen.add(who.uuid);
       const share = aboardShare(h, r, { threshold: craft.system.threshold?.total ?? 0, covered: (st.cover || craft.system.cover || "total") !== "none" });
-      if ( share.amount > 0 && who.isOwner ) await applyDamageTo(who, share.amount, { types: [h.aboardType || h.damageType].filter(Boolean) });
+      if ( share.amount > 0 && who.isOwner ) todo.push(() => applyDamageTo(who, share.amount, { types: [h.aboardType || h.damageType].filter(Boolean) }));
       rows.push({ scene: "", token: "", actor: who.uuid, name: who.name, immune: false, hit: r.hit, defense: null, amount: share.amount, steps: 0, aboard: true, done: who.isOwner,
         also: [H("aboardRow", { craft: aimed[i].name }), share.less ? H("aboardLessBy", { n: share.less }) : ""].filter(Boolean) });
     }
@@ -538,7 +540,7 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
     h.ignoresDR ? H("ignoresDR") : "", h.ignoresSR ? H("ignoresSR") : "", h.ignoresEquipment ? H("ignoresEquipment") : ""].filter(Boolean);
   const ignores = [h.ignoresDR ? H("ignoresDR") : "", h.ignoresSR ? H("ignoresSR") : "", h.ignoresEquipment ? H("ignoresEquipment") : ""].filter(Boolean);
   // The card is drawn from this (module/card.mjs): what each viewer may see is decided there.
-  return foundry.documents.ChatMessage.implementation.create({
+  const card = await foundry.documents.ChatMessage.implementation.create({
     speaker: { alias: hazard.ownerName ? `${hazard.ownerName}: ${hazard.name}` : hazard.name }, rolls: [attack, damage, ...twice.map(x => x?.dice)].filter(Boolean), content: escape(hazard.name),
     flags: { [ID]: { hazardCard: { hazard, rows, applied: mine, again, nobody: !!placed && !rows.length,
       attack: attacks ? { total: roll.total, natural: roll.natural, bonus: h.attack, defense: game.i18n.localize(`SAGA.Defense.${h.defense}`) } : null,
@@ -550,6 +552,25 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
       endAction: h.endAction ?? "", join: (h.recurs === "initiative") && !!fightOn(aimed[0]?.parent ?? at?.scene ?? canvas?.scene) && !again, scene: (aimed[0]?.parent ?? at?.scene ?? canvas?.scene)?.id ?? "" } } }
   // (Posted as its user's own rolls are: blind or private when that is the way they roll now.)
   }, { messageMode: game.settings.get("core", "messageMode") });
+  // Now what it does, each note of it tied to the card; and the card says what in fact came about.
+  if ( todo.length ) {
+    const said = JSON.stringify(rows.map(r => r.also ?? []));
+    await tiedTo(card, async () => { for ( const act of todo ) await act(); });
+    if ( card && (JSON.stringify(rows.map(r => r.also ?? [])) !== said) ) await card.update({ [`flags.${ID}.hazardCard.rows`]: rows });
+  }
+  return card;
+}
+
+/**
+ * Notes posted beside a rolled card (the damage taken, a death, a move) belong after it. With the Dice So Nice module on, a message that is
+ * no roll and carries flags["dice-so-nice"].linkedTo = the id of a rolled message is held back until that message's dice have settled
+ * (the module's createChatMessage handling: CompanionLink.register). While `run` goes on, everything this user posts is flagged so.
+ */
+let linking = null;
+async function tiedTo(card, run) {
+  const was = linking;
+  linking = card?.rolls?.length ? card.id : was;
+  try { return await run(); } finally { linking = was; }
 }
 
 /** A suggested skill against a hazard: a check by the character the user is acting for, which ends the hazard where it says so. */
@@ -572,7 +593,7 @@ async function rollSkill(hazard, index) {
   // (With what it left on them, where that lasts as long as it does: a web's hold.)
   const onto = a => (a?.effects ?? []).filter(e => (e.flags?.[ID]?.hazard?.name === hazard.name) || (!(hazard.system.lasts > 0) && (e.flags?.[ID]?.hazardLeft === hazard.name)) || ((e.flags?.[ID]?.hazardRider === hazard.name) && !timed(e)));
   const tended = [...game.user.targets].map(t => t.actor).filter(a => a && onto(a).length);
-  for ( const who of (tended.length ? tended : [actor]) ) {
+  await tiedTo(message, async () => { for ( const who of (tended.length ? tended : [actor]) ) {
     const ids = onto(who).map(e => e.id);
     if ( !ids.length ) continue;
     await relay("endEffects", { actor: who.uuid, ids });
@@ -580,7 +601,7 @@ async function rollSkill(hazard, index) {
     if ( hazard.system.curedForGood && who.isOwner ) await who.createEmbeddedDocuments("ActiveEffect", [{ name: H("cured", { name: hazard.name }), img: hazard.img, flags: { [ID]: { hazardCured: hazard.name, modifiers: [], rules: [] } } }]);
     if ( hazard.system.persistent && who.isOwner && who.system.conditionPersistent ) await who.update(persistentEnds(who, whyOf(hazard)));
     await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${escape(H("ended", { name: hazard.name, who: who.name }))}</p>` });
-  }
+  } });
 }
 
 /** Whoever carries a hazard ends it with an action and no check (flames put out): the user's selected token or character. */
@@ -755,6 +776,10 @@ export async function hazardByName(name) {
 const inDevice = (r, p) => { const s = r.shapes[0]; return s && (p.x >= s.x) && (p.x < s.x + s.width) && (p.y >= s.y) && (p.y < s.y + s.height); };
 
 export function registerHazards() {
+  Hooks.on("preCreateChatMessage", (message, data, options, userId) => {
+    if ( !linking || (userId !== game.user.id) || message.rolls?.length || message.flags?.["dice-so-nice"]?.linkedTo ) return;
+    message.updateSource({ "flags.dice-so-nice.linkedTo": linking });
+  });
   onRelay("placeDevice", async ({ scene: id, centre, side, name, hazard, holds, text }) => {
     const scene = game.scenes.get(id), half = side * (scene?.grid.size ?? 100) / 2;
     if ( !scene ) return;
@@ -844,9 +869,9 @@ export function registerHazards() {
     if ( !card ) return;
     html.querySelector("[data-saga-hazard-apply]")?.addEventListener("click", async event => {
       let done = 0;
-      for ( const r of card.rows ) {
+      await tiedTo(message, async () => { for ( const r of card.rows ) {
         if ( r.aboard ) { const who = r.done ? null : fromUuidSync(r.actor); if ( who?.isOwner && (r.amount > 0) ) { await applyDamageTo(who, r.amount, { types: [card.hazard.system.aboardType || card.hazard.system.damageType].filter(Boolean) }); done++; } continue; }
-        const actor = game.scenes.get(r.scene)?.tokens.get(r.token)?.actor; if ( !actor?.isOwner ) continue; await applyOne(actor, card.hazard, r); done++; }
+        const actor = game.scenes.get(r.scene)?.tokens.get(r.token)?.actor; if ( !actor?.isOwner ) continue; await applyOne(actor, card.hazard, r); done++; } });
       if ( !done ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
       event.currentTarget.disabled = true;
     });

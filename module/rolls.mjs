@@ -1588,9 +1588,25 @@ export async function forceOnCard(message, actor, { payer = actor, gift = null }
   }
   const force = await rollForceBonus(payer, { dark, fixed, more: r.forceDie?.dice ?? 0, darkSide: r.forceDie?.darkSide ?? 0, source: r.forceDie?.source ?? "",
     ...more });
+  await showDice(force.rolls, message);
   // (On somebody else's card, what was rolled is put on it by the GM's client.)
   if ( !message.canUserModify(game.user, "update") ) return relay("lendForce", { message: message.id, force: { bonus: force.bonus, line: `${payer.name}: ${force.line}` } });
   return applyToCard(message, actor, force);
+}
+
+/** Cards a Force Point is being spent on at this moment, by their id. */
+const forcing = new Set();
+
+/**
+ * Dice rolled for a card that is already there and that take no place among its rolls (a Force Point's): where a module shows 3D dice
+ * (Dice So Nice), they are shown to whoever may see the card, and the card takes their result when they have settled.
+ */
+async function showDice(rolls, message) {
+  const shown = (rolls ?? []).filter(roll => roll?.dice?.length);
+  if ( !game.dice3d?.showForRoll || !shown.length ) return;
+  const whisper = message.whisper?.length ? [...message.whisper] : null;
+  try { await Promise.race([Promise.all(shown.map(roll => game.dice3d.showForRoll(roll, game.user, true, whisper, !!message.blind))), new Promise(done => setTimeout(done, 10000))]); }
+  catch ( err ) { console.warn(`${ID} | dice`, err); }
 }
 
 /** A roll's total changes after the fact, and everything that hangs on it is worked out again. `gift`: no Force Point of its maker's was spent. */
@@ -2674,7 +2690,10 @@ function onRenderChatMessage(message, html) {
       if ( rolled.forced ) { button.disabled = true; continue; }
       button.addEventListener("click", () => {
         const actor = actorOf();
-        if ( actor ) forceOnCard(message, actor);
+        // (Not twice while its dice are still rolling: the card is drawn in more than one place, each with this key.)
+        if ( !actor || forcing.has(message.id) ) return;
+        forcing.add(message.id);
+        forceOnCard(message, actor).finally(() => forcing.delete(message.id));
       });
     }
     for ( const button of html.querySelectorAll("[data-saga-reroll]") ) {

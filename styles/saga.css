@@ -2885,6 +2885,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .chat-message.saga-card-message .message-header .flavor-text { display: none; }
 .chat-message.saga-card-message .message-content { padding: 0; }
 .saga-card { display: flex; flex-direction: column; font-size: 12px; }
+.saga-card .sc-result { user-select: text; }
 .saga-card .sc-head { display: flex; align-items: baseline; gap: 8px; padding: 7px 10px 6px; }
 .saga-card .sc-head b { font-family: var(--saga-display); font-size: 13px; font-weight: 400; letter-spacing: 0.04em; line-height: 1.3; }
 .saga-card .sc-head small { margin-left: auto; flex: none; font-size: 11px; color: var(--saga-dim); }

@@ -203,7 +203,7 @@ export const darkMostOf = actor => [...(actor?.items ?? [])].find(i => [...(i.sy
 /**
  * Roll what a Force Point adds to a roll: the best of the dice for the character's level, and one more
  * die when they call on the dark side.
- * @returns {Promise<{bonus: number, line: string}>}
+ * @returns {Promise<{bonus: number, line: string, rolls: Roll[]}>}  rolls: the dice that were rolled and count, for whoever shows dice
  */
 export async function rollForceBonus(actor, { dark = false, more = 0, darkSide = 0, source = "", step = 0, atLeast = 0, fixed = null, plus = 0, plusFrom = "", adds = 0, addsFrom = "" } = {}) {
   // (Dice of something else's that are added whatever the Force Point's own come to.)
@@ -218,27 +218,28 @@ export async function rollForceBonus(actor, { dark = false, more = 0, darkSide =
     await (await import("./effects.mjs")).spendItemUse(most);
     const extra = await new foundry.dice.Roll("1d6").evaluate();
     await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + 1 + darkSide });
-    return { bonus: size + extra.total + (added?.total ?? 0) + adds, line: `${game.i18n.format("SAGA.Force.cardFixed", { bonus: size, source: most.name })} ${game.i18n.format("SAGA.Force.cardDark", { bonus: extra.total })}${addedLine}${adds ? ` ${game.i18n.format("SAGA.Force.cardPlus", { bonus: adds, source: addsFrom })}` : ""}` };
+    return { bonus: size + extra.total + (added?.total ?? 0) + adds, line: `${game.i18n.format("SAGA.Force.cardFixed", { bonus: size, source: most.name })} ${game.i18n.format("SAGA.Force.cardDark", { bonus: extra.total })}${addedLine}${adds ? ` ${game.i18n.format("SAGA.Force.cardPlus", { bonus: adds, source: addsFrom })}` : ""}`, rolls: [extra, ...(added ? [added] : [])] };
   }
   const roll = await new foundry.dice.Roll(`${count}d${size}${atLeast > 1 ? `rr<${atLeast}` : ""}kh`).evaluate();
   // (A number that stands in for the roll, or the most the die can show.)
-  if ( fixed ) { const bonus = fixed.value || size; return { bonus: bonus + (added?.total ?? 0) + adds, line: game.i18n.format("SAGA.Force.cardFixed", { bonus, source: fixed.source }) + addedLine }; }
+  if ( fixed ) { const bonus = fixed.value || size; return { bonus: bonus + (added?.total ?? 0) + adds, line: game.i18n.format("SAGA.Force.cardFixed", { bonus, source: fixed.source }) + addedLine, rolls: added ? [added] : [] }; }
   const faces = roll.dice[0].results.filter(r => !r.rerolled).map(r => r.result);
   let bonus = roll.total;
+  const rolls = [roll];
   let line = game.i18n.format(count > 1 ? "SAGA.Force.cardBest" : "SAGA.Force.card", { bonus: roll.total, rolled: faces.join(", ") });
   if ( dark ) {
     const more = await new foundry.dice.Roll("1d6").evaluate();
-    bonus += more.total;
+    bonus += more.total; rolls.push(more);
     line += ` ${game.i18n.format("SAGA.Force.cardDark", { bonus: more.total })}`;
     await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + 1 });
   }
-  if ( added ) { bonus += added.total; line += addedLine; }
+  if ( added ) { bonus += added.total; line += addedLine; rolls.push(added); }
   // (A plain number a friend's talent puts on it.)
   if ( adds ) { bonus += adds; line += ` ${game.i18n.format("SAGA.Force.cardPlus", { bonus: adds, source: addsFrom })}`; }
   // More dice from something of theirs, and what calling on it costs.
   if ( more && source ) line += ` (${source})`;
   if ( darkSide ) await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + darkSide });
-  return { bonus, line };
+  return { bonus, line, rolls };
 }
 
 /**

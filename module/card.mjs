@@ -159,14 +159,18 @@ export function drawCard(message, html) {
     ${made.length ? `<ul>${made.map(line => `<li>${esc(line)}</li>`).join("")}</ul>` : ""}
     ${remember.length ? `<p class="sc-l">${game.i18n.localize("SAGA.Check.remember")}</p><ul>${remember.map(line => `<li>${esc(line)}</li>`).join("")}</ul>` : ""}</details>` : "";
 
+  // (What came of the roll stands in one box that carries Foundry's own class for a roll's block: Dice So Nice keeps such a block back
+  // while dice added to a card already there are still rolling: damage, a reroll.)
   html.classList.add("saga-card-message");
   body.innerHTML = `<div class="saga-card">
     <header class="sc-head"><b>${esc(c.title)}</b>${(c.sub && (c.sub !== message.speaker?.alias) && (c.sub !== message.alias)) ? `<small>${esc(c.sub)}</small>` : ""}</header>
+    <div class="sc-result dice-roll">
     ${banner}
     ${(checkCell || damageCell || powerCell || shotCell) ? `<div class="sc-cells">${checkCell}${damageCell}${powerCell}${shotCell}</div>` : ""}
     ${outcome}${tagLine}${rows}${applyRow}
     ${foot.length ? `<div class="sc-foot saga-card-buttons">${foot.join("")}</div>` : ""}
     ${breakdown}
+    </div>
   </div>`;
   return true;
 }

@@ -42,6 +42,11 @@ async function setRight(actor, gear) {
     flags: { [ID]: { missing: need.gear, suffocates: chokes, modifiers: [], rules: [] } } }]);
 }
 
+/** Everything a creature's species needs worn, put right: no worn mask means the effect, with or without the item among its things. */
+export async function settleWorn(actor) {
+  for ( const n of (actor?.itemTypes?.species ?? []).flatMap(s => parseNeeds(s.system.needsWorn)) ) await setRight(actor, n.gear);
+}
+
 /** A turn begins for somebody who cannot breathe. Run by the GM's client. */
 async function breathe(actor) {
   const airless = actor.effects.filter(e => e.active && e.flags?.[ID]?.suffocates);
@@ -57,7 +62,14 @@ async function breathe(actor) {
 /** Called once, at init. */
 export function registerWornGear() {
   const mine = (item, userId) => (userId === game.user.id) && (item.parent instanceof foundry.documents.Actor), gear = item => ["equipment", "armor"].includes(item.type);
-  Hooks.on("createItem", (item, options, userId) => { if ( mine(item, userId) && gear(item) ) setRight(item.parent, item.name); });
+  Hooks.on("createItem", (item, options, userId) => {
+    if ( !mine(item, userId) ) return;
+    if ( gear(item) ) setRight(item.parent, item.name);
+    // (A species that needs gear worn: without it from the first, whether or not the creature owns the things at all.)
+    else if ( item.type === "species" ) settleWorn(item.parent);
+  });
+  // (A creature made before this, or brought in whole: looked at as it is put on a map.)
+  Hooks.on("createToken", (token, options, userId) => { if ( (userId === game.user.id) && token.actor?.isOwner ) settleWorn(token.actor); });
   Hooks.on("updateItem", (item, changed, options, userId) => { if ( mine(item, userId) && gear(item) && (changed.system?.carry !== undefined) ) setRight(item.parent, item.name); });
   Hooks.on("deleteItem", (item, options, userId) => {
     if ( !mine(item, userId) ) return;

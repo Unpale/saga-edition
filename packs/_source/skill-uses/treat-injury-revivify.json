@@ -65,7 +65,10 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "removes": [
+          "dead"
+        ]
       }
     ],
     "deadWithin": 1
