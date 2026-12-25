@@ -9,7 +9,7 @@
  * Firing the dart is firing the weapon: the action its effect names, else a standard action (SAGA.tether.fire). Riding the line is movement:
  * a move action (SAGA.tether.ride), and no more than `tetherSpeed` squares in a round of a fight (the token's flag `tetherRode`). A player
  * without the action, or with the round's squares ridden, is refused; the GM is warned and may go on. What the line lifts (`tetherLifts`,
- * kilograms) is set against what its rider carries: a character has no weight of their own on record.
+ * kilograms) is set against its rider's own weight (`bodyWeight`; not known, it is left out) and what they carry.
  */
 import { SAGA } from "./config.mjs";
 
@@ -47,8 +47,11 @@ export function rideTo(from, to, speed, size) {
  */
 export const rideLeft = (speed, rode, fight) => (fight && rode && (rode.fight === fight.id) && (rode.round === fight.round)) ? Math.max(0, Math.round((speed - rode.n) * 100) / 100) : speed;
 
-/** Whether what a rider carries is by itself more than the line lifts (0: no figure for the line). */
-export const tooHeavy = (lifts, carried) => (lifts > 0) && (carried > lifts);
+/** What hangs on the line, in kilograms: the rider, where their own weight is known, and what they carry. */
+export const onLine = (body, carried) => Math.round(((body ?? 0) + (carried ?? 0)) * 10) / 10;
+
+/** Whether that is more than the line lifts (0: no figure for the line). */
+export const tooHeavy = (lifts, weight) => (lifts > 0) && (weight > lifts);
 
 /* -------------------------------------------- */
 /*  On the map                                  */
@@ -83,8 +86,8 @@ export async function useTether(actor, item, index, def) {
     let left = rideLeft(def.tetherSpeed, rode, fight);
     if ( !(left > 0) ) { ui.notifications.warn(T("rodeAll", { name: actor.name, speed: def.tetherSpeed })); if ( !game.user.isGM ) return false; left = def.tetherSpeed; }
     // More on the rider than the line lifts.
-    const carried = actor.system.load?.weight ?? 0;
-    if ( tooHeavy(def.tetherLifts ?? 0, carried) ) { ui.notifications.warn(T("tooHeavy", { name: actor.name, n: carried, lifts: def.tetherLifts })); if ( !game.user.isGM ) return false; }
+    const body = actor.system.bodyWeight ?? 0, hangs = onLine(body, actor.system.load?.weight);
+    if ( tooHeavy(def.tetherLifts ?? 0, hangs) ) { ui.notifications.warn(T(body ? "tooHeavyAll" : "tooHeavy", { name: actor.name, n: hangs, lifts: def.tetherLifts })); if ( !game.user.isGM ) return false; }
     if ( !(await pay(actor, SAGA.tether.ride, `${item.name}: ${T("riding")}`)) ) return false;
     const r = rideTo(mid, held, left, size), spot = canvas.grid.getSnappedPoint({ x: r.x - (token.width * size / 2), y: r.y - (token.height * size / 2) }, { mode: CONST.GRID_SNAPPING_MODES.TOP_LEFT_VERTEX });
     // (The ride's own action is paid: the turn's movement is not charged for these squares again, `sagaPaid`. All else a move sets off still happens.)

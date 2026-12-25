@@ -584,7 +584,10 @@
           {
             "target": "skill.stealth",
             "value": 5,
-            "condition": "in a desert"
+            "condition": "",
+            "when": [
+              "inDesert"
+            ]
           }
         ]
       },

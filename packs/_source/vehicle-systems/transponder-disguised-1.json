@@ -51,22 +51,12 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.deception",
-        "value": -5,
-        "condition": "forging another transponder code (each one fitted counts)",
-        "group": "",
-        "useSkill": "",
-        "onlyFor": [
-          "deception-deceive-deceptive-appearance"
-        ]
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "swift",
     "actionTimes": 1,
-    "description": "<p>Broadcasts a forged transponder code so the ship reads as a different ship. Switching it on or off is a swift action. Before installing it, make a Use Computer check to access private information for the code of a similar ship, then a Deception check to create a deceptive appearance. Several can be fitted for several identities, at -5 on the Deception check for each one already aboard.</p>"
+    "description": "<p>Broadcasts a forged transponder code so the ship reads as a different ship. Switching it on or off is a swift action. Before installing it, make a Use Computer check to access private information for the code of a similar ship, then a Deception check to create a deceptive appearance. Several can be fitted for several identities, at -5 on the Deception check for each one already aboard.</p>",
+    "transponder": "disguised"
   },
   "effects": [],
   "folder": null,

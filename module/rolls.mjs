@@ -14,6 +14,7 @@ import { againstMe, under, pilotOf } from "./fleet.mjs";
 import { bareDamage } from "./unarmed.mjs";
 import { SAGA } from "./config.mjs";
 import { unfamiliarLine } from "./biotech.mjs";
+import { withThings, weaponFacts } from "./usedwith.mjs";
 import { barredBy, classKeys, rollModifiers, rollOptions, critThreshold, critMargin, collectModifiers, forceDiceFor, actionFor, forceInsteadOf, deflectionLost } from "./modifiers.mjs";
 import { relay } from "./relay.mjs";
 import { mergePaid } from "./mindfields.mjs";
@@ -149,13 +150,14 @@ export function weaponNumbers(actor, item, context, { asClub = false, thrown = f
   // What the weapon is and how it is held are circumstances of every attack with it, so whatever is tied
   // to them (a bonus with lightsabers, with a weapon in two hands, with slashing weapons) counts by itself.
   const sy = item.system;
-  const props = asClub ? ["melee", "asClub", "bludgeoning", bothHands ? "twoHanded" : "oneHanded"] : [
+  const props = asClub ? ["melee", "asClub", "bludgeoning", bothHands ? "twoHanded" : "oneHanded", ...weaponFacts(actor, item)] : [
     kind, ...(hurled ? ["thrown"] : []), ...(sy.natural ? ["natural", "unarmed"] : item.flags?.[ID]?.bare ? ["unarmed"] : []), ...(sy.improvised ? ["improvised"] : []),
     ...((hurled || thrownByHand(sy)) ? ["thrownWeapon"] : []), ...(lightsaber ? ["lightsaber"] : []), ...(sy.exotic ? ["exotic"] : []), ...(light ? ["light"] : []),
     bothHands ? "twoHanded" : "oneHanded", ...(sy.damage2 ? ["doubleWeapon"] : []), ...(sy.ion ? ["ion"] : []), ...(sy.selfBuilt ? ["selfBuilt"] : []), ...(attunedBonus(actor, item) ? ["attuned"] : []),
     ...(actor.itemTypes?.weapon ?? []).filter(w => (w !== item) && (w.system.carry === "held") && w.system.group).map(w => `besides:${w.system.group.trim().toLowerCase()}`),
     // (On foot aboard a starship, where the scene says it is one.)
     ...(((actor.token?.parent ?? actor.getActiveTokens?.(false, true)?.find(t => t.parent === globalThis.canvas?.scene)?.parent)?.flags?.[ID]?.aboardStarship) ? ["aboardStarship"] : []), ...((sy.stock === "extended") ? ["stockExtended"] : []),
+    ...weaponFacts(actor, item, !!item.flags?.[ID]?.bare),
     ...[sy.damageType, sy.damageTypeMode === "and" ? sy.damageTypeAlt : ""].filter(type => ["energy", "bludgeoning", "piercing", "slashing"].includes(type))];
   const names = asClub ? [SAGA.club.group.toLowerCase()] : [item.name, group, item.system.activeForm?.label ?? "", `id:${item.id}`, ...worn.map(w => `id:${w.id}`), ...(item.system.tags ?? []), ...(item.id ? (actor.itemTypes?.upgrade ?? []).filter(u => u.system.fittedTo === item.id).map(u => u.name) : [])].map(text => text.trim().toLowerCase()).filter(Boolean);
   // Aimed at a vehicle: true of the attack and of its damage, even when damage is rolled by itself.
@@ -489,7 +491,7 @@ export async function rollCheck(actor, { mod, flavor, targets, group = "", attac
     await logEvent(actor, hit ? "attack" : "miss", [aimedAt.actor]);
     // (Only what the throw took from the stack comes back.)
     if ( !hit && item?.parent && !asClub && usesOneUp(item.system, !!thrown) && (rollModifiers(reminders, ["throw.returns"], group, context).bonus > 0) ) { await returnOne(item); chosen.push(game.i18n.format("SAGA.Roll.returned", { name: item.name })); }
-    verdict = { kind: "attack", name: aimedAt.name, defense, target: aimedAt.actor.uuid, versus: versusKey, label: game.i18n.localize(`SAGA.Defense.${versusKey}`) };
+    verdict = { kind: "attack", name: aimedAt.name, defense, target: aimedAt.actor.uuid, versus: versusKey, label: game.i18n.localize(`SAGA.Defense.${versusKey}`), ...(cover && (versusKey === "reflex") ? { cover } : {}) };
     for ( const note of theirs.notes ) chosen.push(`${aimedAt.name}: ${note}`);
     // What of the target's needs its player's say-so against an attack like this one: named, not counted.
     const maybe = rollOptions(aimedAt.actor.system.modifiers?.reminders ?? [], [`defense.${versusKey}`], "", { when: about });
@@ -664,6 +666,8 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
   const ruledOut = (attack || use?.barAsked) ? null : targets.filter(t => t.startsWith("skill.") && (t !== "skill.all")).map(t => ({ skill: t.slice(6), by: barredBy(actor.system.modifiers?.reminders, t.slice(6), use?.tags ?? []) })).find(x => x.by);
   if ( ruledOut ) { ui.notifications.warn(game.i18n.format("SAGA.SkillUse.barredSkill", { name: actor.name, skill: game.i18n.localize(`SAGA.Skill.${ruledOut.skill}`), source: ruledOut.by.source })); if ( !game.user.isGM ) return null; }
   // A skill check made with biotech its user is not trained for (biotech.mjs): what it takes off, said on the roll.
+  // What it is made with and where, as far as something of theirs asks: known by itself, or one choice in this window (usedwith.mjs).
+  if ( !attack ) use = withThings(actor, use, targets, [...(use?.tags ?? []), ...targets.filter(t => t.startsWith("skill.") && (t !== "skill.all")).map(t => t.slice(6))]);
   const unfamiliar = sources => attack ? [] : unfamiliarLine(actor, { targets, needs: use?.needs ?? [], useKey: use?.key ?? "", sources });
   const mods = attack?.item ? { ...actor.system.modifiers, reminders: linesFor(actor, attack.item, !!attack.asClub, attack.group ?? "") } : actor.system.modifiers;
   // What is already known about the attack when the dialog opens: the weapon, and where the target is.
@@ -736,7 +740,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
         dc: plainUse?.dc ?? null, outcome: plainUse?.outcome ?? null, gains: plainUse?.gains ?? null, call: use?.call ?? null, private: !!use?.private, power: use?.power ?? null, tags, useKey: use?.key ?? "", kinds: use?.kinds ?? [], versus: (use?.versus && !attack) ? { defense: use.versus, kinds: use.kinds ?? [], extra: extraOf(use, plainUse) } : null,
         distance: placedDistance(actor, area) ?? range?.distance ?? null, weaponNames: attack?.names ?? [], allies: situation?.allies ?? null,
         twoWeaponPenalty: twoOn ? SAGA.twoWeaponPenalty : 0,
-        when: attack ? [...circumstances({ ranged: attack.kind === "ranged", band: reach.band, melee, range, cover: area ? [] : covers, firing, area, props, situation, twoWeapons: twoOn }), ...(use?.kind ? [use.kind] : [])] : (use?.when ?? []),
+        when: attack ? [...circumstances({ ranged: attack.kind === "ranged", band: reach.band, melee, range, cover: area ? [] : covers, firing, area, props, situation, twoWeapons: twoOn }), ...(use?.kind ? [use.kind] : [])] : [...(use?.when ?? []), ...(plainUse?.when ?? [])],
         fixed: [...(plainUse?.fixed ?? []), ...(firing.autofire ? [{ value: SAGA.autofirePenalty, label: game.i18n.localize("SAGA.Area.autofire") }] : []), ...reach.fixed, ...unfamiliar([])] } });
   }
 
@@ -1161,6 +1165,8 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     // An option whose attacks each go on a different creature, and fewer creatures targeted than it makes attacks (with none targeted, nothing is known).
     const apart = first.extras.find(e => e.differentTargets), wanted = 1 + first.extras.reduce((sum, e) => sum + e.attacks, 0);
     if ( apart && game.user.targets.size && (game.user.targets.size < wanted) ) { ui.notifications.warn(game.i18n.format("SAGA.Duel.differentTargets", { source: apart.source, n: wanted })); if ( !game.user.isGM ) return null; }
+    // What grants the attack has a say in whom it is made at.
+    if ( use?.mayAim && !use.mayAim() ) return null;
     // Switching the weapon between single shots and autofire, or to and from stun, is a swift action each.
     const switched = {};
     if ( sy?.autofire && sy.single && ((q.fire === "autofire") !== !!sy.autofireOn) ) switched["system.autofireOn"] = q.fire === "autofire";
@@ -1405,7 +1411,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     traits: limitedTake ? [limitedTake.label] : (mode === "take10" ? free10 : mode === "take20" ? free20 : []).map(t => t.label),
     bonuses,
     when: attack ? circumstances({ ranged: attack.kind === "ranged", band: reach.band, melee, range, cover: area ? [] : cover, aim: !area && !!picked.aim, firing, area,
-      twoWeapons: twoOn, props, situation, said: picked }) : (use?.when ?? []),
+      twoWeapons: twoOn, props, situation, said: picked }) : [...(use?.when ?? []), ...(usePicked?.when ?? [])],
     // What was ticked carries over to the damage roll: the same items' damage lines then count there.
     sources: [...new Set([...bonuses, ...notes].map(entry => entry.source))],
     notes: [...notes.map(n => n.label), ...opportunityNotes, ...reach.notes, ...outOfReach, ...(usePicked?.notes ?? []),
@@ -1744,7 +1750,7 @@ export function rollWeaponAttack(actor, item, { asClub = false, fast = false, th
       + w.attackWarnings.map(text => ` \u2013 ${text}`).join(""),
     targets: w.fixed ? [] : [`attack.${w.kind}`],
     // An attack something else grants (a Force power): its tags, and no action of its own.
-    use: granted ? { tags: granted.tags ?? [], free: true, aimed: !!granted.aimed, kind: granted.as ?? "", only: !!granted.only, sizeBonus: !!granted.sizeBonus, fixedDamage: granted.fixedDamage ?? null } : null
+    use: granted ? { tags: granted.tags ?? [], free: true, aimed: !!granted.aimed, kind: granted.as ?? "", only: !!granted.only, sizeBonus: !!granted.sizeBonus, fixedDamage: granted.fixedDamage ?? null, mayAim: granted.mayAim ?? null } : null
   }).then(made => made);
 }
 

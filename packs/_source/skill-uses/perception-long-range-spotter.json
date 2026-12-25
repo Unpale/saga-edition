@@ -69,6 +69,7 @@
       }
     ],
     "aidsAttackOn": true,
-    "apartAtLeast": 50
+    "apartAtLeast": 50,
+    "mustHear": true
   }
 }

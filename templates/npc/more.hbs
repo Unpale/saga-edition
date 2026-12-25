@@ -12,6 +12,11 @@
 
   {{> saga.immunities}}
 
+  <label class="setting">
+    <input type="checkbox" name="system.knowsElectrum" {{checked system.knowsElectrum}}>
+    <span class="setting-text"><strong>{{localize "SAGA.Settings.knowsElectrum"}}</strong></span>
+  </label>
+
   <div class="block-head"><h3>{{localize "SAGA.Skills"}}</h3><span class="inline">{{localize "SAGA.Npc.skillColumns"}}</span></div>
   <div class="npc-skills">
     {{#each npcSkills}}

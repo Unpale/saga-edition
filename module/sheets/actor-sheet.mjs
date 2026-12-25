@@ -303,7 +303,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     const system = actor.system;
     if ( actor.limited ) {
       const description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(system.biography ?? "", { relativeTo: actor, secrets: false });
-      const shownDetails = SAGA.bioDetails.map(key => ({ label: `SAGA.Bio.${key}`, value: (system.details?.[key] ?? "").trim() })).filter(d => d.value);
+      const shownDetails = SAGA.bioDetails.map(key => ({ label: `SAGA.Bio.${key}`, value: ((key === "weight") && system.bodyWeight) ? `${system.bodyWeight} kg` : (system.details?.[key] ?? "").trim() })).filter(d => d.value);
       return Object.assign(context, { actor, description: description.trim(), shownDetails, species: system.speciesName ?? "" });
     }
     const rows = await this.#prepareItems();
@@ -375,6 +375,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       if ( worn.slowed ) context.armorNotes.push({ text: t("slowed", { speed: worn.speed }) });
       if ( !worn.proficient ) context.armorNotes.push({ warn: true, text: t("notProficient", { penalty: worn.checkPenalty }) });
     }
+    // (The suit's own condition track.)
+    const suited = system.defenses.reflex;
+    if ( suited.suit ) context.armorNotes.push({ warn: true, text: game.i18n.format("SAGA.Armor.condition", { name: suited.suitName, penalty: signed(suited.suit) }) });
     // Buffs and debuffs currently on the character.
     context.effects = actor.effects.filter(effect => effect.active).map(effect => ({
       id: effect.id,
@@ -680,7 +683,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     context.biography = {
       field: system.schema.fields.biography, value: system.biography, enriched: await enrich(system.biography)
     };
-    context.bioDetails = SAGA.bioDetails.map(key => ({ key, label: `SAGA.Bio.${key}`, value: system.details?.[key] ?? "" }));
+    context.bioDetails = SAGA.bioDetails.map(key => ({ key, label: `SAGA.Bio.${key}`, value: system.details?.[key] ?? "", weighs: key === "weight" }));
     return context;
   }
 

@@ -23,9 +23,8 @@ eq("shots in one turn", [p.shotsCounted(null, "f.1.0", 1), p.shotsCounted({ key:
 // A part's line that reads its item, and one that exists on some sizes of item alone.
 eq("a figure of the item it is on", [p.hostNumbers("@host.fortitude", { fortitude: 3 }), p.hostNumbers("0 - @host.fortitude", { fortitude: 3 }), p.hostNumbers("@host.none + 1", {})], ["3", "0 - 3", "0 + 1"]);
 eq("only on some sizes", [p.fitsHostSize({ hostSizes: ["large"] }, { size: "large" }), p.fitsHostSize({ hostSizes: ["large"] }, { size: "medium" }), p.fitsHostSize({}, { size: "tiny" })], [true, false, true]);
-// A suit that takes a hit: a weapon's figures at its wearer's size; what gets past its damage reduction adds up.
-eq("a weapon's figures", [p.hitFigures("weapon", { objectHp: 4, objectDr: 1 }, "medium"), p.hitFigures("own", { objectHp: 4, objectDr: 1 }, "medium")], [{ hp: SAGA.objects.weapon.medium.hp, dr: SAGA.objects.weapon.medium.dr }, { hp: 4, dr: 1 }]);
-eq("the hits add up", [p.thingTakes({ hp: 10, dr: 5 }, 0, 12), p.thingTakes({ hp: 10, dr: 5 }, 7, 12), p.thingTakes({ hp: 10, dr: 5 }, 0, 4)], [{ through: 7, hurt: 7, broken: false }, { through: 7, hurt: 14, broken: true }, { through: 0, hurt: 0, broken: false }]);
+// A suit that takes a hit: a weapon's figures at its wearer's size (what the hit does to it: round11b.mjs).
+eq("a weapon's figures", [p.hitFigures("weapon", { objectHp: 4, objectDr: 1 }, "medium"), p.hitFigures("own", { objectHp: 4, objectDr: 1 }, "medium")], [SAGA.objects.weapon.medium, { dr: 1, hp: 4, threshold: 0, strength: 0, breakDc: 0 }]);
 // Powers a natural 19 gives back: by the Dark Side Score.
 const regain = [{ target: "power.regainOn", value: 19, when: ["noDarkSide"], onlyFor: ["lightside"] }, { target: "power.regainOn", value: 19, when: ["hasDarkSide"], onlyFor: ["darkside"] }];
 eq("which descriptors", [p.regainedBy(regain, 19, 0), p.regainedBy(regain, 19, 3), p.regainedBy(regain, 18, 0)], [["lightside"], ["darkside"], []]);

@@ -69,7 +69,7 @@ const bearer = (carry, equipped) => { const items = [{ id: "w", type: "weapon", 
   { id: "u1", name: krath.name, type: "upgrade", system: { ...krath.system, fittedTo: "w" } }, { id: "u2", name: plate.name, type: "upgrade", system: { ...plate.system, fittedTo: "a" } }];
   return { items: { get: id => items.find(i => i.id === id) }, itemTypes: { upgrade: items.filter(i => i.type === "upgrade") } }; };
 const counts = (carry, equipped) => M.collectModifiers(U.upgradeSources(bearer(carry, equipped), host => (host.type === "armor") ? !!host.system.equipped : !["stowed", "dropped"].includes(host.system.carry)), () => 0, { states: new Set() }).totals["darkSide.counts"] ?? 0;
-eq("held, carried, stowed; armor worn or not", [counts("held", false), counts("carried", false), counts("stowed", false), counts("carried", true), counts("held", true)], [1, 0, 0, 1, 2]);
+eq("held, carried, stowed; armor worn or not", [counts("held", false), counts("carried", false), counts("stowed", false), counts("carried", true), counts("held", true)], [1, 0, 0, 1, 1]);
 
 // Biotech that takes training.
 eq("no item of the packs carries the tag", fs.readdirSync(path.join(sys, "packs/_source")).flatMap(d => fs.readdirSync(path.join(sys, "packs/_source", d)).filter(f => f.endsWith(".json")).flatMap(f => { const j = src(`${d}/${f}`); return [j, ...(j.items ?? [])].filter(i => ["weapon", "armor", "equipment"].includes(i.type) && [...(i.system?.tags ?? [])].some(t => String(t).toLowerCase() === "biotech training")).map(i => `${f}:${i.name}`); })), []);

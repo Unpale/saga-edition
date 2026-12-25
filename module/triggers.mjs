@@ -386,6 +386,8 @@ async function take(actor, item, index, other, weapon, { note = "", attacker = n
   if ( !ready(actor, item, index) ) return ui.notifications.warn(T("notNow", { name: item.name }));
   // Only if a check of its user's comes off. (Failed, its use is gone all the same.)
   const def = item.system.effects[index], skill = (def.checkSkill === "@skill") ? (vars.skill || "") : def.checkSkill;
+  // Between two attacks of a power: not once the last of them is made.
+  if ( (def.trigger === "betweenAttacks") && !attackToCome(game.messages.get(vars.message)?.flags?.[ID]?.power) ) return ui.notifications.warn(T("betweenOver", { name: item.name }));
   // For somebody else, set off by nobody in particular (a fight beginning): whoever is targeted, or picked on the map now.
   if ( !other && (def.applies === "target") ) {
     const { pickTarget } = await import("./effects.mjs");
@@ -496,15 +498,24 @@ async function parried(actor, item, vars, freely = false) {
 const entryOf = actor => turnOf(actor) ?? (fightOf(actor)?.getCombatantsByActor?.(actor)?.[0] ?? null);
 
 /** Movement that costs no action: kept on the creature's place in the fight until it is used or its turn is over. */
-export async function giveMove(actor, squares, safe, why, costThreatened = 0, near = null) {
+export async function giveMove(actor, squares, safe, why, costThreatened = 0, near = null, between = "") {
   const entry = entryOf(actor);
   if ( entry && !entry.follower ) {
     const had = entry.getFlag(ID, "freeMove");
-    const now = { left: squares + (freeMoveOf(entry)?.left ?? 0), safe: !!safe, round: entry.parent.round, turn: entry.parent.turn, costThreatened: costThreatened || 0, near };
+    const now = { left: squares + (freeMoveOf(entry)?.left ?? 0), safe: !!safe, round: entry.parent.round, turn: entry.parent.turn, costThreatened: costThreatened || 0, near, between: between ? { message: between, had: freeMoveOf(entry)?.left ?? 0 } : null };
     if ( entry.isOwner ) await entry.setFlag(ID, "freeMove", now);
   }
   return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
     content: `<p>${esc(T((safe ? "movesSafe" : "moves") + ((squares === 1) ? "One" : ""), { name: actor.name, n: squares, why }))}</p>` });
+}
+
+/** Whether a power has made an attack of those it grants and has another still to make. */
+export const attackToCome = pw => ((pw?.attacksMade ?? 0) > 0) && (pw.attacksMade < (pw.attacks ?? 0));
+
+/** The next attack of a power is made: what is left of the squares given between two of them is gone. */
+export async function endBetween(actor, message) {
+  const entry = entryOf(actor), free = freeMoveOf(entry);
+  if ( free?.between && (free.between.message === message) && entry.isOwner ) await entry.setFlag(ID, "freeMove", { ...free, left: Math.min(free.left, free.between.had), between: null });
 }
 
 /** Free squares a combatant still has, in this very turn. */
@@ -751,7 +762,7 @@ export async function giveBesides(actor, item, def, { other = null, weapon = "",
       left = left.filter(p => p.id !== got.id);
     }
   }
-  if ( def.grants === "move" ) await giveMove(actor, squaresOf(actor, def), def.grantSafe, name, def.grantCostThreatened ?? 0, (def.grantEndsNear > 0) && other ? { to: tokenOf(other)?.uuid ?? "", within: def.grantEndsNear } : null);
+  if ( def.grants === "move" ) await giveMove(actor, squaresOf(actor, def), def.grantSafe, name, def.grantCostThreatened ?? 0, (def.grantEndsNear > 0) && other ? { to: tokenOf(other)?.uuid ?? "", within: def.grantEndsNear } : null, (def.trigger === "betweenAttacks") ? (vars.message ?? "") : "");
   if ( def.pushesFormula && !(def.pushes > 0) ) def = { ...def, pushes: Math.max(0, Math.floor(evalFormula(def.pushesFormula, { ...formulaData(actor), ...forItem(vars, item) }))) };
   if ( def.pushes > 0 ) {
     const token = tokenOf(other), forced = item.type.startsWith("force"), n = (forced && (other?.system.modifiers?.totals?.["push.half"] > 0)) ? Math.floor(def.pushes / 2) : def.pushes;
@@ -910,6 +921,7 @@ async function changeOrder(actor, item, def, other) {
   // ("@initiative": the count it acts on now.)
   const count = def.setsInitiative.includes("@first") ? first : evalFormula(def.setsInitiative, { ...formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: [] }), initiative: entry.initiative ?? 0 });
   await relay("setCount", { combat: entry.parent.id, counts: { [entry.id]: count }, back: def.oneRound ? { [entry.id]: entry.initiative } : null });
+  if ( def.turnNeeds ) await entry.setFlag(ID, "turnNeeds", { needs: def.turnNeeds, item: item.name, met: false });
   return saysOrder(actor, T("newCount", { name: entry.name, count, why: item.name }));
 }
 /**

@@ -156,7 +156,7 @@
             <td class="label">{{localize label}}</td>
             <td class="total">{{total}}</td>
             <td>{{#if @root.system.hasClasses}}<span class="derived" data-tooltip="{{localize 'SAGA.Class.fromClasses'}}">{{classBonus}}</span>{{else}}<input type="number" name="system.defenses.{{key}}.classBonus" value="{{classBonus}}">{{/if}}</td>
-            <td>{{#if armor}}<span class="derived" data-tooltip="{{localize 'SAGA.Armor.fromWorn'}}">{{armor}}</span>{{/if}}</td>
+            <td>{{#if armor}}<span class="derived" data-tooltip="{{localize 'SAGA.Armor.fromWorn'}}">{{armor}}</span>{{/if}}{{#if suit}} <span class="derived suit-worse" data-tooltip="{{localize 'SAGA.Armor.conditionTip'}}">{{suit}}</span>{{/if}}</td>
             <td>{{#if isReflex}}<input type="number" name="system.defenses.reflex.naturalArmor" value="{{naturalArmor}}">{{/if}}</td>
             <td><input type="number" name="system.defenses.{{key}}.misc" value="{{misc}}"></td>
           </tr>

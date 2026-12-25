@@ -115,7 +115,7 @@ SAGA.rules = ["cannotBeAided", "arctic", "iceGrip", "trackDoublesWill", "natural
   "biotechAdept",
   // (Round 9, U) Mind-affecting Force powers reach droids; every target has total concealment from it; rides a beast it has charmed; a bonded mount
   // shares its senses with its rider (on the mount, from an effect); climbing (no Dexterity bonus to Reflex Defense), and keeping it all the same.
-  "droidMinds", "allConcealedTotal", "ridesCharmed", "attackRunAnyLine", "sharesSenses", "climbing", "keepsDexClimbing",
+  "droidMinds", "allConcealedTotal", "ridesCharmed", "attackRunAnyLine", "fliesThroughLarge", "sharesSenses", "climbing", "keepsDexClimbing",
   // A droid's processor that lets it use skills untrained.
   "heuristicProcessor", "restrainingBolt",
   // Vehicular Combat: proficient with the weapons a pilot fires, and able to dodge a hit with a Pilot check.
@@ -365,7 +365,7 @@ SAGA.modifierKinds = ["", "reroll", "rollTwice", "take10", "take20", "minDie", "
 /** What sets an effect off by itself: see triggers.mjs. */
 // (useSuccess, useFailure: a skill use. power…: a Force power of its owner's; powered: one aimed at its owner. resisted: an attack or a
 // check that failed against a defense of its owner's. ally…: one on its side, near enough.)
-SAGA.effectTriggers = ["", "useSuccess", "useFailure", "beaten", "powerUsed", "powerHit", "powerDamage", "powerThreshold", "powerDrop", "powered", "resisted", "hurtDrop", "allyHurt", "allyThreshold", "allyDrop", "foeDrop", "turnStart", "turnEnd", "foeTurnStart", "foeWithdraws", "foeProvokesAlly", "pushed", "initiative", "attack", "landed", "hit", "miss", "crit", "natural20", "damage", "threshold", "drop", "destroyed", "attacked", "fumbled", "missed", "hurt", "hurtThreshold", "secondWind",
+SAGA.effectTriggers = ["", "useSuccess", "useFailure", "beaten", "powerUsed", "betweenAttacks", "powerHit", "powerDamage", "powerThreshold", "powerDrop", "powered", "resisted", "hurtDrop", "allyHurt", "allyThreshold", "allyDrop", "foeDrop", "turnStart", "turnEnd", "foeTurnStart", "foeWithdraws", "foeProvokesAlly", "pushed", "initiative", "attack", "landed", "hit", "miss", "crit", "natural20", "damage", "threshold", "drop", "destroyed", "attacked", "fumbled", "missed", "hurt", "hurtThreshold", "secondWind",
   // Near its owner: an enemy moves; an ally or an enemy makes a check (an ally fails one); an enemy's check set against the owner's fails;
   // an ally is attacked, misses, damages an enemy, is pushed. Aboard: the vehicle is attacked, critically hit, damaged. Riding: the mount is attacked.
   "foeMoves", "allyCheck", "allyFails", "foeCheck", "foiled", "allyAttacked", "allyMiss", "allyDealt", "allyPushed",
@@ -484,7 +484,23 @@ SAGA.modifierWhen = ["movedTwo", "awayTwo", "awayThree", "hitBefore", "hitBefore
   "forceSpent", "targetAnimal", "untrainedSkill", "onSelf", "unwilling", "meCovered", "asClub", "stockExtended", "aidAlly", "hinder", "beatBy5",
   "vehicleWeapon", "missile", "asPilot", "asGunner", "inDogfight", "allOut", "attackRun", "flyingDefensively", "craftMoving", "aboardStarship", "capitalCraft", "smallCraft", "targetCapital", "targetSmallCraft", "besideFighter", "besideAlly", "besideSamePattern", "sharingSpace",
   "melee", "ranged", "unarmed", "natural", "lightsaber", "exotic", "light", "oneHanded", "twoHanded", "doubleWeapon", "ion",
-  "energy", "bludgeoning", "piercing", "slashing"];
+  "energy", "bludgeoning", "piercing", "slashing",
+  // What the roll is made with, and the ground it is made on: module/usedwith.mjs.
+  "withThis", "withChosen", "usingChosen", "notMadeForMe", "bySight", "byHearing", "opposedCheck", "plainCheck", "inAquatic", "inArctic", "inDesert", "inSubterranean", "onHomeWorld", "targetKnowsElectrum",
+  // A craft's controls made to one person's measure, and its load of arrays: module/craftload.mjs.
+  "fittedHere", "strangerHere", "heavyLoad", "allianceSystem",
+  // Which way the thing the line is on leans just now (its `leaning`).
+  "leansWell", "leansIll"];
+/** The kinds of ground a scene or a region can be said to be (the published creature types that are of a kind of ground). */
+SAGA.grounds = ["aquatic", "arctic", "desert", "subterranean"];
+/** Arrays a craft carries on its hardpoints: loaded, up to its cost modifier for nothing and up to `most` times it as a heavy load, which leaves it this share of
+ *  its speed and this many times that at all-out speed. (The -10 on Pilot and Initiative is the system's own lines, tied to `heavyLoad`.) */
+SAGA.arrayLoad = { most: 2, speed: 0.75, allOut: 3 };
+/** Transponders: the DC to find a craft's code among private records; what each disguised one already fitted takes off the forging. An IFF one's
+ *  queries: how much harder the encrypted signal makes them, the attitude an enemy's computer starts at, and what each attitude takes off. */
+SAGA.transponder = { find: 25, each: -5, encrypted: 10, starts: 1, attitude: { 0: -10, 1: -5, 2: -2, 3: 0, 4: 0 } };
+/** A checkpoint of an anti-boarding system: its door (SAGA.wallKinds) and its gun. */
+SAGA.checkpoint = { door: "lightBlastDoor", gun: { reflex: 10, dr: 10, hp: 20 }, attack: 5, damage: "3d8" };
 /** Those of them the player settles in the attack dialog, so they are not known when it opens. */
 SAGA.whenUndecided = ["intoMelee", "aim", "autofire", "stun", "area", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm", "aidAlly", "hinder", "flanking", "targetFlatFooted", "targetProne", "targetUnaware", "noAllyCloser", "targetConcealed", "targetTotalConcealment", "targetNotMoved"];
 /**
@@ -819,7 +835,7 @@ SAGA.wallCover = ["", "low", "improved"];
  */
 SAGA.wallKinds = {
   metalBars: { dr: 10, hp: 30, threshold: 25, breakDc: 30 }, permacrete: { dr: 10, hp: 150, threshold: 30, breakDc: 35 }, hull: { dr: 10, hp: 150, threshold: 35, breakDc: 40 },
-  woodenDoor: { dr: 5, hp: 25, threshold: 10, breakDc: 15 }, metalDoor: { dr: 10, hp: 50, threshold: 30, breakDc: 35 }, blastDoor: { dr: 10, hp: 750, threshold: 40, breakDc: 45 }
+  woodenDoor: { dr: 5, hp: 25, threshold: 10, breakDc: 15 }, metalDoor: { dr: 10, hp: 50, threshold: 30, breakDc: 35 }, lightBlastDoor: { dr: 10, hp: 250, threshold: 35, breakDc: 60 }, blastDoor: { dr: 10, hp: 750, threshold: 40, breakDc: 45 }
 };
 SAGA.wallSubstances = {
   glass: { dr: 0, perCm: 1 }, ice: { dr: 0, perCm: 1 }, ceramic: { dr: 0, perCm: 1 }, softPlastic: { dr: 0, perCm: 1 }, hardPlastic: { dr: 2, perCm: 2 }, wood: { dr: 5, perCm: 5 },

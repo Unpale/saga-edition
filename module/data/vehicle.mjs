@@ -202,6 +202,16 @@ export class VehicleSystemData extends BaseItemData {
       availability: text("SAGA.Item.Availability"),
       // A weapon system.
       station: text("SAGA.VehicleSystem.station"),
+      // Controls made to one person's measure, at the station above: whose (an actor's uuid).
+      fittedFor: text("SAGA.VehicleSystem.fittedFor"),
+      // An array of hardpoints: its mounts (0: none). What they carry is its ammunition.
+      mounts: int("SAGA.VehicleSystem.mounts", 0, { min: 0 }),
+      // A transponder of its own: one that passes for another craft's, once a code is forged for it, or one that sends friend codes. (craftrules.mjs)
+      transponder: choice("SAGA.VehicleSystem.transponder", ["", "disguised", "iff"], "SAGA.VehicleSystem.transponders"),
+      forgedAs: text("SAGA.VehicleSystem.forgedAs"),
+      forgedTotal: int("SAGA.VehicleSystem.forgedTotal", 0, { min: 0 }),
+      // It guards the decks with checkpoints, which the GM puts on the map.
+      checkpoints: new f.BooleanField({ label: "SAGA.VehicleSystem.checkpoints" }),
       damage: text("SAGA.Item.Damage"),
       multiplier: int("SAGA.VehicleSystem.multiplier", 1, { min: 1 }),
       damageType: new f.StringField({ required: true, blank: true, initial: "energy", label: "SAGA.Item.DamageType",

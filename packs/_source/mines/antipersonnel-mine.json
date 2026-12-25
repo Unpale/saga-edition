@@ -45,13 +45,19 @@
         "ends": false
       }
     ],
-    "special": "Mines linked to it go off at the same time, and each deals its own damage.",
+    "special": "",
     "description": "<p>A hidden explosive that hurts whoever is near when it goes off.</p>",
     "kinds": [],
     "grade": null,
     "area": "cone",
     "areaRadius": 6,
     "explosive": "mine",
-    "senses": 0
+    "senses": 0,
+    "linkDc": 10,
+    "fixesTo": [
+      "droid",
+      "vehicle",
+      "object"
+    ]
   }
 }

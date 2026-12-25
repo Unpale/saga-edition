@@ -45,18 +45,24 @@
         "value": 2,
         "formula": "",
         "type": "",
-        "condition": "Paranoid: when its watchfulness helps",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "when": [
+          "leansWell"
+        ]
       },
       {
         "target": "skill.perception",
         "value": -2,
         "formula": "",
         "type": "",
-        "condition": "Paranoid: when it sees threats that are not there",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "when": [
+          "leansIll"
+        ]
       }
     ],
     "effects": [],

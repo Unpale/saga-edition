@@ -23,6 +23,12 @@
     {{#if display.tiles.length}}
     <div class="tiles">{{#each display.tiles}}<div class="tile"><span class="l">{{label}}</span><span class="v">{{value}}</span>{{#if sub}}<small>{{sub}}</small>{{/if}}</div>{{/each}}</div>
     {{/if}}
+    {{#if suitTrack}}
+    <div class="suit-condition">
+      <span class="l">{{localize "SAGA.Condition.label"}}{{#if suitTrack.note}} <small>{{suitTrack.note}}</small>{{/if}}</span>
+      <div class="track" role="group" aria-label="{{localize 'SAGA.Condition.label'}}">{{#each suitTrack.steps}}<button type="button" class="step{{#if active}} active{{/if}}{{#if passed}} passed{{/if}}" data-action="setSuitCondition" data-step="{{index}}" aria-pressed="{{active}}" {{#if @root.suitTrack.fixed}}disabled{{/if}}>{{localize label}}</button>{{/each}}</div>
+    </div>
+    {{/if}}
     {{#if modes}}<div class="mode-bay"><span class="l">{{localize "SAGA.Mode.title"}}</span>{{{sagaModes modes}}}<small>{{localize "SAGA.Area.switchMode"}}</small></div>{{/if}}
     {{#if ammo}}
     <div class="ammo-bay">

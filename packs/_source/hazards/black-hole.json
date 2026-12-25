@@ -50,9 +50,19 @@
         "ends": false
       }
     ],
-    "special": "Inside it, missiles and torpedoes do not work and laser weapons take a -20 penalty on attacks.",
+    "special": "",
     "description": "<p>A collapsed star whose gravity crushes ships that stray too close.</p><p>The event horizon has a 10-square radius (starship scale) around the center square.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "weaponsOut": [
+      "missile"
+    ],
+    "weaponsWorse": [
+      "laserCannon",
+      "lightTurbolaser",
+      "turbolaser"
+    ],
+    "weaponsWorseBy": -20,
+    "inZone": "start"
   }
 }

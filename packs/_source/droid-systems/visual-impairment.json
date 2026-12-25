@@ -61,12 +61,15 @@
         "value": -2,
         "formula": "",
         "type": "",
-        "condition": "noticing by sight",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "onlyFor": [
           "perception-notice-targets",
           "perception-avoid-surprise"
+        ],
+        "when": [
+          "bySight"
         ]
       }
     ],

@@ -46,7 +46,8 @@
     "rules": [],
     "description": "<p>Astromech droids only. From the socket the droid can pilot or copilot (with the pilot's permission, not needed if the pilot is unconscious), run shields as system operator, reroute power as engineer, make limited Mechanics repairs, use the ship's computer, comms, sensors and hyperdrive, and trigger ejection with permission (the droid is launched at speed 12). Firing weapons and unapproved hyperspace jumps are locked unless the pilot overrides.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "socket": true
   },
   "effects": [],
   "folder": null,

@@ -36,10 +36,14 @@
       {
         "target": "skill.useComputer",
         "value": 5,
-        "condition": "to decipher an encrypted message received by the Communication Scanner",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "when": [
+          "withThis",
+          "plainCheck"
+        ]
       }
     ],
     "effects": [],

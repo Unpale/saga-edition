@@ -52,6 +52,7 @@
  * Nothing here touches Foundry, so it can be tested on its own.
  */
 import { readyDice } from "./formula.mjs";
+import { tiedTo } from "./usedwith.mjs";
 
 const DEFENSES = ["reflex", "fortitude", "will"];
 
@@ -163,12 +164,15 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
       // Only while an effect of one of these is on the character.
       const under = [...(modifier.under ?? [])].map(n => `under:${String(n).trim().toLowerCase()}`);
       if ( under.length && states && !under.some(key => states.has(key)) ) continue;
-      const whens = [...(modifier.when ?? [])];
+      // (What it is made with, or whose controls these are: the fact names the item meant.)
+      const mine = key => tiedTo(key, itemId, s.chosenItem, s.leaning);
+      const whens = [...(modifier.when ?? [])].map(mine).filter(Boolean);
+      if ( whens.includes("never") ) continue;
       // Only for one use of a skill. With nothing else to decide it counts by itself on a roll of that use;
       // with a condition, or as a reroll or the like, it is offered on rolls of that use and no others.
       const useTag = modifier.skillUse ? `use:${modifier.skillUse}` : "";
       if ( useTag && !modifier.condition && !modifier.kind ) whens.push(useTag);
-      const either = [...(modifier.whenAny ?? [])];
+      const either = [...(modifier.whenAny ?? [])].map(mine);
       const weapons = [...(modifier.weaponNames ?? [])].map(name => name.trim().toLowerCase()).filter(Boolean);
       // Never with a weapon of these groups ("cannot be used with Heavy Weapons").
       const notGroups = [...(modifier.notGroups ?? [])].map(name => String(name).trim().toLowerCase()).filter(Boolean);
@@ -212,7 +216,8 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
       }
       // Damage reduction from different sources never adds up: treating it as one bonus type keeps the best.
       // (A speed of one kind is the best given, not their sum.)
-      const type = /^(dr|speed\.cap|moves\.(fly|swim|climb|burrow))$/.test(target) ? target : (modifier.type ?? "").toLowerCase();
+      // (A Dark Side Score that counts for more is so many higher, however many things say so.)
+      const type = /^(dr|darkSide\.counts|speed\.cap|moves\.(fly|swim|climb|burrow))$/.test(target) ? target : (modifier.type ?? "").toLowerCase();
       let amount = (modifier.value ?? 0) + (modifier.formula ? resolve(item, modifier.formula, modifier) : 0);
       if ( count > 0 ) {
         if ( modifier.nearEach ) amount *= count;

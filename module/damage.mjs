@@ -183,10 +183,11 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const wards = (amount > 0) ? actor.effects.filter(e => wardCounts(e.flags?.["saga-edition"], { from, message, isAttack: attackCard === "attack" })) : [];
   // (Autofire that is turned aside still comes through: half of it on a hit, none on a miss.)
   const warded = !wards.length ? "" : wards.some(e => e.flags["saga-edition"].nextDamage === "none") || (wards.some(e => e.flags["saga-edition"].nextDamage === "autofire") && !(when.includes("autofire") && areaHit)) ? "none" : "half";
-  let toSuit = "";
+  let toSuit = null;
   if ( warded ) {
     // (Turned away by a suit that takes the hit in its wearer's place, by a part of it: the suit takes it. parts.mjs)
-    if ( warded === "none" ) toSuit = await (await import("./parts.mjs")).hitToItem(actor, wards.find(e => e.flags["saga-edition"].nextDamage === "none"), amount, { lightsaber: !!ignoreDR });
+    if ( warded === "none" ) toSuit = await (await import("./parts.mjs")).hitToItem(actor, wards.find(e => e.flags["saga-edition"].nextDamage === "none"), amount, { lightsaber: !!ignoreDR, lessDR, kind, types });
+    if ( toSuit ) before.suit = toSuit.was;
     amount = (warded === "none") ? 0 : Math.floor(amount / 2);
     await actor.deleteEmbeddedDocuments("ActiveEffect", wards.map(e => e.id));
     // (Stopped outright: whoever dealt it may have something that answers that.)
@@ -290,7 +291,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   if ( again?.why ) lines.push(t("again", { why: again.why }));
   if ( spared ) lines.push(game.i18n.format("SAGA.Apprentice.spared", { name: actor.name }));
   if ( warded ) lines.push(t((warded === "none") ? "wardedNone" : "wardedHalf", { effect: (wards.find(e => e.flags["saga-edition"].nextDamage === warded) ?? wards[0]).name }));
-  if ( toSuit ) lines.push(toSuit);
+  if ( toSuit ) lines.push(toSuit.line);
   if ( ignoreDR && (s.dr > 0) ) lines.push(t("ignoredDR", { dr: s.dr }));
   else if ( r.reduced ) lines.push(t("reduced", { reduced: r.reduced }));
   if ( r.fromTemp ) lines.push(t("fromTemp", { fromTemp: r.fromTemp }));
@@ -381,6 +382,7 @@ export async function undoDamage(message, { quiet = false } = {}) {
   for ( const id of ["prone", "unconscious", "dead"] ) if ( actor.statuses.has(id) !== was.statuses.includes(id) ) try { await actor.toggleStatusEffect(id, { active: was.statuses.includes(id) }); } catch (err) { if ( actor.statuses.has(id) !== was.statuses.includes(id) ) throw err; }
   if ( was.shield?.item ) await actor.items.get(was.shield.item)?.update({ "system.shieldCurrent": was.shield.rating });
   for ( const [id, now] of (was.shield?.effects ?? []) ) await actor.effects.get(id)?.update({ "flags.saga-edition.shieldNow": now });
+  if ( was.suit ) await (await import("./parts.mjs")).suitBack(actor, was.suit);
   if ( message.canUserModify(game.user, "update") ) await message.update({ "flags.saga-edition.undone": true });
   if ( !quiet ) ui.notifications.info(game.i18n.format("SAGA.Damage.undone", { name: actor.name }));
 }

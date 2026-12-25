@@ -23,7 +23,8 @@
         "setsInitiative": "@first",
         "oneRound": true,
         "uses": "1",
-        "text": "This turn: Share Talent, or a talent of the Commando, Leadership or Military Tactics tree."
+        "text": "",
+        "turnNeeds": "Share Talent, Commando, Leadership, Military Tactics"
       }
     ],
     "grantedSkills": [],

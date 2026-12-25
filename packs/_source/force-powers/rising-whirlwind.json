@@ -150,7 +150,7 @@
         "grants": "move",
         "grantSquares": "2",
         "grantSafe": true,
-        "trigger": "powerUsed",
+        "trigger": "betweenAttacks",
         "triggerTags": [
           "Rising Whirlwind"
         ],
@@ -161,7 +161,8 @@
     "description": "<p>Lightsaber form power. You make two lightsaber melee attacks, each against a different enemy. If both hit you gain bonus hit points set by the check. Damage comes off bonus hit points first, and any left vanish at the end of the encounter.</p>",
     "attacks": 2,
     "range": 1,
-    "needsState": "holdingTwoLightsabers"
+    "needsState": "holdingTwoLightsabers",
+    "attacksApart": true
   },
   "effects": [],
   "folder": null,

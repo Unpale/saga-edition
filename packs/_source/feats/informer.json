@@ -35,6 +35,34 @@
         "when": [],
         "action": "",
         "keepsSkill": true
+      },
+      {
+        "value": 1,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "onHomeWorld"
+        ],
+        "action": "",
+        "target": "use.halfTime",
+        "onlyFor": [
+          "gather-information-bothan-resources",
+          "gather-information-identify",
+          "gather-information-learn-news-and-rumors",
+          "gather-information-learn-secret-information",
+          "gather-information-locate-individual"
+        ]
       }
     ],
     "effects": [],

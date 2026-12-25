@@ -3,6 +3,7 @@ import { ScrollingSheet } from "./scrolling.mjs";
 import { SAGA } from "../config.mjs";
 import { browseCompendium } from "../browse.mjs";
 import * as Cargo from "../cargo.mjs";
+import { keyOf, pressKey, mayGoOn } from "../craftrules.mjs";
 import { crewManeuvers, crewManeuverRoom } from "../vehicle.mjs";
 import { vehicleView, stationView, systemsOf, weaponView, crewAct, addStation, editStation, seat, isVehicle, editGroup, shipOrders, shipOrder } from "../vehicle.mjs";
 import { isUnit, isTroops, attrition } from "../battalion.mjs";
@@ -48,6 +49,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
       releaseHold: SagaVehicleSheet.#releaseHold,
       setupStations: SagaVehicleSheet.#setupStations,
       toggleSystem: SagaVehicleSheet.#toggleSystem,
+      systemKey: SagaVehicleSheet.#systemKey,
       openPort: SagaVehicleSheet.#openPort,
       openLoan: SagaVehicleSheet.#openLoan,
       pickBuilder: SagaVehicleSheet.#pickBuilder,
@@ -181,7 +183,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
       // An upgrade of a weapon stands under the weapon it is on.
       rows: systemsOf(vehicle).filter(item => (item.system.category === category) && !hostOf(item)).flatMap(item => [item, ...refitsOn(item)]).map(item => {
         const s = item.system, refit = isRefit(s), w = ((category === "weapon") && !refit) ? weaponView(vehicle, item, view) : null;
-        return { id: item.id, name: item.name, img: item.img, quantity: s.quantity > 1 ? s.quantity : 0, isWeapon: !!w, station: s.station, stationChoices,
+        return { id: item.id, name: item.name, img: item.img, quantity: s.quantity > 1 ? s.quantity : 0, isWeapon: !!w, seated: !!w || s.modifiers.some(m => [...(m.when ?? [])].some(k => ["fittedHere", "strangerHere"].includes(k))), station: s.station, stationChoices, key: keyOf(item),
           refit, fitted: refit && !!hostOf(item), fittedTo: hostOf(item)?.id ?? "", hosts: refit ? { "": game.i18n.localize("SAGA.Refit.loose"), ...Object.fromEntries(hostsFor(vehicle, s, { but: item.id }).filter(h => game.user.isGM || !h.why || (h.id === s.fittedTo)).map(h => [h.id, h.name])) } : null,
           facts: [w ? `${signed(w.attack.total)}` : "", w ? w.damageText : "", s.shieldRating ? `${V("shieldShort")} ${s.shieldCurrent} / ${s.shieldRating}` : "",
             s.armorBonus ? `${V("armorShort")} +${s.armorBonus}` : "", s.battery > 1 ? `${V("batteryShort")} ${s.battery}` : "", s.emplacementPoints ? `${s.emplacementPoints * (refit ? countOf(item) : 1)} EP` : ""].filter(Boolean).join(" · "),
@@ -438,10 +440,13 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
 
   static #setupStations() { this.#setup = !this.#setup; return this.render(); }
 
+  /** What a fitted system can be put to besides being switched on (craftrules.mjs). */
+  static #systemKey(event, target) { const item = this.#item(target); return item ? pressKey(this.actor, item) : null; }
+
   /** Switch on or off something fitted that works only while it is on (a cloak). */
   static async #toggleSystem(event, target) {
     const item = this.#item(target);
-    if ( !item ) return;
+    if ( !item || (!item.system.active && !mayGoOn(item)) ) return;
     // (Round 9, U) A switch that takes an action of a turn (the system's own "action"): whoever of the crew throws it pays, the pilot where it is the GM.
     if ( item.system.action ) {
       const { takeAction } = await import("../turn.mjs"), { occupantOf, occupantsOf } = await import("../vehicle.mjs");

@@ -12,11 +12,11 @@
     ],
     "environment": "Civilized",
     "trigger": "The mine (Perception +10) detects a target within 1 square; hits every creature, droid, vehicle and object in a 4-square burst.",
-    "attack": null,
+    "attack": 10,
     "defense": "reflex",
     "damage": "6d6",
     "damageType": "energy",
-    "halfOnMiss": false,
+    "halfOnMiss": true,
     "steps": 0,
     "persistent": false,
     "prone": false,
@@ -53,7 +53,7 @@
         "ends": false
       }
     ],
-    "special": "Whatever it is attached to is hit automatically.",
+    "special": "",
     "description": "<p>A hidden explosive that hurts whoever is near when it goes off.</p>",
     "kinds": [],
     "grade": null,
@@ -73,6 +73,13 @@
         "sure": false,
         "perMoved": 0
       }
+    ],
+    "hitsFixed": true,
+    "fixesTo": [
+      "creature",
+      "droid",
+      "vehicle",
+      "object"
     ]
   }
 }

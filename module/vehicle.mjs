@@ -30,6 +30,7 @@ import { fireWeapon, rollShotDamage, tractorGrapple, secondPass, openBroadside, 
 import { armed, isRefit } from "./refit.mjs";
 import { dogfight, useManeuver } from "./maneuvers.mjs";
 import { isUnit, isTroops, troopView, troopWeapon, troopStation, unitAct, lend, bombard, unitOrders } from "./battalion.mjs";
+import { craftLoad, allOutTimes, measuredFacts, socketLeave } from "./craftrules.mjs";
 import { modeCost, modeStep, modeWorked, crewLines, crewRules, boostChoice, setFireZone, ramOwn, breakSnare, noRestore, noSprint, hyperTimes, shieldShare } from "./specials.mjs";
 
 const ID = "saga-edition";
@@ -336,7 +337,7 @@ export function vehicleView(vehicle, { solo = false } = {}) {
   // (Atmospheric thrusters add their share at character scale, where a craft flies in atmosphere; nothing among the stars.)
   const full = (starship ? Math.max(s.speed.starship, ...systems.map(item => item.system.driveSpeed ?? 0)) : withPercent(s.speed.character, bestPercent(systems, "speedPercent"))), less = starship ? (mods.speedStarship ?? 0) : (mods.speed ?? 0);
   // (Slowed, a craft keeps at least a square of its speed.)
-  const fast = stuck ? 0 : Math.floor((Math.max(Math.min(1, full), full + less) + (s.state.speedBoost ?? 0) + ((starship && (s.state.boost === "speed")) ? s.boostSpeed : 0)) * Math.min(1, ...flying(vehicle).map(m => m.speedTimes ?? 1)));
+  const fast = stuck ? 0 : Math.floor((Math.max(Math.min(1, full), full + less) + (s.state.speedBoost ?? 0) + ((starship && (s.state.boost === "speed")) ? s.boostSpeed : 0)) * Math.min(1, ...flying(vehicle).map(m => m.speedTimes ?? 1)) * (craftLoad(vehicle).heavy ? SAGA.arrayLoad.speed : 1));
   // (Two squares on the ground's scale is as slow as a craft among the stars can go.)
   // (Four steps down the condition track it moves at half speed, as anything does: never under 1 where it moves at all.)
   const halfPace = n => (SAGA.conditionTrack[s.condition]?.halfSpeed && (n > 0)) ? Math.max(1, Math.floor(n / 2)) : n;
@@ -708,7 +709,7 @@ async function tellAid(vehicle, crew, made, gave) {
 export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra = 0, dc = null, title, lines = [], computer = false, use = "", tags = [], role = "", against = [], quiet = false, aiding = false, ask: always = false }) {
   if ( skill && crew.actor && !crew.trained(skill) ) tags = [...tags, "untrained"];
   let bonus = (mod ?? crew.skill(skill)) + extra;
-  const said = [...lines], targets = skill ? [`skill.${skill}`, "skill.all"] : [], when = [...craftWhen(vehicle, { role }), ...(use ? [`use:${use}`] : [])];
+  const said = [...lines], targets = skill ? [`skill.${skill}`, "skill.all"] : [], when = [...craftWhen(vehicle, { role }), ...measuredFacts(vehicle, crew.actor, role), ...(crew.actor && (role === "pilot") ? [`using:${vehicle.uuid}`] : []), ...(use ? [`use:${use}`] : [])];
   // A friendly ship's computer lends its Intelligence to Use Computer checks, as an equipment bonus.
   if ( (computer || (skill === "useComputer")) && vehicle.system.computerFriendly ) {
     const int = Math.max(0, vehicleView(vehicle, { solo: true }).int);
@@ -723,13 +724,16 @@ export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra
     const aid = vehicle.flags?.[ID]?.aid?.[skill];
     if ( aid && !aiding ) { bonus += aid; said.push(`${V("part.aided")} ${signed(aid)}`); await vehicle.setFlag(ID, "aid", { [skill]: 0 }); }
   }
+  // Flown next to a protrusion: every Pilot check is so much harder. (One with no number of its own is told of it: `harder` on what it gives back.)
+  const juts = ((skill === "pilot") && !against.length) ? (globalThis.SAGA_groundAt?.(craftToken(vehicle), true) ?? []).filter(g => g.protrudes && (g.pilotDc > 0)).sort((a, b) => b.pilotDc - a.pilotDc)[0] : null, harder = juts?.pilotDc ?? 0;
+  if ( harder ) { said.unshift(V("harderBeside", { n: harder, what: juts.name })); if ( dc !== null ) dc += harder; }
   if ( dc !== null ) said.unshift(V("against", { dc }));
   const flavor = `${title} (${crew.name}, ${vehicle.name})`, actor = crew.actor;
   let message;
   if ( actor?.system?.modifiers ) {
     const craft = SAGA.craftKinds(vehicle), o = rollOptions(actor.system.modifiers.reminders, targets, "", { when, tags: tags.map(x => x.toLowerCase()), craft });
     const ask = !quiet && (always || o.bonuses.length || o.take10.length || o.take20.length || o.twice.some(x => !x.tied));
-    message = await promptCheck(actor, { mod: bonus, flavor, targets, fast: !ask, use: { tags, when, craft, notice: false, free: true, resolve: () => ({ dc: (dc === null) ? null : { value: dc }, notes: said }) } });
+    message = await promptCheck(actor, { mod: bonus, flavor, targets, fast: !ask, use: { tags, when, craft, notice: false, free: true, named: title, opposed: against.length > 0, resolve: () => ({ dc: (dc === null) ? null : { value: dc }, notes: said }) } });
     if ( !message?.flags ) return null;
     // Flawless Pilot: whatever lets them roll a Pilot check again, the better result stands. (The talent says so itself now, with a line
     // of kind rerollKeeps; this is kept for a copy of it taken before that, which has the rule key alone.)
@@ -740,7 +744,7 @@ export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra
     const roll = await new foundry.dice.Roll("1d20 + @bonus", { bonus }).evaluate();
     message = await roll.toMessage({ speaker: speakerOf(vehicle), flavor: `${escape(flavor)}${notes(said)}` });
   }
-  const r = { message, total: message.rolls[0].total, natural: message.rolls[0].dice[0]?.results?.find(x => x.active)?.result ?? 0, pass: null };
+  const r = { message, total: message.rolls[0].total, natural: message.rolls[0].dice[0]?.results?.find(x => x.active)?.result ?? 0, pass: null, harder };
   return (dc === null) ? r : settle(crew, r, dc);
 }
 
@@ -802,6 +806,8 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
   const actor = lookup(station.actor);
   const crew = crewNumbers(vehicle, isVehicle(actor) ? null : actor);
   const state = changes => vehicle.update(Object.fromEntries(Object.entries(changes).map(([key, value]) => [`system.state.${key}`, value])));
+  // (A droid in its socket works the craft by the pilot's leave.)
+  if ( crew.actor && !(await socketLeave(vehicle, crew.actor, station.role, act)) ) return;
   if ( act === "fire" ) return fireWeapon(vehicle, vehicle.items.get(weapon), view, { from: station });
   if ( (act === "maneuver") && crew.actor && crew.actor.items.get(item)?.system.spent ) return regainManeuver(crew.actor, crew.actor.items.get(item));
   if ( act === "maneuver" ) return useManeuver(vehicle, crew, (crew.generic ? vehicle : crew.actor)?.items.get(item), station);
@@ -882,7 +888,7 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
     case "allOut":
       if ( s.state.allOut ) return state({ allOut: false });
       await state({ allOut: true, moved: true, fullStop: false });
-      return say(vehicle, V("did.allOut", { name: vehicle.name, speed: view.speed * (crew.has("fullThrottle") ? R().fullThrottle : R().allOutSpeed) }));
+      return say(vehicle, V("did.allOut", { name: vehicle.name, speed: view.speed * allOutTimes(vehicle, crew.has("fullThrottle") ? R().fullThrottle : R().allOutSpeed) }));
     case "fullStop":
       await state({ fullStop: !s.state.fullStop });
       return say(vehicle, V(s.state.fullStop ? "did.underWay" : "did.fullStop", { name: vehicle.name }));
@@ -1021,6 +1027,8 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
 async function ram(vehicle, crew, view, state) {
   const target = targetToken();
   const defense = reflexOf(target?.actor);
+  // (What it rams is not flown into besides: craftrules.mjs.)
+  if ( target ) await vehicle.setFlag(ID, "rams", target.actor.uuid);
   const r = await crewCheck(vehicle, crew, { skill: "pilot", role: "pilot", extra: crew.handling + R().ram, dc: defense, title: V("act.ram") + (target ? `: ${target.name}` : ""), tags: ["Ram"] });
   if ( !r ) return;
   await state({ moved: true, fullStop: false });
@@ -1256,7 +1264,7 @@ export function registerVehicle({ applyDamageTo }) {
       if ( on && (on.item.system.aura.lasts === "turnEnd") && !on.ending ) await vehicle.setFlag(ID, "tactic", { ending: true });
       else if ( on ) await stopTactic(vehicle);
       if ( f.focus ) await clearSquares(vehicle);
-      for ( const key of ["holdFire", "assault"] ) if ( f[key] !== undefined ) await vehicle.unsetFlag(ID, key);
+      for ( const key of ["holdFire", "assault", "rams", "runWay"] ) if ( f[key] !== undefined ) await vehicle.unsetFlag(ID, key);
       await tacticsAtTurn(vehicle);
       // What a maneuver gave the craft is over; an attack pattern stays up until the fight ends.
       if ( vehicle.flags?.[ID]?.maneuvers?.length ) { const kept = vehicle.flags[ID].maneuvers.filter(x => x.pattern); if ( kept.length ) await vehicle.setFlag(ID, "maneuvers", kept); else await vehicle.unsetFlag(ID, "maneuvers"); }

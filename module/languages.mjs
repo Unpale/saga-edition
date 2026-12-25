@@ -69,6 +69,20 @@ export function commonTongue(speaker, listener) {
   return (speaker?.speaks ?? []).find(name => hears.has(name)) ?? "";
 }
 
+/**
+ * What keeps one creature from being heard and understood by another: "mute" (the speaker is silenced), "deaf" (the listener), "apart" (not in
+ * the same place, and no comlink link between them), "tongue" (no language one speaks and the other understands). "" when nothing does.
+ * A speaker with no language on record is not held against them.
+ * @param {{tongues: object, mute: boolean}} speaker
+ * @param {{tongues: object, deaf: boolean}} listener
+ */
+export function unheard(speaker, listener, { together = true, linked = false } = {}) {
+  if ( speaker?.mute ) return "mute";
+  if ( listener?.deaf ) return "deaf";
+  if ( !together && !linked ) return "apart";
+  return (speaker?.tongues?.speaks?.length && !commonTongue(speaker.tongues, listener?.tongues)) ? "tongue" : "";
+}
+
 /** The languages one creature has that another does not understand: what can be taken from its mind, or met by a translator. */
 export function unknownTo(theirs, mine) {
   const have = new Set(mine?.understands ?? []);

@@ -17,6 +17,7 @@
  */
 import { SAGA } from "./config.mjs";
 import { takeAction } from "./turn.mjs";
+import { allOutTimes } from "./craftrules.mjs";
 import { craftToken, around, sizeRank, tierAt, change, putOn, craftEffect, under, moveSpots, nearestSpot, spaceIn } from "./fleet.mjs";
 import { fireWeapon, targeted, pickWeapon, offerShots, nearer } from "./gunnery.mjs";
 import { vehicleView, crewNumbers, occupantOf, isVehicle, crewCheck, settle, collide, crewManeuvers } from "./vehicle.mjs";
@@ -192,8 +193,9 @@ export async function useManeuver(vehicle, crew, item, station) {
     const r = await crewCheck(vehicle, crew, { skill: m.check, role: station.role, extra: (m.check === "pilot") ? crew.handling : 0, title: item.name, tags: ["Starship maneuver", item.name] });
     if ( !r ) return;
     // Short of its lowest result it is spent for nothing: whatever the pilot can still do about the roll is asked now.
-    if ( tiers.length && (r.total < tiers[0]) ) await settle(crew, r, tiers[0]);
-    total = r.total; natural = r.natural;
+    if ( tiers.length && (r.total < tiers[0] + (r.harder ?? 0)) ) await settle(crew, r, tiers[0] + (r.harder ?? 0));
+    // (Its results are DCs too: next to a protrusion each is so much higher.)
+    total = r.total - (r.harder ?? 0); natural = r.natural;
   }
   await spend();
   // The best result reached; with none reached it is spent for nothing.
@@ -237,7 +239,7 @@ export async function moveCraft(vehicle, crew, item, target) {
   if ( !m.moves || !mine || !canvas?.ready || (canvas.scene !== mine.parent) ) return null;
   if ( (m.moves !== "free") && (!target || (target.parent !== mine.parent)) ) return null;
   const g = mine.parent.grid.size, me = spaceIn(mine), them = (m.moves === "free") ? null : spaceIn(target);
-  const n = Math.floor(vehicleView(vehicle).speed * (m.movesTimes || (crew.has("fullThrottle") ? R().fullThrottle : R().allOutSpeed)));
+  const n = Math.floor(vehicleView(vehicle).speed * (m.movesTimes || allOutTimes(vehicle, crew.has("fullThrottle") ? R().fullThrottle : R().allOutSpeed)));
   const spots = moveSpots(m.moves, me, them, n);
   if ( !spots.length ) { ui.notifications.warn(V("maneuver.outOfReach", { name: item.name, target: target?.name ?? "", craft: vehicle.name, n })); return false; }
   const { placeToken } = await import("./placement.mjs");

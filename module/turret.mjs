@@ -117,12 +117,12 @@ const clear = (actor, item) => Promise.all(game.scenes.map(s => { const ids = s.
 /** The one actor every gun's token is made from. */
 const base = async () => game.actors.find(a => a.flags?.[ID]?.gunBase) ?? foundry.documents.Actor.implementation.create({ name: T("actor"), type: "npc", img: IMG, system: { noConstitution: true, size: "tiny", hp: { value: 1, max: 1 } }, flags: { [ID]: { gunBase: true } } });
 
-async function place({ scene: id, x, y, level, elevation, side, by, item, name, figures: f, attack, damage }) {
+async function place({ scene: id, x, y, level, elevation, side, by, item, name, figures: f, attack, damage, several = false, shot: kindOfShot = {} }) {
   const scene = game.scenes.get(id), owner = fromUuidSync(by);
   if ( !scene || !owner ) return;
-  await clear(owner);
+  if ( !several ) await clear(owner);
   const actor = await base(), shot = (kind, more = {}) => ({ _id: foundry.utils.randomID(), name: T(`weapon.${kind || "plain"}`), type: "weapon", img: IMG, flags: { [ID]: { shot: kind } },
-    system: { group: "Pistols", damage, damageType: "energy", ranged: true, range: "pistol", carry: "held", size: "tiny", opportunity: false, ammoCapacity: 0, attackFixed: attack, stun: "", single: true, ...more } });
+    system: { group: "Pistols", damage, damageType: "energy", ranged: true, range: "pistol", carry: "held", size: "tiny", opportunity: false, ammoCapacity: 0, attackFixed: attack, stun: "", single: true, ...kindOfShot, ...more } });
   const [token] = await scene.createEmbeddedDocuments("Token", [{ actorId: actor.id, actorLink: false, name, x, y, width: 1, height: 1, elevation, disposition: side, locked: true, ...(level ? { level } : {}), texture: { src: IMG, scaleX: 0.75, scaleY: 0.75 },
     displayName: CONST.TOKEN_DISPLAY_MODES.HOVER, displayBars: CONST.TOKEN_DISPLAY_MODES.OWNER_HOVER, sight: { enabled: false },
     flags: { [ID]: { gun: { by, item, damage, bursts: f.bursts ?? 0 } } },

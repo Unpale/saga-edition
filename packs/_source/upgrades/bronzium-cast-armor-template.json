@@ -65,7 +65,7 @@
         "applies": "self",
         "duration": "round",
         "steps": 0,
-        "text": "The damage of the attack that just hit goes to the armor instead of the wearer. Take it off the armor's own hit points, after its damage reduction.",
+        "text": "The damage of the attack that just hit goes to the armor instead of the wearer.",
         "modifiers": [],
         "nextDamage": "none",
         "uses": "1",

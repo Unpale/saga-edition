@@ -16,6 +16,8 @@ import { rollModifiers, rollOptions } from "./modifiers.mjs";
 import { takeAction } from "./turn.mjs";
 import { rollCheck, rollContext } from "./rolls.mjs";
 import { areaOutcome, shareRows, groupDice } from "./area.mjs";
+import { terrainCover, COVER_BONUS } from "./cover.mjs";
+import { runAllowed } from "./craftrules.mjs";
 import { spendItemUse, markUsed } from "./effects.mjs";
 import { fightOf } from "./standing.mjs";
 import { undoDamage, applyDamageTo } from "./damage.mjs";
@@ -25,7 +27,7 @@ import { isUnit, unitDistance, sameSquare, waiting } from "./battalion.mjs";
 import { craftToken, craftWhen, craftRoll, craftCrit, againstMe, around, under, wingmates, biggerDice, tierAt, change, putOn, craftEffect, holdsFire, onSquares, spaceIn, apart, reaches, markSquares, craftRules, underFocus, tacticOn, temptersOf } from "./fleet.mjs";
 import { holdLock, isMissile, quarryOf, flyBy, course, aloft } from "./missiles.mjs";
 import { armed, isRefit, switched, shotsWith, linkWords } from "./refit.mjs";
-import { crewKnows, crewLines, crewItem, ownBurst, burstPlain, inZone, boredInto, boreOn, fasten, snare, mayAim, drainPower } from "./specials.mjs";
+import { crewKnows, crewLines, crewItem, ownBurst, burstPlain, burstEases, inZone, boredInto, boreOn, fasten, snare, mayAim, drainPower } from "./specials.mjs";
 import { weaponGroupOf as groupOf, groupDamage, vehicleView, weaponView, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName, firesFrom } from "./vehicle.mjs";
 
 const ID = "saga-edition";
@@ -77,6 +79,22 @@ function redirected(mine, target) {
   return (aura?.creatures && !reaches(spaceIn(token), spaceIn(mine), aura.radius, aura.wholly)) ? null : token;
 }
 
+/**
+ * What the ground of trap rooms makes of a weapon fired in one or into one (a black hole's event horizon): whether it does nothing there, and
+ * the penalty on its attacks. What homes in counts as a missile.
+ * @param {object} w          The weapon's fields: weaponKind, guided
+ * @param {object[]} grounds  SAGA_groundAt of the firer and of the target
+ */
+export function inGround(w, grounds) {
+  const kinds = [w?.weaponKind, w?.guided ? "missile" : ""].filter(Boolean), of = key => (grounds ?? []).filter(g => (g[key] ?? []).some(k => kinds.includes(k)));
+  const out = of("out")[0] ?? null, worse = of("worse").filter(g => g.worseBy < 0).sort((a, b) => a.worseBy - b.worseBy)[0] ?? null;
+  return { out: out?.name ?? "", less: worse?.worseBy ?? 0, name: worse?.name ?? "" };
+}
+const groundOf = (vehicle, w, target) => inGround(w, [craftToken(vehicle), target].filter(Boolean).flatMap(t => globalThis.SAGA_groundAt?.(t) ?? []));
+
+/** The cover the squares between two craft give (asteroids, debris). Two that share a square, or are next to each other, have none. */
+const coverOn = (vehicle, target) => { const from = craftToken(vehicle); return (from && target && (from !== target)) ? terrainCover(from, target).level : "none"; };
+
 /* -------------------------------------------- */
 /*  What a shot is worth                        */
 /* -------------------------------------------- */
@@ -122,6 +140,8 @@ export function shotNumbers(vehicle, weapon, wv, target, how = {}) {
   // The zone its commander set: a shot at a single target there.
   const zoned = !!target && !area && inZone(vehicle, target);
   add(V("part.zone"), zoned ? vehicle.system.zoneAttack : 0);
+  const ground = groundOf(vehicle, w, target);
+  add(ground.name, ground.less);
   // What of the craft's own, and on the target, counts for this very shot.
   const against = them ? [them.uuid] : [], group = groupOf(w), kind = SAGA.craftKinds(vehicle);
   const ours = craftRoll(vehicle, ["attack.ranged"], { when, against, group });
@@ -146,6 +166,8 @@ export function shotNumbers(vehicle, weapon, wv, target, how = {}) {
   const kept = how.plainBurst?.length ? new Set([...sources].filter(name => !how.plainBurst.includes(name))) : null;
   const bare = (kept && lines.length) ? rollModifiers(lines, ["damage.ranged"], group, { ...(actor ? rollContext(actor) : {}), against, when, sources: kept, riders: kept, weaponNames: names, distance: how.distance ?? null, craft: kind, skipPlain: !!actor }) : null;
   const lost = bare ? own.dice - bare.dice : 0;
+  // (And on the attack it costs what the weapon asks of one who has a burst of their own.)
+  if ( kept && lines.length ) { const costs = from => rollModifiers(lines, ["attack.ranged"], group, { ...(actor ? rollContext(actor) : {}), against, when, sources: from, riders: from, weaponNames: names, distance: how.distance ?? null, craft: kind, skipPlain: !!actor }).bonus; add(V("part.burstEased"), burstEases(w, costs(sources) - costs(kept))); }
   const dice = own.dice - lost + craft.dice + exposed.dice + (how.dice ?? 0) + (how.aid?.dice ?? 0) + dovin + (how.ownBurst?.dice ?? 0) + (zoned ? (vehicle.system.zoneDice ?? 0) : 0) - (drained ? 1 : 0);
   return { when, fixed, lessDR: goesPast("ignore.dr"), lessThreshold: goesPast("ignore.threshold"), ranged: SAGA.vehicleRangePenalties[paid] ?? 0, names, joins, sources: [...sources], craft: kind, group, dice, damage: own.bonus + (actor?.system.modifiers.totals["damage.ranged"] ?? 0) + craft.bonus + exposed.damage,
     notes: [...(bare ?? own).notes, ...craft.notes, ...(drained ? [V("fire.drained")] : []), ...(kept ? [V("fire.burstPlain", { band: V(`band.${BANDS[Math.min(BANDS.length, w.burstOwn.bands) - 1]}`) })] : [])], critRange: Math.min(exposed.critRange, craftCrit(vehicle, group)) };
@@ -172,8 +194,8 @@ function overcharged(weapon) {
 }
 
 /** Who hits whom: the attack's total against a target, with what makes a hit critical. */
-function verdict(total, natural, target, { critRange = 20, capital = false } = {}) {
-  const defense = reflexOf(target?.actor);
+function verdict(total, natural, target, { critRange = 20, capital = false, cover = 0 } = {}) {
+  const plain = reflexOf(target?.actor), defense = (plain === null) ? null : plain + cover;
   if ( defense === null ) return { defense, hit: null, crit: natural === 20 };
   // Small Target: a capital ship's guns need more than luck for a critical hit on it.
   const small = capital && isVehicle(target.actor) && crewNumbers(target.actor, occupantOf(target.actor, "pilot")).has("smallTarget");
@@ -185,8 +207,8 @@ function verdict(total, natural, target, { critRange = 20, capital = false } = {
 }
 
 /** What an area attack leaves each of those in it. */
-const shareFor = (token, total, natural) => ({ ...at(token), name: token.name, cover: "none",
-  share: areaOutcome({ total, natural, reflex: reflexOf(token.actor) ?? 10, evasion: !!token.actor.system.rules?.has("evasion") }).share });
+const shareFor = (token, total, natural, cover = "none") => ({ ...at(token), name: token.name, cover,
+  share: areaOutcome({ total, natural, cover, reflex: reflexOf(token.actor) ?? 10, evasion: !!token.actor.system.rules?.has("evasion") }).share });
 
 /** How many points over the defense bring another gun of a battery to bear. */
 const everyFor = target => (target && craftRules(target.actor).includes("combinedFire")) ? R().combinedFire : R().battery.hitEvery;
@@ -235,6 +257,8 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
     drawn.object?.setTarget(true, { releaseOthers: true }); }
   // In a dogfight, only those in it can be shot at.
   if ( target && !isMissile(target) && s.state.dogfight && s.state.dogfightWith && (target.actor.uuid !== s.state.dogfightWith) ) { ui.notifications.warn(V("refuse.outsideDogfight")); return null; }
+  // (The end of an attack run: flown as the rules have it.)
+  if ( target && wv.pilotWeapon && (s.state.shotDue === "free") && !strike && !again && !(await runAllowed(vehicle, target, g)) ) return null;
   const onMap = !!(target && mine && (mine.parent === target.parent));
   // (A missile is as far as what it is after.)
   const there = quarryOf(target) ?? target;
@@ -247,6 +271,9 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   }
   // One made for some kinds of craft only (a harpoon and its cable for walkers): a player is refused, the GM told.
   if ( !again && target && !mayAim(w, target) ) { ui.notifications.warn(V("refuse.onlyAgainst", { kinds: [...w.onlyAgainst].map(k => V(`kinds.${k}`)).join(", ") })); if ( !game.user.isGM ) return null; }
+  // What does nothing where the craft or its target is (missiles inside an event horizon): a player is refused, the GM told.
+  const dead = groundOf(vehicle, w, target).out;
+  if ( dead ) { ui.notifications.warn(V("refuse.uselessThere", { weapon: weapon.name, what: dead })); if ( !game.user.isGM ) return null; }
   // A tractor beam that already holds its target does not attack again: it is a grapple check to keep hold.
   if ( w.tractor && isVehicle(target?.actor) && (target.actor.system.state.heldBy === vehicle.uuid) ) return tractorGrapple(vehicle, target.actor, true);
   const band = rangeBand(distance, wv.ranges), starship = s.scale === "starship";
@@ -271,6 +298,8 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   // (A burst is several lines of one feat: the chip stands for all of them, whichever came first.)
   const bursts = o => [...(offered?.bonuses ?? []), ...(offered?.notes ?? [])].some(x => (x.source === o.source) && (x.shots > 1));
   const hasBurst = [...options.values()].some(bursts);
+  // (At the range measured, what a burst of the firer's own comes to with this weapon.)
+  const plainFar = burstPlain(w, bandShown(band));
   const loose = [w.autofire ? chip("autofire", V("fire.autofire"), { checked: w.autofireOnly || w.autofireOn, small: `${rule.autofire}`, tip: V("fire.autofireHint") }) : "",
     w.canUnlink ? chip("link", V("fire.link"), { checked: w.linked, small: linkWords(weapon), tip: V("fire.linkHint") }) : "",
     mayStrafe ? chip("strafe", V("fire.strafe"), { small: `−${rule.strafe.min}…−${rule.strafe.max}`, tip: V("fire.strafeHint", rule.strafe) }) : "",
@@ -280,7 +309,7 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
     overcharge ? chip("overcharge", V("fire.overcharge"), { small: V("fire.overchargeCost"), tip: V("fire.overchargeHint") }) : "",
     (!again && (w.pierce?.penetration > 0)) ? chip("pierce", V("fire.pierce"), { small: signed(w.pierce.attack ?? 0), tip: V("fire.pierceHint", { n: w.pierce.penetration }) }) : "",
     (!again && !strike && w.autofire && (w.burstOwn?.bands > 0)) ? chip("burstOwn", V("fire.burstOwn"), { small: `${signed(hasBurst ? w.burstOwn.trained : w.burstOwn.attack)} ${signed(w.burstOwn.dice)} ${V("fire.diceShort")}`, tip: V("fire.burstOwnHint", { band: V(`band.${BANDS[Math.min(BANDS.length, w.burstOwn.bands) - 1]}`) }) }) : "",
-    ...[...options.values()].map((o, i) => chip(`option.${i}`, o.source, { small: [o.value ? signed(o.value) : "", o.dice ? `${signed(o.dice)} ${V("fire.diceShort")}` : ""].filter(Boolean).join(" "), tip: o.label }))].filter(Boolean).join("");
+    ...[...options.values()].map((o, i) => chip(`option.${i}`, o.source, { small: (plainFar && bursts(o)) ? signed(w.burstOwn.trained) : [o.value ? signed(o.value) : "", o.dice ? `${signed(o.dice)} ${V("fire.diceShort")}` : ""].filter(Boolean).join(" "), tip: o.label }))].filter(Boolean).join("");
   const asks = [(wv.guns > 1) ? `<div class="form-group"><label>${escape(V("fire.battery", { bonus: signed(rule.battery.perGun) }))}</label><div class="form-fields"><input type="number" name="guns" value="${wv.guns}" min="1" max="${wv.guns}"></div></div>` : "",
     assault ? `<div class="form-group"><label>${escape(V("fire.assault"))}</label><div class="form-fields"><input type="number" name="assault" value="${assaultSet ?? 0}" min="0" ${assaultSet !== null ? "disabled" : ""}></div></div>` : "",
     `<div class="form-group"><label>${escape(V("fire.other"))}</label><div class="form-fields"><input type="number" name="other" value="0"></div></div>`].join("");
@@ -373,28 +402,32 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
   const single = area ? null : target;
   const shot = shotNumbers(vehicle, weapon, wv, target, how), flavor = V("fire.card", { weapon: weapon.name, vehicle: vehicle.name }) + name;
   const breakdown = wv.attack.parts.map(([key, value]) => `${V(`part.${key}`)} ${signed(value)}`).join(", ");
-  let message, total, natural;
+  // (Of the map only the squares that give cover by themselves count between craft.)
+  const behind = single ? coverOn(vehicle, single) : "none", covered = (behind === "none") ? [] : [{ name: single.name, token: single.id, level: behind, why: game.i18n.localize("SAGA.Cover.why.terrain"), detected: true, soft: false }];
+  let message, total, natural, shelter = COVER_BONUS[behind] ?? 0;
   if ( g.actor?.system?.modifiers && !again ) {
     // The gunner's own roll: their feats with this weapon's group and at this range count by themselves.
     message = await rollCheck(g.actor, { mod: wv.attack.total, flavor, targets: ["attack.ranged"], group: groupOf(w), attack: true, critRange: shot.critRange,
-      choices: { when: shot.when, fixed: shot.fixed, manual: how.other, notes: [breakdown, ...said], distance: how.distance, cover: [], ownArea: !single, confirmed: shot.sources, sources: shot.sources, weaponNames: shot.names,
+      choices: { when: shot.when, fixed: shot.fixed, manual: how.other, notes: [breakdown, ...said], distance: how.distance, cover: covered, ownArea: !single, confirmed: shot.sources, sources: shot.sources, weaponNames: shot.names,
         craft: shot.craft, ship: weapon.uuid, rerolls: offered?.rerolls ?? [] } });
     total = message?.rolls?.[0]?.total ?? 0;
     natural = message?.flags?.[ID]?.roll?.natural ?? 0;
+    // (What the gunner's own feats left of the cover.)
+    if ( shelter && message?.flags?.[ID]?.roll?.verdict ) shelter = message.flags[ID].roll.verdict.cover ?? 0;
   }
   else {
     const parts = [...shot.fixed, { label: V("part.other"), value: how.other }].filter(p => p.value);
     const die = await new foundry.dice.Roll("1d20 + @bonus", { bonus: (again ? again.bonus : wv.attack.total) + parts.reduce((sum, p) => sum + p.value, 0) }).evaluate();
     total = die.total; natural = die.dice[0]?.total ?? 0;
-    const v = verdict(total, natural, single, { critRange: shot.critRange, capital: how.capital });
+    const v = verdict(total, natural, single, { critRange: shot.critRange, capital: how.capital, cover: shelter });
     // The same card a character's attack posts (module/card.mjs), made of the crew's own numbers.
     message = await die.toMessage({ speaker: speakerOf(vehicle), flavor: escape(flavor),
       flags: { [ID]: { roll: { actor: vehicle.uuid, item: null, ship: weapon.uuid, name: flavor, total, natural, damageKinds: [], history: [],
         verdict: (single && (v.defense !== null)) ? { kind: "attack", name: single.name, defense: v.defense, target: single.actor.uuid, label: game.i18n.localize("SAGA.Defense.reflex") } : null,
-        card: { title: flavor, sub: vehicle.name, banner: "", crit: v.crit, lines: [again ? V("fire.sameBonus", { bonus: signed(again.bonus) }) : breakdown, ...parts.map(p => `${p.label} ${signed(p.value)}`), ...said], notes: [], remember: [], mod: total - natural, dice: "1d20", attack: true, areaKind: "" } } } } });
+        card: { title: flavor, sub: vehicle.name, banner: "", crit: v.crit, lines: [again ? V("fire.sameBonus", { bonus: signed(again.bonus) }) : breakdown, ...parts.map(p => `${p.label} ${signed(p.value)}`), ...(shelter ? [game.i18n.format("SAGA.Cover.card", { name: single.name, level: game.i18n.localize(`SAGA.Cover.level.${behind}`), bonus: shelter })] : []), ...said], notes: [], remember: [], mod: total - natural, dice: "1d20", attack: true, areaKind: "" } } } } });
   }
   if ( !message ) return null;
-  const v = verdict(total, natural, single, { critRange: shot.critRange, capital: how.capital });
+  const v = verdict(total, natural, single, { critRange: shot.critRange, capital: how.capital, cover: shelter });
   // An archaic craft scores no critical hit on a modern one.
   if ( single && hasRule(vehicle, "archaic") && !hasRule(single.actor, "archaic") ) v.crit = false;
   // A battery brackets its target: another of its weapons hits for every few points over the defense.
@@ -406,7 +439,7 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
   // (One still on its way, or that destroys itself, does not burst.)
   const unburst = w.guided && (locked || again) && (v.hit === false);
   if ( (area || struck.length) && !unburst ) lines.push(V("fire.area"));
-  const shares = unburst ? [] : (area || (struck.length && !single)) ? struck.map(t => shareFor(t, total, natural)) : [];
+  const shares = unburst ? [] : (area || (struck.length && !single)) ? struck.map(t => shareFor(t, total, natural, coverOn(vehicle, t))) : [];
   // One locked on that missed comes round on the firer's next turn, unless it was shaken off.
   if ( locked && !again && (v.hit === false) && !isMissile(single) ) {
     const shaken = isVehicle(single?.actor) && ((v.defense - total) >= rule.missileMiss) && crewNumbers(single.actor, occupantOf(single.actor, "pilot")).has("missilesMiss");
@@ -672,7 +705,8 @@ export async function fireAll(vehicle, plan) {
   for ( const p of plan ) {
     const entry = list.find(x => x.weapon.id === p.weapon), target = tokenAt(p.target);
     if ( !entry || !target || entry.wv.blocked ) continue;
-    const { weapon, wv } = entry, w = armed(weapon), g = wv.gunner;
+    const { weapon, wv } = entry, w = armed(weapon), g = wv.gunner, dead = groundOf(vehicle, w, target).out, behind = coverOn(vehicle, target);
+    if ( dead ) { ui.notifications.warn(V("refuse.uselessThere", { weapon: weapon.name, what: dead })); if ( !game.user.isGM ) continue; }
     // No more of them than there are rounds for.
     const shots = Math.min(p.n, entry.left, wv.counted ? Math.floor(w.ammoLeft / w.shotsEach) : Infinity);
     const distance = (mine?.parent === target.parent) ? squaresApart({ ...mine._source, width: mine.width, height: mine.height }, { ...target._source, width: target.width, height: target.height }, mine.parent.grid.size) : null;
@@ -683,9 +717,9 @@ export async function fireAll(vehicle, plan) {
       const shot = shotNumbers(vehicle, weapon, wv, target, how), bonus = wv.attack.total + shot.fixed.reduce((sum, f) => sum + f.value, 0);
       const die = await new foundry.dice.Roll("1d20 + @bonus", { bonus }).evaluate(), natural = die.dice[0]?.total ?? 0;
       rolls.push(die);
-      const v = verdict(die.total, natural, target, { critRange: shot.critRange, capital }), every = everyFor(target);
+      const v = verdict(die.total, natural, target, { critRange: shot.critRange, capital, cover: COVER_BONUS[behind] ?? 0 }), every = everyFor(target);
       const extra = (v.hit && !p.spread) ? batteryHits(die.total, v.defense, wv.guns, every) : 0;
-      const share = p.spread ? shareFor(target, die.total, natural).share : v.hit ? "full" : "none";
+      const share = p.spread ? shareFor(target, die.total, natural, behind).share : v.hit ? "full" : "none";
       let amount = 0, formula = "";
       if ( share !== "none" ) {
         const d = await damageOf(vehicle, weapon, { dice: shot.dice, bonus: shot.damage, notes: [], extra, critTimes: critTimes(g, weapon, target), bigger: !!under(vehicle, "biggerDice") }, { crit: v.crit && !p.spread });

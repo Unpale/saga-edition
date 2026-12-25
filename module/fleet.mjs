@@ -13,6 +13,7 @@
  * The pure parts touch nothing of Foundry and can be tested on their own.
  */
 import { sameFloor, inSight } from "./cover.mjs";
+import { craftLoad } from "./craftrules.mjs";
 import { SAGA } from "./config.mjs";
 import { collectModifiers, rollModifiers, critThreshold } from "./modifiers.mjs";
 import { relay, onRelay } from "./relay.mjs";
@@ -188,6 +189,7 @@ export function craftWhen(vehicle, { role = "", target = null, weapon = null } =
   add("inDogfight", st.dogfight); add("allOut", st.allOut); add("attackRun", st.attackRun); add("flyingDefensively", !!st.defensive);
   add("craftMoving", st.moved || st.movedLast); add("aboardStarship", kind.starship);
   add("capitalCraft", size.capital); add("smallCraft", !size.capital);
+  add("heavyLoad", craftLoad(vehicle).heavy);
   const near = around(vehicle, 1), friends = near.filter(x => x.ally && isVehicle(x.actor));
   add("besideFighter", friends.some(x => fightsClose(x.actor)));
   add("besideAlly", friends.some(x => notCapital(x.actor)));
@@ -221,6 +223,9 @@ export const under = (actor, key) => effectsOn(actor).find(e => (e.flags[ID].fle
 /** Everything on a craft that carries modifiers. A tactic of its own works on others, not on the craft itself. */
 function sourcesOf(vehicle) {
   const systems = [...(vehicle.itemTypes?.vehicleSystem ?? [])].filter(i => i.system.modifiers?.length && (i.system.category !== "tactic") && !i.flags?.[ID]?.out);
+  // (However many arrays make up a heavy load, it is one load: the first of them speaks for all.)
+  const arrays = systems.filter(i => i.system.mounts > 0), loads = m => [...(m.when ?? [])].includes("heavyLoad");
+  for ( const i of arrays.slice(1) ) systems[systems.indexOf(i)] = { id: i.id, name: i.name, type: i.type, system: { modifiers: [...i.system.modifiers].filter(m => !loads(m)) } };
   const flown = (vehicle.flags?.[ID]?.maneuvers ?? []).map(m => ({ name: m.name, system: { modifiers: m.modifiers ?? [] } }));
   const effects = effectsOn(vehicle).filter(e => e.flags[ID].modifiers?.length).map(e => ({ name: e.name, system: { modifiers: e.flags[ID].modifiers } }));
   const traits = (vehicle.itemTypes?.trait ?? []).filter(i => i.system.modifiers?.length);
@@ -244,7 +249,7 @@ const collected = vehicle => collectModifiers(sourcesOf(vehicle), undefined, { w
 export const craftModifiers = vehicle => collected(vehicle);
 
 /** Numbers of a craft that a modifier tied to circumstances can change. */
-const STANDING = ["defense.reflex", "defense.fortitude", "threshold", "dr", "speed", "speedStarship", "shieldRating"];
+const STANDING = ["defense.reflex", "defense.fortitude", "threshold", "dr", "speed", "speedStarship", "shieldRating", "skill.initiative"];
 
 /** The plain totals, with what is tied to how the craft stands now counted in. */
 export function craftTotals(vehicle) {

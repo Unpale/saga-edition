@@ -90,7 +90,8 @@
         "tether": 30,
         "tetherSpeed": 12,
         "tetherRopes": 2,
-        "action": "standard"
+        "action": "standard",
+        "tetherLifts": 720
       }
     ],
     "rules": [],

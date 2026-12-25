@@ -2,6 +2,7 @@ import { slotsOf } from "../sounds.mjs";
 import { rowsText, parseRows, useChoices } from "../skilluse.mjs";
 import { creditText } from "../config.mjs";
 import { addFinders } from "../picker.mjs";
+import { thingName } from "../usedwith.mjs";
 import { openWorkshop, namesOf } from "../workshop.mjs";
 import { ammoView, reload } from "../ammo.mjs";
 import { modeView, switchMode } from "../firemode.mjs";
@@ -11,6 +12,7 @@ import { describeModifier, modifierTags } from "../modifiers.mjs";
 import { SAGA } from "../config.mjs";
 import { weaponDR } from "../powerfields.mjs";
 import { ratingOf } from "../loot-rules.mjs";
+import { figuresOf, setTrack, trackOf } from "../itemtargets.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -29,22 +31,22 @@ const SECTIONS = {
   range: ["ranged", "range", "ranges", "rangeBandsLost", "accuracy", "shortNoPenalty", "arc", "single", "autofire", "thrown", "reach"],
   ammo: ["ammoType", "ammoCapacity", "ammoLeft", "shotsEach", "reloadAction", "generator", "onGenerator"],
   protection: ["helmet", "reflex", "fortitude", "maxDex", "powered", "noSpeedPenalty", "layered", "attuned", "shieldRating", "shieldCurrent", "shieldAgainst", "charges", "chargesLeft"],
-  handling: ["heirloom", "heirloomOf", "wear", "carry", "concealed", "hands", "light", "oneHandPenalty", "earlierAge", "intelligence", "lightsaber", "bladeColor", "selfBuilt", "secondSetting", "exotic", "natural", "improvised", "stock", "opportunity", "mounted", "attackFixed", "attackDefense", "tags"],
+  handling: ["heirloom", "heirloomOf", "wear", "carry", "concealed", "hands", "light", "oneHandPenalty", "earlierAge", "intelligence", "lightsaber", "bladeColor", "selfBuilt", "secondSetting", "exotic", "natural", "improvised", "stock", "opportunity", "mounted", "madeFor", "attackFixed", "attackDefense", "tags"],
   holds: ["holdsCredits", "credits", "creditsMost", "creditsLocked", "creditsWill", "cargoAdds", "hidesShare", "hidesKg", "jettison", "isContainer", "capacity", "holdsDoses", "dose", "implant", "bodyPart", "bodySide", "rejection", "surgeryCost", "rejected"],
   slots: ["upgradeSlots", "stripped", "enlarged"],
   near: ["aura"],
   making: ["needsRule", "fitDc", "fitDaysPer", "failLoses", "worthTimes", "alone", "once", "buildDc", "buildCost", "buildDcAdd", "growDc", "growsCrystals"],
   changes: ["holdsReduction", "addMaxDex", "addReflex", "addFortitude", "addSlots", "ammoTimes", "selectiveFire", "bladeColor", "bladeGlow", "runs", "runUnit", "runLeft", "runOn", "runPerUse", "stores", "storesLeft", "formAction", "overloadRadius", "overloadAttack", "mounts", "inForm", "setsHazard", "nativeTo", "fumble", "fumbleUpTo", "overheats", "poisonAttack", "asLightsaber", "bladeLock", "lightDc", "trapDamage", "trapType", "trapDc", "tethered", "takesHitsAs", "firmsReduction"],
-  attacks: ["cl", "keywords", "kinds", "grade", "environment", "trigger", "attack", "defense", "damage", "halfOnMiss", "gravityDice", "area", "areaRadius", "areaLength", "explosive", "senses", "reactsTo", "sparesSetter", "commandAction", "beam", "programDc", "fuse", "placeBonus", "areaAttack", "sizeBonus", "versusBonus", "disarms", "keepNeedsHit", "keepNeedsStill", "wields", "attacksMissHalf", "rebukes", "hurls", "grappleAnswers", "notDarkWith", "steps", "persistent", "prone", "effect", "missEffect"],
+  attacks: ["cl", "keywords", "kinds", "grade", "environment", "trigger", "attack", "defense", "damage", "halfOnMiss", "gravityDice", "area", "areaRadius", "areaLength", "explosive", "senses", "reactsTo", "sparesSetter", "commandAction", "beam", "programDc", "fuse", "placeBonus", "fixesTo", "fixesFrom", "hitsFixed", "drOnlyFixed", "linkDc", "areaAttack", "sizeBonus", "versusBonus", "disarms", "keepNeedsHit", "keepNeedsStill", "wields", "attacksMissHalf", "rebukes", "hurls", "grappleAnswers", "notDarkWith", "steps", "persistent", "prone", "effect", "missEffect"],
   owned: ["limit", "reach", "aura", "who", "onDamage", "sizeUpTo", "grabs", "statuses", "blocksActions", "lasts", "fastHealing", "crushDamage", "answers", "answersWithin", "answersOnly"],
-  comesBack: ["recurs", "recurrence", "initiative", "againSure", "againAttack", "againDefense", "againDamage", "againSteps", "againHarmless", "againDarkSide", "endsRepaired", "endsOnMiss", "endsOnMissBy", "endsAfterMisses", "setsHazard", "killsAtZero", "livingOnly", "ignoresEquipment", "ignoresDR", "ignoresSR", "curedForGood", "endAction", "initiativeFixed", "evasion", "againAttackPer", "then", "thenAfter", "persistentNote", "carries", "rough", "flowWith", "flowAgainst", "aboard", "aboardType", "aboardLess", "sealedCounts", "plus", "object", "special"],
+  comesBack: ["recurs", "recurrence", "initiative", "againSure", "againAttack", "againDefense", "againDamage", "againSteps", "againHarmless", "againDarkSide", "endsRepaired", "endsOnMiss", "endsOnMissBy", "endsAfterMisses", "setsHazard", "killsAtZero", "livingOnly", "ignoresEquipment", "ignoresDR", "ignoresSR", "curedForGood", "endAction", "initiativeFixed", "evasion", "againAttackPer", "then", "thenAfter", "persistentNote", "carries", "rough", "flowWith", "flowAgainst", "givesCover", "pilotDcBeside", "weaponsOut", "weaponsWorse", "weaponsWorseBy", "aboard", "aboardType", "aboardLess", "sealedCounts", "plus", "object", "special"],
   fitsOnly: ["onlyTypes", "onlyWay", "onlyGroups", "onlyExotic", "onlyNotGroups", "onlyDamage", "onlySizeMin", "onlySizeMax", "onlyArmor", "onlyLoaded", "onlyHas", "onlyAutofireOnly", "onlySingleShot", "onlyNotLightsaber", "onlyNotDouble", "onlyNames", "onlyCategories"],
   leads: ["follower", "followersOnly", "followerTrade", "setScores", "abilityChoices", "abilityBonus", "ability", "baseAttack", "feats", "skillPicks", "only"],
-  use: ["action", "actionTimes", "answers", "answersWithin", "answersOnly", "charges", "chargesLeft", "refillWith", "limit", "maxUses", "activatable", "repeatable", "requirements", "grantsFeats", "weaponGroup", "chosenSkill", "givesUpSkill", "chosenDefense", "givesUpDefense", "chosenDegree", "chosenPower", "addsClassSkills", "givesWeapons", "givesGear", "rules", "immune", "offerOnAttack", "tags"]
+  use: ["action", "actionTimes", "answers", "answersWithin", "answersOnly", "charges", "chargesLeft", "refillWith", "limit", "maxUses", "activatable", "repeatable", "requirements", "grantsFeats", "weaponGroup", "chosenSkill", "givesUpSkill", "chosenDefense", "givesUpDefense", "chosenDegree", "chosenPower", "chosenItem", "leaning", "addsClassSkills", "givesWeapons", "givesGear", "rules", "immune", "offerOnAttack", "tags"]
 };
 
 /** Fields of an effect and of a modifier that are a box to fill in or to tick, and nothing more: their words are SAGA.Edit.<name>. */
-const EFFECT_FIELDS = { theyPay: "check", triggerDamageOver: "text", cardNote: "text", alongsideOf: "text", keepsResult: "check", triggerPointBlank: "check", tellsGm: "text", seizes: "check", sharesSight: "check", holds: "text", holdDc: "number", turnSteps: "number", needsHold: "check", whileHeld: "check", noEscape: "check", holdsUpTo: "number", attackProvokes: "check", wardsWeapon: "number", atCharge: "check", locksWeapons: "list", turnDamageDown: "text", turnDamageDownType: "text", bottomStatus: "text", placesZone: "number", endsZone: "check", inZone: ["", "start", "left", "shields", "secondWind", "rough", "watched"], roughAround: "number", placesGun: "text", grantEndsNear: "number", pullsInto: "check", freeTrip: "check", trips: "number", pulls: "number", shoves: "number", pullsStrength: "check", setsInitiative: "text", oneRound: "check", notFirstRound: "check", swapsInitiative: "check", makesReroll: "check", parries: "check", parriesFreely: "check", takesReadied: "check", whileWorn: "check", bladeOut: "check", bladeOutFor: "number", rollsGrapple: "check", stopsMove: "check", onWay: "number", checkUse: "text", givesDice: "check", feintFor: "number", amountSteps: "text", undoesPush: "check", oneStep: "check", notBottom: "check",
+const EFFECT_FIELDS = { turnNeeds: "text", theyPay: "check", triggerDamageOver: "text", cardNote: "text", alongsideOf: "text", keepsResult: "check", triggerPointBlank: "check", tellsGm: "text", seizes: "check", sharesSight: "check", holds: "text", holdDc: "number", turnSteps: "number", needsHold: "check", whileHeld: "check", noEscape: "check", holdsUpTo: "number", attackProvokes: "check", wardsWeapon: "number", atCharge: "check", locksWeapons: "list", turnDamageDown: "text", turnDamageDownType: "text", bottomStatus: "text", placesZone: "number", endsZone: "check", inZone: ["", "start", "left", "shields", "secondWind", "rough", "watched"], roughAround: "number", placesGun: "text", grantEndsNear: "number", pullsInto: "check", freeTrip: "check", trips: "number", pulls: "number", shoves: "number", pullsStrength: "check", setsInitiative: "text", oneRound: "check", notFirstRound: "check", swapsInitiative: "check", makesReroll: "check", parries: "check", parriesFreely: "check", takesReadied: "check", whileWorn: "check", bladeOut: "check", bladeOutFor: "number", rollsGrapple: "check", stopsMove: "check", onWay: "number", checkUse: "text", givesDice: "check", feintFor: "number", amountSteps: "text", undoesPush: "check", oneStep: "check", notBottom: "check",
   stepsAfter: "number", roundsFormula: "text", growsWhenHurt: "check", losesTypes: "list", makesPersistent: "check", meetsDc: "check", forgoesPowers: "check", forgetsRepeat: "text", shotFrom: "number",
   aroundTarget: "number", asAreaAttack: "check", sharesWithin: "number", insteadOf: "check", fullDamage: "check", nextTurn: "check", strikes: "text", strikeAttack: "text", strikeVersus: "text", strikeWithin: "number", strikeHeals: "check", uncountedWith: "text",
   leads: "text", leadsMost: "text", buildsWeapon: "text", buildsBonus: "text", sharesTalent: "text", placesCover: "text", failsWeapon: "check", tempts: "check", needsState: "text", onRoughGround: "check", markNeeds: "list",
@@ -128,7 +130,9 @@ function displayOf(item, fields, gear) {
   if ( "cost" in F ) tile(T("cost"), money(s.cost) ?? (s.costShare ? `${s.costShare}%` : null), s.costShare ? T("ofItem") : "", "cost", "costShare");
   if ( "weight" in F ) tile(T("weight"), s.weight ? `${s.weight} kg` : null, "", "weight");
   // What it is as an object, to be attacked or broken.
-  if ( s.objectHp ) tile(T("object"), game.i18n.format("SAGA.Sheet.objectLine", { dr: weaponDR(item), hp: s.objectHp }), game.i18n.format("SAGA.Sheet.objectSub", { threshold: s.objectThreshold ?? 0, strength: s.objectStrength ?? 0, dc: s.objectBreak ?? 0 }));
+  // (A suit that can take a hit for its wearer: the figures it does so with.)
+  const body = (item.type === "armor") ? figuresOf(item) : null;
+  if ( s.objectHp || body ) tile(T("object"), game.i18n.format("SAGA.Sheet.objectLine", { dr: body?.dr ?? weaponDR(item), hp: body?.hp ?? s.objectHp }), game.i18n.format("SAGA.Sheet.objectSub", { threshold: body?.threshold ?? s.objectThreshold ?? 0, strength: body?.strength ?? s.objectStrength ?? 0, dc: body?.breakDc ?? s.objectBreak ?? 0 }));
   const chips = [], facts = [];
   for ( const { field, name, value } of fields ) {
     const key = name.split(".")[1];
@@ -149,7 +153,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     position: { width: 720, height: 860 },
     window: { resizable: true },
     form: { submitOnChange: true },
-    actions: { addRow: SagaItemSheet.#addRow, deleteRow: SagaItemSheet.#deleteRow, openWorkshop: SagaItemSheet.#openWorkshop, useHazard: SagaItemSheet.#useHazard, showPane: SagaItemSheet.#showPane, toggleEdit: SagaItemSheet.#toggleEdit, reloadWeapon: SagaItemSheet.#reloadWeapon, setMode: SagaItemSheet.#setMode, addHistory: SagaItemSheet.#addHistory, deleteHistory: SagaItemSheet.#deleteHistory }
+    actions: { setSuitCondition: SagaItemSheet.#setSuitCondition, addRow: SagaItemSheet.#addRow, deleteRow: SagaItemSheet.#deleteRow, openWorkshop: SagaItemSheet.#openWorkshop, useHazard: SagaItemSheet.#useHazard, showPane: SagaItemSheet.#showPane, toggleEdit: SagaItemSheet.#toggleEdit, reloadWeapon: SagaItemSheet.#reloadWeapon, setMode: SagaItemSheet.#setMode, addHistory: SagaItemSheet.#addHistory, deleteHistory: SagaItemSheet.#deleteHistory }
   };
 
   /* -------------------------------------------- */
@@ -179,6 +183,9 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     this.#editing = !this.#editing;
     this.#applyPane();
   }
+
+  /** The GM puts an armor on a step of its own condition track. */
+  static #setSuitCondition(event, target) { return setTrack(this.item, Number(target.dataset.step)); }
 
   #applyPane() {
     const shown = this.#editing ? this.#pane : "view";
@@ -362,6 +369,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const system = item.system;
 
     context.item = item;
+    context.suitTrack = trackOf(item);
     context.typeLabel = `TYPES.Item.${item.type}`;
     // Play state is flipped on the character sheet. A choice field shows only on items that use it.
     const modifiers = system.modifiers ?? [];
@@ -390,7 +398,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Play state set from the character sheet, and what the sheet's header and the workshop show.
     // A hazard takes an action, and has what a creature's own use of it needs, only when a creature owns it.
     if ( (item.type === "hazard") && !item.parent ) for ( const name of ["action", "actionTimes", "limit", "reach", "aura", "who", "onDamage", "sizeUpTo", "needsSight", "range"] ) hidden.add(name);
-    if ( (item.type === "hazard") && !system.explosive ) for ( const name of ["senses", "reactsTo", "sparesSetter", "commandAction", "beam", "programDc", "fuse", "placeBonus"] ) hidden.add(name);
+    if ( (item.type === "hazard") && !system.explosive ) for ( const name of ["senses", "reactsTo", "sparesSetter", "commandAction", "beam", "programDc", "fuse", "placeBonus", "fixesTo", "fixesFrom", "hitsFixed", "drOnlyFixed", "linkDc"] ) hidden.add(name);
     // (Only among the explosives is there a timer or a trigger.)
     if ( !system.detonator && (system.category !== "Explosives") ) hidden.add("detonator");
     hidden.add("used");
@@ -422,6 +430,15 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( !system.rules?.has("superiorTech") ) hidden.add("chosenGear");
     const says = JSON.stringify([...modifiers, ...(system.effects ?? [])], (key, v) => (v instanceof Set) ? [...v] : v);
     if ( !modifiers.some(m => m.targetDegree) ) hidden.add("chosenDegree");
+    if ( !modifiers.some(m => [...(m.when ?? []), ...(m.whenAny ?? [])].some(k => ["withChosen", "usingChosen"].includes(k))) ) hidden.add("chosenItem");
+    if ( !modifiers.some(m => [...(m.when ?? [])].some(k => ["leansWell", "leansIll"].includes(k))) || !game.user.isGM ) hidden.add("leaning");
+    if ( item.type === "vehicleSystem" ) {
+      const measured = modifiers.some(m => [...(m.when ?? [])].some(k => ["fittedHere", "strangerHere"].includes(k)));
+      if ( !measured ) hidden.add("fittedFor");
+      if ( system.category !== "weapon" ) hidden.add("mounts");
+      if ( system.category === "weapon" ) hidden.add("checkpoints").add("transponder");
+      if ( system.transponder !== "disguised" ) hidden.add("forgedAs").add("forgedTotal");
+    }
     if ( system.rules?.has("inbornResilience") ) hidden.delete("chosenDefense"); else hidden.add("givesUpDefense");
     if ( !system.rules?.has("dropsDescriptor") && !says.includes("@chosenPower") ) hidden.add("chosenPower");
     if ( system.rules?.has("skillSwap") ) hidden.delete("chosenSkill"); else hidden.add("givesUpSkill");
@@ -672,7 +689,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     context.sections = [...Object.keys(SECTIONS), "details"].filter(key => grouped.has(key)).map(key => ({ key, label: `SAGA.Sheet.section.${key}`, fields: grouped.get(key) }));
     // Gear: its nickname, the name its upgrades give it, and the way into the workshop.
     context.gear = ["weapon", "armor", "equipment"].includes(item.type) ? { ...namesOf(item), owned: !!item.parent, fixed: !!item.system.useOnly } : null;
-    context.display = displayOf(item, context.fields, context.gear);
+    context.display = displayOf(item, context.fields.map(e => /\.(chosenItem|fittedFor)$/.test(e.name) ? { ...e, value: thingName(item, e.value) } : e), context.gear);
     context.canEdit = this.isEditable;
     context.ammo = (item.type === "weapon") ? ammoView(item.parent ?? null, item) : null;
     context.modes = (item.type === "weapon") ? modeView(item) : null;

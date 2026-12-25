@@ -774,6 +774,9 @@ export async function endCheckEffects(actor, skill, sources = null) {
 export async function useEffect(actor, item, index, { amount: preset = 0, free = false, tokens = null, waive = false, given = null, endsOn = "", asTarget = false, alsoSelf = false, vars = {}, trigger = false, weapon = "", note = "", attacker = null } = {}) {
   let def = item.system.effects?.[index];
   // Gear that is not working (disabled by damage, or a stripping gone wrong) does nothing: a player is refused, the GM is told and may go on.
+  // (A part of armor that is not working gives its wearer nothing either.)
+  const suit = (item?.type === "upgrade") ? actor?.items?.get(item.system.fittedTo) : null;
+  if ( !free && (suit?.type === "armor") && suit.system.broken ) { ui.notifications.warn(game.i18n.format("SAGA.Upgrade.brokenNoUse", { item: suit.name })); if ( !game.user.isGM ) return null; }
   if ( !free && !trigger && item?.system?.broken && ["weapon", "armor", "equipment"].includes(item.type) ) { ui.notifications.warn(game.i18n.format("SAGA.Upgrade.brokenNoUse", { item: item.name })); if ( !game.user.isGM ) return null; }
   // A check made once and kept (a haze): while its result is held the same press costs nothing and rolls nothing; it judges whoever is targeted now.
   const held = (!free && !trigger && def?.keepsResult) ? heldResult(actor, item) : null;
@@ -1165,6 +1168,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     // (A d20 rolled now and kept: its number is part of its name.)
     if ( def.keepsDie ) { const n = await (await import("./minddeeds.mjs")).keepDie(actor, item); vars = { ...vars, keptDie: n }; def = { ...def, label: [def.label, n].filter(Boolean).join(": ") }; }
     await (await import("./example.mjs")).noteUse(actor, item);
+    await (await import("./craftrules.mjs")).talentUsed(actor, item);
     // What it shows is the GM's to say: the GM is asked, and the answer goes to whoever plays the character.
     if ( def.gmTells ) await (await import("./learns.mjs")).askWhatIsLearned(actor, { name: def.label ? `${item.name}: ${def.label}` : item.name }, null, { total: null, success: null, lines: [def.text].filter(Boolean) });
     // (Its amount is its item's uses from now on: set after the item's own use is counted.)
@@ -1529,6 +1533,7 @@ export async function markUsed(actor, options) {
   const byItem = new Map(), dark = options.reduce((n, o) => n + (o?.raisesDark ?? 0), 0);
   if ( dark ) await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + dark });
   for ( const o of options ) {
+    if ( o?.item && (actor.items.get(o.item)?.type === "talent") ) await (await import("./craftrules.mjs")).talentUsed(actor, actor.items.get(o.item));
     if ( !o?.per ) continue;
     const item = actor.items.get(o.item);
     if ( !item ) continue;

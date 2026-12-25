@@ -39,9 +39,9 @@ const tied = docs.flatMap(d => (d.system?.modifiers ?? []).flatMap(m => [m.skill
 eq("every use a line is tied to exists", tied.filter(([, k]) => !uses.has(k)).map(x => x.join(": ")), []);
 const CIRC = ["when", "whenAny", "skillUse", "onlyFor", "state", "stateAny", "holding", "wearing", "vehicleKinds", "targetClasses", "targetIs", "uses"], has = v => Array.isArray(v) ? v.length > 0 : !!v;
 const loose = docs.flatMap(d => (d.system?.modifiers ?? []).filter(m => String(m.target ?? "").startsWith("skill.") && m.condition && !m.kind && !CIRC.some(k => has(m[k])) && !(m.marked || (m.nearSquares > 0) || m.per || m.confirm || m.action)).map(m => d.name));
-const KNOWN = ["Alien Appearance", "Communication Scanner", "Croke", "Electrum Detail", "Faulty System", "Hardpoint", "Nyriaan Spice (Comedown)", "Paranoid", "Personalized Controls", "Screech", "Signature Item", "Stygian-Triprismatic Polymer Armor Template", "Surface Camouflage", "Tactical Fire: Battle Standard", "Transponder, Disguised (1)", "Transponder, Disguised (2)", "Transponder, Disguised (3)", "Xcalq Stealth Pack"];
+const KNOWN = ["Screech", "Tactical Fire: Battle Standard"];
 eq("words on a skill with nothing to go by: only those listed", [...new Set(loose)].filter(n => !KNOWN.includes(n)), []);
-eq("how many such lines", loose.length, 20);
+eq("how many such lines", loose.length, 2);
 // Second pass: what another's check meets on its target, uses with effects by result, a score lowered by a hazard.
 const named = n => docs.find(d => d.name === n);
 eq("a DC set for a check made on it", named("Secret Compartment").system.modifiers.filter(m => m.target === "checkDc").map(m => [m.value, m.onlyFor[0]]), [[30, "perception-notice-targets"], [25, "perception-search"]]);

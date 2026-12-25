@@ -341,6 +341,9 @@
             "keep": "better",
             "skillUse": "survival-endure-extreme-temperatures"
           }
+        ],
+        "rules": [
+          "arctic"
         ]
       },
       "folder": null,

@@ -20,10 +20,10 @@ Things decided on but not built yet.
 
 ## Skills
 
-- **Conditional skill modifiers.** Still a choice in the roll window, because nothing on the table holds the fact (20 lines on 13 items): Screech (whether the check needs concentration), Surface Camouflage (whether the scene is out in a desert: scenes and regions carry no kind of ground), Alien Appearance, Faulty System and Paranoid (the quirk's moment, the GM's call), Communication Scanner's +5 (that the message came through it), Xcalq Stealth Pack (whose computer system it is), Croke (which species a piece of gear was made for), Signature Item (which item an opposed check is made with), Electrum Detail (what the listener knows), Stygian-Triprismatic armor (whether the searcher uses sensors), and aboard a craft Hardpoint (-10 with more loaded arrays than the ship's cost modifier: neither number is a field of the craft), Personalized Controls (whom a station was fitted to), Tactical Fire: Battle Standard (inside its area). Poor Vision, Visual Impairment and Audio Glitch are a choice only on Notice Targets and Avoid Surprise.
-- **Rules of gear and talents that stay the GM's call** (the rest of the 51 lines taken off the skills in round 9 are fields now: `tools/authoring/gen-cond-skill-3.mjs`). Force Veil (sensed only within 10 km: no distance in kilometres is held anywhere). Burst Transfer's doubled Binary data (no rule gives an amount of data a round; its half time on Access Information is a field). Watch This (nothing calls a collision for flying through a capital ship's space, so there is nothing to waive). Improved Attack Run (nobody's attack run is checked for a straight line; the card says which rule the pilot flies by). Commander's Prerogative (that turn must use Share Talent or a talent of three trees: what was used in a turn is not recorded; the effect's text says it). Informer's half time (whether conditions are favorable). Droid Socket (the pilot's leave; repairs at the GM's discretion). Anti-Boarding Systems (its doors, turrets and cameras are things the GM puts on a deck map; the craft has the switch). The disguised transponder's two checks before fitting and the IFF transponder without codes (ordinary uses the GM calls for; a forged code is no object).
+- **Conditional skill modifiers.** Still a choice in the roll window: Screech (the rules list no checks that need concentration).
+- **Rules of gear and talents that stay the GM's call.** Force Veil (sensed only within 10 km: no distance in kilometres is held anywhere). Burst Transfer's doubled Binary data (no rule gives an amount of data a round). Informer's half time away from the home world (whether conditions are favorable). Droid Socket's repairs (at the GM's discretion). Anti-Boarding Systems' turrets do not count the shots of their backup power, and fire whether or not the craft's switch is on.
 - **DCs the rules do not give.** Modify Poison and Refit Antiquated Vehicle or Weapon have no difficulty in their text: the GM names it (on the request for the check, or by rolling it for the character); a player is shown no box to type one in.
-- **Aid Another.** Long-Range Spotter does not check that the ally helped can hear and understand the spotter (the 50 squares are measured). A droid of a command station's pool with no comlink or Remote Processor is said so when it is picked, not refused.
+- **Aid Another.** A droid of a command station's pool with no comlink or Remote Processor is said so when it is picked, not refused.
 
 ## NPCs and creatures
 
@@ -39,20 +39,12 @@ Things decided on but not built yet.
 ## Combat
 
 - **Hazards.** What a hazard does beyond its damage is fields (`tools/authoring/gen-hazard-riders.mjs` prints the table and the list). Left in
-  words, each with its reason in that script's output: a black hole's weapon rules and Enclosed Terrain's protrusions (which of a craft's weapons
-  are lasers, missiles or torpedoes, and the squares a Pilot check is made next to, are in gunnery.mjs and fleet.mjs); the cover a square of
-  space objects gives against attacks into or through it (cover.mjs knows walls and creatures, not regions; the cost of entering is built); a
-  fixed explosive's "whatever it is attached to", and linked mines (explosives.mjs); a falling Gargantuan or Colossal object forced downward
-  (no size two above is printed). By the owner's ruling nothing counts minutes, hours or days or the air a mask holds: such a hazard stays on
-  the creature with the GM's "comes back now". A trap room's ground (difficult, or flowing one way) is worked out by the active GM's page when
-  the room's hazards change; "arctic" and "grip on ice" are rules a creature or its gear is given (no pack entry carries them yet).
+  words, each with its reason in that script's output: a falling Gargantuan or Colossal object forced downward (it counts as two sizes larger, and
+  the table ends at Colossal: no figure is printed). By the owner's ruling nothing counts minutes, hours or days or the air a mask holds: such a
+  hazard stays on the creature with the GM's "comes back now". Icy Ground spares whoever wears spiked footwear or the like (the rule "grip on
+  ice"), and no published gear is of that kind: an item is given the rule by hand.
 - **A Bantha Rush in zero gravity.** The rules call it easier and give no number (Core Rulebook, Gravity; wiki page "Gravity"), so nothing
   is added. All else of `tools/authoring/worded-left.md` applies itself now.
-
-## Weapons and ammunition
-
-- **What a tether lifts.** A character has no weight of their own on record: the 720 kg an Ascension Gun's line lifts (`tetherLifts`) is set
-  against what its rider carries alone. The Heavy Variable Blaster's line has no figure (0: nothing is checked).
 
 ## Gear
 
@@ -102,7 +94,7 @@ Things decided on but not built yet.
 
 ## The Force
 
-- **Lightsaber-form powers.** Rising Whirlwind's two attacks are not held to two different targets. High Ground Defense knows difficult
+- **Lightsaber-form powers.** High Ground Defense knows difficult
   terrain and a low object only as a region of the map that costs more to cross; a low object nobody marked is the GM's to allow.
 - **Networked Mind and the like.** The network holds only while droid and commander each carry a working comlink and neither is jammed.
   Jammed is: something on the creature says so (the rule "Its communications are jammed"), it is aboard a craft a com jammer reaches, or
@@ -124,9 +116,6 @@ only another spelling, and the personal gear of named characters.
 
 ## What the added content leaves in words
 
-- **An armor's own condition track.** A suit that takes a hit for its wearer (Bronzium cast) has hit points and stops working at none; the
-  rule also has it move down a condition track of its own, with penalties to its wearer's Reflex Defense alone (Knights of the Old Republic
-  Campaign Guide; wiki "Bronzium Cast Armor Template"). The system keeps no condition track for an item.
 - **A natural 1 that is rerolled.** A blade put out or a weapon left not working by a natural 1 stays so when a reroll replaces the die.
 - **A Pressure Grip** does nothing of its own here: every blade goes out as it leaves the hand unless a Blade Lock holds it.
 - **Maintenance of advanced, refitted and prototype craft** by the week and the month is a note on the template, by the ruling on long

@@ -17,7 +17,7 @@ eq("the whole of the line's speed, out of a fight", T.rideLeft(12, { fight: "a",
 eq("nothing ridden yet this round", [T.rideLeft(12, null, { id: "a", round: 1 }), T.rideLeft(12, { fight: "a", round: 1, n: 12 }, { id: "a", round: 2 }), T.rideLeft(12, { fight: "b", round: 1, n: 12 }, { id: "a", round: 1 })], [12, 12, 12]);
 eq("what is left of the round's squares", [T.rideLeft(12, { fight: "a", round: 1, n: 5 }, { id: "a", round: 1 }), T.rideLeft(12, { fight: "a", round: 1, n: 12 }, { id: "a", round: 1 })], [7, 0]);
 eq("more carried than the line lifts", [T.tooHeavy(720, 721), T.tooHeavy(720, 720), T.tooHeavy(0, 5000)], [true, false, false]);
-eq("the compendium's lines", ["ascension-gun", "heavy-variable-blaster"].map(f => { const e = read("weapons/" + f).system.effects.find(x => x.tether > 0); return [e.action, e.tether, e.tetherSpeed, e.tetherRopes, e.tetherLifts ?? 0]; }), [["standard", 30, 12, 2, 720], ["standard", 30, 12, 2, 0]]);
+eq("the compendium's lines", ["ascension-gun", "heavy-variable-blaster"].map(f => { const e = read("weapons/" + f).system.effects.find(x => x.tether > 0); return [e.action, e.tether, e.tetherSpeed, e.tetherRopes, e.tetherLifts ?? 0]; }), [["standard", 30, 12, 2, 720], ["standard", 30, 12, 2, 720]]);
 // (The turn: a standard action is there once; a move action may be had for the standard one.)
 { const fresh = TU.freshActions(), fired = TU.spendAction(fresh, "standard").pool;
   eq("the dart, then no second one", [TU.spendAction(fresh, "standard").ok, TU.spendAction(fired, "standard").ok], [true, false]);

@@ -9,6 +9,7 @@ import { gainedBy } from "../prestige.mjs";
 import { carryLoad, carrySize, weightOf } from "../carry.mjs";
 import { upgradeSources } from "../upgrades.mjs";
 import { bladeForBlock } from "../parts.mjs";
+import { suitPenalty } from "../itemtargets.mjs";
 import { occupantPenalty } from "../vehicle.mjs";
 import { SAGA, hpMode } from "../config.mjs";
 
@@ -75,6 +76,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       hasDroidSystems: new f.BooleanField(),
       // Cybernetic prostheses: ion damage affects such a creature as it does a droid.
       cybernetic: new f.BooleanField(),
+      // It knows what electrum on a lightsaber's hilt stands for.
+      knowsElectrum: new f.BooleanField(),
       // What knocked the creature out: "stun" means the check to wake cannot kill it.
       downBy: new f.StringField({ required: true, blank: true, initial: "" }),
       // A Force tradition the character belongs to: its talent tree is then offered at level-up.
@@ -92,6 +95,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       apprentice: new f.SchemaField({ master: new f.StringField({ required: true, blank: true, initial: "" }), title: new f.StringField({ required: true, initial: "padawan", choices: ["padawan", "apprentice"] }), knighted: new f.BooleanField() }),
       credits: int(0, { min: 0 }),
       size: new f.StringField({ required: true, initial: "medium", choices: Object.keys(SAGA.sizes) }),
+      // What its body weighs, in kilograms, without what it carries. Null: not known.
+      bodyWeight: new f.NumberField({ required: true, nullable: true, initial: null, min: 0 }),
       abilities: new f.SchemaField(Object.fromEntries(
         Object.keys(SAGA.abilities).map(key => [key, new f.SchemaField({ value: int(10, { min: 0 }) })])
       )),
@@ -176,6 +181,9 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       source.hasDroidSystems ??= source.isDroid;
       delete source.isDroid;
     }
+    // A weight written among the details as a plain figure, before it had a field of its own. (Anything else written there stays as it is.)
+    const written = /^\s*(\d+(?:\.\d+)?)\s*(?:kg)?\s*$/i.exec((typeof source.details?.weight === "string") ? source.details.weight : "");
+    if ( written && (source.bodyWeight === undefined) ) source.bodyWeight = Number(written[1]);
     return super.migrateData(source);
   }
 
@@ -385,14 +393,15 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // Worn without proficiency in its type (or in that one suit by name), armor gives none of its equipment bonuses.
     const armorKnown = new Set(choicesOf("armorProficiency"));
     const proficientIn = item => armorKnown.has(item.system.armorType) || armorKnown.has(item.name.trim().toLowerCase());
-    const wornPieces = (itemTypes.armor ?? []).filter(item => item.system.equipped).map(item => proficientIn(item) ? item : {
+    // (Armor that is not working gives none of its bonuses, nor do its parts.)
+    const wornPieces = (itemTypes.armor ?? []).filter(item => item.system.equipped && !item.system.broken).map(item => proficientIn(item) ? item : {
       id: item.id, name: item.name, type: item.type,
       system: Object.create(item.system, { modifiers: { value: (item.system.modifiers ?? []).filter(m => (m.type ?? "").toLowerCase() !== "equipment") } })
     });
     // What a character has learned of the Force is theirs like a talent: techniques, secrets, and the traditions they belong to.
     const lore = [...(itemTypes.forceTechnique ?? []), ...(itemTypes.forceSecret ?? []), ...(itemTypes.forceTradition ?? []),
       // An upgrade counts while the item it is fitted to is in use: armor worn, anything else on the body.
-      ...upgradeSources(this.parent, host => (host.type === "armor") ? !!host.system.equipped : onBody(host))];
+      ...upgradeSources(this.parent, host => (host.type === "armor") ? (!!host.system.equipped && !host.system.broken) : onBody(host))];
     // What a weapon says of attacks and damage is said of attacks with that weapon, not of every weapon carried.
     const ownLines = item => !(item.system.modifiers ?? []).length ? item : {
       id: item.id, name: item.name, type: item.type,
@@ -400,7 +409,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
         (/^(attack|damage)\.|^critRange$/.test(m.target ?? "") && ![...(m.weaponNames ?? [])].length && !m.group && !m.heirloom) ? { ...m, weaponNames: new Set([`id:${item.id}`.toLowerCase()]) } : m) } })
     };
     // What the armor worn gives, for formulas that read it.
-    const suitNow = (itemTypes.armor ?? []).find(item => item.system.equipped && proficientIn(item) && (item.system.armorType !== "shield"));
+    const suitNow = (itemTypes.armor ?? []).find(item => item.system.equipped && !item.system.broken && proficientIn(item) && (item.system.armorType !== "shield"));
     this.wornArmor = { reflex: suitNow?.system.reflex ?? 0, fortitude: suitNow?.system.fortitude ?? 0 };
     const gear = [...moldFor("defense"), ...lore, ...((SAGA.options?.destinies === false) ? [] : (itemTypes.destiny ?? [])).filter(item => item.system.status === "fulfilled"), ...wornPieces, ...(itemTypes.weapon ?? []).filter(onBody).map(ownLines),
       ...(itemTypes.equipment ?? []).filter(item => onBody(item) && !item.system.rejected),
@@ -708,6 +717,9 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     if ( gravity?.fly ) this.movement.modes.fly = Math.max(this.movement.modes.fly ?? 0, pulled);
 
     d.reflex.armor = armor.worn ? armor.armorBonus : 0;
+    // A suit's own condition track weighs on its wearer's Reflex Defense alone, added to the wearer's own (itemtargets.mjs).
+    d.reflex.suit = suitPenalty(wornSuit);
+    d.reflex.suitName = d.reflex.suit ? wornSuit.name : "";
     // (Something on it may strip its equipment of what it gives Fortitude Defense.)
     if ( (this.modifiers?.totals?.["equipment.noFortitude"] ?? 0) > 0 ) armor.fortEquipment = 0;
     d.fortitude.armor = armor.fortEquipment;
@@ -719,7 +731,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // The Dexterity bonus now counted: what an attacker the creature is unaware of takes away.
     d.reflex.dexBonus = Math.max(0, dexToReflex);
     d.reflex.total = 10 + armor.reflexBase + dexToReflex + (armor.shieldReflex ?? 0) + d.reflex.classBonus + d.reflex.naturalArmor
-      + size.reflex + d.reflex.misc + bonus("defense.reflex") + this.conditionPenalty;
+      + size.reflex + d.reflex.misc + bonus("defense.reflex") + this.conditionPenalty + d.reflex.suit;
     d.fortitude.total = 10 + this.heroicLevel + mod(fortAbility) + d.fortitude.classBonus + armor.fortEquipment
       + d.fortitude.misc + bonus("defense.fortitude") + this.conditionPenalty;
     d.will.total = 10 + this.heroicLevel + (this.helpless ? -5 : mod("wis")) + d.will.classBonus + d.will.misc + bonus("defense.will")

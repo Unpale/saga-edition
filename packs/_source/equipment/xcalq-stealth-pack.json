@@ -36,17 +36,22 @@
       {
         "target": "skill.useComputer",
         "value": 5,
-        "condition": "on the opposed check when someone tries to locate, isolate or cut off your computer on a Galactic Alliance system",
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "when": [
+          "opposedCheck",
+          "allianceSystem"
+        ]
       }
     ],
     "effects": [],
     "rules": [],
     "description": "<p>Software for a computer used to slice Galactic Alliance systems: the system's automatic safeguards cannot trace, isolate or cut you off. If another character tries to do so, make opposed Use Computer checks with a +5 equipment bonus on yours.</p>",
     "stackable": false,
-    "size": "fine"
+    "size": "fine",
+    "hidesFrom": "alliance"
   },
   "effects": [],
   "folder": null,

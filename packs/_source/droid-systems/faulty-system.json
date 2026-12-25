@@ -45,9 +45,33 @@
         "value": -5,
         "formula": "",
         "type": "",
-        "condition": "Faulty System: using the faulty system or possession",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "when": [
+          "withChosen"
+        ]
+      },
+      {
+        "value": -5,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "withChosen"
+        ],
+        "action": "",
+        "target": "attack.all"
       }
     ],
     "effects": [],

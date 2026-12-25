@@ -135,6 +135,13 @@ const ask = (token, text, skill, call, by = "") => post(`<p>${esc(text)}</p>${bu
   ${button(`data-saga-caught="${esc(call)}"`, "fa-bolt", D("noCheck"))}`, { actor: token.actor, by });
 
 async function rollCheck(actor, skill, call, flavor) {
+  // A craft: whoever flies it, with what the craft adds. Its call goes on the card once it is made (`craftCheck`; less: what a protrusion beside it takes off).
+  if ( actor.type === "vehicle" ) {
+    const V = await import("./vehicle.mjs"), crew = V.crewNumbers(actor, V.occupantOf(actor, "pilot"));
+    const r = await V.crewCheck(actor, crew, { skill, role: "pilot", extra: (skill === "pilot") ? (crew.handling ?? 0) : 0, title: `${game.i18n.localize(`SAGA.Skill.${skill}`)}: ${flavor}` });
+    if ( r?.message ) await r.message.update({ [`flags.${ID}.craftCheck`]: { call, total: r.total, less: r.harder ?? 0 } });
+    return r?.message ?? null;
+  }
   const { promptCheck } = await import("./rolls.mjs"), s = actor.system.skills?.[skill];
   return s ? promptCheck(actor, { mod: s.total ?? 0, flavor: `${game.i18n.localize(`SAGA.Skill.${skill}`)}: ${flavor}`, targets: [`skill.${skill}`, "skill.all"], untrained: !s.trained,
     use: { call, resolve: () => ({ dc: null, notes: [], outcome: null, gains: null }) } }) : null;
@@ -143,7 +150,7 @@ async function rollCheck(actor, skill, call, flavor) {
 /** Totals judged and failed, by message: one raised afterwards is judged again. */
 const failed = new Map();
 async function judge(message, again = false) {
-  const r = message.flags?.[ID]?.roll;
+  const own = message.flags?.[ID]?.roll, craft = message.flags?.[ID]?.craftCheck, r = craft ? { ...own, call: craft.call, total: (own?.total ?? craft.total) - craft.less } : own;
   if ( !isGM() || !r || !Number.isFinite(r.total) ) return;
   if ( (r.tags ?? []).includes(SAGA.searchUse) ) return searched(message, r);
   const [what, sceneId, kind, id, tokenId, i] = String(r.call ?? "").split(":");
@@ -379,14 +386,26 @@ export function flowAt(token) {
   return r ? Number(zoneData(r).flow) : null;
 }
 /** What the hazards of a trap room make of its ground: kept on the room, so that a move can be priced without looking them up. */
-export const groundFrom = hazards => ({ rough: hazards.some(h => !!h.rough), with: hazards.find(h => h.flowWith > 0)?.flowWith ?? 0, against: hazards.find(h => h.flowAgainst > 0)?.flowAgainst ?? 0 });
+export const groundFrom = hazards => ({ rough: hazards.some(h => !!h.rough), with: hazards.find(h => h.flowWith > 0)?.flowWith ?? 0, against: hazards.find(h => h.flowAgainst > 0)?.flowAgainst ?? 0,
+  // (Cover its squares give, what its protrusions add to the DC of Pilot checks beside them, and what a craft's weapons are worth inside.)
+  cover: hazards.some(h => !!h.givesCover), pilotDc: Math.max(0, ...hazards.map(h => h.pilotDcBeside ?? 0)),
+  out: [...new Set(hazards.flatMap(h => [...(h.weaponsOut ?? [])]))], worse: [...new Set(hazards.flatMap(h => [...(h.weaponsWorse ?? [])]))], worseBy: Math.min(0, ...hazards.map(h => h.weaponsWorseBy ?? 0)) });
+const PLAIN = groundFrom([]);
 async function groundSync(region) {
   const z = zoneData(region);
   if ( !z || !isGM() || !region.parent ) return;
-  const now = (z.does === "hazard") ? groundFrom((await zoneHazards(region.parent, region)).map(h => h.system)) : { rough: false, with: 0, against: 0 };
-  if ( JSON.stringify(now) !== JSON.stringify(z.ground ?? { rough: false, with: 0, against: 0 }) ) await region.update({ [`flags.${ID}.danger.ground`]: now });
+  const now = (z.does === "hazard") ? groundFrom((await zoneHazards(region.parent, region)).map(h => h.system)) : PLAIN, was = { ...PLAIN, ...(z.ground ?? {}) };
+  if ( Object.keys(now).some(k => JSON.stringify(now[k]) !== JSON.stringify(was[k])) ) await region.update({ [`flags.${ID}.danger.ground`]: now });
 }
 globalThis.SAGA_groundZones = token => zonesOf(token?.parent).filter(r => { const z = zoneData(r); return z.on && z.ground && (z.ground.rough || z.ground.with || z.ground.against); }).map(r => ({ region: r, ...zoneData(r).ground, flow: zoneData(r).flow ?? null }));
+/** What the ground of the trap rooms a token is in does, each with its room's name; beside: also of those it is next to. */
+globalThis.SAGA_groundAt = (token, beside = false) => {
+  const t = token?.document ?? token;
+  if ( !t?.parent ) return [];
+  const as = beside ? { width: Math.max(1, Math.round(t.width)) + 2, height: Math.max(1, Math.round(t.height)) + 2, elevation: t.elevation ?? 0 } : t;
+  return zonesOf(t.parent).filter(r => zoneData(r).on && zoneData(r).ground && onFloor(r, t) && within(r, middle(t), as)).map(r => ({ name: r.name, protrudes: !!zoneData(r).protrudes, ...zoneData(r).ground }));
+};
+const onFloor = (region, token) => !region.levels?.size || !token.level || region.levels.has(token.level);
 
 /** The hazards of a trap room, at the station's level. */
 async function zoneHazards(scene, region) {
@@ -588,6 +607,8 @@ export const wireSets = scene => [["alarm", D("sets.alarm")], ["tell", D("sets.t
 /** Called at init, after the consoles. */
 export function registerDangers() {
   for ( const hook of ["createRegion", "updateRegion"] ) Hooks.on(hook, region => { groundSync(region); });
+  // (A hazard changed since its room was laid down.)
+  Hooks.on("canvasReady", canvas => { for ( const r of zonesOf(canvas.scene) ) groundSync(r); });
   Hooks.on("moveToken", (token, movement, options) => { if ( !options?.sagaPushed ) moved(token, movement); });
   Hooks.on("updateCombat", async (combat, changed, options) => {
     if ( !isGM() || !(("turn" in changed) || ("round" in changed)) || (options?.direction === -1) || !combat.started ) return;
@@ -609,7 +630,7 @@ export function registerDangers() {
   Hooks.on("createChatMessage", message => { judge(message); fired(message); });
   // (An explosion on the map: warmth and noise to the sensors that read the place.)
   Hooks.on("deleteRegion", (region, options) => { const b = options?.sagaBoom; if ( isGM() && b && region.parent ) noiseAt(region.parent, { x: b.x, y: b.y }, { heat: true, source: D("explosion") }); });
-  Hooks.on("updateChatMessage", message => { if ( failed.has(message.id) || looked.has(message.id) ) judge(message, true); });
+  Hooks.on("updateChatMessage", (message, change) => { if ( change.flags?.[ID]?.craftCheck ) judge(message); else if ( failed.has(message.id) || looked.has(message.id) ) judge(message, true); });
   Hooks.on("renderChatMessageHTML", (message, html) => {
     for ( const b of html.querySelectorAll("[data-saga-slip]") ) {
       const actor = fromUuidSync(b.dataset.actor);

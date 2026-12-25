@@ -47,17 +47,15 @@ export const hostNumbers = (formula, host) => String(formula ?? "").replace(/@ho
 /** A part's line that exists only on an item of certain sizes. */
 export const fitsHostSize = (line, host) => { const only = [...(line?.hostSizes ?? [])]; return !only.length || only.includes(host?.size ?? ""); };
 
-/** A thing that takes a hit: what it has taken so far and the blow, its damage reduction off. */
-export function thingTakes({ hp = 0, dr = 0 }, hurt, amount) {
-  const through = Math.max(0, amount - dr), now = (hurt ?? 0) + through;
-  return { through, hurt: now, broken: (hp > 0) && (now >= hp) };
-}
-
 /** The figures a suit takes a hit with: a weapon's of its wearer's size, or its own as an object. */
 export function hitFigures(how, armor, wearerSize) {
   const row = (how === "weapon") ? (SAGA.objects.weapon[wearerSize] ?? SAGA.objects.manufactured[wearerSize]) : null;
-  return row ? { hp: row.hp, dr: row.dr } : { hp: armor?.objectHp ?? 0, dr: armor?.objectDr ?? 0 };
+  return row ? { dr: row.dr, hp: row.hp, threshold: row.threshold, strength: row.strength, breakDc: row.breakDc }
+    : { dr: armor?.objectDr ?? 0, hp: armor?.objectHp ?? 0, threshold: armor?.objectThreshold ?? 0, strength: armor?.objectStrength ?? 0, breakDc: armor?.objectBreak ?? 0 };
 }
+
+/** What of a creature's damage reaches a thing: stun does nothing to it, ion damage half (as objects.mjs has it for things on the map). */
+export const harmsThing = (amount, kind = "", types = []) => ((kind === "stun") || types.includes("stun")) ? 0 : (kind === "ion") ? Math.floor(amount / 2) : amount;
 
 /** The descriptors of the spent powers a natural roll gives back, by the Dark Side Score. `lines`: the creature's "power.regainOn" lines that count (value: the natural roll; onlyFor: the descriptors; when: hasDarkSide / noDarkSide). */
 export function regainedBy(lines, natural, darkSide) {
@@ -148,13 +146,16 @@ export function tooHot(item) {
 
 /** A weapon or armor that is not working, with nothing half-done on it: an hour and the Repair check put it right. */
 export async function repairBroken(actor, item, mechanics) {
+  // (Damaged as an object, it is repaired as one: hit points back, its steps gone.)
+  const { hurtOf, repairItem } = await import("./itemtargets.mjs"), h = hurtOf(item.flags);
+  if ( h.destroyed || h.taken || h.steps ) return repairItem(actor, item);
   const { findUse } = await import("./skilluse.mjs"), use = findUse(SAGA.blade.repairUse, actor), dc = use?.system?.dc ?? use?.dc ?? 20, time = use?.system?.time ?? use?.time ?? "";
   const go = await foundry.applications.api.DialogV2.confirm({ window: { title: P("repairTitle", { item: item.name }), icon: "fa-solid fa-screwdriver-wrench" }, rejectClose: false, content: `<p>${esc(P("repairHint", { item: item.name, dc, time }))}</p>` });
   if ( !go ) return;
   const mended = await mechanics(actor, P("repairing", { item: item.name }), dc);
   if ( mended === null ) return;
   if ( !mended ) return say(actor, P("repairFailed", { name: actor.name, item: item.name }));
-  await item.update({ "system.broken": false, [`flags.${ID}.hurt`]: 0 });
+  await item.update({ "system.broken": false });
   const { logHistory } = await import("./history.mjs");
   await logHistory(item, P("logRepaired", { name: actor.name }));
   return say(actor, P("repaired", { name: actor.name, item: item.name }));
@@ -174,19 +175,37 @@ export function partAnswers(actor, part, ev) {
   const s = part.system, host = s.fittedTo ? actor.items.get(s.fittedTo) : null;
   if ( !host || s.off || (s.activatable && !s.active) ) return false;
   if ( host.type === "weapon" ) return !!ev.weapon && (ev.weapon === host.id);
-  return (host.type === "armor") ? !!host.system.equipped : true;
+  return (host.type === "armor") ? (!!host.system.equipped && !host.system.broken) : true;
 }
 
-/** An effect that turned damage away was a suit's own ("the armor takes the hit"): the suit takes it. Returns the line for the card, or "". */
-export async function hitToItem(actor, effect, amount, { lightsaber = false } = {}) {
+/**
+ * An effect that turned damage away was a suit's own ("the armor takes the hit"): the suit takes it, as an object that was hit does
+ * (its hit points, and a step down its condition track for damage that reaches its threshold).
+ * @returns {Promise<{line: string, was: object}|null>} the line for the card, and how the suit was before (undoing the damage puts it back)
+ */
+export async function hitToItem(actor, effect, amount, { lightsaber = false, lessDR = 0, kind = "", types = [] } = {}) {
   const part = effect?.origin ? fromUuidSync(effect.origin) : null, how = (part?.type === "upgrade") ? part.system.takesHitsAs : "";
   const armor = how ? actor.items.get(part.system.fittedTo) : null;
-  if ( !armor || !(amount > 0) ) return "";
-  const f = hitFigures(how, armor.system, actor.system.size), holds = partsOn(armor).some(u => u.system.holdsReduction);
-  const now = thingTakes({ hp: f.hp, dr: (lightsaber && !holds) ? 0 : f.dr }, armor.getFlag(ID, "hurt") ?? 0, amount);
-  await armor.update({ [`flags.${ID}.hurt`]: now.hurt, ...(now.broken ? { "system.broken": true } : {}) });
-  if ( now.broken ) { const { logHistory } = await import("./history.mjs"); await logHistory(armor, P("logBroken")); }
-  return P(now.broken ? "armorBroken" : "armorTook", { armor: armor.name, n: now.through, left: Math.max(0, f.hp - now.hurt), hp: f.hp });
+  if ( !armor || !(amount > 0) ) return null;
+  const { figuresOf, hurtOf, hurtItem, suitPenalty } = await import("./itemtargets.mjs"), { hitStretch } = await import("./walls.mjs");
+  const stats = figuresOf(armor), had = hurtOf(armor.flags), holds = partsOn(armor).some(u => u.system.holdsReduction);
+  if ( !stats ) return null;
+  const was = { item: armor.id, ...had, broken: !!armor.system.broken, active: !!armor.system.active };
+  const now = hitStretch(stats, had, harmsThing(amount, kind, types), lightsaber && !holds, lessDR);
+  await hurtItem(armor, now);
+  if ( now.down ) { const { logHistory } = await import("./history.mjs"); was.logged = P(now.destroyed ? "logDestroyed" : "logBroken"); await logHistory(armor, was.logged); }
+  const line = P(now.destroyed ? "armorDestroyed" : now.down ? "armorBroken" : "armorTook", { armor: armor.name, n: now.dealt, left: Math.max(0, stats.hp - now.taken), hp: stats.hp });
+  return { line: (!now.down && (now.steps > had.steps)) ? `${line} ${P("armorStep", { penalty: suitPenalty(armor) })}` : line, was };
+}
+
+/** The suit as it was before it took that hit: the damage was undone. */
+export async function suitBack(actor, was) {
+  const armor = was ? actor.items.get(was.item) : null;
+  if ( !armor ) return;
+  // (With the line its history got of it.)
+  const lines = (armor.system.history ?? []).map(e => ({ on: e.on, who: e.who, text: e.text })), at = was.logged ? lines.findLastIndex(e => e.text === was.logged) : -1;
+  if ( at >= 0 ) { lines.splice(at, 1); await armor.update({ "system.history": lines }); }
+  return armor.update({ [`flags.${ID}.object`]: { taken: was.taken, steps: was.steps, destroyed: was.destroyed }, "system.broken": was.broken, "system.active": was.active });
 }
 
 /**

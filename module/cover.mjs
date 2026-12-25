@@ -94,7 +94,7 @@ function gap(a, b) {
  * @param {{x,y,w,h, name?:string}[]} [o.creatures]  The spaces of every other creature
  * @param {boolean} [o.melee]        A melee attack: a creature bigger than one square may count from any one of its squares
  * @returns {{level: "none"|"cover"|"improved"|"total", reasons: string[], adjacent: boolean}}
- *   reasons: what gives the cover, as "wall", "low", "improved" or "creature:<name>"
+ *   reasons: what gives the cover, as "wall", "low", "improved", "creature:<name>" or "terrain" (squares that give cover by themselves)
  */
 export function coverBetween({ attacker, target, grid, walls = [], creatures = [], melee = false }) {
   const adjacent = gap(attacker, target) < EPS;
@@ -127,7 +127,7 @@ export function coverBetween({ attacker, target, grid, walls = [], creatures = [
           else { blocked = true; level = Math.max(level, 1); reasons.add("wall"); }
         }
         for ( const creature of creatures ) {
-          if ( throughRect(c, t, creature) ) { level = Math.max(level, creature.better ? 2 : 1); reasons.add(`creature:${creature.name ?? ""}`); }
+          if ( throughRect(c, t, creature) ) { level = Math.max(level, creature.better ? 2 : 1); reasons.add(creature.terrain ? "terrain" : `creature:${creature.name ?? ""}`); }
         }
         if ( blocked ) blockedLines++;
       }
@@ -217,6 +217,32 @@ function sceneInputs(scene, level, exclude = [], sheltered = null) {
   return { grid, walls, creatures };
 }
 
+/**
+ * The squares between two spaces that give cover by themselves (a trap room whose hazard says so: asteroids, debris), a run along each row as one
+ * rectangle. The squares the attacker is in are none: it shoots out of them, neither into nor through.
+ */
+function terrainRects(scene, level, attacker, target) {
+  const grid = scene.grid.size, rooms = [...(scene.regions ?? [])].filter(r => { const z = r.flags?.[ID]?.danger; return z?.on && z.ground?.cover && (!r.levels?.size || !level || r.levels.has(level)); });
+  if ( !rooms.length ) return [];
+  const out = [], i0 = Math.floor(Math.min(attacker.x, target.x) / grid + EPS), i1 = Math.ceil(Math.max(attacker.x + attacker.w, target.x + target.w) / grid - EPS);
+  const j0 = Math.floor(Math.min(attacker.y, target.y) / grid + EPS), j1 = Math.ceil(Math.max(attacker.y + attacker.h, target.y + target.h) / grid - EPS);
+  const mine = (x, y) => (x > attacker.x) && (x < attacker.x + attacker.w) && (y > attacker.y) && (y < attacker.y + attacker.h);
+  for ( let j = j0; j < j1; j++ ) for ( let i = i0, from = null; i <= i1; i++ ) {
+    const x = (i + 0.5) * grid, y = (j + 0.5) * grid, on = (i < i1) && !mine(x, y) && rooms.some(r => r.testPoint({ x, y, elevation: attacker.elevation ?? 0 }));
+    if ( on ) from ??= i;
+    else if ( from !== null ) { out.push({ x: from * grid, y: j * grid, w: (i - from) * grid, h: grid, terrain: true }); from = null; }
+  }
+  return out;
+}
+
+/** The cover a craft has from another for the squares alone that lie between them: what vehicle combat takes of the map. */
+export function terrainCover(attacker, target) {
+  const scene = attacker?.parent;
+  if ( !scene || (target?.parent !== scene) ) return { level: "none", reasons: [] };
+  const grid = scene.grid.size, a = tokenRect(attacker, grid), t = tokenRect(target, grid);
+  return coverBetween({ attacker: a, target: t, grid, creatures: terrainRects(scene, attacker.level, { ...a, elevation: attacker.elevation }, t) });
+}
+
 /** Whether two tokens stand on the same floor of their scene. */
 export const sameFloor = (a, b) => !a?.level || !b?.level || (a.level === b.level);
 
@@ -231,7 +257,9 @@ export function coverForTokens(attacker, target, { melee = false } = {}) {
   const scene = attacker.parent;
   if ( !scene || (target.parent !== scene) ) return { level: "none", reasons: [], adjacent: false };
   const { grid, walls, creatures } = sceneInputs(scene, attacker.level, [attacker, target], target);
-  const found = coverBetween({ attacker: tokenRect(attacker, grid), target: tokenRect(target, grid), grid, walls, creatures, melee });
+  const a = tokenRect(attacker, grid), t = tokenRect(target, grid);
+  creatures.push(...terrainRects(scene, attacker.level, { ...a, elevation: attacker.elevation }, t));
+  const found = coverBetween({ attacker: a, target: t, grid, walls, creatures, melee });
   // (The shelter of a friendly craft: module/fleet.mjs.)
   return ((found.level === "none") && globalThis.SAGA_sheltered?.(attacker, target)) ? { ...found, level: "cover", reasons: [...found.reasons, "shelter"] } : found;
 }
@@ -246,7 +274,8 @@ export function coverFromPoint(point, target, ignore = []) {
   const scene = target.parent;
   if ( !scene ) return { level: "none", reasons: [], adjacent: false };
   const { grid, walls, creatures } = sceneInputs(scene, target.level, [target, ...ignore]);
-  return coverBetween({ attacker: { x: point.x, y: point.y, w: 0, h: 0 }, target: tokenRect(target, grid), grid, walls, creatures });
+  const a = { x: point.x, y: point.y, w: 0, h: 0 }, t = tokenRect(target, grid);
+  return coverBetween({ attacker: a, target: t, grid, walls, creatures: [...creatures, ...terrainRects(scene, target.level, { ...a, elevation: target.elevation }, t)] });
 }
 
 /** A token's space on its scene, in pixels. */

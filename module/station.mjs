@@ -43,6 +43,7 @@ export function refreshStation() {
   const st = stationOf(scene), left = st.alarm ? st.alarm.end - game.time.worldTime : 0, list = consolesOf(scene);
   panel.innerHTML = `<div class="top"><i class="fa-solid fa-grip-vertical grip" inert></i><b>${esc(K("station"))}</b><button type="button" class="fold" data-close aria-label="${esc(K("close"))}"><i class="fa-solid fa-xmark" inert></i></button></div>
     <h4>${esc(K("level"))}</h4><div class="chips level">${chip(false, `data-cl="-1" aria-label="${esc(K("lower"))}"`, "−")}<span class="cl">${st.cl}</span>${chip(false, `data-cl="1" aria-label="${esc(K("higher"))}"`, "+")}<small>${esc(K("dcs", { medium: dcOf(scene, "medium"), moderate: dcOf(scene, "moderate"), hard: dcOf(scene, "hard") }))}</small></div>
+    <h4>${esc(K("whose"))}</h4><div class="chips">${["", "alliance"].map(k => chip((st.owner ?? "") === k, `data-owner="${k}"`, esc(K(`owner.${k || "other"}`)))).join("")}</div>
     <h4>${esc(K("alert"))}</h4><div class="chips">${[0, 1, 2].map(i => chip(st.alert === i, `data-alert="${i}"`, esc(K(`alerts.${i}`)))).join("")}</div>
     <h4>${esc(K("alarm"))}</h4>${st.alarm ? `<div class="chips"><span class="left">${esc((left > 0) ? leftText(left) : K("here"))}</span><small>${esc(K((st.alarm.level === 1) ? "techniciansCome" : "guardsCome"))}</small>${chip(false, "data-hush", esc(K("callOff")))}</div>`
       : `<div class="chips">${[1, 2, 3].map(i => chip(false, `data-alarm="${i}"`, esc(K("alarmLevel", { n: i })))).join("")}</div>`}
@@ -53,6 +54,7 @@ export function refreshStation() {
   const on = (sel, fn) => panel.querySelectorAll(sel).forEach(el => el.addEventListener("click", () => fn(el))), idOf = el => el.closest("[data-id]").dataset.id;
   on("[data-close]", closeStation);
   on("[data-cl]", el => setStation(scene, { cl: Math.clamp(st.cl + Number(el.dataset.cl), 1, 20) }));
+  on("[data-owner]", el => setStation(scene, { owner: el.dataset.owner }));
   on("[data-alert]", el => setStation(scene, { alert: Number(el.dataset.alert) }));
   on("[data-alarm]", el => soundAlarm(scene, Number(el.dataset.alarm)));
   on("[data-hush]", () => silenceAlarm(scene));
@@ -95,7 +97,7 @@ class ZoneSettings extends foundry.applications.api.ApplicationV2 {
     const pick = (name, options, now) => `<select name="${name}">${options.map(([v, l]) => `<option value="${v}"${(String(now) === String(v)) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
     return `<div class="body">${row("name", `<input type="text" name="name" value="${esc(this.region.name)}">`)}${row("does", pick("does", ["hazard", "alarm", "tell"].map(k => [k, D(`doing.${k}`)]), z.does))}
       ${(z.does === "hazard") ? `<h4>${esc(D("hazards"))}</h4><ul class="switches">${z.hazards.map((h, i) => `<li><span>${esc(h)}</span><button type="button" class="fold" data-less="${i}" aria-label="${esc(K("drop"))}"><i class="fa-solid fa-xmark" inert></i></button></li>`).join("")}</ul><div class="chips">${chip(false, "data-more", esc(D("addHazard")))}</div>` : ""}
-      ${row("strikes", pick("spares", [["", D("whom.all")], ["others", D("whom.party")], ["party", D("whom.others")]], z.spares))}${row("now", pick("on", [[1, D("on")], [0, D("off")]], z.on ? 1 : 0))}${(z.does === "hazard") ? `<label class="set"><span>${esc(game.i18n.localize("SAGA.Hazard.flow"))}</span>${pick("flow", [["", game.i18n.localize("SAGA.Hazard.flowNone")], ...[0, 90, 180, 270].map(d => [d, game.i18n.localize(`SAGA.Hazard.flowWay.${d}`)])], z.flow ?? "")}</label>` : ""}${row("players", pick("seen", [[0, D("hidden")], [1, D("shown")]], z.seen ? 1 : 0))}
+      ${row("strikes", pick("spares", [["", D("whom.all")], ["others", D("whom.party")], ["party", D("whom.others")]], z.spares))}${row("now", pick("on", [[1, D("on")], [0, D("off")]], z.on ? 1 : 0))}${(z.does === "hazard") ? `<label class="set"><span>${esc(game.i18n.localize("SAGA.Hazard.flow"))}</span>${pick("flow", [["", game.i18n.localize("SAGA.Hazard.flowNone")], ...[0, 90, 180, 270].map(d => [d, game.i18n.localize(`SAGA.Hazard.flowWay.${d}`)])], z.flow ?? "")}</label>` : ""}${((z.does === "hazard") && (z.ground?.pilotDc > 0)) ? row("squares", pick("protrudes", [["", D("smooth")], ["1", D("protrudes", { n: z.ground.pilotDc })]], z.protrudes ?? "")) : ""}${row("players", pick("seen", [[0, D("hidden")], [1, D("shown")]], z.seen ? 1 : 0))}
       <div class="chips last">${chip(false, "data-gone", esc(K("takeOff")))}</div></div>`;
   }
   _replaceHTML(result, content) {

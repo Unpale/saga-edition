@@ -28,6 +28,7 @@ import { placeOf } from "./near.mjs";
 import { camerasOf, eyeOf, seesOf, watchedFrom, followWatch, registerCameras } from "./cameras.mjs";
 import { powerless, zonesFor, flipZone, atDevice, registerDangers } from "./dangers.mjs";
 import { registerSnares } from "./snares.mjs";
+import { rollModifiers } from "./modifiers.mjs";
 import { COMMANDS, FRIENDLY, HELPFUL, weigh, wayTo, accessResult, alarmLevel, alertAfter, responseOf, downloadTime } from "./slicing.mjs";
 
 const ID = "saga-edition";
@@ -266,6 +267,17 @@ async function carryOut(scene, con, actor, raw, roll) {
     case "bye": say(con, "bye"); talk.over = true; return;
     case "access": {
       const r = accessResult(SAGA.consoles[con.kind].way, at, roll.total - (dcOf(scene, con.how || SAGA.consoles[con.kind].how) + harder));
+      // (Hidden from this owner's safeguards, they are neither traced nor cut off; whoever works against them by hand has to win the opposed check.)
+      const hides = [...actor.items].some(i => i.system.hidesFrom && (i.system.hidesFrom === stationOf(scene).owner) && ["worn", "held", "carried"].includes(i.system.carry ?? "carried") && !i.system.broken);
+      if ( hides && (r.locked || r.told || r.alarm) ) {
+        let kept = true;
+        if ( con.operator ) {
+          roll.against ??= (await new foundry.dice.Roll("1d20 + @b", { b: Number(con.operator.bonus) || 0 }).evaluate()).total;
+          kept = (roll.total + rollModifiers(actor.system.modifiers?.reminders ?? [], ["skill.useComputer"], "", { when: ["opposedCheck", "allianceSystem"] }).bonus) >= roll.against;
+        }
+        if ( kept ) Object.assign(r, { locked: false, told: false, alarm: 0 });
+        note(con, K(kept ? "feed.hidden" : "feed.notHidden", { name: talk.name }));
+      }
       con.attitudes = { ...(con.attitudes ?? {}), [actor.id]: r.attitude };
       con.locked = r.locked;
       say(con, r.locked ? "out" : !r.ok ? "fail" : (r.attitude >= FRIENDLY) ? "in" : "hi", { attitude: r.attitude, sound: r.ok ? "granted" : "denied" });

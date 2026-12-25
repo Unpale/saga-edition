@@ -61,6 +61,9 @@ export function ownBurst(w, band, trained = false) {
 /** Whether a burst the one firing has of their own adds no dice with this weapon at that range: beyond the reach of the weapon's own burst, where the weapon says so. */
 export const burstPlain = (w, band) => !!w?.burstOwn?.farPlain && (w.burstOwn.bands > 0) && (band >= w.burstOwn.bands);
 
+/** What such a burst's own cost on the attack is changed by with that weapon: what the weapon asks of one who has a burst, in place of what the burst costs. */
+export const burstEases = (w, cost) => (w?.burstOwn?.farPlain && (cost < 0)) ? (w.burstOwn.trained ?? 0) - cost : 0;
+
 /** What changing a craft's mode costs (set up to fire, or under way again): null where its statistics give no action for it. */
 export const modeCost = s => (s?.firingMode && s.firingAction) ? { kind: s.firingAction, times: Math.max(1, s.firingTimes ?? 1) } : null;
 

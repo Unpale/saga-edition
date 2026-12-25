@@ -65,7 +65,7 @@
         "value": 2,
         "formula": "",
         "type": "circumstance",
-        "condition": "everyone you address knows what the electrum detail stands for",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "skillUse": "",
@@ -74,7 +74,9 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
+        "when": [
+          "targetKnowsElectrum"
+        ],
         "state": [],
         "onlyFor": [],
         "on": "",

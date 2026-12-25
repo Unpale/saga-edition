@@ -11,6 +11,8 @@
  *   gear     the items it was made of, given back when it is picked up; seen: whether the players know of it
  *   beam     a laser mine's line: { from, to, squares }: the square it lies in, the middle of the square its beam ends at, every square of the line
  *   side     the side (a token disposition) of the craft a launcher laid it from
+ *   fixed    what it is fastened to: { token, dx, dy }, with how far its centre is from that token's corner; it goes where that goes
+ *   links    the regions of the mines linked with it: they go off with it, each by itself
  *   program  what a mine that is programmed was told to react to: { within, sizes, least, dc, ok }; ok once the check to program it was made
  *
  * A player's client asks and rolls; the GM's client puts things down, judges the checks and does the explosions. Which gear is a timer or a
@@ -103,7 +105,31 @@ export function meetsProgram(program, { size = "", count = 1 } = {}) {
   return (!sizes.length || sizes.includes(size)) && (count >= Math.max(1, program.least || 1));
 }
 
+/** Whether it can be fastened to something of that kind and size: only what its `fixesTo` names, of `fixesFrom` at least (a thing: of any size; a craft larger than any creature is large enough). */
+export function mayFix(h, { kind = "", size = "" } = {}) {
+  if ( ![...(h?.fixesTo ?? [])].includes(kind) ) return false;
+  const order = Object.keys(SAGA.sizes), at = order.indexOf(size), least = order.indexOf(h.fixesFrom ?? "");
+  return (kind === "object") || (least < 0) || ((at < 0) ? (kind === "vehicle") : (at >= least));
+}
+
+/** Every mine that goes off when this one does: those linked with it, those linked with them, itself first. links: id to the ids it is linked with. */
+export function linkedWith(id, links) {
+  const out = [id];
+  for ( const at of out ) for ( const next of (links.get(at) ?? []) ) if ( links.has(next) && !out.includes(next) ) out.push(next);
+  return out;
+}
+
+/** An area moved by so much. */
+export const areaMoved = (area, dx, dy) => ({ ...area, ...Object.fromEntries(["centre", "origin", "from", "to"].filter(k => Number.isFinite(area?.[k]?.x)).map(k => [k, { ...area[k], x: area[k].x + dx, y: area[k].y + dy }])) });
+
 /* -------------------------------------------- */
+
+const kindOf = t => (t.actor.type === "vehicle") ? "vehicle" : (t.actor.system.noConstitution || t.actor.system.hasDroidSystems) ? "droid" : "creature";
+/** The kind of thing a token is for what is fastened to it. */
+const fixKind = t => ({ kind: t.flags?.[ID]?.thing ? "object" : kindOf(t), size: t.actor?.system.size ?? "" });
+/** What a charge set by this token may be fastened to: whatever it is next to. The GM without one: what is targeted. */
+const fixable = (h, token) => [...(h.fixesTo ?? [])].length ? (token ? token.parent.tokens.filter(t => (t !== token) && t.actor && !t.hidden && (!t.level || !token.level || (t.level === token.level)) && (squaresApartOf(token, t) <= 1)) : [...game.user.targets].map(t => t.document)).filter(t => t.actor && (game.user.isGM || mayFix(h, fixKind(t)))) : [];
+const squaresApartOf = (a, b) => { const g = a.parent.grid.size, s = spaceOf(a), t = spaceOf(b); return Math.round(Math.max(s.x - (t.x + t.w), t.x - (s.x + s.w), s.y - (t.y + t.h), t.y - (s.y + s.h), -g) / g) + 1; };
 
 const tokenOf = actor => actor?.token ?? actor?.getActiveTokens?.(false, true)?.find(t => t.parent === canvas.scene) ?? null;
 /** A character's timers or triggers. (A copy made before the field was goes by what it was copied from.) */
@@ -113,7 +139,7 @@ async function detonators(actor, kind) {
 }
 
 /** How it is to be set: asked once. */
-async function askSet({ hazard, actor, most, token, extras = [] }) {
+async function askSet({ hazard, actor, most, token, extras = [], onto = [] }) {
   const h = hazard.system, mine = h.explosive === "mine", gm = game.user.isGM, has = { timer: (await detonators(actor, "timer")).length, trigger: (await detonators(actor, "trigger")).length };
   const ways = [...(mine ? ["own"] : []), "timer", "trigger"], open = w => (w === "own") || gm || has[w];
   const usual = ways.find(open) ?? ways[0];
@@ -125,6 +151,7 @@ async function askSet({ hazard, actor, most, token, extras = [] }) {
       <div class="form-group" data-for="timer"><label>${esc(X("after"))}</label><div class="form-fields"><input type="number" name="n" min="1" step="1" value="5"><select name="unit"><option value="6">${esc(X("rounds"))}</option><option value="60">${esc(X("minutes"))}</option></select></div></div>
       ${!mine && (most > 1) ? `<div class="form-group"><label>${esc(X("together"))}</label><div class="form-fields"><input type="number" name="count" min="1" max="${most}" step="1" value="1"><span class="readout" data-dice></span></div></div>` : ""}
       <div data-for="timer trigger"><h4>${esc(X("hard"))}</h4><div class="chips set">${SAGA.charges.disarmChoices.map((dc, i) => chip("dc", dc, !i, `${dc} <small>${esc(X("setsAt", { dc: setDcFor(dc) }))}</small>`)).join("")}</div></div>
+      ${onto.length ? `<h4>${esc(X("fixedTo"))}</h4><div class="chips set">${chip("fixed", "", true, esc(X("placing.no")))}${onto.map(t => chip("fixed", t.id, false, esc(t.name))).join("")}</div>` : ""}
       <h4>${esc(X("against"))}</h4><div class="chips set">${place.map(p => chip("place", p, !p, esc(X(`placing.${p || "no"}`)))).join("")}</div>
       ${extras.length ? `<h4>${esc(X("extra"))}</h4><div class="chips">${extras.map((e, i) => `<label class="saga-chip"><input type="checkbox" name="extra.${i}"><span>${esc(e.short)} <small>+${e.value}d</small></span></label>`).join("")}</div>` : ""}
       ${mine && (h.programDc > 0) ? `<div data-for="own"><h4>${esc(X("program.title"))}</h4>
@@ -158,8 +185,11 @@ export async function setExplosive(hazard, { actor = null, item = null, at = nul
   if ( !token && !gm ) return refuse(X("noToken", { name: actor?.name ?? "" }));
   const most = item?.system.stackable ? Math.max(0, item.system.quantity) : 1;
   if ( !most ) return refuse(X("noneLeft", { name: item.name }));
-  const extras = await chargeExtras(actor, hazard.system.explosive), how = await askSet({ hazard, actor, most: gm && !item ? 20 : most, token, extras });
+  const extras = await chargeExtras(actor, hazard.system.explosive), how = await askSet({ hazard, actor, most: gm && !item ? 20 : most, token, extras, onto: fixable(hazard.system, token) });
   if ( !how ) return;
+  // What it is fastened to: a player is offered only what it holds on, the GM is told.
+  const holder = how.fixed ? canvas.scene.tokens.get(how.fixed) : null;
+  if ( holder && !mayFix(hazard.system, fixKind(holder)) && !refuse(X("noHold", { what: hazard.name, name: holder.name })) ) return;
   const by = how.by ?? "own", checks = !!actor && (by !== "own");
   if ( checks && !gm && !actor.system.skills.mechanics?.trained ) return refuse(X("untrained", { name: actor.name }));
   const h = plain(hazard), s = h.system, count = Math.max(1, Math.min(gm && !item ? 20 : most, Math.floor(Number(how.count) || 1)));
@@ -169,10 +199,12 @@ export async function setExplosive(hazard, { actor = null, item = null, at = nul
   // Where: beside whoever sets it. The squares it will reach follow the pointer.
   let area = null;
   while ( !area ) {
-    area = (at && (s.area === "burst") && !how.shape) ? { kind: "burst", radius: s.areaRadius, centre: canvas.grid.getSnappedPoint(at, { mode: CONST.GRID_SNAPPING_MODES.VERTEX }) } : await placeHazard(s, how.shape ?? "");
+    // (Fastened to something, a burst starts at the corner of it nearest whoever sets it.)
+    area = (holder && (s.area === "burst") && !how.shape) ? { kind: "burst", radius: s.areaRadius, centre: cornerBy(holder, token) } : (at && (s.area === "burst") && !how.shape) ? { kind: "burst", radius: s.areaRadius, centre: canvas.grid.getSnappedPoint(at, { mode: CONST.GRID_SNAPPING_MODES.VERTEX }) } : await placeHazard(s, how.shape ?? "");
     if ( !area ) return clearArea();
     const spot = area.centre ?? area.origin;
-    if ( token && (squaresTo(spaceOf(token), spot, canvas.grid.size) > 1) && !refuse(X("beside", { name: actor.name })) ) { if ( at ) return clearArea(); area = null; }
+    if ( holder && (squaresTo(spaceOf(holder), spot, canvas.grid.size) > 0) ) { ui.notifications.warn(X("onIt", { name: holder.name })); area = null; continue; }
+    if ( !holder && token && (squaresTo(spaceOf(token), spot, canvas.grid.size) > 1) && !refuse(X("beside", { name: actor.name })) ) { if ( at ) return clearArea(); area = null; }
   }
   clearArea();
   // A laser mine's line: from the square it lies in to a solid surface no farther than its beam reaches.
@@ -186,12 +218,19 @@ export async function setExplosive(hazard, { actor = null, item = null, at = nul
   const det = checks ? (await detonators(actor, by))[0] : null, dc = Number(how.dc) || SAGA.charges.disarm;
   const id = await relay("explosiveLay", { scene: canvas.scene.id, item: item?.uuid ?? "", count, detonator: det?.uuid ?? "", by, explosive: { hazard: h, area, centre: area.centre ?? area.origin, by, seconds, count, level: canvas.level?.id ?? "",
     state: checks ? "loose" : "armed", end: null, dc, setDc: setDcFor(dc), setter: actor?.uuid ?? "", setterName: actor?.name ?? "", safe: chargeTotal(actor, "charge.safe", s.explosive) > 0, breach: chargeTotal(actor, "charge.breach", s.explosive) > 0,
-    ground: how.ground ?? "", place: { times: 1, ignoreDR: false }, seen: !!actor?.hasPlayerOwner, ...(beam ? { beam } : {}), ...(program ? { program } : {}) } });
+    ground: how.ground ?? "", place: { times: 1, ignoreDR: false }, seen: !!actor?.hasPlayerOwner, ...(beam ? { beam } : {}), ...(program ? { program } : {}),
+    ...(holder ? { fixed: { token: holder.id, dx: (area.centre ?? area.origin).x - holder.x, dy: (area.centre ?? area.origin).y - holder.y } } : {}) } });
   if ( typeof id !== "string" ) return;
   if ( added.length ) await (await import("./effects.mjs")).markUsed(actor, added);
   if ( how.place ) await relay("explosivePlace", { scene: canvas.scene.id, id, actor: actor?.uuid ?? "", how: how.place });
   if ( checks ) return rollSet(canvas.scene, id, actor);
   if ( program && actor ) return rollProgram(canvas.scene, id, actor, program.dc);
+}
+
+/** The corner of a token's space nearest another's. */
+function cornerBy(holder, token) {
+  const s = spaceOf(holder), m = token ? spaceOf(token) : s, c = { x: m.x + m.w / 2, y: m.y + m.h / 2 };
+  return { x: (c.x > s.x + s.w / 2) ? s.x + s.w : s.x, y: (c.y > s.y + s.h / 2) ? s.y + s.h : s.y };
 }
 
 /** Where a laser mine's beam ends: a square with a wall at it, no farther from the mine's own square than the beam reaches. Null: called off. */
@@ -279,7 +318,7 @@ const judged = new Map();
 let lastSeen = 0;
 export async function judge(message, again = false, here = false) {
   // (The check that programs a mine goes by a name of its own: `mineProgram:<scene>:<region>`.)
-  const r = message.flags?.[ID]?.roll, [called, sceneId, id, did] = String(r?.call ?? "").split(":"), what = (called === "mineProgram") ? "explosive" : called, deed = (called === "mineProgram") ? "program" : did;
+  const r = message.flags?.[ID]?.roll, [called, sceneId, id, did, other] = String(r?.call ?? "").split(":"), what = (called === "mineProgram") ? "explosive" : called, deed = (called === "mineProgram") ? "program" : did;
   if ( (what !== "explosive") || (!here && !game.users.activeGM?.isSelf) || !Number.isFinite(r.total) || (again && !(r.total > judged.get(message.id))) ) return;
   const region = game.scenes.get(sceneId)?.regions.get(id), x = dataOf(region), name = message.speaker?.alias ?? "";
   if ( !x ) return void judged.delete(message.id);
@@ -290,6 +329,15 @@ export async function judge(message, again = false, here = false) {
     if ( out === "armed" ) { await change(region, started(x)); sfx("chargeSet", { scene: region.parent, gm: !x.seen }); return say(X("armed", { name, what: x.hazard.name })); }
     if ( out === "boom" ) { await say(X("slipped", { name, what: x.hazard.name })); return explode(region); }
     return again ? null : say(X("notSet", { name, what: x.hazard.name }));
+  }
+  // Linked with another of its kind: they go off together from now on.
+  if ( deed === "link" ) {
+    const to = region.parent.regions.get(other), y = dataOf(to);
+    if ( !y || (x.links ?? []).includes(other) ) return;
+    if ( r.total < x.hazard.system.linkDc ) return again ? null : say(X("notLinked", { name, what: x.hazard.name }));
+    await change(region, { links: [...(x.links ?? []), other] });
+    await change(to, { links: [...(y.links ?? []), region.id] });
+    return say(X("linked", { name, what: x.hazard.name }));
   }
   if ( deed === "program" ) {
     if ( !x.program || x.program.ok ) return;
@@ -309,9 +357,32 @@ export async function explode(region, also = "") {
   const x = dataOf(region), scene = region.parent;
   if ( !x || going.has(region.id) ) return;
   going.add(region.id);
+  // (Those linked with it that are armed: one disarmed neither goes off nor passes it on. Read before it is gone.)
+  const linked = (x.links ?? []).length ? linkedWith(region.id, new Map(chargesOn(scene).filter(r => (r === region) || (dataOf(r).state === "armed")).map(r => [r.id, dataOf(r).links ?? []]))).slice(1).map(id => scene.regions.get(id)).filter(Boolean) : [];
+  const fixed = x.fixed ? scene.tokens.get(x.fixed.token) : null, own = x.hazard.system;
   await region.delete({ sagaBoom: { x: x.centre.x, y: x.centre.y, size: Math.max(2, (x.hazard.system.areaRadius ?? 1) + 1), sounds: ownsOf(x.hazard) } });
-  await hazardAttack(x.hazard, { at: { scene, level: x.level, area: x.area, ground: x.ground, also, near: { point: x.centre, ...x.place }, breach: x.breach } });
+  await hazardAttack(x.hazard, { at: { scene, level: x.level, area: x.area, ground: x.ground, also, breach: x.breach,
+    // (What it is fastened to: struck without a roll, and alone without its damage reduction, where the mine's fields say so. With nothing of the map's holding it, that is the wall it lies against.)
+    near: { point: x.centre, ...x.place, ...((own.ignoresDR && own.drOnlyFixed && !fixed) ? { ignoreDR: true } : {}) }, ...(fixed ? { fixed: fixed.id, ...(own.hitsFixed ? { sure: fixed.id } : {}) } : {}) } });
+  for ( const r of linked ) await explode(r, "");
 }
+
+/** What it is fastened to has moved: it goes along, and its squares with it. */
+async function carryAlong(token) {
+  if ( !game.users.activeGM?.isSelf ) return;
+  const s = token._source;
+  for ( const region of chargesOn(token.parent) ) {
+    const x = dataOf(region);
+    if ( x.fixed?.token !== token.id ) continue;
+    const dx = s.x + x.fixed.dx - x.centre.x, dy = s.y + x.fixed.dy - x.centre.y, g = token.parent.grid.size;
+    if ( !dx && !dy ) continue;
+    const area = areaMoved(x.area, dx, dy);
+    await region.update({ shapes: rowsOf(areaSquares(area, g), g), [`flags.${ID}.explosive.area`]: area, [`flags.${ID}.explosive.centre`]: { x: x.centre.x + dx, y: x.centre.y + dy } });
+  }
+}
+
+/** The other mines on the map that this one may be linked with: those with the same field, not linked with it yet. (No distance is printed for it.) */
+const linkable = (scene, region, token) => chargesOn(scene).filter(r => (r !== region) && (dataOf(r).hazard.system.linkDc > 0) && (dataOf(r).hazard.name === dataOf(region).hazard.name) && !(dataOf(region).links ?? []).includes(r.id) && (dataOf(r).seen || game.user.isGM) && here(dataOf(r)));
 
 /** Timers that ran out. Told by the clock as it is shown, so one of half a minute does not wait for the next minute. */
 function timersDue() {
@@ -377,7 +448,6 @@ function stepped(token, movement) {
 export function nearMines(token, movement) {
   if ( !token.actor ) return [];
   const grid = token.parent.grid.size, size = { w: token.width * grid, h: token.height * grid }, path = pathOf(movement, grid), out = [];
-  const kindOf = t => (t.actor.type === "vehicle") ? "vehicle" : (t.actor.system.noConstitution || t.actor.system.hasDroidSystems) ? "droid" : "creature";
   for ( const region of chargesOn(token.parent) ) {
     const x = dataOf(region), h = x.hazard.system, beam = x.beam?.squares?.length ? x.beam.squares : null, program = x.program?.ok ? x.program : null, reach = program ? program.within : h.senses;
     if ( (x.by !== "own") || (x.state !== "armed") || (!beam && !Number.isInteger(reach)) ) continue;
@@ -477,8 +547,9 @@ async function menu(scene, id) {
   const region = scene.regions.get(id), x = dataOf(region), gm = game.user.isGM, { sitter } = await import("./consoles.mjs"), token = sitter(scene), actor = token?.actor ?? null;
   if ( !x ) return;
   const near = token && (squaresTo(spaceOf(token), x.centre, scene.grid.size) <= 1), armed = x.state === "armed", mine = !!x.setter && !!fromUuidSync(x.setter)?.isOwner;
-  const facts = [X(armed ? "isArmed" : "isLoose"), (gm || mine) ? `${X(`by.${x.by}`)}${x.seconds ? ` (${leftText(armed && x.end ? x.end - shownTime() : x.seconds)})` : ""}` : "", (gm || mine) && x.by !== "own" ? X("dcs", { dc: x.dc }) : "", (gm || mine) ? X("damage", { damage: x.hazard.system.damage }) : "", ((gm || mine) && x.program) ? (x.program.ok ? programText(x.program) : X("program.not")) : ""].filter(Boolean);
-  const can = [near && actor && armed ? ["disarm", "fa-scissors"] : null, near && actor && !armed && (x.by !== "own") ? ["set", "fa-screwdriver-wrench"] : null, near && actor && !armed ? ["take", "fa-hand"] : null, near && actor && x.program && !x.program.ok && (gm || mine) ? ["program", "fa-microchip"] : null,
+  const facts = [X(armed ? "isArmed" : "isLoose"), (gm || mine) ? `${X(`by.${x.by}`)}${x.seconds ? ` (${leftText(armed && x.end ? x.end - shownTime() : x.seconds)})` : ""}` : "", (gm || mine) && x.by !== "own" ? X("dcs", { dc: x.dc }) : "", (gm || mine) ? X("damage", { damage: x.hazard.system.damage }) : "", ((gm || mine) && x.program) ? (x.program.ok ? programText(x.program) : X("program.not")) : "",
+    x.fixed ? X("onto", { name: scene.tokens.get(x.fixed.token)?.name ?? "?" }) : "", ((gm || mine) && x.links?.length) ? X("linkedTo", { n: linkedWith(id, new Map(chargesOn(scene).map(r => [r.id, dataOf(r).links ?? []]))).length - 1 }) : ""].filter(Boolean), others = (near && actor && (x.hazard.system.linkDc > 0) && (gm || mine)) ? linkable(scene, region) : [];
+  const can = [near && actor && armed ? ["disarm", "fa-scissors"] : null, near && actor && !armed && (x.by !== "own") ? ["set", "fa-screwdriver-wrench"] : null, near && actor && !armed ? ["take", "fa-hand"] : null, near && actor && x.program && !x.program.ok && (gm || mine) ? ["program", "fa-microchip"] : null, others.length ? ["link", "fa-link"] : null,
 (armed && (x.by === "own") && x.hazard.system.commandAction && (gm || mine)) ? ["command", "fa-tower-broadcast"] : null,
     gm ? [x.seen ? "hide" : "show", x.seen ? "fa-eye-slash" : "fa-eye"] : null, gm && !armed ? ["arm", "fa-toggle-on"] : null, gm ? ["setOff", "fa-burst"] : null, gm ? ["remove", "fa-trash"] : null].filter(Boolean);
   if ( !can.length ) return ui.notifications.info(X("tooFar", { what: region.name }));
@@ -492,6 +563,12 @@ async function menu(scene, id) {
   }
   if ( did === "set" ) return roll(actor, `explosive:${scene.id}:${id}:set`, x.setDc, false);
   if ( did === "program" ) return rollProgram(scene, id, actor, x.program.dc);
+  // Linked with another: which, where there are several; the check is the mine's own (linkDc), once for each it is linked with.
+  if ( did === "link" ) {
+    const far = r => squaresTo(spaceOf(token), dataOf(r).centre, scene.grid.size), to = (others.length === 1) ? others[0].id : await foundry.applications.api.DialogV2.wait({ window: { title: X("do.link"), icon: "fa-solid fa-link" }, classes: ["saga", "saga-roll-window"], position: { width: 400 }, rejectClose: false, content: "",
+      buttons: others.sort((a, b) => far(a) - far(b)).map(r => ({ action: r.id, label: X("away", { name: r.name, n: far(r) }), icon: "fa-solid fa-bomb" })) });
+    return scene.regions.get(to) ? roll(actor, `explosive:${scene.id}:${id}:link:${to}`, x.hazard.system.linkDc, false) : null;
+  }
   if ( did === "take" ) return relay("explosiveTake", { scene: scene.id, id, actor: actor.uuid });
   // Set off by command of whoever laid it: the action its field names, of the one who laid it where that is a character.
   if ( did === "command" ) {
@@ -588,6 +665,7 @@ export function registerExplosives() {
     if ( region.parent === canvas?.scene ) { if ( boom ) flash(boom); clearArea(); draw(); drawBar(); }
   });
   Hooks.on("sightRefresh", inView);
+  Hooks.on("updateToken", (token, changes) => { if ( ("x" in changes) || ("y" in changes) ) carryAlong(token); });
   Hooks.on("updateWorldTime", timersDue);
   Hooks.on("moveToken", (token, movement, options) => { if ( !options?.sagaPushed ) stepped(token, movement); });
   Hooks.once("ready", () => setInterval(() => { timersDue(); if ( bar ) drawBar(); if ( shownTime() !== lastSeen ) tickDown(chargesOn(canvas?.scene).map(dataOf).filter(x => (x.state === "armed") && Number.isFinite(x.end) && (x.seen || game.user.isGM)).map(x => x.end), lastSeen = shownTime()); }, 1000));

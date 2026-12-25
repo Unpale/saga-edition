@@ -26,7 +26,8 @@
         <label class="inline ammo" data-tooltip="{{ammo.type}}"><input type="number" data-item-field="ammoLeft" value="{{ammo.left}}" min="0" max="{{ammo.capacity}}"> / {{ammo.capacity}}</label>
         <button type="button" class="icon" data-action="reloadWeapon" data-tooltip="{{localize 'SAGA.Vehicle.restock'}}"><i class="fa-solid fa-rotate" inert></i></button>
         {{/if}}
-        {{#if isWeapon}}<select data-item-field="station" data-tooltip="{{localize 'SAGA.VehicleSystem.station'}}">{{selectOptions stationChoices selected=station}}</select>{{/if}}
+        {{#if key}}<button type="button" class="spend" data-action="systemKey">{{key.label}}</button>{{/if}}
+        {{#if seated}}<select data-item-field="station" data-tooltip="{{localize 'SAGA.VehicleSystem.station'}}">{{selectOptions stationChoices selected=station}}</select>{{/if}}
         {{#if refit}}<select data-item-field="fittedTo" data-tooltip="{{localize 'SAGA.Refit.on'}}" aria-label="{{localize 'SAGA.Refit.on'}}">{{selectOptions hosts selected=fittedTo}}</select>{{/if}}
         <span class="controls">
           <button type="button" class="icon" data-action="editItem" data-tooltip="{{localize 'SAGA.Item.open'}}"><i class="fa-solid fa-pen" inert></i></button>

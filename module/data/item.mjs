@@ -1,5 +1,5 @@
 import { overloadOf } from "../overload.mjs";
-import { strippedWeapon, strippedArmor, alteredItem, formsWith, fittedAlters, stockRange, mountedForms, settingsOf } from "../upgrades.mjs";
+import { strippedWeapon, strippedArmor, alteredHost, alteredItem, formsWith, fittedAlters, stockRange, mountedForms, settingsOf } from "../upgrades.mjs";
 import { SAGA } from "../config.mjs";
 
 const f = foundry.data.fields;
@@ -67,6 +67,8 @@ const physical = (carry = "carried") => ({
   hands: new f.NumberField({ required: true, nullable: false, integer: true, initial: 1, min: 0, max: 2, label: "SAGA.Item.Hands" }),
   // While stowed: the container it is in, by that item's id.
   container: new f.StringField({ required: true, blank: true, initial: "" }),
+  // The species it was made for, where that matters to whoever uses it (empty: made for people of the usual build).
+  madeFor: new f.SetField(new f.StringField(), { label: "SAGA.Item.MadeFor" }),
   // Who made it: the character who built it at the workstation (by actor uuid, so a new name follows), with the name they had
   // then, for when they are gone. Empty: made by nobody known (bought, found, or made by the GM).
   madeBy: new f.StringField({ required: true, blank: true, initial: "" }),
@@ -339,6 +341,10 @@ export const automation = () => ({
   givesUpDefense: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.GivesUpDefense",
     choices: { "": "SAGA.Edit.noOther", reflex: "SAGA.Defense.reflex", fortitude: "SAGA.Defense.fortitude", will: "SAGA.Defense.will" } }),
   chosenPower: text("SAGA.Item.ChosenPower"),
+  // One of its holder's own things, by its id, or a craft by its uuid: the signature item, the possession that is faulty.
+  chosenItem: text("SAGA.Item.ChosenItem"),
+  // Something that helps in one situation and hinders in another (a paranoid droid's watchfulness): which way it goes just now.
+  leaning: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Leaning", choices: { "": "SAGA.Item.Leanings.none", well: "SAGA.Item.Leanings.well", ill: "SAGA.Item.Leanings.ill" } }),
   // Weapons that are part of the body, given with it, by name.
   givesWeapons: new f.SetField(new f.StringField(), { label: "SAGA.Item.GivesWeapons" }),
   // Gear built into it (armor's jet pack): put beside it on whoever gets it, and taken away with it.
@@ -736,6 +742,8 @@ export const automation = () => ({
     // Its user's place in the turn order: the count it becomes (a formula; @initiative, @first: ahead of every ally), for good or for
     // this round alone, not before the second round; or it changes counts with the creature it is for.
     setsInitiative: new f.StringField({ required: true, blank: true }),
+    // The turn it brings is for one of these alone: talents, by name or by tree, with commas between (craftrules.mjs).
+    turnNeeds: new f.StringField({ required: true, blank: true }),
     oneRound: new f.BooleanField(),
     notFirstRound: new f.BooleanField(),
     swapsInitiative: new f.BooleanField(),
@@ -1552,6 +1560,8 @@ export class ForcePowerData extends BaseItemData {
       // It wields a one-handed melee weapon of its user's by itself: that weapon attacks with base attack bonus + this ability, and deals its
       // own damage + half the heroic level + this ability, for as long as the power is kept going. Empty: it wields nothing.
       wields: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.ForcePower.wields", choices: { "": "SAGA.ForcePower.wieldsNone", str: "SAGA.Ability.str", dex: "SAGA.Ability.dex", con: "SAGA.Ability.con", int: "SAGA.Ability.int", wis: "SAGA.Ability.wis", cha: "SAGA.Ability.cha" } }),
+      // Each of the attacks it grants is made at a different creature.
+      attacksApart: new f.BooleanField({ label: "SAGA.ForcePower.attacksApart" }),
       // The attacks it grants do half damage when they miss.
       attacksMissHalf: new f.BooleanField({ label: "SAGA.ForcePower.attacksMissHalf" }),
       // Set against the check of the Force power it answers: equalled, that power does nothing; beaten by 5, it may be turned on its user.
@@ -1922,6 +1932,13 @@ export class HazardData extends BaseItemData {
       programDc: int("SAGA.Hazard.field.programDc", 0, { min: 0 }),
       fuse: int("SAGA.Hazard.field.fuse", 0, { min: 0 }),
       placeBonus: int("SAGA.Hazard.field.placeBonus"),
+      // What it can be fixed to (nothing named: it only lies there), of what size at least (a thing of any), and what it does to that: hit without a roll; it alone
+      // loses its damage reduction. linkDc: the Mechanics check that links it with another of its kind, so that they go off together (0: it cannot be).
+      fixesTo: new f.SetField(new f.StringField({ choices: { creature: "SAGA.Hazard.reacts.creature", droid: "SAGA.Hazard.reacts.droid", vehicle: "SAGA.Hazard.reacts.vehicle", object: "SAGA.Hazard.reacts.object" } }), { label: "SAGA.Hazard.field.fixesTo" }),
+      fixesFrom: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.fixesFrom", choices: { "": "SAGA.Hazard.anySize", ...Object.fromEntries(Object.entries(SAGA.sizes).map(([key, size]) => [key, size.label])) } }),
+      hitsFixed: new f.BooleanField({ label: "SAGA.Hazard.field.hitsFixed" }),
+      drOnlyFixed: new f.BooleanField({ label: "SAGA.Hazard.field.drOnlyFixed" }),
+      linkDc: int("SAGA.Hazard.field.linkDc", 0, { min: 0 }),
       // In a trap room: when it strikes, and what else comes with it. scales: written for a station of its challenge level, and goes up and down with it.
       inZone: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.inZone", choices: { "": "SAGA.Hazard.zone.both", enter: "SAGA.Hazard.zone.enter", start: "SAGA.Hazard.zone.start" } }),
       alongside: text("SAGA.Hazard.field.alongside"),
@@ -2089,6 +2106,13 @@ export class HazardData extends BaseItemData {
       // In a trap room that flows one way (a belt, a wind): what a square costs to enter going with it and against it, in squares (0: as any other).
       flowWith: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0, label: "SAGA.Hazard.field.flowWith" }),
       flowAgainst: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0, label: "SAGA.Hazard.field.flowAgainst" }),
+      // In a trap room: its squares give cover against attacks into or through them; so much more on the DC of a Pilot check made next to a square with a protrusion.
+      givesCover: new f.BooleanField({ label: "SAGA.Hazard.field.givesCover" }),
+      pilotDcBeside: int("SAGA.Hazard.field.pilotDcBeside", 0, { min: 0 }),
+      // In a trap room: the weapons of a craft that do nothing there (what homes in counts as a missile), and those that take a penalty on their attacks.
+      weaponsOut: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.vehicleWeaponKinds.map(key => [key, `SAGA.Refit.kinds.${key}`])) }), { label: "SAGA.Hazard.field.weaponsOut" }),
+      weaponsWorse: new f.SetField(new f.StringField({ choices: Object.fromEntries(SAGA.vehicleWeaponKinds.map(key => [key, `SAGA.Refit.kinds.${key}`])) }), { label: "SAGA.Hazard.field.weaponsWorse" }),
+      weaponsWorseBy: int("SAGA.Hazard.field.weaponsWorseBy", 0, { max: 0 }),
       // What those aboard a craft it is set against take: all it deals to the craft, or half of it on a hit and nothing on a miss; of what type;
       // and less by the craft's damage threshold where the craft gives them cover.
       aboard: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Hazard.field.aboard", choices: { "": "SAGA.Hazard.aboard.none", full: "SAGA.Hazard.aboard.full", half: "SAGA.Hazard.aboard.half" } }),
@@ -2285,6 +2309,8 @@ export class SkillUseData extends BaseItemData {
       // What its result gives goes on every droid in the pool of its user's command station (a droid system with `runsPool`).
       onPool: new f.BooleanField({ label: "SAGA.SkillUse.onPool" }),
       apartAtLeast: int("SAGA.SkillUse.apartAtLeast", 0, { min: 0 }),
+      // The friend helped must hear its user and understand a language they speak.
+      mustHear: new f.BooleanField({ label: "SAGA.SkillUse.mustHear" }),
       asksTarget: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.SkillUse.asksTarget", choices: { "": "SAGA.Versus.none", ...skills } }),
       // For one that brings back the dead: rounds since it died (0: it does not ask).
       deadWithin: int("SAGA.SkillUse.deadWithin", 0, { min: 0 }),
@@ -2358,6 +2384,8 @@ export class ManeuverData extends BaseItemData {
 export class DroidSystemData extends BaseItemData {
   static defineSchema() {
     return {
+      // A droid in this works a craft from its socket: at the controls, and firing or jumping, by the pilot's leave (craftrules.mjs).
+      socket: new f.BooleanField({ label: "SAGA.Item.Socket" }),
       category: new f.StringField({ required: true, initial: "accessory", label: "SAGA.Item.DroidCategory",
         choices: Object.fromEntries(SAGA.droidSystemCategories.map(c => [c, `SAGA.DroidSystem.${c}`])) }),
       // Which part of a droid it is, for those who may have only some (an appendage is told by its category).
@@ -2687,6 +2715,12 @@ export class ArmorData extends BaseItemData {
     Object.assign(this, alteredItem("armor", this, this._source, fittedAlters(this.parent)));
   }
 
+  /** What it is as an object with other figures than its own to begin with (a weapon's, for a suit that can take a hit for its wearer): what its upgrades change of an object counts on top of those. */
+  asObject(row) {
+    const o = { objectDr: row.dr, objectHp: row.hp, objectThreshold: row.threshold, objectStrength: row.strength, objectBreak: row.breakDc };
+    return { ...o, ...alteredHost("armor", o, o, fittedAlters(this.parent).filter(a => String(a.field ?? "").startsWith("object"))) };
+  }
+
   static defineSchema() {
     return {
       armorType: new f.StringField({ required: true, initial: "light", label: "SAGA.Item.ArmorType",
@@ -2772,6 +2806,8 @@ export class EquipmentData extends BaseItemData {
       // A part installed in the body: a cybernetic, a brain implant (which counts as one), or a bio-implant.
       // The hazard this is when it is used (a dose of poison): by that hazard's name.
       hazard: text("SAGA.Item.HazardName"),
+      // Whose computers cannot trace or cut off whoever slices them with it at hand (SAGA.Console.owner).
+      hidesFrom: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.HidesFrom", choices: { "": "SAGA.Item.HidesFroms.none", alliance: "SAGA.Item.HidesFroms.alliance" } }),
       // What it sets a placed explosive off with.
       detonator: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Detonator", choices: { "": "SAGA.Explosive.detonators.none", timer: "SAGA.Explosive.detonators.timer", trigger: "SAGA.Explosive.detonators.trigger" } }),
       // Made to be worn, and where: it does nothing merely carried. One thing at a time is worn on the head.

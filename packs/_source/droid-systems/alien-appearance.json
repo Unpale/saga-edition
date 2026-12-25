@@ -45,34 +45,43 @@
         "value": -2,
         "formula": "",
         "type": "",
-        "condition": "Alien Appearance: dealing with most species",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "unless": [
+          "targetDroid"
+        ]
       },
       {
         "target": "skill.deception",
         "value": -2,
         "formula": "",
         "type": "",
-        "condition": "Alien Appearance: dealing with most species",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "unless": [
+          "targetDroid"
+        ]
       },
       {
         "target": "skill.gatherInformation",
         "value": -2,
         "formula": "",
         "type": "",
-        "condition": "Alien Appearance: dealing with most species",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "unless": [
+          "targetDroid"
+        ]
       },
       {
         "target": "skill.persuasion",
         "value": 2,
         "formula": "",
         "type": "",
-        "condition": "Alien Appearance: to intimidate",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "skillUse": "persuasion-intimidate"

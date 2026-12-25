@@ -59,12 +59,15 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.stealth",
-        "value": 2,
-        "condition": "to avoid being detected by electronic sensors",
+        "target": "checked",
+        "value": -2,
+        "condition": "",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "",
+        "onlyFor": [
+          "use-computer-use-sensors"
+        ]
       }
     ],
     "effects": [],

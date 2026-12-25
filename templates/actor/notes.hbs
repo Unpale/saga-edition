@@ -1,7 +1,7 @@
 <section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="notes">
   <div class="block-head"><h3>{{localize "SAGA.Bio.title"}}</h3></div>
   <div class="bio-details">
-    {{#each bioDetails}}<label><span>{{localize label}}</span><input type="text" name="system.details.{{key}}" value="{{value}}"></label>{{/each}}
+    {{#each bioDetails}}{{#if weighs}}<label><span>{{localize "SAGA.Bio.weightKg"}}</span><input type="number" name="system.bodyWeight" value="{{@root.system.bodyWeight}}" min="0" step="any" placeholder="{{@root.system.details.weight}}"></label>{{else}}<label><span>{{localize label}}</span><input type="text" name="system.details.{{key}}" value="{{value}}"></label>{{/if}}{{/each}}
   </div>
   <div class="block-head"><h3>{{localize "SAGA.Bio.description"}}</h3></div>
   <div class="editor-well">{{formInput biography.field name="system.biography" value=biography.value enriched=biography.enriched toggled=true}}</div>

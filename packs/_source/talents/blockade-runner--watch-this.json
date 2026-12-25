@@ -18,7 +18,9 @@
     "effects": [],
     "grantedSkills": [],
     "grantsFeats": [],
-    "rules": [],
+    "rules": [
+      "fliesThroughLarge"
+    ],
     "description": "<p>Move into or through spaces of Colossal (Frigate) or larger vehicles without a collision, and while piloting a Colossal or smaller vehicle you may share their space.</p>",
     "maxUses": 1,
     "usedCount": 0,

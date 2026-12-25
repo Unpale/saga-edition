@@ -302,6 +302,8 @@ export async function plotJump() {
   const view = vehicleView(ship), who = astrogators(ship);
   if ( !view.hyperdrive ) return ui.notifications.warn(V("refuse.noHyperdrive"));
   if ( !who.length && !game.user.isGM ) return ui.notifications.warn(G("warn.notAboard", { name: ship.name }));
+  // (A droid in its socket jumps by the pilot's leave.)
+  if ( who[0] && !(await (await import("./craftrules.mjs")).socketLeave(ship, who[0], "", "astrogate")) ) return;
   return astrogate(ship, crewNumbers(ship, who[0] ?? null), view);
 }
 

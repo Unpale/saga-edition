@@ -18,7 +18,7 @@
       {
         "target": "skill.all",
         "value": 2,
-        "condition": "opposed check while using your signature item",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -31,7 +31,10 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
+        "when": [
+          "usingChosen",
+          "opposedCheck"
+        ],
         "action": "",
         "type": "morale",
         "formula": "max(0, @owned.signatureItem - 1)"

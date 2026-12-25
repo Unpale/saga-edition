@@ -46,13 +46,20 @@
         "ends": false
       }
     ],
-    "special": "Only the object or vehicle it is attached to loses its damage reduction; anyone else in the burst keeps theirs.",
+    "special": "",
     "description": "<p>A hidden explosive that hurts whoever is near when it goes off.</p>",
     "kinds": [],
     "grade": null,
     "area": "burst",
     "areaRadius": 1,
     "explosive": "mine",
-    "fuse": 1
+    "fuse": 1,
+    "drOnlyFixed": true,
+    "fixesTo": [
+      "droid",
+      "vehicle",
+      "object"
+    ],
+    "fixesFrom": "large"
   }
 }

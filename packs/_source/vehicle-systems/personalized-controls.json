@@ -55,23 +55,95 @@
       {
         "target": "skill.pilot",
         "value": 1,
-        "condition": "for the character a pilot position's controls are personalized to; -2 instead for anyone else at them",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "when": [
+          "fittedHere"
+        ]
       },
       {
         "target": "skill.mechanics",
         "value": 1,
-        "condition": "for the character an engineer position's controls are personalized to; -2 instead for anyone else at them",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "when": [
+          "fittedHere"
+        ]
       },
       {
         "target": "skill.useComputer",
         "value": 1,
-        "condition": "for the character a system operator position's controls are personalized to; -2 instead for anyone else at them",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "when": [
+          "fittedHere"
+        ]
+      },
+      {
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "strangerHere"
+        ],
+        "action": "",
+        "target": "skill.pilot"
+      },
+      {
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "strangerHere"
+        ],
+        "action": "",
+        "target": "skill.mechanics"
+      },
+      {
+        "value": -2,
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "",
+        "keep": "second",
+        "rerollBonus": 0,
+        "dropCompetence": false,
+        "dieFrom": 0,
+        "dieTo": 0,
+        "dieAs": 0,
+        "per": "",
+        "max": 1,
+        "used": 0,
+        "when": [
+          "strangerHere"
+        ],
+        "action": "",
+        "target": "skill.useComputer"
       }
     ],
     "effects": [],

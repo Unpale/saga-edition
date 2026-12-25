@@ -55,7 +55,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Security checkpoints (CL 4 hazard when active) at every entrance to vital areas, each corridor of 10+ squares and each room of 4+ squares. Each has a light blast door (DR 10, 250 HP, threshold 35, Str 40, break DC 60, Mechanics DC 25 to disable), a camera for Perception checks into the area, and an autofire blaster rifle turret (Ref 10, DR 10, 20 HP, attack +5, 3d8). Anyone with administrator access switches it as a routine command. Turrets fire 50 shots without ship power.</p>"
+    "description": "<p>Security checkpoints (CL 4 hazard when active) at every entrance to vital areas, each corridor of 10+ squares and each room of 4+ squares. Each has a light blast door (DR 10, 250 HP, threshold 35, Str 40, break DC 60, Mechanics DC 25 to disable), a camera for Perception checks into the area, and an autofire blaster rifle turret (Ref 10, DR 10, 20 HP, attack +5, 3d8). Anyone with administrator access switches it as a routine command. Turrets fire 50 shots without ship power.</p>",
+    "checkpoints": true
   },
   "effects": [],
   "folder": null,

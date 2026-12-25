@@ -598,7 +598,7 @@
       "Natural": "Is a Natural Weapon (part of the body: always ready, attacks count as unarmed)",
       "Improvised": "Is an Improvised Weapon",
       "WeaponTags": "Tags (words modifiers can ask for, like a weapon name: attuned, vehicle weapon)",
-      "MadeFor": "Made for this species (another wearing it is warned)",
+      "MadeFor": "Made for (species)",
       "Opportunity": "Can make attacks of opportunity though ranged (a pistol, a folded stock)",
       "ShieldAgainst": "Shield stops only (none ticked: all damage)",
       "AmmoType": "Loaded with (the name of the spare carried)",
@@ -695,7 +695,20 @@
         "head": "The head"
       },
       "Helmet": "Has a helmet",
-      "headTaken": "{item} cannot be worn together with {other}: both go on the head."
+      "headTaken": "{item} cannot be worn together with {other}: both go on the head.",
+      "ChosenItem": "Chosen Item",
+      "Leaning": "Its watchfulness",
+      "Leanings": {
+        "none": "No effect",
+        "well": "Helps",
+        "ill": "Misleads"
+      },
+      "Socket": "Works a craft from its socket",
+      "HidesFrom": "Hides its user from",
+      "HidesFroms": {
+        "none": "Nobody's computers",
+        "alliance": "Galactic Alliance computers"
+      }
     },
     "Tab": {
       "followers": "Followers",
@@ -1660,7 +1673,8 @@
       "slowAtonement": {
         "name": "Optional rule: slow atonement",
         "hint": "Spending a Force Point to lower a Dark Side Score takes a full day of meditation, and can be done once at each level."
-      }
+      },
+      "knowsElectrum": "Knows what electrum on a lightsaber hilt stands for"
     },
     "Progress": {
       "title": "Level history",
@@ -1957,13 +1971,16 @@
       "coveringFire": "Vehicle hits spoil the target's aim at one's own craft",
       "oneMove": "One move action a turn, and no run",
       "reductionLikeArmor": "Class damage reduction holds against lightsabers when the armor's does",
-      "clearsPath": "Vehicle hits may drive the target away from one's own craft"
+      "clearsPath": "Vehicle hits may drive the target away from one's own craft",
+      "fliesThroughLarge": "Flies through and into the space of a Colossal (Frigate) or larger craft without a collision"
     },
     "Armor": {
       "worn": "Worn",
       "stowed": "Stowed",
       "toggle": "Put on or take off. Only one suit can be worn.",
       "fromWorn": "From the armor you are wearing",
+      "condition": "{name} is damaged: {penalty} to Reflex Defense.",
+      "conditionTip": "From the condition of the armor you are wearing",
       "inArmor": "in armor",
       "slowedTip": "Medium and heavy armor reduce speed to three-quarters",
       "wearing": "Wearing {name} ({type}).",
@@ -3299,7 +3316,8 @@
       "laysWire": "Strings a wire across an opening",
       "snare": "A kind of wire to string",
       "hideBonus": "Harder to see by",
-      "blastOf": "Sets off a blast like that of"
+      "blastOf": "Sets off a blast like that of",
+      "turnNeeds": "The turn is for one of these talents or trees"
     },
     "OpenTo": {
       "classes": "Only classes that list its tree",
@@ -3332,7 +3350,8 @@
         "improved": "a narrow opening",
         "creature": "{name}",
         "prone": "prone behind it",
-        "shelter": "a friendly vehicle"
+        "shelter": "a friendly vehicle",
+        "terrain": "what drifts between"
       },
       "aim": "Aimed",
       "aimHint": "Two swift actions spent aiming at this target. Ignores cover; not total cover.",
@@ -3716,7 +3735,27 @@
       "softCover": "the target's only cover comes from creatures",
       "sameArea": "at the same area as last turn's autofire",
       "autofireEased": "with the autofire penalty already lowered",
-      "unwilling": "target is not on the same side"
+      "unwilling": "target is not on the same side",
+      "withThis": "made with this item",
+      "withChosen": "made with the chosen item",
+      "usingChosen": "the chosen item is in use",
+      "notMadeForMe": "made with gear not made for the user's species",
+      "bySight": "it goes by sight",
+      "byHearing": "it goes by hearing",
+      "opposedCheck": "an opposed check",
+      "plainCheck": "a check with no use named",
+      "inAquatic": "on aquatic ground",
+      "inArctic": "on arctic ground",
+      "inDesert": "in a desert",
+      "inSubterranean": "underground",
+      "onHomeWorld": "on one's home world",
+      "targetKnowsElectrum": "the listener knows the electrum tradition",
+      "fittedHere": "at controls made for whoever sits there",
+      "strangerHere": "at controls made for somebody else",
+      "heavyLoad": "the craft carries a heavy load of arrays",
+      "allianceSystem": "a Galactic Alliance computer",
+      "leansWell": "when it helps",
+      "leansIll": "when it misleads"
     },
     "State": {
       "armorNone": "wearing no armor",
@@ -4026,12 +4065,21 @@
         "hide": "Hide from the players",
         "arm": "Arm it",
         "setOff": "Set it off",
-        "remove": "Remove it"
+        "remove": "Remove it",
+        "link": "Link it with another"
       },
       "lift": "Lift the cover",
       "detonate": "Detonate",
       "outOfReach": "The trigger reaches {most} squares. It is {n} away.",
-      "extra": "Extra"
+      "extra": "Extra",
+      "fixedTo": "Fastened to",
+      "noHold": "{what} does not hold on {name}.",
+      "onIt": "It has to lie on {name}.",
+      "onto": "on {name}",
+      "linkedTo": "linked with {n} more",
+      "away": "{name}, {n} squares away",
+      "linked": "{name} links two of them: {what}. They go off together.",
+      "notLinked": "{name} does not get {what} linked."
     },
     "Cargo": {
       "open": "Open to the party",
@@ -4109,7 +4157,8 @@
         "metalDoor": "Metal door or airlock (5 cm)",
         "blastDoor": "Blast door (50 cm)",
         "substance": "A substance, so thick",
-        "custom": "Figures of my own"
+        "custom": "Figures of my own",
+        "lightBlastDoor": "Light blast door"
       },
       "substances": {
         "glass": "Glass",
@@ -4163,6 +4212,8 @@
       "destroyed": "{name} takes {dealt} damage and is destroyed.",
       "rowDestroyed": "Destroyed",
       "rowHurt": "{left} of {hp} hit points",
+      "rowStep": "{left}, condition {step}",
+      "bottom": "Disabled",
       "rowTip": "Damaged as an object. The workshop repairs it: Mechanics, an hour.",
       "repair": "Repair",
       "repairTip": "Mechanics (trained, a tool kit), an hour, DC 20: 1d8 hit points back.",
@@ -5577,7 +5628,8 @@
       "reacts": {
         "creature": "Creatures",
         "droid": "Droids",
-        "vehicle": "Vehicles"
+        "vehicle": "Vehicles",
+        "object": "Things"
       },
       "zone": {
         "both": "Whoever comes in, and at the start of each turn",
@@ -5897,7 +5949,17 @@
         "setsHazard": "A hit also puts this hazard on the creature",
         "killsAtZero": "A living creature at 0 hit points after it dies",
         "sizeUpTo": "Only creatures no larger than",
-        "burnsAway": "Energy or fire damage burns it away, for this much more (dice)"
+        "burnsAway": "Energy or fire damage burns it away, for this much more (dice)",
+        "givesCover": "In a trap room: its squares give cover against attacks into or through them",
+        "pilotDcBeside": "In a trap room with protrusions: a Pilot check beside it is harder by",
+        "weaponsOut": "In a trap room: weapons of a craft that do nothing there",
+        "weaponsWorse": "In a trap room: weapons of a craft that attack at a penalty there",
+        "weaponsWorseBy": "and that penalty is",
+        "fixesTo": "Can be fastened to",
+        "fixesFrom": "of this size or larger",
+        "hitsFixed": "Hits what it is fastened to without a roll",
+        "drOnlyFixed": "Ignores only the damage reduction of what it is fastened to",
+        "linkDc": "Linked with another of its kind: Mechanics DC (0: it cannot be)"
       },
       "grabsKind": {
         "none": "no",
@@ -6567,7 +6629,8 @@
         "untrainedPilot": "Only a pilot trained in Pilot can push the vehicle's speed.",
         "noShields": "This vehicle has no shield generator.",
         "avoidAllOut": "A collision cannot be avoided at all-out speed.",
-        "noHyperdrive": "This vehicle has no hyperdrive fitted with a class."
+        "noHyperdrive": "This vehicle has no hyperdrive fitted with a class.",
+        "uselessThere": "{weapon} does nothing inside {what}."
       },
       "did": {
         "scraped": "{name} takes only a glancing blow: the critical hit is an ordinary one.",
@@ -6671,6 +6734,7 @@
         "strafe": "Strafing line",
         "pierce": "Armor-piercing load",
         "burstOwn": "Burst",
+        "burstEased": "Burst eased by the weapon",
         "zone": "Fire zone",
         "crew": "Its crew"
       },
@@ -6898,7 +6962,8 @@
         "slower": "Its starship speed is 1 square less until then.",
         "dimmer": "Until then, Perception and Use Computer checks with its equipment take −5."
       },
-      "collisionNoAvoid": "{name} cannot try to avoid this collision."
+      "collisionNoAvoid": "{name} cannot try to avoid this collision.",
+      "harderBeside": "{what}: DC +{n}"
     },
     "VehicleSystem": {
       "category": "Kind of system",
@@ -6981,13 +7046,24 @@
       "burstAttack": "Its burst: on the attack",
       "burstDice": "Its burst: dice more",
       "burstTrained": "Its burst: on the attack for one who has a burst of their own",
-      "burstFarPlain": "Farther than that, a burst of the firer's own adds no dice",
+      "burstFarPlain": "Farther than that, a burst of the firer's own adds no dice and costs that same figure",
       "bores": "Bores into a hull: fastens on a hit, then a grapple check as damage",
       "drainsPower": "Using it takes the shields and the other weapons until the pilot's next turn",
       "snares": "Snares what it hits: an opposed grapple check, then a Pilot check to move",
       "onlyAgainst": "Used only against",
       "hpPercent": "Hit points it adds, per cent (fitted after building; the best counts)",
-      "speedPercent": "Speed it adds at character scale, per cent (the best counts)"
+      "speedPercent": "Speed it adds at character scale, per cent (the best counts)",
+      "fittedFor": "Made for",
+      "mounts": "Mounts",
+      "transponder": "Transponder",
+      "transponders": {
+        "none": "None of its own",
+        "disguised": "Disguised",
+        "iff": "Friend or foe"
+      },
+      "forgedAs": "Passes for",
+      "forgedTotal": "Forgery (Deception)",
+      "checkpoints": "Guards the decks with checkpoints"
     },
     "Maneuver": {
       "switchedOff": "Starship maneuvers are not used in this game.",
@@ -7318,6 +7394,11 @@
       "wields": "Wields a one-handed melee weapon by itself: base attack bonus and",
       "wieldsNone": "Nothing",
       "attacksMissHalf": "The attacks it grants do half damage on a miss",
+      "attacksApart": "Each of the attacks it grants is made at a different creature",
+      "apart": {
+        "none": "{power}: target the enemy this attack is for.",
+        "again": "{power}: {name} has had one of its attacks already. Target another enemy."
+      },
       "rebukes": "Turns aside the Force power it answers",
       "hurls": "Its damage is done by hurling what it moved at a second creature",
       "notDarkWith": "Not Dark Side for one with the talent",
@@ -7423,6 +7504,9 @@
       "logRepaired": "Repaired by {name}",
       "logBroken": "Took a hit for its wearer and stopped working",
       "armorTook": "{armor} takes the hit: {n} damage to the armor, {left} of its {hp} hit points left.",
+      "armorStep": "It moves a step down its condition track: {penalty} to its wearer's Reflex Defense.",
+      "armorDestroyed": "{armor} takes the hit ({n} damage) and is destroyed.",
+      "logDestroyed": "Took a hit for its wearer and was destroyed",
       "armorBroken": "{armor} takes the hit ({n} damage) and is not working: it gives nothing until repaired.",
       "spent": "{name} has been used this encounter.",
       "missedAnyway": "{name} widens the critical range only: this attack missed.",
@@ -8020,8 +8104,15 @@
       "noPool": "{name}: there is no droid in the pool, or none of them is on a map.",
       "aidsAttackOn": "Helps a friend's attack on the creature targeted (the friend is picked on the map)",
       "apartAtLeast": "That creature must be at least so many squares from both",
+      "mustHear": "The friend helped must hear and understand its user",
       "spotNeedsTarget": "{name}: target the enemy your friend is to attack.",
       "spotTooNear": "{name} is {at} squares away: it must be at least {n} from you and from the one you help.",
+      "unheard": {
+        "mute": "{name} cannot speak: {ally} hears nothing.",
+        "deaf": "{ally} is deafened and cannot hear {name}.",
+        "apart": "{ally} is not here, and no comlink links them with {name}.",
+        "tongue": "{ally} understands no language {name} speaks."
+      },
       "spotted": "{friend} has {bonus} on the next attack against {foe}.",
       "scan": "A success tells",
       "scanWithin": "Within this many squares (0: in sight)",
@@ -8698,6 +8789,7 @@
       "whichUse": "Which Force power?",
       "may": "{name} may now",
       "notNow": "{name} cannot be used now.",
+      "betweenOver": "{name}: the last of its attacks has been made.",
       "costsForce": "a Force Point",
       "toMove": "move {n} squares",
       "toMoveOne": "move 1 square",
@@ -8746,6 +8838,7 @@
         "useFailure": "The owner's skill use failed",
         "beaten": "A check or power beat the owner's defense",
         "powerUsed": "The owner used a Force power",
+        "betweenAttacks": "One attack of the owner's Force power is made, another is still to come",
         "powerHit": "The owner's power beat its target",
         "powerDamage": "The owner's power dealt damage",
         "powerDrop": "The owner's power brought it to 0 hit points",
@@ -9293,7 +9386,8 @@
       "released": "{name} lets the line go.",
       "riding": "riding the line",
       "rodeAll": "{name} has ridden the line's {speed} squares this round.",
-      "tooHeavy": "{name} carries {n} kg: the line lifts {lifts} kg."
+      "tooHeavy": "{name} carries {n} kg: the line lifts {lifts} kg.",
+      "tooHeavyAll": "{name} weighs {n} kg with everything carried: the line lifts {lifts} kg."
     },
     "Device": {
       "place": "Put {name} down: move the square into place and click.",
@@ -9473,6 +9567,7 @@
       "gender": "Gender",
       "height": "Height",
       "weight": "Weight",
+      "weightKg": "Weight (kg)",
       "eyes": "Eyes",
       "hair": "Hair",
       "skin": "Skin",
@@ -9600,7 +9695,10 @@
       "snareFar": "A wire spans {n} squares at most.",
       "snareBeside": "One end has to be beside {name}.",
       "snareHide": "hiding the wire",
-      "snareSet": "{name} strings a wire across the way."
+      "snareSet": "{name} strings a wire across the way.",
+      "squares": "Its squares",
+      "smooth": "Plain",
+      "protrudes": "Protrusions (Pilot DC +{n} beside them)"
     },
     "Console": {
       "title": "Station",
@@ -9753,7 +9851,9 @@
         "message": "{name} sends from the {from}: {text}",
         "downloaded": "Downloaded {what}",
         "downloadedTell": "Downloaded {what}: tell them what it says",
-        "brokenOff": "The download of {what} broke off"
+        "brokenOff": "The download of {what} broke off",
+        "hidden": "{name} left no trace",
+        "notHidden": "{name} was found in spite of the stealth software"
       },
       "close": "Close",
       "level": "Challenge level",
@@ -9872,7 +9972,12 @@
       "switches": "Can activate",
       "switchName": "Anything: airlock, turrets, incinerator",
       "addSwitch": "Add one",
-      "activated": "{name} activates: {what}"
+      "activated": "{name} activates: {what}",
+      "whose": "Whose computers",
+      "owner": {
+        "other": "Anyone's",
+        "alliance": "Galactic Alliance"
+      }
     },
     "Encounter": {
       "title": "Encounter Planner",
@@ -12773,6 +12878,11 @@
           "ended": "{name} is no longer hiding.",
           "needs": "Needs cover or concealment.",
           "movedAsk": "{name} is at all-out speed. How far has it moved this round?"
+        },
+        "sent": {
+          "friend": "Its transponder answers as a friend.",
+          "foe": "Its transponder is known for an enemy's.",
+          "forged": "{name} passes for {as}: Deception {total}."
         }
       },
       "sheet": {
@@ -13445,6 +13555,83 @@
       "monthOf": "Month {n}",
       "earlier": "The month before",
       "later": "The month after"
+    },
+    "Used": {
+      "madeWith": "Made with",
+      "nothing": "Nothing of these",
+      "goesBy": "Goes by",
+      "sight": "Sight",
+      "hearing": "Hearing",
+      "noThing": "None chosen",
+      "nobody": "Nobody",
+      "ground": {
+        "title": "Kind of Ground",
+        "label": "Ground",
+        "none": "Not said",
+        "asScene": "As the scene",
+        "aquatic": "Aquatic",
+        "arctic": "Arctic",
+        "desert": "Desert",
+        "subterranean": "Subterranean"
+      }
+    },
+    "CraftRules": {
+      "leave": {
+        "ask": "{droid} asks {pilot} for leave to {what}.",
+        "give": "Give leave",
+        "keep": "Refuse",
+        "asked": "{name} is asked for leave.",
+        "refused": "{name} gives no leave to {what}.",
+        "nobody": "{name} cannot {what}: there is no pilot to allow it.",
+        "fly": "take the controls",
+        "fire": "fire the weapons",
+        "jump": "jump to hyperspace"
+      },
+      "run": {
+        "short": "{name} has to fly at least 2 squares toward {target} for an attack run.",
+        "bent": "{name} did not fly in a straight line: that is no attack run.",
+        "away": "{name} did not fly straight at {target}: that is no attack run.",
+        "through": "{name} flew through an opponent's space: that is no attack run."
+      },
+      "into": {
+        "said": "{name} flies into {target}.",
+        "avoid": "Avoid it (Pilot DC {dc})",
+        "hit": "Collide",
+        "title": "Avoid Collision",
+        "clear": "{name} slips past."
+      },
+      "load": {
+        "over": "{name} cannot carry {n} loaded arrays: {most} is the most.",
+        "lost": "{name} loses {n} of what hangs on its hardpoints; {left} left."
+      },
+      "forge": {
+        "as": "Pass for which craft",
+        "go": "Forge a code",
+        "again": "Forge another code",
+        "find": "Find a similar craft's code",
+        "forge": "Forge the signal",
+        "others": "{n} disguised already fitted {penalty}",
+        "first": "{name} has no code to send yet: forge one first."
+      },
+      "iff": {
+        "go": "Query a craft",
+        "target": "Target an enemy craft first.",
+        "untrained": "{name} is not trained in Use Computer.",
+        "friend": "{name} has the codes: {target} takes it for a friend.",
+        "foe": "{target} knows {name} for an enemy.",
+        "stands": "{target}'s computer is {attitude} toward {name}."
+      },
+      "nobodyAboard": "None of your characters is aboard.",
+      "checkpoint": {
+        "go": "Place a checkpoint",
+        "door": "Click the checkpoint's door. Escape to stop.",
+        "noDoor": "There is no door there.",
+        "gun": "Click where its turret stands. Escape to stop.",
+        "turret": "Security Turret"
+      },
+      "turn": {
+        "unmet": "{name}'s turn from {item} is over without one of these: {needs}."
+      }
     }
   }
 }

@@ -301,7 +301,7 @@ async function applyMain(actor, hazard, r, { released = false } = {}) {
       content: `<p>${escape(game.i18n.format("SAGA.Damage.delayedEffect", { name: actor.name, what: hazard.name, effect: delay.name }))}</p>` });
   }
   if ( (h.explosive === "mine") && (r.amount > 0) && under(actor, "halfMines") ) r = { ...r, amount: Math.floor(r.amount / 2) };
-  if ( r.amount > 0 ) await applyDamageTo(actor, r.amount, { ignoreDR: !!h.ignoresDR, ignoreShield: !!h.ignoresSR, kind: ["ion", "stun"].includes(h.damageType) ? h.damageType : "", types: [...(h.damageType ? [h.damageType] : []), ...[...(h.kinds ?? [])].map(kind => `tag:${kind.toLowerCase()}`)] });
+  if ( r.amount > 0 ) await applyDamageTo(actor, r.amount, { ignoreDR: !!h.ignoresDR && !r.keepsDR, ignoreShield: !!h.ignoresSR, kind: ["ion", "stun"].includes(h.damageType) ? h.damageType : "", types: [...(h.damageType ? [h.damageType] : []), ...[...(h.kinds ?? [])].map(kind => `tag:${kind.toLowerCase()}`)] });
   const now = carried(actor).find(e => e.flags[ID].hazard.name === hazard.name);
   if ( !r.hit ) {
     // One miss is the end of a hazard that says so (a poison): it is gone from the creature, and what it left with it.
@@ -493,7 +493,7 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
   const damage = h.damage && foundry.dice.Roll.validate(h.damage) ? await new foundry.dice.Roll(h.damage).evaluate() : null;
   const roll = attack ? { natural: attack.dice[0].results[0].result, total: attack.total } : null;
   // (Breakable walls in the area it fills take its damage.)
-  if ( placed && damage?.total ) { const { damageArea } = await import("./walls.mjs"); await damageArea(at?.scene ?? canvas.scene, placed, damage.total, { ignoreDR: !!h.ignoresDR, near: at?.near ?? null, breach: !!at?.breach }); }
+  if ( placed && damage?.total ) { const { damageArea } = await import("./walls.mjs"); await damageArea(at?.scene ?? canvas.scene, placed, damage.total, { ignoreDR: !!h.ignoresDR && !h.drOnlyFixed, near: at?.near ?? null, breach: !!at?.breach }); }
   const those = aimed.map(t => ({ scene: t.parent.id, token: t.id, name: t.name })), hurt = (h.area && damage && !again) ? await groupDice(those, h.damage) : those;
   const twice = [], grown = [];
   for ( const t of aimed ) twice.push(await rolledWorse(t.actor, h, roll));
@@ -506,7 +506,7 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
   const rows = aimed.map((t, i) => { const mine = twice[i]?.roll ?? roll, { entry, ...j } = t.actor.effects.some(e => e.flags?.[ID]?.hazardCured === hazard.name) ? { immune: true, spared: true, hit: false, defense: null, amount: 0, steps: 0 } : judgeHazard(h, { ...targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), attackMore: attackMoreOn(t.actor, hazard), beside: !!at?.core && !touches(spaceOf(t), at.core) }, (at?.sure === t.id) ? null : mine, grown[i] ? grown[i].total : (damage?.total ?? 0) + (hurt[i].more ?? 0));
     if ( grown[i] ) { j.steps = 0; j.grown = grown[i].formula; if ( grown[i].dies && !j.immune ) j.dies = true; }
     // (by: how far over the defense; from: the immunity that turned it away.)
-    return { ...hurt[i], ...j, total: j.total ?? mine?.total ?? null, ...(again ? { again: true } : {}), ...(twice[i] ? { worse: mine.total } : {}), from: entry ? immunityText(entry) : "" }; });
+    return { ...hurt[i], ...j, total: j.total ?? mine?.total ?? null, ...((h.ignoresDR && h.drOnlyFixed && (at?.fixed !== t.id)) ? { keepsDR: true } : {}), ...(again ? { again: true } : {}), ...(twice[i] ? { worse: mine.total } : {}), from: entry ? immunityText(entry) : "" }; });
   // Whoever the user may edit takes it at once; for the rest there is a button.
   const mine = !rows.length || rows.every((r, i) => aimed[i].actor.isOwner), bottom = SAGA.conditionTrack.length - 1;
   // (What else it will do, as far as the roll tells: on the card from the start. Where it is applied here that is done once the card is

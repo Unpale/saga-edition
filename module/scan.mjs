@@ -27,6 +27,7 @@
  * The pure parts touch nothing of Foundry.
  */
 import { SAGA } from "./config.mjs";
+import { readsAs } from "./craftrules.mjs";
 
 const ID = "saga-edition";
 
@@ -194,9 +195,11 @@ const Msg = () => foundry.documents.ChatMessage.implementation;
 const targetCraft = () => [...(game.user?.targets ?? [])].map(t => t.document).find(t => isVehicle(t.actor)) ?? null;
 
 /** What a craft gives away to a search, read off its sheet now. */
-export function tellsOf(actor, view) {
+export function tellsOf(actor, view, sent = null) {
   const flags = actor.flags?.[ID] ?? {};
-  return {
+  // (A forged transponder code makes it another craft; friend codes make it one of the reader's own.)
+  if ( sent?.as ) return { ...tellsOf(actor, view), make: sent.as, unknown: false, sent };
+  return { ...(sent?.reads ? { sent } : {}),
     size: actor.system.size, shields: !!view.shieldInfo?.up,
     make: String(flags.make ?? "").trim() || actor.name, unknown: !!flags.unknownMake,
     weapons: weaponSystems((actor.itemTypes?.vehicleSystem ?? []).map(i => ({ category: i.system.category, quantity: i.system.quantity, refit: !!i.system.refit })))
@@ -255,7 +258,7 @@ export async function sensorAct(vehicle, crew, act, { role = "", skill = "useCom
     use: search ? SENSOR_RULES.uses.search : SENSOR_RULES.uses.detect, tags: [search ? "Search starship" : "Use sensors"], against: [them.uuid] });
   if ( !r?.message ) return null;
   await Msg().create({ speaker: Msg().getSpeaker({ actor: vehicle }), content: `<p>${escape(B(search ? "title.search" : "title.detect"))}: ${escape(target.name)}</p>`,
-    flags: { [ID]: { scan: { ...scan, roll: r.message.id, total: r.total, obstacles: way ? blocked : null, ship: vehicle.name, name: target.name, finds: search ? tellsOf(them, view) : null } } } });
+    flags: { [ID]: { scan: { ...scan, roll: r.message.id, total: r.total, obstacles: way ? blocked : null, ship: vehicle.name, name: target.name, finds: search ? tellsOf(them, view, readsAs(them, vehicle)) : null } } } });
   return r;
 }
 
@@ -372,7 +375,8 @@ export function drawScan(message, html) {
     ${cell("size", game.i18n.localize(`SAGA.Vehicle.sizes.${f.size}`))}${cell("shields", B(f.shields ? "shields.up" : "shields.down"))}
     ${cell("make", f.unknown ? B("unknownMake") : f.make)}${cell("weapons", f.weapons)}</div>`;
   const chosen = (scan.obstacles === null || scan.obstacles === undefined) ? "" : `<p class="saga-scan-next">${escape(scan.obstacles ? B("line.obstacles", { penalty: signed(scan.obstacles) }) : B("line.obstaclesNone"))}</p>`;
-  const more = search ? (read.next ? `<p class="saga-scan-next">${escape(B("nextAt", { dc: read.next }))}</p>` : "") : "";
+  const sent = f.sent ?? {}, flown = (search && known("make") && sent.reads) ? `<p class="saga-scan-next">${escape(B(`sent.${sent.reads}`))}</p>` : "", forged = (search && game.user.isGM && sent.as) ? `<p class="saga-scan-next">${escape(B("sent.forged", { name: scan.name, as: sent.as, total: sent.total }))}</p>` : "";
+  const more = flown + forged + (search ? (read.next ? `<p class="saga-scan-next">${escape(B("nextAt", { dc: read.next }))}</p>` : "") : "");
   // The number to reach, and what it is made of: the GM's alone.
   const working = (game.user.isGM && !search) ? `<details class="sc-more"><summary>${escape(B("working", { total, need: scan.need }))}</summary><p class="sc-tags">${scan.parts.map(p => `<span>${escape(B(`part.${p.key}`))} ${(p.key === "stealth") ? p.value : signed(p.value)}</span>`).join("")}</p></details>` : "";
   html.classList.remove("saga-note-message"); html.classList.add("saga-card-message");

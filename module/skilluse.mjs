@@ -27,6 +27,7 @@ import { mountOf } from "./riding.mjs";
 import { vehicleOf } from "./leading.mjs";
 import { tokenIn } from "./standing.mjs";
 import { aboardLines } from "./fleet.mjs";
+import { stateNow, worldOf } from "./galaxy.mjs";
 import { turnContext } from "./turn.mjs";
 
 import { attitudeOf } from "./attitude.mjs";
@@ -287,6 +288,10 @@ export function whereFacts(actor) {
   if ( actor && mountOf(actor) ) more.push("mounted");
   const token = tokenIn(actor), light = (token?.object && scene) ? lightAt(scene, token.object.center) : null;
   if ( (light === "dim") || (light === "dark") ) more.push("inPoorLight");
+  if ( scene?.flags?.[ID]?.station?.owner === "alliance" ) more.push("allianceSystem");
+  // (The world the scene is on, against the home its sheet gives.)
+  const home = String(actor?.system?.details?.homeworld ?? "").trim().toLowerCase(), world = (home && scene?.flags?.[ID]?.world) ? worldOf(stateNow(), scene.flags[ID].world) : null;
+  if ( world && (world.name.trim().toLowerCase() === home) ) more.push("onHomeWorld");
   return [...((scene?.flags?.[ID]?.aboardStarship || (craft && SAGA.vehicleKinds?.[craft.system?.kind]?.starship)) ? ["aboardStarship"] : []), ...more];
 }
 
@@ -307,6 +312,7 @@ export function factsAbout(actor, them, skill) {
   out.push(...classKeys(them));
   if ( t.rules?.has("forceSensitivity") ) out.push("targetForce");
   if ( t.helpless ) out.push("targetHelpless");
+  if ( t.knowsElectrum ) out.push("targetKnowsElectrum");
   // (It has moved on its last turn of this fight.)
   if ( (turnContext(them)?.moved ?? 0) > 0 ) out.push("targetMoved");
   const a = tokenIn(actor), b = tokenIn(them);
@@ -389,7 +395,7 @@ export function missingItems(actor, use) {
  */
 function useForDialog(actor, use, call = null, trained = false, them = null, skill = "", spent = () => false) {
   const missing = (use && !useChange(actor, use, "noNeeds")) ? missingItems(actor, use) : [];
-  const change = what => use ? useChange(actor, use, what, (what === "sure") ? factsAbout(actor, them, { trained }) : []) : 0;
+  const change = what => use ? useChange(actor, use, what, (what === "sure") ? factsAbout(actor, them, { trained }) : (what === "halfTime") ? whereFacts(actor) : []) : 0;
   // (Round 9, T) Work on a creature that a line of its own makes quicker ("worked.halfTime", for these uses): half the time for one with the Skill Focus
   // the line names who is not of the kind it rules out. It is the same halving as the maker's own, never a second one.
   const theirHalf = !!use?.time && !!them && (them !== actor) && (them.system.modifiers?.reminders ?? []).some(r => { const line = them.items.get(r.item)?.system.modifiers?.[r.index];
@@ -505,7 +511,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   // Results that come easier to some: the row's own number is lower for them.
   const tiers = (use?.tiers ?? []).map(t => (t.covered && use) ? { ...t, dc: t.dc - change("coverTier") } : t);
   return {
-    key: use?.key ?? "", took: () => took, widened: () => widened, leap: () => lastLeap,
+    key: use?.key ?? "", opposed: (use?.against === "opposed") || !!call?.opposes, took: () => took, widened: () => widened, leap: () => lastLeap,
     // (Done that way to this creature today.)
     done: async () => { if ( took?.perTarget && them && actor.isOwner ) await actor.setFlag(ID, doneTo(took), game.time.worldTime); },
     when: [...(use ? [`use:${use.key}`] : []), ...about], action: actionOf(null), actionOf, actionTimes: use?.actionTimes ?? 1,
@@ -646,6 +652,13 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
     const sd = spotted.document ?? spotted, far = t => (t && (t.parent === sd.parent)) ? squaresApart(placeOf(t), placeOf(sd), sd.parent.grid.size) : null;
     const near = (use.apartAtLeast > 0) ? [me, friend.document ?? friend].map(far).filter(n => (n !== null) && (n < use.apartAtLeast)) : [];
     if ( near.length ) { ui.notifications.warn(U("spotTooNear", { name: spotted.name, n: use.apartAtLeast, at: Math.min(...near) })); if ( !game.user.isGM ) return; }
+    // The friend must hear and understand its user: of a craft, anybody aboard. (A craft with nobody on record aboard: nothing is known.)
+    if ( use.mustHear ) {
+      const { unheard } = await import("./languages.mjs"), { comlinkOf, comlinkHolds } = await import("./effects.mjs"), { listenersOf } = await import("./triggers.mjs");
+      const fd = friend.document ?? friend, crew = listenersOf(fd).filter(a => a !== actor), together = !me || (me.parent === fd.parent), said = { tongues: actor.system.tongues, mute: !!actor.statuses?.has("silence") };
+      const why = crew.map(a => ({ name: a.name, why: unheard(said, { tongues: a.system.tongues, deaf: !!a.statuses?.has("deaf") }, { together, linked: comlinkHolds(comlinkOf(actor), comlinkOf(a)) }) }));
+      if ( why.length && why.every(w => w.why) ) { ui.notifications.warn(U(`unheard.${why[0].why}`, { name: actor.name, ally: why[0].name })); if ( !game.user.isGM ) return; }
+    }
     aimed = [friend];
   }
   // Made on the pool of its user's command station: every droid of the pool that stands on a map (droid.mjs poolFor).
@@ -1132,7 +1145,7 @@ function renderCall(message, html) {
     }
     // (Help asked for by whoever is helped, a talent of theirs: it is given as a reaction, at no action of the helper's turn.)
     const asked = (call.use && (skill === call.skill)) ? findUse(call.use, actor) : null;
-    return rollUse(actor, skill, (asked && whom) ? { ...asked, action: "reaction" } : asked, { prompt: promptCheck, fast: event.shiftKey, call: { id: message.id, dc: call.dc, hidden: call.hidden, against: call.against || "" } });
+    return rollUse(actor, skill, (asked && whom) ? { ...asked, action: "reaction" } : asked, { prompt: promptCheck, fast: event.shiftKey, call: { id: message.id, dc: call.dc, hidden: call.hidden, against: call.against || "", opposes: !!call.opposes } });
   });
 }
 

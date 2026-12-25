@@ -221,6 +221,14 @@ async function holdOn(actor, { effect, power, dc }, note = null, index = 0) {
 }
 
 /**
+ * Whether the next attack of a power whose attacks each go on a different creature (`attacksApart`) may be made at what is targeted now.
+ * @param {string[]} aimed    The actors targeted, by uuid
+ * @param {string[]} struck   Those its earlier attacks were made at
+ * @returns {string}          "" when it may, else "none" (nobody targeted) or "again" (attacked already)
+ */
+export const apartWhy = (aimed, struck = []) => !aimed.length ? "none" : aimed.some(u => struck.includes(u)) ? "again" : "";
+
+/**
  * Make one of the lightsaber attacks a power grants: with a lightsaber in hand (with two, turn about), at no
  * action of its own, tagged with the power's name so what the power gives for it applies.
  */
@@ -233,8 +241,23 @@ async function powerAttack(message) {
   if ( !sabers.length ) return ui.notifications.warn(P(wielded ? "noWeaponToWield" : "noLightsaber", { name: actor.name }));
   let weapon = sabers[(p.attacksMade ?? 0) % sabers.length];
   if ( wielded && (wielded.length > 1) ) { const { pickFrom } = await import("./picker.mjs"), got = await pickFrom(wielded.map(w => ({ id: w.id, name: w.name, img: w.img, words: w.system.damage ?? "" })), { title: p.name }); if ( !got ) return; weapon = actor.items.get(got.id); }
-  const made = await rollWeaponAttack(actor, weapon, { granted: { tags: [p.name, "form attack"], as: p.attackAs ?? "" } });
+  // Each at a different creature: of several targeted, the first not attacked yet. One attacked already is refused to a player, the GM is told.
+  const already = p.struck ?? [], apart = !!power?.system.attacksApart, T = await import("./triggers.mjs");
+  if ( apart && (game.user.targets.size > 1) ) [...game.user.targets].find(t => t.actor && !already.includes(t.actor.uuid))?.setTarget(true, { releaseOthers: true });
+  let told = "";
+  const mayAim = () => {
+    const aimed = [...game.user.targets].filter(t => t.actor), why = apart ? apartWhy(aimed.map(t => t.actor.uuid), already) : "";
+    // (Said once of the same creature: before the window opens, and again only if somebody else is targeted when it is rolled.)
+    const now = why + aimed.map(t => t.id).join(), again = now === told;
+    told = now;
+    if ( why && !again ) ui.notifications.warn(P(`apart.${why}`, { power: p.name, name: aimed.find(t => already.includes(t.actor.uuid))?.name ?? "" }));
+    return !why || game.user.isGM;
+  };
+  if ( !mayAim() ) return;
+  const made = await rollWeaponAttack(actor, weapon, { granted: { tags: [p.name, "form attack"], as: p.attackAs ?? "", mayAim } });
   if ( !made || !message.canUserModify(game.user, "update") ) return;
+  // (Movement given between two of its attacks is over with the next one.)
+  await T.endBetween(actor, message.id);
   // Whether it hit is kept: some things wait for every attack to have hit.
   const r = (Array.isArray(made) ? made[0] : made)?.flags?.[ID]?.roll, v = r?.verdict;
   const hit = (v?.kind === "attack") && (r.natural !== 1) && ((r.natural === 20) || (r.total >= v.defense));
@@ -243,7 +266,8 @@ async function powerAttack(message) {
   if ( r ) await blow.update({ [`flags.${ID}.formAttack`]: message.id,
     ...(on ? { [`flags.${ID}.roll.missHalf`]: true, [`flags.${ID}.roll.area`]: [{ scene: on.parent.id, token: on.id, name: on.name, cover: "none", share: "half", label: "", note: P("halfOnMissLine") }] } : {}) });
   const now = message.flags[ID].power, count = (now.attacksMade ?? 0) + 1, hits = (now.hits ?? 0) + (hit ? 1 : 0);
-  await message.update({ [`flags.${ID}.power.attacksMade`]: count, [`flags.${ID}.power.hits`]: hits });
+  await message.update({ [`flags.${ID}.power.attacksMade`]: count, [`flags.${ID}.power.hits`]: hits, ...(v?.target ? { [`flags.${ID}.power.struck`]: [...already, v.target] } : {}) });
+  if ( count < now.attacks ) await T.tell(actor, v?.target ? fromUuidSync(v.target) : null, ["betweenAttacks"], { tags: T.powerTags(power), message: message.id, power: p.name });
   if ( (count !== now.attacks) || (hits !== now.attacks) ) return;
   const item = now.ctx?.item ? await fromUuid(now.ctx.item) : null, total = message.flags[ID].roll?.total ?? 0;
   const waiting = (item?.system.effects ?? []).map((def, index) => ({ def, index })).filter(e => e.def.afterHits && (!e.def.atResult || (total >= e.def.atResult)));

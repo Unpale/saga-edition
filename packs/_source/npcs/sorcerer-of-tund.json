@@ -2341,7 +2341,7 @@
           {
             "target": "attack.all",
             "value": -5,
-            "condition": "equipment not made for its species (Unusual Physiology)",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "",
@@ -2354,13 +2354,15 @@
             "per": "",
             "max": 1,
             "used": 0,
-            "when": [],
+            "when": [
+              "notMadeForMe"
+            ],
             "action": ""
           },
           {
             "target": "skill.all",
             "value": -5,
-            "condition": "equipment not made for its species (Unusual Physiology)",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "",
@@ -2373,38 +2375,58 @@
             "per": "",
             "max": 1,
             "used": 0,
-            "when": [],
+            "when": [
+              "notMadeForMe"
+            ],
             "action": ""
           },
           {
             "target": "ability.str",
             "value": -5,
-            "condition": "equipment not made for its species (Unusual Physiology)"
+            "condition": "",
+            "when": [
+              "notMadeForMe"
+            ]
           },
           {
             "target": "ability.dex",
             "value": -5,
-            "condition": "equipment not made for its species (Unusual Physiology)"
+            "condition": "",
+            "when": [
+              "notMadeForMe"
+            ]
           },
           {
             "target": "ability.con",
             "value": -5,
-            "condition": "equipment not made for its species (Unusual Physiology)"
+            "condition": "",
+            "when": [
+              "notMadeForMe"
+            ]
           },
           {
             "target": "ability.int",
             "value": -5,
-            "condition": "equipment not made for its species (Unusual Physiology)"
+            "condition": "",
+            "when": [
+              "notMadeForMe"
+            ]
           },
           {
             "target": "ability.wis",
             "value": -5,
-            "condition": "equipment not made for its species (Unusual Physiology)"
+            "condition": "",
+            "when": [
+              "notMadeForMe"
+            ]
           },
           {
             "target": "ability.cha",
             "value": -5,
-            "condition": "equipment not made for its species (Unusual Physiology)"
+            "condition": "",
+            "when": [
+              "notMadeForMe"
+            ]
           }
         ],
         "effects": [

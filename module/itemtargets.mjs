@@ -11,11 +11,17 @@
  * It goes the road walls and consoles go (objects.mjs): the item is a kind of thing, a hidden stand-in token on its holder's square is
  * what is targeted, and damage dealt to the stand-in comes here. What it has taken is kept on the item (its flag `object`: taken, steps,
  * destroyed); disabled, it is "not working" (`system.broken`): a weapon does not attack, armor gives nothing, a device's Use is refused.
+ *
+ *     An armor's own condition track (Knights of the Old Republic Campaign Guide, Bronzium cast armor): the steps a suit has moved down
+ *     penalize its wearer's Reflex Defense and nothing else (suitPenalty, read in data/actor.mjs). A suit that can take a hit for its
+ *     wearer (a part's `takesHitsAs`) has a weapon's figures at the wearer's size (figuresOf); that hit (parts.mjs hitToItem) and an
+ *     attack on the suit itself are kept in the one record.
  * The attack window offers what on the target can be attacked (rolls.mjs calls partFieldset and aimAt).
  */
 
 import { SAGA } from "./config.mjs";
 import { relay } from "./relay.mjs";
+import { hitFigures, partsOn } from "./parts.mjs";
 
 const ID = "saga-edition";
 const I = (key, data) => data ? game.i18n.format(`SAGA.ItemTarget.${key}`, data) : game.i18n.localize(`SAGA.ItemTarget.${key}`);
@@ -48,11 +54,27 @@ export function hadAs(s = {}, type = "", { loose = false } = {}) {
   return ["carried", "dragged", undefined, ""].includes(s.carry) ? "carried" : "";
 }
 
-/** What an item has taken: { taken, steps, destroyed }. */
-export const hurtOf = flags => ({ taken: flags?.[ID]?.object?.taken ?? 0, steps: flags?.[ID]?.object?.steps ?? 0, destroyed: !!flags?.[ID]?.object?.destroyed });
+/** What an item has taken: { taken, steps, destroyed }. (`hurt`: where hits a suit took for its wearer were counted before it had a condition track.) */
+export const hurtOf = flags => ({ taken: flags?.[ID]?.object?.taken ?? flags?.[ID]?.hurt ?? 0, steps: flags?.[ID]?.object?.steps ?? 0, destroyed: !!flags?.[ID]?.object?.destroyed });
 
 /** An item's figures as an object, or null when it has none (no size: a natural weapon, a thing with no body). */
 export const statsOf = s => ((s?.objectHp ?? 0) > 0) ? { dr: s.objectDr ?? 0, hp: s.objectHp, threshold: s.objectThreshold ?? 0, breakDc: s.objectBreak ?? 0 } : null;
+
+/** What the steps a worn suit has moved down its own condition track take off its wearer's Reflex Defense. Disabled, it gives nothing and takes nothing (as a disabled vehicle's track is off its occupants). */
+export function suitPenalty(suit, track = SAGA.conditionTrack) {
+  const steps = suit ? hurtOf(suit.flags).steps : 0;
+  return (!suit || suit.system?.broken || (steps >= SAGA.objectDisabledSteps)) ? 0 : (track[steps]?.penalty ?? 0);
+}
+
+/**
+ * An item set to a step of its condition track by hand: at the last it is disabled; taken up from there it works again, unless it has no
+ * hit points left or something else keeps it from working. Pure.
+ * @returns {{steps: number, broken: boolean}}
+ */
+export function setOnTrack({ taken = 0, steps = 0 }, to, { hp = Infinity, broken = false, stripping = false } = {}) {
+  const now = Math.min(SAGA.objectDisabledSteps, Math.max(0, Math.trunc(to) || 0)), bottom = n => n >= SAGA.objectDisabledSteps;
+  return { steps: now, broken: bottom(now) || (broken && !(bottom(steps) && !stripping && (taken < hp))) };
+}
 
 /** What a repair gives back: so many hit points, the steps gone, and whether it works again. */
 export function mended({ taken = 0 }, back, hp) {
@@ -63,6 +85,15 @@ export function mended({ taken = 0 }, back, hp) {
 /* -------------------------------------------- */
 /*  The kind of thing                           */
 /* -------------------------------------------- */
+
+/** An item's figures as an object where it is: its own, or those a part lets its armor take hits with, at the wearer's size. */
+export function figuresOf(item) {
+  const own = statsOf(item?.system), size = (item?.type === "armor") ? item.parent?.system?.size : "";
+  const how = size ? partsOn(item).find(u => u.system.takesHitsAs)?.system.takesHitsAs : "";
+  if ( how !== "weapon" ) return own;
+  const row = hitFigures(how, item.system, size), now = item.system.asObject?.(row);
+  return now ? { dr: now.objectDr, hp: now.objectHp, threshold: now.objectThreshold, strength: now.objectStrength, breakDc: now.objectBreak } : row;
+}
 
 const itemOf = thing => { try { return fromUuidSync(thing?.id ?? ""); } catch { return null; } };
 const holderToken = item => item?.parent?.token ?? item?.parent?.getActiveTokens?.(false, true)?.find(t => t.parent === canvas?.scene) ?? item?.parent?.getActiveTokens?.(false, true)?.[0] ?? null;
@@ -93,23 +124,42 @@ export const itemThing = {
     const g = scene.grid.size, x = t.x, y = t.y, w = t.width * g, h = t.height * g, p = [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]].map(([px, py]) => ({ x: px, y: py }));
     return p.slice(0, 4).map((a, i) => ({ a, b: p[i + 1] }));
   },
-  name: (scene, thing) => { const item = itemOf(thing); return (item && !hurtOf(item.flags).destroyed && statsOf(item.system)) ? called(item) : ""; },
+  name: (scene, thing) => { const item = itemOf(thing); return (item && !hurtOf(item.flags).destroyed && figuresOf(item)) ? called(item) : ""; },
   state(scene, thing) {
-    const item = itemOf(thing), stats = statsOf(item?.system), h = hurtOf(item?.flags);
+    const item = itemOf(thing), stats = figuresOf(item), h = hurtOf(item?.flags);
     return (stats && !h.destroyed) ? { stats, taken: h.taken, steps: h.steps } : null;
   },
   /** What is said of a blow: its name stands as it is, a name being no common word. */
   outcome(scene, thing, r) { const item = itemOf(thing), name = item ? called(item) : ""; return I(r.destroyed ? "destroyed" : r.down ? "disabled" : r.dealt ? "takes" : "holds", { name, dealt: r.dealt }); },
-  async set(scene, thing, now) {
-    const item = itemOf(thing);
-    if ( !item ) return;
-    const was = hurtOf(item.flags), destroyed = !!now.destroyed, down = !!now.down || destroyed, hp = statsOf(item.system)?.hp ?? Infinity;
-    // (It has no fewer than no hit points.)
-    await item.update({ [`flags.${ID}.object`]: { taken: Math.min(hp, Math.max(now.taken ?? 0, was.taken)), steps: Math.max(now.steps ?? 0, was.steps), destroyed }, ...(down ? { "system.broken": true } : {}),
-      // (Switched on, it is so no more.)
-      ...((down && item.system.active) ? { "system.active": false } : {}) });
-  }
+  set: (scene, thing, now) => hurtItem(itemOf(thing), now)
 };
+
+/** What a blow came to (hitStretch in walls.mjs), kept on the item. */
+export async function hurtItem(item, now) {
+  if ( !item ) return;
+  const was = hurtOf(item.flags), destroyed = !!now.destroyed, down = !!now.down || destroyed, hp = figuresOf(item)?.hp ?? Infinity;
+  // (It has no fewer than no hit points.)
+  return item.update({ [`flags.${ID}.object`]: { taken: Math.min(hp, Math.max(now.taken ?? 0, was.taken)), steps: Math.min(SAGA.objectDisabledSteps, Math.max(now.steps ?? 0, was.steps)), destroyed }, ...(down ? { "system.broken": true } : {}),
+    // (Switched on, it is so no more.)
+    ...((down && item.system.active) ? { "system.active": false } : {}) });
+}
+
+/** The condition track of an armor for its sheet: its steps, and whether this user may set it (the GM). Null: nothing with a track. */
+export function trackOf(item) {
+  const stats = (item?.isEmbedded && (item.type === "armor")) ? figuresOf(item) : null;
+  if ( !stats ) return null;
+  const h = hurtOf(item.flags), at = Math.min(h.steps, SAGA.objectDisabledSteps);
+  return { step: at, fixed: !game.user.isGM || h.destroyed, note: h.destroyed ? I("rowDestroyed") : h.taken ? I("rowHurt", { left: Math.max(0, stats.hp - h.taken), hp: stats.hp }) : "",
+    steps: SAGA.conditionTrack.map((x, index) => ({ index, label: (index === SAGA.objectDisabledSteps) ? "SAGA.ItemTarget.bottom" : x.label, active: index === at, passed: index < at })) };
+}
+
+/** The GM puts an item on a step of its condition track. */
+export async function setTrack(item, step) {
+  const h = hurtOf(item?.flags), stats = figuresOf(item);
+  if ( !game.user.isGM || !stats || h.destroyed ) return;
+  const now = setOnTrack(h, step, { hp: stats.hp, broken: !!item.system.broken, stripping: !!item.system.pendingStrip });
+  return item.update({ [`flags.${ID}.object`]: { taken: h.taken, steps: now.steps, destroyed: false }, "system.broken": now.broken, ...((now.broken && item.system.active) ? { "system.active": false } : {}) });
+}
 
 /* -------------------------------------------- */
 /*  In the attack window                        */
@@ -119,7 +169,7 @@ export const itemThing = {
 export function attackable(actor, user = game.user) {
   if ( !actor?.items ) return [];
   const all = user.isGM || actor.testUserPermission?.(user, "OBSERVER"), bare = loose(actor);
-  return TYPES.flatMap(type => actor.itemTypes?.[type] ?? []).filter(i => !i.system.natural && statsOf(i.system) && !hurtOf(i.flags).destroyed && ((i.system.quantity ?? 1) > 0))
+  return TYPES.flatMap(type => actor.itemTypes?.[type] ?? []).filter(i => !i.system.natural && figuresOf(i) && !hurtOf(i.flags).destroyed && ((i.system.quantity ?? 1) > 0))
     .map(i => ({ id: i.id, name: i.name, how: hadAs(i.system, i.type, { loose: bare }) }))
     // (What somebody merely carries is not in plain sight: only whoever may look at their sheet is offered it.)
     .filter(x => x.how && (all || (x.how !== "carried"))).sort((a, b) => a.name.localeCompare(b.name));
@@ -173,11 +223,13 @@ export async function aimAt(part = "") {
 /*  Repair                                      */
 /* -------------------------------------------- */
 
-/** A line for an item's row: destroyed, or how much it has taken. Empty: it is whole. */
+/** A line for an item's row: destroyed, or how much it has taken and where it is on its condition track. Empty: it is whole. */
 export function objectNote(item) {
-  const h = hurtOf(item?.flags), stats = statsOf(item?.system);
+  const h = hurtOf(item?.flags), stats = figuresOf(item);
   if ( h.destroyed ) return I("rowDestroyed");
-  return (stats && ((h.taken > 0) || (h.steps > 0))) ? I("rowHurt", { left: Math.max(0, stats.hp - h.taken), hp: stats.hp }) : "";
+  if ( !stats || !((h.taken > 0) || (h.steps > 0)) ) return "";
+  const left = I("rowHurt", { left: Math.max(0, stats.hp - h.taken), hp: stats.hp }), step = Math.min(h.steps, SAGA.objectDisabledSteps);
+  return step ? I("rowStep", { left, step: game.i18n.localize((step === SAGA.objectDisabledSteps) ? "SAGA.ItemTarget.bottom" : SAGA.conditionTrack[step].label) }) : left;
 }
 
 /** Whether an item has damage a repair would mend. */
@@ -185,7 +237,7 @@ export const mendable = item => { const h = hurtOf(item?.flags); return !h.destr
 
 /** Repair an item: the Mechanics use, and what its success gives back. The GM may put it right at once. */
 export async function repairItem(actor, item) {
-  const h = hurtOf(item.flags), stats = statsOf(item.system);
+  const h = hurtOf(item.flags), stats = figuresOf(item);
   if ( h.destroyed ) return void ui.notifications.warn(I("pastRepair", { item: item.name }));
   if ( !stats || !mendable(item) ) return;
   const { findUse, rollUse } = await import("./skilluse.mjs"), use = findUse(SAGA.objects.repair.use, actor);
