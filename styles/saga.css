@@ -4478,3 +4478,8 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-art-backdrop-move { --art: url("../icons/tools/backdrop-move.svg"); }
 .saga-art-gm-tools { --art: url("../icons/tools/gm-tools.svg"); }
 .saga-art-party-tools { --art: url("../icons/tools/party-tools.svg"); }
+.saga-art-group-session { --art: url("../icons/tools/group-session.svg"); }
+.saga-art-group-encounter { --art: url("../icons/tools/group-encounter.svg"); }
+.saga-art-group-downtime { --art: url("../icons/tools/group-downtime.svg"); }
+.saga-art-group-space { --art: url("../icons/tools/group-space.svg"); }
+.saga-art-group-scene { --art: url("../icons/tools/group-scene.svg"); }

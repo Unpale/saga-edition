@@ -53,6 +53,16 @@ const ICONS = {
   "objects": L("M12 2.500l6 3v6.500l-6 3-6-3V5.500zM6 5.500l6 3 6-3M12 8.500V15") + L("M2.500 17.500v4h4M21.500 17.500v4h-4M9.500 21.500h5"),
   // Move the Backdrop: a ringed planet shifted about behind the scene.
   "backdrop-move": C(12, 12, 4.300) + L("M5.300 14.600c-1.500 1-2.200 1.900-1.900 2.500.6 1.200 5.200.3 10.200-2.100s8.600-5.400 8-6.600c-.3-.6-1.400-.7-3.100-.4") + L("M12 1.500v3M10.300 3.200 12 1.500l1.700 1.700M12 22.500v-3M10.300 20.800l1.700 1.700 1.700-1.700"),
+  // The Session's own button: the opening lines running away under the stars.
+  "group-session": L("M2.500 21h19M4.600 17.300h14.800M6.400 14h11.200M7.900 11.100h8.200M9.100 8.600h5.800") + L("M5 4.500h.01M12 3h.01M19 5h.01M16 2.500h.01M8.500 5.500h.01"),
+  // Encounters' own button: two lightsabers crossed.
+  "group-encounter": L("M4 2.500 14.800 13.300M20 2.500 9.200 13.300") + F("M15.200 12.700l4.800 4.800-1.600 1.600-4.800-4.800zM8.800 12.700 4 17.500l1.600 1.600 4.800-4.800z"),
+  // Time and Trade's own button: a chrono over a credit chip.
+  "group-downtime": C(8.5, 8, 5.7) + L("M8.500 4.800V8l2.300 1.500") + L("M11.500 15.500h9a1.500 1.500 0 0 1 1.500 1.500v3a1.500 1.500 0 0 1-1.500 1.500h-9a1.500 1.500 0 0 1-1.500-1.500v-3a1.500 1.500 0 0 1 1.500-1.500z") + F("M12 17.300h2.600v2.400H12z") + L("M17 17.700h3M17 19.500h2"),
+  // Space Travel's own button: the run from one world to another.
+  "group-space": C(6.5, 17, 4.2) + L("M3 16c2.300 1.200 4.700 1.200 7 0") + C(19, 5, 2.700) + L("M9 12.800c1.100-3.200 2.900-5.300 5.400-6.300") + F("M16.300 5.800 12.900 5.400 13.900 8.500z") + L("M15.500 15.500h.01M19.500 12.500h.01M4 5.500h.01M9 3h.01"),
+  // On the Map's own button: a folded map with a token standing on it.
+  "group-scene": L("M2.500 6.500 9 4l6 2.500L21.500 4v13.500L15 20l-6-2.500L2.500 20zM9 4v13.500M15 6.500V20") + C(12, 12, 2.2, true),
   // The menu itself for the GM: a case of instruments.
   "gm-tools": L("M3 8.500h18V20H3zM8.500 8.500V5h7v3.500M3 13.500h18") + F("M10.300 12h3.400v3.200h-3.400z"),
   // The menu for the players: the party together.

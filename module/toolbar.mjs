@@ -45,7 +45,7 @@ export function menuFor(isGM) {
 /** From how many tools on the menu is no longer one list: each part then has a button of its own in the toolbar, with a short list. */
 const SPLIT_FROM = 9;
 /** A part's own button. */
-const GROUP_ICONS = { session: "session", encounter: "encounter", downtime: "time", space: "galaxy", scene: "objects", more: "gm-tools" };
+const GROUP_ICONS = { session: "group-session", encounter: "group-encounter", downtime: "group-downtime", space: "group-space", scene: "group-scene", more: "gm-tools" };
 
 /**
  * The buttons the system puts in the toolbar for this user: one menu with everything while that is a short list, otherwise one for each part.
