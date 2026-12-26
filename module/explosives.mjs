@@ -26,7 +26,7 @@ import { relay, onRelay } from "./relay.mjs";
 import { inArea, areaSquares } from "./area.mjs";
 import { showArea, clearArea } from "./placement.mjs";
 import { spaceOf } from "./cover.mjs";
-import { takeAction } from "./turn.mjs";
+import { takeAction, needAction } from "./turn.mjs";
 import { shownTime, leftText, startClock } from "./clock.mjs";
 import { chargeTotal, chargeExtras, askShape, placeHazard, moreDice, togetherDice, hazardByName, hazardAttack, plain, variantOf } from "./hazards.mjs";
 
@@ -611,7 +611,7 @@ async function menu(scene, id) {
   // Set off by command of whoever laid it: the action its field names, of the one who laid it where that is a character.
   if ( did === "command" ) {
     const setter = x.setter ? fromUuidSync(x.setter) : null;
-    if ( setter && (setter.type !== "vehicle") && !(await (await import("./turn.mjs")).needAction(setter, x.hazard.system.commandAction, { what: `${X("do.command")} (${region.name})` })) ) return;
+    if ( setter && (setter.type !== "vehicle") && !(await needAction(setter, x.hazard.system.commandAction, { what: `${X("do.command")} (${region.name})` })) ) return;
     return relay("explosiveFire", { scene: scene.id, id });
   }
   if ( did === "setOff" ) return explode(region);
@@ -666,7 +666,7 @@ async function press(id) {
   if ( token ) {
     const far = squaresTo(spaceOf(token), x.centre, scene.grid.size);
     if ( (far > SAGA.charges.reach) && !refuse(X("outOfReach", { n: far, most: SAGA.charges.reach })) ) return;
-    if ( !(await takeAction(actor, "swift", { what: X("detonate") })) ) return;
+    if ( !(await needAction(actor, "swift", { what: X("detonate") })) ) return;
   }
   return relay("explosiveFire", { scene: scene.id, id });
 }

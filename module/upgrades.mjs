@@ -308,7 +308,7 @@ export function mountedForms(item) {
     const base = { ...src, ...strippedWeapon(src, [...(src.stripped ?? [])], { enlarged: src.enlarged }) };
     const now = alteredHost("weapon", { ...base, form: label }, src, s.alters ?? []);
     out.forms.push({ label: mounted.name, note: "", attack: 0, damage: now.damage ?? base.damage, damage2: "", damageType: base.damageType ?? "", damageTypeAlt: base.damageTypeAlt ?? "", damageTypeMode: base.damageTypeMode ?? "",
-      ranged: "no", thrown: "no", autofire: "no", single: "", ion: "", reach: null, range: "", ranges: "", accuracy: "", area: "none", areaRadius: null, stun: "none", stunDamage: "", group: base.group ?? "", noAmmo: true });
+      ranged: "no", thrown: "no", autofire: "no", single: "", ion: "", reach: null, range: "", ranges: "", accuracy: "", area: "none", areaRadius: null, stun: "none", stunDamage: "", group: base.group ?? "", noAmmo: true, ...(src.hostProficiency ? { proficientAs: item._source?.system?.group ?? "" } : {}) });
     if ( now.size ) out.size = now.size;
   }
   return out;

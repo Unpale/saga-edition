@@ -51,46 +51,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "with the Amphistaff: Spear or Whip form - if it deals damage and the attack equals or exceeds Fortitude Defense, the target moves -1 persistent step. Whip form has reach 2 and may Pin or Trip without the feats; Spear form can be thrown",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with the Amphistaff's venom (standard action, 10 squares, once per 24 hours): if it hits both Reflex and Fortitude Defense, the target moves -1 persistent step",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "standard"
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Amphistaff Poison",
@@ -122,12 +83,16 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Hit by {source}'s Amphistaff venom: -1 persistent step on the condition track.",
+        "text": "",
         "modifiers": [],
         "action": "standard",
         "persistent": true,
         "uses": "1",
-        "usesPer": "day"
+        "usesPer": "day",
+        "strikeOnHit": true,
+        "strikeVersus": "reflex",
+        "strikeAlso": "fortitude",
+        "strikeWithin": 10
       }
     ],
     "rules": [],

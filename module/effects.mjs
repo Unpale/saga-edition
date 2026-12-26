@@ -808,6 +808,16 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   }
   // Something that holds doses (a hypoinjector): which dose it gives, or one more put in (module/doses.mjs).
   if ( !trigger && (item?.system?.holdsDoses > 0) ) return (await import("./doses.mjs")).useDoses(actor, item);
+  // In one of its weapon's forms alone, or only on somebody the thing itself holds: a player is refused, the GM is told and may go on.
+  if ( !trigger && !free && def?.inForm && (item.type === "weapon") && (item.system.activeForm?.label !== def.inForm) ) { ui.notifications.warn(game.i18n.format("SAGA.Effect.otherForm", { name: effectName(item, def), form: def.inForm })); if ( !game.user.isGM ) return false; }
+  if ( !trigger && !free && def?.heldByIt ) {
+    const held = (await import("./grapple.mjs")).heldWith(actor, item), aimed = tokens ?? [...game.user.targets];
+    if ( !aimed.length && (held.length === 1) ) tokens = [held[0].object ?? { actor: held[0].actor, document: held[0], id: held[0].id, name: held[0].name }];
+    else if ( !aimed.length || aimed.some(t => !held.some(h => h.actor === t.actor)) ) { ui.notifications.warn(game.i18n.format("SAGA.Effect.notHeld", { name: item.name })); if ( !game.user.isGM ) return false; }
+  }
+  // Fixed to a door it cuts through; set up on the map to bank a shot off (module/cutter.mjs, module/bankshot.mjs).
+  if ( def?.cuts > 0 ) return (await import("./cutter.mjs")).useCutter(actor, item, def);
+  if ( def?.banks < 0 ) return (await import("./bankshot.mjs")).setUp(actor, item, def);
   // A tether fired at a point, ridden or let go (module/tether.mjs).
   if ( def?.tether > 0 ) return (await import("./tether.mjs")).useTether(actor, item, index, def);
   // A device put down on the map, or taken down again; a strip laid between two points (module/devices.mjs).
@@ -1124,7 +1134,9 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     else vars = { ...vars, followerStr: Math.max(...near.map(a => a.system.abilities.str.mod)) };
   }
   let after = null, before = null;
-  let data = effectData(item, def, actor, { amount, vars, target: aimedAt[0]?.actor.uuid ?? "" });
+  // (Set off by what was done to somebody and given to a side: "versus the target" is that somebody.)
+  const doneTo = (trigger && ["allies", "enemies"].includes(def.applies) && tokens?.[0]?.actor) ? tokens[0].actor.uuid : (aimedAt[0]?.actor.uuid ?? "");
+  let data = effectData(item, def, actor, { amount, vars, target: doneTo });
   const lend = d => {
     if ( def.lendsResult && vars.total ) foundry.utils.setProperty(d, `flags.${ID}.lentResult`, vars.total);
     if ( def.lendsResult && def.lendsDefense ) foundry.utils.setProperty(d, `flags.${ID}.lentFor`, def.lendsDefense);

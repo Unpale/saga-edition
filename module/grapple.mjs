@@ -27,6 +27,8 @@ import { bareDamage } from "./unarmed.mjs";
 import { tokenIn } from "./standing.mjs";
 import { spaceOf } from "./cover.mjs";
 import { reachOf, squaresApart } from "./threat.mjs";
+import { standing } from "./verdict.mjs";
+import { turnKey } from "./attacks.mjs";
 
 const ID = "saga-edition";
 const G = (key, data) => data ? game.i18n.format(`SAGA.Grapple.${key}`, data) : game.i18n.localize(`SAGA.Grapple.${key}`);
@@ -113,7 +115,7 @@ function holdData(by, kind, check = null) {
 const put = (token, data, steps = 0) => relay("applyEffects", { keep: true, tempHp: null, targets: [{ ...where(token), data, steps }] });
 /** A hold put on a creature, and told: to the holder ("holds", "pins") and to the one held ("heldBy"). */
 async function holdOn(by, token, kind, check = null, via = null) {
-  await put(token, holdData(by, kind, check));
+  await put(token, { ...holdData(by, kind, check), ...(via?.uuid ? { origin: via.uuid } : {}) });
   const { tell } = await import("./triggers.mjs"), tags = [kind, ...(via ? [via.name] : [])];
   await tell(by, token.actor, [kind === "pin" ? "pins" : "holds"], { tags });
   if ( kind !== "pin" ) await tell(token.actor, by, ["heldBy"], { tags });
@@ -128,8 +130,9 @@ const act = (token, flags, name) => relay("applyEffects", { keep: false, tempHp:
 const drop = (actor, ids) => ids.length ? relay("endEffects", { actor: actor.uuid, ids }) : null;
 
 /** The holds on a creature that end because it is out of the reach of whoever has it. (Held from farther off to begin with, by a net: not by reach.) */
-export function endOutOfReach(token, was) {
-  const grid = token.parent.grid.size, now = spaceOf(token), before = { ...now, x: was.x, y: was.y };
+export function endOutOfReach(token, was, to = token) {
+  // (As it is told of a move, the token still says where it stood.)
+  const grid = token.parent.grid.size, now = { ...spaceOf(token), x: to.x ?? token.x, y: to.y ?? token.y }, before = { ...now, x: was.x, y: was.y };
   const gone = holdsOn(token.actor).filter(e => {
     const by = [...token.parent.tokens].find(t => t.actor?.uuid === holdOf(e).by);
     if ( !by ) return false;
@@ -152,12 +155,21 @@ export async function release(actor, token = null) {
 function aimFor(actor, what) {
   const targets = [...game.user.targets].filter(t => t.actor);
   if ( targets.length !== 1 ) { ui.notifications.warn(G("oneTarget", { what })); return null; }
-  const target = targets[0];
-  if ( target.actor.system.rules?.has("noGrapple") ) { ui.notifications.warn(game.i18n.format("SAGA.Template.noGrapple", { name: target.name })); return null; }
-  if ( !mayHold(actor.system.size, target.actor.system.size, holdsLarger(actor)) ) { ui.notifications.warn(G("tooLarge", { name: target.name })); return null; }
-  const others = heldBy(actor, target.document.parent).filter(t => t.id !== target.id);
-  if ( others.length > (actor.system.modifiers?.totals?.["grab.more"] ?? 0) ) { ui.notifications.warn(G("oneAtATime", { name: others[0].name })); return null; }
-  return target;
+  return canTake(actor, targets[0].document) ? targets[0] : null;
+}
+/** Whether a creature can take hold of this one (a token's document): why not is said. */
+function canTake(actor, target) {
+  if ( target.actor.system.rules?.has("noGrapple") ) { ui.notifications.warn(game.i18n.format("SAGA.Template.noGrapple", { name: target.name })); return false; }
+  if ( !mayHold(actor.system.size, target.actor.system.size, holdsLarger(actor)) ) { ui.notifications.warn(G("tooLarge", { name: target.name })); return false; }
+  const others = heldBy(actor, target.parent).filter(t => t.id !== target.id);
+  if ( others.length > (actor.system.modifiers?.totals?.["grab.more"] ?? 0) ) { ui.notifications.warn(G("oneAtATime", { name: others[0].name })); return false; }
+  return true;
+}
+/** An attack of the attack window with Grab ticked that hit: whom it takes hold of, for as long as its turn lasts. (One begun as a grab or a grapple brings its hold by itself.) */
+export function grabsWho(r) {
+  if ( !r?.when?.includes("grapple") || (r.tags ?? []).includes("hold") || (r.verdict?.kind !== "attack") || !r.verdict.target || r.grabbed || !standing(r).good ) return null;
+  const by = fromUuidSync(r.actor ?? ""), them = fromUuidSync(r.verdict.target), token = them?.effects ? tokenOf(them) : null;
+  return (by?.isOwner && token && (turnKey(by) === (r.turn ?? "")) && !holdsOn(them).some(e => holdOf(e).by === by.uuid)) ? { by, token } : null;
 }
 
 /** The Escape Bonds DC of a hold begun with this weapon, where its own hold says one. */
@@ -172,7 +184,7 @@ async function holdAttack(actor, target, { penalty = 0, label, free = false, wea
   const w = weapon ? weaponNumbers(actor, weapon, rollContext(actor)) : null;
   const message = await promptCheck(actor, { mod: w ? (w.fixed ? w.attack : actor.system.attack[w.kind] + w.attackAdjust) : actor.system.attack.melee, flavor: w ? `${label} (${weapon.name})` : label, targets: [`attack.${w?.kind ?? "melee"}`],
     attack: w ? { kind: w.kind, group: w.group, item: weapon, critRange: w.critRange, props: [...(w.props ?? []), "grapple"], names: w.names, shown: w.attack } : { kind: "melee", group: "", props: ["melee", "unarmed", "grapple"] },
-    use: { free, when: ["grapple"], tags: [], resolve: () => ({ fixed: penalty ? [{ value: penalty, label: G("grabPenalty") }] : [], notes: [G("noDamage")], dc: null, outcome: null, gains: null }) } });
+    use: { free, when: ["grapple"], tags: ["hold"], resolve: () => ({ fixed: penalty ? [{ value: penalty, label: G("grabPenalty") }] : [], notes: [G("noDamage")], dc: null, outcome: null, gains: null }) } });
   const r = message?.flags?.[ID]?.roll;
   if ( !r ) return null;
   const defense = r.verdict?.defense ?? target.actor.system.defenses.reflex.total;
@@ -214,6 +226,16 @@ export async function grab(actor, { weapon = null, free = false } = {}) {
 
 /** A hold taken with no attack of its own (a bite that grabs what it hits). */
 export const grabHold = (actor, token) => holdsOn(token.actor).some(e => holdOf(e).by === actor.uuid) ? null : holdOn(actor, token, "grab");
+
+/** Those a creature holds by means of one weapon: tokens of the scene its own stands on. */
+export const heldWith = (actor, weapon) => heldBy(actor, (actor.token ?? actor.getActiveTokens?.(false, true)?.[0])?.parent ?? globalThis.canvas?.scene).filter(t => holdsOn(t.actor).some(e => (holdOf(e).by === actor.uuid) && (e.origin === weapon.uuid)));
+/** A second attack roll that a hold takes, with the weapon that has just hit and at its normal bonus: whether it hit; null, called off. */
+export function holdAgain(actor, token, weapon, label) {
+  const target = token?.object;
+  if ( !target ) return null;
+  target.setTarget(true, { releaseOthers: true });
+  return holdAttack(actor, target, { free: true, label, weapon });
+}
 
 /** The light weapons a grappler may strike with on winning the check: those held, light, and not ranged. */
 const lightWeapons = actor => (actor.itemTypes?.weapon ?? []).filter(w => w.system.light && !w.system.ranged && (w.system.natural || (w.system.carry === "held")) && w.system.damage);
@@ -501,6 +523,20 @@ export function registerGrapple() {
       if ( (ask?.settled !== null) && (ask?.settled !== undefined) ) { button.disabled = true; continue; }
       button.addEventListener("click", () => resist(message));
     }
+    // A hit with Grab ticked in the attack window: the hold is offered.
+    const got = (message.isContentVisible === false) ? null : grabsWho(message.flags?.[ID]?.roll);
+    if ( got && !html.querySelector("[data-saga-grab]") ) {
+      const box = document.createElement("div"), button = document.createElement("button"); box.className = "saga-effect-card";
+      Object.assign(button, { type: "button", textContent: G("grabAttack", { name: got.token.name }) }); button.dataset.sagaGrab = "1";
+      box.append(button); (html.querySelector(".message-content") ?? html).append(box);
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        if ( !canTake(got.by, got.token) ) { button.disabled = false; return; }
+        const via = got.by.items?.get(message.flags[ID].roll.item) ?? null;
+        await holdOn(got.by, got.token, "grab", holdDcOf(via), via);
+        if ( message.isOwner ) await message.update({ [`flags.${ID}.roll.grabbed`]: true });
+      });
+    }
   });
   // A hold ends: what its holder put on the creature for as long as it held it goes too.
   Hooks.on("deleteActiveEffect", effect => {
@@ -540,7 +576,7 @@ export function registerGrapple() {
   // Taken out of its holder's reach all the same, it is held no longer.
   Hooks.on("moveToken", (token, movement, options) => {
     if ( !game.users.activeGM?.isSelf || options?.sagaPushed || !token.actor || !movement?.origin ) return;
-    return endOutOfReach(token, movement.origin);
+    return endOutOfReach(token, movement.origin, movement.destination ?? token);
   });
   // Whoever held a creature is gone, or cannot hold any longer: the hold goes with them.
   Hooks.on("deleteToken", token => { if ( game.users.activeGM?.isSelf && token.actor ) for ( const t of heldBy(token.actor, token.parent) ) drop(t.actor, holdsOn(t.actor).filter(e => holdOf(e).by === token.actor.uuid).map(e => e.id)); });

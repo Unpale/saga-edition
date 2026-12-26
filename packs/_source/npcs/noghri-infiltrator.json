@@ -1897,6 +1897,9 @@
             "text": "Caught in {source}'s webbing: Grabbed or Grappled. Escape with a DC 15 Acrobatics check or break out with a DC 20 Strength check.",
             "modifiers": [],
             "trigger": "landed",
+            "triggerUnless": [
+              "grapple"
+            ],
             "asks": true,
             "holds": "grab",
             "holdDc": 15

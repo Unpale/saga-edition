@@ -312,14 +312,18 @@ const recent = fight => fight ? game.messages.contents.filter(m => { const f = m
 /**
  * The attacks that hit a creature, newest first. Pure: it is given the messages.
  * @param {string[]} tokens   Its tokens, as an area's rows name them: "scene.token"
+ * @param {Set<string>} stopped  Those it has negated already (a Block, a Deflect): the messages' ids
  */
-export function hitsOn(messages, uuid, tokens = []) {
+export function hitsOn(messages, uuid, tokens = [], stopped = new Set()) {
   return messages.filter(m => {
     const r = m.flags?.[ID]?.roll, mine = (r?.area ?? []).find(row => tokens.includes(`${row.scene}.${row.token}`));
     if ( !r?.card?.attack ) return false;
-    return r.area?.length ? (!!mine && (mine.share !== "none")) : ((r.verdict?.target === uuid) && cardHits(r));
+    return r.area?.length ? (!!mine && (mine.share !== "none")) : ((r.verdict?.target === uuid) && cardHits(r) && !stopped.has(m.id));
   }).toReversed();
 }
+
+/** The attacks a creature has negated: what stops their damage names them. (Autofire is only halved by some of it.) */
+export const negatedBy = effects => new Set([...(effects ?? [])].map(e => e.flags?.[ID]).filter(f => f?.nextDamageOf && ((f.nextDamage === "none") || ((f.nextDamage === "autofire") && !game.messages.get(f.nextDamageOf)?.flags?.[ID]?.roll?.when?.includes("autofire")))).map(f => f.nextDamageOf));
 
 /** Damage that still stands on others, newest first. Pure. */
 export const hurtOthers = (messages, uuid) => messages.filter(m => { const f = m.flags?.[ID]; return f?.undo && f.dealt && !f.undone && (f.undo.actor !== uuid) && ((f.dealt.amount ?? 0) > 0); }).toReversed();
@@ -380,7 +384,7 @@ export async function spendDestinyPoint(actor, { rollCrit = null } = {}) {
   const ship = (on && (!active.system.linkedShip || (active.system.linkedShip === on.vehicle.uuid))) ? { vehicle: on.vehicle, roles: on.stations.map(st => st.role) } : null;
   const option = (value, off = false, extra = "") => `<label class="saga-tick mode${off ? " off" : ""}" data-tooltip="${escape(D(`hint.${value}`))}"><input type="radio" name="use" value="${value}"${off ? " disabled" : ""}><span>${escape(D(`use.${value}`))}${extra}</span></label>`;
   // What has hit them, and what somebody within their reach was just dealt. (The GM may go past the reach.)
-  const said = recent(fightOf(actor)), hits = hitsOn(said, actor.uuid, (actor.token ? [actor.token] : actor.getActiveTokens(false, true)).map(t => `${t.parent.id}.${t.id}`));
+  const said = recent(fightOf(actor)), hits = hitsOn(said, actor.uuid, (actor.token ? [actor.token] : actor.getActiveTokens(false, true)).map(t => `${t.parent.id}.${t.id}`), negatedBy(actor.effects));
   const reach = reachOf(actor), farFrom = m => apart(actor, fromUuidSync(m.flags[ID].undo.actor)) ?? 0, hurt = hurtOthers(said, actor.uuid).filter(m => fromUuidSync(m.flags[ID].undo.actor) && (game.user.isGM || (farFrom(m) <= reach)));
   const hitWords = m => ({ attack: m.flags[ID].roll.card.title || m.flags[ID].roll.name, name: fromUuidSync(m.flags[ID].roll.actor)?.name ?? m.speaker?.alias ?? "" });
   const hurtWords = m => ({ name: fromUuidSync(m.flags[ID].undo.actor)?.name ?? "", amount: m.flags[ID].dealt.amount });

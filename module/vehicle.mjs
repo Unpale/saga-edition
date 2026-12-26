@@ -969,11 +969,13 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
       return say(vehicle, V(s.state.powered ? "did.poweredDown" : "did.poweredUp", { name: vehicle.name }));
     case "increaseSpeed": {
       const rule = R().increaseSpeed;
-      const r = await crewCheck(vehicle, crew, { skill: "pilot", role, extra: crew.handling, dc: rule.dc, title: label, use: "pilot-increase-vehicle-speed", tags: ["Increase speed"] });
+      const r = await crewCheck(vehicle, crew, { skill: "pilot", role, extra: crew.handling, dc: rule.dc, title: label, use: "pilot-increase-vehicle-speed", tags: ["Increase speed"], wall: false });
       if ( !r ) return;
       if ( r.pass ) { const more = 1 + Math.floor((r.total - rule.dc) / rule.every); await state({ speedBoost: more }); return say(vehicle, V("did.faster", { name: vehicle.name, more })); }
       await vehicle.update({ "system.condition": Math.min(BOTTOM(), s.condition + 1) });
-      return say(vehicle, V("did.strained", { name: vehicle.name }));
+      await say(vehicle, V("did.strained", { name: vehicle.name }));
+      // (Strained first, then into the wall it flies beside: what answers the crash gives back what the crash did, and no more.)
+      return intoWall(vehicle, rule.dc + (r.harder ?? 0) - r.total);
     }
     case "attackRun":
       if ( s.state.attackRun ) return state({ attackRun: false, shotDue: "" });

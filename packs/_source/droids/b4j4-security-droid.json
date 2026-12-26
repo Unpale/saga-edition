@@ -1003,7 +1003,10 @@
             "trigger": "landed",
             "asks": true,
             "holds": "grab",
-            "holdDc": 15
+            "holdDc": 15,
+            "triggerUnless": [
+              "grapple"
+            ]
           }
         ],
         "rules": [],

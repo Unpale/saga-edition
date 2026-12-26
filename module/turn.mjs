@@ -291,7 +291,9 @@ export async function goOnAnyway(words) {
 /** An action that has to be there to take: with none left the GM is told, a player asked whether to go on (it is then taken as `takeAction` takes it). */
 export async function needAction(actor, kind, { times = 1, what = "", deed = "" } = {}) {
   if ( !["standard", "move", "swift", "fullRound"].includes(kind) ) return true;
-  if ( !actionLeft(actor, kind, times) ) {
+  // (With its turn over, that is what `takeAction` asks about: one question.)
+  const entry = turnOf(actor), over = entry ? poolOf(entry).over : null;
+  if ( !actionLeft(actor, kind, times) && !(over && !(over.may ?? []).includes(kind)) ) {
     const name = game.i18n.localize(`SAGA.Action.${kind}`);
     if ( !(await goOnAnyway(game.i18n.format("SAGA.Turn.lacks", { name: actor.name, action: (times > 1) ? `${times} × ${name}` : name, what: what || actor.name }))) ) return false;
   }

@@ -208,6 +208,8 @@ function answering(actor, ev, { spent = false } = {}) {
     if ( (item.type === "upgrade") && def.trigger && !partAnswers(actor, item, ev) ) continue;
     // (What a weapon's own hit brings, that weapon's hit brings.)
     if ( (item.type === "weapon") && ["attack", "landed", "miss", "hit", "crit", "natural20", "damage", "threshold", "drop", "destroyed"].includes(def.trigger) && (ev.weapon !== item.id) ) continue;
+    // (Nor in another of its forms than the one it belongs to.)
+    if ( def.inForm && (item.type === "weapon") && (item.system.activeForm?.label !== def.inForm) ) continue;
     if ( !(def.forAllies > 0) && setsOff(def, ev, item.system.weaponGroup, item.system.chosenPower, special, item.system.chosenSkill) && (!def.spendsEffect || givenUp(actor, item, def, ev.weapon)) && followerBy(actor, def, ev.whom) ) { if ( ready(actor, item, index) ) out.push({ item, index, def }); else if ( spent && spentOut(actor, item, index) ) out.push({ item, index, def, gone: true }); }
   }
   return out;
@@ -406,6 +408,8 @@ async function take(actor, item, index, other, weapon, { note = "", attacker = n
   await gone?.delete();
   vars = forItem(vars, item);
   if ( def.takesReadied && fightOf(actor) ) await (await import("./waiting.mjs")).takeReadied(actor);
+  // A second attack with the weapon decides it.
+  if ( def.attackAgain && other ) { const hit = await (await import("./grapple.mjs")).holdAgain(actor, tokenOf(other), item, effectName(item, def)); if ( !hit ) return; }
   if ( skill && actor.system.skills?.[skill] && !["askAid", "groupCheck"].includes(def.grants) ) {
     // (In answer to damage it took: made as it stood before that damage, not as the blow has left it.)
     const stood = note ? game.messages.get(note)?.flags?.[ID]?.undo : null;
@@ -875,7 +879,8 @@ async function strike(actor, item, def, other) {
   const rolled = await promptCheck(actor, { mod: def.strikeAttack ? Math.floor(evalFormula(def.strikeAttack, formulaData({ system: actor.system, classes: actor.itemTypes.class ?? [], talents: actor.itemTypes.talent ?? [], tree: item.system.tree }))) : actor.system.attack[close ? "melee" : "ranged"], flavor: label, targets: def.strikeAttack ? [] : [close ? "attack.melee" : "attack.ranged"], attack: { kind: close ? "melee" : "ranged", group: "", props: [close ? "melee" : "ranged"], versus: def.strikeVersus || "fortitude" }, use: { free: true, tags: [item.name, label], kinds } });
   const r = rolled?.flags?.[ID]?.roll;
   if ( !r || !r.verdict ) return;
-  const hit = (r.natural !== 1) && ((r.natural === 20) || (r.total >= (r.verdict?.defense ?? Infinity)));
+  // (Some have to reach another defense as well, with the same roll.)
+  const hit = (r.natural !== 1) && ((r.natural === 20) || ((r.total >= (r.verdict?.defense ?? Infinity)) && (!def.strikeAlso || (r.total >= (them.system.defenses?.[def.strikeAlso]?.total ?? Infinity)))));
   // What it does is the effect itself, put on the creature it hit. A miss may leave that creature immune to it for a day.
   if ( def.strikeOnHit ) {
     if ( hit ) await useEffect(actor, item, item.system.effects.findIndex(e => e.strikeOnHit && ((e.label || item.name) === label)), { free: true, tokens: [aimAt(them)] });

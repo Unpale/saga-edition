@@ -45,4 +45,14 @@ eq("damage reduction: best, less a penalty, never negative", [D.applicableDR([{ 
 // Damage dealt again "as stun damage" (Take Them Alive): the blow stands, only a drop changes its kind; nothing for a vehicle or one immune to stun.
 eq("a drop counts as one by stun damage", [D.stunsInstead({ stun: true }, "down"), D.stunsInstead({ stun: true }, "dead"), D.stunsInstead({ stun: true }, ""), D.stunsInstead({}, "dead"), D.stunsInstead(null, "dead"), D.stunsInstead({ stun: true }, "dead", { immune: true }), D.stunsInstead({ stun: true }, "down", { vehicle: true })], [true, true, false, false, false, false, false]);
 { const hit = D.resolveDamage({ amount: 8, hp: 5, threshold: 16, condition: 0 }); eq("and the blow itself is not halved", [hit.taken, hit.hp, hit.outcome], [8, 0, "down"]); }
+// One damage taken off: what it did goes, what came in between stays.
+{ const st = (hp, condition = 0, statuses = [], more = {}) => ({ hp, temp: 0, condition, persistent: false, statuses, shield: null, ...more }), back = (...a) => { const b = D.backFrom(...a, { max: 50, bottom: 5 }); return [b.hp, b.condition, b.off]; };
+  eq("nothing since: as it was", back(st(50), st(28, 1), st(28, 1)), [50, 0, []]);
+  eq("hurt again by 10 since", back(st(50), st(28, 1), st(18, 1)), [40, 0, []]);
+  eq("healed 5 since", back(st(40), st(28), st(33)), [45, 0, []]);
+  eq("healed past full", back(st(50), st(28), st(40)), [50, 0, []]);
+  eq("a step of its own since stays", back(st(50, 1), st(28, 2), st(28, 3)), [50, 2, []]);
+  eq("the marks it put on go", back(st(12), st(0, 5, ["prone", "unconscious"]), st(0, 5, ["prone", "unconscious"])), [12, 0, ["prone", "unconscious"]]);
+  eq("a mark that came later stays", back(st(30), st(10), st(10, 0, ["prone"])), [30, 0, []]);
+  eq("a note of older make: all goes back", back(st(50), null, st(18, 1, ["prone"])), [50, 0, ["prone"]]); }
 console.log(fails ? fails + " FAILED" : "all passed");

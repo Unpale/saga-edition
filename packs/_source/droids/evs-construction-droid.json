@@ -851,7 +851,26 @@
         "chosenSkill": "",
         "chosenDefense": "reflex",
         "modifiers": [],
-        "effects": [],
+        "effects": [
+          {
+            "applies": "self",
+            "duration": "manual",
+            "steps": 0,
+            "tempHp": "",
+            "text": "",
+            "modifiers": [],
+            "label": "Fix it to a door",
+            "checkSkill": "mechanics",
+            "checkDc": "15",
+            "checkUse": "mechanics-place-plasma-cutter",
+            "cuts": 30,
+            "bursts": "2d6",
+            "burstTypes": [
+              "energy",
+              "piercing"
+            ]
+          }
+        ],
         "rules": [],
         "description": "<p>A Large device for cutting through sealed doors. Placing it takes a DC 15 Mechanics check; it then deals 30 damage to the door each round. When the door reaches 0 hit points or the bottom of the condition track, the cut section bursts inward for 2d6 energy and piercing damage to anyone adjacent on the far side.</p>",
         "grantsUses": [

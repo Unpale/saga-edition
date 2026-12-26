@@ -226,7 +226,7 @@ export async function useManeuver(vehicle, crew, item, station) {
   if ( !failed && (modifiers.length || pattern || ["reflex", "weave", "charisma"].includes(m.does)) ) await vehicle.setFlag(ID, "maneuvers", [...inPlay, entry]);
   // A natural 20 on the check brings every spent maneuver back at the end of this turn.
   if ( (m.check === "pilot") && (natural === 20) ) await (crew.actor ?? vehicle).setFlag(ID, "maneuversBack", true);
-  const lines = [failed ? escape(V("maneuver.failed", { total })) : reached ? `<strong>${escape((m.check === "none") ? V("maneuver.done") : V("maneuver.reached", { dc: reached.dc }))}</strong> ${escape(reached.text)}` : "",
+  const lines = [failed ? escape(V("maneuver.failed", { total })) : reached ? `<strong>${escape(((m.check === "none") || !reached.dc) ? V("maneuver.done") : V("maneuver.reached", { dc: reached.dc }))}</strong> ${escape(reached.text)}` : "",
     m.special ? `<em>${escape(m.special)}</em>` : "", (!failed && (pattern || modifiers.length)) ? `<span class="hint">${escape(V(pattern ? "maneuver.holdsPattern" : "maneuverHolds"))}</span>` : "",
     ((m.check === "pilot") && (natural === 20)) ? `<span class="hint">${escape(V("maneuver.natural20"))}</span>` : ""].filter(Boolean);
   await Msg().create({ speaker: speakerOf(crew.actor ?? vehicle), content: `<p><strong>${escape(item.name)}</strong></p>${lines.map(l => `<p>${l}</p>`).join("")}` });

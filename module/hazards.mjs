@@ -560,9 +560,11 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
       if ( !who || seen.has(who.uuid) ) continue;
       seen.add(who.uuid);
       const share = aboardShare(h, r, { threshold: craft.system.threshold?.total ?? 0, covered: (st.cover || craft.system.cover || "total") !== "none" });
-      if ( share.amount > 0 && who.isOwner ) todo.push(() => applyDamageTo(who, share.amount, { types: [h.aboardType || h.damageType].filter(Boolean) }));
-      rows.push({ scene: "", token: "", actor: who.uuid, name: who.name, immune: false, hit: r.hit, defense: null, amount: share.amount, steps: 0, aboard: true, done: who.isOwner,
-        also: [H("aboardRow", { craft: aimed[i].name }), share.less ? H("aboardLessBy", { n: share.less }) : ""].filter(Boolean) });
+      // (Kept for when an answer takes some of it off the craft: `shareAgain`.)
+      const covered = (st.cover || craft.system.cover || "total") !== "none", over = covered ? craft.system.threshold?.total ?? 0 : null, row = {};
+      if ( share.amount > 0 && who.isOwner ) todo.push(async () => { row.note = (await applyDamageTo(who, share.amount, { types: [h.aboardType || h.damageType].filter(Boolean) }))?.id; });
+      rows.push(Object.assign(row, { scene: "", token: "", actor: who.uuid, name: who.name, immune: false, hit: r.hit, defense: null, amount: share.amount, steps: 0, aboard: true, of: i, over, done: who.isOwner,
+        also: [H("aboardRow", { craft: aimed[i].name }), share.less ? H("aboardLessBy", { n: share.less }) : ""].filter(Boolean) }));
     }
   }
   // (Readied for this one attack of it: used up.)
@@ -696,6 +698,18 @@ async function settleAnswer(message, card, r, why) {
   word(due);
 }
 
+/** What is left of it for those aboard, once an answer has taken some of it off the craft they are in. n: the craft's row. */
+async function shareAgain(rows, n, h, why) {
+  for ( const b of rows.filter(x => x.aboard && (x.of === n)) ) {
+    const share = aboardShare(h, rows[n], { threshold: b.over ?? 0, covered: (b.over ?? null) !== null });
+    if ( share.amount === b.amount ) continue;
+    b.dealt ??= b.amount;
+    if ( b.note ) b.note = (await reworkDamage(b.note, { why, less: b.dealt - share.amount }))?.id ?? b.note;
+    b.amount = share.amount;
+    b.also = [b.also?.[0], share.less ? H("aboardLessBy", { n: share.less }) : ""].filter(Boolean);
+  }
+}
+
 /** What a check readies for more than the attack it answers: until its maker's next turn, for the hazard's next attack, or for an hour. */
 async function readied(hazard, s, index, who) {
   if ( !who || !s.stays || !["all", "defense"].includes(s.cuts) && !s.helps ) return;
@@ -724,7 +738,7 @@ async function cutDamage({ message: id, line = -1, lines = null, index, pass, by
     if ( before?.pass && !(roll && (before.roll === roll)) ) continue;
     r.tries = { ...(r.tries ?? {}), [key]: { index, pass: !!pass, by, roll } };
     did = true;
-    if ( pass && !r.immune ) await settleAnswer(message, card, r, why);
+    if ( pass && !r.immune ) { await settleAnswer(message, card, r, why); await shareAgain(rows, rows.indexOf(r), card.hazard.system, why); }
   }
   const helps = (pass && s.helps && !s.stays && !(card.helps ?? []).some(x => x.key === key)) ? [...(card.helps ?? []), { key, n: s.helps, skills: [...(s.helpsWith ?? [])], from: s.who ? "" : from, why }] : null;
   if ( did || helps ) await message.update({ ...(did ? { [`flags.${ID}.hazardCard.rows`]: rows } : {}), ...(helps ? { [`flags.${ID}.hazardCard.helps`]: helps } : {}) });
@@ -1127,7 +1141,7 @@ export function registerHazards() {
       const button = event.currentTarget, rows = foundry.utils.deepClone(card.rows);
       let done = 0;
       await tiedTo(message, async () => { for ( const r of rows ) {
-        if ( r.aboard ) { const who = r.done ? null : fromUuidSync(r.actor); if ( who?.isOwner && (r.amount > 0) ) { await applyDamageTo(who, r.amount, { types: [card.hazard.system.aboardType || card.hazard.system.damageType].filter(Boolean) }); done++; } continue; }
+        if ( r.aboard ) { const who = r.done ? null : fromUuidSync(r.actor); if ( who?.isOwner && (r.amount > 0) ) { r.note = (await applyDamageTo(who, r.amount, { types: [card.hazard.system.aboardType || card.hazard.system.damageType].filter(Boolean) }))?.id; r.done = true; done++; } continue; }
         const actor = game.scenes.get(r.scene)?.tokens.get(r.token)?.actor; if ( !actor?.isOwner ) continue; await applyOne(actor, card.hazard, r); done++; } });
       if ( !done ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
       button.disabled = true;

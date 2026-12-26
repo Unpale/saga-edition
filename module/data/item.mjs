@@ -1,4 +1,5 @@
 import { overloadOf } from "../overload.mjs";
+import { fromLoad, live } from "../loads-rules.mjs";
 import { strippedWeapon, strippedArmor, alteredHost, alteredItem, formsWith, fittedAlters, stockRange, mountedForms, settingsOf } from "../upgrades.mjs";
 import { SAGA } from "../config.mjs";
 
@@ -1129,6 +1130,24 @@ export const automation = () => ({
     tether: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     tetherSpeed: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     tetherRopes: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    // Riding down it covers this instead (0: the same). How many ropes one thing of that gear is, and what kind of rope it takes.
+    tetherDown: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    tetherPer: new f.NumberField({ required: true, nullable: false, integer: true, initial: 1, min: 1 }),
+    tetherTakes: new f.StringField({ required: true, blank: false, initial: "rope", choices: ["rope", "cable"] }),
+    // On a weapon: only while it is in this form (by its label). By hand on somebody: only one this same thing holds for its user.
+    inForm: new f.StringField({ required: true, blank: true, initial: "" }),
+    heldByIt: new f.BooleanField(),
+    // Set off by a hit: a second attack roll with the weapon, at its normal bonus, has to hit as well (it deals no damage).
+    attackAgain: new f.BooleanField(),
+    // An attack of its own has to reach this defense too, with the same roll.
+    strikeAlso: new f.StringField({ required: true, blank: true, initial: "", choices: ["", "reflex", "fortitude", "will"] }),
+    // Fixed to a door or a wall on its check, it deals so much to it each round; what bursts inward as that gives way, and its damage types (cutter.mjs).
+    cuts: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
+    bursts: new f.StringField({ required: true, blank: true, initial: "" }),
+    burstTypes: new f.SetField(new f.StringField()),
+    // Set up on the map, it turns the shot of a blaster that hits it onto another target, at this penalty; and what the GM is told is left of it (bankshot.mjs).
+    banks: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, max: 0 }),
+    remains: new f.StringField({ required: true, blank: true, initial: "" }),
     // How many ropes it holds when full (0: it cannot be given new ones). New ones are gear marked as such (`rope`).
     tetherMost: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     // What the line lifts, in kilograms (0: not given).
@@ -2600,6 +2619,14 @@ export class WeaponData extends BaseItemData {
    */
   prepareBaseData() {
     super.prepareBaseData?.();
+    // One that fires other weapons is, as far as harm goes, the one in its chamber (loads.mjs).
+    if ( this.loads ) {
+      const { effects, leavesHazard, ...load } = fromLoad(this.loaded?.[this.chamber], this.loadsDice) ?? {}, field = this.schema.fields.effects;
+      Object.assign(this, load, (leavesHazard === undefined) ? {} : { leavesHazard });
+      if ( effects?.length ) this.effects = field.initialize(field.clean(foundry.utils.deepClone(effects)), this);
+      this.loadedName = this.loaded?.[this.chamber]?.name ?? "";
+      this.ammoLeft = live(this.loaded).length;
+    }
     // What the weapon was stripped of for upgrade slots changes what it is, before anything else is worked out.
     Object.assign(this, strippedWeapon(this, [...(this.stripped ?? [])], { enlarged: this.enlarged }));
     // Then what its upgrades change, and the forms they give it.
@@ -2634,6 +2661,9 @@ export class WeaponData extends BaseItemData {
     for ( const key of ["reach", "areaRadius"] ) if ( form[key] !== null ) this[key] = form[key];
     if ( form.area ) this.area = form.area === "none" ? "" : form.area;
     if ( form.shots ) this.formShots = form.shots;
+    // (Loaded apart: darts beside a blaster's pack.)
+    if ( Number.isInteger(form.ammo) ) { this.ammoCapacity = form.ammo; this.ammoLeft = form.ammoLeft ?? form.ammo; this.formAmmo = true; }
+    if ( form.proficientAs ) this.proficientAs = form.proficientAs;
     if ( form.stun ) this.stun = form.stun === "none" ? "" : form.stun;
     // Used as the weapon mounted on it, it fires nothing.
     if ( form.noAmmo ) this.ammoCapacity = 0;
@@ -2752,12 +2782,34 @@ export class WeaponData extends BaseItemData {
         accuracy: new f.StringField({ required: true, blank: true, choices: SAGA.accuracies }),
         area: new f.StringField({ required: true, blank: true, choices: ["", "none", "burst", "splash", "cone", "square"] }),
         areaRadius: new f.NumberField({ required: true, nullable: true, integer: true, initial: null, min: 1 }),
+        // Going into it takes this action (empty: the weapon's own, formAction). It lasts to the end of its user's next turn and passes into another
+        // (none named: the first); it cannot be left before that; it only comes by itself. See weaponforms.mjs.
+        action: new f.StringField({ required: true, blank: true, initial: "", choices: SAGA.actions }),
+        lastsTurn: new f.BooleanField(),
+        next: new f.StringField({ required: true, blank: true, initial: "" }),
+        locked: new f.BooleanField(),
+        comesAlone: new f.BooleanField(),
+        // Shots of its own, apart from the weapon's load: how many it holds, and how many are left (none: it fires the weapon's).
+        ammo: new f.NumberField({ required: true, nullable: true, integer: true, initial: null, min: 0 }),
+        ammoLeft: new f.NumberField({ required: true, nullable: true, integer: true, initial: null, min: 0 }),
         // Each attack in this form uses so many times the shots.
         shots: new f.NumberField({ required: true, nullable: true, integer: true, initial: null, min: 1 }),
         stun: new f.StringField({ required: true, blank: true, choices: ["", "none", "setting", "only"] }),
         stunDamage: new f.StringField({ required: true, blank: true }),
         group: new f.StringField({ required: true, blank: true })
       })),
+      // It fires other weapons: the group of those it takes, those of the group it does not (by name), so many dice more (fewer) than they deal by hand;
+      // what is in it, and which of that is fired (loads.mjs).
+      loads: text("SAGA.Item.Loads"),
+      loadsNot: new f.SetField(new f.StringField(), { label: "SAGA.Item.LoadsNot" }),
+      loadsDice: int("SAGA.Item.LoadsDice", 0),
+      loaded: new f.ArrayField(new f.ObjectField()),
+      chamber: int("", 0, { min: 0 }),
+      // While it holds somebody, it strikes nobody else. Stun damage of it that comes to its target's hit points before it is halved knocks them out.
+      // Mounted on another weapon, it is used with the proficiency of that one.
+      onlyHeld: new f.BooleanField({ label: "SAGA.Item.OnlyHeld" }),
+      stunOverwhelms: new f.BooleanField({ label: "SAGA.Item.StunOverwhelms" }),
+      hostProficiency: new f.BooleanField({ label: "SAGA.Item.HostProficiency" }),
       // The form in use, by its label. Empty: the first.
       form: new f.StringField({ required: true, blank: true, initial: "" }),
       // The action it takes to change its form; shots more for an attack on stun; a primed shot's extra dice and shots.
@@ -2952,6 +3004,7 @@ export class EquipmentData extends BaseItemData {
       detonator: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Detonator", choices: { "": "SAGA.Explosive.detonators.none", timer: "SAGA.Explosive.detonators.timer", trigger: "SAGA.Explosive.detonators.trigger" } }),
       // One of it is a new rope for what fires a tether.
       rope: new f.BooleanField({ label: "SAGA.Item.Rope" }),
+      cable: new f.BooleanField({ label: "SAGA.Item.Cable" }),
       // Made to be worn, and where: it does nothing merely carried. One thing at a time is worn on the head.
       wear: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Wear", choices: { "": "SAGA.Item.Wears.none", body: "SAGA.Item.Wears.body", head: "SAGA.Item.Wears.head" } }),
       implant: new f.StringField({ required: true, blank: true, initial: "", label: "SAGA.Item.Implant",

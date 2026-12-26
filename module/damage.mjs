@@ -37,7 +37,7 @@ import { isUnit, wornBy, unitDown } from "./battalion.mjs";
  * @param {boolean} [o.immune]  It is immune to stun damage (a droid is, unless said otherwise)
  *                              Other creatures take the halved ion damage and nothing more.
  */
-export function resolveDamage({ amount, dr = 0, ignoreDR = false, temp = 0, hp, threshold, condition, bottom = 5, kind = "", droid = false, cyber = false, immune = droid, afterHalf = 0, notHalved = false, killTimes = 1, massed = false }) {
+export function resolveDamage({ amount, dr = 0, ignoreDR = false, temp = 0, hp, threshold, condition, bottom = 5, kind = "", droid = false, cyber = false, immune = droid, afterHalf = 0, notHalved = false, killTimes = 1, massed = false, overwhelms = false }) {
   if ( (kind === "stun") || (kind === "ion") ) {
     if ( (kind === "stun") && immune ) {
       return { reduced: 0, taken: 0, fromTemp: 0, hp, temp, condition, steps: 0, overThreshold: false, outcome: "immune" };
@@ -52,7 +52,8 @@ export function resolveDamage({ amount, dr = 0, ignoreDR = false, temp = 0, hp, 
     const special = (kind === "stun") || droid || cyber;
     const over = special && (full > 0) && (full >= threshold);
     let next = condition, result = "";
-    if ( (left === 0) && (hp > 0) ) { next = bottom; result = special ? (kind === "stun" ? "stunned" : "disabled") : "down"; }
+    // (Some stun damage knocks out whoever it would bring down before it is halved.)
+    if ( ((left === 0) || (overwhelms && (kind === "stun") && (full >= hp))) && (hp > 0) ) { next = bottom; result = special ? (kind === "stun" ? "stunned" : "disabled") : "down"; }
     else if ( over ) next = Math.min(bottom, condition + 2);
     return { reduced: cut, taken: half, fromTemp: offTemp, hp: left, temp: temp - offTemp, condition: next, steps: next - condition,
       overThreshold: over, outcome: result };
@@ -145,8 +146,33 @@ export const stepsSince = (then, now, track) => (Number.isFinite(then) && (now >
 /** Whether damage dealt again counts as stun damage for what it brought down (`again.stun`): only a drop is changed by it. */
 export const stunsInstead = (again, outcome, { vehicle = false, immune = false } = {}) => !!again?.stun && !vehicle && !immune && ["down", "dead", "disabled"].includes(outcome);
 
+/** How a creature stands: what damage changes, noted before it is dealt and after. */
+function standing(actor) {
+  const s = actor.system;
+  return { actor: actor.uuid, defenses: Object.fromEntries(["reflex", "fortitude", "will"].map(k => [k, s.defenses?.[k]?.total ?? null])), hp: s.hp.value, temp: s.hp.temp ?? 0, condition: s.condition, persistent: !!s.conditionPersistent, persistentFrom: [...(s.persistentFrom ?? [])], downAt: s.downAt ?? null, wakeTries: s.wakeTries ?? 0, downBy: s.downBy ?? "",
+    ...(isUnit(actor) ? { unit: { lost: s.unit.lost, disbanded: s.unit.disbanded, persistent: s.conditionPersistent } } : {}),
+    statuses: ["prone", "unconscious", "dead"].filter(id => actor.statuses.has(id)), shield: s.shield ? { item: s.shield.item ?? null, rating: s.shield.own ?? s.shield.rating, effects: (s.shield.effects ?? []).map(id => [id, actor.effects.get(id)?.flags?.["saga-edition"]?.shieldNow ?? 0]) } : null };
+}
+
+/**
+ * What a creature goes back to when one damage is taken from it: how it stood before, with whatever came in between kept (healing, other harm, a step of
+ * its own). Pure. was, after: how it stood before and right after that damage; now: how it stands. A note of older make has no `after`: all goes back.
+ */
+export function backFrom(was, after, now, { max = Infinity, bottom = 5 } = {}) {
+  const a = after ?? now, moved = k => (now[k] ?? 0) - (a[k] ?? 0), kept = !!after;
+  return { hp: Math.max(0, Math.min(Math.max(max, was.hp), was.hp + moved("hp"))), temp: Math.max(0, (was.temp ?? 0) + moved("temp")),
+    condition: Math.max(0, Math.min(bottom, was.condition + moved("condition"))),
+    // (Something else has changed it since: that stands.)
+    persistent: (kept && (now.persistent !== a.persistent)) ? null : was.persistent,
+    // Marks it put on go; what was on the creature before, or came later, stays.
+    off: ["prone", "unconscious", "dead"].filter(id => now.statuses.includes(id) && !was.statuses.includes(id) && (!kept || a.statuses.includes(id))),
+    on: ["prone", "unconscious", "dead"].filter(id => !now.statuses.includes(id) && was.statuses.includes(id) && (!kept || !a.statuses.includes(id))),
+    lost: was.unit ? Math.max(0, was.unit.lost + (now.unit?.lost ?? 0) - (a.unit?.lost ?? 0)) : null,
+    shield: was.shield?.item ? Math.max(0, was.shield.rating + (kept ? (now.shield?.rating ?? 0) - (a.shield?.rating ?? 0) : 0)) : null };
+}
+
 /** Apply damage to an actor and say in chat what happened. */
-export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false, inArea = false, whole = false, crit = false, areaHit = false, lessShield = 0, drBeaten = false, typed = [] } = {}) {
+export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false, inArea = false, whole = false, crit = false, areaHit = false, lessShield = 0, drBeaten = false, typed = [], overwhelms = false } = {}) {
   const s = actor.system;
   if ( !s?.hp ) return;
   // A projection: there is nothing there to hurt.
@@ -156,7 +182,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   // Not a creature but a thing (a stretch of wall): what the token stands for takes it.
   if ( actor.token?.flags?.["saga-edition"]?.thing ) return (await import("./objects.mjs")).hurtThing(actor, amount, { ignoreDR, lessDR, kind, types, source, message });
   // As it was dealt, so that something answering it can have it taken back and dealt again (see reworkDamage).
-  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold, inArea, whole, crit, areaHit, lessShield, drBeaten, typed }, ...(again ? { again } : {}) };
+  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold, inArea, whole, crit, areaHit, lessShield, drBeaten, typed, overwhelms }, ...(again ? { again } : {}) };
   if ( again ) {
     amount = Math.max(0, Math.floor(amount * (again.times ?? 1)) - (again.less ?? 0) + (again.more ?? 0));
     if ( again.noSteps ) noThreshold = true;
@@ -180,9 +206,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   }
   // How the creature stood before this: what undoing the damage puts back.
   // (Its defenses too: a check made in answer to this damage is set against what they were.)
-  const before = { actor: actor.uuid, defenses: Object.fromEntries(["reflex", "fortitude", "will"].map(k => [k, s.defenses?.[k]?.total ?? null])), hp: s.hp.value, temp: s.hp.temp ?? 0, condition: s.condition, persistent: !!s.conditionPersistent, persistentFrom: [...(s.persistentFrom ?? [])], downAt: s.downAt ?? null, wakeTries: s.wakeTries ?? 0, downBy: s.downBy ?? "",
-    ...(isUnit(actor) ? { unit: { lost: s.unit.lost, disbanded: s.unit.disbanded, persistent: s.conditionPersistent } } : {}),
-    statuses: ["prone", "unconscious", "dead"].filter(id => actor.statuses.has(id)), shield: s.shield ? { item: s.shield.item ?? null, rating: s.shield.own ?? s.shield.rating, effects: (s.shield.effects ?? []).map(id => [id, actor.effects.get(id)?.flags?.["saga-edition"]?.shieldNow ?? 0]) } : null };
+  const before = standing(actor);
   // The threshold the hit is measured against: what it was before the hit changed anything.
   // Something on the creature halves the next damage it takes, or brings it to nothing: used up by this damage.
   // (One that answers a particular attack is for that attack's damage alone.)
@@ -250,7 +274,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const firm = ignoreDR ? applicableDR((s.reductions ?? []).filter(x => x.firm || (x.value < 0)), types, when) : 0;
   if ( firm ) ignoreDR = false;
   const r = resolveDamage({
-    kind, droid: !!(s.noConstitution || s.hasDroidSystems), immune: !!(s.noConstitution || s.hasDroidSystems) || !!immuneTo(s.immune, ["stun"]), cyber: !!(s.ionVulnerable ?? s.cybernetic),
+    overwhelms, kind, droid: !!(s.noConstitution || s.hasDroidSystems), immune: !!(s.noConstitution || s.hasDroidSystems) || !!immuneTo(s.immune, ["stun"]), cyber: !!(s.ionVulnerable ?? s.cybernetic),
     amount, ignoreDR, dr: Math.max(0, (firm ? firm : s.reductions ? applicableDR(s.reductions, types, when, typed) : (s.dr ?? 0)) - lessDR), temp: s.hp.temp ?? 0, hp: s.hp.value, threshold: noThreshold ? Infinity : thresholdWas,
     condition: s.condition, bottom: CONFIG.SAGA.conditionTrack.length - 1, afterHalf, notHalved, killTimes: s.modifiers?.totals?.["threshold.killTimes"] || 1,
     // Half of anything but an area attack is lost on a battalion; a natural 20 is not.
@@ -301,7 +325,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   if ( eased ) lines.push(t("halvedFor", { source: eased.source }));
   if ( again?.why ) lines.push(t("again", { why: again.why }));
   if ( spared ) lines.push(game.i18n.format("SAGA.Apprentice.spared", { name: actor.name }));
-  if ( warded ) lines.push(t((warded === "none") ? "wardedNone" : "wardedHalf", { effect: (wards.find(e => e.flags["saga-edition"].nextDamage === warded) ?? wards[0]).name }));
+  if ( warded ) lines.push(t((warded === "none") ? "wardedNone" : "wardedHalf", { effect: (e => e.flags["saga-edition"].of || e.name)(wards.find(e => e.flags["saga-edition"].nextDamage === warded) ?? wards[0]) }));
   if ( toSuit ) lines.push(toSuit.line);
   if ( ignoreDR && (s.dr > 0) ) lines.push(t("ignoredDR", { dr: s.dr }));
   else if ( r.reduced ) lines.push(t("reduced", { reduced: r.reduced }));
@@ -360,7 +384,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const escape = foundry.utils.escapeHTML;
   const note = await foundry.documents.ChatMessage.implementation.create({
     speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
-    flags: { "saga-edition": { undo: before, dealt, came: { outcome: r.outcome ?? "", over: !!r.overThreshold }, ...(shielded?.absorbed ? { absorbed: actor.uuid } : {}), ...lostTo(before, r.hp), fight: fight?.id ?? "", round: inRound, ...(holds.length ? { holdOn: holds } : {}), ...(avoid ? { avoidDeath: { actor: actor.uuid } } : {}), ...(spirit ? { forceSpirit: actor.uuid } : {}), ...(sacrifice ? { sacrifice: { actor: actor.uuid, condition: s.condition } } : {}) } },
+    flags: { "saga-edition": { undo: before, after: standing(actor), dealt, came: { outcome: r.outcome ?? "", over: !!r.overThreshold }, ...(shielded?.absorbed ? { absorbed: actor.uuid } : {}), ...lostTo(before, r.hp), fight: fight?.id ?? "", round: inRound, ...(holds.length ? { holdOn: holds } : {}), ...(avoid ? { avoidDeath: { actor: actor.uuid } } : {}), ...(spirit ? { forceSpirit: actor.uuid } : {}), ...(sacrifice ? { sacrifice: { actor: actor.uuid, condition: s.condition } } : {}) } },
     content: `<div class="saga-damage-result">${lines.map(line => `<p>${escape(line)}</p>`).join("")}
       ${sacrifice ? `<div class="saga-card-buttons"><button type="button" data-saga-sacrifice="1"><i class="fa-solid fa-hand" inert></i> ${game.i18n.localize("SAGA.Droid.sacrifice")}</button></div>` : ""}
       ${holds.length ? `<div class="saga-card-buttons">${holds.map((h, i) => `<button type="button" data-saga-hold-on="${i}"><i class="fa-solid fa-dice-d20" inert></i> ${escape(game.i18n.format("SAGA.ForcePower.holdOn", h))}</button>`).join("")}</div>` : ""}
@@ -378,20 +402,28 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
 }
 
 /**
- * Undo damage that was applied, from the note that says it was: the creature is put back as it stood before.
- * Offered in the note's right-click menu to whoever may edit the creature.
+ * Undo damage that was applied, from the note that says it was: what it did is taken off the creature, and what came after it stays.
+ * Offered in the note's right-click menu to whoever may edit the creature. With other damage dealt since, that is dealt again as it was (takeBackDamage).
  */
 export async function undoDamage(message, { quiet = false } = {}) {
-  const was = message?.flags?.["saga-edition"]?.undo;
+  const f = message?.flags?.["saga-edition"], was = f?.undo;
   const actor = was ? fromUuidSync(was.actor) : null;
-  if ( !was || message.flags["saga-edition"].undone ) return;
+  if ( !was || f.undone ) return;
   if ( !actor?.isOwner ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
-  await actor.update({ "system.hp.value": was.hp, "system.hp.temp": was.temp, "system.condition": was.condition, ...((was.persistent !== undefined) ? { "system.conditionPersistent": was.persistent, "system.persistentFrom": was.persistentFrom ?? [] } : {}), "system.downAt": was.downAt, "system.wakeTries": was.wakeTries, "system.downBy": was.downBy,
-    ...(was.unit ? { "system.unit.lost": was.unit.lost, "system.unit.disbanded": was.unit.disbanded, "system.conditionPersistent": was.unit.persistent } : {}) }, { sagaQuiet: true, sagaUndo: true });
+  if ( !quiet && f.dealt && (standingDamage(actor).at(-1)?.id !== message.id) ) {
+    await takeBackDamage([message]);
+    return ui.notifications.info(game.i18n.format("SAGA.Damage.undone", { name: actor.name }));
+  }
+  const back = backFrom(was, f.after ?? null, standing(actor), { max: actor.system.hp.max, bottom: CONFIG.SAGA.conditionTrack.length - 1 });
+  await actor.update({ "system.hp.value": back.hp, "system.hp.temp": back.temp, "system.condition": back.condition,
+    ...(((was.persistent !== undefined) && (back.persistent !== null)) ? { "system.conditionPersistent": was.persistent, "system.persistentFrom": was.persistentFrom ?? [] } : {}),
+    ...(was.unit ? { "system.unit.lost": back.lost, "system.unit.disbanded": was.unit.disbanded, "system.conditionPersistent": was.unit.persistent } : {}) }, { sagaQuiet: true, sagaUndo: true });
   if ( was.unit && !was.unit.disbanded ) await game.combat?.combatants.find(c => (c.actor === actor) && c.defeated && c.isOwner)?.update({ defeated: false });
   // (Another client may take the same mark off as the track moves: whoever is second finds it gone, and that is all right.)
-  for ( const id of ["prone", "unconscious", "dead"] ) if ( actor.statuses.has(id) !== was.statuses.includes(id) ) try { await actor.toggleStatusEffect(id, { active: was.statuses.includes(id) }); } catch (err) { if ( actor.statuses.has(id) !== was.statuses.includes(id) ) throw err; }
-  if ( was.shield?.item ) await actor.items.get(was.shield.item)?.update({ "system.shieldCurrent": was.shield.rating });
+  for ( const [ids, active] of [[back.off, false], [back.on, true]] ) for ( const id of ids ) {
+    if ( actor.statuses.has(id) !== active ) try { await actor.toggleStatusEffect(id, { active }); } catch (err) { if ( actor.statuses.has(id) !== active ) throw err; }
+  }
+  if ( was.shield?.item ) await actor.items.get(was.shield.item)?.update({ "system.shieldCurrent": back.shield });
   for ( const [id, now] of (was.shield?.effects ?? []) ) await actor.effects.get(id)?.update({ "flags.saga-edition.shieldNow": now });
   if ( was.suit ) await (await import("./parts.mjs")).suitBack(actor, was.suit);
   if ( message.canUserModify(game.user, "update") ) await message.update({ "flags.saga-edition.undone": true });
@@ -464,6 +496,21 @@ export async function catchSecondWind(actor, notes = [], { free = false, more = 
 /** The notes of damage that still stands on a creature, oldest first. */
 export const standingDamage = actor => game.messages.contents.filter(m => { const f = m.flags?.["saga-edition"]; return (f?.undo?.actor === actor.uuid) && f.dealt && !f.undone; });
 
+const dealAgain = (actor, m) => { const d = m.flags["saga-edition"].dealt; return applyDamageTo(actor, d.amount, { ...d.opts, again: d.again ?? {} }); };
+/**
+ * Damage is taken off a creature, the last first, and dealt again in its order by `deal`. What its hit points did since the last of it (a healing) is
+ * put back at the very end, where it belongs: given back before, it would be lost on whoever stands at full in between.
+ */
+async function replay(actor, notes, deal) {
+  const last = notes.at(-1)?.flags["saga-edition"], since = last?.after ? actor.system.hp.value - last.after.hp : 0;
+  if ( since ) await actor.update({ "system.hp.value": last.after.hp }, { sagaQuiet: true, sagaUndo: true });
+  for ( const m of notes.toReversed() ) await undoDamage(m, { quiet: true });
+  let first = null;
+  for ( const m of notes ) { const made = await deal(m); first ??= made; }
+  if ( since ) await actor.update({ "system.hp.value": Math.max(0, Math.min(actor.system.hp.max, actor.system.hp.value + since)) }, { sagaQuiet: true, sagaUndo: true });
+  return first;
+}
+
 /**
  * Damage that was dealt is taken back for good (the attack missed after all, or somebody else takes it), whatever happened since: what
  * was dealt after it is dealt again as it was, and hit points given back since are kept.
@@ -471,12 +518,9 @@ export const standingDamage = actor => game.messages.contents.filter(m => { cons
  */
 export async function takeBackDamage(notes) {
   const actor = notes.length ? fromUuidSync(notes[0].flags["saga-edition"].undo.actor) : null, all = actor ? standingDamage(actor) : [];
-  const from = all.findIndex(m => notes.some(n => n.id === m.id)), since = (from < 0) ? [] : all.slice(from), last = since.at(-1)?.flags["saga-edition"];
-  if ( !last ) return;
-  const healed = Math.max(0, actor.system.hp.value - Math.max(0, last.undo.hp - (last.lost ?? 0)));
-  for ( const m of since.toReversed() ) await undoDamage(m, { quiet: true });
-  for ( const m of since ) if ( !notes.some(n => n.id === m.id) ) { const d = m.flags["saga-edition"].dealt; await applyDamageTo(actor, d.amount, { ...d.opts, again: d.again ?? {} }); }
-  if ( healed && !last.wasted ) await actor.update({ "system.hp.value": Math.min(actor.system.hp.max, actor.system.hp.value + healed) });
+  const from = all.findIndex(m => notes.some(n => n.id === m.id)), since = (from < 0) ? [] : all.slice(from);
+  if ( !since.length ) return;
+  await replay(actor, since, async m => notes.some(n => n.id === m.id) ? null : dealAgain(actor, m));
 }
 
 /**
@@ -489,8 +533,9 @@ export async function reworkDamage(id, change) {
   const note = game.messages.get(id), f = note?.flags?.["saga-edition"], actor = f?.undo ? fromUuidSync(f.undo.actor) : null;
   if ( !actor || !f.dealt || f.undone ) return null;
   const { amount, opts } = f.dealt, taker = change.taker ? fromUuidSync(change.taker) : null, share = taker ? Math.min(amount, Math.max(0, change.share ?? amount)) : 0;
-  await undoDamage(note, { quiet: true });
-  const made = await applyDamageTo(actor, amount, { ...opts, again: { ...change, less: (change.less ?? 0) + share } });
+  // (What was dealt to it since comes off first and is dealt again after, as it was.)
+  const all = standingDamage(actor), later = all.slice(all.findIndex(m => m.id === note.id) + 1);
+  const made = await replay(actor, [note, ...later], m => (m === note) ? applyDamageTo(actor, amount, { ...opts, again: { ...change, less: (change.less ?? 0) + share } }) : dealAgain(actor, m));
   // The step it costs whoever cut it so.
   if ( (change.steps > 0) && !actor.system.helpless ) await actor.update({ "system.condition": Math.min(CONFIG.SAGA.conditionTrack.length - 1, (actor.system.condition ?? 0) + change.steps) });
   if ( taker && share ) {

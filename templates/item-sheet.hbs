@@ -283,6 +283,17 @@
         <label class="grow"><span>{{localize "SAGA.Edit.formNote"}}</span><input type="text" data-path="{{path}}.note" value="{{form.note}}"></label>
         <label><span>{{localize "SAGA.Item.WeaponGroup"}}</span><input type="text" data-path="{{path}}.group" value="{{form.group}}"></label>
       </div>
+      <div class="mod-line">
+        <label class="grow"><span>{{localize "SAGA.Forms.field.action"}}</span><select data-path="{{path}}.action">{{selectOptions @root.formChoices.actions selected=form.action}}</select></label>
+        <label><span>{{localize "SAGA.Forms.field.ammo"}}</span><input type="number" min="0" step="1" data-path="{{path}}.ammo" data-dtype="NumberOrNone" value="{{form.ammo}}"></label>
+        <label><span>{{localize "SAGA.Forms.field.ammoLeft"}}</span><input type="number" min="0" step="1" data-path="{{path}}.ammoLeft" data-dtype="NumberOrNone" value="{{form.ammoLeft}}"></label>
+        <label><span>{{localize "SAGA.Forms.field.next"}}</span><input type="text" data-path="{{path}}.next" value="{{form.next}}"></label>
+      </div>
+      <div class="mod-line">
+        <label class="check"><input type="checkbox" data-path="{{path}}.lastsTurn" data-dtype="Boolean" {{checked form.lastsTurn}}><span>{{localize "SAGA.Forms.field.lastsTurn"}}</span></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.locked" data-dtype="Boolean" {{checked form.locked}}><span>{{localize "SAGA.Forms.field.locked"}}</span></label>
+        <label class="check"><input type="checkbox" data-path="{{path}}.comesAlone" data-dtype="Boolean" {{checked form.comesAlone}}><span>{{localize "SAGA.Forms.field.comesAlone"}}</span></label>
+      </div>
     </div>
     {{/each}}
   </section>

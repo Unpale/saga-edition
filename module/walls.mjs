@@ -196,7 +196,7 @@ async function cut(wall, parts, taken, steps, down) {
     if ( r.down ) {
       // (What it blocked, so that it can be mended.)
       w.broken = Object.fromEntries([...BLOCKS, "door"].map(k => [k, base[k]])); w.taken = []; w.steps = [];
-      for ( const k of BLOCKS ) data[k] = CONST.WALL_SENSE_TYPES?.NONE ?? 0;
+      for ( const k of BLOCKS ) data[k] = (CONST.EDGE_SENSE_TYPES ?? CONST.WALL_SENSE_TYPES)?.NONE ?? 0;
       data.door = 0;
     } else { w.taken = taken.slice(r.from, r.to + 1); w.steps = steps.slice(r.from, r.to + 1); }
     return data;

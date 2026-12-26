@@ -31,7 +31,7 @@ import { spendForcePoint, rollForceBonus, mayCallDarkSide } from "./forcepoints.
 import { coverForTokens, coverFromPoint, flankedBy, flanksFromAfar, alliesNear, spaceOf, COVER_BONUS, COVER_LEVELS, sameFloor } from "./cover.mjs";
 import { inArea, areaOutcome, shareRows, keepMore, groupDice } from "./area.mjs";
 import { placeArea, showArea, clearArea } from "./placement.mjs";
-import { mayAttackWith } from "./grapple.mjs";
+import { mayAttackWith, heldWith } from "./grapple.mjs";
 import { besideWall, besideNotes, foeNotes } from "./near.mjs";
 import { outsideZones, zoneNotes } from "./zone.mjs";
 import { rangeLimits, rangeBand, bandPenalty, weaponHandling } from "./range.mjs";
@@ -148,7 +148,8 @@ export function weaponNumbers(actor, item, context, { asClub = false, thrown = f
   const worn = (item.flags?.[ID]?.bare && !asClub) ? wornOnHands(actor) : [];
   const wornAttack = worn.reduce((n, w) => n + (w.system.attackMisc ?? 0), 0), wornDamage = worn.reduce((n, w) => n + (w.system.damageMisc ?? 0), 0);
   const formNote = asClub ? "" : (item.system.formNote ?? "");
-  const formLabel = asClub ? "" : (item.system.activeForm?.label ?? "");
+  // (One that fires other weapons goes by what is in its chamber as well.)
+  const formLabel = asClub ? "" : (item.system.activeForm?.label || item.system.loadedName || "");
   // What the weapon is and how it is held are circumstances of every attack with it, so whatever is tied
   // to them (a bonus with lightsabers, with a weapon in two hands, with slashing weapons) counts by itself.
   const sy = item.system;
@@ -161,7 +162,7 @@ export function weaponNumbers(actor, item, context, { asClub = false, thrown = f
     ...(((actor.token?.parent ?? actor.getActiveTokens?.(false, true)?.find(t => t.parent === globalThis.canvas?.scene)?.parent)?.flags?.[ID]?.aboardStarship) ? ["aboardStarship"] : []), ...((sy.stock === "extended") ? ["stockExtended"] : []),
     ...weaponFacts(actor, item, !!item.flags?.[ID]?.bare),
     ...[sy.damageType, sy.damageTypeMode === "and" ? sy.damageTypeAlt : ""].filter(type => ["energy", "bludgeoning", "piercing", "slashing"].includes(type))];
-  const names = asClub ? [SAGA.club.group.toLowerCase()] : [item.name, group, item.system.activeForm?.label ?? "", `id:${item.id}`, ...worn.map(w => `id:${w.id}`), ...(item.system.tags ?? []), ...(item.id ? (actor.itemTypes?.upgrade ?? []).filter(u => u.system.fittedTo === item.id).map(u => u.name) : [])].map(text => text.trim().toLowerCase()).filter(Boolean);
+  const names = asClub ? [SAGA.club.group.toLowerCase()] : [item.name, group, item.system.activeForm?.label ?? "", item.system.loadedName ?? "", `id:${item.id}`, ...worn.map(w => `id:${w.id}`), ...(item.system.tags ?? []), ...(item.id ? (actor.itemTypes?.upgrade ?? []).filter(u => u.system.fittedTo === item.id).map(u => u.name) : [])].map(text => text.trim().toLowerCase()).filter(Boolean);
   // Aimed at a vehicle: true of the attack and of its damage, even when damage is rolled by itself.
   const atVehicle = [...(game.user?.targets ?? [])].some(token => token.actor?.type === "vehicle") ? ["targetVehicle"] : [];
   // (For a master of all of them, what counts for one exotic weapon counts for this one.)
@@ -183,6 +184,8 @@ export function weaponNumbers(actor, item, context, { asClub = false, thrown = f
   const madeExotic = !asClub && !!item.system.exotic && !item._source?.system?.exotic, kin = String(system.speciesName ?? "").split("(")[0].trim().toLowerCase();
   const native = madeExotic && !!kin && (actor.itemTypes?.upgrade ?? []).some(u => (u.system.fittedTo === item.id) && !u.system.off && [...(u.system.nativeTo ?? [])].some(n => String(n).trim().toLowerCase() === kin));
   const proficient = !wanted || (((item.system.attackFixed ?? null) !== null) && !asClub) || asClub || exotic || native || (!!item.system.improvised && system.rules.has("improvisedProficient")) || (!!item.system.natural && !item.system.exotic && !asClub) || !!item.flags?.[ID]?.bare || !!item.flags?.[ID]?.borrowed || (!madeExotic && system.weaponProficiencies.has(wanted))
+    // (Mounted as a bayonet where that is said of it: whoever knows the weapon it is on.)
+    || (!!item.system.proficientAs && system.weaponProficiencies.has(item.system.proficientAs.trim().toLowerCase()))
     || system.weaponProficiencies.has(item.name.trim().toLowerCase())
     // (A weapon its species knows as its own, or as one of a group it is proficient with.)
     || familiar;
@@ -679,6 +682,7 @@ const extraOf = (use, picked) => (use?.versusExtra || picked?.versusMore) ? them
  *   one be taken as 10 or 20, or be rolled twice, is offered here too. Never part of the number rolled.
  */
 export async function promptCheck(actor, { mod, flavor, targets, fast = false, untrained = false, attack = null, use = null, optionTargets = [] }) {
+  shotAt = (attack && use?.from) || null;
   // Dead, unconscious or shut down, it attacks nobody and uses no skill.
   if ( (attack || targets.some(t => t.startsWith("skill."))) && !mayAct(actor) ) return null;
   // (Kept from every attack: a player is refused before anything is chosen; the GM is told as it is rolled.)
@@ -1829,7 +1833,14 @@ export function borrowed(actor, uuid) {
 export const weaponOf = (actor, id) => actor?.items?.get(id) ?? ((id === UNARMED) ? unarmedStrike(actor) : null);
 
 /** Roll a weapon's attack. */
-export function rollWeaponAttack(actor, item, { asClub = false, fast = false, thrown = false, granted = null } = {}) {
+export function rollWeaponAttack(actor, item, { asClub = false, fast = false, thrown = false, granted = null, loaded = false } = {}) {
+  // One that fires other weapons: which of those in it, first of all.
+  if ( item?.system?.loads && !asClub && !thrown && !loaded ) return import("./loads.mjs").then(L => L.chooseLoad(actor, item)).then(ok => ok ? rollWeaponAttack(actor, item, { fast, granted, loaded: true }) : null);
+  // One that holds somebody strikes nobody else meanwhile: a player is refused, the GM is told and may go on.
+  if ( item?.system?.onlyHeld && !granted && !asClub ) {
+    const held = heldWith(actor, item), aimed = [...(game.user?.targets ?? [])].map(t => t.document);
+    if ( held.length && aimed.some(t => !held.includes(t)) ) { ui.notifications.warn(game.i18n.format("SAGA.Roll.onlyHeld", { weapon: called(item), name: held.map(t => t.name).join(", ") })); if ( !game.user.isGM ) return null; }
+  }
   // Somebody on their own can do nothing to a battalion. (The GM is told, and goes on.)
   const massed = [...(game.user?.targets ?? [])].find(t => t.actor?.system.unit?.kind);
   if ( massed ) { ui.notifications.warn(game.i18n.format("SAGA.Unit.tooMany", { name: massed.document.name })); if ( !game.user.isGM ) return null; }
@@ -1860,7 +1871,7 @@ export function rollWeaponAttack(actor, item, { asClub = false, fast = false, th
       { weapon: w.formLabel ? `${called(item)} (${w.formLabel})` : called(item) }),
     targets: w.fixed ? [] : [`attack.${w.kind}`],
     // An attack something else grants (a Force power): its tags, and no action of its own.
-    use: granted ? { tags: granted.tags ?? [], free: true, aimed: !!granted.aimed, kind: granted.as ?? "", only: !!granted.only, sizeBonus: !!granted.sizeBonus, fixedDamage: granted.fixedDamage ?? null, mayAim: granted.mayAim ?? null } : null
+    use: granted ? { tags: granted.tags ?? [], free: true, aimed: !!granted.aimed, kind: granted.as ?? "", only: !!granted.only, sizeBonus: !!granted.sizeBonus, fixedDamage: granted.fixedDamage ?? null, mayAim: granted.mayAim ?? null, ...(granted.fixed ? { resolve: () => ({ fixed: granted.fixed, notes: [], dc: null, outcome: null, gains: null }) } : {}), from: granted.from ?? null } : null
   }).then(made => made);
 }
 
@@ -1894,7 +1905,7 @@ function detectCover(actor, melee) {
   return targets.map(target => ({ ...coverOf(target), token: target.id }));
   function coverOf(target) {
     if ( !from || (from.parent !== target.parent) ) return { name: target.name, level: "none", why: "", detected: false };
-    const eye = melee ? null : actor.effects.find(e => e.active && (e.flags?.[ID]?.shotFrom?.scene === target.parent.id))?.flags[ID].shotFrom;
+    const eye = melee ? null : (shotAt?.scene === target.parent.id) ? shotAt : actor.effects.find(e => e.active && (e.flags?.[ID]?.shotFrom?.scene === target.parent.id))?.flags[ID].shotFrom;
     const found = eye ? { reasons: [], ...coverFromPoint(eye, target) } : coverForTokens(from, target, { melee });
     const why = found.reasons.map(reason => reason.startsWith("creature:")
       ? game.i18n.format("SAGA.Cover.why.creature", { name: reason.slice(9) })
@@ -2170,6 +2181,7 @@ const middleOf = token => { const sp = spaceOf(token); return { x: sp.x + (sp.w 
  * distance is measured; without, the player says which band it is.
  * @returns {{limits: number[], distance: number|null, band: string}|null}  null: the weapon has no range to check
  */
+let shotAt = null;
 function detectRange(actor, item, thrown = false, at = null) {
   const s = item?.system;
   if ( !(s?.ranged || thrown) || (s.area === "cone") ) return null;
@@ -2177,7 +2189,8 @@ function detectRange(actor, item, thrown = false, at = null) {
   if ( !limits ) return null;
   const from = attackerToken(actor);
   const target = at ?? [...game.user.targets][0]?.document;
-  const distance = (from && target && canvas?.ready && (from.parent === target.parent)) ? squaresBetween(middleOf(from), middleOf(target)) : null;
+  // (A shot that comes from somewhere else than its maker, a banked one: measured from there.)
+  const distance = (from && target && canvas?.ready && (from.parent === target.parent)) ? squaresBetween((shotAt?.scene === target.parent.id) ? shotAt : middleOf(from), middleOf(target)) : null;
   const band = distance === null ? "pointBlank" : rangeBand(distance, limits, { accuracy: s.accuracy, easyShort: !!s.shortNoPenalty, penalties: penaltiesFor(s), lost: s.rangeBandsLost ?? 0 }).band;
   return { limits, distance, band };
 }
@@ -2573,7 +2586,8 @@ function versusFieldset(targets, forUse = null) {
   // (One that says it is set against nothing has nothing to do with whoever happens to be targeted.)
   if ( (forUse === false) || (forUse === "") || (game.user.targets.size !== 1) ) return "";
   const skill = skillOf(targets);
-  if ( !skill ) return "";
+  // (A place in the order is set against nobody.)
+  if ( !skill || ((skill === "initiative") && !forUse) ) return "";
   const V = key => game.i18n.localize(`SAGA.Versus.${key}`);
   // A use of the skill says which defense it is set against; a plain check has the skill's usual one.
   const usual = (forUse !== null && forUse !== undefined) ? (forUse || "") : (SAGA.skillVersus[skill] ?? "");
@@ -2739,7 +2753,7 @@ export async function rollWeaponDamage(actor, item, { crit = false, asClub = fal
   const wholes = (fixed !== null) ? [] : ways.rerolls.filter((o, i, all) => ["better", "second", "either"].includes(o.keep) && !optionSpent(actor, o) && (all.findIndex(x => x.source === o.source) === i));
   const offered = ways.dieRerolls
     .filter(o => !optionSpent(actor, o) && ((o.kind !== "rerollLowest") || ((roll.dice ?? []).reduce((n, d) => n + (d.results?.length ?? 0), 0) >= 2)));
-  const damage = { total: dealt, after, lessDR: eased.dr, lessThreshold: eased.threshold, lessShield: eased.shield, drBeaten: eased.drBeaten, ignoreDR: w.ignoreDR, ignoreShield: !!item?.system?.ignoresShield, kind, types, ...((typed.length && !shares.length) ? { typed } : {}), area: shares, actor: actor.uuid, when: context.when, maim,
+  const damage = { total: dealt, after, lessDR: eased.dr, lessThreshold: eased.threshold, lessShield: eased.shield, drBeaten: eased.drBeaten, ...((item?.system?.stunOverwhelms && (kind === "stun")) ? { overwhelms: true } : {}), ignoreDR: w.ignoreDR, ignoreShield: !!item?.system?.ignoresShield, kind, types, ...((typed.length && !shares.length) ? { typed } : {}), area: shares, actor: actor.uuid, when: context.when, maim,
     halfThreshold: eased.halfThreshold, joins: eased.joins, dieRerolls: (fixed !== null) ? [] : offered, rerolls: wholes,
     // (What rolling it again needs: the dice as they were rolled, and what was made of their sum.)
     ...(wholes.length ? { again: { formula: roll.formula, most, times, maim, dice, extras: (w.damageExtra ?? []).filter(part => foundry.dice.Roll.validate(part)), typedOnes, factor: ((crit ? 2 + less("crit.times") : 1) * times) / (maim ? 2 : 1) } } : {}), perDie: (crit ? 2 + less("crit.times") : 1) * times,
@@ -2929,7 +2943,7 @@ function onRenderChatMessage(message, html) {
     if ( proof ) return ui.notifications.info(immuneLine(actor.name, proof));
     // (A weapon that only wears shields down.)
     if ( shot?.wearsShield ) return (await import("./gunnery.mjs")).wearShield(actor, amount, shot.wearsShield, { autofire: !!shot.autofire });
-    await applyDamageTo(actor, amount, { typed: damage.typed ?? [], afterHalf: damage.after ?? 0, notHalved: !!damage.notHalved, halfThreshold: !!damage.halfThreshold, lessShield: damage.lessShield ?? 0, drBeaten: !!damage.drBeaten, crit: !!flags.roll?.damageRoll?.crit, ...o, whole: !!shot && (shot.critTimes === 1) && !!flags.roll?.damageRoll?.crit, source: shot ? { actor: shot.vehicle, item: null, gunner: shot.gunner, weapon: shot.weapon, message: message.id } : flags.roll ? { actor: flags.roll.actor, item: flags.roll.item, card: message.id } : null,
+    await applyDamageTo(actor, amount, { overwhelms: !!damage.overwhelms, typed: damage.typed ?? [], afterHalf: damage.after ?? 0, notHalved: !!damage.notHalved, halfThreshold: !!damage.halfThreshold, lessShield: damage.lessShield ?? 0, drBeaten: !!damage.drBeaten, crit: !!flags.roll?.damageRoll?.crit, ...o, whole: !!shot && (shot.critTimes === 1) && !!flags.roll?.damageRoll?.crit, source: shot ? { actor: shot.vehicle, item: null, gunner: shot.gunner, weapon: shot.weapon, message: message.id } : flags.roll ? { actor: flags.roll.actor, item: flags.roll.item, card: message.id } : null,
       ...(shot ? { attackers: [shot.vehicle], extraStep: shot.extraStep ?? 0, ignoreShield: !!shot.ignoresShield, drainsShield: shot.drains ?? 0 } : {}) });
     if ( shot ) Hooks.callAll("saga.shotLanded", message, actor);
     if ( ((actor.system.hp?.value ?? 0) + (actor.system.hp?.temp ?? 0)) < was ) { const { ridersAfterDamage } = await import("./hazards.mjs"); await ridersAfterDamage(flags.roll, actor); }

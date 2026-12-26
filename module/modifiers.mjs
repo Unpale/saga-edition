@@ -452,6 +452,8 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
       if ( r.confirm && !sources?.has(r.source) ) continue;
       // Tied to the creature this item (or another) has marked as well: then it must be that creature.
       if ( r.marked && !isMarked(r) ) continue;
+      // (And one against a single creature, or anyone but it, only then.)
+      if ( r.versus && !(r.versus.startsWith("!") ? (against.length && !against.includes(r.versus.slice(1))) : against.includes(r.versus)) ) continue;
       add(r);
       say(r);
       continue;

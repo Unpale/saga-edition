@@ -455,7 +455,8 @@
       "noDex": "{name} loses its Dexterity bonus to Reflex Defense ({bonus})",
       "coupDeGrace": "Coup de grace",
       "sizeBonus": "{name}: +{bonus} for its size",
-      "deflected": "{name}: {bonus} of its deflection bonus does not count"
+      "deflected": "{name}: {bonus} of its deflection bonus does not count",
+      "onlyHeld": "{weapon} holds {name}: it strikes nobody else until it lets go."
     },
     "Item": {
       "madeBy": "Made by",
@@ -721,7 +722,14 @@
       "LeavesHazard": "Attacks Whoever Begins a Turn in It",
       "linkedShip": "Ship it is bound to",
       "Rope": "A New Rope for a Tether",
-      "LeavesTurn": "It Hangs There Until the End of Its User's Next Turn"
+      "LeavesTurn": "It Hangs There Until the End of Its User's Next Turn",
+      "Loads": "Fires Weapons of This Group",
+      "LoadsNot": "Of Those, Not",
+      "LoadsDice": "Dice They Deal More (or Fewer) Out of It",
+      "OnlyHeld": "Strikes Nobody Else While It Holds Somebody",
+      "StunOverwhelms": "Stun Damage Knocks Out Before It Is Halved",
+      "HostProficiency": "Mounted, Used With the Proficiency of the Weapon It Is On",
+      "Cable": "New Cable for a Tether"
     },
     "Tab": {
       "followers": "Followers",
@@ -738,7 +746,7 @@
       "notes": "Biography",
       "settings": "Sheet settings",
       "combat": "Combat",
-      "more": "Skills and the rest"
+      "more": "Skills & More"
     },
     "Npc": {
       "cl": "CL",
@@ -1333,7 +1341,7 @@
       "repairer": "Who does the work",
       "someoneElse": "Somebody else",
       "someoneElseWords": "{n} more trained in it",
-      "repaired": "{name} is repaired: +{healed} hit points, persistent conditions cleared.",
+      "repaired": "{name} is repaired. Hit points regained: {healed}. Persistent conditions cleared.",
       "notRepaired": "The repair of {name} fails.",
       "shutDown": "Shut down",
       "swapOn": "{coupling}: {what} goes on {name} with no check ({n} x {action}).",
@@ -2400,7 +2408,9 @@
         "droid": "droids",
         "vehicle": "vehicles",
         "mechanical": "droids and vehicles"
-      }
+      },
+      "otherForm": "{name} is for the setting {form}.",
+      "notHeld": "{name} holds nobody aimed at."
     },
     "Grip": {
       "one": "1 hand",
@@ -3231,6 +3241,16 @@
           "none": "None",
           "make": "Tapes the packs together",
           "arm": "Sets it off"
+        },
+        "tetherTakes": {
+          "rope": "Rope",
+          "cable": "Liquid cable"
+        },
+        "strikeAlso": {
+          "none": "—",
+          "reflex": "Reflex Defense",
+          "fortitude": "Fortitude Defense",
+          "will": "Will Defense"
         }
       },
       "needsItem": "Only for one who has the talent or feat",
@@ -3393,7 +3413,19 @@
       "onlySighted": "Nothing to one that does not see with eyes",
       "inForce": "Called, in force ({n}: its amount)",
       "notFor": "Never on these powers or uses",
-      "ofChoice": "One of its choices (name it)"
+      "ofChoice": "One of its choices (name it)",
+      "tetherDown": "Riding the tether down: so many squares a round (0: the same)",
+      "tetherPer": "Ropes one thing of that gear is",
+      "tetherTakes": "New ones are",
+      "inForm": "Only in this form of the weapon",
+      "attackAgain": "A second attack roll with the weapon has to hit",
+      "strikeAlso": "The attack has to reach this too",
+      "cuts": "Cuts a door or wall it is fixed to: damage a round",
+      "bursts": "Bursts inward for",
+      "burstTypes": "Damage types of that",
+      "banks": "Set up, it banks a blaster's shot at this penalty",
+      "remains": "What the GM is told is left of it",
+      "heldByIt": "Only on somebody this very thing holds for its user"
     },
     "OpenTo": {
       "classes": "Only classes that list its tree",
@@ -3626,7 +3658,7 @@
       "stowedIn": "In: {name}",
       "hands": "Hands in use",
       "tooMany": "More hands are in use than this character has.",
-      "noHands": "{item} needs {need} hand(s) and {free} are free. In hand: {held}.",
+      "noHands": "Not enough free hands for {item}: it takes {need}, and {free} are free. In hand: {held}.",
       "notInHand": {
         "worn": "not in hand (worn)",
         "carried": "not in hand: it has to be drawn first",
@@ -14188,6 +14220,43 @@
       "notFor": "not for {what}",
       "chosenOne": "the chosen {what}",
       "diceFor": "{die} for each point of {a}"
+    },
+    "Forms": {
+      "locked": "{weapon} cannot be changed before {form} is over.",
+      "alone": "{form} is no setting to choose: {weapon} goes there by itself.",
+      "passes": "{weapon}: {form}.",
+      "field": {
+        "action": "Action to go into it",
+        "ammo": "Shots of its own",
+        "ammoLeft": "Of those, left",
+        "next": "Passes into",
+        "lastsTurn": "Lasts to the end of its user's next turn",
+        "locked": "Cannot be left before that",
+        "comesAlone": "Only comes by itself"
+      }
+    },
+    "Loads": {
+      "empty": "{weapon} is empty, and there are no {what} to load.",
+      "none": "{name} carries no {what} it takes.",
+      "left": "{n} loaded",
+      "title": "Load {weapon}",
+      "room": "Room for {n}.",
+      "load": "Load",
+      "tooMany": "{weapon} has room for {n}.",
+      "loaded": "{name} loads {weapon}: {what}."
+    },
+    "Cutter": {
+      "title": "Cutter",
+      "nothing": "{name} stands beside no door or wall it can cut.",
+      "slips": "{name} does not get {what} to hold.",
+      "set": "{name} fixes {what} in place, and it begins to burn through.",
+      "cuts": "{what} deals {n}: {left} hit points left.",
+      "nothingDone": "{what} does not mark it.",
+      "through": "{what} is through: the section bursts inward.",
+      "burst": "The section strikes {who}"
+    },
+    "Bank": {
+      "pick": "Click where {name} stands (Esc calls it off)."
     }
   }
 }

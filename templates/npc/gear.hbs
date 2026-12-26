@@ -22,6 +22,7 @@
   {{/if}}
   {{#if droid}}{{#unless droid.shell}}
   <p class="hint droid-traits">{{#if droid.running.counted}}<strong>{{droid.running.since}}</strong>{{else}}{{droid.running.text}}{{/if}}
+    <button type="button" class="add" data-action="repairDroid" data-tooltip="{{localize 'SAGA.Droid.repairTip'}}" {{#unless droid.damaged}}disabled{{/unless}}><i class="fa-solid fa-screwdriver-wrench" inert></i> {{localize "SAGA.Droid.repairTitle"}}</button>
     <button type="button" class="add" data-action="rechargeDroid" data-tooltip="{{localize 'SAGA.Droid.rechargeTip'}}"><i class="fa-solid fa-battery-full" inert></i> {{localize "SAGA.Droid.recharge"}}</button>
     <button type="button" class="add" data-action="maintainDroid"><i class="fa-solid fa-dice-d20" inert></i> {{localize "SAGA.Skill.endurance"}}</button>
     {{#if droid.running.gm}}<button type="button" class="add" data-action="countRunning" data-tooltip="{{localize 'SAGA.Droid.countTip'}}"><i class="fa-solid fa-clock" inert></i> {{localize (ifThen droid.running.counted "SAGA.Droid.countOff" "SAGA.Droid.countOn")}}</button>{{/if}}</p>

@@ -777,7 +777,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
         event.stopPropagation();
         const item = this.actor.items.get(select.closest("[data-item-id]")?.dataset.itemId);
         if ( !item ) return;
-        const to = select.value, from = item.system.activeForm?.label ?? "";
+        const to = select.value, from = item.system.activeForm?.label ?? "", { mayForm, setForm } = await import("../weaponforms.mjs");
+        // One that has to run its time first, or only comes by itself.
+        if ( !mayForm(item, to) ) { select.value = from; return; }
         // A form an upgrade gives (a bayonet mounted) may take an action to change to or from.
         const giver = (this.actor.itemTypes.upgrade ?? []).find(u => (u.system.fittedTo === item.id) && !u.system.off && (u.system.alters ?? []).some(a => a.form && ((a.form === to) || (a.form === from))));
         const mounting = !!giver?.system.mounts && (giver.system.alters ?? []).some(a => a.form === to);
@@ -796,12 +798,12 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
           }
         }
         // (Or its own: a weapon switched to another setting.)
-        const cost = giver ? giver.system.formAction : item.system.formAction;
+        const cost = giver ? giver.system.formAction : (item.system.forms.find(f => f.label === to)?.action || item.system.formAction);
         if ( cost && !(await takeAction(this.actor, cost, { what: `${(giver ?? item).name}: ${to}` })) ) { select.value = from; return; }
         if ( onto && (giver.system.mountOn !== onto.id) ) await giver.update({ "system.mountOn": onto.id });
         // Taken off again, the weapon it was on goes back to being itself.
         if ( giver?.system.mounts && !mounting ) { const was = this.actor.items.get(giver.system.mountOn); if ( was && (was._source.system.form === item.name) ) await was.update({ "system.form": "" }); }
-        item.update({ "system.form": to });
+        setForm(item, to);
       });
     }
     // Choosing what an upgrade is fitted to fits it there (a Mechanics check); with Shift held, it is simply set.

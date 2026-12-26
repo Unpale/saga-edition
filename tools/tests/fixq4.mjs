@@ -74,5 +74,27 @@ const names = new Set(all("hazards").map(h => h.name));
 eq("every hazard a weapon sets is there", all("weapons").flatMap(w => (w.system.effects ?? []).map(e => e.setsHazard).filter(x => x && !names.has(x))), []);
 const hx2 = src("mines", "hx2-antipersonnel-mine").system;
 eq("the HX2 takes a check in place and none dropped", [hx2.ownDc, hx2.variants.map(v => v.noCheck)], [10, [true, true]]);
+
+// Weapons with other ways to them.
+const R = await load("loads-rules"), X = await load("damage"), O = await load("modifiers"), Y = await load("cutter"), B = await load("bankshot"), M = await load("weaponforms");
+const frag = { name: "Frag Grenade", img: "", system: src("weapons", "frag-grenade").system }, gas = { name: "Gas Grenade", img: "", system: src("weapons", "gas-grenade").system };
+eq("a launcher has what is in its chamber, two dice fewer from the small one", [R.fromLoad(frag).damage, R.fromLoad(frag, -2).damage, R.fromLoad(gas).attackDefense, R.fromLoad(gas).areaRadius, R.fromLoad(null)], ["4d6", "2d6", "fortitude", 4, null]);
+eq("what is left in it, by kind", R.kindsIn([{ ...frag, fired: true }, frag, gas, frag]).map(k => [k.name, k.n, k.i]), [["Frag Grenade", 2, 1], ["Gas Grenade", 1, 2]]);
+const gl = src("weapons", "grenade-launcher").system, can = (name, group = "Grenades") => R.takes(gl, { type: "weapon", name, system: { group, quantity: 1 } });
+eq("what goes into it", [can("Frag Grenade"), can("Thermal Detonator"), can("Knife", "Simple Weapons")], [true, false, false]);
+const stun = (hp, overwhelms) => (({ condition, taken }) => [condition, taken])(X.resolveDamage({ amount: 12, hp, threshold: 20, condition: 0, kind: "stun", overwhelms }));
+eq("stun that is measured before it is halved", [stun(10, true), stun(10, false), stun(13, true)], [[5, 6], [0, 6], [0, 6]]);
+const line = [{ target: "attack.ranged", value: 2, versus: "them", weapons: ["missile launcher"], condition: "", group: "", source: "Paint" }], paint = (names, against) => O.rollModifiers(line, ["attack.ranged"], "", { weaponNames: names, against }).bonus;
+eq("a painted target: with a launcher, against that one alone", [paint(["missile launcher"], ["them"]), paint(["missile launcher"], ["other"]), paint(["rifle"], ["them"])], [2, 0, 0]);
+eq("the far side of a door", Y.farSquares([100, 0, 100, 100], { from: 0, to: 1 }, { x: 50, y: 50 }, 100).map(q => q.x), [100]);
+const roll = { verdict: { kind: "attack", defense: 15 }, natural: 9, total: 16 };
+eq("a shot is banked by a hit of a blaster alone", [B.banksIt(roll, { banks: -10 }, ["blaster"]), B.banksIt(roll, { banks: -10 }, []), B.banksIt({ ...roll, total: 14 }, { banks: -10 }, ["blaster"]), B.banksIt(roll, {}, ["blaster"])], [true, false, false, false]);
+const [normal, up, out] = src("weapons", "retrosaber").system.forms;
+eq("a dial: up by hand, burning out by itself and not to be left", [M.barsForm(normal, up, false), M.barsForm(normal, out, false), M.barsForm(out, normal, true), M.barsForm(up, normal, true), up.next, out.next], ["", "alone", "locked", "", "Burnout", "Normal"]);
+eq("every launcher of grenades takes them, whoever has it", ["npcs", "droids"].flatMap(d => all(d).flatMap(n => (n.items ?? []).filter(i => (i.name === "Grenade Launcher") && (i.type === "weapon")))).filter(i => i.system.loads !== "Grenades").length, 0);
+// Whoever's block prints an attack with a grenade launcher has it loaded (gen-loaded-launchers.mjs).
+{ const gun = f => JSON.parse(readFileSync(process.argv[2] + "/packs/_source/" + f + ".json", "utf8")).items.find(i => i.name === "Grenade Launcher").system;
+  eq("launchers arrive loaded", ["npcs/clone-jet-trooper", "npcs/hired-sentry", "npcs/trandoshan-bounty-hunter", "npcs/wookiee-warrior", "npcs/spacetrooper", "droids/dt-16-destructor-battle-droid", "droids/drk-1-probe-droid", "droids/t4-turret-droid", "droids/vigilant-2x-series-picket-droid", "droids/x-1-viper-droid"]
+    .map(f => { const g = gun(f); return g.loaded.length + " " + (g.loaded[0].system.damage || g.loaded[0].system.stunDamage); }), ["4 3d6", "4 4d6", "4 4d6", "4 4d6", "4 8d6", "4 4d6", "4 4d6", "4 8d6", "4 4d6", "4 4d6"]); }
 console.log(`${pass} pass, ${fail} fail`);
 process.exitCode = fail ? 1 : 0;

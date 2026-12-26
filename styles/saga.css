@@ -3073,7 +3073,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 
 /* ---------- Creature sheet: built and edited here ---------- */
 /* The condition track is the character sheet's: arrows down the track, coloured by how bad the step is. */
-.saga.sheet.sheet.sheet.actor.npc .npc-life .track.pc { flex: 1 1 260px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; min-width: 0; }
+.saga.sheet.sheet.sheet.actor.npc .npc-life .track.pc { flex: 1 1 260px; display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)) minmax(0, 1.65fr); gap: 2px; min-width: 0; }
 .saga.sheet.sheet.sheet.actor.npc .npc-life .track.pc .step { --step-color: var(--saga-ok); flex: none; height: 26px; min-width: 0; padding: 0 0 0 6px; border: 0; border-radius: 0; background: var(--saga-well); color: var(--saga-dim);
   font-size: 11.5px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: none;
   clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }

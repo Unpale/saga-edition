@@ -91,7 +91,10 @@
         "turnDamage": "2d4",
         "turnWhen": "end",
         "trigger": "landed",
-        "asks": true
+        "asks": true,
+        "triggerUnless": [
+          "grapple"
+        ]
       }
     ],
     "rules": [],

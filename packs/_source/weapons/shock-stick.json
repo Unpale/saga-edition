@@ -51,43 +51,8 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "with this weapon: if the stun damage before halving equals or exceeds the target's current hit points, it moves -5 steps and is unconscious; mounted on a rifle, rifle proficiency counts for it",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
-    "effects": [
-      {
-        "label": "Knocked Out",
-        "applies": "target",
-        "duration": "manual",
-        "steps": -5,
-        "tempHp": "",
-        "on": "",
-        "rollTarget": "",
-        "group": "",
-        "addTo": "",
-        "text": "{source}'s shock stick overwhelmed you: -5 steps on the condition track and unconscious.",
-        "modifiers": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
+    "effects": [],
     "rules": [],
     "description": "<p>Always deals stun damage. If the damage before halving equals or exceeds the target's current hit points, the target moves -5 steps on the condition track and falls unconscious; otherwise compare to its damage threshold as normal. Can be mounted on a rifle as a bayonet, and then a wielder proficient with the rifle takes no non-proficiency penalty with it. Needs an energy cell.</p>",
     "lightsaber": false,
@@ -95,7 +60,9 @@
     "forms": [],
     "form": "",
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "stunOverwhelms": true,
+    "hostProficiency": true
   },
   "effects": [],
   "folder": null,

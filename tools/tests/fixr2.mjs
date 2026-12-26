@@ -11,7 +11,7 @@ const { SAGA } = await load("config.mjs"); globalThis.CONFIG = { SAGA, statusEff
 const { tooFar, atOne } = await load("rolls.mjs"), { strikesBack } = await load("deeds.mjs"), { endOutOfReach, registerGrapple } = await load("grapple.mjs"), { onRelay } = await load("relay.mjs"), { collectModifiers, rollModifiers } = await load("modifiers.mjs");
 let pass = 0, fail = 0; const eq = (m, got, want) => { if ( JSON.stringify(got) === JSON.stringify(want) ) pass++; else { fail++; console.log("FAIL", m, "| got", JSON.stringify(got), "| want", JSON.stringify(want)); } };
 
-const scene = { grid: { size: 100, distance: 1 }, tokens: [] };
+const scene = { id: "s", grid: { size: 100, distance: 1 }, tokens: [] };
 globalThis.canvas = { ready: true, scene, grid: { measurePath: ([a, b]) => ({ distance: Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) / 100 }) } };
 const put = (name, col, more = {}) => { const t = { id: name, name, x: col * 100, y: 0, width: 1, height: 1, parent: scene }; t.actor = { uuid: `Actor.${name}`, name, effects: [], statuses: new Set(), itemTypes: { weapon: [] }, getActiveTokens: () => [t], system: { size: "medium", reach: 1, rules: new Set(), modifiers: { totals: {}, reminders: [] }, ...more } }; scene.tokens.push(t); return t; };
 const me = put("Rax", 0), it = put("Vek", 9);
