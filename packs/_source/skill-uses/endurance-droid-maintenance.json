@@ -55,6 +55,7 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "userKind": "droid"
   }
 }

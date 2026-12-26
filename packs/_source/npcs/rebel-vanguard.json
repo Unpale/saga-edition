@@ -35,6 +35,7 @@
       "temp": 0
     },
     "speed": 6,
+    "loadOwn": 55.1,
     "speeds": [],
     "languages": [],
     "senses": [],
@@ -60,14 +61,10 @@
     },
     "skills": {
       "endurance": {
-        "trained": true,
-        "misc": 10
+        "trained": true
       },
       "mechanics": {
         "trained": true
-      },
-      "initiative": {
-        "misc": 10
       }
     },
     "notes": "<p>Medium Human Nonheroic 3</p>"

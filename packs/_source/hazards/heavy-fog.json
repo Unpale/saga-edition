@@ -41,7 +41,8 @@
         "dc": 26,
         "requires": "",
         "text": "As a reaction, avoids collision; the ship takes half damage.",
-        "ends": false
+        "ends": false,
+        "cuts": "half"
       },
       {
         "skill": "useComputer",

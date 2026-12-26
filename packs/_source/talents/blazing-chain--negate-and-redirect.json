@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Blazing Chain",
-    "prerequisites": [],
-    "requirements": "Negate Energy Force power",
+    "prerequisites": [
+      "Negate Energy"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

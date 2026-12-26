@@ -5,10 +5,11 @@
   "img": "icons/svg/book.svg",
   "system": {
     "prerequisites": [
-      "Quick Draw"
+      "Quick Draw",
+      "Weapon Focus"
     ],
     "grantsFeats": [],
-    "requirements": "Dexterity 15, Weapon Focus with the chosen weapon",
+    "requirements": "Weapon Focus with the chosen weapon",
     "repeatable": true,
     "limit": "",
     "used": false,

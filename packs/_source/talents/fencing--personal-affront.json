@@ -8,7 +8,7 @@
     "prerequisites": [
       "Noble Fencing Style"
     ],
-    "requirements": "Base attack bonus +5",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -36,7 +36,8 @@
     "forceTalent": false,
     "openTo": "",
     "action": "reaction",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "minBab": 5
   },
   "effects": [],
   "folder": null,

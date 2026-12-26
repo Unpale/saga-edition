@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Constitution 13, Shapeshift species trait, Trained in Deception",
+    "requirements": "Shapeshift species trait",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -52,7 +52,10 @@
       "int": 0,
       "wis": 0,
       "cha": 0
-    }
+    },
+    "needSkills": [
+      "deception"
+    ]
   },
   "effects": [],
   "folder": null,

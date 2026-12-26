@@ -6,9 +6,10 @@
   "system": {
     "tree": "Luka Sene",
     "prerequisites": [
-      "Field Detection"
+      "Field Detection",
+      "Farseeing"
     ],
-    "requirements": "Farseeing Force power",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,

@@ -9,7 +9,7 @@
 import { cardOffers, takeCardOffer, takeTrigger } from "./triggers.mjs";
 import { answersDamage, usesOf, spendItemUse } from "./effects.mjs";
 import { metBy, standIn } from "./powerdeeds.mjs";
-import { findUse, grantedKeys, rollUse, allUses, shownNow } from "./skilluse.mjs";
+import { findUse, grantedKeys, rollUse, allUses, shownNow, answersPower } from "./skilluse.mjs";
 import { placeOf, besideMaster } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
 import { crewOf, masterOf } from "./leading.mjs";
@@ -216,7 +216,8 @@ function itemAnswers(message, actor) {
     if ( stands.length && what.kinds.includes("power") && !stands.some(e => e.lendsDefense === metBy(message.flags?.[ID])) ) continue;
     seen.add(use.key);
     const giver = actor.items.find(i => [...(i.system.grantsUses ?? [])].includes(use.key));
-    add(use.key, use.name, use, { use: use.key, skill }, { gone: !!(giver?.system.limit && giver.system.used), note: signed(actor.system.skills[skill].total) });
+    // (A Force power it answers as it does an attack.)
+    add(use.key, use.name, answersPower(use, message.flags?.[ID]) ? { ...use, answers: [...use.answers, "power"] } : use, { use: use.key, skill }, { gone: !!(giver?.system.limit && giver.system.used), note: signed(actor.system.skills[skill].total) });
   }
   return out;
 }
@@ -263,7 +264,7 @@ async function useItem(o) {
   }
   // A creature's own attack (a tail, spikes): made at once against whoever brought it on.
   if ( item.type === "hazard" ) { const { hazardAttack } = await import("./hazards.mjs"), t = tokenOf(other)?.object; if ( item.system.limit ) await item.update({ "system.used": true }); return hazardAttack(item, { tokens: t ? [t] : [...game.user.targets] }); }
-  if ( item.type === "forcePower" ) { const { usePower } = await import("./force.mjs"); if ( other ) tokenOf(other)?.object?.setTarget(true, { releaseOthers: true }); return usePower(actor, item, { answering: item.system.rebukes ? o.message : "" }); }
+  if ( item.type === "forcePower" ) { const { usePower } = await import("./force.mjs"); if ( other ) tokenOf(other)?.object?.setTarget(true, { releaseOthers: true }); return usePower(actor, item, { answering: (item.system.rebukes || item.system.versusAttack) ? o.message : "" }); }
   const fx = [...(item.system.effects ?? [])], orders = [...(item.system.orders ?? [])];
   // An order to its user's followers: given now, about whoever brought it on. (Its use is spent as the order is given.)
   if ( !fx.length && orders.length ) {
@@ -318,6 +319,19 @@ function sceneOf(message, at) {
  */
 export const recentAmong = (index, count, timestamp, since, fighting) => (index >= 0) && ((count - index <= 20) || (fighting && (timestamp > since) && (count - index <= 300)));
 const recent = message => { const all = game.messages.contents; return recentAmong(all.indexOf(message), all.length, message.timestamp, since, game.combats.some(c => c.started)); };
+
+/**
+ * The attack on a creature that waits for an answer: the one it was asked to answer, or the latest one made on it while that can still be
+ * answered (in a fight, since the turn now being played began) and nothing of its has been set against it yet. Null: there is none.
+ */
+export function attackWaiting(actor, id = "") {
+  const onThem = m => { const v = m?.flags?.[ID]?.roll?.verdict; return (v?.kind === "attack") && (v.target === actor.uuid); };
+  const asked = id ? game.messages.get(id) : null;
+  if ( onThem(asked) ) return asked;
+  const all = game.messages.contents, last = all.findLast(onThem), fighting = game.combats.some(c => c.started && c.combatants.some(x => x.actor === actor));
+  if ( !last || (fighting ? (last.timestamp <= since) : !recent(last)) ) return null;
+  return all.some(m => { const f = m.flags?.[ID]; return ((f?.power?.ctx?.shot === last.id) && (f.power.actor === actor.uuid)) || ((f?.answers === last.id) && (f.roll?.actor === actor.uuid)); }) ? null : last;
+}
 
 /**
  * What was offered on cards of their own because of the damage a message tells of: for a note of damage, the offers set off by it;

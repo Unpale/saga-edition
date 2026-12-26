@@ -41,17 +41,20 @@
       {
         "label": "Per 3 creatures tracked",
         "value": -1,
-        "to": "dc"
+        "to": "dc",
+        "counted": true
       },
       {
         "label": "Per day since the trail was made",
         "value": 1,
-        "to": "dc"
+        "to": "dc",
+        "counted": true
       },
       {
         "label": "Per hour of rain since the trail was made",
         "value": 1,
-        "to": "dc"
+        "to": "dc",
+        "counted": true
       },
       {
         "label": "Fresh snow since the trail was made",

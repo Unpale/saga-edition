@@ -45,13 +45,18 @@
         "value": 0,
         "formula": "",
         "type": "",
-        "condition": "Faulty Wiring: a step down the track from damage over its threshold is persistent until repaired",
+        "condition": "the condition stays until it is repaired",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "when": [
+          "overThreshold"
+        ]
       }
     ],
     "effects": [],
-    "rules": [],
+    "rules": [
+      "persistentOverThreshold"
+    ],
     "description": "<p>When damage over its damage threshold moves it down the condition track, the condition is persistent until it is repaired.</p><p><em>A hardware quirk: it goes when the faulty part is replaced or repaired.</em></p>",
     "builtInWeapons": [],
     "costBasis": "",

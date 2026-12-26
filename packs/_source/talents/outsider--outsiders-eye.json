@@ -6,7 +6,7 @@
   "system": {
     "tree": "Outsider",
     "prerequisites": [],
-    "requirements": "Trained in Perception",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -49,6 +49,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "perception-outsiders-eye"
+    ],
+    "needSkills": [
+      "perception"
     ]
   },
   "effects": [],

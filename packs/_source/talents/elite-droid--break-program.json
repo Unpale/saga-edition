@@ -6,7 +6,7 @@
   "system": {
     "tree": "Elite Droid",
     "prerequisites": [],
-    "requirements": "Trained in Use Computer",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -49,6 +49,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "use-computer-break-program"
+    ],
+    "needSkills": [
+      "useComputer"
     ]
   },
   "effects": [],

@@ -27,26 +27,32 @@
     "dcs": [
       {
         "label": "Colossal target",
-        "dc": -15
+        "dc": -15,
+        "auto": "targetSize:colossal"
       },
       {
         "label": "Gargantuan target",
-        "dc": -10
+        "dc": -10,
+        "auto": "targetSize:gargantuan"
       },
       {
         "label": "Huge target",
-        "dc": -5
+        "dc": -5,
+        "auto": "targetSize:huge"
       },
       {
         "label": "Large target",
-        "dc": 0
+        "dc": 0,
+        "auto": "targetSize:large"
       }
     ],
     "adjust": [
       {
         "label": "Every 10 squares to the target at starship scale",
         "value": -5,
-        "to": "check"
+        "to": "check",
+        "counted": true,
+        "auto": "starSquares:10"
       },
       {
         "label": "Target is powered down",

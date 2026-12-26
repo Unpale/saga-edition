@@ -4,9 +4,11 @@
   "type": "feat",
   "img": "icons/svg/book.svg",
   "system": {
-    "prerequisites": [],
+    "prerequisites": [
+      "Rage"
+    ],
     "grantsFeats": [],
-    "requirements": "Rage species trait",
+    "requirements": "",
     "repeatable": true,
     "limit": "",
     "used": false,

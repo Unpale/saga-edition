@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Deception",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -63,6 +63,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "deception-disturbing-presence"
+    ],
+    "needSkills": [
+      "deception"
     ]
   },
   "effects": [],

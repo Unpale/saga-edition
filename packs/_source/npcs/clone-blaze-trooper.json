@@ -34,7 +34,8 @@
       "bonus": 0,
       "temp": 0
     },
-    "speed": 4,
+    "speed": 6,
+    "loadOwn": 40,
     "speeds": [],
     "languages": [],
     "senses": [
@@ -66,7 +67,7 @@
     "skills": {
       "initiative": {
         "trained": true,
-        "misc": 9
+        "misc": -1
       },
       "pilot": {
         "trained": true,

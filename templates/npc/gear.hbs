@@ -3,6 +3,7 @@
     <label>&#xE1C0; {{localize "SAGA.Credits"}} <input type="number" name="system.credits" value="{{system.credits}}"></label>
     <button type="button" class="add{{#if ledger.owe}} due{{/if}}" data-action="openLedger" data-tooltip="{{localize 'SAGA.Ledger.openTip'}}"><i class="fa-solid fa-book-open" inert></i> {{localize "SAGA.Ledger.name"}}{{#if ledger.owe}} <b>{{ledger.count}}</b>{{/if}}</button>
     <span class="hint{{#if load.warn}} warn{{/if}}" data-tooltip="{{load.tip}}">{{totalWeight}} / {{load.heavyAt}} kg</span>
+    {{#if (or system.loadOwn load.warn)}}<label data-tooltip="{{localize 'SAGA.Load.ownTip'}}">{{localize "SAGA.Load.own"}} <input type="number" class="own-load" name="system.loadOwn" value="{{system.loadOwn}}" min="0" step="any"> kg</label>{{/if}}
     {{#if load.dragged}}<select class="drag-on" name="flags.saga-edition.dragOn" aria-label="{{localize 'SAGA.Carry.dragOver'}}" data-tooltip="{{localize 'SAGA.Carry.dragOver'}}">{{selectOptions load.surfaces selected=load.dragOn}}</select>{{/if}}
   </div>
   {{#if powered.length}}

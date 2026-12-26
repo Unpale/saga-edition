@@ -628,9 +628,9 @@
             "marked": false
           },
           {
-            "target": "attack.melee",
-            "value": 0,
-            "condition": "if it fails, the opponent gets no free attack against you",
+            "target": "disarm.safe",
+            "value": 1,
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "",

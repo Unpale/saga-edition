@@ -34,7 +34,8 @@
       "bonus": 0,
       "temp": 0
     },
-    "speed": 4,
+    "speed": 6,
+    "loadOwn": 78.3,
     "speeds": [],
     "languages": [
       "Mando'a"
@@ -56,7 +57,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 1
+        "misc": 0
       },
       "fortitude": {
         "misc": 0
@@ -76,7 +77,7 @@
         "trained": true
       },
       "initiative": {
-        "misc": 8
+        "misc": -2
       }
     },
     "notes": "<p>Medium Human Nonheroic 6/Soldier 3</p><p>Speed: 4 Squares (Jet Pack)</p>"

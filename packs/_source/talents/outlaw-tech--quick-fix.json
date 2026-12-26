@@ -6,7 +6,7 @@
   "system": {
     "tree": "Outlaw Tech",
     "prerequisites": [],
-    "requirements": "Trained in Mechanics",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -46,7 +46,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "mechanics"
+    ]
   },
   "effects": [],
   "folder": null,

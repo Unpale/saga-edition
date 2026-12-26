@@ -34,7 +34,7 @@ import { aboardContext, crewAct, shipOrder } from "../vehicle.mjs";
 import { upgradesContext, fitUpgrade, gainSlot } from "../upgrades.mjs";
 import { prestigeUnmet, prestigeWho } from "../prestige.mjs";
 import { openUsePanel, rollUse, shortcutsFor, findUse } from "../skilluse.mjs";
-import { weightOf, fitsIn } from "../carry.mjs";
+import { lyingIn, fullWeight, noRoomIn } from "../carry.mjs";
 import { siteText } from "../darksite.mjs";
 import { openWorkshop, namesOf } from "../workshop.mjs";
 import { stepCount, liesIn, handOver } from "../stacks.mjs";
@@ -49,13 +49,14 @@ import { exampleView } from "../example.mjs";
 import { commanderOf } from "../leading.mjs";
 import { apprenticesContext, apprenticeAct } from "../apprentice.mjs";
 import { parseNeeds } from "../worngear.mjs";
-import { isDroid, partsOf, partCategories, droidMayUseUntrained, droidContext, repairDroid, toggleShutDown, rechargeDroid, fitDroidSystem, maintenanceCheck, countRunning } from "../droid.mjs";
+import { isDroid, partsOf, partCategories, droidContext, repairDroid, toggleShutDown, rechargeDroid, fitDroidSystem, maintenanceCheck, countRunning } from "../droid.mjs";
 import { languageContext, addLanguage, toggleHeard, removeLanguage, translate, forgetTranslated } from "../languages.mjs";
 import { destinyContext, grantDestinyBonus, applyDestinyPenalty, fulfilDestiny, spendDestinyPoint, mayTakeDestiny, nobleSacrifice, offerVengeance } from "../destiny.mjs";
 import { weaponHandling } from "../range.mjs";
 import { senseLabels } from "../senses.mjs";
 import { immunityLabels } from "../immunity.mjs";
-import { buildProgression, progressionView, seedProgression, xpForLevel, historyViolation, droppedChoices, ITEM_CHOICES } from "../progression.mjs";
+import { buildProgression, progressionView, seedProgression, xpForLevel, historyViolation, droppedChoices, chosenIds, openPlaces, whoAtLevel, ITEM_CHOICES } from "../progression.mjs";
+import { NEED_INDEX, needsOf, needsUnmet, needWords, needsWho, mayGoOn, hasRoom } from "../needs.mjs";
 import { unlicensed } from "../loot-rules.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -605,9 +606,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     // What each container holds against what it can.
     for ( const row of rows.equipment ) {
       if ( !row.item.system.isContainer ) continue;
-      const inside = weightOf(physicalRows.filter(r => (r.item.system.carry === "stowed") && (r.item.system.container === row.item.id)).map(r => r.item.system));
-      const holds = row.item.system.capacity;
-      row.tags = [...(row.tags ?? []), holds > 0 ? G("holds", { inside: Math.round(inside * 10) / 10, holds }) : G("holdsAny", { inside: Math.round(inside * 10) / 10 })];
+      const gear = physicalRows.map(r => r.item), within = lyingIn(row.item.id, gear), inside = within.reduce((sum, i) => sum + fullWeight(i, gear), 0);
+      const { capacity: holds, slots } = row.item.system;
+      row.tags = [...(row.tags ?? []), ...(slots > 0 ? [G("slots", { used: within.reduce((sum, i) => sum + (i.system.quantity ?? 1), 0), slots })] : []), holds > 0 ? G("holds", { inside: Math.round(inside * 10) / 10, holds }) : G("holdsAny", { inside: Math.round(inside * 10) / 10 })];
     }
     context.hands = { ...system.hands, over: system.hands.used > system.hands.max };
     // Where each thing is: the choices depend on what it is and on which containers the character has.
@@ -649,8 +650,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
 
     // Level history
     const talentCatalog = await SagaActorSheet.#talentCatalog();
-    const prog = buildProgression(system.progression, id => actor.items.get(id),
-      { hpMode: hpMode(), speciesFeats: actor.itemTypes.species[0]?.system.bonusFeats ?? 0 });
+    const prog = this.#history();
     context.levels = progressionView(prog, {
       classes: actor.itemTypes.class,
       talents: actor.itemTypes.talent.filter(item => !item.getFlag("saga-edition", "borrowed")),
@@ -662,7 +662,9 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       featCatalog: await SagaActorSheet.#featCatalog(),
       extraTrees: SagaActorSheet.#extraTrees(system, [...talentCatalog,
         ...actor.itemTypes.talent.map(item => ({ tree: item.system.tree, openTo: item.system.openTo }))]),
-      known: [...actor.itemTypes.talent.map(item => item.name), ...system.featNames]
+      known: needsWho(actor).names,
+      who: needsWho(actor),
+      words: needWords
     });
     const number = n => n.toLocaleString(game.i18n.lang);
     const canGain = game.user.isGM || system.experience.ready || (system.level === 0);
@@ -814,10 +816,10 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     if ( carry === "stowed" ) {
       const box = this.actor.items.get(extra);
       if ( !box || liesIn(item.id, extra, this.actor.items) ) return this.render();
-      const inside = weightOf(this.actor.items.filter(i => (i.id !== item.id) && (i.system.carry === "stowed") && (i.system.container === extra)).map(i => i.system));
-      const more = (item.system.weight ?? 0) * (item.system.quantity ?? 1);
-      if ( !fitsIn(box.system.capacity, inside, more) ) {
-        ui.notifications.warn(game.i18n.format("SAGA.Load.full", { name: box.name, holds: box.system.capacity, inside: Math.round(inside * 10) / 10, item: item.name, more: Math.round(more * 10) / 10 }));
+      const no = noRoomIn(box, item, this.actor.items, SAGA.sizes), kg = n => Math.round(n * 10) / 10;
+      if ( no ) {
+        ui.notifications.warn(game.i18n.format((no.key === "full") ? "SAGA.Load.full" : (no.key === "slots") ? "SAGA.Load.noSlots" : no.box.system.slotTiny ? "SAGA.Load.slotTiny" : "SAGA.Load.slotFull",
+          { name: no.box.name, holds: no.box.system.capacity, slots: no.box.system.slots, free: no.free, need: no.need, most: no.box.system.slotWeight, inside: kg(no.inside), item: item.name, more: kg(no.more) }));
         if ( !game.user.isGM ) return this.render();
       }
     }
@@ -873,20 +875,45 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     return [...new Set(trees.filter(Boolean))];
   }
 
+  /** The level history, walked. */
+  #history() {
+    return buildProgression(this.actor.system.progression, id => this.actor.items.get(id), { hpMode: hpMode(), speciesFeats: this.actor.itemTypes.species[0]?.system.bonusFeats ?? 0 });
+  }
+
+  /**
+   * Whether a feat or talent brought in from outside the level history may be taken: what it asks for is met, it is not known already,
+   * its tree is open to the character, and a level has a place for it. A player is refused what does not fit; the GM is asked.
+   */
+  async #mayTake(item) {
+    const actor = this.actor, system = actor.system, type = item.type, L = (key, data) => game.i18n.format(`SAGA.Needs.${key}`, data ?? {}), low = t => String(t ?? "").trim().toLowerCase();
+    const lines = needWords(needsUnmet(needsOf(item.system), needsWho(actor))), own = actor.itemTypes[type] ?? [];
+    if ( !item.system.repeatable && own.some(i => low(i.name) === low(item.name)) ) lines.unshift(L("known"));
+    // (A feat already theirs by name, from a class or a species, needs no place: this is its page on the sheet.)
+    const byName = (type === "feat") && (system.featNames ?? []).slice((actor.itemTypes.feat ?? []).length).some(n => low(n) === low(item.name));
+    if ( !byName && !system.isFollower && (system.hasProgression || !system.hasClasses) ) {
+      const catalog = (type === "talent") ? await SagaActorSheet.#talentCatalog() : [], prog = this.#history();
+      const extraTrees = SagaActorSheet.#extraTrees(system, [...catalog, ...own.map(i => ({ tree: i.system.tree, openTo: i.system.openTo }))]), forceTrees = catalog.filter(t => t.force).map(t => t.tree);
+      const as = i => ({ name: i.name, tree: i.system.tree, choice: i.system.weaponGroup }), places = openPlaces(prog, type, { owned: id => actor.items.has(id), extraTrees, forceTrees });
+      const trees = new Set([...extraTrees, ...prog.rows.flatMap(r => r.cls ? [...(r.cls.system.talentTrees ?? []), r.cls.system.pickTree, ...(r.cls.system.anyForceTree ? forceTrees : [])] : [])].map(low).filter(Boolean));
+      const chosen = chosenIds(system.progression), given = i => ["givenBy", "fromEffect", "lasts", "borrowed", "lent"].some(key => i.flags?.["saga-edition"]?.[key]);
+      if ( (type === "talent") && !trees.has(low(item.system.tree)) ) lines.push(L("tree", { tree: item.system.tree || item.name }));
+      else if ( !hasRoom(places, own.filter(i => !chosen.has(i.id) && !given(i)).map(as), as(item)) ) lines.push(L(`noRoom.${type}`));
+    }
+    return mayGoOn(item.name, lines);
+  }
+
   /** The system's talents compendium, as a light list for the level history. */
   static async #talentCatalog() {
     const pack = game.packs.get("saga-edition.talents");
     if ( !pack ) return [];
-    const index = await pack.getIndex({ fields: ["system.tree", "system.prerequisites", "system.requirements",
-      "system.repeatable", "system.openTo", "system.forceTalent"] });
+    const index = await pack.getIndex({ fields: ["system.tree", ...NEED_INDEX, "system.repeatable", "system.openTo", "system.forceTalent"] });
     return index.map(entry => ({
       id: entry._id,
       name: entry.name,
       tree: entry.system?.tree ?? "",
       openTo: entry.system?.openTo ?? "",
       force: !!entry.system?.forceTalent || (entry.system?.openTo === "forceSensitive"),
-      prerequisites: [...(entry.system?.prerequisites ?? [])],
-      requirements: entry.system?.requirements ?? "",
+      ...needsOf(entry.system),
       repeatable: !!entry.system?.repeatable
     }));
   }
@@ -895,12 +922,11 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   static async #featCatalog() {
     const pack = game.packs.get("saga-edition.feats");
     if ( !pack ) return [];
-    const index = await pack.getIndex({ fields: ["system.prerequisites", "system.requirements", "system.repeatable"] });
+    const index = await pack.getIndex({ fields: [...NEED_INDEX, "system.repeatable"] });
     return index.map(entry => ({
       id: entry._id,
       name: entry.name,
-      prerequisites: [...(entry.system?.prerequisites ?? [])],
-      requirements: entry.system?.requirements ?? "",
+      ...needsOf(entry.system),
       repeatable: !!entry.system?.repeatable
     }));
   }
@@ -938,9 +964,13 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       const refused = game.user.isGM ? null : historyViolation(s.progression, wanted, s.xp, id => this.actor.items.has(id));
       if ( refused ) { ui.notifications.warn(`SAGA.Progress.denied.${refused}`, { localize: true }); return this.render(); }
       const packId = ["talent", "classPick"].includes(field) ? "saga-edition.talents" : "saga-edition.feats";
-      const source = await game.packs.get(packId)?.getDocument(value.slice(5));
+      // (One a class lists for a single choice comes with it: "id|Pistols".)
+      const [id, choice] = value.slice(5).split("|"), source = await game.packs.get(packId)?.getDocument(id);
       if ( !source ) return;
-      const [created] = await this.actor.createEmbeddedDocuments("Item", [foundry.utils.mergeObject(source.toObject(), { flags: { "saga-edition": { fromLevel: true } } })]);
+      // What it asks for, as the character was at that level: a player is refused, the GM is asked.
+      const lacking = needWords(needsUnmet(needsOf(source.system), whoAtLevel(needsWho(this.actor), this.#history(), index)));
+      if ( !(await mayGoOn(choice ? `${source.name} (${choice})` : source.name, lacking)) ) return this.render();
+      const [created] = await this.actor.createEmbeddedDocuments("Item", [foundry.utils.mergeObject(source.toObject(), { flags: { "saga-edition": { fromLevel: true } }, ...(choice ? { system: { weaponGroup: choice } } : {}) })]);
       if ( !created ) return this.render();
       replaced = s.progression[index].choices?.[field] ?? "";
       value = created.id;
@@ -1245,6 +1275,8 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       ui.notifications.warn("SAGA.Droid.noForce", { localize: true });
       return null;
     }
+    // A feat or a talent is taken only by one who may have it.
+    if ( ["feat", "talent"].includes(item.type) && (item.parent !== this.actor) && this.actor.isOwner && (this.actor.type === "character") && !(await this.#mayTake(item)) ) return null;
     // A cybernetic, implant or bio-implant is installed: what that takes is said, and its rejection rolled.
     if ( (item.type === "equipment") && item.system.implant && (item.parent !== this.actor) && this.actor.isOwner ) return installPart(this.actor, item);
     if ( (item.type !== "class") || (item.parent === this.actor) || !this.actor.isOwner ) {
@@ -1288,10 +1320,6 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
   static async #rollSkill(event, target) {
     const key = target.dataset.skill;
     // An immobilized creature makes no checks with the skills of movement.
-    // A droid uses few skills untrained, unless its processor is a heuristic one.
-    if ( isDroid(this.actor) && !droidMayUseUntrained(key, { trained: this.actor.system.skills[key].trained, heuristic: this.actor.system.rules.has("heuristicProcessor") }) ) {
-      return ui.notifications.warn(game.i18n.format("SAGA.Droid.untrained", { skill: game.i18n.localize(`SAGA.Skill.${key}`) }));
-    }
     if ( this.actor.statuses.has("immobilized") && movementSkill(key) ) return ui.notifications.warn("SAGA.Conditions.noMovementSkill", { localize: true });
     // A plain check of the skill; a shift-click rolls it at once. Its uses are behind the book beside its name.
     return rollUse(this.actor, key, null, { prompt: promptCheck, fast: event.shiftKey });
@@ -1387,7 +1415,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     if ( !hazard ) return ui.notifications.warn(game.i18n.format("SAGA.Hazard.unknown", { name: item.system.hazard }));
     // A contact poison may instead go on a weapon in hand: it is then for that weapon's next hit that deals damage.
     const blades = (hazard.system.kinds ?? []).includes?.("contact") || [...(hazard.system.kinds ?? [])].includes("contact")
-      ? (this.actor.itemTypes.weapon ?? []).filter(w => (w.system.carry === "held") && !w.system.natural) : [];
+      ? (this.actor.itemTypes.weapon ?? []).filter((await import("../poison.mjs")).takesContact) : [];
     if ( blades.length ) {
       const { coatWeapon } = await import("../hazards.mjs"), how = await foundry.applications.api.DialogV2.wait({ window: { title: item.name }, rejectClose: false,
         content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Hazard.coatAsk", { name: item.name }))}</p>`,

@@ -16,6 +16,7 @@
 
 import { SAGA } from "./config.mjs";
 import { creditText } from "./config.mjs";
+import { misfit } from "./craftrules.mjs";
 import { droidCost } from "./droid.mjs";
 import { YARD_ART, YARD_KIND } from "./schematics.mjs";
 import { isRefit, isHost, hostOf, refitsOn, refitPrice, countOf, systemCost, hostsFor, askHost } from "./refit.mjs";
@@ -239,6 +240,8 @@ export function yardRefusal(p, step, actor, crafter) {
   if ( ["custom", "design"].includes(step.kind) && !has(crafter, "starshipDesigner") ) return Y("needs", { rule: game.i18n.localize("SAGA.Rule.starshipDesigner") });
   if ( (step.kind === "custom") && (customPrior(p, step, actor) >= SAGA.yard.custom.max) ) return Y("customMax", { max: SAGA.yard.custom.max });
   if ( (step.kind === "trait") && actor.getFlag(ID, "trait") ) return Y("traitHas");
+  // (A system for craft of another size. One the GM planned all the same has no sizes on its step.)
+  if ( (step.kind === "vfit") && misfit(step, actor.system.size, step.name) ) return misfit(step, actor.system.size, step.name);
   if ( ["dfit", "dremove"].includes(step.kind) && (step.category === "processor") && crafter && (crafter.uuid === actor.uuid) ) return Y("ownProcessor");
   if ( step.host && !stepHost(p, step, actor) && (step.state !== "done") && !p.steps.some(s => s.tag && (step.host === `plan:${s.tag}`) && (s.state !== "done")) ) return Y("hostGone");
   if ( (step.kind === "vgain") && (step.how === "cargo") ) { const tons = cargoTons(actor.system.cargo); if ( (tons === null) || (tons < step.n * costMod(actor)) ) return Y("noCargo"); }
@@ -538,7 +541,7 @@ class Yard extends foundry.applications.api.ApplicationV2 {
     const id = await askHost({ name: e.name, system: e.system }, hosts), on = hosts.find(h => h.id === id);
     if ( !on ) return null;
     const many = Math.max(1, on.system.quantity ?? 1) * Math.max(1, on.system.battery ?? 1);
-    return { id: foundry.utils.randomID(), kind: "vfit", uuid: e.uuid, name: e.name, ep: (e.system.emplacementPoints ?? 0) * many, base: 0, nonstandard: false, host: on.id, hostName: on.name, many, change: gist(e.system) };
+    return { id: foundry.utils.randomID(), kind: "vfit", uuid: e.uuid, name: e.name, ep: (e.system.emplacementPoints ?? 0) * many, base: 0, nonstandard: false, ...(misfit(e.system, this.actor.system.size) ? {} : { smallest: e.system.smallest, largest: e.system.largest }), host: on.id, hostName: on.name, many, change: gist(e.system) };
   }
 
   /** The project as it would be with this plan added: what each planned step would ask and cost in its turn. */
@@ -699,8 +702,10 @@ class Yard extends foundry.applications.api.ApplicationV2 {
       const at = sel => event.target.closest(sel), v = this.vehicle, actor = this.actor, id = () => foundry.utils.randomID();
       if ( at("[data-add]") ) {
         const e = (await loadCatalog(v ? "vehicle-systems" : "droid-systems")).find(x => x.uuid === at("[data-add]").dataset.add);
+        const no = (e && v) ? misfit(e.system, actor.system.size, e.name) : "", sizes = no ? {} : { smallest: e?.system.smallest ?? "", largest: e?.system.largest ?? "" };
+        if ( no ) { ui.notifications.warn(no); if ( !game.user.isGM ) return; }
         if ( e && v && isRefit(e.system) ) { const step = await this.#refitStep(e); if ( !step ) return; this.plan.push(step); }
-        else if ( e ) this.plan.push(v ? { id: id(), kind: "vfit", uuid: e.uuid, name: e.name, ep: e.system.emplacementPoints ?? 0, base: baseCost(actor, e.system), nonstandard: nonstandardOn(actor, e.system), ...(isHost(e.system) ? { tag: id(), gun: gist(e.system) } : {}) }
+        else if ( e ) this.plan.push(v ? { id: id(), kind: "vfit", uuid: e.uuid, name: e.name, ep: e.system.emplacementPoints ?? 0, base: baseCost(actor, e.system), nonstandard: nonstandardOn(actor, e.system), ...sizes, ...(isHost(e.system) ? { tag: id(), gun: gist(e.system) } : {}) }
           : { id: id(), kind: "dfit", uuid: e.uuid, name: e.name, category: e.system.category, base: droidPartCost(actor, e.system, e.name), tool: false, weapon: false });
       }
       else if ( at("[data-remove]") ) {

@@ -39,6 +39,7 @@
     "kinds": [
       "radiation"
     ],
-    "grade": 1
+    "grade": 1,
+    "staysOnMiss": true
   }
 }

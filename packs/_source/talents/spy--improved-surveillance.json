@@ -8,7 +8,7 @@
     "prerequisites": [
       "Surveillance"
     ],
-    "requirements": "Trained in Perception",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -77,7 +77,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "perception"
+    ]
   },
   "effects": [],
   "folder": null,

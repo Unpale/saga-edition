@@ -5,8 +5,11 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Melee Duelist",
-    "prerequisites": [],
-    "requirements": "Dual Weapon Mastery I, Weapon Finesse",
+    "prerequisites": [
+      "Dual Weapon Mastery I",
+      "Weapon Finesse"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

@@ -67,18 +67,45 @@
       {
         "label": "Accelerated climbing",
         "value": -5,
-        "to": "check"
+        "to": "check",
+        "auto": "always"
       }
     ],
     "take10": true,
     "take20": false,
     "retry": "",
     "success": "",
-    "failure": "",
+    "failure": "You make no progress. Failing by 5 or more means you fall from the height you have reached.",
     "tiers": [],
     "description": "<p>Climb faster than normal at -5 on Climb checks: your full speed as a full-round action, or half your speed as a move action. The DC is that of the surface climbed.</p>",
     "common": true,
     "effects": [
+      {
+        "label": "You fall",
+        "applies": "self",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "on": "",
+        "rollTarget": "",
+        "group": "",
+        "addTo": "",
+        "text": "You fall from the height you have reached.",
+        "modifiers": [],
+        "atResult": 0,
+        "endsOn": "",
+        "atMargin": null,
+        "atFailBy": 5,
+        "cost": "",
+        "heal": "",
+        "damage": "",
+        "persistent": false,
+        "statuses": [],
+        "prone": false,
+        "attitude": 0,
+        "flatFooted": false,
+        "blocksUse": false
+      },
       {
         "label": "Climb your speed",
         "applies": "self",

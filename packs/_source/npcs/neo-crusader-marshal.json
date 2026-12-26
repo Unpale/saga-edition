@@ -35,6 +35,7 @@
       "temp": 0
     },
     "speed": 6,
+    "loadOwn": 53.5,
     "speeds": [],
     "languages": [
       "Mando'a"
@@ -80,9 +81,6 @@
       },
       "pilot": {
         "trained": true
-      },
-      "initiative": {
-        "misc": 10
       }
     },
     "notes": "<p>Medium Human Nonheroic 3/Noble 2/Soldier 4/Officer 3</p><p>Speed: 6 Squares (Neo-Crusader Light Armor)</p>"

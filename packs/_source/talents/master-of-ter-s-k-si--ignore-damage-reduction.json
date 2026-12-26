@@ -6,9 +6,10 @@
   "system": {
     "tree": "Master of Teräs Käsi",
     "prerequisites": [
-      "Teräs Käsi Basics"
+      "Teräs Käsi Basics",
+      "Martial Arts I"
     ],
-    "requirements": "Martial Arts I",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

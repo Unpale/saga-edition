@@ -181,7 +181,7 @@ export function weaponNumbers(actor, item, context, { asClub = false, thrown = f
   // the weapon itself, except in the hands of the species the template names.
   const madeExotic = !asClub && !!item.system.exotic && !item._source?.system?.exotic, kin = String(system.speciesName ?? "").split("(")[0].trim().toLowerCase();
   const native = madeExotic && !!kin && (actor.itemTypes?.upgrade ?? []).some(u => (u.system.fittedTo === item.id) && !u.system.off && [...(u.system.nativeTo ?? [])].some(n => String(n).trim().toLowerCase() === kin));
-  const proficient = !wanted || (((item.system.attackFixed ?? null) !== null) && !asClub) || asClub || exotic || native || (!!item.system.improvised && system.rules.has("improvisedProficient")) || !!item.flags?.[ID]?.bare || !!item.flags?.[ID]?.borrowed || (!madeExotic && system.weaponProficiencies.has(wanted))
+  const proficient = !wanted || (((item.system.attackFixed ?? null) !== null) && !asClub) || asClub || exotic || native || (!!item.system.improvised && system.rules.has("improvisedProficient")) || (!!item.system.natural && !item.system.exotic && !asClub) || !!item.flags?.[ID]?.bare || !!item.flags?.[ID]?.borrowed || (!madeExotic && system.weaponProficiencies.has(wanted))
     || system.weaponProficiencies.has(item.name.trim().toLowerCase())
     // (A weapon its species knows as its own, or as one of a group it is proficient with.)
     || familiar;
@@ -666,6 +666,8 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
   if ( !attack && use && (use.versus === undefined) ) use = { ...use, versus: false };
   // (Kept from noticing somebody: no such check on them.)
   if ( targets.includes("skill.perception") && (await import("./minddeeds.mjs")).mayNotNotice(actor, targets, use?.call ?? null) ) return null;
+  // (No Use the Force check without Force Sensitivity, nor where the Force fails.)
+  if ( !attack && targets.includes("skill.useTheForce") && !(await import("./creatures.mjs")).mayUseForce(actor) ) return null;
   // Something of theirs rules the skill out (a rage): a player is refused, the GM is told and may go on. (A named use has asked already: skilluse.mjs.)
   const ruledOut = (attack || use?.barAsked) ? null : targets.filter(t => t.startsWith("skill.") && (t !== "skill.all")).map(t => ({ skill: t.slice(6), by: barredBy(actor.system.modifiers?.reminders, t.slice(6), use?.tags ?? []) })).find(x => x.by);
   if ( ruledOut ) { ui.notifications.warn(game.i18n.format("SAGA.SkillUse.barredSkill", { name: actor.name, skill: game.i18n.localize(`SAGA.Skill.${ruledOut.skill}`), source: ruledOut.by.source })); if ( !game.user.isGM ) return null; }
@@ -721,6 +723,9 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
   const melee = (attack?.kind === "melee") ? detectReach(actor, attack.item) : null;
   if ( fast ) {
     if ( attack && !(await mayAttack(actor, { melee: attack.kind === "melee" })) ) return null;
+    // It does not get that far: a player is refused, the GM told.
+    const fired = attack ? firingOf(attack.item) : null, short = (attack && !use?.parry && !overArea(actor, attack.item, fired)) ? tooFar(actor, attack.item, { kind: attack.kind, thrown: !!attack.thrown, stun: fired.stun }) : "";
+    if ( short ) { ui.notifications.warn(short); if ( !game.user.isGM ) return null; }
     // An attack is a standard action of the turn.
     if ( attack && !use?.free && !(await takeAction(actor, "standard", { what: flavor, attack: true })) ) return null;
     // A use of a skill takes the action it says, with its usual difficulty.
@@ -765,7 +770,9 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
   const use10 = (use?.take10 === false) && !free10.some(t => t.skillUse);
   const no10 = ((untrained || inFight) && !free10.length) || use10;
   // Taking 20 needs time and no threat: not in a fight either, unless something of theirs allows it.
-  const no20 = targets.includes("skill.initiative") || (use?.take20 === false) || (inFight && !free20.length);
+  // (Some skills allow no 20 at all, but for something of theirs that names the skill.)
+  const never20 = targets.some(t => t.startsWith("skill.") && SAGA.noTake20.includes(t.slice(6))) && !free20.length;
+  const no20 = never20 || (use?.take20 === false) || (inFight && !free20.length);
   const signed = n => `${n >= 0 ? "+" : "\u2212"}${Math.abs(n)}`;
   // The number at the top is the one on the sheet, so the two never disagree.
   const shown = attack?.shown ?? mod;
@@ -997,7 +1004,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
         : (s.arc && (band === "pointBlank")) ? `${R("band.pointBlank")} (0-${range.limits[0]}): ${R("arcNoFire")}`
         : `${R(`band.${band}`)} (${i ? range.limits[i - 1] + 1 : 0}-${range.limits[i]}): ${bandPenalty(band, { accuracy: s.accuracy, easyShort: !!s.shortNoPenalty, penalties: penaltiesFor(s) }).penalty || R("noPenalty")}`;
       rows.push([AD("range"), `<select name="band">${bands.map((band, i) => `<option value="${band}"${band === range.band ? " selected" : ""}>${escape(label(band, i))}</option>`).join("")}</select>
-        <small>${range.distance === null ? R("unmeasured") : R("measured", { distance: range.distance })}</small>`]);
+        <span data-far="setting"></span>`]);
     }
     if ( melee && (melee.away !== null) ) rows.push([AD("reach"), (melee.small ? `<span class="${melee.inside ? "" : "warn"}">${escape(R(melee.inside ? "insideSpace" : "enterSpace"))}</span>` : `<span class="${melee.away > melee.reach ? "warn" : ""}">${escape(R(melee.away <= melee.reach ? "reachIn" : "reachOut", melee))}</span>`)]);
     const hints = [...(s?.stun === "only" ? [Ar("stunOnly", { range: s.stunRange })] : []), ...(s?.area ? [Ar(`${s.area}Hint`, { radius: s.areaRadius })] : []),
@@ -1049,7 +1056,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
           const modes2 = modeView(o);
           if ( modes2 ) rows2.push([AD("setting"), seg("setting2", modes2.modes.map(m => ({ value: m.key, on: m.on, icon: m.icon, label: m.label, tip: `${m.tip}${m.on ? "" : ` ${Ar("switchMode")}`}` })))]);
           if ( (s2.damageTypeMode === "or") && s2.damageType && s2.damageTypeAlt ) rows2.push([AD("damageType"), seg("damageType2", [s2.damageType, s2.damageTypeAlt].map((type, i) => ({ value: type, on: !i, label: game.i18n.localize(`SAGA.DamageType.${type}`) })))]);
-          if ( second.range ) rows2.push([AD("range"), `<select name="band2">${[...SAGA.rangeBands, "beyond"].map((band, i) => `<option value="${band}"${band === second.range.band ? " selected" : ""}>${escape(band === "beyond" ? R("band.beyond") : `${R(`band.${band}`)} (${i ? second.range.limits[i - 1] + 1 : 0}-${second.range.limits[i]}): ${bandPenalty(band, { accuracy: s2.accuracy, easyShort: !!s2.shortNoPenalty, penalties: penaltiesFor(s) }).penalty || R("noPenalty")}`)}</option>`).join("")}</select>`]);
+          if ( second.range ) rows2.push([AD("range"), `<select name="band2">${[...SAGA.rangeBands, "beyond"].map((band, i) => `<option value="${band}"${band === second.range.band ? " selected" : ""}>${escape(band === "beyond" ? R("band.beyond") : `${R(`band.${band}`)} (${i ? second.range.limits[i - 1] + 1 : 0}-${second.range.limits[i]}): ${bandPenalty(band, { accuracy: s2.accuracy, easyShort: !!s2.shortNoPenalty, penalties: penaltiesFor(s) }).penalty || R("noPenalty")}`)}</option>`).join("")}</select> <span data-far="setting2"></span>`]);
           if ( second.melee && (second.melee.away !== null) ) rows2.push([AD("reach"), `<span class="${second.melee.away > second.melee.reach ? "warn" : ""}">${escape(R(second.melee.away <= second.melee.reach ? "reachIn" : "reachOut", second.melee))}</span>`]);
           const chips2 = [...second.ownBonuses.map((b, i) => chip(`bonus2.${i}`, b.short, { small: amount(b), tip: b.label, off: isSpent(b) })),
             ...second.ownNotes.map((n, i) => chip(`note2.${i}`, n.short, { tip: n.label, off: isSpent(n) }))];
@@ -1115,6 +1122,12 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
           if ( out && !("tip" in label.dataset) ) label.dataset.tip = label.dataset.tooltip ?? "";
           if ( "tip" in label.dataset ) label.dataset.tooltip = out ? `${label.dataset.tip} ${AD("notNow")}`.trim() : label.dataset.tip;
         });
+        // How far the target is, for the setting picked: on stun the weapon has one distance and no range penalties to choose among.
+        for ( const el2 of form.querySelectorAll("[data-far]") ) {
+          const other = el2.dataset.far === "setting2", it = other ? otherWeapon : attack.item, set = form.querySelector(`input[name="${el2.dataset.far}"]:checked`)?.value, stun = firingOf(it, set ? { setting: set } : {}).stun, far = farText(other ? second.range : range, it, stun);
+          el2.textContent = far.text; el2.classList.toggle("warn", far.warn);
+          el2.parentElement.querySelector("select").hidden = stun;
+        }
         // What aiming takes here, where something of theirs makes it less.
         const aimChip = form.querySelector('input[name="aim"]')?.closest("label"), aimNow = aimChip ? aimCost(now) : null;
         if ( aimChip ) aimChip.dataset.tooltip = aimNow.source ? AD("aimCosts", { source: aimNow.source, cost: (aimNow.times > 1) ? game.i18n.format("SAGA.Action.several", { times: aimNow.times, action: game.i18n.localize(`SAGA.Action.${aimNow.kind}`) }) : game.i18n.localize(`SAGA.Action.${aimNow.kind}`) }) : game.i18n.localize("SAGA.Cover.aimHint");
@@ -1151,11 +1164,20 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     const first = choicesFor(p), q = first.q, sy = attack.item?.system;
     // Something on the attacker keeps it from attacking this one.
     if ( !(await mayAttack(actor, { melee: attack.kind === "melee", opportunity: !!q["sit.opportunity"] })) ) return null;
+    // It does not get as far as its target: a player is refused, the GM told. (Several creatures, and as many attacks: each by its own.)
+    const single = atOne(first.picks);
+    if ( single && !game.user.targets.size ) { ui.notifications.warn("SAGA.Area.needOne", { localize: true }); return null; }
+    if ( !use?.parry && (single || (!first.picks.some(e => e.shape) && !overArea(actor, attack.item, first.firing))) ) {
+      const sketch = planOf(first, mod), aims = [...game.user.targets], each = aims.length === sketch.length;
+      const short = new Set(sketch.map((a, i) => (a.firing && overArea(actor, a.item, a.firing)) ? "" : tooFar(actor, a.item, { kind: a.kind, thrown: a.thrown, stun: a.stun, band: (each && i) ? "" : (a.firing ? q.band2 : q.band) ?? "", at: each ? aims[i].document : null })).filter(Boolean));
+      for ( const line of short ) ui.notifications.warn(line);
+      if ( short.size && !game.user.isGM ) return null;
+    }
     // Stopped short this turn, it does not charge again.
     // Tiny or smaller, and not yet in its target's space: it cannot reach it. (A player is refused, the GM told.)
     if ( melee?.small && (melee.away !== null) && !melee.inside ) { ui.notifications.warn(game.i18n.localize("SAGA.Range.enterSpace")); if ( !game.user.isGM ) return null; }
     // Total cover: no line to it, and no attack. (What the target does with its cover counts: hunkered down behind improved cover.)
-    const shut = (attack.item?.system.area || first.firing.autofire) ? null : first.cover.map((x, i) => coverMade(x, (game.user.targets.size === first.cover.length) ? [...game.user.targets][i]?.actor : null)).find(x => x.level === "total");
+    const shut = (!single && (attack.item?.system.area || first.firing.autofire)) ? null : first.cover.map((x, i) => coverMade(x, (game.user.targets.size === first.cover.length) ? [...game.user.targets][i]?.actor : null)).find(x => x.level === "total");
     if ( shut ) { ui.notifications.warn(game.i18n.format("SAGA.Cover.cardTotal", { name: shut.name || game.i18n.localize("SAGA.Cover.theTarget") })); if ( !game.user.isGM ) return null; }
     if ( q["sit.charge"] && turnOf(actor)?.getFlag(ID, "actions")?.noCharge ) { ui.notifications.warn(game.i18n.format("SAGA.Duel.noCharge", { name: actor.name })); if ( !game.user.isGM ) return null; }
     // A charge: its speed at most, 2 squares at least, in a straight line. Said, never refused: the map does not always tell.
@@ -1227,7 +1249,8 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     }
     if ( first.firing.autofire && first.firing.stun && sy?.single && (sy.stun === "setting") ) { ui.notifications.warn("SAGA.Area.oneSetting", { localize: true }); return null; }
     // An area attack: where it lands is chosen on the map.
-    const area = attack.item ? await chooseArea(actor, attack.item, first.firing, allPicks.find(e => e.shape)) : null;
+    // (A burst at one creature is none: it is judged as any single attack.)
+    const area = (attack.item && !single) ? await chooseArea(actor, attack.item, first.firing, allPicks.find(e => e.shape)) : null;
     if ( area === false ) return null;
     // The very squares it sprayed with autofire on its last turn.
     if ( first.firing.autofire && (area?.kind === "autofire") ) area.same = sameSpot(area.centre, game.messages.contents.slice(-200).map(m => ({ ...m.flags?.[ID]?.roll, scene: m.speaker?.scene })), { actor: actor.uuid, fight: game.combat?.started ? game.combat.id : "", round: game.combat?.round ?? 0, scene: canvas.scene?.id });
@@ -1237,7 +1260,8 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     if ( area ) { const said = Object.fromEntries(c.cover.filter((x, i) => x.token && (x.level !== "none") && (x.level !== covers[i].level)).map(x => [x.token, x.level])); if ( Object.keys(said).length ) area.coverSaid = said; }
     const plan = planOf(c, mod);
     // Several attacks, and as many creatures targeted: each attack is made on the next of them, in the order they were targeted.
-    const spread = (!area && (plan.length > 1) && (game.user.targets.size === plan.length)) ? [...game.user.targets] : null;
+    // (A burst goes at one of them: the first.)
+    const aims = [...game.user.targets], spread = (!area && (plan.length > 1) && (aims.length === plan.length)) ? aims : (single && (aims.length > 1)) ? plan.map(() => aims[0]) : null;
     // What is true of the first of them was said in the window; of the others it is read off the map.
     const TARGET_KEYS = ["flanking", "targetFlatFooted", "targetProne", "targetUnaware", "intoMelee", "noAllyCloser", "targetNotMoved", "targetConcealed", "targetTotalConcealment", "cover", "softCover", "pointBlank", "beyondPointBlank", "shortOrCloser", "adjacent"];
     const onTarget = (a, i) => {
@@ -1264,15 +1288,17 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
       const now = ((i > 0) && a.item) ? weaponNumbers(actor, a.item, rollContext(actor), { asClub: a.asClub, thrown: a.thrown }) : null;
       const modNow = now ? (now.fixed ? now.attack : actor.system.attack[now.kind] + now.attackAdjust) : a.mod;
       last = await rollCheck(actor, { mod: modNow, flavor: plan.length > 1 ? `${name} (${i + 1}/${plan.length})` : name, targets: a.targets, group: a.group, attack: true, item: a.item,
-        critRange: a.critRange, asClub: a.asClub, thrown: a.thrown, versusDefense: attack.versus ?? "", area, stun: a.stun, choices: { ...(spread ? onTarget(a, i) : a.choices), ...(use?.parry ? { parry: true, dc: { value: use.parry, label: "" } } : {}), ...(a.secondEnd ? { secondEnd: true } : {}), lastOfAction: i === plan.length - 1 } });
+        critRange: a.critRange, asClub: a.asClub, thrown: a.thrown, versusDefense: attack.versus ?? "", area, stun: a.stun, choices: { ...(spread ? onTarget(a, (spread[i] === spread[0]) ? 0 : i) : a.choices), ...(use?.parry ? { parry: true, dc: { value: use.parry, label: "" } } : {}), ...(a.secondEnd ? { secondEnd: true } : {}), lastOfAction: i === plan.length - 1 } });
       if ( blown && last ) await spendOverloaded(blown);
     }
     }
-    finally { if ( spread ) for ( const t of spread ) if ( !t.destroyed ) t.setTarget(true, { releaseOthers: false }); }
+    finally { if ( spread ) for ( const t of aims ) if ( !t.destroyed ) t.setTarget(true, { releaseOthers: false }); }
     // More attacks bought with a penalty on all attack rolls until the next turn: the attacks made outside this action have it too.
+    // (Two weapons, or both ends of one, the same: at the penalty left of it after what makes it less.)
+    const dual = c.two ? Math.min(0, ...plan.map(a => rollModifiers((a.item ? linesFor(actor, a.item, !!a.asClub, a.group) : mods.reminders).filter(r => r.type === "dual weapon"), a.targets, a.group, contextOf(a.choices)).several)) : 0;
     const hasty = c.extras.map(e => actor.items.get(e.item)?.system.modifiers?.[e.index]).filter(m => m && (m.type === "multiattack") && (m.value < 0) && m.attacks);
-    if ( hasty.length && last ) await applyRuleEffect(actor, { name: game.i18n.localize("SAGA.Situation.hasty"), text: game.i18n.localize("SAGA.Situation.hastyText"),
-      modifiers: [{ target: "attack.all", value: hasty.reduce((sum, m) => sum + m.value, 0), formula: "", type: "multiattack", condition: "", group: "", useSkill: "", whenAny: ["melee", "ranged"] }], duration: "round" });
+    if ( (hasty.length || dual) && last ) await applyRuleEffect(actor, { name: game.i18n.localize("SAGA.Situation.hasty"), text: game.i18n.localize("SAGA.Situation.hastyText"),
+      modifiers: [{ target: "attack.all", value: hasty.reduce((sum, m) => sum + m.value, dual), formula: "", type: "multiattack", condition: "", group: "", useSkill: "", whenAny: ["melee", "ranged"] }], duration: "round" });
     // A charge resolved: no further actions this turn, but for one who goes on after it (swift actions; reactions and free actions take none).
     // (One made at no action too, where it is made on the charger's own turn: what gives it changes what it costs, not what follows it.
     // Made on somebody else's turn, as an ally sent in by a reaction, there is no turn of its own to end: endTurn finds none.)
@@ -1291,7 +1317,7 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
     ...(attack ? [] : [
       { value: "take10", label: L("take10"), off: no10, tip: use10 ? L("notForUse") : (no10 && inFight && !untrained) ? L("take10Fight") : no10 ? L("take10Untrained") : [L("take10Hint"), names(free10)].filter(Boolean).join(" ") },
       ...limited10.map((e, i) => ({ value: `t10.${i}`, label: L("take10"), off: isSpent(e), tip: `${e.label}${spentTip(e)}`, more: e.label })),
-      { value: "take20", label: L("take20"), off: no20, tip: (use?.take20 === false) ? L("notForUse") : targets.includes("skill.initiative") ? L("take20Initiative") : no20 ? L("take20Fight") : [L("take20Hint"), names(free20)].filter(Boolean).join(" ") },
+      { value: "take20", label: L("take20"), off: no20, tip: (use?.take20 === false) ? L("notForUse") : never20 ? L("take20Never") : no20 ? L("take20Fight") : [L("take20Hint"), names(free20)].filter(Boolean).join(" ") },
       ...limited20.map((e, i) => ({ value: `t20.${i}`, label: L("take20"), off: isSpent(e), tip: `${e.label}${spentTip(e)}`, more: e.label }))
     ]),
     ...options.fixed.map((e, i) => ({ value: `fixed.${i}`, label: String(e.value), off: isSpent(e), icon: "fa-solid fa-user-check", tip: `${e.label}${spentTip(e)}`, more: e.source })),
@@ -1658,7 +1684,7 @@ export async function applyToCard(message, actor, force, gift = false) {
   // Aid one of a craft's crew gave by a check that no longer comes to enough: taken back from the craft (vehicle.mjs tellAid).
   if ( r.crewAid && !r.crewAid.undone && (v?.kind === "dc") && !v.sure && (total < v.dc) ) {
     const craft = fromUuidSync(r.crewAid.vehicle), had = craft?.flags?.[ID]?.aid ?? {};
-    if ( craft?.isOwner ) await craft.setFlag(ID, "aid", { [r.crewAid.key]: Math.max(0, (had[r.crewAid.key] ?? 0) - r.crewAid.value), ...(r.crewAid.dice ? { dice: 0 } : {}) });
+    if ( craft?.isOwner ) await craft.setFlag(ID, "aid", { [r.crewAid.key]: Math.max(0, (had[r.crewAid.key] ?? 0) - r.crewAid.value), ...(r.crewAid.dice ? { dice: 0 } : {}), ...(r.crewAid.by ? { from: { [r.crewAid.by]: { value: Math.max(0, (had.from?.[r.crewAid.by]?.value ?? 0) - r.crewAid.value), dice: 0 } } } : {}) });
     if ( message.canUserModify(game.user, "update") ) await message.update({ [`flags.${ID}.roll.crewAid.undone`]: true });
   }
   // What the result switches on is worked out again from the new total.
@@ -2063,13 +2089,13 @@ const middleOf = token => { const sp = spaceOf(token); return { x: sp.x + (sp.w 
  * distance is measured; without, the player says which band it is.
  * @returns {{limits: number[], distance: number|null, band: string}|null}  null: the weapon has no range to check
  */
-function detectRange(actor, item, thrown = false) {
+function detectRange(actor, item, thrown = false, at = null) {
   const s = item?.system;
   if ( !(s?.ranged || thrown) || (s.area === "cone") ) return null;
   const limits = bandsOf(s, rangeLimits(s, SAGA.weaponRanges));
   if ( !limits ) return null;
   const from = attackerToken(actor);
-  const target = [...game.user.targets][0]?.document;
+  const target = at ?? [...game.user.targets][0]?.document;
   const distance = (from && target && canvas?.ready && (from.parent === target.parent)) ? squaresBetween(middleOf(from), middleOf(target)) : null;
   const band = distance === null ? "pointBlank" : rangeBand(distance, limits, { accuracy: s.accuracy, easyShort: !!s.shortNoPenalty, penalties: penaltiesFor(s), lost: s.rangeBandsLost ?? 0 }).band;
   return { limits, distance, band };
@@ -2080,10 +2106,10 @@ function detectRange(actor, item, thrown = false) {
  * against how many squares away the target's space is.
  * @returns {{reach: number, away: number|null, adjacent: boolean}}
  */
-function detectReach(actor, item) {
+function detectReach(actor, item, at = null) {
   const reach = Math.max(actor.system.reach ?? SAGA.defaultReach, item?.system?.reach ?? 0);
   const from = attackerToken(actor);
-  const target = [...game.user.targets][0]?.document;
+  const target = at ?? [...game.user.targets][0]?.document;
   if ( !from || !target || (from.parent !== target.parent) ) return { reach, away: null, adjacent: false };
   const a = spaceOf(from), b = spaceOf(target), grid = from.parent.grid.size;
   // Squares between the two spaces, plus one: next to each other is 1 square away.
@@ -2096,6 +2122,33 @@ function detectReach(actor, item) {
     return { reach: 0, away: inside ? 0 : away, adjacent: inside, inside, small: true };
   }
   return { reach, away, adjacent: away <= 1 };
+}
+
+/**
+ * Why an attack does not get as far as its target (the first creature targeted, or `at`): out of reach, or past what the weapon
+ * or its stun setting reaches. "" when it does, and when the map does not tell. `band`: the range said in the window, where one was.
+ */
+export function tooFar(actor, item, { kind = "melee", thrown = false, stun = false, band = "", at = null } = {}) {
+  // (A weapon the Force holds up is somewhere else than its user.)
+  if ( item?.flags?.[ID]?.wieldedBy ) return "";
+  if ( kind === "melee" ) {
+    const m = detectReach(actor, item, at);
+    return ((m.away !== null) && !m.small && (m.away > m.reach)) ? game.i18n.format("SAGA.Range.reachOut", m) : "";
+  }
+  const range = detectRange(actor, item, thrown, at);
+  return ((range?.distance ?? null) === null) ? "" : (rangeChoice(range, band || range.band, { item, stun }).notes[0] ?? "");
+}
+/** Whether an attack with this weapon as it is fired takes in an area rather than the creature targeted. */
+const overArea = (actor, item, firing) => !!item?.system.area || !!firing?.autofire || !!actor.system.rules?.has(item?.system.ranged ? "unitSplash" : "unitMelee");
+/** An option that makes one attack at one creature of what would be an area (a burst): no area attack at all. */
+export const atOne = picks => { const o = (picks ?? []).find(e => e.shape); return (o?.shape === "each") && ((o.shapeSize || 1) <= 1); };
+
+/** What the window says of how far the target is, with the weapon on this setting: a weapon set to stun reaches a set distance. */
+function farText(range, item, stun) {
+  const R = (key, data) => data ? game.i18n.format(`SAGA.Range.${key}`, data) : game.i18n.localize(`SAGA.Range.${key}`), distance = range.distance, reaches = item.system.stunRange;
+  if ( !stun ) return { text: (distance === null) ? R("unmeasured") : R("measured", { distance }), warn: false };
+  if ( distance === null ) return { text: R("stunReach", { range: reaches }), warn: false };
+  return (distance > reaches) ? { text: R("beyondStun", { range: reaches, distance }), warn: true } : { text: R("stunIn", { range: reaches, distance }), warn: false };
 }
 
 /** The dialog's reach section, for a melee attack. */

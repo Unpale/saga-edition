@@ -6,9 +6,11 @@
   "system": {
     "tree": "Jedi Battlemaster",
     "prerequisites": [
-      "Multiattack Proficiency (Lightsabers)"
+      "Multiattack Proficiency (Lightsabers)",
+      "Dual Weapon Mastery I",
+      "Weapon Focus (Lightsabers)"
     ],
-    "requirements": "Dual Weapon Mastery I, Weapon Focus (Lightsabers)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

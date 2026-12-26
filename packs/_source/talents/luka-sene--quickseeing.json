@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Luka Sene",
-    "prerequisites": [],
-    "requirements": "Trained in Use the Force, Farseeing Force power",
+    "prerequisites": [
+      "Farseeing"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -89,6 +91,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "use-the-force-quickseeing"
+    ],
+    "needSkills": [
+      "useTheForce"
     ]
   },
   "effects": [],

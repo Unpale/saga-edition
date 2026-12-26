@@ -8,7 +8,7 @@
     "prerequisites": [
       "Power of the Dark Side"
     ],
-    "requirements": "Dark Side Score 1 or higher, Charisma 13",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -68,7 +68,16 @@
     "openTo": "forceSensitive",
     "action": "standard",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needScores": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 13
+    },
+    "needDarkSide": 1
   },
   "effects": [],
   "folder": null,

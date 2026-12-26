@@ -6,7 +6,8 @@
   "system": {
     "tree": "Weapon Master",
     "prerequisites": [
-      "Penetrating Attack"
+      "Penetrating Attack",
+      "Greater Weapon Focus"
     ],
     "requirements": "Greater Weapon Focus with the chosen weapon",
     "repeatable": false,

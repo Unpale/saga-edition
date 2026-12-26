@@ -6,9 +6,10 @@
   "system": {
     "tree": "Matukai Adept",
     "prerequisites": [
-      "Wan-Shen Kata"
+      "Wan-Shen Kata",
+      "Weapon Proficiency (Simple Weapons)"
     ],
-    "requirements": "Weapon Proficiency (Simple Weapons), base attack bonus +5",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -48,7 +49,8 @@
     "forceTalent": true,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "minBab": 5
   },
   "effects": [],
   "folder": null,

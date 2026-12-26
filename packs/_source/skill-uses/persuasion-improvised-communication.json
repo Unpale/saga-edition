@@ -21,9 +21,11 @@
     "dcs": [],
     "adjust": [
       {
-        "label": "Target's Intelligence modifier (subtract from the DC)",
+        "label": "Target's Intelligence modifier",
         "value": -1,
-        "to": "dc"
+        "to": "dc",
+        "counted": true,
+        "auto": "targetInt"
       },
       {
         "label": "Signals agreed upon in advance",

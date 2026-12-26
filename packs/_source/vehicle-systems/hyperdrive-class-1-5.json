@@ -55,7 +55,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Lets the ship travel through hyperspace as a Class 1.5 drive; the lower the class, the faster the journey (see Astrogation). Fits ships of Colossal (Cruiser) size or smaller.</p>"
+    "description": "<p>Lets the ship travel through hyperspace as a Class 1.5 drive; the lower the class, the faster the journey (see Astrogation). Fits ships of Colossal (Cruiser) size or smaller.</p>",
+    "largest": "colossalCruiser"
   },
   "effects": [],
   "folder": null,

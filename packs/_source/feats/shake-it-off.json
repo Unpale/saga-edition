@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Constitution 13, Trained in Endurance",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -37,7 +37,10 @@
       "int": 0,
       "wis": 0,
       "cha": 0
-    }
+    },
+    "needSkills": [
+      "endurance"
+    ]
   },
   "effects": [],
   "folder": null,

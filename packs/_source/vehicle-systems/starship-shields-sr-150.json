@@ -55,7 +55,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A shield generator that gives the ship a Shield Rating of 150. Only ships of Colossal (Cruiser) size or larger can fit it.</p>"
+    "description": "<p>A shield generator that gives the ship a Shield Rating of 150. Only ships of Colossal (Cruiser) size or larger can fit it.</p>",
+    "smallest": "colossalCruiser"
   },
   "effects": [],
   "folder": null,

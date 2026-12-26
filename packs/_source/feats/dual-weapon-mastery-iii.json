@@ -9,7 +9,7 @@
       "Dual Weapon Mastery II"
     ],
     "grantsFeats": [],
-    "requirements": "Dexterity 17, Base attack bonus +11",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -61,7 +61,8 @@
       "int": 0,
       "wis": 0,
       "cha": 0
-    }
+    },
+    "minBab": 11
   },
   "effects": [],
   "folder": null,

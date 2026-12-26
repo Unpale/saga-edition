@@ -53,6 +53,7 @@
     "special": "",
     "description": "<p>Fast water rushing through a narrow cave, with wet rocks as the only footing.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "staysOnMiss": true
   }
 }

@@ -8,7 +8,7 @@
     "prerequisites": [
       "Controlled Burst"
     ],
-    "requirements": "Base attack bonus +12",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -54,7 +54,8 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "minBab": 12
   },
   "effects": [],
   "folder": null,

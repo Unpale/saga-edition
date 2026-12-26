@@ -14,6 +14,7 @@
  * study, "holocronWork" for one being made. The figures are SAGA.holocron.
  */
 import { SAGA } from "./config.mjs";
+import { NEED_INDEX, needsOf, needsUnmet, needWords, needsWho } from "./needs.mjs";
 import { dayWord } from "./calendar.mjs";
 import { pickFrom } from "./picker.mjs";
 import { relay, onRelay } from "./relay.mjs";
@@ -124,7 +125,7 @@ export async function every(type, pack, fields) {
 /** The Force talents someone could learn: the trees open to whoever feels the Force, and those of their traditions. */
 async function forceTalents(actor) {
   const trees = new Set([actor.system.forceTradition, ...(actor.itemTypes.forceTradition ?? []).map(t => t.system.tree)].map(low).filter(Boolean));
-  return (await every("talent", "talents", ["system.tree", "system.openTo", "system.forceTalent", "system.prerequisites", "system.requirements", "system.repeatable"]))
+  return (await every("talent", "talents", ["system.tree", "system.openTo", "system.forceTalent", ...NEED_INDEX, "system.repeatable"]))
     .filter(e => (e.system.openTo === "forceSensitive") || trees.has(low(e.system.tree)));
 }
 
@@ -138,10 +139,13 @@ async function study(actor, item) {
   const from = await pickFrom(own, { title: H("unlearn") });
   if ( !from ) return;
   const old = actor.items.get(from.id), taught = taughtTo(actor), has = new Set(actor.items.filter(i => (i !== old) && ["talent", "feat"].includes(i.type)).map(i => low(i.name)));
+  // (What it is asked with, less the one given up.)
+  const who = needsWho(actor);
+  who.names = who.names.filter(n => (low(n) !== low(old.name)) || has.has(low(n)));
   let choices;
   if ( old.type === "forcePower" ) choices = openTo(await every("forcePower", "force-powers", []), lostPowers(), taught).filter(e => low(e.name) !== low(old.name)).map(e => ({ ...e, words: [...taught].some(n => low(n) === low(e.name)) ? H("taughtHere") : "" }));
   else choices = (await forceTalents(actor)).filter(e => (e.system.repeatable || !has.has(low(e.name))) && (low(e.name) !== low(old.name)))
-    .map(e => { const need = [...(e.system.prerequisites ?? [])].filter(n => !has.has(low(n))); return { ...e, need, words: [e.system.tree, need.length ? H("lacks", { what: need.join(", ") }) : ""].filter(Boolean).join(" · ") }; });
+    .map(e => { const need = needWords(needsUnmet(needsOf(e.system), who)); return { ...e, need, words: [e.system.tree, need.length ? H("lacks", { what: need.join(", ") }) : ""].filter(Boolean).join(" · ") }; });
   const to = await pickFrom(choices, { title: H("learn", { name: old.name }) });
   if ( !to ) return;
   if ( to.need?.length ) { ui.notifications.warn(H("lacksWarn", { name: to.name, what: to.need.join(", ") })); if ( !game.user.isGM ) return; }

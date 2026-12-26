@@ -4,7 +4,9 @@
   "type": "feat",
   "img": "icons/svg/book.svg",
   "system": {
-    "prerequisites": [],
+    "prerequisites": [
+      "Double Attack"
+    ],
     "grantsFeats": [],
     "requirements": "Double Attack (chosen weapon)",
     "repeatable": false,

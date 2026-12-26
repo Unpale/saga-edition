@@ -53,7 +53,7 @@
       "melee"
     ],
     "shownWhen": [
-      "holdingMelee"
+      "holdsMarked:empower weapon"
     ],
     "guards": true
   }

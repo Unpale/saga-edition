@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Zeison Sha Warrior",
-    "prerequisites": [],
-    "requirements": "Weapon Focus (Discblade)",
+    "prerequisites": [
+      "Weapon Focus (Discblade)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

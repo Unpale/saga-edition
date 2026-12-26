@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Treat Injury",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -29,6 +29,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "treat-injury-cybernetic-surgery"
+    ],
+    "needSkills": [
+      "treatInjury"
     ]
   },
   "effects": [],

@@ -39,6 +39,7 @@
       "temp": 0
     },
     "speed": 6,
+    "loadOwn": 11.1,
     "skills": {
       "gatherInformation": {
         "trained": true

@@ -34,7 +34,7 @@
       "bonus": 0,
       "temp": 0
     },
-    "speed": 4,
+    "speed": 6,
     "speeds": [],
     "languages": [
       "Mando'a",
@@ -68,6 +68,7 @@
     "forcePoints": {
       "value": 2
     },
+    "darkSide": 2,
     "threshold": {
       "misc": 0
     },
@@ -658,7 +659,11 @@
             "action": "",
             "confirm": true,
             "dice": 2,
-            "state": []
+            "state": [],
+            "insteadOf": [
+              "Deadeye",
+              "Rapid Shot"
+            ]
           },
           {
             "kind": "",

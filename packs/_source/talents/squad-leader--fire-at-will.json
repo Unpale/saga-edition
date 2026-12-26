@@ -8,7 +8,7 @@
     "prerequisites": [
       "Commanding Officer"
     ],
-    "requirements": "Base attack bonus +5",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -42,7 +42,8 @@
         "skill": "",
         "chain": false
       }
-    ]
+    ],
+    "minBab": 5
   },
   "effects": [],
   "folder": null,

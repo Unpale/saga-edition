@@ -57,7 +57,8 @@
     "actionTimes": 1,
     "description": "<p>A cannon that deals ion damage and uses the ion cannon range table. Only for vehicles of Colossal (Frigate) size or larger. It cannot autofire, even in a double, quad or fire-linked mount.</p>",
     "weaponKind": "ionCannon",
-    "builtIn": []
+    "builtIn": [],
+    "smallest": "colossalFrigate"
   },
   "effects": [],
   "folder": null,

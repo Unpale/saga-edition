@@ -46,6 +46,7 @@
     "forcePoints": {
       "value": 7
     },
+    "darkSide": 16,
     "threshold": {
       "misc": 0
     },
@@ -83,8 +84,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Holocron Gatekeeper Noble 7/Sith Apprentice 8/Sith Lord 4</p>",
-    "darkSide": 16
+    "notes": "<p>Medium Holocron Gatekeeper Noble 7/Sith Apprentice 8/Sith Lord 4</p>"
   },
   "prototypeToken": {
     "name": "Sith Lord Holocron Gatekeeper",

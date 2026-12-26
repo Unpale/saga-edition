@@ -16,8 +16,8 @@ eq("switched-off talents add nothing", r.totals, {});
 r = M.collectModifiers([get("Niman", { active: true }), /* one effect, up to its three copies */ { name: "Lightsaber Defense", system: { modifiers: [{ target: "defense.reflex", value: 2, type: "deflection" }] } }, /* now a Use button: its effect on its user */ ({ name: "Dark Presence", system: { modifiers: get("Dark Presence").system.effects.find(e => e.applies === "self").modifiers } })], undefined, { states: new Set(["holdingLightsaber"]) });
 eq("switched on: Niman + 2x Lightsaber Defense + Dark Presence", r.totals, { "defense.reflex": 4, "defense.will": 2, "defense.fortitude": 1 });
 
-r = M.collectModifiers([{ name: "Force Talisman", system: { chosenDefense: "will", modifiers: get("Force Talisman").system.effects[0].modifiers } }]);
-eq("Force Talisman goes to the chosen defense", r.totals, { "defense.will": 1 });
+r = M.collectModifiers([{ name: "Something of a chosen defense", system: { chosenDefense: "will", modifiers: [{ target: "defense.@chosen", value: 1, type: "force" }] } }]);
+eq("a modifier to the chosen defense goes to it", r.totals, { "defense.will": 1 });
 
 r = M.collectModifiers([get("Force Persuasion"), get("Force Pilot")]);
 eq("substitutions", r.substitutions.map(s => `${s.skill}<-${s.from}`), ["persuasion<-useTheForce", "pilot<-useTheForce"]);
@@ -48,7 +48,8 @@ const bad = all.flatMap(t => (t.system.modifiers ?? []).filter(m => !ok.has(m.ta
 eq("all modifier targets are known", bad, []);
 const badGranted = all.flatMap(t => (t.system.grantedSkills ?? []).filter(k => !skills.includes(k)).map(k => t.name + ": " + k));
 eq("all granted skills are known", badGranted, []);
-const names = new Set(all.map(t => t.name));
-eq("every prerequisite names a talent in the pack", all.flatMap(t => (t.system.prerequisites ?? []).filter(p => !names.has(p)).map(p => t.name + " needs " + p)), []);
+const names = new Set([...all.map(t => t.name), ...["feats", "force-powers"].flatMap(d => fs.readdirSync(path.join(sys, "packs/_source", d)).map(f => JSON.parse(fs.readFileSync(path.join(sys, "packs/_source", d, f), "utf8")).name))]);
+const isNamed = p => p.split("|").map(n => n.trim()).every(n => names.has(n) || names.has(n.replace(/ \((?:.+)\)$/, "")));
+eq("every prerequisite names a talent, a feat or a Force power", all.flatMap(t => (t.system.prerequisites ?? []).filter(p => !isNamed(p)).map(p => t.name + " needs " + p)), []);
 eq("ids are unique and valid", [new Set(all.map(t => t._id)).size === all.length, all.every(t => /^[A-Za-z0-9]{16}$/.test(t._id))], [true, true]);
 console.log(fails ? fails + " FAILED" : "all passed", "|", all.length, "talents in", new Set(all.map(t => t.system.tree)).size, "trees");

@@ -25,7 +25,8 @@
       {
         "label": "Per weapon size category above Tiny",
         "value": 5,
-        "to": "dc"
+        "to": "dc",
+        "counted": true
       }
     ],
     "take10": true,

@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Ewok",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -93,7 +93,10 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSpecies": [
+      "Ewok"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Jedi Consular",
-    "prerequisites": [],
-    "requirements": "Farseeing Force power",
+    "prerequisites": [
+      "Farseeing"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

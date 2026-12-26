@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Jedi Healer",
-    "prerequisites": [],
-    "requirements": "Vital Transfer",
+    "prerequisites": [
+      "Vital Transfer"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

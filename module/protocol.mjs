@@ -97,8 +97,18 @@ async function choose(title, options) {
 /** Which of the skills it is trained in. */
 const askSkill = (droid, title, numbers) => choose(title, (trained(droid).length ? trained(droid) : Object.keys(droid.system.skills)).map(k => ({ id: k, name: numbers ? `${skillName(k)} ${signed(droid.system.skills[k].total)}` : skillName(k) })));
 
-/** Whom a droid lends a hand: the one creature targeted, or else whoever gave the order. */
-const helped = commander => { const t = [...(game.user.targets ?? [])]; return ((t.length === 1) && t[0].actor) ? t[0].actor : commander; };
+/**
+ * Whom a droid lends a hand, and against whom: the one friend targeted, or else whoever gave the order; the one enemy targeted is who the
+ * attack helped is made on.
+ * @param {{actor: object, side: number}[]} aimed   Those targeted, each with its token's disposition
+ * @param {number} mine                             The disposition of whoever gave the order
+ */
+export function helpedBy(commander, aimed, mine) {
+  const foes = aimed.filter(t => (t.side * mine) < 0), friends = aimed.filter(t => !foes.includes(t) && (t.actor !== commander));
+  return { whom: (friends.length === 1) ? friends[0].actor : commander, against: (foes.length === 1) ? foes[0].actor : null };
+}
+const helped = commander => helpedBy(commander, [...(game.user.targets ?? [])].filter(t => t.actor).map(t => ({ actor: t.actor, side: t.document.disposition })),
+  (tokenOn(commander, globalThis.canvas?.scene) ?? commander.prototypeToken)?.disposition ?? 1);
 
 const noteOrder = (droid, last, commander, now, id) => droid.update({ [`flags.${ID}.ordered`]: new foundry.data.operators.ForcedReplacement(noteGiven(last, commander.uuid, now, id)) });
 
@@ -122,8 +132,8 @@ async function carryOut(commander, droid, o, event) {
     case "aidAttack": case "aidSkill": {
       const skill = (o.does === "aidSkill") ? (o.what || await askSkill(droid, name)) : "";
       if ( (o.does === "aidSkill") && !skill ) return false;
-      const whom = helped(commander), target = skill ? `skill.${skill}` : `attack.${o.what || "all"}`;
-      return () => relay("droidHelps", { droid: droid.uuid, whom: whom.uuid, target });
+      const { whom, against } = helped(commander), target = skill ? `skill.${skill}` : `attack.${o.what || "all"}`;
+      return () => relay("droidHelps", { droid: droid.uuid, whom: whom.uuid, target, against: skill ? "" : (against?.uuid ?? "") });
     }
     default: return () => say(droid, `${name}${o.text ? `: ${o.text}` : ""}`);
   }
@@ -236,13 +246,13 @@ export async function setProtocol(droid, p, token = null) {
 
 /* -------------------------------------------- */
 
-async function onHelp({ droid: uuid, whom: whose, target }, user) {
-  const droid = await fromUuid(uuid), whom = await fromUuid(whose);
+async function onHelp({ droid: uuid, whom: whose, target, against = "" }, user) {
+  const droid = await fromUuid(uuid), whom = await fromUuid(whose), foe = against ? await fromUuid(against) : null;
   if ( !droid?.testUserPermission(user, "OWNER") || !whom ) return false;
   const { applyRuleEffect } = await import("./effects.mjs"), attack = target.startsWith("attack.");
-  const [effect] = await applyRuleEffect(whom, { name: P("helpOf", { name: droid.name }), modifiers: [{ target, value: SAGA.protocol.aid, formula: "", type: "", condition: "", group: "", useSkill: "" }], duration: "round" }) ?? [];
+  const [effect] = await applyRuleEffect(whom, { name: P("helpOf", { name: droid.name }), modifiers: [{ target, value: SAGA.protocol.aid, formula: "", type: "", condition: "", group: "", useSkill: "", ...(foe ? { versus: foe.uuid } : {}) }], duration: "round" }) ?? [];
   await effect?.setFlag(ID, "endsOn", attack ? "attack" : "check");
-  await say(droid, P("helps", { name: droid.name, whom: whom.name, amount: SAGA.protocol.aid, what: attack ? P(`next.${target.slice(7)}`) : P("next.skill", { skill: skillName(target.slice(6)) }) }));
+  await say(droid, P(foe ? "helpsAgainst" : "helps", { name: droid.name, whom: whom.name, foe: foe?.name ?? "", amount: SAGA.protocol.aid, what: attack ? P(`next.${target.slice(7)}`) : P("next.skill", { skill: skillName(target.slice(6)) }) }));
   return true;
 }
 

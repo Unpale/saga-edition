@@ -28,9 +28,9 @@ import { bayAct, bayOpen, bayCost, carrierOf, flyingItself, SELF_FLOWN, keelBonu
 import { tractorPull } from "./gunnery.mjs";
 import { fireWeapon, rollShotDamage, tractorGrapple, secondPass, openBroadside, focusedFire, endInFocus, answerHit, ruleItem, ruleReady, crewWeapons, targeted } from "./gunnery.mjs";
 import { armed, isRefit } from "./refit.mjs";
-import { dogfight, useManeuver } from "./maneuvers.mjs";
+import { dogfight, useManeuver, mayDogfight } from "./maneuvers.mjs";
 import { isUnit, isTroops, troopView, troopWeapon, troopStation, unitAct, lend, bombard, unitOrders } from "./battalion.mjs";
-import { craftLoad, allOutTimes, measuredFacts, socketLeave } from "./craftrules.mjs";
+import { craftLoad, allOutTimes, measuredFacts, socketLeave, intoWall } from "./craftrules.mjs";
 import { modeCost, modeStep, modeWorked, crewLines, crewRules, boostChoice, setFireZone, ramOwn, breakSnare, noRestore, noSprint, hyperTimes, shieldShare } from "./specials.mjs";
 
 const ID = "saga-edition";
@@ -541,7 +541,7 @@ export function stationView(vehicle, station, view = vehicleView(vehicle), { own
   return {
     id: station.id, role: station.role, roleLabel: V(`roles.${station.role}`), label: station.label, name: stationName(station),
     occupant: crew.generic ? null : { name: actor.name, img: actor.img, uuid: actor.uuid },
-    genericName: crew.name, crew, cover, coverStored: station.cover, coverLabel: V(`covers.${cover}`),
+    genericName: crew.name, crew, cover, coverStored: station.cover, socket: !!station.socket, coverLabel: V(`covers.${cover}`),
     summary: (station.role === "pilot") ? V("pilotSummary", { pilot: signed(crew.pilot), initiative: signed(crew.initiative) })
       : (station.role === "passenger") ? "" : V("crewSummary", { bab: signed(crew.bab) }),
     actions, weapons, maneuvers, vehicle: vehicle.uuid, vehicleName: vehicle.name
@@ -706,7 +706,7 @@ async function tellAid(vehicle, crew, made, gave) {
   for ( const t of mine?.parent?.tokens ?? [] ) if ( t.actor && (t !== mine) && !t.hidden && (t.disposition !== mine.disposition) ) for ( const who of T.listenersOf(t) ) T.tell(who, by, ["foeCheck"], { tags: ["aid-another", "Aid Another"], total: made.total ?? 0, dc: R().aid.dc, message: card.id });
 }
 
-export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra = 0, dc = null, title, lines = [], computer = false, use = "", tags = [], role = "", against = [], quiet = false, aiding = false, ask: always = false }) {
+export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra = 0, dc = null, title, lines = [], computer = false, use = "", tags = [], role = "", against = [], quiet = false, aiding = false, wall = true, ask: always = false }) {
   if ( skill && crew.actor && !crew.trained(skill) ) tags = [...tags, "untrained"];
   let bonus = (mod ?? crew.skill(skill)) + extra;
   const said = [...lines], targets = skill ? [`skill.${skill}`, "skill.all"] : [], when = [...craftWhen(vehicle, { role }), ...measuredFacts(vehicle, crew.actor, role), ...(crew.actor && (role === "pilot") ? [`using:${vehicle.uuid}`] : []), ...(use ? [`use:${use}`] : [])];
@@ -744,7 +744,7 @@ export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra
     const roll = await new foundry.dice.Roll("1d20 + @bonus", { bonus }).evaluate();
     message = await roll.toMessage({ speaker: speakerOf(vehicle), flavor: `${escape(flavor)}${notes(said)}` });
   }
-  const r = { message, total: message.rolls[0].total, natural: message.rolls[0].dice[0]?.results?.find(x => x.active)?.result ?? 0, pass: null, harder };
+  const r = { message, total: message.rolls[0].total, natural: message.rolls[0].dice[0]?.results?.find(x => x.active)?.result ?? 0, pass: null, harder, craft: ((skill === "pilot") && wall) ? vehicle : null };
   return (dc === null) ? r : settle(crew, r, dc);
 }
 
@@ -770,7 +770,47 @@ export async function settle(crew, r, need, { strict = false } = {}) {
     if ( JSON.stringify([now.total, !!now.forced, now.check?.rerolled]) === was ) break;
   }
   r.pass = beats();
+  if ( r.craft && !r.pass ) await intoWall(r.craft, need - r.total);
   return r;
+}
+
+/** Who gives or takes aid, as the craft's flag "aid" keeps it: the character, or the seat nobody sits in. */
+export function aiderOf(vehicle, crew, station, firing = false) {
+  if ( crew?.actor ) return crew.actor.id;
+  // (On a ship with more crew than stations, a seat nobody is named for stands for several people: one of them can help another.)
+  const several = (vehicle.system.crew ?? 0) > (vehicle.system.stations?.length ?? 0);
+  return several ? (firing ? "" : "crew") : `seat-${station?.id ?? ""}`;
+}
+
+/** What aid there is for an attack of one of the crew: all that others gave. Null: none. What each gave is in `from` (aid without it is anybody's). */
+export function aidFor(aid, who) {
+  if ( !aid?.attack ) return null;
+  if ( !aid.from ) return aid;
+  const others = Object.entries(aid.from).filter(([key]) => key !== who).map(([, x]) => x), attack = Math.min(aid.attack, others.reduce((n, x) => n + (x.value ?? 0), 0));
+  return (attack > 0) ? { attack, dice: Math.min(aid.dice ?? 0, Math.max(0, ...others.map(x => x.dice ?? 0))) } : null;
+}
+
+/** That attack has been made: what is left is what the one who made it gave to others, and the aid for other checks. */
+export async function useAid(vehicle, who) {
+  const aid = vehicle.flags?.[ID]?.aid, own = aid?.from?.[who];
+  if ( !aid?.attack ) return;
+  const from = Object.fromEntries(Object.keys(aid.from ?? {}).filter(key => key !== who).map(key => [`-=${key}`, null]));
+  return vehicle.update({ [`flags.${ID}.aid`]: { attack: Math.min(aid.attack, own?.value ?? 0), dice: own?.dice ?? 0, ...(aid.from ? { from } : {}) } });
+}
+
+/** Whether the other craft of a dogfight is out of it: at no hit points it holds nobody. */
+const foeGone = uuid => { const foe = lookup(uuid); return isVehicle(foe) && (foe.system.hp.value <= 0); };
+
+const AIDS = ["aidGunner", "aidAttack", "aidAttackSensors", "aidPilot", "aidComputer"];
+/** Whether there is anybody aboard but the one who gives it whom this aid could help: someone else at a weapon, in the pilot's seat, at the ship's computer. */
+function othersToAid(vehicle, crew, from, act, view) {
+  if ( !crew.actor && (aiderOf(vehicle, crew, from) !== aiderOf(vehicle, crew, from, true)) ) return true;
+  const other = st => !st || (crew.actor ? (lookup(st.actor) !== crew.actor) : (st.id !== from.id));
+  if ( act === "aidPilot" ) return other(stationByRole(vehicle, "pilot"));
+  if ( act === "aidComputer" ) return other(stationByRole(vehicle, "systemOperator"));
+  const seats = vehicle.system.stations, guns = systemsOf(vehicle).filter(i => (i.system.category === "weapon") && !isRefit(i.system));
+  const fires = seats.filter(st => guns.some(g => firesFrom(vehicle, g, st) || (weaponView(vehicle, g, view).station?.id === st.id)));
+  return fires.some(other);
 }
 
 /** The creatures and vehicles the user is targeting. */
@@ -847,8 +887,14 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
   if ( (act === "increaseSpeed") && !crew.trained("pilot") ) return ui.notifications.warn(V("refuse.untrainedPilot"));
   if ( ["shields", "rechargeShields"].includes(act) && !view.shieldInfo ) return ui.notifications.warn(V("refuse.noShields"));
   if ( (act === "astrogate") && !view.hyperdrive ) return ui.notifications.warn(V("refuse.noHyperdrive"));
+  // Whom a feint is for; a dogfight starts with a craft alongside; and aid is for somebody else.
+  const feinted = (act === "feint") ? feintedAt(vehicle) : null;
+  if ( (act === "feint") && !feinted ) return ui.notifications.warn(V("refuse.feintTarget"));
+  if ( (act === "dogfight") && !s.state.dogfight && !mayDogfight(vehicle, targetTokens().find(t => t.actor !== vehicle)?.document) ) return;
+  if ( AIDS.includes(act) && !othersToAid(vehicle, crew, station, act, view) ) { ui.notifications.warn(V("refuse.nobodyToAid", { name: crew.name })); if ( !game.user.isGM ) return; }
   if ( ["move", "allOut", "attackRun", "ram"].includes(act) ) {
     if ( view.disabled || !s.state.powered ) return ui.notifications.warn(V(view.disabled ? "blocked.disabled" : "blocked.unpowered"));
+    if ( s.state.dogfight && (act !== "ram") && !(foeGone(s.state.dogfightWith)) ) { ui.notifications.warn(V("blocked.dogfightMove", { name: vehicle.name })); if ( !game.user.isGM ) return; }
     if ( view.held ) return ui.notifications.warn(V("blocked.held", { name: view.holder.name }));
     if ( s.firingMode && vehicle.flags?.[ID]?.modeWork ) return ui.notifications.warn(V("blocked.changing"));
     if ( s.firingMode && s.state.firing ) return ui.notifications.warn(V("blocked.firing"));
@@ -868,7 +914,10 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
   const aidBonus = crew.has("adeptAssistant") ? R().aidAdept : R().aid.bonus;
   // (One of the crew who is a character gives what they give anywhere: the +2 and all that is theirs to add to it, on an attack or with that skill.)
   const aidOf = (tag, bare) => { if ( !crew.actor ) return bare; const given = aidGiven(crew.actor, [tag]); return R().aid.bonus + given.plain + Object.values(given.typed).reduce((a, b) => a + b, 0); };
-  const giveAid = async (key, value, what, more = {}, made = null) => { const had = vehicle.flags?.[ID]?.aid ?? {}; await vehicle.setFlag(ID, "aid", { [key]: (had[key] ?? 0) + value, ...more }); await tellAid(vehicle, crew, made, { key, value, dice: more.dice ?? 0 }); return say(vehicle, V("did.aided", { bonus: signed(value), what: V(`aidWhat.${what}`) })); };
+  const giveAid = async (key, value, what, more = {}, made = null) => { const had = vehicle.flags?.[ID]?.aid ?? {}, by = aiderOf(vehicle, crew, station);
+    // (Who gave what is kept beside it: nobody's aid is for their own attack.)
+    await vehicle.setFlag(ID, "aid", { [key]: (had[key] ?? 0) + value, ...more, ...((key === "attack") ? { from: { [by]: { value: (had.from?.[by]?.value ?? 0) + value, dice: Math.max(had.from?.[by]?.dice ?? 0, more.dice ?? 0) } } } : {}) });
+    await tellAid(vehicle, crew, made, { key, value, dice: more.dice ?? 0, ...((key === "attack") ? { by } : {}) }); return say(vehicle, V("did.aided", { bonus: signed(value), what: V(`aidWhat.${what}`) })); };
   // Plotting a jump and reading sensors: some pilots do it by feel for the craft, or by the Force.
   const piloting = crew.actor && (occupantOf(vehicle, "pilot") === crew.actor);
   const byHand = ["useComputer", ...((piloting && crew.has("hyperspacePilot")) ? ["pilot"] : []), ...((piloting && crew.has("hyperspaceForce")) ? ["useTheForce"] : [])].reduce((best, key) => (crew.skill(key) > crew.skill(best)) ? key : best);
@@ -940,7 +989,7 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
     case "disengage": return dogfight(vehicle, crew, act, { together });
     case "feint": {
       const extra = view.size.feint + view.dex + (crew.trained("pilot") ? 0 : R().feintUntrained);
-      return crewCheck(vehicle, crew, { skill: "deception", role, extra, title: label, lines: [V("note.feint")] });
+      return feint(vehicle, crew, feinted, { role, extra, title: label });
     }
     case "ram": return ram(vehicle, crew, view, state);
     case "avoidCollision": {
@@ -1021,6 +1070,28 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
     case "intercept": return crewCheck(vehicle, crew, { skill: "useComputer", dc: 20, title: label, lines: [V("note.intercept")] });
     case "astrogate": return astrogate(vehicle, crew, view, byHand);
   }
+}
+
+/** What a feint throws off is a craft or creature that can be caught flat-footed: a target with an Initiative modifier. */
+const feintedAt = vehicle => { const t = targetTokens().find(x => x.actor !== vehicle && (isVehicle(x.actor) || x.actor.system.skills?.initiative)); return t?.actor ?? null; };
+
+/**
+ * A feint from the pilot's seat: the Deception check is the DC of the other's Initiative check. Beaten, it is flat-footed against the first
+ * attack the pilot makes on it (flag "flatFootedTo", as any feint leaves it; the craft's gunners have nothing of it).
+ */
+async function feint(vehicle, crew, other, { role, extra, title }) {
+  const slow = !isVehicle(other) && ((other.system.abilities?.int?.value ?? 10) < R().feintDull.below) ? R().feintDull.penalty : 0;
+  const mine = await crewCheck(vehicle, crew, { skill: "deception", role, extra: extra + slow, title: `${title}: ${other.name}`, against: [other.uuid], lines: slow ? [V("part.feintDull", { n: slow })] : [] });
+  if ( !mine ) return null;
+  const said = V("feintOpposed"), pilot = isVehicle(other) ? occupantOf(other, "pilot") : null, them = isVehicle(other) ? crewNumbers(other, pilot) : null;
+  let theirs;
+  if ( them ) theirs = await crewCheck(other, them, { mod: them.initiative, title: said, against: [vehicle.uuid], quiet: true });
+  else { const m = await promptCheck(other, { mod: other.system.skills.initiative.total, flavor: `${said} (${other.name})`, targets: ["skill.initiative", "skill.all"], fast: true, use: { tags: ["initiative-avoid-feint"], when: ["use:initiative-avoid-feint"], free: true, notice: false, named: said, opposed: true } }); theirs = m?.rolls ? { total: m.rolls[0].total } : null; }
+  if ( !theirs ) return null;
+  const won = (await settle(crew, mine, theirs.total, { strict: true })).pass;
+  if ( won ) await putOn(other, await craftEffect({ name: `${title}: ${vehicle.name}`, text: V("feinted", { name: crew.name }), lasts: "turnEnd", from: vehicle, more: { flatFootedTo: (crew.actor ?? vehicle).uuid, endsOn: "attack", applies: "target" } }));
+  await say(vehicle, V(won ? "did.feinted" : "did.notFeinted", { name: other.name, by: crew.name }));
+  return won;
 }
 
 /** Ram whatever is targeted: a Pilot check against its Reflex Defense, then the collision. */
@@ -1138,6 +1209,17 @@ async function fall(vehicle) {
 /*  Hooks                                       */
 /* -------------------------------------------- */
 
+/** The squares along a side of a craft's fighting space, at the scale it is flown at. */
+export const sideOf = s => ((s.scale === "starship") && (s.space?.starship > 0)) ? s.space.starship : (s.space?.character ?? 1);
+
+/** Its token, and those of it that stand on maps, take the fighting space of the scale it is flown at. */
+async function fitTokens(vehicle) {
+  const side = sideOf(vehicle.system), size = { width: side, height: side };
+  if ( vehicle.token ) return vehicle.token.update(size, { sagaPushed: true, animate: false });
+  if ( (vehicle.prototypeToken.width !== side) || (vehicle.prototypeToken.height !== side) ) await vehicle.update({ prototypeToken: size });
+  for ( const t of vehicle.getDependentTokens() ) if ( t.isOwner && ((t.width !== side) || (t.height !== side)) ) await t.update(size, { sagaPushed: true, animate: false });
+}
+
 /** A vehicle brought to 0 hit points: it stops. Destroyed, those aboard take half of what went over its threshold. */
 async function onVehicleDown(vehicle, result) {
   await vehicle.update({ "system.state.fullStop": true, "system.state.allOut": false, "system.state.attackRun": false, "system.state.defensive": "" });
@@ -1147,6 +1229,8 @@ async function onVehicleDown(vehicle, result) {
       <div class="saga-card-buttons"><button type="button" data-saga-vehicle-fall="1">${escape(V("falling.button"))}</button></div>`, flags: { [ID]: { vehicleFall: vehicle.uuid } } });
   }
   if ( result.outcome !== "dead" ) return;
+  // Destroyed, not only disabled: said on its token and its sheet.
+  if ( !vehicle.statuses.has("dead") ) await vehicle.toggleStatusEffect("dead", { active: true, overlay: true });
   const over = Math.floor(Math.max(0, result.taken - (result.threshold ?? vehicle.system.threshold.total)) / 2);
   const crew = occupantsOf(vehicle);
   if ( !over || !crew.length ) return;
@@ -1208,11 +1292,19 @@ export function registerVehicle({ applyDamageTo }) {
     if ( !isVehicle(actor) ) return;
     // A battalion comes with its stations and its token as it was made.
     if ( data.system?.unit?.kind ) return;
-    const side = data.system?.space?.character ?? SAGA.vehicleSizes[data.system?.size ?? "large"]?.space ?? 2;
+    const side = data.system?.space ? sideOf(actor.system) : SAGA.vehicleSizes[data.system?.size ?? "large"]?.space ?? 2;
     const changes = { prototypeToken: { actorLink: true, width: data.prototypeToken?.width ?? side, height: data.prototypeToken?.height ?? side } };
     if ( !data.system?.stations?.length ) changes.system = { stations: [{ id: newId(), role: "pilot", label: "", actor: "", cover: "" }] };
     if ( !data.img || (data.img === "icons/svg/mystery-man.svg") ) changes.img = "icons/svg/target.svg";
     actor.updateSource(changes);
+  });
+
+  // One put on a map takes the space of the scale it is flown at, where it still has that of the other.
+  Hooks.on("preCreateToken", token => {
+    const s = isVehicle(token.actor) ? token.actor.system : null;
+    if ( !s || s.unit?.kind ) return;
+    const side = sideOf(s), other = sideOf({ space: s.space, scale: (s.scale === "starship") ? "character" : "starship" });
+    if ( (side !== other) && (token.width === other) && (token.height === other) ) token.updateSource({ width: side, height: side });
   });
 
   const mine = userId => userId === game.user.id;
@@ -1221,10 +1313,7 @@ export function registerVehicle({ applyDamageTo }) {
   Hooks.on("updateActor", (actor, changed, options, userId) => {
     if ( isVehicle(actor) ) {
       // Its token follows its fighting space; everyone aboard feels its condition and sees its state.
-      if ( mine(userId) && (changed.system?.space?.character !== undefined) ) {
-        const side = actor.system.space.character;
-        actor.update({ "prototypeToken.width": side, "prototypeToken.height": side });
-      }
+      if ( mine(userId) && ((changed.system?.space !== undefined) || (changed.system?.scale !== undefined)) && !actor.system.unit?.kind ) fitTokens(actor);
       for ( const who of occupantsOf(actor) ) refresh(who);
       // A craft of a fighter group changed: its leader shows the group's worst.
       redraw(lookup(actor.system.group?.leader));

@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in at least one Knowledge skill",
+    "requirements": "",
     "repeatable": false,
     "limit": "day",
     "used": false,
@@ -179,7 +179,17 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "knowledgeBureaucracy",
+      "knowledgeGalacticLore",
+      "knowledgeLifeSciences",
+      "knowledgePhysicalSciences",
+      "knowledgeSocialSciences",
+      "knowledgeTactics",
+      "knowledgeTechnology"
+    ],
+    "anySkill": true
   },
   "effects": [],
   "folder": null,

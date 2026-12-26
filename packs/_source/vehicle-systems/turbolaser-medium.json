@@ -65,7 +65,8 @@
     "actionTimes": 1,
     "description": "<p>A capital ship energy cannon using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger, and it cannot fire on autofire even in a double, quad or fire-linked mount.</p>",
     "weaponKind": "turbolaser",
-    "builtIn": []
+    "builtIn": [],
+    "smallest": "colossalFrigate"
   },
   "effects": [],
   "folder": null,

@@ -6,7 +6,7 @@
   "system": {
     "tree": "Squadron Leader",
     "prerequisites": [],
-    "requirements": "Charisma 13, any talent from the Expert Pilot or Gunner talent tree",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -47,7 +47,20 @@
     "openTo": "",
     "action": "standard",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needScores": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 13
+    },
+    "needTalentTrees": [
+      "Expert Pilot",
+      "Gunner"
+    ],
+    "needTalents": 1
   },
   "effects": [],
   "folder": null,

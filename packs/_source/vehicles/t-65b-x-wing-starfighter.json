@@ -34,7 +34,7 @@
     "maxVelocity": "1,050 km/h",
     "space": {
       "character": 4,
-      "starship": "1 square"
+      "starship": 1
     },
     "cover": "total",
     "crew": 1,
@@ -59,21 +59,24 @@
         "role": "copilot",
         "label": "Astromech socket",
         "actor": "",
-        "cover": "cover"
+        "cover": "cover",
+        "socket": true
       },
       {
         "id": "ebfc6055",
         "role": "systemOperator",
         "label": "Astromech socket",
         "actor": "",
-        "cover": "cover"
+        "cover": "cover",
+        "socket": true
       },
       {
         "id": "a8a3ccf8",
         "role": "engineer",
         "label": "Astromech socket",
         "actor": "",
-        "cover": "cover"
+        "cover": "cover",
+        "socket": true
       }
     ],
     "notes": "",

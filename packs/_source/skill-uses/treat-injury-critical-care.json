@@ -27,7 +27,8 @@
         "label": "Each previous Critical Care attempt in the last 24 hours",
         "value": -5,
         "to": "check",
-        "auto": ""
+        "auto": "",
+        "counted": true
       },
       {
         "label": "Treating yourself",
@@ -102,6 +103,7 @@
       }
     ],
     "takes": "1",
-    "takesUnit": "minute"
+    "takesUnit": "minute",
+    "targetKind": "living"
   }
 }

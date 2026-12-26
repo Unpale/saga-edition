@@ -100,6 +100,7 @@
         "setsHazard": "",
         "attackMore": 0
       }
-    ]
+    ],
+    "staysOnMiss": true
   }
 }

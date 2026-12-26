@@ -5,8 +5,11 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Melee Duelist",
-    "prerequisites": [],
-    "requirements": "Dual Weapon Flourish I or Single Weapon Flourish I, Weapon Finesse",
+    "prerequisites": [
+      "Dual Weapon Flourish I | Single Weapon Flourish I",
+      "Weapon Finesse"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

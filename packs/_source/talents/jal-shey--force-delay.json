@@ -6,7 +6,7 @@
   "system": {
     "tree": "Jal Shey",
     "prerequisites": [],
-    "requirements": "Trained in Persuasion",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -73,7 +73,10 @@
     "grantsUses": [
       "persuasion-force-delay"
     ],
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSkills": [
+      "persuasion"
+    ]
   },
   "effects": [],
   "folder": null,

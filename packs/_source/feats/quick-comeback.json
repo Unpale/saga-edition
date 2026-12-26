@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Gamorrean",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -41,7 +41,10 @@
     "usedCount": 0,
     "action": "swift",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSpecies": [
+      "Gamorrean"
+    ]
   },
   "effects": [],
   "folder": null,

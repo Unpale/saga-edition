@@ -47,6 +47,7 @@
     "special": "",
     "description": "<p>A mass of rock tumbling down a slope.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "staysOnMiss": true
   }
 }

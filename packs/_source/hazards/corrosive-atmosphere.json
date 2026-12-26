@@ -47,6 +47,7 @@
       "contact"
     ],
     "grade": null,
-    "damageType": "acid"
+    "damageType": "acid",
+    "staysOnMiss": true
   }
 }

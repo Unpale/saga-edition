@@ -6,7 +6,7 @@
   "system": {
     "tree": "Spy",
     "prerequisites": [],
-    "requirements": "Trained in Perception",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -106,7 +106,10 @@
     "grantsUses": [
       "perception-surveillance"
     ],
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSkills": [
+      "perception"
+    ]
   },
   "effects": [],
   "folder": null,

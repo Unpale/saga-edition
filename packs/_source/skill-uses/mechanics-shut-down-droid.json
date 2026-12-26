@@ -60,6 +60,7 @@
       }
     ],
     "shortcut": "combat",
-    "needsHold": true
+    "needsHold": true,
+    "barredByRule": "lockedAccess"
   }
 }

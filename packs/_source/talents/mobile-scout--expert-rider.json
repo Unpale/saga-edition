@@ -6,7 +6,7 @@
   "system": {
     "tree": "Mobile Scout",
     "prerequisites": [],
-    "requirements": "Trained in Ride",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -45,7 +45,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "ride"
+    ]
   },
   "effects": [],
   "folder": null,

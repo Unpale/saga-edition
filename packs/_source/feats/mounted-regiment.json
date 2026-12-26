@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Ride",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -65,7 +65,10 @@
     "usedCount": 0,
     "action": "reaction",
     "actionTimes": 1,
-    "grantsUses": []
+    "grantsUses": [],
+    "needSkills": [
+      "ride"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -51,6 +51,7 @@
     "forcePoints": {
       "value": 5
     },
+    "darkSide": 3,
     "threshold": {
       "misc": 0
     },
@@ -420,7 +421,11 @@
             "action": "",
             "confirm": true,
             "dice": 2,
-            "state": []
+            "state": [],
+            "insteadOf": [
+              "Deadeye",
+              "Rapid Shot"
+            ]
           },
           {
             "kind": "",
@@ -1055,7 +1060,7 @@
         "attuned": false,
         "powered": false,
         "upgradeSlots": 1,
-        "noSpeedPenalty": false,
+        "noSpeedPenalty": true,
         "layered": false,
         "shieldRating": 0,
         "shieldCurrent": 0,

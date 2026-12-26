@@ -6,7 +6,7 @@
   "system": {
     "tree": "Enforcement",
     "prerequisites": [],
-    "requirements": "Trained in Pilot",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -27,7 +27,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "pilot"
+    ]
   },
   "effects": [],
   "folder": null,

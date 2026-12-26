@@ -35,6 +35,7 @@
     "kinds": [],
     "grade": null,
     "damageType": "fire",
-    "endAction": "fullRound"
+    "endAction": "fullRound",
+    "staysOnMiss": true
   }
 }

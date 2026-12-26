@@ -30,7 +30,27 @@
     "ignoresEquipment": false,
     "ignoresDR": false,
     "ignoresSR": false,
-    "skills": [],
+    "skills": [
+      {
+        "skill": "acrobatics",
+        "dc": 15,
+        "requires": "",
+        "text": "Trained only: the fall counts as 3 meters shorter, and 3 more for every 10 points over the DC. If no damage is left, it lands on its feet.",
+        "ends": false,
+        "trained": true,
+        "use": "acrobatics-reduce-falling-damage",
+        "cuts": "fall"
+      },
+      {
+        "skill": "jump",
+        "dc": 15,
+        "requires": "",
+        "text": "When jumping down on purpose: the fall counts as 3 meters shorter, and 3 more for every 10 points over the DC. If no damage is left, it lands on its feet.",
+        "ends": false,
+        "use": "jump-jump-down",
+        "cuts": "fall"
+      }
+    ],
     "special": "",
     "kinds": [],
     "grade": null,

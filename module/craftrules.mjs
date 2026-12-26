@@ -10,10 +10,13 @@
  *                           frees the pilot of the line), and at starship scale through no opponent's square.
  *   Collisions              a craft that flies into another's space in a fight: a card with the collision and the check to avoid it.
  *                           The rule fliesThroughLarge waives it with a craft of Colossal (Frigate) size or larger.
- *   A droid's socket        a droid system with `socket`: at the controls only by the pilot's leave (none is asked where the pilot is out),
+ *   A droid's socket        a station of the craft with `socket` (or a droid system with it): at the controls only by the pilot's leave (none is asked where the pilot is out),
  *                           and firing or jumping to hyperspace only by it.
  *   Transponders            `transponder` "disguised": a code found and forged before it is switched on; "iff": an enemy craft's computer
  *                           talked round until it takes the craft for a friend.
+ *   Held fast               a craft in a tractor beam's hold or in a dogfight does not leave its square.
+ *   Walls                   a Pilot check failed badly beside a wall (a hazard's `crashBy`) is a collision with it.
+ *   Sizes                   a system with `smallest` or `largest` goes on craft of those sizes only.
  *   Checkpoints             a system with `checkpoints` puts one on a deck map: door, camera, turret.
  *
  * The pure parts touch nothing of Foundry.
@@ -126,6 +129,13 @@ export function answersNeed(needs, item) {
 const arraysOf = vehicle => [...(vehicle?.itemTypes?.vehicleSystem ?? [])].filter(i => (i.system.mounts > 0) && works(i));
 /** The load of a craft as it stands. */
 export const craftLoad = (vehicle, systems = arraysOf(vehicle)) => loadOf(systems, SAGA.vehicleCostModifier[vehicle?.system?.size] ?? 1);
+/** Why a system does not go on a craft of this size, in words ("" when it does): its fields `smallest` and `largest`. */
+export function misfit(system, size, name = "") {
+  const at = key => Object.keys(SAGA.vehicleSizes).indexOf(key), S = key => game.i18n.localize(`SAGA.Vehicle.sizes.${key}`);
+  if ( system?.smallest && (at(size) < at(system.smallest)) ) return L("tooSmall", { name, size: S(system.smallest) });
+  if ( system?.largest && (at(size) > at(system.largest)) ) return L("tooLarge", { name, size: S(system.largest) });
+  return "";
+}
 /** How many times its speed it moves at all-out speed. */
 export const allOutTimes = (vehicle, usual) => craftLoad(vehicle).heavy ? Math.min(usual, SAGA.arrayLoad.allOut) : usual;
 
@@ -143,9 +153,12 @@ const say = (vehicle, text) => Msg().create({ speaker: { alias: vehicle.name }, 
 /** Refused to a player; the GM is told, and may go on. */
 const stop = text => { ui.notifications.warn(text); return game.user.isGM; };
 
+/** Whether a droid works the craft from a droid's socket: that of the craft it is seated in, or one of its own. */
+export const inSocket = (vehicle, droid) => [...(droid?.itemTypes?.droidSystem ?? [])].some(i => i.system.socket) || (!!droid?.system?.hasDroidSystems && vehicle.system.stations.some(st => st.socket && (st.actor === droid.uuid)));
+
 /** Whether a droid in a socket may do this now. The pilot's player is asked; leave to fly and to fire stands until another pilot sits down. */
 export async function socketLeave(vehicle, droid, role, act) {
-  if ( ![...(droid?.itemTypes?.droidSystem ?? [])].some(i => i.system.socket) ) return true;
+  if ( !inSocket(vehicle, droid) ) return true;
   const kind = leaveFor(role, act), at = lookup(vehicle.system.stations.find(st => st.role === "pilot")?.actor), pilot = (at === droid) ? null : at;
   const out = pilot && (pilot.system.helpless || (pilot.system.hp?.value <= 0) || ["unconscious", "dead"].some(s => pilot.statuses?.has(s)));
   const may = leaveOf(kind, !pilot ? "none" : out ? "out" : "awake");
@@ -178,6 +191,27 @@ export async function runAllowed(vehicle, target, pilot) {
   const foes = starship ? mine.parent.tokens.filter(o => (o !== mine) && (o !== t) && !o.hidden && isVehicle(o.actor) && (o.disposition !== mine.disposition)).map(boxOf) : [];
   const fault = runFault(points, { target: { ...middle(t), half: Math.max(t.width, t.height) * g / 2 }, grid: g, anyLine: !!pilot?.has?.("attackRunAnyLine"), foes });
   return !fault || stop(L(`run.${fault}`, { name: vehicle.name, target: t.name }));
+}
+
+/** Whether a beam holds a craft where it is: only one from a craft of its own size or larger. */
+export const beamHolds = (size, holder) => { const all = Object.keys(SAGA.vehicleSizes); return all.indexOf(holder) >= all.indexOf(size); };
+
+/** Why a craft cannot leave its square now, in words: held by a tractor beam, or in a dogfight, with a craft on the same map. "" when it can. */
+export function heldFast(token) {
+  const s = token.actor.system, st = s.state ?? {}, here = other => !other || [...token.parent.tokens].some(t => t.actor === other);
+  const holder = lookup(st.heldBy), foe = lookup(st.dogfightWith), W = (key, data) => game.i18n.format(`SAGA.Vehicle.blocked.${key}`, data);
+  if ( isVehicle(holder) && here(holder) && beamHolds(s.size, holder.system.size) ) return W("held", { name: holder.name });
+  return (st.dogfight && here(foe) && !(foe?.system.hp?.value <= 0)) ? W("dogfightMove", { name: token.name }) : "";
+}
+
+/** A craft whose Pilot check failed by so much struck a wall it flies beside: the hazard of that room (its `crashBy`) strikes it, as in a collision. */
+export async function intoWall(vehicle, by) {
+  const { craftToken } = await import("./fleet.mjs"), token = craftToken(vehicle), wall = token ? (globalThis.SAGA_groundAt?.(token, true) ?? []).find(g => (g.crash?.by > 0) && (by >= g.crash.by)) : null;
+  if ( !wall ) return false;
+  const { relay } = await import("./relay.mjs");
+  await say(vehicle, L("wall", { name: vehicle.name, wall: wall.name }));
+  await relay("craftCrash", { token: token.uuid, hazard: wall.crash.hazard });
+  return true;
 }
 
 /** A craft moved: the way of its attack run goes on, and what it flew into is said. Done by the GM's client. */
@@ -322,6 +356,15 @@ export async function talentUsed(actor, item) {
 
 /** Called at init. */
 export function registerCraftRules() {
+  // The wall's own hazard. At all-out speed twice the damage, and no turning aside; half of it for a keel made for collisions.
+  import("./relay.mjs").then(({ onRelay }) => onRelay("craftCrash", async ({ token: uuid, hazard: name }) => {
+    const { hazardByName, hazardAttack, plain } = await import("./hazards.mjs"), token = await fromUuid(uuid), found = await hazardByName(name);
+    if ( !token?.actor || !found ) return;
+    const h = plain(found), fast = token.actor.system.state.allOut || token.actor.system.state.allOutLast,
+      times = (fast ? 2 : 1) * (token.actor.items.some(i => i.system.collisionHalf && works(i)) ? 0.5 : 1);
+    h.system = { ...h.system, area: "", ...((times !== 1) ? { damage: `floor((${h.system.damage}) * ${times})` } : {}), ...(fast ? { skills: [] } : {}) };
+    await hazardAttack(h, { tokens: [token], trap: true });
+  }));
   CONFIG.queries[`${ID}.socketLeave`] = async ({ droid, pilot, craft, kind } = {}) => !!(await foundry.applications.api.DialogV2.confirm({ window: { title: craft, icon: "fa-solid fa-robot" }, classes: ["saga", "saga-roll-window"], rejectClose: false,
     content: `<p>${esc(L("leave.ask", { droid, pilot, what: L(`leave.${kind}`) }))}</p>`, yes: { label: L("leave.give") }, no: { label: L("leave.keep") } }));
 
@@ -330,6 +373,14 @@ export function registerCraftRules() {
     if ( !isVehicle(actor) || !foundry.utils.hasProperty(changes, "system.state.attackRun") ) return;
     const run = foundry.utils.getProperty(changes, "system.state.attackRun"), token = actor.token ?? actor.getActiveTokens?.(false, true)?.[0];
     if ( run && token ) foundry.utils.setProperty(changes, `flags.${ID}.runWay`, { scene: token.parent.id, points: [middle(token)] });
+  });
+  // Held by a tractor beam, or in a dogfight, a craft stays where it is: a player is refused, the GM is told.
+  Hooks.on("preMoveToken", (token, movement, options) => {
+    if ( !isVehicle(token.actor) || options?.sagaPushed || options?.isUndo || (movement?.method === "undo") ) return;
+    const to = movement?.destination, at = token._source;
+    if ( !to || ((to.x === at.x) && (to.y === at.y)) ) return;
+    const why = heldFast(token);
+    if ( why ) return stop(why);
   });
   const line = new Map();
   Hooks.on("moveToken", (token, movement, options) => {
@@ -357,6 +408,8 @@ export function registerCraftRules() {
     const why = tooMuch(item.parent, [...arraysOf(item.parent), item]);
     if ( why ) return stop(why);
   });
+  // A system for craft of another size.
+  Hooks.on("preCreateItem", item => { const why = (isVehicle(item.parent) && (item.type === "vehicleSystem")) ? misfit(item.system, item.parent.system.size, item.name) : ""; if ( why ) return stop(why); });
   // Damage that moves the craft down the track shakes half of it loose.
   Hooks.on("updateActor", async (actor, changed, options) => {
     const steps = (changed.system?.condition ?? 0) - (options?.sagaWasCondition ?? 0);

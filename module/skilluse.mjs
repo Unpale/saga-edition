@@ -78,10 +78,10 @@ export function orderUses(uses, order, counts = {}) {
  * The difficulty of a use as chosen: a row of its table or its own DC or one typed in, changed by whatever
  * of its circumstances change the DC.
  * @param {object} use      dc, dcs [{label, dc}], adjust [{label, value, to}]
- * @param {object} picked   row (index into dcs, or ""), typed (a number or ""), adjust (indexes ticked)
+ * @param {object} picked   row (index into dcs, or ""), typed (a number or ""), adjust (indexes ticked), counts (how many, by index, of a line that is for each of something)
  * @returns {{dc: number|null, label: string, check: {value: number, label: string}[]}}
  */
-export function useDifficulty(use, { row = "", typed = "", adjust = [] } = {}) {
+export function useDifficulty(use, { row = "", typed = "", adjust = [], counts = {} } = {}) {
   const table = use.dcs ?? [];
   const chosen = (row !== "" && table[Number(row)]) ? table[Number(row)] : null;
   let dc = (typed !== "" && typed !== null && !Number.isNaN(Number(typed))) ? Number(typed) : chosen ? chosen.dc : (use.dc || null);
@@ -89,9 +89,11 @@ export function useDifficulty(use, { row = "", typed = "", adjust = [] } = {}) {
   const check = [];
   for ( const index of adjust ) {
     const a = (use.adjust ?? [])[Number(index)];
-    if ( !a ) continue;
-    if ( a.to === "dc" ) { if ( dc !== null ) dc += a.value; labels.push(a.label); }
-    else check.push({ value: a.value, label: a.label });
+    const n = !a ? 0 : a.counted ? (Math.trunc(Number(counts[index])) || 0) : 1;
+    if ( !n ) continue;
+    const value = a.value * n, said = a.counted ? `${a.label} (${n})` : a.label;
+    if ( a.to === "dc" ) { if ( dc !== null ) dc += value; labels.push(said); }
+    else check.push({ value, label: said });
   }
   return { dc, label: labels.join("; "), check };
 }
@@ -105,20 +107,22 @@ export function useOutcome(use, total, dc = null) {
   return lines;
 }
 
-/** A use's table rows as the item sheet shows and takes them: "Unfriendly: 30". */
+/** A use's table rows as the item sheet shows and takes them: "Unfriendly: 30", "Per day: +1 dc each", "Hostile: -10 [attitude:hostile]". */
 export function rowsText(rows, kind) {
-  if ( kind === "adjust" ) return (rows ?? []).map(r => `${r.label}: ${r.value >= 0 ? "+" : ""}${r.value}${r.to === "dc" ? " dc" : ""}`).join("\n");
-  return (rows ?? []).map(r => `${r.label}: ${r.dc}`).join("\n");
+  const more = r => { const own = [r.auto, r.cuts ? `cuts:${r.cuts}` : ""].filter(Boolean).join("; "); return own ? ` [${own}]` : ""; };
+  if ( kind === "adjust" ) return (rows ?? []).map(r => `${r.label}: ${r.value >= 0 ? "+" : ""}${r.value}${r.to === "dc" ? " dc" : ""}${r.counted ? " each" : ""}${more(r)}`).join("\n");
+  return (rows ?? []).map(r => `${r.label}: ${r.dc}${more(r)}`).join("\n");
 }
 
 export function parseRows(text, kind) {
   const out = [];
   for ( const line of String(text ?? "").split("\n") ) {
-    const m = /^(.+):\s*([+−-]?\d+)\s*(dc)?\s*$/i.exec(line.trim());
+    const m = /^(.+):\s*([+−-]?\d+)\s*(dc)?\s*(each)?\s*(?:\[([^\]]*)\])?\s*$/i.exec(line.trim());
     if ( !m ) continue;
+    const own = (m[5] ?? "").split(";").map(t => t.trim()).filter(Boolean), cuts = own.find(t => t.startsWith("cuts:"))?.slice(5) ?? "", auto = own.find(t => !t.startsWith("cuts:")) ?? "";
     const number = Number(m[2].replace("−", "-"));
-    if ( kind === "adjust" ) out.push({ label: m[1].trim(), value: number, to: m[3] ? "dc" : "check" });
-    else out.push({ label: m[1].trim(), dc: number });
+    if ( kind === "adjust" ) out.push({ label: m[1].trim(), value: number, to: m[3] ? "dc" : "check", ...(auto ? { auto } : {}), ...(m[4] ? { counted: true } : {}) });
+    else out.push({ label: m[1].trim(), dc: number, ...(auto ? { auto } : {}), ...(cuts ? { cuts } : {}) });
   }
   return out;
 }
@@ -180,6 +184,12 @@ export function grantedKeys(actor) {
 /** Whether a character may make a use: one that must be given needs something that gives it. */
 export const mayUse = (actor, use) => !use.granted || !actor || grantedKeys(actor).has(use.key);
 
+/** Whether a character is of the kind that can make a use (a droid's own trick is no living creature's). */
+export function fitsMaker(actor, use) {
+  if ( !use?.userKind || !actor || (actor.type === "vehicle") ) return true;
+  return (actor.system.hasDroidSystems || actor.system.noConstitution) ? (use.userKind === "droid") : (use.userKind === "living");
+}
+
 /** Whether a use's "shown while" list holds for a character now. */
 export function shownNow(actor, use) {
   const want = [...(use.shownWhen ?? [])];
@@ -204,8 +214,10 @@ export function shortcutsFor(actor, where) {
     const skill = [...(use.skills ?? [])].find(key => actor.system.skills?.[key]);
     if ( !skill ) continue;
     const s = actor.system.skills[skill];
+    // (Nothing of Use the Force is theirs without Force Sensitivity.)
+    if ( (skill === "useTheForce") && !actor.system.rules?.has("forceSensitivity") ) continue;
     if ( !given.has(use.key) && (use.granted || !use.common || (use.trained && !s.trained && !untrainedWays(actor, skill).length)) ) continue;
-    if ( !shownNow(actor, use) ) continue;
+    if ( !fitsMaker(actor, use) || !shownNow(actor, use) ) continue;
     out.set(use.key, { key: use.key, name: use.name, skill, action: use.action ?? "", total: s.total, label: game.i18n.localize(`SAGA.Skill.${s.via ?? skill}`) });
   }
   return [...out.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -258,7 +270,26 @@ function autoHolds(auto, actor, them) {
   // Asked of everybody but one who has the thing named: for them it does not hold (what the row would cost is theirs for nothing).
   if ( kind === "askUnlessItem" ) return owns(what) ? false : null;
   if ( kind === "targetLiving" ) return them ? !(them.system.hasDroidSystems || them.system.noConstitution) : null;
+  // The size of whoever it is made on. (The largest craft have sizes of their own, all of them Colossal to look at.)
+  if ( kind === "targetSize" ) { const size = String(them?.system.size ?? "").toLowerCase(); return size ? ((what === "colossal") ? size.startsWith("colossal") : (size === what)) : null; }
   return null;
+}
+
+/**
+ * How many of what a line is counted by there are now, as far as the game knows: a number, null (its user says), or false (it is not for this check).
+ * "targets": creatures aimed at beyond the first; "targetInt": the target's Intelligence modifier; "squares:10": every 10 squares between the two on
+ * a map at character scale; "starSquares:1": every square between two craft at starship scale.
+ */
+function countNow(auto, actor, them) {
+  const [kind, step] = String(auto ?? "").split(":");
+  if ( kind === "targets" ) return Math.max(0, (game.user.targets?.size ?? 0) - 1);
+  if ( kind === "targetInt" ) return them ? (them.system.abilities?.int?.mod ?? 0) : null;
+  if ( !["squares", "starSquares"].includes(kind) || !them || (them === actor) ) return null;
+  // (Whoever is aboard a craft and has no token of their own looks from the craft.)
+  const live = t => t?.parent?.tokens?.has(t.id) ? t : null, at = who => live(tokenIn(who)) ?? live(tokenIn(vehicleOf(who))), a = at(actor), b = at(them);
+  if ( !a || !b || (a.parent !== b.parent) ) return null;
+  const star = [a, b].every(t => (t.actor?.type === "vehicle") && (t.actor.system.scale === "starship"));
+  return (star !== (kind === "starSquares")) ? false : Math.floor(squaresApart(placeOf(a), placeOf(b), a.parent.grid.size) / (Number(step) || 1));
 }
 
 /** What something of a character's changes about one use of a skill: "dc", "failBy", "noNeeds", "repeat". */
@@ -322,18 +353,25 @@ export function factsAbout(actor, them, skill) {
   return out;
 }
 
+/** Whether a creature, by its uuid, is a friend in the next square. */
+const besideFriend = (actor, uuid) => { const mine = tokenIn(actor), t = tokenIn(fromUuidSync(uuid));
+  return !!(mine && t && (t.parent === mine.parent) && (t.disposition === mine.disposition) && (squaresApart(placeOf(mine), placeOf(t), mine.parent.grid.size) <= 1)); };
+/** Whether a card is that of a Force power a use answers as it does an attack: one its `answersPowers` names. */
+export const answersPower = (use, flags) => { const name = String(flags?.power?.name ?? "").trim().toLowerCase(); return !!name && [...(use?.answersPowers ?? [])].some(n => String(n).trim().toLowerCase() === name); };
+/** Those a power's card was aimed at, by their uuid. */
+const powerAimed = m => (m.flags?.[ID]?.power?.ctx?.targets ?? []).map(t => game.scenes.get(t.scene)?.tokens.get(t.token)?.actor?.uuid).filter(Boolean);
+
 /** The latest attack a use answers: one on its maker or, where the use is for that, on a friend beside them. */
 export function attackOn(actor, use = null) {
-  const tokenFor = a => tokenIn(a), mine = tokenFor(actor);
-  const beside = uuid => { const t = tokenFor(fromUuidSync(uuid));
-    return !!(mine && t && (t.parent === mine.parent) && (t.disposition === mine.disposition) && (squaresApart(placeOf(mine), placeOf(t), mine.parent.grid.size) <= 1)); };
+  const mine = tokenIn(actor), beside = uuid => besideFriend(actor, uuid);
   // (An attack on an area names nobody: it is on whoever has a line among those it caught.)
   const caught = r => !!mine && !!r?.card?.attack && (r.area ?? []).some(t => (t.token === mine.id) && (t.scene === mine.parent?.id));
   return game.messages.contents.slice(-25).toReversed().find(m => { const r = m.flags?.[ID]?.roll, v = r?.verdict;
+    if ( answersPower(use, m.flags?.[ID]) ) { const on = powerAimed(m); return on.includes(actor.uuid) || (!!use.guards && on.some(u => (u !== r?.actor) && beside(u))); }
     return ((v?.kind === "attack") && ((v.target === actor.uuid) || (use?.guards && (v.target !== r.actor) && beside(v.target)))) || caught(r); }) ?? null;
 }
 /** Whom that attack was made on, when it was not the one answering it. */
-const guardedBy = (actor, message) => { const uuid = message.flags[ID].roll.verdict?.target; return (!uuid || (uuid === actor.uuid)) ? null : fromUuidSync(uuid); };
+const guardedBy = (actor, message) => { const on = powerAimed(message), uuid = on.length ? (on.includes(actor.uuid) ? "" : on.find(u => (u !== message.flags[ID].roll.actor) && besideFriend(actor, u))) : message.flags[ID].roll.verdict?.target; return (!uuid || (uuid === actor.uuid)) ? null : fromUuidSync(uuid); };
 /** By how much an attacker makes answering their attack harder. */
 function harderBy(message, use) {
   const r = message.flags[ID].roll, m = fromUuidSync(r.actor)?.system?.modifiers;
@@ -421,7 +459,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   const theirDcs = (use && !given && (worked === null) && them && (them !== actor)) ? (((them.type === "vehicle") ? them.system.craftModifiers : them.system.modifiers)?.reminders ?? []).filter(r => (r.target === "checkDc") && (r.value > 0) && (r.onlyFor ?? []).some(t => theirKeys.includes(t))).map(r => ({ label: `${them.name}, ${r.source}${r.condition ? `: ${r.condition}` : ""}`, dc: r.value, auto: "always" })) : [];
   const dcRows = (use && !given && (worked === null)) ? [...(use.dcs ?? []), ...theirDcs] : [];
   // A row that holds by itself is not asked about: it counts, or it is left out.
-  const every = use ? (use.adjust ?? []).map((a, i) => ({ ...a, i, holds: autoHolds(a.auto, actor, them) })).filter(a => !(given && a.to === "dc") && !((a.value < 0) && (a.to !== "dc") && (change("noAdjust") || ((a.auto === "self") && change("noSelf"))))) : [];
+  const every = use ? (use.adjust ?? []).map((a, i) => { const n = a.counted ? countNow(a.auto, actor, them) : null; return { ...a, i, holds: a.counted ? ((n === false) ? false : null) : autoHolds(a.auto, actor, them), count: n || 0 }; }).filter(a => !(given && a.to === "dc") && !((a.value < 0) && (a.to !== "dc") && (change("noAdjust") || ((a.auto === "self") && change("noSelf"))))) : [];
   const adjust = every.filter(a => a.holds === null), sure = every.filter(a => a.holds === true);
   const rowNow = dcRows.findIndex(r => autoHolds(r.auto, actor, them) === true);
   // A difficulty that is the GM's to name is the GM's to type: a player rolls and the GM judges it, or asks for the check with its DC.
@@ -432,7 +470,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   // Climbing where gravity is not the usual; and a jump's running start, known from the turn's movement in a fight (null: its maker says).
   const gravity = (use?.gravityClimb && ["low", "high"].includes(gravityAt(actor))) ? gravityAt(actor) : "";
   const leaps = (use?.leapPer > 0), ranUp = !leaps ? true : (!(use.leapRunUp > 0) || (change("runUp") === 1)) ? true : (() => { const t = turnContext(actor); return t ? (t.moved >= use.leapRunUp) : null; })();
-  let lastLeap = null;
+  let lastLeap = null, lastCuts = "";
   const asksDc = use && !given && (worked === null) && !gmNames && !call?.against && (["dc", "gm"].includes(use.against) || (use.dcFrom === "attack"));
   const offered = lastAttack ? lastAttack.flags[ID].roll.total + harderBy(lastAttack, use) : hurtDc ? hurtDc : hazardDc ? hazardDc : heldDc ? heldDc : (!dcRows.length && use?.dc) ? use.dc : "";
   const signed = n => `${n >= 0 ? "+" : "−"}${Math.abs(n)}`;
@@ -488,7 +526,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   const usual = (last === null || last === undefined) ? (quick[0] ?? -1) : Math.max(-1, others.findIndex((r, i) => (tagOf(r) === last) && !r.per && !r.perTarget && !off[i]));
   let took = others[usual] ?? null;
   // Its penalties halved for a swift action.
-  const halves = !!use && !!change("halfAdjust") && adjust.some(a => (a.value < 0) && (a.to !== "dc"));
+  const halves = !!use && !!change("halfAdjust") && [...adjust, ...sure].some(a => (a.value < 0) && (a.to !== "dc"));
   // (One used up is never the one taken, whatever the window sent.)
   const pickedWay = picked => { const i = (picked?.["use.action"] === undefined) ? usual : Number(picked["use.action"]); return off[i] ? -1 : i; };
   const actionOf = picked => others[pickedWay(picked)]?.action ?? use?.action ?? "";
@@ -501,7 +539,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
       ${dcRows.map((r, i) => `<option value="${i}"${i === rowNow ? " selected" : ""}>${escape(r.label)} (${r.dc})</option>`).join("")}</select></div>` : ""}
     ${asksDc ? `<div class="cover-line"><span class="who">${U((use.dcFrom === "attack") ? "attackRoll" : dcRows.length ? "otherDc" : "dc")}</span><input type="number" name="use.typed" value="${offered}" step="1"></div>` : ""}
     ${(use.dcPer > 0) ? `<div class="cover-line"><span class="who">${escape(use.dcPerLabel || U("dc"))} (+${use.dcPer})</span><input type="number" name="use.count" value="0" min="0" step="1"></div>` : ""}
-    ${adjust.map(a => `<label class="saga-tick"><input type="checkbox" name="use.adjust.${a.i}"><span>${signed(a.value)} ${escape(a.to === "dc" ? U((use?.against === "defense") ? "toDefense" : "toDc") : "")} ${escape(a.label)}</span></label>`).join("")}
+    ${adjust.map(a => a.counted ? `<div class="cover-line"><span class="who">${signed(a.value)} ${escape(a.to === "dc" ? U((use?.against === "defense") ? "toDefense" : "toDc") : "")} ${escape(a.label)}</span><input type="number" name="use.adjust.${a.i}" value="${a.count}"${(a.auto === "targetInt") ? "" : " min=\"0\""} step="1"></div>` : `<label class="saga-tick"><input type="checkbox" name="use.adjust.${a.i}"><span>${signed(a.value)} ${escape(a.to === "dc" ? U((use?.against === "defense") ? "toDefense" : "toDc") : "")} ${escape(a.label)}</span></label>`).join("")}
     ${(leaps && (ranUp === null)) ? `<label class="saga-tick"><input type="checkbox" name="use.runUp" checked><span>${escape(U("leapStart", { n: use.leapRunUp }))}</span></label>` : ""}
     ${(leaps && use.leapPole) ? `<label class="saga-tick"><input type="checkbox" name="use.pole"><span>${escape(U("pole"))}</span></label>` : ""}
     ${halves ? `<label class="saga-tick"><input type="checkbox" name="use.halved"><span>${escape(U("halved"))}</span></label>` : ""}
@@ -511,7 +549,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
   // Results that come easier to some: the row's own number is lower for them.
   const tiers = (use?.tiers ?? []).map(t => (t.covered && use) ? { ...t, dc: t.dc - change("coverTier") } : t);
   return {
-    key: use?.key ?? "", opposed: (use?.against === "opposed") || !!call?.opposes, took: () => took, widened: () => widened, leap: () => lastLeap,
+    key: use?.key ?? "", opposed: (use?.against === "opposed") || !!call?.opposes, took: () => took, widened: () => widened, leap: () => lastLeap, cuts: () => lastCuts,
     // (Done that way to this creature today.)
     done: async () => { if ( took?.perTarget && them && actor.isOwner ) await actor.setFlag(ID, doneTo(took), game.time.worldTime); },
     when: [...(use ? [`use:${use.key}`] : []), ...about], action: actionOf(null), actionOf, actionTimes: use?.actionTimes ?? 1,
@@ -529,11 +567,13 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
       const tag = others[Number(picked["use.action"])] ? tagOf(others[Number(picked["use.action"])]) : "";
       return (tag !== last) ? actor.setFlag(ID, `useActions.${use.key}`, tag) : null;
     }, take10: use ? use.take10 !== false : true, take20: use ? (use.take20 !== false) && !change("noTake20") : true,
-    // (One with a DC of its own is set against no defense: false. Null leaves it to what is usual for the skill.)
-    versus: (use?.against === "defense") ? use.defense : (use?.against === "dc") ? false : null, kinds: use ? [...(use.effectKinds ?? [])] : [], html, call: call?.id ?? null, ...(call?.against ? { notice: false } : {}),
+    // (One with a DC of its own, one whose result stands by itself and one answered by another's check are set against no defense: false. Null leaves it to what is usual for the skill.)
+    versus: (use?.against === "defense") ? use.defense : (["dc", "result"].includes(use?.against) || ((use?.against === "opposed") && use.opposedSkill)) ? false : null, kinds: use ? [...(use.effectKinds ?? [])] : [], html, call: call?.id ?? null, ...(call?.against ? { notice: false } : {}),
     resolve: (picked = {}) => {
-      const ticked = [...adjust.filter(a => picked[`use.adjust.${a.i}`]).map(a => a.i), ...sure.map(a => a.i)];
-      const d = use ? useDifficulty(theirDcs.length ? { ...use, dcs: dcRows } : use, { row: (worked !== null) ? "" : (picked["use.row"] ?? ((rowNow >= 0) ? String(rowNow) : "")), typed: (worked !== null) ? worked : (picked["use.typed"] ?? (asksDc ? offered : "")), adjust: ticked }) : { dc: null, label: "", check: [] };
+      const counts = Object.fromEntries(adjust.filter(a => a.counted).map(a => { const n = Math.trunc(Number(picked[`use.adjust.${a.i}`] ?? a.count)) || 0; return [a.i, (a.auto === "targetInt") ? n : Math.max(0, n)]; }));
+      const ticked = [...adjust.filter(a => a.counted ? counts[a.i] : picked[`use.adjust.${a.i}`]).map(a => a.i), ...sure.map(a => a.i)];
+      const d = use ? useDifficulty(theirDcs.length ? { ...use, dcs: dcRows } : use, { row: (worked !== null) ? "" : (picked["use.row"] ?? ((rowNow >= 0) ? String(rowNow) : "")), typed: (worked !== null) ? worked : (picked["use.typed"] ?? (asksDc ? offered : "")), adjust: ticked, counts }) : { dc: null, label: "", check: [] };
+      lastCuts = (dcRows[(row => (row === "") ? -1 : Number(row))(picked["use.row"] ?? ((rowNow >= 0) ? String(rowNow) : ""))] ?? use)?.cuts ?? "";
       // (Round 9, U: a DC that rises with a number given as it is rolled.)
       if ( (use?.dcPer > 0) && (d.dc !== null) ) d.dc += use.dcPer * Math.max(0, Math.floor(Number(picked["use.count"]) || 0));
       // (... and a DC that is itself a roll, made now: a device's own check.)
@@ -554,7 +594,7 @@ function useForDialog(actor, use, call = null, trained = false, them = null, ski
       const dc = given ? (call.hidden ? null : call.dc) : d.dc;
       const judged = given ? call.dc : d.dc;
       // Set against a defense, it has no DC of its own: what raises the DC raises that defense for this check.
-      const harder = (use?.against === "defense") ? ticked.map(i => (use.adjust ?? [])[Number(i)]).filter(a => a && (a.to === "dc") && a.value) : [];
+      const harder = (use?.against === "defense") ? ticked.map(i => { const a = (use.adjust ?? [])[Number(i)]; return a?.counted ? { ...a, value: a.value * counts[i], label: `${a.label} (${counts[i]})` } : a; }).filter(a => a && (a.to === "dc") && a.value) : [];
       return {
         versusMore: harder.reduce((sum, a) => sum + a.value, 0),
         fixed: [...d.check, ...(hurry?.hurried ? [{ value: hurry.hurried, label: hurry.source }] : []), ...(onThem ? [{ value: onThem, label: them.name }] : []), ...(times ? [{ value: Math.min(0, use.repeatPenalty + useChange(actor, use, "repeat")) * times, label: U("repeated", { times }) }] : [])], notes: [...(use?.against === "opposed" ? [U("opposed", { what: use.opposed })] : []), ...missing.map(name => U("missing", { name })), ...harder.map(a => `${signed(a.value)} ${U("toDefense")} ${a.label}`)],
@@ -612,9 +652,10 @@ function repeats(actor, use) {
  * @param {Function} o.prompt      promptCheck
  * @param {boolean} [o.fast]
  * @param {object} [o.call]        The GM's request this answers
+ * @param {object} [o.cutOn]       The line of a hazard's card it is made in answer to: { message, line }
  * @param {boolean} [o.paid]       Given by something whose own use was counted already: the giver's limit is not looked at again
  */
-export async function rollUse(actor, skill, use, { prompt, fast = false, call = null, on = null, paid = false } = {}) {
+export async function rollUse(actor, skill, use, { prompt, fast = false, call = null, on = null, paid = false, cutOn = null } = {}) {
   if ( (skill === "useTheForce") && !(await import("./creatures.mjs")).mayUseForce(actor) ) return;
   // Something of theirs rules the skill out (a quirk, a species): a player is refused, the GM is told and may go on.
   const never = barredBy(actor.system.modifiers?.reminders, skill, use ? [use.name, use.key, ...(use.tags ?? [])] : []);
@@ -668,6 +709,8 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
     aimed = pool.map(a => tokenIn(a)).filter(Boolean).map(doc => ({ actor: doc.actor, id: doc.id, document: doc, name: doc.name }));
     if ( !aimed.length ) { ui.notifications.warn(U("noPool", { name: use.name })); if ( !game.user.isGM ) return; }
   }
+  // (Whether somebody asked for this check: the GM, or a rule that has it made.)
+  const called = !!call;
   // Made on a free-standing object (a machine to disable, a thing to repair): what it is set against is the object's own (freeobjects.mjs).
   if ( use && !call ) call = (await import("./freeobjects.mjs")).callFor(use, aimed);
   // Whom it is made on: the creature targeted, or the one the sheet it was rolled from belongs to.
@@ -710,6 +753,15 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
     if ( which === "lent" ) lent = way;
   }
   if ( use && !mayUse(actor, use) && !game.user.isGM ) return ui.notifications.warn(U("notGiven", { name: use.name }));
+  // Not of the kind that can make it, or made on oneself where it cannot be: a player is refused, the GM is told and may go on.
+  if ( use && !fitsMaker(actor, use) ) { ui.notifications.warn(U("notMaker", { name: use.name, who: actor.name, kind: U(`targetKinds.${use.userKind}`) })); if ( !game.user.isGM ) return; }
+  if ( use?.notSelf && (on ? [on] : aimed.map(t => t.actor)).includes(actor) ) { ui.notifications.warn(U("notOnSelf", { name: use.name, who: actor.name })); if ( !game.user.isGM ) return; }
+  // A droid without a heuristic processor at a skill it is not trained in; and somebody the use cannot do anything for (droid.mjs). A player is refused, the GM told.
+  const { untrainedDroid, refusedOn } = await import("./droid.mjs");
+  const against = [...((!called && !lent && !knows && !ways.some(r => !r.per) && !(use && grantedKeys(actor).has(use.key)) && untrainedDroid(actor, rolled)) ? [game.i18n.format("SAGA.Droid.untrained", { skill: game.i18n.localize(`SAGA.Skill.${rolled}`) })] : []),
+    ...(use ? refusedOn(actor, use, on ? [on] : aimed.map(t => t.actor)) : [])];
+  for ( const why of against ) ui.notifications.warn(why);
+  if ( against.length && !game.user.isGM ) return;
   // Given by something that may be used only so often: its use goes with the check, and with none left there is no check.
   // (Not where the check is the one that gives that thing's use back: it is made when the use is gone, and takes none.)
   const givers = (use?.granted && !paid) ? actor.items.filter(i => i.system.limit && [...(i.system.grantsUses ?? [])].includes(use.key) && !(use.effects ?? []).some(e => e.regainsUse && (e.regainsUse.trim().toLowerCase() === i.name.trim().toLowerCase()))) : [];
@@ -719,7 +771,10 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
   if ( use?.notFirstRound && game.combat?.started && (game.combat.round <= 1) ) { ui.notifications.warn(U("tooEarly", { name: use.name })); if ( !game.user.isGM ) return; }
   if ( use?.onlyWithRule && !SAGA.options?.[use.onlyWithRule] ) return ui.notifications.warn(U("ruleOff", { name: use.name }));
   // One made with a lightsaber in hand, and every blade held is out.
-  if ( [...(use?.shownWhen ?? [])].some(w => w.startsWith("holding") && w.endsWith("ightsaber")) ) { const held = (actor.itemTypes.weapon ?? []).filter(w => w.system.lightsaber && (w.system.carry === "held")); if ( held.length && !held.some(isLit) ) warnOut(held[0]); }
+  if ( [...(use?.shownWhen ?? [])].some(w => w.startsWith("holding") && w.endsWith("ightsaber")) ) { const held = (actor.itemTypes.weapon ?? []).filter(w => w.system.lightsaber && (w.system.carry === "held")); if ( held.length && !held.some(isLit) ) { warnOut(held[0]); if ( !game.user.isGM ) return; } }
+  // One made with a weapon in hand that something of theirs has marked (an empowered one): a player without it is refused, the GM is told.
+  const unmarked = [...(use?.shownWhen ?? [])].find(w => w.startsWith("holdsMarked:") && !actor.system.states?.has(w));
+  if ( unmarked ) { ui.notifications.warn(U("needsMarked", { name: use.name, mark: actor.items.find(i => i.name.toLowerCase() === unmarked.slice(12))?.name ?? unmarked.slice(12) })); if ( !game.user.isGM ) return; }
   if ( use?.lowersDarkSide || use?.oncePerLevel ) {
     const why = (await import("./temptation.mjs")).refusedPlea(use, them);
     if ( why ) ui.notifications.warn(why);
@@ -808,7 +863,7 @@ export async function rollUse(actor, skill, use, { prompt, fast = false, call = 
     const struck = answered, shield = ally ? tokenIn(ally) : null;
     // (The attack it answers: whatever follows from that, a shot sent on or a word to its maker, reads it there. A name given already stands.)
     if ( struck && !message.flags?.[ID]?.answers ) message.sagaAnswers = struck.id;
-    await message.update({ ...((struck && !message.flags?.[ID]?.answers) ? { [`flags.${ID}.answers`]: struck.id } : {}), [`flags.${ID}.useResult`]: { use: use.uuid, key: use.key, skill: rolled, ...(spotted ? { madeOn: spotted.actor.uuid } : {}), ...(use.openTo ? { openTo: use.openTo } : {}), attacker: struck?.flags[ID].roll.actor ?? "", ...(asked?.leap?.() ? { leap: asked.leap() } : {}), ...(shield ? { shield: { scene: shield.parent.id, token: shield.id } } : {}), targets: (asked?.widened() ? [...game.user.targets].filter(token => token.actor) : aimed).map(token => ({ scene: token.document.parent.id, token: token.id })) } });
+    await message.update({ ...((struck && !message.flags?.[ID]?.answers) ? { [`flags.${ID}.answers`]: struck.id } : {}), [`flags.${ID}.useResult`]: { use: use.uuid, key: use.key, skill: rolled, ...(spotted ? { madeOn: spotted.actor.uuid } : {}), ...(use.openTo ? { openTo: use.openTo } : {}), attacker: struck?.flags[ID].roll.actor ?? "", ...(asked?.leap?.() ? { leap: asked.leap() } : {}), ...(asked?.cuts?.() ? { cuts: asked.cuts(), ...(cutOn ? { cutOn } : {}) } : {}), ...(shield ? { shield: { scene: shield.parent.id, token: shield.id } } : {}), targets: (asked?.widened() ? [...game.user.targets].filter(token => token.actor) : aimed).map(token => ({ scene: token.document.parent.id, token: token.id })) } });
     const { settleUse } = await import("./useresults.mjs");
     await settleUse(actor, message, message.flags?.[ID]?.roll?.total ?? message.rolls?.[0]?.total ?? 0, true);
     // (The friend helped is a craft: its gunners read what waits for their next shot at that target from the craft itself, gunnery.mjs.)
@@ -926,7 +981,7 @@ class SkillUsePanel extends foundry.applications.api.ApplicationV2 {
     // One that must be given shows only for a character something gives it to.
     const given = actor ? grantedKeys(actor) : new Set();
     const opened = !!actor && (untrainedWays(actor, this.skill).length > 0);
-    const uses = usesOf(lists, this.skill).filter(use => (!actor || mayUse(actor, use)) && (game.user.isGM || !actor || !use.trained || !!s?.trained || given.has(use.key) || opened));
+    const uses = usesOf(lists, this.skill).filter(use => (!actor || (mayUse(actor, use) && fitsMaker(actor, use))) && (game.user.isGM || !actor || !use.trained || !!s?.trained || given.has(use.key) || opened));
     const tag = (text, kind = "") => `<span class="tag ${kind}">${escape(text)}</span>`;
     const box = use => {
       const blocked = !!actor && use.trained && !s?.trained && !given.has(use.key) && !opened;

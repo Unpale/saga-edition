@@ -75,7 +75,9 @@
         "modifiers": [],
         "action": "",
         "holds": "grab",
-        "holdDc": 15
+        "holdDc": 15,
+        "trigger": "landed",
+        "asks": true
       }
     ],
     "rules": [],

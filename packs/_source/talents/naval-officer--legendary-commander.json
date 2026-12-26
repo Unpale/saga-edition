@@ -8,7 +8,7 @@
     "prerequisites": [
       "Born Leader"
     ],
-    "requirements": "Charisma 13, Intelligence 13",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -29,7 +29,15 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needScores": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 13,
+      "wis": 0,
+      "cha": 13
+    }
   },
   "effects": [],
   "folder": null,

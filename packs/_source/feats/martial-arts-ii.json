@@ -8,7 +8,7 @@
       "Martial Arts I"
     ],
     "grantsFeats": [],
-    "requirements": "Base attack bonus +3",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -66,7 +66,8 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "minBab": 3
   },
   "effects": [],
   "folder": null,

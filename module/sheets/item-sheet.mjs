@@ -11,7 +11,7 @@ import { featuresText, goodsText, parseFeatures, parseGoods } from "../prestige.
 import { describeModifier, modifierTags } from "../modifiers.mjs";
 import { SAGA } from "../config.mjs";
 import { weaponDR } from "../powerfields.mjs";
-import { ratingOf } from "../loot-rules.mjs";
+import { ratingOf, RATINGS } from "../loot-rules.mjs";
 import { figuresOf, setTrack, trackOf } from "../itemtargets.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -27,22 +27,22 @@ const { ItemSheetV2 } = foundry.applications.sheets;
  */
 const SECTIONS = {
   basics: ["group", "category", "kind", "armorType", "size", "clearance", "quantity", "plural", "stackable", "useOnly", "cost", "isScrap", "scrap", "costText", "costShare", "costMin", "weight", "availability", "licence", "fit", "slots", "only", "scratchBuilt", "prefix", "weaponKind", "builtIn", "refit", "fits", "costTimes"],
-  damage: ["damage", "damage2", "damageType", "damageTypeMode", "damageTypeAlt", "ignoresDR", "critRange", "ion", "plainDamage", "stun", "stunDamage", "stunRange", "area", "areaRadius", "addsDice", "autofireFor", "linkAdds", "linkCounted"],
+  damage: ["damage", "damage2", "damageType", "damageTypeMode", "damageTypeAlt", "ignoresDR", "critRange", "ion", "plainDamage", "stun", "stunDamage", "stunRange", "area", "areaRadius", "leavesCloud", "leavesRounds", "leavesHazard", "addsDice", "autofireFor", "linkAdds", "linkCounted"],
   range: ["ranged", "range", "ranges", "rangeBandsLost", "accuracy", "shortNoPenalty", "arc", "single", "autofire", "thrown", "reach"],
   ammo: ["ammoType", "ammoCapacity", "ammoLeft", "shotsEach", "reloadAction", "generator", "onGenerator"],
   protection: ["helmet", "reflex", "fortitude", "maxDex", "powered", "noSpeedPenalty", "layered", "attuned", "shieldRating", "shieldCurrent", "shieldAgainst", "charges", "chargesLeft"],
   handling: ["heirloom", "heirloomOf", "wear", "carry", "concealed", "hands", "light", "oneHandPenalty", "earlierAge", "intelligence", "lightsaber", "bladeColor", "selfBuilt", "secondSetting", "exotic", "natural", "improvised", "stock", "opportunity", "mounted", "madeFor", "attackFixed", "attackDefense", "tags"],
-  holds: ["holdsCredits", "credits", "creditsMost", "creditsLocked", "creditsWill", "cargoAdds", "hidesShare", "hidesKg", "jettison", "isContainer", "capacity", "holdsDoses", "dose", "implant", "bodyPart", "bodySide", "rejection", "surgeryCost", "rejected"],
+  holds: ["holdsCredits", "credits", "creditsMost", "creditsLocked", "creditsWill", "cargoAdds", "hidesShare", "hidesKg", "jettison", "isContainer", "capacity", "slots", "slotWeight", "slotTiny", "holdsDoses", "dose", "implant", "bodyPart", "bodySide", "rejection", "surgeryCost", "rejected"],
   slots: ["upgradeSlots", "stripped", "enlarged"],
   near: ["aura"],
-  making: ["needsRule", "fitDc", "fitDaysPer", "failLoses", "worthTimes", "alone", "once", "buildDc", "buildCost", "buildDcAdd", "growDc", "growsCrystals"],
+  making: ["needsRule", "fitDc", "fitDaysPer", "fitTime", "failLoses", "worthTimes", "alone", "once", "buildDc", "buildCost", "buildDcAdd", "growDc", "growsCrystals"],
   changes: ["holdsReduction", "addMaxDex", "addReflex", "addFortitude", "addSlots", "ammoTimes", "selectiveFire", "bladeColor", "bladeGlow", "runs", "runUnit", "runLeft", "runOn", "runPerUse", "stores", "storesLeft", "formAction", "overloadRadius", "overloadAttack", "mounts", "inForm", "setsHazard", "nativeTo", "fumble", "fumbleUpTo", "overheats", "poisonAttack", "asLightsaber", "bladeLock", "lightDc", "trapDamage", "trapType", "trapDc", "tethered", "takesHitsAs", "firmsReduction"],
-  attacks: ["cl", "keywords", "kinds", "grade", "environment", "trigger", "attack", "defense", "damage", "halfOnMiss", "gravityDice", "area", "areaRadius", "areaLength", "explosive", "senses", "reactsTo", "sparesSetter", "commandAction", "beam", "programDc", "fuse", "placeBonus", "fixesTo", "fixesFrom", "hitsFixed", "drOnlyFixed", "linkDc", "areaAttack", "sizeBonus", "versusBonus", "disarms", "keepNeedsHit", "keepNeedsStill", "wields", "attacksMissHalf", "rebukes", "hurls", "grappleAnswers", "notDarkWith", "steps", "persistent", "prone", "effect", "missEffect"],
+  attacks: ["cl", "keywords", "kinds", "grade", "environment", "trigger", "attack", "defense", "damage", "halfOnMiss", "gravityDice", "area", "areaRadius", "areaLength", "explosive", "senses", "reactsTo", "sparesSetter", "commandAction", "beam", "programDc", "fuse", "placeBonus", "fixesTo", "fixesFrom", "hitsFixed", "drOnlyFixed", "linkDc", "ownDc", "areaAttack", "sizeBonus", "versusBonus", "disarms", "keepNeedsHit", "keepNeedsStill", "wields", "attacksMissHalf", "rebukes", "hurls", "grappleAnswers", "notDarkWith", "steps", "persistent", "prone", "effect", "missEffect"],
   owned: ["limit", "reach", "aura", "who", "onDamage", "sizeUpTo", "grabs", "statuses", "blocksActions", "lasts", "fastHealing", "crushDamage", "answers", "answersWithin", "answersOnly"],
-  comesBack: ["recurs", "recurrence", "initiative", "againSure", "againAttack", "againDefense", "againDamage", "againSteps", "againHarmless", "againDarkSide", "endsRepaired", "endsOnMiss", "endsOnMissBy", "endsAfterMisses", "setsHazard", "killsAtZero", "livingOnly", "ignoresEquipment", "ignoresDR", "ignoresSR", "curedForGood", "endAction", "initiativeFixed", "evasion", "againAttackPer", "then", "thenAfter", "persistentNote", "carries", "rough", "flowWith", "flowAgainst", "givesCover", "pilotDcBeside", "weaponsOut", "weaponsWorse", "weaponsWorseBy", "aboard", "aboardType", "aboardLess", "sealedCounts", "plus", "object", "special"],
+  comesBack: ["recurs", "recurrence", "initiative", "againSure", "againAttack", "againDefense", "againDamage", "againSteps", "againHarmless", "againDarkSide", "endsRepaired", "endsOnMiss", "endsOnMissBy", "endsAfterMisses", "staysOnMiss", "setsHazard", "killsAtZero", "livingOnly", "ignoresEquipment", "ignoresDR", "ignoresSR", "curedForGood", "endAction", "initiativeFixed", "evasion", "againAttackPer", "then", "thenAfter", "persistentNote", "carries", "rough", "flowWith", "flowAgainst", "givesCover", "pilotDcBeside", "crashBy", "weaponsOut", "weaponsWorse", "weaponsWorseBy", "aboard", "aboardType", "aboardLess", "sealedCounts", "plus", "object", "special"],
   fitsOnly: ["onlyTypes", "onlyWay", "onlyGroups", "onlyExotic", "onlyNotGroups", "onlyDamage", "onlySizeMin", "onlySizeMax", "onlyArmor", "onlyLoaded", "onlyHas", "onlyAutofireOnly", "onlySingleShot", "onlyNotLightsaber", "onlyNotDouble", "onlyNames", "onlyCategories"],
   leads: ["follower", "followersOnly", "followerTrade", "setScores", "abilityChoices", "abilityBonus", "ability", "baseAttack", "feats", "skillPicks", "only"],
-  use: ["action", "actionTimes", "answers", "answersWithin", "answersOnly", "charges", "chargesLeft", "refillWith", "limit", "maxUses", "activatable", "repeatable", "requirements", "grantsFeats", "weaponGroup", "chosenSkill", "givesUpSkill", "chosenDefense", "givesUpDefense", "chosenDegree", "chosenPower", "chosenItem", "leaning", "addsClassSkills", "givesWeapons", "givesGear", "rules", "immune", "offerOnAttack", "tags"]
+  use: ["action", "actionTimes", "answers", "answersWithin", "answersOnly", "answersPowers", "charges", "chargesLeft", "refillWith", "limit", "maxUses", "activatable", "repeatable", "requirements", "grantsFeats", "weaponGroup", "chosenSkill", "givesUpSkill", "chosenDefense", "givesUpDefense", "chosenDegree", "chosenPower", "chosenItem", "leaning", "addsClassSkills", "givesWeapons", "givesGear", "rules", "immune", "offerOnAttack", "tags"]
 };
 
 /** Fields of an effect and of a modifier that are a box to fill in or to tick, and nothing more: their words are SAGA.Edit.<name>. */
@@ -237,7 +237,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( !Array.isArray(list) ) return;
     // What a new line starts as, by the list it joins. The data model fills in the rest.
     const blank = { effects: { label: "", applies: "self", duration: "round" }, conditionalFeats: { feat: "", skill: "" },
-      variants: { label: "" }, forms: { label: "" }, alters: { field: "weight", how: "add", value: "" }, skills: { skill: "treatInjury", dc: 15, requires: "", text: "", ends: false }, riders: { on: "hit" }, versus: { species: "" }, orders: { label: "", action: "standard", does: "attack" } }[path] ?? { target: "skill.all" };
+      variants: { label: "" }, forms: { label: "" }, alters: { field: "weight", how: "add", value: "" }, comesWith: { name: "", count: 1 }, skills: { skill: "treatInjury", dc: 15, requires: "", text: "", ends: false }, riders: { on: "hit" }, versus: { species: "" }, orders: { label: "", action: "standard", does: "attack" } }[path] ?? { target: "skill.all" };
     list.push(blank);
     return this.#saveList(data, path);
   }
@@ -413,7 +413,9 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Play state set from the character sheet, and what the sheet's header and the workshop show.
     // A hazard takes an action, and has what a creature's own use of it needs, only when a creature owns it.
     if ( (item.type === "hazard") && !item.parent ) for ( const name of ["action", "actionTimes", "limit", "reach", "aura", "who", "onDamage", "sizeUpTo", "needsSight", "range"] ) hidden.add(name);
-    if ( (item.type === "hazard") && !system.explosive ) for ( const name of ["senses", "reactsTo", "sparesSetter", "commandAction", "beam", "programDc", "fuse", "placeBonus", "fixesTo", "fixesFrom", "hitsFixed", "drOnlyFixed", "linkDc"] ) hidden.add(name);
+    if ( (item.type === "hazard") && !system.explosive ) for ( const name of ["senses", "reactsTo", "sparesSetter", "commandAction", "beam", "programDc", "fuse", "placeBonus", "fixesTo", "fixesFrom", "hitsFixed", "drOnlyFixed", "linkDc", "ownDc"] ) hidden.add(name);
+    // (Only a mine has a trigger of its own.)
+    if ( (item.type === "hazard") && (system.explosive !== "mine") ) hidden.add("ownDc");
     // (Only among the explosives is there a timer or a trigger.)
     if ( !system.detonator && (system.category !== "Explosives") ) hidden.add("detonator");
     hidden.add("used");
@@ -421,6 +423,12 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     hidden.add("skills").add("mountOn").add("stunOn").add("autofireOn").add("nickname").add("history").add("pendingStrip").add("alters");
     if ( system.carry !== "held" ) hidden.add("hands");
     if ( !system.isContainer ) hidden.add("capacity");
+    if ( item.type === "equipment" ) {
+      if ( !system.isContainer ) hidden.add("slots");
+      if ( !system.isContainer || !(system.slots > 0) ) hidden.add("slotWeight").add("slotTiny");
+      hidden.add("comesWith");
+      if ( system.isContainer && this.isEditable ) context.comesWithRows = (system.comesWith ?? []).map((c, i) => ({ c, index: i, path: `comesWith.${i}` }));
+    }
     if ( (item.type === "weapon") && !system.lightsaber ) for ( const key of ["buildDc", "buildCost"] ) hidden.add(key);
     if ( (item.type === "upgrade") && (system.shelf !== "lightsaber") ) for ( const key of ["buildDcAdd", "growDc"] ) hidden.add(key);
     // (Only what holds data can hold a clearance.)
@@ -429,6 +437,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( (item.type === "weapon") && !system.stackable ) hidden.add("quantity");
     if ( !system.shieldRating ) hidden.add("shieldCurrent").add("charges").add("chargesLeft");
     if ( !system.area ) hidden.add("areaRadius");
+    if ( item.type === "weapon" ) { if ( !system.area ) hidden.add("leavesCloud"); if ( !system.area || !system.leavesCloud ) hidden.add("leavesRounds").add("leavesHazard"); }
     if ( system.area !== "cord" ) hidden.add("areaLength");
     if ( item.type === "weapon" ) {
       if ( !system.ranged ) for ( const name of ["range", "ranges", "accuracy", "arc", "single", "autofire"] ) hidden.add(name);
@@ -524,11 +533,11 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       if ( map[kind] && (key !== "all") ) return game.i18n.localize(`${map[kind]}.${key}`);
       return game.i18n.localize(`SAGA.Target.${SAGA.targetWords[target] ?? target}`);
     };
-    const alterWords = a => game.i18n.format(`SAGA.Upgrade.alter.says.${a.how}`, { field: game.i18n.localize(`SAGA.Upgrade.alter.field.${a.field}`), value: a.value }) + (a.on ? ` (${game.i18n.localize(["melee", "ranged"].includes(a.on) ? `SAGA.Upgrade.way.${a.on}` : `SAGA.DamageType.${a.on}`)})` : "");
+    const alterWords = a => game.i18n.format(`SAGA.Upgrade.alter.says.${a.how}`, { field: game.i18n.localize(`SAGA.Upgrade.alter.field.${a.field}`), value: ((a.field === "availability") && RATINGS.includes(a.value)) ? game.i18n.localize(`SAGA.Availability.${a.value}`) : a.value }) + (a.on ? ` (${game.i18n.localize(["melee", "ranged"].includes(a.on) ? `SAGA.Upgrade.way.${a.on}` : `SAGA.DamageType.${a.on}`)})` : "");
     if ( item.type === "upgrade" ) {
       const A = SAGA.upgrades.alter, kinds = (system.kind === "universal") ? ["weapon", "armor", "equipment"] : [system.kind];
       const fields = [...new Set(kinds.flatMap(k => A.fields[k] ?? []))];
-      context.alterRows = (system.alters ?? []).map((a, i) => ({ a, index: i, path: `alters.${i}` }));
+      context.alterRows = (system.alters ?? []).map((a, i) => ({ a, index: i, path: `alters.${i}`, ratings: (a.field === "availability") ? { ...(RATINGS.includes(a.value) ? {} : { [a.value]: a.value }), ...Object.fromEntries(RATINGS.map(key => [key, game.i18n.localize(`SAGA.Availability.${key}`)])) } : null }));
       context.alterFields = Object.fromEntries([...new Set([...fields, ...(system.alters ?? []).map(a => a.field)])].map(key => [key, game.i18n.localize(`SAGA.Upgrade.alter.field.${key}`)]));
       context.alterHows = Object.fromEntries(A.hows.map(key => [key, game.i18n.localize(`SAGA.Upgrade.alter.how.${key}`)]));
       context.alterOns = { "": game.i18n.localize("SAGA.Upgrade.way.any"), melee: game.i18n.localize("SAGA.Upgrade.way.melee"), ranged: game.i18n.localize("SAGA.Upgrade.way.ranged"), ...Object.fromEntries(SAGA.damageTypes.map(key => [key, game.i18n.localize(`SAGA.DamageType.${key}`)])) };
@@ -538,13 +547,14 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       context.isHazard = true;
       context.hazardRows = (system.skills ?? []).map((s, i) => ({ s, index: i, path: `skills.${i}` }));
       context.hazardActions = Object.fromEntries(SAGA.actions.map(key => [key, key ? game.i18n.localize(`SAGA.Action.${key}`) : game.i18n.localize("SAGA.Hazard.skillNoAction")]));
-      context.hazardCuts = Object.fromEntries(["", "half", "collision"].map(key => [key, game.i18n.localize(`SAGA.Hazard.skillCuts.${key || "none"}`)]));
+      context.hazardCuts = Object.fromEntries(["", "half", "collision", "fall", "fallOnce", "defense"].map(key => [key, game.i18n.localize(`SAGA.Hazard.skillCuts.${key || "none"}`)]));
       context.hazardStations = { "": game.i18n.localize("SAGA.Hazard.skillStationNone"), ...Object.fromEntries(SAGA.crewRoles.map(key => [key, game.i18n.localize(`SAGA.Vehicle.roles.${key}`)])) };
       context.hazardSkills = Object.fromEntries([...Object.keys(SAGA.skills), "strength"].map(key => [key, game.i18n.localize(`SAGA.Skill.${key}`)]));
       context.canHazard = this.isEditable;
       // What else it does, the ways it can come, and what it is to creatures of a kind: a line each.
       const words = list => [...(list ?? [])].join(", ");
       context.hazardRiders = (system.riders ?? []).map((r, i) => ({ r, index: i, path: `riders.${i}`, statuses: words(r.statuses), blocks: words(r.blocksActions), rules: words(r.rules) }));
+      context.variantActions = { "": "SAGA.Hazard.variantActionPlain", swift: "SAGA.Action.swift", move: "SAGA.Action.move", standard: "SAGA.Action.standard", fullRound: "SAGA.Action.fullRound" };
       context.hazardVariants = (system.variants ?? []).map((v, i) => ({ v, index: i, path: `variants.${i}` }));
       context.hazardVersus = (system.versus ?? []).map((v, i) => ({ v, index: i, path: `versus.${i}` }));
       context.riderOn = Object.fromEntries(["hit", "miss", "margin", "always", "damaged", "bottom", "zero", "hits", "said"].map(key => [key, game.i18n.localize(`SAGA.Hazard.riderOn.${key}`)]));

@@ -5,8 +5,11 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Pistoleer",
-    "prerequisites": [],
-    "requirements": "Dual Weapon Mastery I, Rapid Shot",
+    "prerequisites": [
+      "Dual Weapon Mastery I",
+      "Rapid Shot"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

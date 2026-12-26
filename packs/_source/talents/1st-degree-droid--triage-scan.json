@@ -8,7 +8,7 @@
     "prerequisites": [
       "Medical Droid"
     ],
-    "requirements": "Trained in Treat Injury",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -51,6 +51,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "treat-injury-triage-scan"
+    ],
+    "needSkills": [
+      "treatInjury"
     ]
   },
   "effects": [],

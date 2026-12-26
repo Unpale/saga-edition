@@ -72,8 +72,8 @@
       "Expert Briber",
       "Fast Surge",
       "Fight Through Pain",
-      "Flurry",
       "Flèche",
+      "Flurry",
       "Force of Personality",
       "Friends in Low Places",
       "Hasty Modification",
@@ -110,6 +110,10 @@
       "Unwavering Resolve",
       "Wary Defender",
       "Weapon Finesse",
+      "Weapon Proficiency (Advanced Melee Weapons)",
+      "Weapon Proficiency (Pistols)",
+      "Weapon Proficiency (Rifles)",
+      "Weapon Proficiency (Simple Weapons)",
       "Wicked Strike"
     ],
     "conditionalFeats": [

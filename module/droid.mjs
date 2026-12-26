@@ -100,6 +100,32 @@ export function droidMayUseUntrained(skill, { trained = false, heuristic = false
   return trained || heuristic || SAGA.droidUntrained.includes(skill);
 }
 
+/** Whether this creature is a droid that cannot make a check of this skill, for want of training and of a heuristic processor. (Initiative is rolled by everyone in a fight.) */
+export function untrainedDroid(actor, skill) {
+  const s = actor?.system;
+  return !!s?.hasDroidSystems && (skill !== "initiative") && !droidMayUseUntrained(skill, { trained: !!s.skills?.[skill]?.trained, heuristic: !!s.rules?.has("heuristicProcessor") });
+}
+
+/**
+ * Why a use of a skill does nothing for those it is made on: it is for the living and this one is a droid (or the other way round); something
+ * of theirs stands against it while they are not helpless; it mends, and the droid is destroyed.
+ */
+export function refusedOn(actor, use, targets) {
+  const out = [], U = (key, data) => game.i18n.format(`SAGA.SkillUse.${key}`, data);
+  for ( const them of targets ?? [] ) {
+    const t = them?.system;
+    if ( !t || !["character", "npc"].includes(them.type) ) continue;
+    const droid = !!(t.hasDroidSystems || t.noConstitution);
+    // (One whose Force powers reach droids' minds reaches them by the Force as it would the living.)
+    const reaches = droid && actor?.system.rules?.has("droidMinds") && [...(use.skills ?? [])].includes("useTheForce");
+    if ( ((use.targetKind === "living") && droid && !reaches) || ((use.targetKind === "droid") && !droid) ) out.push(U("notKind", { name: them.name, kind: game.i18n.localize(`SAGA.SkillUse.targetKinds.${use.targetKind}`) }));
+    if ( use.barredByRule && t.rules?.has(use.barredByRule) && !t.helpless ) out.push(U("barredBy", { name: them.name, rule: game.i18n.localize(`SAGA.Rule.${use.barredByRule}`) }));
+    const mends = [...(use.effects ?? [])].filter(e => e.heal && (e.applies !== "self") && ["", "droid", "mechanical"].includes(e.onlyKind ?? ""));
+    if ( droid && them.statuses?.has("dead") && mends.length && !mends.some(e => [...(e.removes ?? [])].includes("dead")) ) out.push(D("destroyed", { name: them.name }));
+  }
+  return out;
+}
+
 /** Which of these kinds of effect a droid is immune to. */
 export function droidImmuneTo(kinds = []) {
   return kinds.filter(kind => SAGA.droidImmune.includes(kind));
@@ -186,7 +212,9 @@ async function giveQuirk(message, how) {
 
 /** Repair a droid: someone trained in Mechanics works on it for an hour. The droid itself takes -5. */
 export async function repairDroid(actor) {
-  const s = actor.system;
+  const s = actor.system, wrecked = actor.statuses.has("dead");
+  // A destroyed droid is past repair: a player is refused, the GM is told and may go on (it is then no longer destroyed).
+  if ( wrecked ) { ui.notifications.warn(D("destroyed", { name: actor.name })); if ( !game.user.isGM ) return; }
   const able = game.actors.filter(other => other.isOwner && other.system.skills?.mechanics?.trained);
   if ( !able.length ) return ui.notifications.warn("SAGA.Droid.noMechanic", { localize: true });
   const content = `<div class="saga-roll-dialog"><p class="hint">${escape(D(plain(actor) ? "repairPlain" : "repairHint", { dc: SAGA.droidRepair.dc, level: s.level }))}</p>
@@ -205,11 +233,12 @@ export async function repairDroid(actor) {
   await roll.toMessage({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: who }),
     flavor: `${escape(D("repairCheck", { name: actor.name, dc: SAGA.droidRepair.dc }))}<p class="saga-banner">${escape(D(out.ok ? (plain(actor) ? "goodAsNew" : "repaired") : "notRepaired", { name: actor.name, healed: out.healed }))}</p>` });
   if ( !out.ok ) return;
+  if ( wrecked && actor.statuses.has("dead") ) await actor.toggleStatusEffect("dead", { active: false });
   // One with no hit points to lose is as it was before it was hit. (Leaving the bottom of the track is what wakes it: see registerRecovery.)
-  if ( plain(actor) ) { await actor.update({ "system.condition": 0, "system.conditionPersistent": false }); if ( actor.statuses.has("prone") ) await actor.toggleStatusEffect("prone", { active: false }); return quirksAfter({ bringsQuirk: true }, [actor]); }
+  if ( plain(actor) ) { await actor.update({ "system.condition": 0, "system.conditionPersistent": false, "system.persistentFrom": [] }); if ( actor.statuses.has("prone") ) await actor.toggleStatusEffect("prone", { active: false }); return quirksAfter({ bringsQuirk: true }, [actor]); }
   // Hit points going up from 0 is what brings a disabled droid back: see wakeOnHealing.
   const was = s.condition;
-  await actor.update({ "system.hp.value": out.hp, "system.conditionPersistent": false });
+  await actor.update({ "system.hp.value": out.hp, "system.conditionPersistent": false, "system.persistentFrom": [] });
   if ( (was === actor.system.condition) && actor.statuses.has("unconscious") && (actor.system.condition < SAGA.conditionTrack.length - 1) ) await actor.toggleStatusEffect("unconscious", { active: false });
   return quirksAfter({ bringsQuirk: true }, [actor]);
 }
@@ -351,7 +380,7 @@ export async function fitDroidSystem(actor, category, skill) {
   // (A quirk worked on, or brought back by the GM: the same buttons of the droid tab.)
   if ( category === "quirkBack" ) return quirkReturns(actor, skill);
   if ( category === "quirk" ) return SAGA.options?.droidQuirks ? repairQuirk(actor, skill) : ui.notifications.warn(D("work.ruleOff"));
-  const steps = SAGA.droidFit[category] ?? [], step = steps.find(s => s.skill === skill);
+  let steps = SAGA.droidFit[category] ?? [], step = steps.find(s => s.skill === skill);
   if ( !step ) return;
   const kept = actor.getFlag(ID, "fitting"), job = (kept?.category === category) ? kept : await askFit(actor, category);
   if ( !job ) return;
@@ -372,18 +401,21 @@ export async function fitDroidSystem(actor, category, skill) {
     if ( kept ) await actor.unsetFlag(ID, "fitting");
     return say(actor, D((job.how === "remove") ? "swapOff" : "swapOn", { name: actor.name, what: part.name, coupling: coupling.name, n: quick.times, action: game.i18n.localize(`SAGA.Action.${quick.action}`) }));
   }
-  const who = await pickTrained(skill, D("fitTitle"), actor);
-  if ( !who ) return;
   const { rollUse, findUse } = await import("./skilluse.mjs");
   const { promptCheck } = await import("./rolls.mjs");
-  const message = await rollUse(who, skill, findUse(SAGA.droidUses[skill], who), { prompt: promptCheck, call: { id: null, dc: step.dc, hidden: false }, on: actor });
+  // One with a use of its own (a restraining bolt): that use's one check and its DC, whichever of the category's checks was pressed.
+  const source = (job.how === "remove") ? actor.items.get(job.id) : await fromUuid(job.uuid), ownUse = source?.system.fitBy ? findUse(SAGA.droidFitBy[source.system.fitBy]) : null;
+  if ( ownUse ) { skill = [...ownUse.skills][0]; step = { skill, dc: ownUse.dc }; steps = [step]; }
+  const who = await pickTrained(skill, D("fitTitle"), actor);
+  if ( !who ) return;
+  const message = await rollUse(who, skill, ownUse ?? findUse(SAGA.droidUses[skill], who), { prompt: promptCheck, call: { id: null, dc: step.dc, hidden: false }, on: actor });
   const total = message?.flags?.[ID]?.roll?.total;
   if ( !Number.isFinite(total) ) return message;
   const p = fitProgress(steps, job.done ?? [], skill, total);
   if ( !p.ok ) { if ( kept !== job ) await actor.setFlag(ID, "fitting", job); return say(actor, D((job.how === "remove") ? "fitOffFailed" : "fitFailed", { name: actor.name, what: job.name })); }
   if ( !p.complete ) { await actor.setFlag(ID, "fitting", { ...job, done: p.done }); return say(actor, D("fitMore", { what: job.name, skill: game.i18n.localize(`SAGA.Skill.${steps.find(s => !p.done.includes(s.skill)).skill}`) })); }
   if ( job.how === "remove" ) await actor.items.get(job.id)?.delete();
-  else { const source = await fromUuid(job.uuid); if ( source ) { const data = source.toObject(); delete data._id; await actor.createEmbeddedDocuments("Item", [data]); } }
+  else { if ( source ) { const data = source.toObject(); delete data._id; await actor.createEmbeddedDocuments("Item", [data]); } }
   await actor.unsetFlag(ID, "fitting");
   return say(actor, D((job.how === "remove") ? "fitTaken" : "fitDone", { name: actor.name, what: job.name, who: who.name }));
 }
@@ -548,13 +580,22 @@ async function planWipe(droid) {
   const classes = droid.itemTypes.class ?? [], lost = [...(droid.itemTypes.talent ?? []), ...(droid.itemTypes.feat ?? [])];
   const rows = classes.map(c => `<div class="form-group"><label>${escape(c.name)} (${c.system.levels})</label><div class="form-fields"><input type="number" name="lv.${c.id}" value="${c.system.nonheroic ? 0 : c.system.levels}" min="0" max="${c.system.levels}" step="1"></div></div>`).join("");
   const chips = lost.map(i => `<label class="saga-chip"><input type="checkbox" name="it.${i.id}"${(i.type === "talent") ? " checked" : ""}><span>${escape(i.name)}</span></label>`).join("");
+  // The trained skills that go too (marked where no level is left by the window's own figures), and the hit points left where no history of its levels says.
+  const skillName = key => game.i18n.localize(`SAGA.Skill.${key}`), trained = Object.keys(droid.system.skills ?? {}).filter(key => droid._source.system.skills?.[key]?.trained).sort((a, b) => skillName(a).localeCompare(skillName(b)));
+  const bare = !classes.some(c => c.system.nonheroic), typed = bare || !(droid.system.progression ?? []).length;
+  const skills = trained.map(key => `<label class="saga-chip"><input type="checkbox" name="sk.${key}"${bare ? " checked" : ""}><span>${escape(skillName(key))}</span></label>`).join("");
   const picked = await foundry.applications.api.DialogV2.prompt({ ...mechOpts, window: { ...mechOpts.window, title: W("wipeTitle", { name: droid.name }) },
     content: `<div class="saga-roll-dialog"><p class="hint">${escape(W("wipeHint"))}</p><fieldset><legend>${escape(W("wipeLevels"))}</legend>${rows || `<p class="hint">${escape(W("noClasses"))}</p>`}</fieldset>
-      ${chips ? `<fieldset><legend>${escape(W("wipeLoses"))}</legend><div class="chips">${chips}</div></fieldset>` : ""}</div>`,
+      ${chips ? `<fieldset><legend>${escape(W("wipeLoses"))}</legend><div class="chips">${chips}</div></fieldset>` : ""}
+      ${skills ? `<fieldset><legend>${escape(W("wipeSkills"))}</legend><div class="chips">${skills}</div></fieldset>` : ""}
+      ${typed ? `<div class="form-group"><label>${escape(W("wipeHp", { n: droid.system.hp.max }))}</label><div class="form-fields"><input type="number" name="hp" min="1" max="${droid.system.hp.max}" step="1" required></div></div>` : ""}</div>`,
+    // (Nobody can work the hit points out but whoever knows the model: the button waits for them.)
+    render: (event, dialog) => { const hp = dialog.element.querySelector("input[name=hp]"), ok = dialog.element.querySelector("button[data-action=ok]"); if ( !hp || !ok ) return;
+      const ready = () => { ok.disabled = !hp.value || !hp.checkValidity(); }; hp.addEventListener("input", ready); ready(); },
     ok: { label: W("wipeButton"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object } });
   if ( !picked ) return null;
   const erase = Object.fromEntries(classes.map(c => [c.id, Math.max(0, Math.min(c.system.levels, Math.floor(Number(picked[`lv.${c.id}`]) || 0)))]).filter(([, n]) => n > 0));
-  return { kind: "wipe", erase, items: lost.filter(i => picked[`it.${i.id}`]).map(i => i.id), minutes: Object.values(erase).reduce((a, b) => a + b, 0) };
+  return { kind: "wipe", erase, items: lost.filter(i => picked[`it.${i.id}`]).map(i => i.id), skills: trained.filter(key => picked[`sk.${key}`]), hp: (typed && (Number(picked.hp) > 0)) ? Math.min(droid.system.hp.max, Math.floor(Number(picked.hp))) : null, minutes: Object.values(erase).reduce((a, b) => a + b, 0) };
 }
 
 /** The chassis a droid's memory is loaded into, and what that asks. Null: called off. */
@@ -589,10 +630,15 @@ async function planTransfer(droid) {
  */
 export async function planDroidWork(actor, use, droid) {
   if ( !isDroid(droid) ) { ui.notifications.warn(W("noDroid", { name: use.name })); return null; }
+  // (Off for the work: disabled will do, and one that reprograms itself stays on. A player is refused, the GM is told and may go on.)
+  if ( ["reprogram", "wipe"].includes(use.droidWork) && !["shutDown", "unconscious"].some(k => droid.statuses.has(k)) && !((use.droidWork === "reprogram") && (droid === actor)) ) {
+    ui.notifications.warn(W("notOff", { name: droid.name, use: use.name }));
+    if ( !game.user.isGM ) return null;
+  }
   const plan = (use.droidWork === "reprogram") ? await planReprogram(actor, droid) : (use.droidWork === "wipe") ? await planWipe(droid) : (use.droidWork === "transfer") ? await planTransfer(droid) : null;
   if ( !plan ) return null;
-  // (A feat or a talent is harder to change: said on the check itself.)
-  const harder = plan.penalty ? { ...use, adjust: [...(use.adjust ?? []), { label: W("featRow"), value: plan.penalty, to: "check", auto: "always" }] } : null;
+  // (A feat or a talent is harder to change, and takes longer: said on the check itself.)
+  const harder = plan.penalty ? { ...use, takes: String(SAGA.droidWork.reprogram.featMinutes), takesUnit: "minute", adjust: [...(use.adjust ?? []), { label: W("featRow"), value: plan.penalty, to: "check", auto: "always" }] } : null;
   // (A corrupted memory is corrupted whatever comes of the loading.)
   if ( plan.intLoss ) await relay("droidWork", { droid: droid.uuid, by: actor.uuid, plan: { kind: "corrupt", intLoss: plan.intLoss } });
   return { ...(plan.dc ? { dc: plan.dc } : {}), ...(plan.price ? { price: plan.price } : {}), ...(harder ? { use: harder } : (plan.dc ? { use: { ...use, dcs: [] } } : {})),
@@ -601,6 +647,9 @@ export async function planDroidWork(actor, use, droid) {
 
 /** A droid as it stands, to be put back by the GM: its own numbers, everything it has, and who may use it. */
 const snapshot = droid => ({ system: droid.toObject().system, items: droid.items.map(i => i.toObject()), ownership: foundry.utils.deepClone(droid.ownership) });
+
+/** What takes the training in some skills off a droid. */
+const untrain = keys => Object.fromEntries(keys.flatMap(key => [[`system.skills.${key}.trained`, false], [`system.skills.${key}.focus`, false]]));
 
 /** The levels of its classes go, and what was chosen with them. */
 async function loseLevels(droid, erase, items = []) {
@@ -653,7 +702,7 @@ async function doDroidWork({ droid: uuid, by, use = "", plan }) {
     const over = Math.min(trained.length, skillsToLose({ was, now, picked: droid.system.trainedSkills?.picked ?? trained.length, allowed: droid.system.trainedSkills?.allowed ?? null, allowedWas: picksWas }));
     if ( over > 0 ) {
       const off = await whichSkills(droid, trained, over);
-      await droid.update(Object.fromEntries(off.flatMap(key => [[`system.skills.${key}.trained`, false], [`system.skills.${key}.focus`, false]])));
+      await droid.update(untrain(off));
       said.push(W("did.skillsLost", { name: droid.name, skills: off.map(key => game.i18n.localize(`SAGA.Skill.${key}`)).join(", ") }));
     }
     // Feats that ask for more Intelligence than it has left are gone.
@@ -681,6 +730,12 @@ async function doDroidWork({ droid: uuid, by, use = "", plan }) {
   if ( (plan.kind === "reprogram") && ["copy", "erase"].includes(plan.what) ) said.push(W(`did.${plan.what}`, { name: droid.name }));
   if ( plan.kind === "wipe" ) {
     await loseLevels(droid, plan.erase, plan.items);
+    const off = (plan.skills ?? []).filter(key => droid._source.system.skills?.[key]?.trained);
+    if ( off.length ) await droid.update(untrain(off));
+    // (With a history of its levels the most it can have is worked out from what is left of it; without one it is what was said.)
+    if ( plan.hp ) await droid.update({ "system.hp.max": plan.hp });
+    if ( droid.system.hp.value > droid.system.hp.max ) await droid.update({ "system.hp.value": droid.system.hp.max });
+    if ( off.length ) said.push(W("did.skillsLost", { name: droid.name, skills: off.map(key => game.i18n.localize(`SAGA.Skill.${key}`)).join(", ") }));
     said.push(W("did.wipe", { name: droid.name, n: plan.minutes }));
   }
   if ( plan.kind === "transfer" ) {

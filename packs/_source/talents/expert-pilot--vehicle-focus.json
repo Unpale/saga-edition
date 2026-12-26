@@ -6,7 +6,7 @@
   "system": {
     "tree": "Expert Pilot",
     "prerequisites": [],
-    "requirements": "Wisdom 13",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -77,7 +77,15 @@
     "openTo": "",
     "action": "",
     "actionTimes": 1,
-    "chosenVehicle": "starfighter"
+    "chosenVehicle": "starfighter",
+    "needScores": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 13,
+      "cha": 0
+    }
   },
   "effects": [],
   "folder": null,

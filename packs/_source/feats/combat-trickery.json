@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Deception",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -50,7 +50,10 @@
     "grantsUses": [
       "deception-combat-trickery"
     ],
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSkills": [
+      "deception"
+    ]
   },
   "effects": [],
   "folder": null,

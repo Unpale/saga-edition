@@ -8,7 +8,7 @@
       "Tech Specialist"
     ],
     "grantsFeats": [],
-    "requirements": "Trained in Mechanics",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -31,6 +31,9 @@
     "actionTimes": 2,
     "grantsUses": [
       "mechanics-vehicle-systems-expertise"
+    ],
+    "needSkills": [
+      "mechanics"
     ]
   },
   "effects": [],

@@ -4,9 +4,11 @@
   "type": "feat",
   "img": "icons/svg/book.svg",
   "system": {
-    "prerequisites": [],
+    "prerequisites": [
+      "Sneak Attack | Rapid Shot | Rapid Strike"
+    ],
     "grantsFeats": [],
-    "requirements": "Sneak Attack or Rapid Shot or Rapid Strike",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Endurance",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -48,6 +48,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "endurance-never-surrender"
+    ],
+    "needSkills": [
+      "endurance"
     ]
   },
   "effects": [],

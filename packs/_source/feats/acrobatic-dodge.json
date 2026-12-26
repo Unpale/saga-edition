@@ -6,10 +6,11 @@
   "system": {
     "prerequisites": [
       "Dodge",
-      "Mobility"
+      "Mobility",
+      "Skill Focus (Acrobatics)"
     ],
     "grantsFeats": [],
-    "requirements": "Dexterity 13, Skill Focus (Acrobatics)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

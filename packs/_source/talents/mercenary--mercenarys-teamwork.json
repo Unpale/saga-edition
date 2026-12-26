@@ -6,9 +6,10 @@
   "system": {
     "tree": "Mercenary",
     "prerequisites": [
-      "Combined Fire"
+      "Combined Fire",
+      "Coordinated Attack"
     ],
-    "requirements": "Coordinated Attack",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

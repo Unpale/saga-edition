@@ -57,6 +57,7 @@
     "blocksActions": [
       "standard",
       "swift"
-    ]
+    ],
+    "staysOnMiss": true
   }
 }

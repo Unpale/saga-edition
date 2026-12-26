@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Mechanics and Use Computer",
+    "requirements": "",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -62,7 +62,11 @@
     "usedCount": 0,
     "action": "",
     "actionTimes": 1,
-    "chosenDegree": 1
+    "chosenDegree": 1,
+    "needSkills": [
+      "mechanics",
+      "useComputer"
+    ]
   },
   "effects": [],
   "folder": null,

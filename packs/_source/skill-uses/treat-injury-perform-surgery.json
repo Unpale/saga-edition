@@ -31,11 +31,11 @@
     ],
     "take10": true,
     "take20": false,
-    "retry": "A failed prosthesis installation can be tried again after another uninterrupted hour of surgery.",
-    "success": "Heals hit points equal to Constitution bonus (minimum 1) x level and removes persistent conditions, or the prosthesis is installed properly.",
-    "failure": "No benefit and any resources used are lost. Failing by 5 or more (or failing surgery to heal damage) deals damage equal to the creature's damage threshold; if that reduces it to 0 hit points, or it was already at 0, it dies unless it can spend a Force Point to save itself.",
+    "retry": "",
+    "success": "Heals hit points equal to Constitution bonus (minimum 1) x level and removes persistent conditions.",
+    "failure": "No benefit and any resources used are lost. The creature takes damage equal to its damage threshold; if that reduces it to 0 hit points, or it was already at 0, it dies unless it can spend a Force Point to save itself.",
     "tiers": [],
-    "description": "<p>After 1 hour of uninterrupted work, make a check to heal damage, remove a persistent condition or install a cybernetic prosthesis. Healing damage restores hit points equal to the creature's Constitution bonus (minimum 1) times its level and removes its persistent conditions. Installing a prosthesis on a living being requires the Cybernetic Surgery feat. You can operate on yourself at -5.</p>",
+    "description": "<p>After 1 hour of uninterrupted work, make a check to heal damage or remove a persistent condition. It restores hit points equal to the creature's Constitution bonus (minimum 1) times its level and removes its persistent conditions. You can operate on yourself at -5. A prosthesis is installed with Cybernetic Surgery.</p>",
     "common": true,
     "effects": [
       {
@@ -80,7 +80,7 @@
         "atResult": 0,
         "endsOn": "",
         "atMargin": null,
-        "atFailBy": 5,
+        "atFailBy": 0,
         "cost": "",
         "heal": "",
         "damage": "@target.threshold",
@@ -93,6 +93,7 @@
       }
     ],
     "takes": "1",
-    "takesUnit": "hour"
+    "takesUnit": "hour",
+    "targetKind": "living"
   }
 }

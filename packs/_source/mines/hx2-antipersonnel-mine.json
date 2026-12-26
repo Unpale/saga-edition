@@ -63,7 +63,7 @@
     "senses": 1,
     "variants": [
       {
-        "label": "Dropped or thrown",
+        "label": "Dropped",
         "attack": -10,
         "damage": "",
         "more": "",
@@ -71,7 +71,20 @@
         "damageType": "",
         "ignoresSR": false,
         "sure": false,
-        "perMoved": 0
+        "perMoved": 0,
+        "action": "swift"
+      },
+      {
+        "label": "Thrown",
+        "attack": -10,
+        "damage": "",
+        "more": "",
+        "times": 1,
+        "damageType": "",
+        "ignoresSR": false,
+        "sure": false,
+        "perMoved": 0,
+        "action": "standard"
       }
     ],
     "hitsFixed": true,

@@ -6,9 +6,10 @@
   "system": {
     "tree": "Alter",
     "prerequisites": [
-      "Telekinetic Power"
+      "Telekinetic Power",
+      "Move Object"
     ],
-    "requirements": "Move Object Force power",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

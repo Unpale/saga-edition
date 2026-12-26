@@ -28,7 +28,9 @@
       {
         "label": "Every 10 squares to the target at starship scale",
         "value": -5,
-        "to": "check"
+        "to": "check",
+        "counted": true,
+        "auto": "starSquares:10"
       }
     ],
     "success": "",

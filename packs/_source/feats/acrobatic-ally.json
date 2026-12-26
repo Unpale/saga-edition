@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Strength 13, Dexterity 13, Trained in Acrobatics",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -68,7 +68,10 @@
       "int": 0,
       "wis": 0,
       "cha": 0
-    }
+    },
+    "needSkills": [
+      "acrobatics"
+    ]
   },
   "effects": [],
   "folder": null,

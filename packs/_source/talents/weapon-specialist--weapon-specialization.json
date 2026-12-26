@@ -5,7 +5,9 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Weapon Specialist",
-    "prerequisites": [],
+    "prerequisites": [
+      "Weapon Focus"
+    ],
     "requirements": "Weapon Focus with the chosen weapon",
     "repeatable": true,
     "limit": "",

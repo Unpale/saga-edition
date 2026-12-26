@@ -40,6 +40,7 @@
       }
     ],
     "description": "<p>When you intentionally jump down from a height, treat the fall as 3 meters (2 squares) shorter for falling damage, and a further 3 meters shorter for every 10 points by which you beat the DC. If you succeed and take no damage you land on your feet. This distance does not count against your movement.</p>",
-    "common": true
+    "common": true,
+    "cuts": "fall"
   }
 }

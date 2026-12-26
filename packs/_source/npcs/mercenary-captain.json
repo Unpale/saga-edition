@@ -34,7 +34,7 @@
       "bonus": 0,
       "temp": 0
     },
-    "speed": 4,
+    "speed": 6,
     "speeds": [],
     "languages": [
       "Basic",
@@ -52,6 +52,7 @@
     "forcePoints": {
       "value": 8
     },
+    "darkSide": 1,
     "threshold": {
       "misc": 0
     },

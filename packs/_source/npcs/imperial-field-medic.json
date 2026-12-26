@@ -35,6 +35,7 @@
       "temp": 0
     },
     "speed": 6,
+    "loadOwn": 36.6,
     "speeds": [],
     "languages": [],
     "senses": [],
@@ -44,12 +45,13 @@
     "forcePoints": {
       "value": 1
     },
+    "darkSide": 1,
     "threshold": {
       "misc": 0
     },
     "defenses": {
       "reflex": {
-        "misc": 2
+        "misc": 0
       },
       "fortitude": {
         "misc": 0
@@ -60,12 +62,10 @@
     },
     "skills": {
       "endurance": {
-        "trained": true,
-        "misc": 10
+        "trained": true
       },
       "initiative": {
-        "trained": true,
-        "misc": 10
+        "trained": true
       },
       "knowledgeLifeSciences": {
         "trained": true

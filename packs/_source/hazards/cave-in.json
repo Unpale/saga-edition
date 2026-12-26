@@ -46,6 +46,7 @@
     "special": "",
     "description": "<p>A collapsing cave ceiling that rains rock on everyone below.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "staysOnMiss": true
   }
 }

@@ -18,7 +18,7 @@ import { rollModifiers, rollOptions } from "./modifiers.mjs";
 import { SAGA } from "./config.mjs";
 import { immuneTo as turnedAway, immunityText } from "./immunity.mjs";
 import { relay, onRelay } from "./relay.mjs";
-import { applyDamageTo, reworkDamage } from "./damage.mjs";
+import { applyDamageTo, reworkDamage, standingDamage } from "./damage.mjs";
 import { tokensNear, coverFromPoint, coverForTokens, spaceOf } from "./cover.mjs";
 import { areaOutcome, shareOf, inArea, groupDice } from "./area.mjs";
 import { placeArea } from "./placement.mjs";
@@ -171,8 +171,10 @@ export function whenBack(h, back = 0) {
 /** What a miss does to one that stays: "ends" it, leaves it to "stay" (or to come back for one it has not hit yet), or nothing (""). */
 export function afterMiss(h, { by = 0, row = 0 } = {}) {
   if ( h.endsOnMiss || (h.endsAfterMisses && (row >= h.endsAfterMisses)) || (h.endsOnMissBy && (by >= h.endsOnMissBy)) ) return "ends";
-  return h.endsOnMissBy ? "stay" : "";
+  return (h.endsOnMissBy || (h.staysOnMiss && COMES_BACK.includes(h.recurs))) ? "stay" : "";
 }
+/** What comes back for a creature by the turn or the clock. */
+const COMES_BACK = ["turnStart", "minute", "hour", "day"];
 /** Whether a creature is of a size it can work on. */
 export const fitsSize = (most, size) => { const order = Object.keys(SAGA.sizes); return !most || !size || (order.indexOf(size) <= order.indexOf(most)); };
 
@@ -218,7 +220,8 @@ async function applyOne(actor, hazard, r, o = {}) {
   if ( r.dies && !actor.statuses?.has("dead") ) await kills(actor, hazard);
   // What else it does: first what the roll decides, then what the creature's state after all that decides.
   const state = () => ({ condition: actor.system.condition ?? 0, bottom, hp: actor.system.hp?.value ?? null, hits, size: actor.system.size ?? "" }), late = ["bottom", "zero"], done = [];
-  for ( const x of ridersFor(h, r, state()).filter(x => !late.includes(x.on)) ) done.push(await ride(actor, hazard, x, o));
+  // (Nothing left of a fall: it landed on its feet.)
+  for ( const x of ridersFor(h, r, state()).filter(x => !late.includes(x.on)) ) done.push(await ride(actor, hazard, r.landed ? { ...x, prone: false } : x, o));
   for ( const x of ridersFor(h, r, state()).filter(x => late.includes(x.on)) ) done.push(await ride(actor, hazard, x, o));
   return done.filter(Boolean);
 }
@@ -301,6 +304,8 @@ async function applyMain(actor, hazard, r, { released = false } = {}) {
       content: `<p>${escape(game.i18n.format("SAGA.Damage.delayedEffect", { name: actor.name, what: hazard.name, effect: delay.name }))}</p>` });
   }
   if ( (h.explosive === "mine") && (r.amount > 0) && under(actor, "halfMines") ) r = { ...r, amount: Math.floor(r.amount / 2) };
+  // (A fall made shorter beforehand: that is used up by it.)
+  if ( r.softened && actor.effects.has(r.softened) ) await actor.deleteEmbeddedDocuments("ActiveEffect", [r.softened]);
   // (The note of it is kept with its line on the card: a check that cuts it has it dealt again.)
   if ( r.amount > 0 ) line.note = (await applyDamageTo(actor, r.amount, { ignoreDR: !!h.ignoresDR && !r.keepsDR, ignoreShield: !!h.ignoresSR, kind: ["ion", "stun"].includes(h.damageType) ? h.damageType : "", types: [...(h.damageType ? [h.damageType] : []), ...[...(h.kinds ?? [])].map(kind => `tag:${kind.toLowerCase()}`)] }))?.id ?? "";
   const now = carried(actor).find(e => e.flags[ID].hazard.name === hazard.name);
@@ -310,10 +315,12 @@ async function applyMain(actor, hazard, r, { released = false } = {}) {
     if ( now && (then === "ends") ) { await actor.deleteEmbeddedDocuments("ActiveEffect", [now.id]); if ( h.persistent && actor.system.conditionPersistent ) await actor.update(persistentEnds(actor, whyOf(hazard))); }
     else if ( now && h.endsAfterMisses ) await now.update({ [`flags.${ID}.misses`]: row });
     // (A first miss that was not wide enough: it is on the creature all the same.)
-    else if ( !now && !r.immune && (then === "stay") ) await stays(actor, hazard);
+    else if ( !now && !r.immune && (then === "stay") ) await stays(actor, hazard, 0, { missed: true });
     return;
   }
   if ( now?.flags[ID].misses ) await now.update({ [`flags.${ID}.misses`]: 0 });
+  // (On it since a miss, without what only a hit does to its actions: this is the hit.)
+  if ( now?.flags[ID].missed ) await now.update({ [`flags.${ID}.missed`]: false, [`flags.${ID}.blocksActions`]: [...(h.blocksActions ?? [])] });
   // Coming back, some darken whoever they hit.
   if ( r.again && h.againDarkSide && ("darkSide" in actor.system) ) {
     await actor.update({ "system.darkSide": (actor.system.darkSide ?? 0) + h.againDarkSide });
@@ -329,7 +336,7 @@ async function applyMain(actor, hazard, r, { released = false } = {}) {
   const shrugs = [...(h.kinds ?? [])].some(kind => actor.items?.some(i => [...(i.system.noPersistentFrom ?? [])].includes(kind)));
   if ( h.persistent && r.steps && !shrugs && ("conditionPersistent" in actor.system) ) Object.assign(update, persistentFor(actor, whyOf(hazard)));
   if ( Object.keys(update).length ) await actor.update(update);
-  if ( h.prone && !actor.statuses?.has("prone") && !(await import("./effects.mjs")).cannotFall(actor) ) { await actor.toggleStatusEffect("prone", { active: true }); (await import("./effects.mjs")).tellFallen(actor); }
+  if ( h.prone && !r.landed && !actor.statuses?.has("prone") && !(await import("./effects.mjs")).cannotFall(actor) ) { await actor.toggleStatusEffect("prone", { active: true }); (await import("./effects.mjs")).tellFallen(actor); }
   if ( bottomed && !actor.statuses?.has(h.bottomStatus) ) { await actor.toggleStatusEffect(h.bottomStatus, { active: true }); await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${escape(H("bottomed", { name: actor.name, what: hazard.name }))}</p>` }); }
   // (Conscious there, but good for nothing until it is a step better.)
   if ( bottomed && h.bottomBlocks && !actor.effects.some(e => e.flags?.[ID]?.endsOnStepUp && (e.flags[ID].of === hazard.name)) ) await actor.createEmbeddedDocuments("ActiveEffect", [{ name: hazard.name, img: hazard.img, description: H("noActions"),
@@ -362,8 +369,8 @@ async function applyMain(actor, hazard, r, { released = false } = {}) {
   else if ( now ) await now.update({ [`flags.${ID}.hits`]: (now.flags[ID].hits ?? 0) + 1 });
 }
 /** The hazard itself, on the creature. */
-const stays = (actor, hazard, hits = 0) => { const h = hazard.system;
-  return actor.createEmbeddedDocuments("ActiveEffect", [{ name: hazard.name, img: hazard.img, description: [h.recurrence, h.special].filter(Boolean).join(" "), flags: { [ID]: { hazard, hits, of: hazard.name, blocksActions: [...(h.blocksActions ?? [])], modifiers: [], rules: [...(h.carries ?? [])] } } }]); };
+const stays = (actor, hazard, hits = 0, { missed = false } = {}) => { const h = hazard.system;
+  return actor.createEmbeddedDocuments("ActiveEffect", [{ name: hazard.name, img: hazard.img, description: [h.recurrence, h.special].filter(Boolean).join(" "), flags: { [ID]: { hazard, hits, of: hazard.name, ...(missed ? { missed } : {}), blocksActions: missed ? [] : [...(h.blocksActions ?? [])], modifiers: [], rules: [...(h.carries ?? [])] } } }]); };
 
 /** A creature with no hit points left dies of it. The card is the one a killing blow has: a Force Point still avoids it. */
 async function kills(actor, hazard, { final = false } = {}) {
@@ -505,6 +512,10 @@ export async function hazardAttack(source, { tokens = null, again = false, from 
     if ( on?.isOwner ) await on.update({ [`flags.${ID}.grown`]: n });
     grown.push({ n, formula, total: dice.total, dies: v.killsAtThreshold && (dice.total >= (t.actor.system.threshold?.total ?? Infinity)) }); }
   const rows = aimed.map((t, i) => { const mine = twice[i]?.roll ?? roll, { entry, ...j } = t.actor.effects.some(e => e.flags?.[ID]?.hazardCured === hazard.name) ? { immune: true, spared: true, hit: false, defense: null, amount: 0, steps: 0 } : judgeHazard(h, { ...targetOf(t.actor, { area: h.area, cover: covers.get(t.id) }), attackMore: attackMoreOn(t.actor, hazard), beside: !!at?.core && !touches(spaceOf(t), at.core) }, (at?.sure === t.id) ? null : mine, grown[i] ? grown[i].total : (damage?.total ?? 0) + (hurt[i].more ?? 0));
+    // A check made before the fall has made it shorter.
+    const soft = (!again && damage && (h.skills ?? []).some(s => s.cuts === "fall")) ? t.actor.effects.find(e => e.active && (e.flags?.[ID]?.fallShorter > 0)) : null;
+    if ( soft && (j.amount > 0) ) Object.assign(j, { amount: fallLeft({ dice: diceOf(damage), total: damage.total, whole: j.amount, n: soft.flags[ID].fallShorter }), whole: j.amount, cut: true, softened: soft.id });
+    if ( j.softened && !j.amount ) j.landed = true;
     if ( grown[i] ) { j.steps = 0; j.grown = grown[i].formula; if ( grown[i].dies && !j.immune ) j.dies = true; }
     // (by: how far over the defense; from: the immunity that turned it away.)
     return { ...hurt[i], ...j, total: j.total ?? mine?.total ?? null, ...((h.ignoresDR && h.drOnlyFixed && (at?.fixed !== t.id)) ? { keepsDR: true } : {}), ...(again ? { again: true } : {}), ...(twice[i] ? { worse: mine.total } : {}), from: entry ? immunityText(entry) : "" }; });
@@ -582,18 +593,59 @@ const rowActor = r => r.actor ? fromUuidSync(r.actor) : (game.scenes.get(r.scene
  */
 export const cutShare = (cuts, scale = "") => (cuts === "half") ? 0.5 : (cuts === "collision") ? ((scale === "starship") ? 0 : 0.5) : 1;
 
+/** By how many lengths of 3 meters, a die each, a check makes a fall shorter: one, and one more for every 10 points over its DC. */
+export const fallSteps = (by, once = false) => (by < 0) ? 0 : once ? 1 : 1 + Math.floor(by / 10);
+/** What is left of a fall's damage without its last `n` dice. whole: what was dealt of the roll (all of it, or half on a miss). */
+export function fallLeft({ dice = [], total = 0, whole = 0, n = 0 }) {
+  if ( n >= dice.length ) return 0;
+  const left = Math.max(0, total - dice.slice(dice.length - n).reduce((a, b) => a + b, 0));
+  return (whole === total) ? left : (whole === Math.floor(total / 2)) ? Math.floor(left / 2) : Math.floor(left * whole / Math.max(1, total));
+}
+/** The dice of a roll as they fell. */
+const diceOf = roll => (roll?.dice ?? []).flatMap(d => d.results.filter(x => x.active !== false).map(x => x.result));
+
 /** A check against a hazard's damage was made: what it saves is taken off, or given back where it was dealt already. Done by the GM's client. */
-async function cutDamage({ message: id, line, index, pass }) {
+async function cutDamage({ message: id, line, index, pass, by = 0, roll = "" }) {
   const message = game.messages.get(id), card = message?.flags?.[ID]?.hazardCard, rows = foundry.utils.deepClone(card?.rows ?? []), r = rows[line], s = card?.hazard.system.skills?.[index];
-  if ( !r || !s || r.cut ) return false;
-  r.tried = true;
+  // (Its own total changed since, by a Force Point: worked out again from what was dealt at first.)
+  if ( !r || !s || (r.cut && !(roll && (r.cutBy === roll))) ) return false;
+  Object.assign(r, { tried: true, ...(roll ? { cutBy: roll } : {}) });
   if ( pass ) {
-    const times = cutShare(s.cuts, rowActor(r)?.system.scale);
-    if ( r.note ) { const note = await reworkDamage(r.note, { why: game.i18n.localize(`SAGA.Skill.${s.skill}`), times }); if ( note ) r.note = note.id; }
-    r.amount = Math.floor((r.amount ?? 0) * times); r.cut = true;
+    const whole = r.whole ?? r.amount ?? 0, why = game.i18n.localize(`SAGA.Skill.${s.skill}`), who = rowActor(r), falls = ["fall", "fallOnce"].includes(s.cuts);
+    const spared = (s.cuts === "defense") && r.hit && (card.attack?.natural !== 20) && ((r.total ?? 0) < (r.defense ?? 0) + s.more);
+    const times = falls ? 1 : (s.cuts === "defense") ? (!spared ? 1 : card.hazard.system.halfOnMiss ? 0.5 : 0) : cutShare(s.cuts, who?.system.scale);
+    const left = falls ? fallLeft({ dice: diceOf(message.rolls[card.attack ? 1 : 0]), total: card.damage?.total ?? 0, whole, n: fallSteps(by, s.cuts === "fallOnce") }) : Math.floor(whole * times);
+    const lay = !!who?.statuses?.has("prone");
+    if ( r.note && (left !== r.amount) ) { const note = await reworkDamage(r.note, falls ? { why, less: whole - left } : { why, times }); if ( note ) r.note = note.id; }
+    Object.assign(r, { whole, amount: left, cut: (s.cuts !== "defense") || spared }, spared ? { hit: false } : {}, (falls && !left) ? { landed: true } : {});
+    // (Taking the damage back stood the creature up again: it still lies there, unless nothing is left of a fall, and then it landed on its feet.)
+    if ( lay && (left > 0) && !who.statuses.has("prone") ) await who.toggleStatusEffect("prone", { active: true });
   }
   await message.update({ [`flags.${ID}.hazardCard.rows`]: rows });
   return true;
+}
+
+/**
+ * A skill use that cuts damage was made (useresults.mjs): in answer to a line of a hazard's card (`on`), or to the last thing that hurt its user, where
+ * that names this check. A fall that has not happened yet is made shorter by it when it comes, until its user's next turn.
+ */
+export async function cutByUse(actor, message, { cuts, skill, pass, by, on = null }) {
+  const fits = (m, line) => { const c = m?.flags?.[ID]?.hazardCard, r = c?.rows?.[line], index = (c?.hazard.system.skills ?? []).findIndex(s => (s.cuts === cuts) && (s.skill === skill));
+    return (r && (index >= 0) && !r.aboard && (rowActor(r) === actor) && ((r.cutBy === message.id) || (!r.cut && !r.tried))) ? { message: m.id, line, index } : null; };
+  let found = on ? fits(game.messages.get(on.message), on.line) : null;
+  if ( !found && !on ) {
+    const last = standingDamage(actor).at(-1)?.id;
+    for ( const m of game.messages.contents.slice(-25).toReversed() ) for ( const [line, r] of (m.flags?.[ID]?.hazardCard?.rows ?? []).entries() )
+      if ( !found && ((r.cutBy === message.id) || (r.note && (r.note === last))) ) found = fits(m, line);
+  }
+  if ( found ) return relay("hazardCut", { ...found, pass, by, roll: message.id });
+  if ( on || (cuts !== "fall") ) return;
+  const old = actor.effects.filter(e => e.flags?.[ID]?.fallShorter).map(e => e.id);
+  if ( old.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", old);
+  if ( !pass ) return;
+  const n = fallSteps(by), mine = game.combat?.started ? game.combat.getCombatantsByActor(actor)[0] : null;
+  await actor.createEmbeddedDocuments("ActiveEffect", [{ name: H("fallShorter", { n: n * 3 }), img: "icons/svg/falling.svg", duration: { value: 1, units: "rounds", expiry: "turnStart" }, ...(mine ? { start: startFor(game.combat, mine) } : {}),
+    flags: { [ID]: { fallShorter: n, of: message.speaker?.alias ?? "", modifiers: [], rules: [] } } }]);
 }
 
 /** A suggested skill against a hazard: a check by the character the user is acting for, which ends the hazard or cuts its damage where it says so. */
@@ -610,9 +662,9 @@ async function rollSkill(hazard, index, card = null) {
   if ( rows[line]?.cut ) return ui.notifications.warn(H("cutAlready", { name: actor.name }));
   const refused = (rows[line]?.tried) ? "cutTried" : ((s.cuts === "collision") && actor.system.state?.allOut) ? "cutAllOut" : "";
   if ( refused ) { ui.notifications.warn(H(refused, { name: actor.name })); if ( !game.user.isGM ) return; }
-  const cut = pass => (line >= 0) ? relay("hazardCut", { message: card.id, line, index, pass }) : null;
+  const cut = (pass, by = 0) => (line >= 0) ? relay("hazardCut", { message: card.id, line, index, pass, by }) : null;
   if ( actor.type === "vehicle" ) {
-    const crew = V.crewNumbers(actor, flies), r = await V.crewCheck(actor, crew, { skill: s.skill, role, extra: (s.skill === "pilot") ? (crew.handling ?? 0) : 0, dc: s.dc,
+    const crew = V.crewNumbers(actor, flies), r = await V.crewCheck(actor, crew, { skill: s.skill, role, extra: (s.skill === "pilot") ? (crew.handling ?? 0) : 0, dc: s.dc, wall: !s.cuts,
       title: H("skillFlavor", { skill: game.i18n.localize(`SAGA.Skill.${s.skill}`), name: hazard.name }), lines: [s.text, s.requires ? H("requires", { what: s.requires }) : ""].filter(Boolean) });
     if ( !r ) return;
     await cut(r.pass);
@@ -622,13 +674,14 @@ async function rollSkill(hazard, index, card = null) {
   // (A plain Strength check: the modifier alone, with what the condition track takes off.)
   const skill = (s.skill === "strength") ? { total: (actor.system.abilities?.str?.mod ?? 0) + (actor.system.conditionPenalty ?? 0), trained: true } : actor.system.skills?.[s.skill];
   if ( !skill ) return;
+  if ( s.trained && !skill.trained ) { const { untrainedWays } = await import("./skilluse.mjs"); if ( !untrainedWays(actor, s.skill).length ) { ui.notifications.warn(H("trainedOnly", { name: actor.name, skill: game.i18n.localize(`SAGA.Skill.${s.skill}`) })); if ( !game.user.isGM ) return; } }
   // (One that is a skill use of the system's own: that use, with its own DC and what follows it.)
-  if ( s.use ) { const { findUse, rollUse } = await import("./skilluse.mjs"), use = findUse(s.use, actor); if ( use ) return rollUse(actor, s.skill, use, { prompt: promptCheck }); }
+  if ( s.use ) { const { findUse, rollUse } = await import("./skilluse.mjs"), use = findUse(s.use, actor); if ( use ) return rollUse(actor, s.skill, use, { prompt: promptCheck, ...((line >= 0) ? { cutOn: { message: card.id, line } } : {}) }); }
   if ( s.action && !(await takeAction(actor, s.action, { what: hazard.name })) ) return;
   const message = await promptCheck(actor, { mod: skill.total ?? 0, flavor: H("skillFlavor", { skill: game.i18n.localize(`SAGA.Skill.${s.skill}`), name: hazard.name }), targets: (s.skill === "strength") ? ["ability.str"] : [`skill.${s.skill}`, "skill.all"], untrained: !skill.trained,
     use: { resolve: () => ({ dc: { value: s.dc, label: H("dc", { dc: s.dc }) }, notes: [s.text, s.requires ? H("requires", { what: s.requires }) : ""].filter(Boolean) }) } });
   const total = message?.flags?.[ID]?.roll?.total ?? message?.rolls?.[0]?.total;
-  if ( message ) await cut(total >= s.dc);
+  if ( message ) await cut(total >= s.dc, total - s.dc);
   if ( !message || !(total >= s.dc) || !s.ends ) return;
   // It is over for whoever was being seen to: the creatures targeted that carry it, or else the one who rolled.
   // (With what it left on them, where that lasts as long as it does: a web's hold.)

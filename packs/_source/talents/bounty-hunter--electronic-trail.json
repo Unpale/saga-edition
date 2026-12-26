@@ -8,7 +8,7 @@
     "prerequisites": [
       "Nowhere to Hide"
     ],
-    "requirements": "Trained in Use Computer",
+    "requirements": "",
     "repeatable": false,
     "limit": "day",
     "used": false,
@@ -48,7 +48,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "useComputer"
+    ]
   },
   "effects": [],
   "folder": null,

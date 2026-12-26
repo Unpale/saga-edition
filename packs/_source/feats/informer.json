@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Perception",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -79,6 +79,9 @@
     "grantsUses": [
       "gather-information-analysis",
       "gather-information-find-a-good-score"
+    ],
+    "needSkills": [
+      "perception"
     ]
   },
   "effects": [],

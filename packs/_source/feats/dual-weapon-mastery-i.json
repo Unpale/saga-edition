@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Dexterity 13, Base attack bonus +1",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -58,7 +58,8 @@
       "int": 0,
       "wis": 0,
       "cha": 0
-    }
+    },
+    "minBab": 1
   },
   "effects": [],
   "folder": null,

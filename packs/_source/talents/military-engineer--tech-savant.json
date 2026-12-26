@@ -6,7 +6,7 @@
   "system": {
     "tree": "Military Engineer",
     "prerequisites": [],
-    "requirements": "Trained in Knowledge (Technology)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -60,7 +60,10 @@
     "openTo": "",
     "action": "standard",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSkills": [
+      "knowledgeTechnology"
+    ]
   },
   "effects": [],
   "folder": null,

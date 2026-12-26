@@ -4,9 +4,11 @@
   "type": "feat",
   "img": "icons/svg/book.svg",
   "system": {
-    "prerequisites": [],
+    "prerequisites": [
+      "Weapon Proficiency (Simple Weapons)"
+    ],
     "grantsFeats": [],
-    "requirements": "Weapon Proficiency (Simple Weapons), Base attack bonus +1",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -47,7 +49,8 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "minBab": 1
   },
   "effects": [],
   "folder": null,

@@ -6,7 +6,7 @@
   "system": {
     "tree": "Exile",
     "prerequisites": [],
-    "requirements": "At least one talent from the Inspiration talent tree",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -40,7 +40,11 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needTalentTrees": [
+      "Inspiration"
+    ],
+    "needTalents": 1
   },
   "effects": [],
   "folder": null,

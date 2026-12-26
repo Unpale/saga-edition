@@ -89,6 +89,7 @@
     ],
     "carries": [
       "cannotRecover"
-    ]
+    ],
+    "staysOnMiss": true
   }
 }

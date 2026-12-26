@@ -6,7 +6,7 @@
   "system": {
     "tree": "Advance Patrol",
     "prerequisites": [],
-    "requirements": "Trained in Survival",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -56,7 +56,10 @@
     "openTo": "",
     "action": "swift",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSkills": [
+      "survival"
+    ]
   },
   "effects": [],
   "folder": null,

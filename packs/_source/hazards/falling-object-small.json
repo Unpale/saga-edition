@@ -34,7 +34,9 @@
         "dc": 15,
         "requires": "",
         "text": "Trained only: halves the damage of the object.",
-        "ends": false
+        "ends": false,
+        "trained": true,
+        "cuts": "half"
       }
     ],
     "special": "",

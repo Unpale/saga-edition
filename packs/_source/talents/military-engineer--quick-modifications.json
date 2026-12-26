@@ -6,9 +6,10 @@
   "system": {
     "tree": "Military Engineer",
     "prerequisites": [
-      "Repairs on the Fly"
+      "Repairs on the Fly",
+      "Tech Specialist"
     ],
-    "requirements": "Tech Specialist",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

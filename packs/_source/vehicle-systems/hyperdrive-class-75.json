@@ -55,7 +55,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Lets the ship travel through hyperspace as a Class 0.75 drive; the lower the class, the faster the journey (see Astrogation). Fits ships of Colossal (Cruiser) size or smaller. With the Starship Designer feat it can be tuned into a Class .5 drive, which needs 8 hours of upkeep and a DC 20 Mechanics check each month; if that lapses, take -5 on Use Computer checks to astrogate, and any astrogation mishap instead disables the drive until repaired (1 hour, DC 20 Mechanics).</p>"
+    "description": "<p>Lets the ship travel through hyperspace as a Class 0.75 drive; the lower the class, the faster the journey (see Astrogation). Fits ships of Colossal (Cruiser) size or smaller. With the Starship Designer feat it can be tuned into a Class .5 drive, which needs 8 hours of upkeep and a DC 20 Mechanics check each month; if that lapses, take -5 on Use Computer checks to astrogate, and any astrogation mishap instead disables the drive until repaired (1 hour, DC 20 Mechanics).</p>",
+    "largest": "colossalCruiser"
   },
   "effects": [],
   "folder": null,

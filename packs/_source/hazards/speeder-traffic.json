@@ -53,6 +53,7 @@
     "special": "",
     "description": "<p>Fast-moving vehicles in a busy traffic lane.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "staysOnMiss": true
   }
 }

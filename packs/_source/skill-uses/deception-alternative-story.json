@@ -23,7 +23,8 @@
       {
         "label": "Second attempt",
         "value": -10,
-        "to": "check"
+        "to": "check",
+        "auto": "always"
       }
     ],
     "take10": true,

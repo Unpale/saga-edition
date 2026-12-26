@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Agent of Ossus",
-    "prerequisites": [],
-    "requirements": "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)",
+    "prerequisites": [
+      "Weapon Proficiency (Pistols) | Weapon Proficiency (Rifles)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

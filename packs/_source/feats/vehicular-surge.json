@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Pilot",
+    "requirements": "",
     "repeatable": false,
     "limit": "day",
     "used": false,
@@ -26,7 +26,10 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "pilot"
+    ]
   },
   "effects": [],
   "folder": null,

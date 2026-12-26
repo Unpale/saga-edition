@@ -55,7 +55,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>The ship's realspace engine. It sets the ship's speed at starship scale to 4 squares; it replaces the previous drive instead of adding to it. Only for ships of Colossal (cruiser) size or smaller.</p>"
+    "description": "<p>The ship's realspace engine. It sets the ship's speed at starship scale to 4 squares; it replaces the previous drive instead of adding to it. Only for ships of Colossal (cruiser) size or smaller.</p>",
+    "largest": "colossalCruiser"
   },
   "effects": [],
   "folder": null,

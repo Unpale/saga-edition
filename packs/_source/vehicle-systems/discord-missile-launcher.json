@@ -63,7 +63,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Fires discord missiles and holds one at a time. The gunner attacks a square in range (Reflex Defense 10); on a hit the missile opens there and releases three buzz droids. Can be fitted to any vehicle or starship of Huge size or larger.</p><p><em>Damage: Special.</em></p>"
+    "description": "<p>Fires discord missiles and holds one at a time. The gunner attacks a square in range (Reflex Defense 10); on a hit the missile opens there and releases three buzz droids. Can be fitted to any vehicle or starship of Huge size or larger.</p><p><em>Damage: Special.</em></p>",
+    "smallest": "huge"
   },
   "effects": [],
   "folder": null,

@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Mystic",
-    "prerequisites": [],
-    "requirements": "Force Regimen Mastery",
+    "prerequisites": [
+      "Force Regimen Mastery"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

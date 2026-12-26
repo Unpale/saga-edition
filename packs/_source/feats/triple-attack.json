@@ -8,7 +8,7 @@
       "Double Attack"
     ],
     "grantsFeats": [],
-    "requirements": "Base attack bonus +11, Double Attack with the chosen weapon",
+    "requirements": "Double Attack with the chosen weapon",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -68,7 +68,8 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "minBab": 11
   },
   "effects": [],
   "folder": null,

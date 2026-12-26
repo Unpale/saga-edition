@@ -57,7 +57,8 @@
     "actionTimes": 1,
     "description": "<p>Lays heavy space mines; only for vehicles of Colossal (Frigate) size or larger. Holds 6; each extra mine of capacity adds 25% to the cost, up to 12. A mine is dropped as a swift action along the ship's path and attacks every ship in its square when one enters (attack +5; full damage on a hit, half on a miss), with -20 against targets smaller than Colossal. It can be noticed (Stealth +5) and avoided.</p>",
     "lays": "Compendium.saga-edition.mines.Item.sagaHz5c0a11e003",
-    "laysAction": "swift"
+    "laysAction": "swift",
+    "smallest": "colossalFrigate"
   },
   "effects": [],
   "folder": null,

@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Charisma 13, member of the Sith",
+    "requirements": "member of the Sith",
     "repeatable": false,
     "limit": "",
     "used": false,

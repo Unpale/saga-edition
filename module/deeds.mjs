@@ -10,6 +10,9 @@ import { ATTACK_DEEDS, doAttackDeed } from "./attacks.mjs";
 import { evalFormula, formulaData, readyDice } from "./formula.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 import { standing } from "./verdict.mjs";
+import { turnKey } from "./attacks.mjs";
+import { weaponHandling } from "./range.mjs";
+import { partOf } from "./stacks.mjs";
 import { bareDamage } from "./unarmed.mjs";
 import { tokensNear, spaceOf } from "./cover.mjs";
 import { areaOutcome, inArea } from "./area.mjs";
@@ -190,6 +193,46 @@ async function takeWeapon(actor, item, other) {
   return made ? rollWeaponAttack(actor, made, { granted: { tags: [item.name] } }) : null;
 }
 
+/** The weapons in a creature's hands. */
+const heldOf = actor => (actor?.itemTypes?.weapon ?? []).filter(w => (w.system.carry === "held") && !w.system.natural);
+/** One of several weapons, picked. */
+async function weaponFrom(list, title) {
+  if ( list.length < 2 ) return list[0] ?? null;
+  const { pickFrom } = await import("./picker.mjs"), got = await pickFrom(list.map(w => ({ id: w.id, name: w.name, img: w.img, words: "" })), { title });
+  return list.find(w => w.id === got?.id) ?? null;
+}
+
+/** Whether a failed attempt to disarm gives its target a free attack: not when made from range, nor when something of the attacker's says it gives none. */
+export function strikesBack(r, by, them) {
+  const m = by?.system?.modifiers, target = "disarm.safe";
+  if ( !by || !them || r.when.includes("ranged") || them.system.helpless || them.statuses?.has("dead") ) return false;
+  return !(((m?.totals?.[target] ?? 0) + rollModifiers(m?.reminders ?? [], [target], r.group ?? "", { when: r.when, weaponNames: r.weaponNames ?? [], tags: r.tags ?? [] }).bonus) > 0);
+}
+
+/** A disarm that hit: the weapon falls, or whoever did it unarmed has it. */
+async function disarmed(message, by, them, how) {
+  let got = await weaponFrom(heldOf(them).filter(w => (how !== "take") || !partOf(w)), D((how === "take") ? "disarmTake" : "disarm", { name: them.name }));
+  if ( !got ) return false;
+  // (One that hangs by a cord cannot be taken: it drops, and stays with its wielder.)
+  const cord = (how === "take") ? (await import("./parts.mjs")).tetheredBy(got) : null;
+  if ( how === "take" && !cord ) {
+    const s = by.system, need = ((weaponHandling(got.system.size, s.size, Object.keys(SAGA.sizes)) === "twoHanded") && !s.rules?.has("oneHandGrip")) ? 2 : 1, free = Math.max(0, (s.hands?.max ?? SAGA.defaultHands) - (s.hands?.used ?? 0));
+    if ( need > free ) { ui.notifications.warn(game.i18n.format("SAGA.Carry.noHands", { item: got.name, need, free, held: [...by.items].filter(i => i.system.carry === "held").map(i => i.name).join(", ") })); if ( !game.user.isGM ) return false; }
+  }
+  return !!(await relay("disarm", { message: message.id, item: got.uuid, how: cord ? "cord" : how }));
+}
+
+/** The free attack of one whom somebody failed to disarm: with what it holds, a natural weapon or its bare hands, at no action. */
+async function strikeBack(message, by, them) {
+  const { rollWeaponAttack, unarmedStrike } = await import("./rolls.mjs"), title = D("disarmFailed", { name: them.name, other: by.name });
+  const got = await weaponFrom([...heldOf(them), ...(them.itemTypes.weapon ?? []).filter(w => w.system.natural), unarmedStrike(them)].filter(Boolean), title);
+  if ( !got ) return false;
+  tokenOf(by)?.object?.setTarget(true, { releaseOthers: true });
+  if ( !(await rollWeaponAttack(them, got, { granted: { tags: [] } })) ) return false;
+  await relay("disarmAnswered", { message: message.id });
+  return true;
+}
+
 /** A thing that runs on a cell or a pack becomes another thing, and can be made what it was. */
 async function turnInto(actor, item, into) {
   const { pickFrom } = await import("./picker.mjs"), made = actor.items.filter(i => i.flags?.[ID]?.wasItem);
@@ -281,24 +324,45 @@ export function registerDeeds() {
     if ( m?.flags?.[ID]?.damage && now.length ) await m.update({ [`flags.${ID}.damage.taken`]: [...new Set([...had, ...now])] }); });
   onRelay("loseItem", async ({ item }) => (await fromUuid(item))?.delete());
   onRelay("dropItem", async ({ item }) => (await fromUuid(item))?.update({ "system.carry": "dropped" }));
-  // A disarm attempt that hit: its card offers to knock the weapon away.
+  // A disarm come to its end: the weapon at its wielder's feet, or in the hand of whoever struck it away bare-handed.
+  onRelay("disarm", async ({ message, item, how }, user) => {
+    const m = game.messages.get(message), r = m?.flags?.[ID]?.roll, got = await fromUuid(item), by = fromUuidSync(r?.actor ?? "");
+    if ( !got || r?.disarmed || (got.parent?.uuid !== r?.verdict?.target) || (got.system.carry !== "held") ) return false;
+    if ( how === "take" ) {
+      if ( !by?.testUserPermission(user, "OWNER") ) return false;
+      const { handOver } = await import("./stacks.mjs"), made = await handOver(got, by, Infinity);
+      if ( !made ) return false;
+      await made.update({ "system.carry": "held", "system.hands": 1 });
+    }
+    else await got.update({ "system.carry": "dropped" });
+    await m.update({ [`flags.${ID}.roll.disarmed`]: true });
+    const them = fromUuidSync(r.verdict.target), cord = (how === "cord") ? (await import("./parts.mjs")).tetheredBy(got) : null;
+    const text = cord ? game.i18n.format("SAGA.Part.hangs", { weapon: got.name, source: cord.name, name: by?.name ?? "" }) : D((how === "take") ? "disarmTaken" : "disarmed", { name: them.name, weapon: got.name, by: by?.name ?? "" });
+    await foundry.documents.ChatMessage.implementation.create({ speaker: m.speaker, content: `<p>${esc(text)}</p>` });
+    return true;
+  });
+  // The free attack a failed attempt gave has been made.
+  onRelay("disarmAnswered", async ({ message }, user) => { const m = game.messages.get(message), them = fromUuidSync(m?.flags?.[ID]?.roll?.verdict?.target ?? ""); if ( them?.testUserPermission(user, "OWNER") ) await m.update({ [`flags.${ID}.roll.disarmed`]: true }); });
+  // A disarm attempt: one that hit offers to knock the weapon away or, made unarmed, to take it; one that missed gives its target a free attack.
   Hooks.on("renderChatMessageHTML", (message, html) => {
     // (Rolled out of this viewer's sight, a blind roll: nothing is added that would tell of it.)
     if ( message.isContentVisible === false ) return;
     const r = message.flags?.[ID]?.roll;
-    if ( !r?.when?.includes("disarm") || (r.verdict?.kind !== "attack") || !standing(r).good || !r.verdict.target ) return;
-    const them = fromUuidSync(r.verdict.target), held = (them?.itemTypes?.weapon ?? []).filter(w => (w.system.carry === "held") && !w.system.natural);
-    if ( !held.length || html.querySelector("[data-saga-disarm]") ) return;
+    if ( !r?.when?.includes("disarm") || (r.verdict?.kind !== "attack") || !r.verdict.target || r.disarmed || html.querySelector("[data-saga-disarm]") ) return;
+    const them = fromUuidSync(r.verdict.target), by = fromUuidSync(r.actor ?? "");
+    if ( !them?.itemTypes ) return;
+    const offers = standing(r).good ? (heldOf(them).length ? ["drop", ...((r.when.includes("unarmed") && by?.isOwner && heldOf(them).some(w => !partOf(w))) ? ["take"] : [])] : [])
+      : (them.isOwner && strikesBack(r, by, them) && (turnKey(by) === (r.turn ?? ""))) ? ["strike"] : [];
+    if ( !offers.length ) return;
+    const words = { drop: ["disarm", { name: them.name }], take: ["disarmTake", { name: them.name }], strike: ["disarmFailed", { name: them.name, other: by?.name ?? "" }] };
     const box = document.createElement("div"); box.className = "saga-effect-card";
-    box.innerHTML = `<button type="button" data-saga-disarm>${esc(D("disarm", { name: them.name }))}</button>`;
+    box.innerHTML = offers.map(how => `<button type="button" data-saga-disarm="${how}">${esc(D(...words[how]))}</button>`).join("");
     (html.querySelector(".message-content") ?? html).append(box);
-    box.querySelector("button").addEventListener("click", async event => {
-      const now = (them.itemTypes.weapon ?? []).filter(w => (w.system.carry === "held") && !w.system.natural);
-      const { pickFrom } = await import("./picker.mjs"), got = (now.length === 1) ? now[0] : them.items.get((await pickFrom(now.map(w => ({ id: w.id, name: w.name, img: w.img, words: "" })), { title: D("disarm", { name: them.name }) }))?.id);
-      if ( !got ) return;
-      await relay("dropItem", { item: got.uuid });
-      event.target.disabled = true;
-      await foundry.documents.ChatMessage.implementation.create({ speaker: message.speaker, content: `<p>${esc(D("disarmed", { name: them.name, weapon: got.name }))}</p>` });
+    for ( const button of box.querySelectorAll("button") ) button.addEventListener("click", async () => {
+      const all = [...box.querySelectorAll("button")], how = button.dataset.sagaDisarm;
+      for ( const b of all ) b.disabled = true;
+      const done = (how === "strike") ? await strikeBack(message, by, them) : await disarmed(message, by, them, how);
+      if ( !done ) for ( const b of all ) b.disabled = false;
     });
   });
   // A fight begun by surprise: everyone on the scene is in it, and only the one who began it is ready.

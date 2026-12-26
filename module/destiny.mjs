@@ -184,6 +184,16 @@ export async function applyDestinyPenalty(actor) {
 /*  Fulfilling a destiny                        */
 /* -------------------------------------------- */
 
+/** The score boxes of a destiny, each starting on an ability of its own: one already offered above gives way to the next free. */
+export function differentScores(scores, keys = Object.keys(SAGA.abilities)) {
+  const taken = new Set();
+  return scores.map(({ m, index }) => {
+    const own = m.target.slice(6), key = (own && !taken.has(own)) ? own : keys.find(k => !taken.has(k)) ?? own;
+    taken.add(key);
+    return { m: { ...m, target: `score.${key}` }, index };
+  });
+}
+
 /**
  * The destiny is fulfilled: its permanent benefits begin, and the character may hand unspent Destiny
  * Points to allies, one each at most. What they keep cannot be spent until they have a new destiny.
@@ -201,7 +211,7 @@ export async function fulfilDestiny(actor) {
   const content = `<div class="saga-roll-dialog">
     <p class="hint" data-reward>${escape(D("fulfilHint", { name: active.name }))}</p>
     ${heirloomFields(actor, D("ownReward"))}
-    <div data-reward>${scores.map(({ m, index }) => `<div class="form-group"><label>${escape(D("pickAbility", { value: `${m.value > 0 ? "+" : ""}${m.value}` }))}</label><div class="form-fields">
+    <div data-reward>${differentScores(scores).map(({ m, index }) => `<div class="form-group"><label>${escape(D("pickAbility", { value: `${m.value > 0 ? "+" : ""}${m.value}` }))}</label><div class="form-fields">
       <select name="score.${index}">${abilities.map(a => `<option value="${a.key}"${m.target === `score.${a.key}` ? " selected" : ""}>${escape(a.label)}</option>`).join("")}</select></div></div>`).join("")}
     ${needsSkill ? `<div class="form-group"><label>${escape(D("pickSkill"))}</label><div class="form-fields">
       <select name="skill">${Object.keys(SAGA.skills).map(key => `<option value="${key}"${sys.chosenSkill === key ? " selected" : ""}>${escape(game.i18n.localize(`SAGA.Skill.${key}`))}</option>`).join("")}</select></div></div>` : ""}
@@ -209,8 +219,14 @@ export async function fulfilDestiny(actor) {
     ${allies.length ? `<fieldset><legend>${escape(D("handOver", { points }))}</legend>
       ${allies.map(a => `<label class="saga-tick"><input type="checkbox" name="give.${a.id}"><span>${escape(a.name)}</span></label>`).join("")}</fieldset>` : ""}
   </div>`;
+  // Scores raised each by itself are different ones: what one box holds, the others do not offer.
+  const apart = root => {
+    const boxes = [...root.querySelectorAll('select[name^="score."]')], sort = () => { for ( const box of boxes ) for ( const o of box.options ) o.disabled = boxes.some(other => (other !== box) && (other.value === o.value)); };
+    for ( const box of boxes ) box.addEventListener("change", sort);
+    sort();
+  };
   const picked = await foundry.applications.api.DialogV2.prompt({
-    window: { title: D("fulfilTitle"), icon: "fa-solid fa-star" }, classes: ["saga", "saga-roll-window"], position: { width: 460 }, content, render: (event, dialog) => wireHeirloomFields(dialog.element),
+    window: { title: D("fulfilTitle"), icon: "fa-solid fa-star" }, classes: ["saga", "saga-roll-window"], position: { width: 460 }, content, render: (event, dialog) => { wireHeirloomFields(dialog.element); apart(dialog.element); },
     ok: { label: D("fulfilButton"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object },
     rejectClose: false
   });

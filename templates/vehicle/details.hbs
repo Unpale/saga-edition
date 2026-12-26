@@ -38,7 +38,7 @@
     {{#if isStarship}}<label>{{localize "SAGA.Vehicle.speedStarship"}} <input type="number" name="system.speed.starship" value="{{system.speed.starship}}" min="0"></label>{{/if}}
     <label>{{localize "SAGA.Vehicle.maxVelocity"}} <input type="text" name="system.maxVelocity" value="{{system.maxVelocity}}"></label>
     <label>{{localize "SAGA.Vehicle.spaceCharacter"}} <input type="number" name="system.space.character" value="{{system.space.character}}" min="1"></label>
-    {{#if isStarship}}<label>{{localize "SAGA.Vehicle.spaceStarship"}} <input type="text" name="system.space.starship" value="{{system.space.starship}}"></label>{{/if}}
+    {{#if isStarship}}<label>{{localize "SAGA.Vehicle.spaceStarship"}} <input type="number" name="system.space.starship" value="{{system.space.starship}}" min="0"></label>{{/if}}
     <label>{{localize "SAGA.Vehicle.cover"}} <select name="system.cover">{{selectOptions covers selected=system.cover localize=true}}</select></label>
     <label class="wide">{{localize "SAGA.Vehicle.alsoKinds"}} <multi-select name="system.kinds">{{selectOptions kindChoices selected=alsoKinds}}</multi-select></label>
     {{#if ship}}<label data-tooltip="{{localize 'SAGA.Upkeep.usedTip'}}">{{localize "SAGA.Upkeep.used"}} <input type="checkbox" name="system.used" {{checked system.used}}></label>{{/if}}

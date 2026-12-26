@@ -35,6 +35,7 @@
       "temp": 0
     },
     "speed": 6,
+    "loadOwn": 22.5,
     "speeds": [],
     "languages": [],
     "senses": [],
@@ -76,9 +77,6 @@
       },
       "useTheForce": {
         "trained": true
-      },
-      "initiative": {
-        "misc": 10
       }
     },
     "notes": "<p>Medium Human Nonheroic 6/Jedi 1</p>"

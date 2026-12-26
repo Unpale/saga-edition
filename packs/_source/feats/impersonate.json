@@ -4,9 +4,11 @@
   "type": "feat",
   "img": "icons/svg/book.svg",
   "system": {
-    "prerequisites": [],
+    "prerequisites": [
+      "Skill Focus (Deception)"
+    ],
     "grantsFeats": [],
-    "requirements": "Shapeshift species trait, Skill Focus (Deception)",
+    "requirements": "Shapeshift species trait",
     "repeatable": false,
     "limit": "",
     "used": false,

@@ -54,7 +54,8 @@
     ],
     "description": "<p>Cuts off the droid's motor control without shutting it down when triggered with a droid caller. Attaching or removing it is a full-round action and a DC 10 Mechanics check. A bolted droid cannot upgrade or improve its skills. A droid with a Heuristic Processor can remove its own bolt as a standard action with a DC 20 Charisma check and then a DC 15 Mechanics check; if the Charisma check fails it must wait 24 hours to try again.</p>",
     "builtInWeapons": [],
-    "costBasis": ""
+    "costBasis": "",
+    "fitBy": "restrainingBolt"
   },
   "effects": [],
   "folder": null,

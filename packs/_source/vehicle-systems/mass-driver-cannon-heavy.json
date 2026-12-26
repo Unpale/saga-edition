@@ -55,7 +55,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>The heavier projectile cannon firing accelerated slugs instead of energy bolts. Because of its recoil it can only be mounted on a vehicle of Gargantuan size or larger.</p>"
+    "description": "<p>The heavier projectile cannon firing accelerated slugs instead of energy bolts. Because of its recoil it can only be mounted on a vehicle of Gargantuan size or larger.</p>",
+    "smallest": "gargantuan"
   },
   "effects": [],
   "folder": null,

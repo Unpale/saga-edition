@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Pistoleer",
-    "prerequisites": [],
-    "requirements": "Dual Weapon Mastery I",
+    "prerequisites": [
+      "Dual Weapon Mastery I"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

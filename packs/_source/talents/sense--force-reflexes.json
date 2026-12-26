@@ -6,9 +6,10 @@
   "system": {
     "tree": "Sense",
     "prerequisites": [
-      "Force Pilot"
+      "Force Pilot",
+      "Starship Tactics"
     ],
-    "requirements": "Starship Tactics",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

@@ -37,7 +37,9 @@
     "rules": [],
     "description": "<p>A belt with 10 pouches, each holding up to 0.5 kg, sold without contents.</p>",
     "stackable": false,
-    "size": "diminutive"
+    "size": "diminutive",
+    "slots": 10,
+    "slotWeight": 0.5
   },
   "effects": [],
   "folder": null,

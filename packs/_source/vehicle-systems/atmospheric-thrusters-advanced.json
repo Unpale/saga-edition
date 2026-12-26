@@ -56,7 +56,8 @@
     "action": "",
     "actionTimes": 1,
     "description": "<p>Raises the starship's maximum velocity and fly speed in a planet's atmosphere by 25%, rounded down to the nearest square of speed and 10 km/h. No effect on starship scale movement. Fits ships of Gargantuan size or smaller.</p>",
-    "speedPercent": 25
+    "speedPercent": 25,
+    "largest": "gargantuan"
   },
   "effects": [],
   "folder": null,

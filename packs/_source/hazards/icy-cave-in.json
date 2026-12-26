@@ -46,6 +46,7 @@
     "special": "",
     "description": "<p>Blocks of ice falling from the roof of a frozen cavern.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "staysOnMiss": true
   }
 }

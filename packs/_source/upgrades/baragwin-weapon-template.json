@@ -74,7 +74,16 @@
     "action": "",
     "actionTimes": 1,
     "improves": [],
-    "alters": [],
+    "alters": [
+      {
+        "field": "availability",
+        "how": "set",
+        "value": "illegal",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      }
+    ],
     "description": "<p>On a critical hit the weapon deals 1 extra die of damage, added after the multiplication. The weapon is illegal.</p>"
   },
   "effects": [],

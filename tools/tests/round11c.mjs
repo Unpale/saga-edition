@@ -27,7 +27,7 @@ eq("switched off, or a room that gives none", [level(room({ on: false }), [1, 2]
 
 // What hazards make of a room's ground.
 const sysOf = f => read(f).system, dense = sysOf("hazards/space-objects-dense"), hole = sysOf("hazards/black-hole"), trench = sysOf("hazards/enclosed-terrain");
-eq("plain ground", D.groundFrom([]), { rough: false, with: 0, against: 0, cover: false, pilotDc: 0, out: [], worse: [], worseBy: 0 });
+eq("plain ground", D.groundFrom([]), { rough: false, with: 0, against: 0, cover: false, pilotDc: 0, crash: null, out: [], worse: [], worseBy: 0 });
 eq("the three kinds of space objects", ["dense", "moderate", "sparse"].map(k => { const x = D.groundFrom([sysOf(`hazards/space-objects-${k}`)]); return [x.rough, x.cover]; }), [[true, true], [true, true], [true, true]]);
 eq("protrusions", D.groundFrom([trench, dense]).pilotDc, 5);
 // Weapons inside it: by their kind, and what homes in is a missile.

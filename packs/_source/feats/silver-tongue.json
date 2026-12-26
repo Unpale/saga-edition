@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Persuasion",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -52,7 +52,10 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "persuasion"
+    ]
   },
   "effects": [],
   "folder": null,

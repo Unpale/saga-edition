@@ -8,7 +8,7 @@
     "prerequisites": [
       "Mandalorian Glory"
     ],
-    "requirements": "Dexterity 13, proficient with the armor worn",
+    "requirements": "proficient with the armor worn",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -36,7 +36,15 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needScores": {
+      "str": 0,
+      "dex": 13,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    }
   },
   "effects": [],
   "folder": null,

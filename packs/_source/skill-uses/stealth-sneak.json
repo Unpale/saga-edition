@@ -41,46 +41,6 @@
         "value": -10,
         "to": "check",
         "auto": "movedOverDouble"
-      },
-      {
-        "label": "Size: Fine",
-        "value": 20,
-        "to": "check"
-      },
-      {
-        "label": "Size: Diminutive",
-        "value": 15,
-        "to": "check"
-      },
-      {
-        "label": "Size: Tiny",
-        "value": 10,
-        "to": "check"
-      },
-      {
-        "label": "Size: Small",
-        "value": 5,
-        "to": "check"
-      },
-      {
-        "label": "Size: Large",
-        "value": -5,
-        "to": "check"
-      },
-      {
-        "label": "Size: Huge",
-        "value": -10,
-        "to": "check"
-      },
-      {
-        "label": "Size: Gargantuan",
-        "value": -15,
-        "to": "check"
-      },
-      {
-        "label": "Size: Colossal",
-        "value": -20,
-        "to": "check"
       }
     ],
     "take10": true,

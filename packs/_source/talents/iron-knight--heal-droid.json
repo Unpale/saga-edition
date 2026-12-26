@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Iron Knight",
-    "prerequisites": [],
-    "requirements": "Vital Transfer",
+    "prerequisites": [
+      "Vital Transfer"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

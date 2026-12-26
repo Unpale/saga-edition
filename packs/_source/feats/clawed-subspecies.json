@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Quarren",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -27,6 +27,9 @@
     "actionTimes": 1,
     "givesWeapons": [
       "Claws"
+    ],
+    "needSpecies": [
+      "Quarren"
     ]
   },
   "effects": [],

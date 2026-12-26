@@ -39,6 +39,7 @@
       "temp": 0
     },
     "speed": 6,
+    "loadOwn": 6.5,
     "skills": {
       "initiative": {
         "trained": true

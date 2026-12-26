@@ -40,8 +40,17 @@ export function forceNullified(actor) {
   if ( actor.system.rules?.has?.("nullifiesForce") ) return actor;
   return tokensNear(token, 6).map(t => t.actor).find(a => a?.system?.rules?.has?.("nullifiesForce") && !a.statuses?.has("dead")) ?? null;
 }
-/** Asked before Force use: false when it is stopped. */
+/**
+ * Asked before Force use: false when it is stopped. Without Force Sensitivity there is no Use the Force check and no power: a player is
+ * refused, the GM told. (Asked twice for one roll, by the power and by its check: said once.)
+ */
+let lackSaid = { who: "", at: 0 };
 export function mayUseForce(actor) {
+  if ( actor?.system?.rules?.has && !actor.system.rules.has("forceSensitivity") ) {
+    if ( (lackSaid.who !== actor.uuid) || (Date.now() - lackSaid.at > 3000) ) ui.notifications.warn(C(game.user.isGM ? "insensitiveGM" : "insensitive", { name: actor.name }));
+    lackSaid = { who: actor.uuid, at: Date.now() };
+    if ( !game.user.isGM ) return false;
+  }
   const by = forceNullified(actor);
   if ( !by ) return true;
   ui.notifications.warn(C(game.user.isGM ? "nullifiedGM" : "nullified", { name: actor.name, by: by.name }));

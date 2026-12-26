@@ -98,6 +98,45 @@ export function liesIn(id, box, items) {
 }
 
 /* -------------------------------------------- */
+/*  Sold with things in it                      */
+/* -------------------------------------------- */
+
+/**
+ * What a container sold filled is once it is somebody's: the things in it, each for itself, and the container's own weight and price,
+ * which are what is left of the whole's.
+ * @param {object} system    The container's fields: comesWith, weight, cost, quantity
+ * @param {object[]} found   The entries it comes with, as plain data
+ * @returns {{goods: object[], weight: number, cost: number}|null}  null: nothing of it was found
+ */
+export function unpacked(system, found) {
+  const goods = [], named = x => String(x ?? "").trim().toLowerCase(), many = Math.max(1, system.quantity ?? 1);
+  let weight = 0, cost = 0;
+  for ( const c of system.comesWith ?? [] ) {
+    const entry = named(c.name) ? found.find(d => named(d.name) === named(c.name)) : null;
+    if ( !entry ) continue;
+    weight += (entry.system.weight ?? 0) * c.count; cost += (Number(entry.system.cost) || 0) * c.count;
+    const one = n => { const d = structuredClone(entry); delete d._id; d.system = { ...d.system, quantity: n, carry: "stowed" }; return d; };
+    if ( entry.system.stackable ) goods.push(one(c.count * many)); else for ( let i = 0; i < c.count * many; i++ ) goods.push(one(1));
+  }
+  return goods.length ? { goods, weight: Math.max(0, Math.round(((system.weight ?? 0) - weight) * 100) / 100), cost: Math.max(0, (Number(system.cost) || 0) - cost) } : null;
+}
+
+/** A container that comes with things in it reaches a character for the first time: they are put in it, and it is marked as unpacked (what is taken out later stays out). */
+async function unpack(item) {
+  const actor = item.parent;
+  if ( !["character", "npc"].includes(actor?.type) || (item.type !== "equipment") || !item.system.isContainer || !item.system.comesWith?.length || item.getFlag("saga-edition", "unpacked") ) return;
+  const names = item.system.comesWith.map(c => c.name.trim().toLowerCase()), found = [];
+  for ( const key of ["equipment", "weapons"] ) {
+    const pack = game.packs.get(`saga-edition.${key}`);
+    for ( const e of pack ? await pack.getIndex() : [] ) if ( names.includes(e.name.trim().toLowerCase()) ) { const doc = await pack.getDocument(e._id); found.push({ ...doc.toObject(), _stats: { compendiumSource: doc.uuid } }); }
+  }
+  const made = unpacked(item.system.toObject(), found);
+  if ( !made || !actor.items.has(item.id) ) return;
+  await item.update({ "system.weight": made.weight, "system.cost": made.cost, "flags.saga-edition.unpacked": true });
+  await actor.createEmbeddedDocuments("Item", made.goods.map(d => ({ ...d, system: { ...d.system, container: item.id } })), { sagaNoStack: true });
+}
+
+/* -------------------------------------------- */
 /*  From hand to hand                           */
 /* -------------------------------------------- */
 
@@ -120,10 +159,10 @@ async function askHowMany(item) {
 
 /**
  * A thing goes from one character to another: it leaves the giver, with all that is fitted to it and lies in it, and the taker
- * carries it. Of a stack, as many as are said. What is part of a body or of another thing is refused to a player.
+ * carries it. Of a stack, as many as are said (or `n`, where that is known). What is part of a body or of another thing is refused to a player.
  * @returns {Promise<Item|null>}  what the taker has now
  */
-export async function handOver(item, to) {
+export async function handOver(item, to, n = null) {
   const from = item.parent, L = (key, data) => game.i18n.format(`SAGA.Stack.${key}`, data);
   if ( !from.isOwner ) { ui.notifications.warn(game.i18n.format("SAGA.Cargo.notYours", { name: item.name })); return null; }
   const whole = partOf(item);
@@ -139,7 +178,7 @@ export async function handOver(item, to) {
     if ( whole === from ) { const data = item.toObject(); delete data._id; return (await to.createEmbeddedDocuments("Item", [data]))[0] ?? null; }
   }
   if ( !(countOf(item) > 0) ) { ui.notifications.warn(L("noneToGive", { name: item.name })); return null; }
-  const want = await askHowMany(item);
+  const want = n ?? await askHowMany(item);
   if ( !want || !from.items.has(item.id) ) return null;
   // (Some may have been used while the question stood open.)
   const { take, left } = divide(countOf(item), want), party = left ? [item] : withParts(item, from.items), ids = new Map(party.map(i => [i.id, foundry.utils.randomID()]));
@@ -163,6 +202,7 @@ export function registerStacks() {
     ui.notifications.warn(game.i18n.format("SAGA.Item.useOnlyRefused", { name: item.name }));
     return false;
   });
+  Hooks.on("createItem", (item, options, userId) => { if ( userId === game.user.id ) unpack(item); });
   // Before a piece of equipment is added to a character: if a stack of it is there already, the stack grows
   // and no new line is made.
   Hooks.on("preCreateItem", (item, data, options) => {

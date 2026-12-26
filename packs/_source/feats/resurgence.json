@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Endurance",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -33,7 +33,10 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "move",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "endurance"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Jump",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -65,6 +65,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "jump-dive-for-cover"
+    ],
+    "needSkills": [
+      "jump"
     ]
   },
   "effects": [],

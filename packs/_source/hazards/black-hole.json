@@ -63,6 +63,7 @@
       "turbolaser"
     ],
     "weaponsWorseBy": -20,
-    "inZone": "start"
+    "inZone": "start",
+    "staysOnMiss": true
   }
 }

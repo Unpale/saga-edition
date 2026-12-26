@@ -40,6 +40,7 @@
       "temp": 0
     },
     "speed": 9,
+    "loadOwn": 1,
     "skills": {
       "mechanics": {
         "trained": true

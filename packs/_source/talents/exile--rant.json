@@ -6,7 +6,7 @@
   "system": {
     "tree": "Exile",
     "prerequisites": [],
-    "requirements": "Trained in Persuasion",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -53,7 +53,10 @@
     "openTo": "",
     "action": "",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSkills": [
+      "persuasion"
+    ]
   },
   "effects": [],
   "folder": null,

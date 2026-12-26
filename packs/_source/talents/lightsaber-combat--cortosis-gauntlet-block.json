@@ -5,8 +5,11 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Lightsaber Combat",
-    "prerequisites": [],
-    "requirements": "Armor Proficiency (Light), Armor Proficiency (Medium)",
+    "prerequisites": [
+      "Armor Proficiency (Light)",
+      "Armor Proficiency (Medium)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

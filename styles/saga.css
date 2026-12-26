@@ -2306,6 +2306,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga.sheet.actor.npc .npc-purse { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
 .saga.sheet.actor.npc .npc-purse label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--saga-dim); }
 .saga.sheet.actor.npc .npc-purse input { width: 96px; }
+.saga.sheet.actor.npc .npc-purse input.own-load { width: 56px; }
 .saga.sheet.actor.npc .npc-abilities { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
 .saga.sheet.actor.npc .npc-abilities .ability { display: flex; flex-direction: column; gap: 2px; }
 .saga.sheet.actor.npc .npc-abilities .ability button { height: 28px; padding: 0; font-size: 12px; white-space: nowrap; }

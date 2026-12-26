@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Knowledge (Bureaucracy)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -49,6 +49,9 @@
     "grantsUses": [
       "gather-information-analysis",
       "gather-information-find-a-good-score"
+    ],
+    "needSkills": [
+      "knowledgeBureaucracy"
     ]
   },
   "effects": [],

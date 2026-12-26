@@ -6,7 +6,7 @@
   "system": {
     "tree": "Luka Sene",
     "prerequisites": [],
-    "requirements": "Trained in Use the Force",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -50,7 +50,10 @@
     "grantsUses": [
       "use-the-force-field-detection"
     ],
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSkills": [
+      "useTheForce"
+    ]
   },
   "effects": [],
   "folder": null,

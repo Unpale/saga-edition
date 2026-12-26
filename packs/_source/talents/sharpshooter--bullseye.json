@@ -7,9 +7,10 @@
     "tree": "Sharpshooter",
     "prerequisites": [
       "Draw a Bead",
-      "Precision Shot"
+      "Precision Shot",
+      "Sniper"
     ],
-    "requirements": "Sniper",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,

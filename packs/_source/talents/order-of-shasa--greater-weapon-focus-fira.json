@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Order of Shasa",
-    "prerequisites": [],
-    "requirements": "Weapon Focus (Fira)",
+    "prerequisites": [
+      "Weapon Focus (Fira)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

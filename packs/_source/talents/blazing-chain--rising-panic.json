@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Blazing Chain",
-    "prerequisites": [],
-    "requirements": "Force Sensitivity, Dark Side Score 1 or more",
+    "prerequisites": [
+      "Force Sensitivity"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -50,7 +52,8 @@
     "grantsUses": [
       "use-the-force-rising-panic"
     ],
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needDarkSide": 1
   },
   "effects": [],
   "folder": null,

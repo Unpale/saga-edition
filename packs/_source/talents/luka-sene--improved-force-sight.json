@@ -6,7 +6,7 @@
   "system": {
     "tree": "Luka Sene",
     "prerequisites": [],
-    "requirements": "Miraluka, Trained in Use the Force",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -39,7 +39,13 @@
     "forceTalent": true,
     "openTo": "",
     "action": "swift",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "useTheForce"
+    ],
+    "needSpecies": [
+      "Miraluka"
+    ]
   },
   "effects": [],
   "folder": null,

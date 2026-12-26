@@ -34,7 +34,8 @@
         "dc": 26,
         "requires": "",
         "text": "Lessens a throw by the whirlwind: half damage on a hit, one-quarter on a miss.",
-        "ends": false
+        "ends": false,
+        "cuts": "half"
       },
       {
         "skill": "perception",
@@ -73,6 +74,7 @@
         "setsHazard": "",
         "attackMore": 0
       }
-    ]
+    ],
+    "staysOnMiss": true
   }
 }

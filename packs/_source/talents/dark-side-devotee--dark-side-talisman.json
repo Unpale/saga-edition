@@ -31,7 +31,8 @@
               "lightSidePower"
             ]
           }
-        ]
+        ],
+        "takesPlaceOf": "Dark Side Talisman"
       },
       {
         "label": "Talisman: Fortitude Defense",
@@ -48,7 +49,8 @@
               "lightSidePower"
             ]
           }
-        ]
+        ],
+        "takesPlaceOf": "Dark Side Talisman"
       },
       {
         "label": "Talisman: Will Defense",
@@ -65,7 +67,8 @@
               "lightSidePower"
             ]
           }
-        ]
+        ],
+        "takesPlaceOf": "Dark Side Talisman"
       }
     ],
     "grantedSkills": [],

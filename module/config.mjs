@@ -44,6 +44,9 @@ SAGA.skills = {
 
 SAGA.trainedBonus = 5;
 SAGA.skillFocusBonus = 5;
+/** Skills no 20 is taken on, unless something of the character's own says so of that skill. */
+SAGA.noTake20 = ["acrobatics", "climb", "deception", "gatherInformation", "initiative", "knowledgeBureaucracy", "knowledgeGalacticLore", "knowledgeLifeSciences", "knowledgePhysicalSciences", "knowledgeSocialSciences",
+  "knowledgeTactics", "knowledgeTechnology", "persuasion", "pilot", "ride", "stealth", "swim", "treatInjury", "useTheForce"];
 
 /**
  * The condition track, from normal (step 0) to helpless (step 5).
@@ -144,7 +147,7 @@ SAGA.rules = ["cannotBeAided", "arctic", "iceGrip", "trackDoublesWill", "natural
   // proficiency; withdrawing at full speed from one it dodges.
   "gentleImplants", "improvisedProficient", "slipsAway",
   // Aboard a craft: its damage put off to the end of the round; an answer to a wingman being hit, and to a craft that leaves its side.
-  "openMind", "noBolt", "untrainedKnowledge", "noForcePoints", "noLightSide", "modifiesBuilt", "hazeStays", "holdTogether", "wingmanRetribution", "noDexterity", "poisonDeniesDex", "quickTrigger"];
+  "openMind", "noBolt", "untrainedKnowledge", "noForcePoints", "noLightSide", "modifiesBuilt", "hazeStays", "holdTogether", "wingmanRetribution", "noDexterity", "poisonDeniesDex", "persistentOverThreshold", "lockedAccess", "quickTrigger"];
 
 /** Skill challenges: successes for each complexity, the failures that end one, and the DCs by challenge level. */
 SAGA.challenge = { successes: [5, 8, 11], failures: 3, aidDc: 10, aid: 2, aidMost: 10, costs: ["none", "wind", "force", "condition", "damage"],
@@ -466,7 +469,7 @@ SAGA.actions = ["", "fullRound", "standard", "move", "swift", "reaction", "free"
  *   melee, ranged, unarmed, lightsaber, exotic, light, oneHanded, twoHanded (held in two hands),
  *   doubleWeapon, ion, and the damage it deals: energy, bludgeoning, piercing, slashing
  */
-SAGA.modifierWhen = ["movedTwo", "awayTwo", "awayThree", "hitBefore", "hitBeforeMelee", "hitBeforeRanged", "firstHit", "beatsFortitude", "softCover", "natural1", "natural20", "damagedByMe", "dealerAlly", "notProficient", "selfBuilt", "attuned", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
+SAGA.modifierWhen = ["overThreshold", "movedTwo", "awayTwo", "awayThree", "hitBefore", "hitBeforeMelee", "hitBeforeRanged", "firstHit", "beatsFortitude", "softCover", "natural1", "natural20", "damagedByMe", "dealerAlly", "notProficient", "selfBuilt", "attuned", "coupDeGrace", "aim", "autofire", "stun", "area", "thrown", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm",
   "pointBlank", "beyondPointBlank", "adjacent", "cover", "flanking", "targetFlatFooted", "targetProne", "targetHelpless", "targetDroid", "targetHasDr", "targetShielded", "noDarkSide", "hasDarkSide", "targetVehicle", "targetForce", "targetNotActed", "firstOnTarget", "targetNotAttacked", "targetUnaware", "surpriseRound", "intoMelee",
   "allyAdjacent", "allyNearTarget", "allyBoth", "followerArmed", "followerAutofire", "noAllyCloser", "shortOrCloser",
   "targetNotAttackedMe", "targetNotAttackedLately", "targetDamagedLately", "targetDamagedByAlly", "targetDamagedAlly", "missedTargetLately", "provokedByMove",
@@ -642,7 +645,9 @@ SAGA.droidFit = {
  * penalty for a feat or talent. transfer: the DC by chassis, the droid's own Intelligence check and what failing it costs. quirk: by how much a repair
  * must beat its DC for a hardware quirk to stay gone, when it comes back otherwise (days), and the DC to take a software quirk out without a wipe.
  */
-SAGA.droidWork = { reprogram: { skillPackage: 100, package: 1000, featPenalty: -5 }, transfer: { same: 20, degree: 25, other: 35, intDc: 15, intLoss: "1d6" }, quirk: { forGood: 10, backIn: "1d12", softwareDc: 30 } };
+SAGA.droidWork = { reprogram: { skillPackage: 100, package: 1000, featPenalty: -5, featMinutes: 30 }, transfer: { same: 20, degree: 25, other: 35, intDc: 15, intLoss: "1d6" }, quirk: { forGood: 10, backIn: "1d12", softwareDc: 30 } };
+/** Systems put on and taken off by a use of their own (its key), and not by the checks of their category: a droid system's `fitBy`. */
+SAGA.droidFitBy = { restrainingBolt: "mechanics-attach-or-remove-restraining-bolt" };
 SAGA.droidUses = { mechanics: "mechanics-modify-droid", useComputer: "usecomputer-install-droid-processor", maintenance: "endurance-droid-maintenance" };
 /** The kinds of appendage, and the unarmed damage of each on a droid of each size ("-": it cannot strike). */
 SAGA.appendages = ["probe", "instrument", "tool", "claw", "hand"];
@@ -935,6 +940,8 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   "cover.more", "cover.max", "notice.within",
   // The reach one threatens with a ranged weapon; aiming provokes nothing; a weapon not in hand drawn as part of the attack.
   "threat.ranged", "aim.safe", "attack.draws",
+  // A failed attempt to disarm gives its target no free attack.
+  "disarm.safe",
   // A damage roll at its most; a die more after stun damage is halved; bonuses of a type left out of the defense a check is set against.
   "damage.max", "damage.afterStun", "ignore.insight", "ignore.morale",
   // A grapple won: the other's Strength modifier as damage; steps for a pin that crushes.
@@ -1152,9 +1159,9 @@ SAGA.upgrades = {
    */
   alter: {
     fields: {
-      weapon: ["damage", "damage2", "damageType", "damageTypeAlt", "damageTypeMode", "stunDamage", "ammoCapacity", "ranges", "range", "accuracy", "stun", "autofire", "single", "ion", "stock", "critRange", "exotic", "rangeBandsLost", "shortNoPenalty", "reach", "areaRadius", "size", "weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak", "skillBonus"],
-      armor: ["reflex", "fortitude", "maxDex", "armorType", "weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak", "skillBonus"],
-      equipment: ["weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak", "skillBonus", "intelligence"]
+      weapon: ["damage", "damage2", "damageType", "damageTypeAlt", "damageTypeMode", "stunDamage", "ammoCapacity", "ranges", "range", "accuracy", "stun", "autofire", "single", "ion", "stock", "critRange", "exotic", "rangeBandsLost", "shortNoPenalty", "reach", "areaRadius", "size", "weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak", "skillBonus", "availability"],
+      armor: ["reflex", "fortitude", "maxDex", "armorType", "weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak", "skillBonus", "availability"],
+      equipment: ["weight", "upgradeSlots", "objectDr", "objectHp", "objectThreshold", "objectStrength", "objectBreak", "skillBonus", "intelligence", "availability"]
     },
     // The words on the bonus a "skillBonus" line gives an item that had none: when it counts.
     withIt: "Checks made with this device",
@@ -1322,7 +1329,7 @@ SAGA.vehicleRules = {
   defensive: { attacks: { reflex: 2, trained: 5, gunners: -5 }, noAttacks: { reflex: 5, trained: 10, gunners: -10 } },
   gunnersHindered: -5, dogfight: -5, ram: -10, allOutSpeed: 4, stoppedDex: -5, lockedAgain: -5, temptDc: 10,
   increaseSpeed: { dc: 20, every: 5 }, avoidCollision: 15, recharge: { dc: 20, amount: 5 }, regulate: { dc: 20 }, aid: { dc: 10, bonus: 2 },
-  feintUntrained: -5, sensors: { perSquares: 10, penalty: -5 }, comms: { dc: 5, jammedDc: 30, use: "use-computer-use-communications" },
+  feintUntrained: -5, feintDull: { below: 3, penalty: -5 }, sensors: { perSquares: 10, penalty: -5 }, comms: { dc: 5, jammedDc: 30, use: "use-computer-use-communications" },
   notProficient: -5, strafe: { min: 5, max: 10 }, tractor: { pull: 10, pullStarship: 1 }, snare: { collision: 2 }, group: { bonus: 2, max: 6 },
 
   // Aboard: what talents change of the numbers above.

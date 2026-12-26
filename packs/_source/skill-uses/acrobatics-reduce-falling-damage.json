@@ -21,11 +21,13 @@
     "dcs": [
       {
         "label": "Shorten a fall by 3 m",
-        "dc": 15
+        "dc": 15,
+        "cuts": "fall"
       },
       {
         "label": "Halve damage from a falling object",
-        "dc": 15
+        "dc": 15,
+        "cuts": "half"
       },
       {
         "label": "Guide your descent on a long fall",
@@ -53,6 +55,7 @@
       }
     ],
     "description": "<p>Treat a fall as 3 meters (2 squares) shorter when working out falling damage, and a further 3 meters shorter for every 10 points by which you beat the DC; if you then take no damage you land on your feet. A DC 15 check also halves damage from a falling object that strikes you. On a long fall, a DC 20 check lets you steer your landing by 1 square for every 60 meters (40 squares) fallen, with GM circumstance adjustments.</p>",
-    "common": true
+    "common": true,
+    "cuts": "fall"
   }
 }

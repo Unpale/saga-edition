@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Control",
-    "prerequisites": [],
-    "requirements": "Rebuke Force power",
+    "prerequisites": [
+      "Rebuke"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

@@ -8,7 +8,7 @@
     "prerequisites": [
       "Notorious"
     ],
-    "requirements": "Trained in Persuasion",
+    "requirements": "",
     "repeatable": false,
     "limit": "day",
     "used": false,
@@ -51,6 +51,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "persuasion-small-favor"
+    ],
+    "needSkills": [
+      "persuasion"
     ]
   },
   "effects": [],

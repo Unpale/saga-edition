@@ -6,7 +6,7 @@
   "system": {
     "tree": "Jedi Instructor",
     "prerequisites": [],
-    "requirements": "At least 1 talent from the Lightsaber Combat, Duelist or Lightsaber Forms talent trees",
+    "requirements": "",
     "repeatable": true,
     "limit": "day",
     "used": false,
@@ -47,7 +47,13 @@
     "openTo": "",
     "action": "standard",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needTalentTrees": [
+      "Lightsaber Combat",
+      "Duelist",
+      "Lightsaber Forms"
+    ],
+    "needTalents": 1
   },
   "effects": [],
   "folder": null,

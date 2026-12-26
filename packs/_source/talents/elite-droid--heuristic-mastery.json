@@ -6,7 +6,7 @@
   "system": {
     "tree": "Elite Droid",
     "prerequisites": [],
-    "requirements": "Wisdom 15",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -67,7 +67,15 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needScores": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 15,
+      "cha": 0
+    }
   },
   "effects": [],
   "folder": null,

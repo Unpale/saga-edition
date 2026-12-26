@@ -34,7 +34,7 @@
     "maxVelocity": "1,100 km/h",
     "space": {
       "character": 4,
-      "starship": "1 square"
+      "starship": 1
     },
     "cover": "total",
     "crew": 1,
@@ -59,21 +59,24 @@
         "role": "copilot",
         "label": "Astromech socket",
         "actor": "",
-        "cover": "cover"
+        "cover": "cover",
+        "socket": true
       },
       {
         "id": "112ee535",
         "role": "systemOperator",
         "label": "Astromech socket",
         "actor": "",
-        "cover": "cover"
+        "cover": "cover",
+        "socket": true
       },
       {
         "id": "cec6bcf5",
         "role": "engineer",
         "label": "Astromech socket",
         "actor": "",
-        "cover": "cover"
+        "cover": "cover",
+        "socket": true
       }
     ],
     "notes": "<p>With its droid aboard: Mechanics +13, Use Computer +13.</p>",

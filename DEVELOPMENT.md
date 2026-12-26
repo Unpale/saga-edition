@@ -351,7 +351,7 @@ its own margin reaches) and `addsDamage` (dice a paid option adds to the power's
 defense with several creatures targeted makes `flags.roll.area` rows, one per creature, as an area attack does. A
 creature is weighed by `judgePower` (force.mjs): its defense with what it has against this roller and these kinds of effect, its immunities, `sizeBonus` (Large +5 to Colossal +50, where the power says so), and for `areaAttack` powers `areaOutcome` with cover and Evasion. A power with `area` (cone, square, burst) is placed on the map first (`placeArea`) and targets whoever is inside; cover is then counted from the centre of a square or burst, from the user for a cone (no under-10 rule, no natural 20: the check is not an attack roll). A
 power with `area: around|adjacent` targets `tokensNear` (cover.mjs; a diagonal counts two), narrowed by `areaWho`. `maintain` (an action) lets `usePower(actor, item, { maintain: true })` run: no new use, no Force Point option, a new check, and a marker effect on the user (`flags.maintains`, until the end of its next turn) that the sheet reads to show the Maintain button; `maintainHurt` makes `applyDamageTo` say the DC. A power used again on the same creature renews its effect (applyTo). A
-power's whole result is worked out by `settlePower` (force.mjs), when it is used and again after a Force Point or a reroll (its context is kept in `flags.power.ctx`). `damageWhen` (turnStart, userTurnEnd) holds the dice in `flags.pulse` on the user's marker during a fight; an `updateCombat` hook on the GM's client rolls them on a card of their own (`pulse`). An effect with a duration made during a fight needs a whole `start` (`startFor` in effects.mjs): a partial one is refused by Foundry and nothing is created. `sweepOverdue` removes effects counted in rounds that Foundry missed. Effects a roll gives to creatures the roller does not own go through the `applyEffects` relay to the GM. An effect's `whenKept` limits it to the first use or to keeping the power going. A
+power's whole result is worked out by `settlePower` (force.mjs), when it is used and again after a Force Point or a reroll (its context is kept in `flags.power.ctx`). `damageWhen` (turnStart, userTurnEnd) holds the dice in `flags.pulse` on the user's marker during a fight; an `updateCombat` hook on the GM's client rolls them on a card of their own (`pulse`); `pulseOver` says when it has run out, and what falls at the end of its user's turn falls at the end of the last one too. A result under a power's first tier (`reachesFirst`) leaves no marker, so there is nothing to keep going, whatever defense it beat. An effect with a duration made during a fight needs a whole `start` (`startFor` in effects.mjs): a partial one is refused by Foundry and nothing is created. `sweepOverdue` removes effects counted in rounds that Foundry missed. Effects a roll gives to creatures the roller does not own go through the `applyEffects` relay to the GM. An effect's `whenKept` limits it to the first use or to keeping the power going. A
 skill use with `repeatPenalty` costs that much more for every use since the character's last turn began; uses sharing a `repeatGroup` count together (actor flag `repeats`, cleared in `beginTurn` and when the fight ends; counted in a fight only). A force regimen's check carries the tag "force regimen". A
 note of what a creature is under is posted as its turn begins (`module/remind.mjs`, called from `beginTurn`): its statuses with their rule (`SAGA.Remind.status.<id>` in the language file; a status without a line there is only named), its place on the condition track, and its effects with when they end; to the GM alone for a creature no player runs. An effect's `userDamage` is damage the user takes for what it heals (`@healed`), `isCost` marks a power's price put on its user whenever the power works, and a paid option with `waivesCost` spares both. What an effect does at once (steps, healing, the user's damage) is remembered per roll in `flags.power.ctx.given`, so a total raised afterwards adds only the difference. When a power's marker goes (`deleteActiveEffect`), what the power gave goes with it: everything when it was broken off (`sagaEnd`), only what lasts from turn to turn when it lapsed; replacing the marker passes `sagaKeep`. Foundry holds a round-counted duration in seconds when the effect's fight is not the one in view, and Infinity for none: use `roundsOf`. After changing a module, the browser may serve the old one on a plain reload: fetch it with `cache: "reload"` first. A
 power with `attacks` puts that many "Lightsaber attack" buttons on its card once a result is reached (`flags.power.attacks` / `attacksMade`; `powerAttack` in force.mjs). Each opens the attack dialog for a lightsaber in hand through `rollWeaponAttack(..., { granted: { tags } })`: no action of its own, and the roll carries the power's name as a tag (kept in `flags.roll.tags`, so the damage roll has it too). What the power gives those attacks is a modifier with `onlyFor: [the power's name]`, so it touches no other attack; one of kind `rollTwice` tied this way is how the attack is rolled, not an option (it must have no `when`, or it is not offered at all). A
@@ -387,6 +387,11 @@ named input (chips are check boxes and radios drawn as chips).
   Triple Attack have 1, with `confirm` and `when: fullAttack`); and one with the other weapon in hand, or the other
   end of a double weapon, when "Two weapons" is on. Those options go to rollModifiers as `sources`
   (`choices.confirmed`) so their penalty is weighed with the other several-attack penalties.
+- `tooFar` says why an attack does not get to its target (reach, the weapon's range, the stun setting's 6 squares): asked before anything
+  is paid, by the window and the quick roll alike; a player is refused, the GM warned. Not for areas, a parry or a weapon the Force holds
+  up. On stun the window has no range to pick, only how far the target is (`farText`).
+- `atOne`: an option of area shape `each` with size 1 (Burst Fire) is one attack at one creature. No area is placed, so a natural 20,
+  aiming, cover and concealment count as for any single attack.
 - `sumAttack` and `damageOf` work out each line of the preview the way rollCheck and rollWeaponDamage will.
   `tradesFor` (effects.mjs) gives the amount effects that touch the roll; `tradeDelta` previews an amount not yet in
   force from `trade.collect(amount)`, and `setTrade` puts it in force on Roll.
@@ -596,6 +601,17 @@ Offline test: `tools/tests/hud.mjs`.
   what a locked level rests on (`heldByLock`, `preDeleteItem` in forcepoints.mjs), and a choice whose item is gone counts as
   empty. Hit points follow the levels (`hitPointsAfter`, `registerLevels` in forcepoints.mjs): current ones go up and down with
   a change of the history, and while no level is locked a character who has all of theirs keeps all of them, whatever changes the most.
+- `needs.mjs`: what a feat or talent asks for, from its fields (`needFields` in data/item.mjs, with `prerequisites`): names ("A | B", a choice in
+  brackets, a Force power, a species' ability such as Rage), scores, base attack, level, trained skills (`anySkill`: one is enough), species, a droid or
+  not, Dark Side Score, talents of a tree, techniques. `needsUnmet(needsOf(system), needsWho(actor))` says what is lacking, `needWords` puts it in
+  words, `mayGoOn` refuses a player and asks the GM. Used by the level history (base attack and level as they were at that level: `whoAtLevel`),
+  by whatever brings a feat or talent onto a character's sheet (`#mayTake`: also known already, tree not open, no level with a place left:
+  `openPlaces`, `hasRoom`), by `talentpicks`, `holocron`, `apprentice` and, for the named ones only, `temptation`. `requirements` holds only what has no
+  field and is shown, not checked. The data was read once by tools/authoring/gen-needs.mjs. A class's `bonusFeatList` may name a feat for one choice
+  ("Weapon Proficiency (Pistols)"): it is offered so and comes with that choice. Skill Focus on an untrained skill (box or feat) is refused a player,
+  said to the GM (`registerNeeds`). Tests: tools/tests/fixr1.mjs.
+- Without Force Sensitivity there is no Use the Force check and no power (`mayUseForce` in creatures.mjs, asked by `promptCheck`, `rollUse` and
+  `usePower`). Skills no 20 is taken on: `SAGA.noTake20`. A character with only nonheroic levels has no second wind of its own.
 - `prestige.mjs`: requirements and features of prestige classes, all from the class item's fields.
 - `registry.mjs`: feats held by name.
 - `force.mjs`, `forcepoints.mjs`: techniques, secrets, regimens, traditions; Force Points.
@@ -613,7 +629,10 @@ Offline test: `tools/tests/hud.mjs`.
 - **From hand to hand** (`handOver` in `stacks.mjs`): gear dropped on another character's sheet leaves the giver, with what is fitted to
   it and lies in it (`withParts`, `takenData` of loot-rules.mjs); a stack asks how many. What is part of a body or fitted to something
   is refused to a player. An implant has no place among the gear: its row stands under In the Body.
-- **Carrying** (`carry.mjs`): load from Strength and size; containers with a capacity. `liesIn` (stacks.mjs) keeps two containers from lying in each other.
+- **Carrying** (`carry.mjs`): load from Strength and size; containers with a capacity. `liesIn` (stacks.mjs) keeps two containers from lying in each other. `noRoomIn` says why a thing does
+  not go in one: what already lies in it at any depth (`fullWeight`) against its `capacity` and that of whatever it lies in, and its `slots` with the most one may weigh (`slotWeight`) or
+  the size a weapon may be (`slotTiny`). A container with `comesWith` (things by name, and how many) is unpacked as it first reaches a character (`unpack` in stacks.mjs, flag `unpacked`): the
+  things lie in it, and its own weight and price become what is left. Those things always fit its slots. Tests: tools/tests/fixr4.mjs. `loadOwn` on the actor (NPC sheet, Equipment tab, "Printed gear") is the weight of the gear its printed figures were worked out with: it is taken off what is carried.
 - **Upgrades** (`upgrades.mjs`): slots, fitting, removing, stripping, enlarging. See below.
 - **Workshop** (`workshop.mjs`): the window for all of the above, per item, opened from the wrench icon.
 - **History** (`history.mjs`): a log on the item. `today()` is the date its lines and the ledger's carry: the world clock's day (`dayWord`).
@@ -682,8 +701,9 @@ This is the most intricate area and the most recently built.
   `_source` ignoring those before using `--force`; that was done for `classes` on 2026-12-12.
 - Fitting: `fitUpgrade(actor, upgrade, hostId, { byHand, quiet, rough })`. Returns `"refused"` (does not
   go on), `"cancelled"` (dialog closed), `"failed"`, or truthy on success. `hostId: ""` removes.
-- Check and time: `fitNeed(u, price)`. An upgrade with `fitDc` (a Tech Specialist modification) uses its
-  own DC and a day per `fitDaysPer` credits; any other goes by `SAGA.upgrades.install`.
+- Check and time: `fitNeed(u, price)`. An upgrade with `fitDc` uses its own DC, with a day per `fitDaysPer` credits
+  (a Tech Specialist modification: `isMade`) or its own `fitTime` (the Helmet Package); any other goes by `SAGA.upgrades.install`. `removeNeed` is for taking it off.
+- `alters` may set `availability` to a rating (a template that makes an item illegal). A licence held for the item lapses with it (`hostChange`) and is back once the part is off.
 - Price: `priceOf(upgrade, itemCost)` in `workshop.mjs` (`cost` + `costShare` % of the item, at least
   `costMin`). Scratch-built doubles it. A failed fitting leaves the part loose with a `retry` flag and
   the next try costs half.
@@ -745,7 +765,14 @@ GM settings in recovery.mjs's list, read as `SAGA.options`. A skill use with `on
 Saber lock: a use with `lockOnTie` (Block) whose check equals the attack exactly (sabers.mjs). Droid quirks: the 0-hit-point
 roll sets `quirkDue`; a use with `bringsQuirk` (Repair, Salvage) or the sheet's own Repair (`repairDroid`) then gives the GM a card to roll on the quirk table or choose;
 `wipesQuirks` (Memory Wipe) takes software quirks (`origin` on the quirk). Reactivating and salvaging are skill uses;
-salvage's `price` (a formula, @cost the droid's) is paid as it is made. A repair ends a reactivation's limits.
+salvage's `price` (a formula, @cost the droid's) is paid as it is made. A repair ends a reactivation's limits. The rule `persistentOverThreshold` (Faulty Wiring) makes a
+step from damage over the threshold persistent (damage.mjs); the `when` tag `overThreshold` ties a `damageTaken` line to such damage.
+
+**What a use may not be made on** (`refusedOn` and `untrainedDroid` in droid.mjs, asked by `rollUse`; a player is refused, the GM warned): a `targetKind` living or droid
+that does not fit, a creature with the use's `barredByRule` while it is not helpless (Locked Access: the rule `lockedAccess`), healing on a destroyed droid; and a droid without a
+heuristic processor at a skill it is not trained in, unless the GM or a rule called for the check (`call`). `planDroidWork` wants the droid shut down for reprogramming and for a wipe.
+A wipe asks which trained skills go and, where no history of the levels says, the hit points left. A droid system with `fitBy` (SAGA.droidFitBy) is put on and taken off by a use of
+its own in place of its category's checks (a restraining bolt). A natural weapon, a droid's appendage among them, needs no proficiency.
 
 ### Techniques and secrets
 
@@ -770,7 +797,9 @@ A plain effect of a power that goes on whoever it works against needs `atResult`
 - Fighting defensively: `chooseDefense` (effects.mjs), a key on the HUD bar; the first attack after brings the bonus down.
 - Thrown: a single weapon is marked dropped; one of a stack goes to a dropped line (stacks.mjs `dropOne`), unless it has an
   area (a grenade). Dropped lines stack only with dropped; picked up, a pile rejoins its stack. A disarm that hits offers to
-  knock the weapon away (deeds.mjs).
+  knock the weapon away, or made unarmed to take it (relay `disarm`: `handOver` on the GM's client, then held). One that misses offers
+  whoever plays its target the free attack, until the attacker's turn is over: not from range, nor where the attacker has the modifier
+  target `disarm.safe` (Improved Disarm). Either is done once: `flags.roll.disarmed` (deeds.mjs).
 - Weapons: forms take `formAction` and `shots` (times the shots); `stunShots`; `primeDice`/`primeShots` with an effect
   `primesWeapon`. A form's area "square" is the 2x2 autofire square.
 - Powers: own effects marked `optional` are picked in the dialog; `onlyKind` "mechanical" is a droid or a vehicle.
@@ -1027,7 +1056,8 @@ The third step makes the sheet agree with the block. The system computes defense
 itself, so after a build the differences are measured in a running world (for every actor of the pack:
 `listed` minus the prepared total), written as JSON into a journal entry named `ZZ npc-fixes`, read back with
 the world shut down by `read-npc-fixes.mjs` (which adds to `npcs/npc-fixes.json`), and applied by `gen-npcs.mjs
---overwrite` as `misc` (a beast's Reflex difference as `naturalArmor`). After that pass all 508 matched. If
+--overwrite` as `misc` (a beast's Reflex difference as `naturalArmor`). The same file holds what makes the speed the printed one: `speed`
+(the base behind a speed printed in armor that slows), `armorNotSlow` (printed at full speed in it) and `loadOwn` (gear that would be a heavy load). After that pass all 508 matched. If
 the system's arithmetic for defenses or skills changes, run the measuring again; the snippet is the one
 that compares `a.system.defenses[k].total` with `a.flags[ID].listed[k]` over `pack.getDocuments()`.
 `packs/build.mjs npcs` needs `--force` once Foundry has opened the pack, for the same reason as `classes`.
@@ -1053,6 +1083,7 @@ where the one running the defender is the one grappling, otherwise by its button
 takes back the holds and the prone of an earlier win first. A holder's `moveToken` moves what it holds by the same distance
 (`sagaPushed`). The attack a grapple begins with takes its action; only one that begins with no attack takes it by itself. `takeAction` (turn.mjs) stops a pinned player creature and warns the GM. The flag `grappleUsed` { round, kind } says
 when Pin and Trip meet in one round.
+Moving a held creature refuses a player and warns the GM; taken out of the reach of whoever holds it, it is held no longer (`endOutOfReach`).
 
 Vehicles: `system.kinds` (kinds it counts as besides `kind`; `SAGA.craftKinds(actor)`, `SAGA.craftIs(actor, "dogfight"|"flies"|"starship")`
 are what every check of a kind uses, and a modifier's `craft` matches any of them); `system.speeds` (other ways of moving: walk, fly, swim,
@@ -1271,6 +1302,18 @@ unless it is run with `--homebrew`); `gen-poison-links.mjs` set `hazard` on the 
 
 ### Explosives on the map (`explosives.mjs`)
 
+A mine with `ownDc` is laid loose on its own trigger too, and armed by a Mechanics check against that DC, part of the action that sets it; failed, it lies there harmless and the check may be
+made again. (One without it is armed as it is put down.)
+
+### What a weapon's area leaves behind (`clouds.mjs`)
+
+Weapon fields `leavesCloud` (a kind of `SAGA.concealmentKinds`), `leavesRounds` and `leavesHazard` (a hazard by name). As the attack's card is made, the GM's client (relay `cloudLay`) puts a
+Region with a Concealment behavior over the squares of its area, flag `cloud`: { message, hazard, end }. The clock takes it away at its end; whoever begins a turn in it is attacked by the hazard
+(`turnInCloud`).
+
+A weapon's own effect set off by its attack (`trigger` attack: everybody the area reached; landed: those it hit) is offered on its card, an area attack's for all of them at once
+(`takeForArea` in triggers.mjs; `rollsGrapple`: each makes a Grapple check against the attack first). The rows of an area attack that deals no damage say who is in the area, not a share of damage.
+
 An explosive or a mine (a hazard whose `explosive` is set) is put down from the gear's Use, by dragging it from a sheet, or by the GM from a compendium. It is a
 Region over the squares of its blast; everything known of it is in `flags.saga-edition.explosive` (listed at the top of the file). Set by a timer, a trigger or a mine's
 own trigger. The player's client asks and rolls, the GM's judges through the roll's `call` (`explosive:<scene>:<region>:set|disarm`), and again when a total is raised.
@@ -1417,7 +1460,7 @@ Steps are the workshop's (`openWorkshop(W, item, { onPlan })` hands them over) p
 `state`, `charged`, `aids` and, with the calendar on, `roll` (`{ total | totals, dc, by, ready }`).
 
 - Money: `nextPrice`, `totals`, `refunds` (pure, tested in `tools/tests/stn.mjs`). A try at a step needs its price
-  free in the project. Credits go back when a project ends, oldest contribution used first; for a character
+  free in the project. A project ended after a check was rolled, before its day is over, has had that try's price (`withRolled`). Credits go back when a project ends, oldest contribution used first; for a character
   the user does not own they wait in `refunds` and `claim()` pays them (the GM's client, or the owner's).
 - Checks: `work()` is the crafter's (rolled, or taken at 10 through `rollCheck` with `choices.mode`), `assist()`
   an assistant's against `SAGA.downtime.aid`. `settleStep()` does what the result means, calling `fitUpgrade`
@@ -1561,6 +1604,21 @@ the pack's use with the same key). Clicking a skill name rolls a plain check; th
 opens the panel with one box per use. Players do not see trained-only uses of skills they are not trained
 in. The GM's megaphone tool (scene controls) asks for a check and gathers results on one card.
 
+**A line of a use's tables** (`dcs`, `adjust`) with `auto` counts by itself or is left out (`autoHolds`; `always` for a penalty the use never goes without,
+`targetSize:<size>` for the target's size); without it, it is a tick. One that is for each of something is `counted`: a number is asked (`use.adjust.<i>`), filled
+in from the map where the game knows (`countNow`: `squares:10`, `starSquares:1`, `targets`, `targetInt`) and left out on the wrong scale. Time is never
+counted by a clock: its user gives the number. On the item sheet: `Per day: +1 dc each`, `Per 10 squares: -5 each [squares:10]`, `Object: 15 [cuts:half]`.
+`userKind` (droid, living) and `notSelf` say who may make it and that it cannot be made on oneself: a player is refused, the GM is warned. A use
+answered by another's check (`opposedSkill`) or whose result stands by itself is set against no defense in the window.
+
+**Falls.** A hazard skill or a use with `cuts: "fall"` takes dice off a fall: one for making the DC, one more for every 10 points over (`fallSteps`,
+`fallLeft`: the last dice of the roll). A use settles it through `cutByUse` (hazards.mjs): the card it was pressed on, else the last thing that hurt its user,
+else an effect `fallShorter` waits for the next fall. The total changed afterwards (a Force Point) works it out again. With no dice left the
+creature is not prone. `defense` with `more` judges the attack again against so much more. `trained` on a hazard's skill: only the trained.
+
+**A miss.** `staysOnMiss` (what surrounds a creature or clings to it: vacuum, smoke, radiation, fire) leaves the hazard on the creature to come back although it
+missed, without the actions a hit takes; poisons have `endsOnMiss`. In a trap room `recurs` is blanked, and the room itself strikes again.
+
 ---
 
 ## 14. Vehicles (`vehicle.mjs`, `data/vehicle.mjs`, `sheets/vehicle-sheet.mjs`)
@@ -1588,14 +1646,23 @@ modifier whose target begins with `against.` sits on the one attacked and counts
   dogfight", "Resist a dogfight", "Attack in a dogfight", "Evade in a dogfight", "Disengage", "Hold in a dogfight", "Dogfight" for all
   of them, "Starship maneuver", "Avoid collision", "Increase speed", "Ram", "Astrogate"). On a failure `settle` asks about rerolls and
   Force Points before anything comes of it. Null means called off.
-- **A shot** is `shotNumbers` (everything before the die), `roll`, then `flags.vehicleShot` on the card, from which
+- **Its place on the map** (tests `fixr5.mjs`): `space.character` and `space.starship` are both squares a side (0 at starship scale: none, the other is kept);
+  `sideOf` gives the one of the scale it is flown at, and a change of either refits its tokens (`fitTokens`). `heldFast` (craftrules.mjs) keeps a craft in a
+  tractor beam or a dogfight in its square (`preMoveToken`; moves with `sagaPushed` pass); `mayDogfight` asks for a craft alongside, or within a maneuver's
+  `answersWithin`. A player is refused, the GM told.
+- **A feint** from the pilot's seat is Deception against the other's Initiative; won, an effect with `flatFootedTo` (the pilot) and `endsOn: "attack"`, which
+  `shotNumbers` reads as `caught` for the pilot's weapons only.
+- **Aid** on the craft (`flags.aid`) keeps who gave what to an attack (`from`, by `aiderOf`); `aidFor` leaves out one's own, `useAid` spends the rest.
+- **Walls**: a hazard with `crashBy` in a trap room strikes a craft beside it whose Pilot check fails by so much (`intoWall`, relay `craftCrash`).
+- **Sizes**: a vehicle system's `smallest` and `largest` (`misfit`): asked as it is dropped on a craft and planned in the yard.
+- **A shot** is `shotNumbers` (everything before the die; `recurring` is what a second pass has anew, so `pending.bonus` leaves it out), `roll`, then `flags.vehicleShot` on the card, from which
   `rollShotDamage` works; margins are read from the card's total at that moment, so a Force Point counts.
 - **`state.shotDue`**: "free" after an attack run, "swift" after winning a dogfight's exchange. `state.dogfightWith`: the opponent.
 - **Tactics** are `vehicleSystem` items of category `tactic` with an `aura` (reach, whom, `does` from `SAGA.auraDoes`, `choose`). One is
   on at a time (`flags.tactic`); `syncTactics`, on the GM's client, keeps an effect on exactly those it reaches. With
   `atTurn` (or `choose` "each") it is given by `tacticsAtTurn` instead, to whoever begins a turn inside, until their next. Where it reaches
   friend and foe, a modifier's `versus` is "friends" or "foes"; with `choose`, a modifier's `condition` is the option's name.
-- **Focused Fire**: `flags.focus` holds the squares; a Region shows them; `endInFocus` runs as a craft's turn ends.
+- **Focused Fire**: `flags.focus` holds the squares; a Region shows them; `endInFocus` runs as a craft's turn ends; `focusAgainst` adds what a plain shot at that craft would have.
 - **After a hit** `applyDamageTo` calls `saga.vehicleHurt`; `onHurt` offers what the crews can do. A system knocked out has `flags.out`.
 - A maneuver's `does` says what it does, its tiers how well; the list is at the top of `maneuvers.mjs`.
 - Things on craft someone else owns go through the relay (`putOn`, `change`, `shotChanged`, `systemOut`).
@@ -1796,7 +1863,7 @@ for crafting.
 comes first, then its crystal's, then `SAGA.blade.usual`. Lighting is a swift action (`SAGA.blade.action`), putting out is free. Moving it from carried to held
 lights it for a proficient character, and it goes out when it leaves the hand (a `preUpdateItem` hook). The glow is never stored: `shineOn` sets the token's
 prepared light from `senses.mjs`, `SAGA.blade.glow` squares or the crystal's, and leaves a stronger light of the token's own alone. An attack, Block or Deflect
-with the blade out is only warned about. Tested by `tools/tests/bld.mjs`.
+with the blade out is warned about; a player's Block or Deflect is refused, the GM's goes on. Tested by `tools/tests/bld.mjs`.
 
 ## Force Practice
 
@@ -1946,6 +2013,7 @@ A droid run as equipment: it keeps its sheet, has no turn, and is given orders t
 - **Whose turn**: `commanderOf`, `commandersOf` and `commandedBy` in leading.mjs. The droid is kept out of initiative and shown under its owner's portrait. Whatever else it does on that turn (aiming, drawing) goes through `takeAction`, which charges its commander by `swiftsFor`.
 - **Limits** are kept in the droid's `ordered` flag, one record for the last turn it was ordered on. Someone else may order it only once a turn of theirs has ended since. A player is refused; the GM is warned and goes on.
 - **Condition only**: `applyDamageTo` leaves hit points alone; a hit is one step, one that meets the threshold five. A hit fully stopped by a shield or damage reduction moves nothing. A successful repair clears the track.
+- **Help with an attack** (`helpedBy`) goes to the one friend targeted or else to whoever gave the order, and counts against the one enemy targeted (`versus`).
 - **Handing it over** (`setProtocol`) links its token, makes it friendly, puts its attack weapon in hand, and makes the commanders' players owners. What they could do before is in the `protocolGave` flag and is put back on release.
 
 ## Adventure Ideas
@@ -1964,7 +2032,7 @@ The GM's generators, in one window (GM Tools). `module/ideas-data.mjs` holds the
 Four optional rules, each a world setting and off by default (`RULES` in `forcepoints.mjs`). `module/temptation.mjs` does the work, words under `SAGA.Temptation`. Test: `tools/tests/tempt.mjs`.
 
 - **Resisting** (`resistDarkSide`) listens for any rise of `system.darkSide` on an actor a player owns, so whatever raises it needs to do nothing. The score rises first; a card offers the Wisdom check that takes it back, also after a Force Point or a reroll. No card once the score has reached Wisdom. Pass `sagaFated` with an update that is not to be resisted.
-- **Borrowing** (`borrowDarkness`) puts copies on the character flagged `borrowed`; the actor's flag `borrowed` counts the talents to be paid for. `endBorrowed` runs when the fight ends, on a new day, or from the Force tab. Powers cost nothing more at the end: using one raises the score already. Trees: `SAGA.temptingTrees`. Prerequisite talents are checked, other requirements are shown in the list.
+- **Borrowing** (`borrowDarkness`) puts copies on the character flagged `borrowed`; the actor's flag `borrowed` counts the talents to be paid for. `endBorrowed` runs when the fight ends, on a new day, or from the Force tab. Powers cost nothing more at the end: using one raises the score already. Trees: `SAGA.temptingTrees`. Prerequisites by name are checked, whatever else is lacking is shown in the list.
 - **A helping hand** (`helpingHand`) is the skill use `persuasion-turn-from-the-dark`, with the fields `lowersDarkSide` and `oncePerLevel` (kept on the target, flag `levelUse`).
 - **Slow atonement** (`slowAtonement`) changes what lowering the score with a Force Point takes. The GM is offered the day on the clock.
 - Not optional: once the score has reached Wisdom, a Force Point no longer lowers it (`lostToDark` in `forcepoints.mjs`). The heroic act is the GM changing the score.
@@ -1978,7 +2046,7 @@ Every talent, feat, species, class, Force item, maneuver and creature ability wa
 - **Against Strength** (`contest.mjs`): Force Thrust, Repulse and the like. The creature rolls with its base attack bonus, size and footing, and is driven back.
 - **Squads** (`allies.mjs`): `squad` and `squadMost`. Named once in a fight and kept in the leader's flag. `turnsRunning` is something done by the same action several turns in a row.
 - **Zones** (`zone.mjs`): `placesZone`, `endsZone`, `inZone`. The zone is a region of the scene, one for each maker. `ground.mjs` asks for its difficult ground through `globalThis.SAGA_roughZones`, because importing it would go round in a circle.
-- **Poison of one's own** (`poison.mjs`): `poisonAttack`, `poisonDamage`, `poisonDc` put a hazard on a blade in hand; the next hit that deals damage tries it.
+- **Poison of one's own** (`poison.mjs`): `poisonAttack`, `poisonDamage`, `poisonDc` put a hazard on a blade in hand; the next hit that deals damage tries it. `takesPoison` (injected) and `takesContact` say which weapons take one; none of which nothing is left.
 - **Powers** (`powerdeeds.mjs`, arithmetic in `powerfields.mjs`): disarming, hurling, draining, Rebuke. What a power gave each creature is noted under its token, or under the actor where the token is linked: look it up with `givenTo` in `useresults.mjs`, never by token id alone.
 - **Skills and Initiative** (`skilldeeds.mjs`): Initiative rolled again, friends shaken out of surprise, a power handed over, one more use of something.
 - **A use that answers an attack** carries that attack's message id in the flag `answers` of its own card; Redirect Shot and the like find the shot there.
@@ -2003,6 +2071,9 @@ A move given on somebody else's turn is kept on the mover's own combatant (`entr
 Still by hand, because the rule leaves it so or gives no numbers: droids and vehicles as signature devices, the square a target of Clear a Path moves to, a Kel Dor mask's harm to others, the trait of a biotech modification (the price is taken), lent defenses against area attacks, and whether a target of Creeping Approach was unaware.
 
 - `bearsOn(effect, tags)` (effects.mjs): a bonus tied by `onlyFor` to one power's attack neither adds to nor is spent by any other attack.
+- `answersPowers` on a skill use names Force powers it answers as it does an attack (Deflect: Force Lightning): offered on the power's card, the power's check as its DC (`answersPower`, `attackOn` in skilluse.mjs); `comesThrough` (damage.mjs) says what of it still does harm. `attackWaiting` (reactions.mjs) is the attack a `versusAttack` power is offered: one still to be answered, else none.
+- State `holdsMarked:<item name>` (data/actor.mjs, for `shownWhen`): a weapon in hand on which that item of theirs was used (`onWeapon`). Primitive Block asks for `holdsMarked:empower weapon`.
+- A power aimed farther than it can reach with every option it has is refused to a player and told to the GM before the window (`usePower`). A second Force Point for options of one use is asked about. `ctx.stoodAt` is where each target stood on the condition track when the power was used: its damage is measured against the threshold of then (`stepsSince`).
 - `nextDamageOf` (on a block's or half-damage ward) is the message id of the attack it answered: `wardCounts` (damage.mjs) ignores the ward for any other attack.
 - `alongside` also works on `applies: "target"`: one press puts the item's own effect and the target's in place.
 - An asked effect with `applies: "target"` whose trigger has no other creature (`initiative`) goes on whoever is targeted, or is picked on the map (`take`, triggers.mjs).
@@ -2679,7 +2750,7 @@ turn and sets `actions.over = { why, may }`: `takeAction` then warns, and refuse
 `chargeGoesOn` (Deft Charge) leaves what was left as swift actions. A charge that moved under 2 squares, over its speed or not in a
 straight line (`straightStretch` over the token's movement history) is said, never refused. The modifier target `cover.max` (Hunker
 Down) is one step of cover up to total (`coverMade`, which also holds the `cover.more` rule: improved at most); an attack on total
-cover warns, and refuses a player, before anything is paid. An option that added attacks at a `multiattack` penalty leaves the effect
+cover warns, and refuses a player, before anything is paid. An option that added attacks at a `multiattack` penalty, and an attack with two weapons (what Dual Weapon Mastery leaves of it), leaves the effect
 "Trading precision for speed" (that penalty on `attack.all`, as a `multiattack` line, until the start of the next turn). A modifier's
 `minTotal` (item data model, modifier row of the sheet) makes an `ignore.*` line hold only if the attack roll comes to that much: read
 from the item's own line by `rollCheck` (`minOf`), kept for areas as `area.ignoresIf`. Aid given from the attack window is told to the
@@ -2751,7 +2822,7 @@ says what each name was matched to (`picks` holds the GM's own choice for a name
 have its degree's and size's adjustments taken out, as a species' are. `compare(listed, worked)` sets the printed numbers beside what
 the system works out from the pieces (`workedOut` prepares the data as an unsaved actor); `settle` does it in two steps, the defenses
 first and then the Damage Threshold and the rest, and `holdPrinted` writes the adjustment the sheet has for a number that is to stay
-as printed: a defense's or a skill's `misc`, a beast's `naturalArmor`, the threshold's `misc`. Base attack, grapple and attack bonuses
+as printed: a defense's or a skill's `misc`, a beast's `naturalArmor`, the threshold's `misc`, and for the speed the base speed behind it (`baseSpeed`). Base attack, grapple and attack bonuses
 have no such adjustment: where they differ it is said in the notes. The block's own figures are kept in `flags.saga-edition.listed`,
 as on the ready-made NPCs. Nothing is made until the GM presses Create in the review.
 
@@ -2785,7 +2856,8 @@ tradition has `needOrgTypes` (membership of an organization of one of those kind
 `needBuiltLightsaber` (`prestigeUnmet`; `prestigeWho` gives `orgTypes` from the world's organizations and `builtLightsaber` from a
 lightsaber's `madeBy` / `selfBuilt`). A Force power with `learns: "gm"`, and an effect with `gmTells`, ask the GM what is shown and send the
 answer to the player (`learns.mjs`): Farseeing, Force Track, the Force Disciple's prophetic vision. An effect with `seenByGiver` makes its
-carrier count as in its giver's line of sight (`countsSeen`: the reach of a Use and of a power that needs sight): Networked Mind.
+carrier count as in its giver's line of sight (`countsSeen`: the reach of a Use and of a power that needs sight): Networked Mind. An effect whose `strikeKinds` its target is immune to does not go on it (`useEffect`); the
+rule `openMind` from an effect opens a droid to whoever put that effect on it alone, from an item of its own to its whole side.
 
 **Combat (rolls.mjs, turn.mjs, events.mjs).** `amendEvent(actor, type, target)` (events.mjs) puts right the last hit or miss logged on a
 creature when a reroll or a Force Point changes the verdict either way (`rerollCheck`, `applyToCard`). A Tiny or smaller attacker not
@@ -2893,7 +2965,7 @@ upgrade that adds hit points.
 thrown burst with `overloadAttack` on the throw (`overloadIn`, applied at the end of `WeaponData.prepareBaseData`); after the attack the weapon
 is destroyed (`spendOverloaded`), its damage still rolled from the card. `module/doses.mjs`: equipment with `holdsDoses` (a hypoinjector) has
 its Use open what it holds; a dose is equipment marked `dose`, loaded by search from those carried (a standard action in a fight) as an item
-of its own stowed in the injector (`carry: "stowed"`, `container`), given with its own effect and used up. Upgrade limits: `SAGA.upgrades.has`
+of its own stowed in the injector (`carry: "stowed"`, `container`), given with its own effect and used up. A dose used by its own button is used up as well (`spendLoad` in effects.mjs). Upgrade limits: `SAGA.upgrades.has`
 gained `oneHand`, `intelligence` (new equipment field `intelligence`, alterable: the memory upgrades raise it), `strength`, `earlierAge` (a
 tick on the weapon) and `solidMeleeOrStun`. Superior Tech at the yard: `SAGA.yard.superior` (the advanced traits of droids and vehicles, their
 cost and DC), `superiorHand` reads the feat's `chosenGear`, `traitsFor(actor, crafter)` and the yard window offer them, `giveTrait` applies

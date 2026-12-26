@@ -9,7 +9,7 @@
       "Acute Senses",
       "Improved Initiative"
     ],
-    "requirements": "Trained in Initiative",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -36,7 +36,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "initiative"
+    ]
   },
   "effects": [],
   "folder": null,

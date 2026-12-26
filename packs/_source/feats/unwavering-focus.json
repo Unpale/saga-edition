@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Zabrak",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -48,7 +48,10 @@
     "usedCount": 0,
     "action": "reaction",
     "actionTimes": 1,
-    "answers": []
+    "answers": [],
+    "needSpecies": [
+      "Zabrak"
+    ]
   },
   "effects": [],
   "folder": null,

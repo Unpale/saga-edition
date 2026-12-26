@@ -8,7 +8,7 @@
     "prerequisites": [
       "Born Leader"
     ],
-    "requirements": "Trained in Persuasion",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -51,7 +51,10 @@
     "actionTimes": 1,
     "shortcut": "combat",
     "answers": [],
-    "answersWithin": 0
+    "answersWithin": 0,
+    "needSkills": [
+      "persuasion"
+    ]
   },
   "effects": [],
   "folder": null,

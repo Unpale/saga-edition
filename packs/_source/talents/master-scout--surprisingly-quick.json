@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Master Scout",
-    "prerequisites": [],
-    "requirements": "Skill Focus (Initiative)",
+    "prerequisites": [
+      "Skill Focus (Initiative)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

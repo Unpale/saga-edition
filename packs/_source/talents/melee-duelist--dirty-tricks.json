@@ -6,7 +6,7 @@
   "system": {
     "tree": "Melee Duelist",
     "prerequisites": [],
-    "requirements": "Trained in Deception",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -47,7 +47,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "swift",
-    "actionTimes": 2
+    "actionTimes": 2,
+    "needSkills": [
+      "deception"
+    ]
   },
   "effects": [],
   "folder": null,

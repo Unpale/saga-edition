@@ -6,9 +6,10 @@
   "system": {
     "tree": "Jedi Healer",
     "prerequisites": [
-      "Healing Boost"
+      "Healing Boost",
+      "Vital Transfer"
     ],
-    "requirements": "Vital Transfer",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

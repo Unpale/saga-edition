@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Knight's Resolve",
-    "prerequisites": [],
-    "requirements": "Weapon Focus (Lightsabers)",
+    "prerequisites": [
+      "Weapon Focus (Lightsabers)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

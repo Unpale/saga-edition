@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Sith",
-    "prerequisites": [],
-    "requirements": "Any one Force Technique, Weapon Focus (Lightsabers)",
+    "prerequisites": [
+      "Weapon Focus (Lightsabers)"
+    ],
+    "requirements": "",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -27,7 +29,8 @@
     "action": "",
     "actionTimes": 1,
     "picksFrom": "Lightsaber Forms",
-    "picksCount": 1
+    "picksCount": 1,
+    "needTechniques": 1
   },
   "effects": [],
   "folder": null,

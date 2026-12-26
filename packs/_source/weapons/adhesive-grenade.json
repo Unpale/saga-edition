@@ -46,19 +46,22 @@
       {
         "label": "Stuck",
         "applies": "target",
-        "duration": "manual",
+        "duration": "round",
         "steps": 0,
         "tempHp": "",
         "on": "",
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Glued down by {source}'s adhesive grenade: unless your Grapple check beat the attack, you cannot move for 3 rounds.",
+        "text": "Glued down by {source}'s adhesive grenade: you cannot move.",
         "modifiers": [],
         "action": "",
         "statuses": [
           "immobilized"
-        ]
+        ],
+        "rounds": 3,
+        "trigger": "attack",
+        "rollsGrapple": true
       }
     ],
     "rules": [],

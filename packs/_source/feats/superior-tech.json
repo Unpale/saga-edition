@@ -8,7 +8,7 @@
       "Tech Specialist"
     ],
     "grantsFeats": [],
-    "requirements": "Intelligence 17, 9th character level",
+    "requirements": "",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -60,7 +60,8 @@
       "int": 17,
       "wis": 0,
       "cha": 0
-    }
+    },
+    "minLevel": 9
   },
   "effects": [],
   "folder": null,

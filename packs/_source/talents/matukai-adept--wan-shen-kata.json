@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Matukai Adept",
-    "prerequisites": [],
-    "requirements": "Weapon Proficiency (Simple Weapons)",
+    "prerequisites": [
+      "Weapon Proficiency (Simple Weapons)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

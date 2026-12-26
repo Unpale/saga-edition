@@ -7,9 +7,10 @@
     "tree": "Melee Duelist",
     "prerequisites": [
       "Master of Elegance",
-      "Single Weapon Flourish I"
+      "Single Weapon Flourish I",
+      "Weapon Finesse"
     ],
-    "requirements": "Double Attack (Advanced Melee Weapons, an exotic melee weapon, or Lightsabers), Weapon Finesse",
+    "requirements": "Double Attack (Advanced Melee Weapons, an exotic melee weapon, or Lightsabers)",
     "repeatable": false,
     "limit": "",
     "used": false,

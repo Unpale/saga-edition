@@ -4,9 +4,11 @@
   "type": "feat",
   "img": "icons/svg/book.svg",
   "system": {
-    "prerequisites": [],
+    "prerequisites": [
+      "Weapon Focus (Heavy Weapons)"
+    ],
     "grantsFeats": [],
-    "requirements": "Weapon Focus (Heavy Weapons)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

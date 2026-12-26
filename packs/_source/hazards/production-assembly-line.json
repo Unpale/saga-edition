@@ -81,6 +81,7 @@
         "setsHazard": "",
         "attackMore": 5
       }
-    ]
+    ],
+    "staysOnMiss": true
   }
 }

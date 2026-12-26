@@ -37,7 +37,10 @@
     "rules": [],
     "description": "<p>Has 12 slots, each holding one Tiny weapon (such as a grenade or knife) or one piece of equipment weighing up to 0.5 kg. Drawing any item from it is a move action. It comes empty.</p>",
     "stackable": false,
-    "size": "tiny"
+    "size": "tiny",
+    "slots": 12,
+    "slotWeight": 0.5,
+    "slotTiny": true
   },
   "effects": [],
   "folder": null,

@@ -35,6 +35,7 @@
       "temp": 0
     },
     "speed": 6,
+    "loadOwn": 21,
     "speeds": [],
     "languages": [],
     "senses": [],
@@ -44,6 +45,7 @@
     "forcePoints": {
       "value": 0
     },
+    "darkSide": 3,
     "threshold": {
       "misc": 0
     },
@@ -70,9 +72,6 @@
       },
       "treatInjury": {
         "trained": true
-      },
-      "initiative": {
-        "misc": 10
       }
     },
     "notes": "<p>Medium Human Nonheroic 3</p><p>Dark Side Score 3</p><ul><li>Carries: Researcher's Robes</li></ul>"

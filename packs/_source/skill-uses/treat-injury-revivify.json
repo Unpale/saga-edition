@@ -71,6 +71,7 @@
         ]
       }
     ],
-    "deadWithin": 1
+    "deadWithin": 1,
+    "targetKind": "living"
   }
 }

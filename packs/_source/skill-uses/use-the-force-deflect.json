@@ -26,7 +26,7 @@
     "success": "The attack is negated.",
     "failure": "",
     "tiers": [],
-    "description": "<p>Turn aside a ranged attack you are aware of. The DC is the attack roll. Each Block or Deflect since the start of your last turn puts a further -5 on the check. Not while flat-footed. Against autofire or a burst, success means half damage on a hit and none on a miss.</p>",
+    "description": "<p>Turn aside a ranged attack you are aware of. The DC is the attack roll. Each Block or Deflect since the start of your last turn puts a further -5 on the check. Not while flat-footed. Against autofire, a burst or Force Lightning, success means half damage on a hit and none on a miss.</p>",
     "common": false,
     "tags": [],
     "repeatPenalty": -5,
@@ -69,6 +69,9 @@
     ],
     "shownWhen": [
       "holdingLightsaber"
+    ],
+    "answersPowers": [
+      "Force Lightning"
     ]
   }
 }

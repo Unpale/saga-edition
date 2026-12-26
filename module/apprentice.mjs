@@ -10,6 +10,7 @@
  *     The figures (levels, squares, feats, whose bonus the master has) are SAGA.apprentice.
  */
 import { SAGA } from "./config.mjs";
+import { NEED_INDEX, needsOf, needsUnmet, needsWho } from "./needs.mjs";
 import { masterOf, apprenticesOf, levelsOf, tokenOn } from "./leading.mjs";
 import { guardOf } from "./near.mjs";
 import { listOf, copyOf, featOf } from "./followers.mjs";
@@ -104,8 +105,11 @@ class ApprenticeWindow extends foundry.applications.api.ApplicationV2 {
   /** The feats open to one with these: nothing whose needs are not met, and no Skill Focus. */
   async #askFeat(now) {
     const have = new Set(this.#feats.filter(n => n !== now).map(low));
-    const open = (await listOf("feat", ["system.rules", "system.prerequisites", "system.requirements", "system.repeatable"])).filter(e => ![...(e.system?.rules ?? [])].includes("skillFocus")
-      && (!have.has(low(e.name)) || e.system?.repeatable) && [...(e.system?.prerequisites ?? [])].every(n => have.has(low(n))));
+    // What it brings to a feat's needs is worked out as it stands: its scores, its skills and its base attack.
+    const who = needsWho(new (foundry.documents.Actor.implementation)(await this.#data()));
+    who.names = who.names.filter(n => !now || (low(n) !== low(now)) || have.has(low(n)));
+    const open = (await listOf("feat", ["system.rules", ...NEED_INDEX, "system.repeatable"])).filter(e => ![...(e.system?.rules ?? [])].includes("skillFocus")
+      && (!have.has(low(e.name)) || e.system?.repeatable) && !needsUnmet(needsOf(e.system), who).length);
     return (await pickFrom(open.map(e => ({ id: e.uuid, name: e.name, img: e.img, words: e.system?.requirements ?? "" })), { title: A("chooseFeat") }))?.name ?? null;
   }
 

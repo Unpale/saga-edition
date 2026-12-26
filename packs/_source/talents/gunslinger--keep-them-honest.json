@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Gunslinger",
-    "prerequisites": [],
-    "requirements": "Careful Shot",
+    "prerequisites": [
+      "Careful Shot"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

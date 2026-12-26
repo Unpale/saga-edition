@@ -33,7 +33,8 @@
               "lightSidePower"
             ]
           }
-        ]
+        ],
+        "takesPlaceOf": "Dark Side Talisman"
       }
     ],
     "grantedSkills": [],

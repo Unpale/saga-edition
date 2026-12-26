@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Mon Calamari",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -30,7 +30,10 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSpecies": [
+      "Mon Calamari"
+    ]
   },
   "effects": [],
   "folder": null,

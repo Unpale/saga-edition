@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Climb",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -56,7 +56,10 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "climb"
+    ]
   },
   "effects": [],
   "folder": null,

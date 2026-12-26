@@ -45,9 +45,12 @@
         "value": 0,
         "formula": "",
         "type": "",
-        "condition": "Sprung Hatch: a panel pops open on damage over its threshold",
+        "condition": "a panel pops open",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "when": [
+          "overThreshold"
+        ]
       }
     ],
     "effects": [],

@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Pilot or Ride",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -35,7 +35,12 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "pilot",
+      "ride"
+    ],
+    "anySkill": true
   },
   "effects": [],
   "folder": null,

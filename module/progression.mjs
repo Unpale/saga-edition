@@ -5,8 +5,10 @@
  * class's trained skills. Taking the same class later as a multiclass gives one starting feat of choice,
  * a rolled hit die and no trained skills.
  *
- * Nothing here touches Foundry, so it can be tested on its own.
+ * Nothing here touches Foundry as it is loaded, so it can be tested on its own.
  */
+
+import { needsOf, needsUnmet, onFeatList } from "./needs.mjs";
 
 /** Character levels that grant a feat, whatever the class. */
 export const FEAT_LEVELS = [1, 3, 6, 9, 12, 15, 18];
@@ -165,6 +167,34 @@ export function buildProgression(entries, getClass, { hpMode = "rolled", species
   };
 }
 
+/** What a character brings to the needs of a feat or talent at one of its levels: its base attack and level as they were then. */
+export function whoAtLevel(who, prog, index) {
+  if ( index >= (prog.rows.length - 1) ) return who;
+  const counts = {}, classes = {};
+  for ( const row of prog.rows.slice(0, index + 1) ) if ( row.cls ) { counts[row.cls.id] = row.classLevel; classes[row.cls.id] = row.cls; }
+  const bab = Object.entries(counts).reduce((sum, [id, n]) => sum + ((classes[id].system.bab === "full") ? n : Math.floor(n * 0.75)), 0);
+  return { ...who, level: index + 1, bab: Math.min(who.bab ?? bab, bab) };
+}
+
+/** The places of a history still open for a feat, or for a talent: for each, whether an item may go there. */
+export function openPlaces(prog, type, { owned, extraTrees = [], forceTrees = [] }) {
+  const out = [], low = t => String(t ?? "").trim().toLowerCase();
+  for ( const row of prog.rows ) {
+    const c = row.entry.choices ?? {}, s = row.cls?.system, empty = key => row.slots[key] && !(c[key] && owned(c[key]));
+    if ( !s ) continue;
+    if ( type === "talent" ) {
+      const trees = new Set([...(s.talentTrees ?? []), ...extraTrees, ...(s.anyForceTree ? forceTrees : [])].map(low));
+      if ( empty("talent") ) out.push(item => trees.has(low(item.tree)));
+      if ( empty("classPick") && s.pickTree ) out.push(item => low(item.tree) === low(s.pickTree));
+      continue;
+    }
+    for ( const key of ["speciesFeat", "feat"] ) if ( empty(key) ) out.push(() => true);
+    const names = [...(s.bonusFeatList ?? [])];
+    if ( empty("bonusFeat") ) out.push(item => !names.length || onFeatList(names, item.name, item.choice));
+  }
+  return out;
+}
+
 /** How many +1s each ability has received from level-ups. Only levels that grant increases count. */
 export function abilityIncreases(entries, nonheroic = () => false) {
   const totals = {};
@@ -197,20 +227,29 @@ export function seedProgression(classes) {
  * @param {boolean} [options.isGM]      The GM may edit locked levels and unlock them
  */
 export function progressionView(prog, { classes, talents, feats, abilities, loc, isGM = false, catalog = [], known = [],
-  extraTrees = [], featCatalog = [] }) {
-  // featCatalog: compendium feats as { id, name, prerequisites, requirements, repeatable }
+  extraTrees = [], featCatalog = [], who = null, words = null }) {
+  // featCatalog: compendium feats as { id, name, prerequisites, requirements, repeatable ... } (see needsOf in needs.mjs)
+  // who: what the character brings to their needs; words: an unmet need in words
   const ownedFeats = new Set(feats.map(item => item.name.toLowerCase()));
-  // Feats from the compendium not yet owned. `only`, when given, limits them to a class's bonus feat list.
-  const offerFeats = only => featCatalog
-    .filter(feat => (feat.repeatable || !ownedFeats.has(feat.name.toLowerCase())) && (!only || only.has(feat.name.toLowerCase())))
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .map(feat => {
-      const missing = feat.prerequisites.filter(name => !knownNames.has(name.toLowerCase()));
-      const dash = "\u2013";
-      const needs = missing.length ? ` ${dash} ${loc("SAGA.Progress.needs", { names: missing.join(", ") })}` : "";
-      const also = feat.requirements ? ` ${dash} ${loc("SAGA.Progress.alsoRequires", { text: feat.requirements })}` : "";
-      return { value: `pack:${feat.id}`, label: `${feat.name}${needs}${also}`, selected: false, disabled: missing.length > 0 };
-    });
+  const say = words ?? (unmet => unmet.map(u => u.data.name ?? u.key)), brings = { names: known, ...(who ?? {}) };
+  // One offered from the compendium: with what is lacking for it. A player cannot choose it then; the GM is asked.
+  const offer = (entry, label, value, at) => {
+    const dash = "\u2013", unmet = say(needsUnmet(needsOf(entry), who ? whoAtLevel(brings, prog, at) : brings));
+    const needs = unmet.length ? ` ${dash} ${loc("SAGA.Progress.needs", { names: unmet.join(", ") })}` : "";
+    const also = entry.requirements ? ` ${dash} ${loc("SAGA.Progress.alsoRequires", { text: entry.requirements })}` : "";
+    return { value, label: `${label}${needs}${also}`, selected: false, disabled: (unmet.length > 0) && !isGM };
+  };
+  // Feats from the compendium not yet owned. `only`, when given, limits them to a class's bonus feat list: there a feat may be listed for one
+  // choice ("Weapon Proficiency (Pistols)"), and is taken with it.
+  const offerFeats = (only, at) => featCatalog
+    .flatMap(feat => {
+      const name = feat.name.toLowerCase(), whole = { feat, label: feat.name, value: `pack:${feat.id}` };
+      if ( !only || only.has(name) ) return (feat.repeatable || !ownedFeats.has(name)) ? [whole] : [];
+      return [...only.values()].filter(n => n.toLowerCase().startsWith(`${name} (`) && n.endsWith(")") && !knownNames.has(n.toLowerCase()))
+        .map(n => ({ feat, label: n, value: `pack:${feat.id}|${n.slice(feat.name.length + 2, -1)}` }));
+    })
+    .sort((a, b) => a.label.localeCompare(b.label))
+    .map(o => offer(o.feat, o.label, o.value, at));
   // extraTrees: trees open to every class, such as the Force trees for a Force-sensitive character
   // catalog: compendium talents as { id, name, tree, prerequisites }; known: names of every talent and feat owned
   const knownNames = new Set(known.map(name => name.toLowerCase()));
@@ -263,22 +302,19 @@ export function progressionView(prog, { classes, talents, feats, abilities, loc,
     if ( row.slots.talent ) {
       const trees = new Set([...list(s.talentTrees), ...extraTrees, ...(s.anyForceTree ? catalog.filter(t => t.force).map(t => t.tree) : [])].map(t => t.toLowerCase()));
       const dash = "\u2013";
-      const owned = pick(talents.filter(t => !isKept(t) && !t.flags?.["saga-edition"]?.givenBy), taken.talent, row.index, choices.talent, item => {
+      // One of a tree this class does not have: named as such to the GM, not a player's to put here.
+      const isOutside = item => { const tree = item.system.tree?.trim(); return !!tree && (trees.size > 0) && !trees.has(tree.toLowerCase()); };
+      const owned = pick(talents.filter(t => !isKept(t) && !t.flags?.["saga-edition"]?.givenBy && (isGM || (t.id === choices.talent) || !isOutside(t))), taken.talent, row.index, choices.talent, item => {
         const tree = item.system.tree?.trim();
-        const outside = tree && trees.size && !trees.has(tree.toLowerCase());
+        const outside = isOutside(item);
         return `${item.name}${tree ? ` (${tree})` : ""}${outside ? ` ${dash} ${loc("SAGA.Progress.otherTree")}` : ""}`;
       });
       // Talents from the compendium that belong to one of this class's trees and are not owned yet.
-      // Choosing one adds it to the character. One whose prerequisites are missing cannot be chosen.
+      // Choosing one adds it to the character.
       const offered = catalog
         .filter(t => trees.has(t.tree.toLowerCase()) && (t.repeatable || !ownedTalents.has(t.name.toLowerCase())))
         .sort((a, b) => a.tree.localeCompare(b.tree) || a.name.localeCompare(b.name))
-        .map(t => {
-          const missing = t.prerequisites.filter(name => !knownNames.has(name.toLowerCase()));
-          const needs = missing.length ? ` ${dash} ${loc("SAGA.Progress.needs", { names: missing.join(", ") })}` : "";
-          const also = t.requirements ? ` ${dash} ${loc("SAGA.Progress.alsoRequires", { text: t.requirements })}` : "";
-          return { value: `pack:${t.id}`, label: `${t.name} (${t.tree})${needs}${also}`, selected: false, disabled: missing.length > 0 };
-        });
+        .map(t => offer(t, `${t.name} (${t.tree})`, `pack:${t.id}`, row.index));
       slots.push({
         key: "talent", label: loc("SAGA.Progress.slot.talent"), value: choices.talent,
         options: [...owned, ...offered]
@@ -290,21 +326,23 @@ export function progressionView(prog, { classes, talents, feats, abilities, loc,
         ...pick(talents.filter(t => tree ? (from(t) === tree) : own.has(from(t))), picked, row.index, choices.classPick),
         ...(tree ? catalog.filter(t => (from(t) === tree) && !ownedTalents.has(t.name.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name)).map(t => ({ value: `pack:${t.id}`, label: t.name, selected: false })) : [])] });
     }
-    if ( row.slots.bonusFeat ) slots.push({
-      key: "bonusFeat", label: loc("SAGA.Progress.slot.bonusFeat", { class: cls.name }), value: choices.bonusFeat,
-      options: [...pick(feats, taken.feat, `${row.index}.bonusFeat`, choices.bonusFeat), ...offerFeats((() => {
-        // A class with a bonus feat list offers only those; one without a list offers every feat.
-        const allowed = list(s.bonusFeatList).map(name => name.toLowerCase());
-        return allowed.length ? new Set(allowed) : null;
-      })())]
-    });
+    if ( row.slots.bonusFeat ) {
+      // A class with a bonus feat list offers only those; one without a list offers every feat.
+      const names = list(s.bonusFeatList), allowed = names.length ? new Map(names.map(name => [name.toLowerCase(), name])) : null;
+      const listed = item => !allowed || onFeatList(names, item.name, item.system?.weaponGroup);
+      slots.push({
+        key: "bonusFeat", label: loc("SAGA.Progress.slot.bonusFeat", { class: cls.name }), value: choices.bonusFeat,
+        options: [...pick(feats.filter(item => isGM || (item.id === choices.bonusFeat) || listed(item)), taken.feat, `${row.index}.bonusFeat`, choices.bonusFeat,
+          item => listed(item) ? item.name : `${item.name} \u2013 ${loc("SAGA.Progress.notListed")}`), ...offerFeats(allowed, row.index)]
+      });
+    }
     if ( row.slots.speciesFeat ) slots.push({
       key: "speciesFeat", label: loc("SAGA.Progress.slot.speciesFeat"), value: choices.speciesFeat,
-      options: [...pick(feats, taken.feat, `${row.index}.speciesFeat`, choices.speciesFeat), ...offerFeats(null)]
+      options: [...pick(feats, taken.feat, `${row.index}.speciesFeat`, choices.speciesFeat), ...offerFeats(null, row.index)]
     });
     if ( row.slots.feat ) slots.push({
       key: "feat", label: loc("SAGA.Progress.slot.feat"), value: choices.feat,
-      options: [...pick(feats, taken.feat, `${row.index}.feat`, choices.feat), ...offerFeats(null)]
+      options: [...pick(feats, taken.feat, `${row.index}.feat`, choices.feat), ...offerFeats(null, row.index)]
     });
     if ( row.slots.abilities ) {
       const picks = choices.abilities ?? [];

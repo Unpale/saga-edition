@@ -8,7 +8,7 @@
       "Melee Defense"
     ],
     "grantsFeats": [],
-    "requirements": "Dexterity 13, Intelligence 13, Base attack bonus +4",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -47,7 +47,8 @@
       "int": 13,
       "wis": 0,
       "cha": 0
-    }
+    },
+    "minBab": 4
   },
   "effects": [],
   "folder": null,

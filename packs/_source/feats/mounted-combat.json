@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Ride",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -52,6 +52,9 @@
     "grantsUses": [
       "ride-mounted-combat-spur",
       "ride-mounted-combat"
+    ],
+    "needSkills": [
+      "ride"
     ]
   },
   "effects": [],

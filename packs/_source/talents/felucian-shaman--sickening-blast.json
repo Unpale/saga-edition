@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Felucian Shaman",
-    "prerequisites": [],
-    "requirements": "Force Blast",
+    "prerequisites": [
+      "Force Blast"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

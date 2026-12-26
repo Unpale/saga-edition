@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Bothan",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -57,7 +57,10 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSpecies": [
+      "Bothan"
+    ]
   },
   "effects": [],
   "folder": null,

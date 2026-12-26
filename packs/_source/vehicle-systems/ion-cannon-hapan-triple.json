@@ -67,7 +67,8 @@
     "weaponKind": "ionCannon",
     "builtIn": [
       "barrels"
-    ]
+    ],
+    "smallest": "colossalFrigate"
   },
   "effects": [],
   "folder": null,

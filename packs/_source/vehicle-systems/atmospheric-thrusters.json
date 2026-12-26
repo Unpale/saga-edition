@@ -56,7 +56,8 @@
     "action": "",
     "actionTimes": 1,
     "description": "<p>Raises the starship's maximum velocity and fly speed in a planet's atmosphere by 10%, rounded down to the nearest square of speed and 10 km/h. No effect on starship scale movement. Fits ships of Colossal size or smaller.</p>",
-    "speedPercent": 10
+    "speedPercent": 10,
+    "largest": "colossal"
   },
   "effects": [],
   "folder": null,

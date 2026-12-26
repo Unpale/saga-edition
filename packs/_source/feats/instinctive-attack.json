@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Not a droid",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -49,7 +49,8 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needBody": "living"
   },
   "effects": [],
   "folder": null,

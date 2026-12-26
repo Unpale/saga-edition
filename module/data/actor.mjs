@@ -131,6 +131,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       // Added to the base attack bonus its classes give: what a statistics block prints beyond (or short of) the rule.
       babMisc: int(),
       speed: int(6, { min: 0 }),
+      // Kilograms of its own gear that do not weigh on it: what a statistics block prints was worked out with that gear on.
+      loadOwn: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0 }),
       // Other ways it moves, each with its own speed in squares.
       speeds: new f.ArrayField(new f.SchemaField({
         mode: new f.StringField({ required: true, initial: "fly", choices: Object.fromEntries(SAGA.speedModes.map(key => [key, `SAGA.SpeedMode.${key}`])) }),
@@ -388,6 +390,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     for ( const item of wornNow ) states.add(`wears:${item.name.trim().toLowerCase()}`);
     // Each thing whose effect is on the character now, by its name ("under:lightsaber defense"), for a line that holds only while that is in force.
     for ( const e of this.parent?.effects ?? [] ) if ( e.active && e.flags?.["saga-edition"]?.of ) states.add(`under:${String(e.flags["saga-edition"].of).trim().toLowerCase()}`);
+    // Each weapon in hand that something of theirs has marked, by the name of that ("holdsMarked:empower weapon").
+    for ( const e of this.parent?.effects ?? [] ) { const f = e.active ? e.flags?.["saga-edition"] : null; if ( f?.of && f.onWeapon && weaponsInHand.some(item => item.id === f.onWeapon) ) states.add(`holdsMarked:${String(f.of).trim().toLowerCase()}`); }
     this.states = states;
 
     // Worn without proficiency in its type (or in that one suit by name), armor gives none of its equipment bonuses.
@@ -485,7 +489,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     const dark = siteBonus(this.darkSite, this.darkSide ?? 0, this.abilities.wis.value);
     // Under a heavy load or not (worked out the same way below, with the speeds): flying, for one, cannot be done under one.
     {
-      const early = carryLoad({ str: this.abilities.str.value, weight: weightOf([...(itemTypes.weapon ?? []), ...(itemTypes.armor ?? []), ...(itemTypes.equipment ?? [])].map(item => item.system), SAGA.carry.drag[this.parent?.flags?.["saga-edition"]?.dragOn] ?? SAGA.carry.drag[SAGA.carry.dragOn]), size: (SAGA.carry.size[carrySize(this.size, this.parent?.items ?? [], SAGA.carry.size)] ?? 1) * (gravity?.carry ?? 1) * carryTimes }, SAGA.carry);
+      const early = carryLoad({ str: this.abilities.str.value, weight: weightOf([...(itemTypes.weapon ?? []), ...(itemTypes.armor ?? []), ...(itemTypes.equipment ?? [])].map(item => item.system), SAGA.carry.drag[this.parent?.flags?.["saga-edition"]?.dragOn] ?? SAGA.carry.drag[SAGA.carry.dragOn]), size: (SAGA.carry.size[carrySize(this.size, this.parent?.items ?? [], SAGA.carry.size)] ?? 1) * (gravity?.carry ?? 1) * carryTimes, own: this.loadOwn }, SAGA.carry);
       states.add((early.heavy || early.overloaded) ? "heavyLoad" : "notHeavyLoad");
     }
     // Bonuses from talents and feats. Those with a condition or a weapon group are kept as reminders.
@@ -597,11 +601,11 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       // (A weapon held in more than one hand: harder to knock away.)
       twoHanded: inHand.some(item => (item.type === "weapon") && (handsFor(item) > 1))
     };
-// Only heroic characters catch a second wind unaided; an NPC needs a feat or talent that grants one.
+// Only heroic characters catch a second wind unaided; an NPC, or one with nothing but nonheroic levels, needs a feat or talent that grants one.
     // Optional rule: each of those is 1 + class bonus to Fortitude + Constitution modifier second winds (at least 1).
     const windBase = SAGA.options?.multipleSecondWinds
       ? Math.max(1, 1 + (this.defenses.fortitude.classBonus ?? 0) + (this.noConstitution ? 0 : this.abilities.con.mod)) : 1;
-    this.secondWind.max = windBase * ((this.parent?.type === "npc" ? 0 : 1) + bonus("secondWind"));
+    this.secondWind.max = windBase * ((((this.parent?.type === "npc") || (this.hasClasses && !this.heroicLevel)) ? 0 : 1) + bonus("secondWind"));
     // Hit points from feats and talents (Toughness: 1 per level).
     // A big droid has extra hit points for its size.
     // Hardened systems multiply what its size gives to hit points and to damage threshold.
@@ -696,7 +700,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     this.armor = { ...armor, name: worn?.name ?? "", id: worn?.id ?? null };
     // What is borne, against what Strength and size allow: weapons, armor and equipment not dropped.
     const borne = [...(itemTypes.weapon ?? []), ...(itemTypes.armor ?? []), ...(itemTypes.equipment ?? [])].map(item => item.system);
-    this.load = carryLoad({ str: this.abilities.str.value, weight: weightOf(borne, SAGA.carry.drag[this.parent?.flags?.["saga-edition"]?.dragOn] ?? SAGA.carry.drag[SAGA.carry.dragOn]), size: (SAGA.carry.size[carrySize(this.size, this.parent?.items ?? [], SAGA.carry.size)] ?? 1) * (gravity?.carry ?? 1) * carryTimes }, SAGA.carry);
+    this.load = carryLoad({ str: this.abilities.str.value, weight: weightOf(borne, SAGA.carry.drag[this.parent?.flags?.["saga-edition"]?.dragOn] ?? SAGA.carry.drag[SAGA.carry.dragOn]), size: (SAGA.carry.size[carrySize(this.size, this.parent?.items ?? [], SAGA.carry.size)] ?? 1) * (gravity?.carry ?? 1) * carryTimes, own: this.loadOwn }, SAGA.carry);
     const load = this.load;
     // Running covers four times speed, three in heavy armor.
     // Far down the condition track a creature moves at half speed.
@@ -709,7 +713,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // (Gravity makes every speed faster or slower: a quarter more, a quarter less, never under 1.)
     // (And something on it may keep it to so many squares, whatever its speed.)
     const cap = this.modifiers?.totals?.["speed.cap"] ?? 0, drawn = gravity ? Math.max(1, Math.floor(paced * gravity.speed)) : paced, pulled = (cap > 0) ? Math.min(drawn, cap) : drawn;
-    this.movement = { base: this.speed, total: pulled, halved, laden: load.heavy && (paced < armor.speed),
+    this.movement = { base: this.speed, full: before, total: pulled, halved, laden: load.heavy && (paced < armor.speed),
       run: (load.overloaded ? pulled : pulled * ((armor.type === "heavy") || load.heavy ? SAGA.runMultiplier.heavy : SAGA.runMultiplier.normal + (this.rules?.has("sprint") ? 1 : 0))) * Math.max(1, this.modifiers?.totals?.["run.times"] || 1) };
     // Speeds of other kinds: the best it has of each, and whatever adds to one it has.
     this.movement.modes = Object.fromEntries(SAGA.speedModes.map(mode => { const best = Math.max(0, bonus(`moves.${mode}`), ...(this.speeds ?? []).filter(s => s.mode === mode).map(s => s.squares)); return [mode, best ? Math.max(1, Math.floor((best + bonus(`moves.${mode}More`)) * (gravity?.speed ?? 1))) : 0]; }).filter(([, n]) => n > 0));

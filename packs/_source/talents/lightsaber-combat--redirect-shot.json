@@ -8,7 +8,7 @@
     "prerequisites": [
       "Deflect"
     ],
-    "requirements": "Base attack bonus +5",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -44,7 +44,8 @@
         ],
         "asks": true
       }
-    ]
+    ],
+    "minBab": 5
   },
   "effects": [],
   "folder": null,

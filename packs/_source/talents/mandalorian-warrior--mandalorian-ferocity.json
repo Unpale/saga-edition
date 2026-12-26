@@ -6,7 +6,7 @@
   "system": {
     "tree": "Mandalorian Warrior",
     "prerequisites": [],
-    "requirements": "Dexterity 13",
+    "requirements": "",
     "repeatable": true,
     "limit": "encounter",
     "used": false,
@@ -63,7 +63,15 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needScores": {
+      "str": 0,
+      "dex": 13,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 0
+    }
   },
   "effects": [],
   "folder": null,

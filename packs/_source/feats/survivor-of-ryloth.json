@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Twi'lek",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -48,6 +48,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "survival-survivor-of-ryloth"
+    ],
+    "needSpecies": [
+      "Twi'lek"
     ]
   },
   "effects": [],

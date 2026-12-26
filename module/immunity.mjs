@@ -39,6 +39,10 @@ export function immunitiesAgainst(them, by) {
   // (One whose Force powers reach droids' minds (the rule "droidMinds"): what a droid is immune to as a droid no longer covers a Force power.)
   if ( by?.system?.rules?.has?.("droidMinds") ) list = list.map(e => ((e.key === "mindAffecting") && (e.from === "droid")) ? { ...e, key: "mindAffectingOther" } : e);
   if ( !them?.system?.rules?.has("openMind") || !by ) return list;
+  // (Opened by something another put on it, a droid commander's network, it is open to that one alone.)
+  const own = [...(them.items ?? [])].some(i => [...(i.system?.rules ?? [])].includes("openMind"));
+  const links = own ? [] : [...(them.effects ?? [])].filter(e => e.active && (e.flags?.["saga-edition"]?.rules ?? []).includes("openMind")).map(e => e.flags["saga-edition"].fromActor);
+  if ( links.length && !links.includes(by.uuid) ) return list;
   const side = a => (a.token ?? a.getActiveTokens?.(false, true)[0] ?? a.prototypeToken)?.disposition;
   return (side(them) === side(by)) ? list.filter(e => !["mindAffecting", "mindAffectingPower"].includes(e.key)) : list;
 }

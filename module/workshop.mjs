@@ -12,7 +12,7 @@
  * The pure parts touch nothing of Foundry and can be tested on their own.
  */
 
-import { fits, slotCount, installCheck, fitNeed, clashes, fitUpgrade, gainSlot, stripsFor, mayEnlarge, unfitWords, roughTime, gainCost, alteredHost, alterResets } from "./upgrades.mjs";
+import { fits, slotCount, removeNeed, fitNeed, clashes, fitUpgrade, gainSlot, stripsFor, mayEnlarge, unfitWords, roughTime, gainCost, alteredHost, alterResets } from "./upgrades.mjs";
 import { creditText } from "./config.mjs";
 import { ammoView, ammoGaugeHTML, reload } from "./ammo.mjs";
 import { weaponNumbers, rollContext } from "./rolls.mjs";
@@ -130,7 +130,7 @@ async function loadCatalog() {
   const pack = game.packs.get(`${ID}.upgrades`);
   const docs = pack ? await pack.getDocuments() : [];
   catalog = [...docs, ...game.items.filter(i => i.type === "upgrade")].filter(d => d.type === "upgrade")
-    .map(d => ({ uuid: d.uuid, name: d.name, img: d.img, kind: d.system.kind, slots: d.system.slots, cost: d.system.cost, costText: d.system.costText, costShare: d.system.costShare ?? 0, costMin: d.system.costMin ?? 0, scratchBuilt: d.system.scratchBuilt, needsRule: d.system.needsRule ?? "", fitDc: d.system.fitDc ?? 0, fitDaysPer: d.system.fitDaysPer ?? 0,
+    .map(d => ({ uuid: d.uuid, name: d.name, img: d.img, kind: d.system.kind, slots: d.system.slots, cost: d.system.cost, costText: d.system.costText, costShare: d.system.costShare ?? 0, costMin: d.system.costMin ?? 0, scratchBuilt: d.system.scratchBuilt, needsRule: d.system.needsRule ?? "", fitDc: d.system.fitDc ?? 0, fitDaysPer: d.system.fitDaysPer ?? 0, fitTime: d.system.fitTime ?? "",
       failLoses: !!d.system.failLoses, worthTimes: d.system.worthTimes ?? 1, alone: d.system.alone ?? "", oneMoreOf: d.system.oneMoreOf ?? "", shelf: d.system.shelf ?? "", once: !!d.system.once, only: d.system.only,
       availability: d.system.availability, prefix: d.system.prefix ?? "", limits: d.system.toObject(), mods: d.system.toObject().modifiers ?? [], sr: d.system.shieldRating ?? 0, text: String(d.system.description ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() }))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -219,8 +219,8 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
     }
     // What the basket would change on the item itself.
     const then = alteredHost(item.type, s, item._source.system, this.basket.flatMap(e => e.alters ?? []));
-    const yes = v => (typeof v === "boolean") ? game.i18n.localize(v ? "Yes" : "No") : ((v === null) || (v === undefined) || (v === "")) ? "\u2013" : String(v);
-    for ( const [key, value] of Object.entries(then) ) if ( (key !== "upgradeSlots") && (value !== s[key]) ) spec.push({ label: game.i18n.localize(`SAGA.Upgrade.alter.field.${key}`), before: yes(s[key]), after: yes(value), changed: true, better: true });
+    const yes = v => (v instanceof Set) ? ([...v].map(k => game.i18n.localize(`SAGA.Availability.${k}`)).join(", ") || "\u2013") : (typeof v === "boolean") ? game.i18n.localize(v ? "Yes" : "No") : ((v === null) || (v === undefined) || (v === "")) ? "\u2013" : String(v);
+    for ( const [key, value] of Object.entries(then) ) if ( (key !== "upgradeSlots") && (yes(value) !== yes(s[key])) ) spec.push({ label: game.i18n.localize(`SAGA.Upgrade.alter.field.${key}`), before: yes(s[key]), after: yes(value), changed: true, better: key !== "availability" });
     spec.push(specRow(W("spec.slots"), count.used, count.used + b.slots, n => `${n} / ${count.total}`, { lowerIsBetter: true }));
     const worthNow = (s.cost ?? 0) + fitted.reduce((sum, u) => sum + (u.system.cost ?? 0) * (u.system.worthTimes ?? 1), 0);
     spec.push(specRow(W("spec.worth"), worthNow, worthNow + this.basket.reduce((sum, e) => sum + (Number(e.price) || 0) * (e.worthTimes ?? 1), 0), n => `${creditText(signed(n))}`));
@@ -251,7 +251,7 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
       const retry = owned && !!e.getFlag?.(ID, "retry");
       const cost = owned ? (retry ? Math.round((sys.cost ?? 0) / 2) : 0) : priceOf(sys, s.cost) * (scr ? SAGA.upgrades.scratchCost : 1);
       const price = owned ? (retry ? `${creditText(signed(cost))}` : W("owned")) : (cost > 0) ? `${creditText(signed(cost))}` : (sys.costText || W("free"));
-      const need = fitNeed({ slots: sys.slots, scratchBuilt: scr || !!sys.scratchBuilt, fitDc: sys.fitDc, fitDaysPer: sys.fitDaysPer }, owned ? (sys.cost ?? 0) : cost);
+      const need = fitNeed({ slots: sys.slots, scratchBuilt: scr || !!sys.scratchBuilt, fitDc: sys.fitDc, fitDaysPer: sys.fitDaysPer, fitTime: sys.fitTime }, owned ? (sys.cost ?? 0) : cost);
       const made = !!sys.needsRule;
       const chosen = inBasket(key);
       // What it says it goes on is held to: one that does not go on this item cannot be added.
@@ -418,7 +418,7 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
       if ( !u ) return;
       // Three ways off: with care, ripped out (quicker, and destroyed if the check fails), or done for the
       // character with no roll at all.
-      const need = installCheck(u.system.slots, { scratch: u.system.scratchBuilt, remove: true });
+      const need = removeNeed(u.system);
       const how = await foundry.applications.api.DialogV2.wait({ window: { title: W("unfitTitle", { name: u.name }), icon: "fa-solid fa-wrench" }, classes: ["saga", "saga-roll-window"], position: { width: 460 }, rejectClose: false,
         content: `<div class="saga-roll-dialog"><p>${escape(W("unfitHow", { name: u.name, item: this.item.name }))}</p><ul class="unfit-ways">
           <li><b>${escape(W("unfitCareful"))}</b> ${escape(W("unfitCarefulHint", { dc: need.dc, time: need.time }))}</li>

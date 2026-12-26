@@ -6,7 +6,7 @@
   "system": {
     "tree": "Mobile Scout",
     "prerequisites": [],
-    "requirements": "Trained in Ride",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -49,6 +49,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "ride-terrain-guidance"
+    ],
+    "needSkills": [
+      "ride"
     ]
   },
   "effects": [],

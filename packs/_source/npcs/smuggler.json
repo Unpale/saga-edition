@@ -47,6 +47,7 @@
     "forcePoints": {
       "value": 3
     },
+    "darkSide": 1,
     "threshold": {
       "misc": 0
     },

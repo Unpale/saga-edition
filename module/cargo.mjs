@@ -11,7 +11,7 @@
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { cargoTons } from "./yard.mjs";
-import { weightOf, fitsIn } from "./carry.mjs";
+import { weightOf, fitsIn, lyingIn, fullWeight, noRoomIn } from "./carry.mjs";
 import { unlicensed, sameLicence } from "./loot-rules.mjs";
 import { settleLicence, dueText, dueOf } from "./licence.mjs";
 import { liesIn } from "./stacks.mjs";
@@ -76,7 +76,7 @@ export function mayUse(vehicle, user = game.user) {
 export function cargoView(vehicle) {
   const gm = game.user.isGM, holds = holdsOf(vehicle), all = cargoOf(vehicle), may = mayUse(vehicle);
   const row = item => ({ id: item.id, name: item.name, img: item.img, count: (item.system.quantity ?? 1) > 1 ? item.system.quantity : 0, mass: massText(massOf([item])), box: !!item.system.isContainer, unlicensed: unlicensed(item), due: dueText(item), coming: dueOf(item)?.state === "coming",
-    room: item.system.isContainer ? `${massText(massOf(all.filter(i => i.system.container === item.id)))}${item.system.capacity > 0 ? ` / ${massText(item.system.capacity)}` : ""}` : "",
+    room: item.system.isContainer ? `${massText(lyingIn(item.id, all).reduce((sum, i) => sum + fullWeight(i, all), 0))}${item.system.capacity > 0 ? ` / ${massText(item.system.capacity)}` : ""}` : "",
     inside: item.system.isContainer ? all.filter(i => i.system.container === item.id).map(row) : [] });
   const block = (hold, list) => {
     const mass = massOf(list), cap = hold.capacity, full = (cap !== null) && (mass > cap + 1e-9);
@@ -118,7 +118,7 @@ export function roomFor(vehicle, item, n, hold, box) {
   const coming = partyOf(item), here = (item.parent === vehicle) ? new Set(coming.map(i => i.id)) : new Set();
   const mass = massOf(coming.slice(1)) + (item.system.weight ?? 0) * n;
   const tight = (capacity, inside) => !!capacity && !fitsIn(capacity, massOf(inside.filter(i => !here.has(i.id))), mass);
-  const name = (crate && tight(crate.system.capacity, all.filter(i => i.system.container === box))) ? crate.name
+  const name = (crate && noRoomIn(crate, item, all, SAGA.sizes, { n, weight: mass })) ? crate.name
     : (((target?.capacity ?? null) !== null) && ((target.capacity === 0) || tight(target.capacity, all.filter(i => holdOf(i, holds) === hold)))) ? (target.name || G("main")) : "";
   if ( !name ) return true;
   ui.notifications.warn(G(game.user.isGM ? "fullGM" : "full", { item: item.name, hold: name }));

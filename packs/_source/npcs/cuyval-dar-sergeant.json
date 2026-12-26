@@ -34,7 +34,8 @@
       "bonus": 0,
       "temp": 0
     },
-    "speed": 4,
+    "speed": 6,
+    "loadOwn": 39.4,
     "speeds": [],
     "languages": [
       "Mando'a"
@@ -51,6 +52,7 @@
     "forcePoints": {
       "value": 4
     },
+    "darkSide": 3,
     "threshold": {
       "misc": 0
     },
@@ -67,8 +69,7 @@
     },
     "skills": {
       "initiative": {
-        "trained": true,
-        "misc": 10
+        "trained": true
       },
       "knowledgeTactics": {
         "trained": true

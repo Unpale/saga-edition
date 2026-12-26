@@ -5,8 +5,11 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Lightsaber Forms",
-    "prerequisites": [],
-    "requirements": "Weapon Focus (Lightsabers), Weapon Specialization (Lightsabers), base attack bonus +10",
+    "prerequisites": [
+      "Weapon Focus (Lightsabers)",
+      "Weapon Specialization (Lightsabers)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -54,7 +57,8 @@
         "cost": "forcePoint",
         "text": "{source}’s Juyo opponent."
       }
-    ]
+    ],
+    "minBab": 10
   },
   "effects": [],
   "folder": null,

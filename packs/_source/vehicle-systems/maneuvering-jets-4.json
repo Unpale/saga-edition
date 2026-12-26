@@ -64,7 +64,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Extra thrusters that fire during hard maneuvers. The starship gains a +4 equipment bonus to its Dexterity score. Only for ships of Colossal size or smaller.</p>"
+    "description": "<p>Extra thrusters that fire during hard maneuvers. The starship gains a +4 equipment bonus to its Dexterity score. Only for ships of Colossal size or smaller.</p>",
+    "largest": "colossal"
   },
   "effects": [],
   "folder": null,

@@ -54,6 +54,7 @@
     "forcePoints": {
       "value": 0
     },
+    "darkSide": 4,
     "threshold": {
       "misc": -5
     },
@@ -1291,7 +1292,7 @@
         "attuned": false,
         "powered": false,
         "upgradeSlots": 1,
-        "noSpeedPenalty": false,
+        "noSpeedPenalty": true,
         "layered": false,
         "shieldRating": 0,
         "shieldCurrent": 0,

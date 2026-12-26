@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Melee Duelist",
-    "prerequisites": [],
-    "requirements": "Trained in Deception, Weapon Finesse",
+    "prerequisites": [
+      "Weapon Finesse"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -37,7 +39,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "deception"
+    ]
   },
   "effects": [],
   "folder": null,

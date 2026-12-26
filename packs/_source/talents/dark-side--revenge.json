@@ -9,7 +9,7 @@
       "Dark Presence",
       "Power of the Dark Side"
     ],
-    "requirements": "Dark Side Score 1 or higher",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -78,7 +78,8 @@
           }
         ]
       }
-    ]
+    ],
+    "needDarkSide": 1
   },
   "effects": [],
   "folder": null,

@@ -6,9 +6,10 @@
   "system": {
     "tree": "Weapon Specialist",
     "prerequisites": [
-      "Weapon Specialization"
+      "Weapon Specialization",
+      "Improved Disarm"
     ],
-    "requirements": "Intelligence 13, Improved Disarm",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -88,7 +89,15 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needScores": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 13,
+      "wis": 0,
+      "cha": 0
+    }
   },
   "effects": [],
   "folder": null,

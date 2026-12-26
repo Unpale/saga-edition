@@ -23,7 +23,8 @@
       {
         "label": "Each consecutive hour",
         "value": 2,
-        "to": "dc"
+        "to": "dc",
+        "counted": true
       },
       {
         "label": "Only treading water",

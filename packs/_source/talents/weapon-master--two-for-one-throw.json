@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Weapon Master",
-    "prerequisites": [],
-    "requirements": "Weapon Focus (Simple Weapons)",
+    "prerequisites": [
+      "Weapon Focus (Simple Weapons)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

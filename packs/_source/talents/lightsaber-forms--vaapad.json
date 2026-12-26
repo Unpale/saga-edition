@@ -6,9 +6,11 @@
   "system": {
     "tree": "Lightsaber Forms",
     "prerequisites": [
-      "Juyo"
+      "Juyo",
+      "Weapon Focus (Lightsabers)",
+      "Weapon Specialization (Lightsabers)"
     ],
-    "requirements": "Weapon Focus (Lightsabers), Weapon Specialization (Lightsabers), base attack bonus +12",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -46,7 +48,8 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "minBab": 12
   },
   "effects": [],
   "folder": null,

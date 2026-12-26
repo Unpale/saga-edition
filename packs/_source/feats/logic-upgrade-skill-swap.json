@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Droid, Basic Processor",
+    "requirements": "Basic Processor",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -26,7 +26,8 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "fullRound",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needBody": "droid"
   },
   "effects": [],
   "folder": null,

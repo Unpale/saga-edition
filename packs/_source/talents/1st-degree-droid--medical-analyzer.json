@@ -8,7 +8,7 @@
     "prerequisites": [
       "Medical Droid"
     ],
-    "requirements": "Trained in Knowledge (Life Sciences)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -53,7 +53,10 @@
     "forceTalent": false,
     "openTo": "droid1",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "knowledgeLifeSciences"
+    ]
   },
   "effects": [],
   "folder": null,

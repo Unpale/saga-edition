@@ -35,6 +35,7 @@
       "temp": 0
     },
     "speed": 6,
+    "loadOwn": 29.2,
     "speeds": [],
     "languages": [],
     "senses": [
@@ -49,6 +50,7 @@
     "forcePoints": {
       "value": 0
     },
+    "darkSide": 2,
     "threshold": {
       "misc": 0
     },
@@ -65,15 +67,11 @@
     },
     "skills": {
       "endurance": {
-        "trained": true,
-        "misc": 10
+        "trained": true
       },
       "perception": {
         "trained": true,
         "misc": 0
-      },
-      "initiative": {
-        "misc": 10
       }
     },
     "notes": "<p>Medium Human Nonheroic 4/Scout 4</p><p>Dark Side Score 2</p>"

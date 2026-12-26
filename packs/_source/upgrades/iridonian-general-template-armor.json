@@ -100,7 +100,16 @@
     "action": "",
     "actionTimes": 1,
     "improves": [],
-    "alters": [],
+    "alters": [
+      {
+        "field": "availability",
+        "how": "set",
+        "value": "illegal",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      }
+    ],
     "description": "<p>The armor or shield gives damage reduction 2 against bludgeoning damage. It is illegal, and wearing it is an unfavorable circumstance on Deception and Persuasion checks against law officers and other authorities.</p>"
   },
   "effects": [],

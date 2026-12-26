@@ -46,6 +46,9 @@
     "modifiers": [],
     "description": "<p>Flying along a trench or through a shaft, with the walls close by.</p><p>It counts as a collision with a Colossal (Station) object.</p>",
     "pilotDcBeside": 5,
-    "inZone": "enter"
+    "inZone": "enter",
+    "crashBy": 5,
+    "aboard": "full",
+    "aboardLess": true
   }
 }

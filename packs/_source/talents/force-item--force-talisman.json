@@ -27,18 +27,49 @@
     "practice": true,
     "effects": [
       {
-        "label": "Talisman",
+        "label": "Talisman: Reflex Defense",
         "applies": "self",
         "duration": "manual",
         "action": "fullRound",
         "cost": "forcePoint",
         "modifiers": [
           {
-            "target": "defense.@chosen",
+            "target": "defense.reflex",
             "value": 1,
             "type": "force"
           }
-        ]
+        ],
+        "takesPlaceOf": "Force Talisman"
+      },
+      {
+        "label": "Talisman: Fortitude Defense",
+        "applies": "self",
+        "duration": "manual",
+        "action": "fullRound",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 1,
+            "type": "force"
+          }
+        ],
+        "takesPlaceOf": "Force Talisman"
+      },
+      {
+        "label": "Talisman: Will Defense",
+        "applies": "self",
+        "duration": "manual",
+        "action": "fullRound",
+        "cost": "forcePoint",
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 1,
+            "type": "force"
+          }
+        ],
+        "takesPlaceOf": "Force Talisman"
       }
     ]
   },

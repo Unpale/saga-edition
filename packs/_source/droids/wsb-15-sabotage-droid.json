@@ -39,6 +39,7 @@
       "temp": 0
     },
     "speed": 4,
+    "loadOwn": 220,
     "skills": {
       "deception": {
         "trained": true

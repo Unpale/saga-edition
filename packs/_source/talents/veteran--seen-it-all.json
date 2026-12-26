@@ -8,7 +8,7 @@
     "prerequisites": [
       "Tested in Battle"
     ],
-    "requirements": "Trained in Initiative",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -35,7 +35,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "initiative"
+    ]
   },
   "effects": [],
   "folder": null,

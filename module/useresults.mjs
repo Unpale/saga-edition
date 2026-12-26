@@ -138,6 +138,8 @@ export async function settleUse(actor, message, total, first = true) {
   const success = (waits || (against === null)) ? null : (!!v.sure || (total >= against));
   // (Damage it stopped of an attack on its user just before; and dice rolled once for everyone it is made on.)
   const { lastHurt } = await import("./allies.mjs"), once = { negated: (ctx.negated ??= lastHurt(actor)), dice: (ctx.dice ??= {}) };
+  // Damage its user has just taken is cut by it, or the fall that is coming (hazards.mjs). Worked out again with the total.
+  if ( ctx.cuts && (success !== null) ) await (await import("./hazards.mjs")).cutByUse(actor, message, { cuts: ctx.cuts, skill: ctx.skill, pass: success, by: total - against, on: ctx.cutOn ?? null });
   // Its user is given back a share of all the damage it did.
   const drain = async () => {
     if ( !(item.system.drains > 0) ) return;
@@ -210,7 +212,8 @@ export async function settleUse(actor, message, total, first = true) {
   // (One that only measures how far or how much cannot fail: made, it is done.)
   else if ( first && (item.system.against === "result") ) setTimeout(() => import("./triggers.mjs").then(T => T.tell(actor, tokens[0]?.actor ?? null, ["useSuccess"], { tags: told.tags, total, message: message.id })), 300);
   // An attack turned aside: whoever made it is told of to what answers that. (How it was made goes with it.)
-  if ( first && success && ctx.attacker && (item.system.dcFrom === "attack") ) {
+  // (Not a Force power turned aside as one: that is no attack.)
+  if ( first && success && ctx.attacker && (item.system.dcFrom === "attack") && !game.messages.get(message.sagaAnswers || message.flags?.[ID]?.answers)?.flags?.[ID]?.power ) {
     const by = fromUuidSync(ctx.attacker), r = game.messages.contents.slice(-25).toReversed().find(m => (m.flags?.[ID]?.roll?.actor === ctx.attacker) && (m.flags[ID].roll.verdict?.kind === "attack"))?.flags[ID].roll ?? {};
     if ( by ) setTimeout(() => import("./triggers.mjs").then(T => T.tell(actor, by, ["negatesAttack"], { tags: toldTags(item, ctx), when: [...(r.when ?? []), ...(r.area?.length ? ["area"] : [])] })), 350);
   }

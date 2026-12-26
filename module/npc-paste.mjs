@@ -337,7 +337,7 @@ export function assemble(block, packs, picks = new Map()) {
     delete copy.flags;
     for ( const name of mine.covers ?? [mine.plain ?? doc.name] ) covered.add(abilityBase(name));
   }
-  const speed = Number(/(\d+)\s*Squares?/i.exec(b.speed)?.[1] ?? 6);
+  const speed = Number(/(\d+)\s*Squares?/i.exec(b.speed)?.[1] ?? (/immobile/i.test(b.speed ?? "") ? 0 : 6));
   // Other ways of moving named with the speed: "4 squares (walking), 10 squares (flying)", "fly 8 squares". What follows a semicolon are feats.
   const [speedPart, ...afterSpeed] = String(b.speed ?? "").split(";");
   const speeds = [], speedRest = [];
@@ -382,7 +382,7 @@ export function assemble(block, packs, picks = new Map()) {
   ].filter(Boolean);
   const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const cl = Number(String(b.cl).split("/")[0]) || 0;
-  const listed = { kind: b.kind, cl, hp: b.hp, threshold: b.threshold, reflex: b.reflex, fortitude: b.fortitude, will: b.will, bab: b.bab, initiative: b.initiative, ...(b.grapple !== null ? { grapple: b.grapple } : {}), ...(droid && b.degree ? { degree: b.degree } : {}),
+  const listed = { kind: b.kind, cl, hp: b.hp, ...(b.speed ? { speed } : {}), threshold: b.threshold, reflex: b.reflex, fortitude: b.fortitude, will: b.will, bab: b.bab, initiative: b.initiative, ...(b.grapple !== null ? { grapple: b.grapple } : {}), ...(droid && b.degree ? { degree: b.degree } : {}),
     skills: Object.fromEntries(b.skills.filter(s => !s.fromSenses).map(s => [skillKey(s.name), s.total]).filter(([key, total]) => key && (total !== null))),
     // (Totals a block gives outside its line of skills: its Initiative, a Perception among its senses.)
     seen: Object.fromEntries(b.skills.filter(s => s.fromSenses).map(s => [skillKey(s.name), s.total]).filter(([key, total]) => key && (total !== null))),
@@ -411,18 +411,36 @@ export function assemble(block, packs, picks = new Map()) {
 /**
  * The numbers of a block beside what the system works out.
  * @param {object} listed  As assemble gives it
- * @param {object} worked  { reflex, fortitude, will, threshold, bab, grapple, skills: {key: total}, attacks: [{name, bonus}] }
+ * @param {object} worked  { reflex, fortitude, will, threshold, speed, bab, grapple, skills: {key: total}, attacks: [{name, bonus}] }
  * @returns {object[]}  { key, kind, name, printed, system, differs, holds }: `holds` says the sheet has an adjustment that can keep the printed value
  */
 export function compare(listed, worked) {
   const rows = [], row = (key, kind, name, printed, system, holds) => { if ( (printed === null) || (printed === undefined) || (system === null) || (system === undefined) ) return; rows.push({ key, kind, name, printed, system, differs: printed !== system, holds }); };
   for ( const key of ["reflex", "fortitude", "will"] ) row(key, "defense", key, listed[key], worked[key], true);
   row("threshold", "threshold", "", listed.threshold, worked.threshold, true);
+  row("speed", "speed", "", listed.speed, worked.speed, !worked.pace?.system);
   row("bab", "bab", "", listed.bab, worked.bab, false);
   row("grapple", "grapple", "", listed.grapple, worked.grapple, false);
   for ( const [key, total] of Object.entries({ ...(listed.seen ?? {}), ...(listed.skills ?? {}) }) ) row(`skill.${key}`, "skill", key, total, worked.skills?.[key], true);
   for ( const [i, a] of (listed.attacks ?? []).entries() ) { const mine = (worked.attacks ?? []).find(w => norm(w.name) === norm(a.name)); row(`attack.${i}`, "attack", a.name, a.bonus, mine?.bonus, false); }
   return rows;
+}
+
+/**
+ * What makes a sheet show the speed a block prints. That speed is what is left in the armor worn and with a feat's squares on top; the
+ * sheet works both out itself, so what it keeps is the base speed.
+ * @param {number} printed
+ * @param {{ own: number, more: number, slowed: boolean }} pace   The species' speed, the squares something adds, whether the armor slows
+ * @returns {{ speed: number, notSlow: boolean }}   notSlow: printed at full speed in armor that slows, so this armor does not
+ */
+export function baseSpeed(printed, { own = 6, more = 0, slowed = false } = {}) {
+  if ( !slowed ) return { speed: Math.max(0, printed - more), notSlow: false };
+  const left = n => Math.floor((n + more) * SAGA.carry.speed);
+  if ( left(own) === printed ) return { speed: own, notSlow: false };
+  if ( (own + more) === printed ) return { speed: own, notSlow: true };
+  let speed = 0;
+  while ( left(speed) < printed ) speed++;
+  return { speed, notSlow: false };
 }
 
 /**
@@ -438,6 +456,11 @@ export function holdPrinted(actor, rows) {
     if ( !r.holds || !by ) continue;
     if ( r.kind === "defense" ) { if ( beast && (r.key === "reflex") && (by > 0) ) s.defenses.reflex.naturalArmor = (s.defenses.reflex.naturalArmor ?? 0) + by; else s.defenses[r.key].misc = (s.defenses[r.key].misc ?? 0) + by; }
     else if ( r.kind === "threshold" ) s.threshold.misc = (s.threshold.misc ?? 0) + by;
+    else if ( r.kind === "speed" ) {
+      const got = baseSpeed(r.printed, r.pace);
+      s.speed = got.speed;
+      if ( got.notSlow ) for ( const i of actor.items ?? [] ) if ( (i.type === "armor") && (i.system.equipped || (i.system.carry === "worn")) ) i.system.noSpeedPenalty = true;
+    }
     else if ( r.kind === "skill" ) { const key = r.key.slice(6); s.skills[key] = { ...(s.skills[key] ?? {}), misc: (s.skills[key]?.misc ?? 0) + by }; }
   }
   return actor;
@@ -468,7 +491,10 @@ export async function workedOut(data) {
     const { weaponNumbers, rollContext } = await import("./rolls.mjs"), context = rollContext(actor);
     attacks = actor.items.filter(i => i.type === "weapon").map(i => { const n = weaponNumbers(actor, i, context); return { name: i.name, bonus: n?.attack ?? n?.mod ?? n?.total ?? null }; }).filter(a => Number.isFinite(a.bonus));
   } catch ( err ) { console.warn("saga-edition | NPC from a block: attack numbers not worked out", err); }
-  return { reflex: s.defenses?.reflex?.total ?? null, fortitude: s.defenses?.fortitude?.total ?? null, will: s.defenses?.will?.total ?? null, threshold: s.threshold?.total ?? null, bab: s.bab ?? null, grapple: s.grapple?.total ?? null,
+  return { reflex: s.defenses?.reflex?.total ?? null, fortitude: s.defenses?.fortitude?.total ?? null, will: s.defenses?.will?.total ?? null, threshold: s.threshold?.total ?? null, speed: s.movement?.total ?? null,
+    // (What its speed is made of, and what it bears: see settle. system: a droid's is that of its locomotion, whatever is typed.)
+    pace: s.movement ? { more: s.movement.full - s.movement.base, slowed: !!s.armor?.slowed, system: (actor.itemTypes?.droidSystem ?? []).some(i => (i.system.category === "locomotion") && (i.system.speeds?.medium > 0)) } : null,
+    load: s.load?.heavy ? s.load.weight : 0, bab: s.bab ?? null, grapple: s.grapple?.total ?? null,
     skills: Object.fromEntries(Object.entries(s.skills ?? {}).map(([key, k]) => [key, k?.total ?? null])), attacks };
 }
 
@@ -481,9 +507,19 @@ export async function workedOut(data) {
  */
 export async function settle(data, holds, work = workedOut) {
   const out = foundry.utils.deepClone(data), listed = out.flags[ID].listed;
+  // Its figures were printed with its own gear on: where that would be a heavy load, it does not weigh on it.
+  let now = await work(out);
+  if ( now.load ) { out.system.loadOwn = now.load; now = await work(out); }
+  // The speed printed may be what armor or a feat makes of its species' own: then that is the speed it has.
+  const own = out.items?.find(i => i.type === "species")?.system?.speed ?? 6;
+  if ( now.pace && !now.pace.system && (listed.speed !== undefined) && (now.speed !== listed.speed) && (own !== out.system.speed) ) {
+    const typed = out.system.speed;
+    out.system.speed = own;
+    if ( (await work(out)).speed !== listed.speed ) out.system.speed = typed;
+  }
   const first = compare(listed, await work(out)).filter(r => r.kind === "defense");
   holdPrinted(out, first.filter(r => r.differs && r.holds && holds(r)));
-  const rest = compare(listed, await work(out)).filter(r => r.kind !== "defense");
+  const worked = await work(out), rest = compare(listed, worked).filter(r => r.kind !== "defense").map(r => (r.kind === "speed") ? { ...r, pace: { ...worked.pace, own } } : r);
   holdPrinted(out, rest.filter(r => r.differs && r.holds && holds(r)));
   return { rows: [...first, ...rest], data: out };
 }

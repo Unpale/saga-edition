@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Jedi Weapon Master",
-    "prerequisites": [],
-    "requirements": "Battle Strike",
+    "prerequisites": [
+      "Battle Strike"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

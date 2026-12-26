@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Aing-Tii Monk",
-    "prerequisites": [],
-    "requirements": "Fold Space",
+    "prerequisites": [
+      "Fold Space"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

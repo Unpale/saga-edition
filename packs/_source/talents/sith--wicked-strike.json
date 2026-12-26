@@ -5,8 +5,11 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Sith",
-    "prerequisites": [],
-    "requirements": "Weapon Focus (Lightsabers), Weapon Specialization (Lightsabers)",
+    "prerequisites": [
+      "Weapon Focus (Lightsabers)",
+      "Weapon Specialization (Lightsabers)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

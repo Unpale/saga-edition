@@ -55,7 +55,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 90. Only for ships of Colossal (frigate) size or larger.</p>"
+    "description": "<p>A deflector shield generator that gives the starship a Shield Rating of 90. Only for ships of Colossal (frigate) size or larger.</p>",
+    "smallest": "colossalFrigate"
   },
   "effects": [],
   "folder": null,

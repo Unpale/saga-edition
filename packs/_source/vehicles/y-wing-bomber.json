@@ -34,7 +34,7 @@
     "maxVelocity": "950 km/h",
     "space": {
       "character": 4,
-      "starship": "1 square"
+      "starship": 1
     },
     "cover": "total",
     "crew": 2,
@@ -66,14 +66,16 @@
         "role": "systemOperator",
         "label": "Astromech socket",
         "actor": "",
-        "cover": "cover"
+        "cover": "cover",
+        "socket": true
       },
       {
         "id": "60e663c6",
         "role": "engineer",
         "label": "Astromech socket",
         "actor": "",
-        "cover": "cover"
+        "cover": "cover",
+        "socket": true
       }
     ],
     "notes": "<p>With its droid aboard: Mechanics +13, Use Computer +13.</p><p><strong>Differences from the printed block</strong></p><ul><li>Initiative: +4 here, +3 printed</li></ul>",

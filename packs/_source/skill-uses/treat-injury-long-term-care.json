@@ -13,7 +13,7 @@
     "actionTimes": 1,
     "time": "8 hours",
     "needs": [],
-    "only": "Cannot be used on yourself",
+    "only": "",
     "against": "result",
     "dc": 0,
     "defense": "",
@@ -83,6 +83,8 @@
       }
     ],
     "takes": "8",
-    "takesUnit": "hour"
+    "takesUnit": "hour",
+    "notSelf": true,
+    "targetKind": "living"
   }
 }

@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Survival",
+    "requirements": "",
     "repeatable": false,
     "limit": "day",
     "used": false,
@@ -61,6 +61,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "survival-wilderness-first-aid"
+    ],
+    "needSkills": [
+      "survival"
     ]
   },
   "effects": [],

@@ -58,6 +58,7 @@
     "kinds": [
       "contact"
     ],
-    "grade": null
+    "grade": null,
+    "staysOnMiss": true
   }
 }

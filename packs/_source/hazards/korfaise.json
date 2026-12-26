@@ -45,6 +45,7 @@
         "useSkill": ""
       }
     ],
-    "lasts": 1
+    "lasts": 1,
+    "staysOnMiss": true
   }
 }

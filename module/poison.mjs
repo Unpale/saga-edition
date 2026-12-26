@@ -24,8 +24,13 @@ export function asUsedBy(hazard, { attack = 0, dc = 0, deniesDex = false } = {})
 /** What a poisoner's talents add to every poison of theirs. */
 export const poisoner = actor => ({ attack: actor.system.modifiers?.totals?.["poison.attack"] ?? 0, dc: actor.system.modifiers?.totals?.["poison.dc"] ?? 0, deniesDex: !!actor.system.rules?.has("poisonDeniesDex") });
 
+/** Whether there is any of it left in hand (grenades and knives are counted). */
+const inHand = w => (w.system.carry === "held") && !(w.system.quantity <= 0);
 /** A blade a poison can go on: one that cuts or stabs, and not with energy. */
-export const takesPoison = w => { const types = [w.system.damageType, w.system.damageTypeAlt]; return (w.system.carry === "held") && types.some(t => ["slashing", "piercing"].includes(t)) && !types.includes("energy") && !w.system.lightsaber; };
+export const takesPoison = w => { const types = [w.system.damageType, w.system.damageTypeAlt]; return inHand(w) && types.some(t => ["slashing", "piercing"].includes(t)) && !types.includes("energy") && !w.system.lightsaber; };
+
+/** A weapon a contact poison can go on: one that wounds with something solid (a blade, a club, a dart). Not a bolt, a blade of energy, a sound or a blast. */
+export const takesContact = w => { const s = w.system, types = [s.damageType, s.damageTypeAlt]; return inHand(w) && !s.natural && !!s.damage && types.some(t => ["bludgeoning", "slashing", "piercing"].includes(t)) && !types.includes("energy") && !s.lightsaber && !s.area; };
 
 /** Put it on a blade in hand; with several, the one picked. */
 export async function coatOwn(actor, item, def) {

@@ -4,9 +4,11 @@
   "type": "feat",
   "img": "icons/svg/book.svg",
   "system": {
-    "prerequisites": [],
+    "prerequisites": [
+      "Weapon Proficiency (Simple Weapons)"
+    ],
     "grantsFeats": [],
-    "requirements": "Weapon Proficiency (Simple Weapons)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

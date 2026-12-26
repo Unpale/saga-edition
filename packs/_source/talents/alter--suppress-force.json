@@ -6,9 +6,10 @@
   "system": {
     "tree": "Alter",
     "prerequisites": [
-      "Influence Savant"
+      "Influence Savant",
+      "Mind Trick"
     ],
-    "requirements": "Mind Trick",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

@@ -5,8 +5,11 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Lightsaber Forms",
-    "prerequisites": [],
-    "requirements": "Weapon Focus (Lightsabers), Weapon Specialization (Lightsabers), base attack bonus +12",
+    "prerequisites": [
+      "Weapon Focus (Lightsabers)",
+      "Weapon Specialization (Lightsabers)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -49,7 +52,8 @@
     "forceTalent": false,
     "openTo": "",
     "action": "swift",
-    "actionTimes": 2
+    "actionTimes": 2,
+    "minBab": 12
   },
   "effects": [],
   "folder": null,

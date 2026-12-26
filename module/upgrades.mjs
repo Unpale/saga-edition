@@ -20,6 +20,7 @@ import { downtimeOn } from "./downtime.mjs";
 import { roomFor } from "./heirloom.mjs";
 import { signatureNeed, onlyThis } from "./techtraits.mjs";
 import { fitsHostSize, hostNumbers, repairBroken } from "./parts.mjs";
+import { RATINGS, ratingOf } from "./loot-rules.mjs";
 
 const ID = "saga-edition";
 
@@ -104,14 +105,22 @@ export function installCheck(slots, { scratch = false, remove = false } = {}) {
 }
 
 /**
- * What fitting this upgrade takes. One with a check of its own (a modification made, not a part fitted) takes
- * that check and a day for each so many credits of its price; any other goes by the slots it uses.
+ * What fitting this upgrade takes. One made and not bought (`fitDaysPer`) takes its own check and a day for each so many
+ * credits of its price; a bought one may name its own check and time (`fitDc`, `fitTime`); any other goes by the slots it uses.
+ * Taken off again, one with its own figures is easier by the same step as any.
  * @returns {{dc: number, time: string, days: number}}
  */
 export function fitNeed(u, price = 0) {
   if ( !(u.fitDc > 0) ) return { ...installCheck(u.slots ?? 0, { scratch: !!u.scratchBuilt }), days: 0 };
   const days = (u.fitDaysPer > 0) ? Math.max(1, Math.ceil((price ?? 0) / u.fitDaysPer)) : 0;
-  return { dc: u.fitDc, days, time: days ? `${days} day${days > 1 ? "s" : ""}` : "" };
+  return { dc: u.fitDc, days, time: days ? `${days} day${days > 1 ? "s" : ""}` : (u.fitTime || installCheck(u.slots ?? 0).time) };
+}
+/** Whether an upgrade is a modification made by hand: no taking 10, and helpers share its time out. */
+export const isMade = u => (u?.fitDc > 0) && (u.fitDaysPer > 0);
+/** What taking an upgrade off takes. */
+export function removeNeed(u) {
+  if ( !(u.fitDc > 0) || isMade(u) ) return installCheck(u.slots ?? 0, { scratch: !!u.scratchBuilt, remove: true });
+  return { dc: u.fitDc + SAGA.upgrades.removeDc, time: fitNeed(u).time };
 }
 
 /**
@@ -152,6 +161,9 @@ export function hostChange(u, type, s) {
       else if ( s.single && !s.autofire ) { set["system.autofire"] = true; undo["system.autofire"] = false; undo["system.autofireOn"] = false; }
     }
   }
+  // (Its rating becomes another: the licence its carrier has was for the one it had.)
+  const av = alteredHost(type, s, s, [...(u.alters ?? [])].filter(a => a.field === "availability")).availability;
+  if ( av && (s.licence === "held") && (ratingOf({ system: { availability: av } }) !== ratingOf({ system: s })) ) { set["system.licence"] = "none"; undo["system.licence"] = "held"; }
   return { set, undo };
 }
 
@@ -207,6 +219,8 @@ export function alteredHost(type, s, own, alters = []) {
     else if ( (key === "damageType") || (key === "damageTypeAlt") ) { if ( (a.how === "set") && (SAGA.damageTypes.includes(text) || (!text && (key === "damageTypeAlt"))) ) to = text; }
     // (Whether its two types are dealt together, "and", or one is chosen for each attack, "or".)
     else if ( key === "damageTypeMode" ) { if ( (a.how === "set") && ["", "and", "or"].includes(text) ) to = text; }
+    // Its rating becomes another one; whatever else is said of it (rare) stays.
+    else if ( key === "availability" ) { if ( (a.how === "set") && RATINGS.includes(text) ) to = new Set([...[...(was ?? [])].filter(k => !RATINGS.includes(k)), text]); }
     else if ( key === "armorType" ) to = stepping ? step(SAGA.armorTypes, was, by) : (a.how === "set") && SAGA.armorTypes.includes(text) ? text : undefined;
     else if ( A.ladders[key] ) { const list = A.ladders[key], at = (key === "range") && (was === "simple") ? "pistol" : (was ?? ""); to = stepping ? step(list, at, by) : (a.how === "set") && list.includes(text) ? text : undefined; }
     else {
@@ -533,7 +547,7 @@ export async function fitUpgrade(actor, upgrade, hostId, { byHand = false, quiet
   const s = upgrade.system, was = actor.items.get(s.fittedTo);
   if ( !hostId ) {
     if ( !was ) return;
-    const need = installCheck(s.slots, { scratch: s.scratchBuilt, remove: true });
+    const need = removeNeed(s);
     const ok = byHand || await mechanics(actor, U("removing", { name: upgrade.name, item: was.name }), need.dc, [U("takes", { time: rough ? roughTime(need.time) : need.time }), ...(rough ? [U("roughNote")] : [])], { take20: !rough, decided });
     if ( ok === null ) return "cancelled";
     // What it changed on the item goes back as it was, whether it comes out or is only switched off.
@@ -586,7 +600,7 @@ export async function fitUpgrade(actor, upgrade, hostId, { byHand = false, quiet
   // (On a lightsaber of one's own make, with Quick Modification: a minute.)
   if ( host.system.lightsaber && (host.system.madeBy === actor.uuid) && actor.system.rules?.has("quickModification") ) Object.assign(need, { time: "1 minute", days: 0 });
   // A modification with a check of its own (Tech Specialist) cannot be taken at 10.
-  const made = byHand || await mechanics(actor, U("fitting", { name: upgrade.name, item: host.name }), need.dc, [U("takes", { time: need.time }), ...(s.only ? [U("onlyFor", { only: s.only })] : [])], { take10: !(s.fitDc > 0) || sig.take10, decided });
+  const made = byHand || await mechanics(actor, U("fitting", { name: upgrade.name, item: host.name }), need.dc, [U("takes", { time: need.time }), ...(s.only ? [U("onlyFor", { only: s.only })] : [])], { take10: !isMade(s) || sig.take10, decided });
   if ( made === null ) return "cancelled";
   if ( !made ) { await say(actor, U("fitFailed", { name: upgrade.name })); return "failed"; }
   if ( sig.second ) await onlyThis(host);
@@ -678,7 +692,7 @@ export function upgradesContext(actor) {
   return {
     rows: upgrades.map(u => {
       const s = u.system, host = actor.items.get(s.fittedTo);
-      const need = installCheck(s.slots, { scratch: s.scratchBuilt });
+      const need = fitNeed(s, s.cost);
       return { id: u.id, name: u.name, img: u.img, slots: s.slots, kind: U(`kind.${s.kind}`), only: s.only, fittedTo: host?.id ?? "", host: host?.name ?? "",
         need: U("needs", { dc: need.dc, time: need.time }),
         fit: host ? "" : U("fitLine", { dc: need.dc, time: need.time }), retry: (!host && u.getFlag(ID, "retry")) ? U("retryLine", { cost: Math.round((s.cost ?? 0) / 2).toLocaleString("en-US") }) : "", scratch: !!s.scratchBuilt, off: !!s.off,

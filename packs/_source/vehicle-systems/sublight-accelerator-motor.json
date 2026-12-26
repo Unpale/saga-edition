@@ -86,7 +86,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>An overdrive that diverts power from idle systems for a burst of speed. Gives +5 on Pilot checks made to increase the vehicle's speed, or +10 when the pilot is using all-out movement. Only for ships of Gargantuan size or smaller.</p>"
+    "description": "<p>An overdrive that diverts power from idle systems for a burst of speed. Gives +5 on Pilot checks made to increase the vehicle's speed, or +10 when the pilot is using all-out movement. Only for ships of Gargantuan size or smaller.</p>",
+    "largest": "gargantuan"
   },
   "effects": [],
   "folder": null,

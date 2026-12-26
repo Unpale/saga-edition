@@ -24,7 +24,7 @@
         "label": "Without the Biotech Specialist feat",
         "value": -5,
         "to": "check",
-        "auto": ""
+        "auto": "noItem:biotech specialist"
       },
       {
         "label": "Using a Biotech Tool Kit (equipment bonus)",

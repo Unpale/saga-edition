@@ -18,6 +18,7 @@
  */
 
 import { cardOffers, lendersFor } from "./triggers.mjs";
+import { areaReaches } from "./area.mjs";
 import { answersOn } from "./reactions.mjs";
 import { standing, verdictLine, sumText } from "./verdict.mjs";
 
@@ -109,9 +110,9 @@ export function drawCard(message, html) {
   // An area: one line for each creature in it. (Whoever has been given its share is marked, and left out of Apply to all.)
   const had = t => (dmg?.taken ?? []).includes(`${t.scene}.${t.token}`), waits = area.some(t => (t.amount > 0) && !had(t));
   const rows = many ? `<div class="sc-rows">${area.map((t, i) => {
-    const hit = t.share !== "none";
+    const hit = r.noDamage ? areaReaches(t, r) : (t.share !== "none");
     const them = game.scenes.get(t.scene)?.tokens.get(t.token)?.actor, taken = had(t);
-    return `<div class="sc-row"><b>${esc(t.name)}</b><span class="${hit ? "good" : "bad"}">${t.label ? esc(t.label) : game.i18n.localize(`SAGA.Area.share.${t.share}`)}${("amount" in t) ? ` · ${t.amount}` : ""}${(t.more && t.amount) ? ` <small>${esc(game.i18n.format("SAGA.Template.twoMore", { n: t.more }))}</small>` : ""}${t.note ? ` <small>${esc(t.note)}</small>` : ""}</span>
+    return `<div class="sc-row"><b>${esc(t.name)}</b><span class="${hit ? "good" : "bad"}">${t.label ? esc(t.label) : r.noDamage ? game.i18n.localize(`SAGA.Area.${(t.cover === "total") ? "share.outside" : areaReaches(t, r) ? "share.inside" : "miss"}`) : game.i18n.localize(`SAGA.Area.share.${t.share}`)}${("amount" in t) ? ` · ${t.amount}` : ""}${(t.more && t.amount) ? ` <small>${esc(game.i18n.format("SAGA.Template.twoMore", { n: t.more }))}</small>` : ""}${t.note ? ` <small>${esc(t.note)}</small>` : ""}</span>
       ${("amount" in t) && them?.isOwner ? `<button type="button" class="sc-key" data-saga-apply-one="${i}">${taken ? '<i class="fa-solid fa-check" inert></i> ' : ""}${C(taken ? "applyAgain" : "apply")}</button>` : ""}</div>`;
   }).join("")}</div>` : (c.areaKind ? `<p class="sc-quiet">${game.i18n.localize("SAGA.Area.nobody")}</p>` : "");
 

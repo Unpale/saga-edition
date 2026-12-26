@@ -105,6 +105,8 @@
       <label class="check"><input type="checkbox" data-path="{{path}}.ends" data-dtype="Boolean" {{checked s.ends}}><span>{{localize "SAGA.Hazard.skillEnds"}}</span></label>
       <label class="check"><input type="checkbox" data-path="{{path}}.avoids" data-dtype="Boolean" {{checked s.avoids}}><span>{{localize "SAGA.Hazard.skillAvoids"}}</span></label>
       <label><span>{{localize "SAGA.Hazard.skillCuts.label"}}</span><select data-path="{{path}}.cuts">{{selectOptions @root.hazardCuts selected=s.cuts}}</select></label>
+      {{#if (eq s.cuts "defense")}}<label><span>{{localize "SAGA.Hazard.skillMore"}}</span><input type="number" min="0" data-path="{{path}}.more" data-dtype="Number" value="{{s.more}}"></label>{{/if}}
+      <label class="check"><input type="checkbox" data-path="{{path}}.trained" data-dtype="Boolean" {{checked s.trained}}><span>{{localize "SAGA.Hazard.skillTrained"}}</span></label>
       {{#if s.avoids}}<label><span>{{localize "SAGA.Hazard.skillStation"}}</span><select data-path="{{path}}.station">{{selectOptions @root.hazardStations selected=s.station}}</select></label>{{/if}}
       <a class="mod-delete" data-action="deleteRow" data-list="skills" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
     </div><div class="mod-line">
@@ -158,6 +160,7 @@
       <label><span>{{localize "SAGA.Hazard.variantTimes"}}</span><input type="number" min="1" data-path="{{path}}.times" data-dtype="Number" value="{{v.times}}"></label>
       <label><span>{{localize "SAGA.Hazard.variantType"}}</span><input type="text" data-path="{{path}}.damageType" value="{{v.damageType}}"></label>
       <label class="check"><input type="checkbox" data-path="{{path}}.ignoresSR" data-dtype="Boolean" {{checked v.ignoresSR}}><span>{{localize "SAGA.Hazard.field.ignoresSR"}}</span></label>
+      <label><span>{{localize "SAGA.Hazard.variantAction"}}</span><select data-path="{{path}}.action">{{selectOptions @root.variantActions selected=v.action localize=true}}</select></label>
       <label><span>{{localize "SAGA.Hazard.variantPerMoved"}}</span><input type="number" min="0" data-path="{{path}}.perMoved" data-dtype="Number" value="{{v.perMoved}}"></label>
       <a class="mod-delete" data-action="deleteRow" data-list="variants" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
     </div></div>
@@ -191,7 +194,7 @@
     <div class="mod-row"><div class="mod-line">
       <label class="grow"><span>{{localize "SAGA.Upgrade.alter.what"}}</span><select data-path="{{path}}.field">{{selectOptions @root.alterFields selected=a.field}}</select></label>
       <label class="grow"><span>{{localize "SAGA.Upgrade.alter.howLabel"}}</span><select data-path="{{path}}.how">{{selectOptions @root.alterHows selected=a.how}}</select></label>
-      <label><span>{{localize "SAGA.Upgrade.alter.by"}}</span><input type="text" data-path="{{path}}.value" value="{{a.value}}" placeholder="2"></label>
+      <label><span>{{localize "SAGA.Upgrade.alter.by"}}</span>{{#if ratings}}<select data-path="{{path}}.value">{{selectOptions ratings selected=a.value}}</select>{{else}}<input type="text" data-path="{{path}}.value" value="{{a.value}}" placeholder="2">{{/if}}</label>
       <label><span>{{localize "SAGA.Upgrade.alter.onLabel"}}</span><select data-path="{{path}}.on">{{selectOptions @root.alterOns selected=a.on}}</select></label>
       <label><span>{{localize "SAGA.Upgrade.alter.cap"}}</span><input type="number" min="0" data-path="{{path}}.cap" data-dtype="Number" value="{{a.cap}}"></label>
       <label><span>{{localize "SAGA.Upgrade.alter.form"}}</span><input type="text" data-path="{{path}}.form" value="{{a.form}}" placeholder="Mounted"></label>
@@ -285,6 +288,22 @@
       <label><span>{{localize "SAGA.Species.speed"}}</span>
         <input type="number" step="1" min="0" data-path="{{path}}.speed" data-dtype="Number" value="{{v.speed}}"></label>
       <a class="mod-delete" data-action="deleteRow" data-list="variants" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
+    </div></div>
+    {{/each}}
+  </section>
+  {{/if}}
+
+  {{#if comesWithRows}}
+  <section class="saga-editor">
+    <div class="editor-head">
+      <h3>{{localize "SAGA.Item.ComesWith"}}</h3>
+      <a class="editor-add" data-action="addRow" data-list="comesWith"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Item.ComesWithAdd"}}</a>
+    </div>
+    {{#each comesWithRows}}
+    <div class="mod-row"><div class="mod-line">
+      <label class="grow"><span>{{localize "SAGA.Item.ComesWithName"}}</span><input type="text" data-path="{{path}}.name" value="{{c.name}}"></label>
+      <label><span>{{localize "SAGA.Item.Quantity"}}</span><input type="number" step="1" min="1" data-path="{{path}}.count" data-dtype="Number" value="{{c.count}}"></label>
+      <a class="mod-delete" data-action="deleteRow" data-list="comesWith" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
     </div></div>
     {{/each}}
   </section>

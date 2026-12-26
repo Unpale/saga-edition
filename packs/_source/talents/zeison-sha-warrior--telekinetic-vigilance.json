@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Zeison Sha Warrior",
-    "prerequisites": [],
-    "requirements": "Intercept",
+    "prerequisites": [
+      "Intercept"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

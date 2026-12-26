@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Droid with Hovering, Flying, Wheeled or Tracked locomotion, Dexterity 13",
+    "requirements": "Hovering, Flying, Wheeled or Tracked locomotion",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -52,7 +52,8 @@
       "int": 0,
       "wis": 0,
       "cha": 0
-    }
+    },
+    "needBody": "droid"
   },
   "effects": [],
   "folder": null,

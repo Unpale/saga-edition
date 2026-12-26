@@ -6,7 +6,7 @@
   "system": {
     "tree": "Exile",
     "prerequisites": [],
-    "requirements": "Trained in Knowledge (Galactic Lore)",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -77,6 +77,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "knowledge-galactic-lore-galactic-guidance"
+    ],
+    "needSkills": [
+      "knowledgeGalacticLore"
     ]
   },
   "effects": [],

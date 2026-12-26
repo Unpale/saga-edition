@@ -97,7 +97,8 @@
     ],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>An ion area weapon, even at starship scale: one attack roll against every starship within 5 starship-scale squares of the ship. A hit deals ion damage and moves the target -2 steps on the condition track; a miss deals half and -1 step. Fired as a standard action, then the gunner needs three full-round actions in a row to clear it before it fires again; if the ship takes damage at or above its damage threshold meanwhile, the cannon is destroyed. Colossal (Cruiser) or larger.</p>"
+    "description": "<p>An ion area weapon, even at starship scale: one attack roll against every starship within 5 starship-scale squares of the ship. A hit deals ion damage and moves the target -2 steps on the condition track; a miss deals half and -1 step. Fired as a standard action, then the gunner needs three full-round actions in a row to clear it before it fires again; if the ship takes damage at or above its damage threshold meanwhile, the cannon is destroyed. Colossal (Cruiser) or larger.</p>",
+    "smallest": "colossalCruiser"
   },
   "effects": [],
   "folder": null,

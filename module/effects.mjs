@@ -469,8 +469,10 @@ async function applyTo(actor, data, steps, keep, tempHp = null, { released = fal
     if ( lasting.length && actor.system.conditionPersistent ) { const left = (actor.system.persistentFrom ?? []).filter(x => !lasting.includes(x));
       await actor.update({ "system.persistentFrom": left, "system.conditionPersistent": left.length > 0 }); }
   }
-  if ( f.clearsPersistent && actor.system.conditionPersistent ) await actor.update({ "system.conditionPersistent": false });
+  if ( f.clearsPersistent && actor.system.conditionPersistent ) await actor.update({ "system.conditionPersistent": false, "system.persistentFrom": [] });
   // (What a hazard left on it until it is repaired goes with them: a ship strained by gravity. parts.mjs)
+  // (Repaired although it was destroyed, by the GM's leave: it is that no longer.)
+  if ( f.clearsPersistent && healed && actor.system.hasDroidSystems && actor.statuses?.has("dead") ) await actor.toggleStatusEffect("dead", { active: false });
   if ( f.clearsPersistent ) await (await import("./parts.mjs")).repairedNow(actor);
   if ( f.freesGrapple ) { const { slipFree } = await import("./grapple.mjs"); await slipFree(actor); }
   // Damage it deals at once, and a change in how the creature stands toward the party.
@@ -1058,6 +1060,14 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     if ( def.applies === "self" ) { if ( !fits(actor) ) return false; }
     else { aimedAt = aimedAt.filter(token => fits(token.actor)); if ( free && !aimedAt.length ) return false; }
   }
+  // Whoever is immune to what it is gets nothing of it (a droid and what works on minds, unless it is networked with its user).
+  if ( (def.applies !== "self") && [...(def.strikeKinds ?? [])].length ) {
+    const { immuneTo, immunitiesAgainst, immuneLine } = await import("./immunity.mjs");
+    const proof = new Map(aimedAt.filter(t => t.actor !== actor).map(t => [t, immuneTo(immunitiesAgainst(t.actor, actor), [...def.strikeKinds])]).filter(([, entry]) => entry));
+    for ( const [t, entry] of proof ) ui.notifications.info(immuneLine(t.name, entry));
+    aimedAt = aimedAt.filter(t => !proof.has(t));
+    if ( proof.size && !aimedAt.length ) return false;
+  }
   // Only on those below its user's level, or on a craft with nobody aboard.
   if ( def.onlyLower || def.notCrewed ) aimedAt = aimedAt.filter(token => goesOn(def, { level: actor.system.level ?? 1 }, { level: token.actor.system.level ?? 0, crewed: (token.actor.type === "vehicle") && crewOf(token.actor).length > 0 }));
   // Once on each creature, so often. (Refused with a word; the others still have it.)
@@ -1508,6 +1518,8 @@ export async function spendItemUse(item) {
  */
 const holdsUses = item => (item?.system?.charges > 0) && !item.system.activatable;
 export async function loaded(actor, item) {
+  // (A medicine none is left of: a player is refused, the GM is told.)
+  if ( item?.system?.dose && (item.system.quantity <= 0) ) { ui.notifications.warn(game.i18n.format("SAGA.Stack.noneToGive", { name: item.name })); return game.user.isGM; }
   if ( !holdsUses(item) || (item.system.chargesLeft > 0) ) return true;
   const s = item.system, C = (key, data) => game.i18n.format(`SAGA.Charge.${key}`, data ?? {});
   if ( (s.quantity ?? 1) > 1 ) { await item.update({ "system.quantity": s.quantity - 1, "system.chargesLeft": s.charges }); return true; }
@@ -1520,6 +1532,8 @@ export async function loaded(actor, item) {
   return true;
 }
 async function spendLoad(actor, item) {
+  // (One dose of a medicine is gone with each use.)
+  if ( item?.system?.dose && actor.items.has(item.id) ) return item.update({ "system.quantity": Math.max(0, (item.system.quantity ?? 1) - 1) });
   if ( !holdsUses(item) || !actor.items.has(item.id) ) return;
   await item.update({ "system.chargesLeft": Math.max(0, (item.system.chargesLeft ?? 0) - 1) });
 }

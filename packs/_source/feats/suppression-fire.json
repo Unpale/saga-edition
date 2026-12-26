@@ -5,10 +5,11 @@
   "img": "icons/svg/book.svg",
   "system": {
     "prerequisites": [
-      "Burst Fire"
+      "Burst Fire",
+      "Weapon Proficiency (Heavy Weapons)"
     ],
     "grantsFeats": [],
-    "requirements": "Strength 13, Weapon Proficiency (Heavy Weapons)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

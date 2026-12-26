@@ -9,7 +9,7 @@
       "Pin"
     ],
     "grantsFeats": [],
-    "requirements": "Droid with a Claw or Hand Appendage, Base attack bonus +1",
+    "requirements": "A Claw or Hand Appendage",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -38,7 +38,9 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "minBab": 1,
+    "needBody": "droid"
   },
   "effects": [],
   "folder": null,

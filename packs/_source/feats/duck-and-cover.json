@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Stealth",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -40,6 +40,9 @@
     "actionTimes": 1,
     "answers": [
       "area"
+    ],
+    "needSkills": [
+      "stealth"
     ]
   },
   "effects": [],

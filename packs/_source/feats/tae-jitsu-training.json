@@ -9,7 +9,7 @@
       "Martial Arts I"
     ],
     "grantsFeats": [],
-    "requirements": "Trained in Initiative",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -108,7 +108,10 @@
     "usedCount": 0,
     "action": "swift",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSkills": [
+      "initiative"
+    ]
   },
   "effects": [],
   "folder": null,

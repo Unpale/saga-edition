@@ -92,6 +92,7 @@
         "sure": false,
         "perMoved": 0
       }
-    ]
+    ],
+    "staysOnMiss": true
   }
 }

@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Blazing Chain",
-    "prerequisites": [],
-    "requirements": "Force Sensitivity, Dark Side Score 1 or more",
+    "prerequisites": [
+      "Force Sensitivity"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -46,7 +48,8 @@
     "action": "reaction",
     "actionTimes": 1,
     "shortcut": "combat",
-    "answers": []
+    "answers": [],
+    "needDarkSide": 1
   },
   "effects": [],
   "folder": null,

@@ -39,7 +39,7 @@
     "effectKinds": [
       "reprogram"
     ],
-    "takes": "30",
+    "takes": "10",
     "takesUnit": "minute",
     "droidWork": "reprogram"
   }

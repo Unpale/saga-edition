@@ -6,7 +6,7 @@
   "system": {
     "tree": "Espionage",
     "prerequisites": [],
-    "requirements": "Trained in Stealth",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -53,7 +53,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "stealth"
+    ]
   },
   "effects": [],
   "folder": null,

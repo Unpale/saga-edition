@@ -55,7 +55,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A shield generator that gives the ship a Shield Rating of 100. Only ships of Colossal (Frigate) size or larger can fit it.</p>"
+    "description": "<p>A shield generator that gives the ship a Shield Rating of 100. Only ships of Colossal (Frigate) size or larger can fit it.</p>",
+    "smallest": "colossalFrigate"
   },
   "effects": [],
   "folder": null,

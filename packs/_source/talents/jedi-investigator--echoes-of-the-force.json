@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Jedi Investigator",
-    "prerequisites": [],
-    "requirements": "Farseeing",
+    "prerequisites": [
+      "Farseeing"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

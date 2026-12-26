@@ -33,7 +33,8 @@
         "dc": 18,
         "requires": "",
         "text": "Slows the fall, cutting the distance fallen by 3 meters.",
-        "ends": false
+        "ends": false,
+        "cuts": "fallOnce"
       },
       {
         "skill": "climb",
@@ -56,6 +57,7 @@
     "grade": null,
     "each": "3 metres fallen",
     "eachMax": 20,
-    "then": "Falling Damage"
+    "then": "Falling Damage",
+    "staysOnMiss": true
   }
 }

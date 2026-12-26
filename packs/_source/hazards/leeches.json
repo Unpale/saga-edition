@@ -40,6 +40,7 @@
     "description": "<p>Parasites in the water that latch on and drain their host.</p>",
     "kinds": [],
     "grade": null,
-    "sealedCounts": true
+    "sealedCounts": true,
+    "staysOnMiss": true
   }
 }

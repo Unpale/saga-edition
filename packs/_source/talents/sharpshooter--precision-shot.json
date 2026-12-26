@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Sharpshooter",
-    "prerequisites": [],
-    "requirements": "Far Shot",
+    "prerequisites": [
+      "Far Shot"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

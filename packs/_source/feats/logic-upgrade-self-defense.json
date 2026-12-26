@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Droid",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -99,7 +99,8 @@
     "answers": [
       "attacked",
       "power"
-    ]
+    ],
+    "needBody": "droid"
   },
   "effects": [],
   "folder": null,

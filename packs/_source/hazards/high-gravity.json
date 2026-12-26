@@ -34,7 +34,8 @@
         "dc": 20,
         "requires": "",
         "text": "Trained only: no penalty on attack rolls from the gravity.",
-        "ends": false
+        "ends": false,
+        "trained": true
       }
     ],
     "special": "",

@@ -34,7 +34,7 @@
     "maxVelocity": "1,250 km/h",
     "space": {
       "character": 3,
-      "starship": "1 square"
+      "starship": 1
     },
     "cover": "total",
     "crew": 1,

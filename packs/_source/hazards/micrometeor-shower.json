@@ -43,6 +43,7 @@
     "kinds": [
       "atmosphere"
     ],
-    "grade": null
+    "grade": null,
+    "staysOnMiss": true
   }
 }

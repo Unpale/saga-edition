@@ -71,6 +71,7 @@
         "perMoved": 1
       }
     ],
-    "then": "Poor Visibility"
+    "then": "Poor Visibility",
+    "staysOnMiss": true
   }
 }

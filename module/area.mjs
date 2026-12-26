@@ -154,6 +154,9 @@ export function areaOutcome({ total, natural, reflex, cover = "none", evasion = 
   return { hit, share: SHARES[Math.min(step, 2)], reason };
 }
 
+/** Whether an area attack that deals no damage does what it does to one in its area: whatever has it in its reach, unless the roll was under what an area attack takes. */
+export const areaReaches = (row, { total = 0, natural = 0 } = {}) => (row?.cover !== "total") && ((natural === 20) || (total >= AREA_MINIMUM));
+
 /** The damage a share comes to. Half is rounded down. */
 export function shareOf(damage, share) {
   return share === "full" ? damage : (share === "half" ? Math.floor(damage / 2) : 0);

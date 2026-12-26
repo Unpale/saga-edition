@@ -136,6 +136,12 @@ export function wardCounts(f, { from = "", message = "", isAttack = false } = {}
   return !f.nextDamageFrom || (f.nextDamageFrom === from);
 }
 
+/** Whether half of what was turned aside comes through all the same: autofire, or a Force power, that hit. (`power.half`: it missed the one it was aimed at.) */
+export const comesThrough = ({ when = [], areaHit = false, inArea = false, power = null } = {}) => power ? (inArea ? areaHit : !power.half) : (when.includes("autofire") && areaHit);
+
+/** What a power's own steps down the condition track have taken off a creature's threshold since it was used: `then` and `now`, its places on the track; the track's penalties. */
+export const stepsSince = (then, now, track) => (Number.isFinite(then) && (now > then)) ? (track[then]?.penalty ?? 0) - (track[now]?.penalty ?? 0) : 0;
+
 /** Whether damage dealt again counts as stun damage for what it brought down (`again.stun`): only a drop is changed by it. */
 export const stunsInstead = (again, outcome, { vehicle = false, immune = false } = {}) => !!again?.stun && !vehicle && !immune && ["down", "dead", "disabled"].includes(outcome);
 
@@ -174,16 +180,17 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   }
   // How the creature stood before this: what undoing the damage puts back.
   // (Its defenses too: a check made in answer to this damage is set against what they were.)
-  const before = { actor: actor.uuid, defenses: Object.fromEntries(["reflex", "fortitude", "will"].map(k => [k, s.defenses?.[k]?.total ?? null])), hp: s.hp.value, temp: s.hp.temp ?? 0, condition: s.condition, downAt: s.downAt ?? null, wakeTries: s.wakeTries ?? 0, downBy: s.downBy ?? "",
+  const before = { actor: actor.uuid, defenses: Object.fromEntries(["reflex", "fortitude", "will"].map(k => [k, s.defenses?.[k]?.total ?? null])), hp: s.hp.value, temp: s.hp.temp ?? 0, condition: s.condition, persistent: !!s.conditionPersistent, persistentFrom: [...(s.persistentFrom ?? [])], downAt: s.downAt ?? null, wakeTries: s.wakeTries ?? 0, downBy: s.downBy ?? "",
     ...(isUnit(actor) ? { unit: { lost: s.unit.lost, disbanded: s.unit.disbanded, persistent: s.conditionPersistent } } : {}),
     statuses: ["prone", "unconscious", "dead"].filter(id => actor.statuses.has(id)), shield: s.shield ? { item: s.shield.item ?? null, rating: s.shield.own ?? s.shield.rating, effects: (s.shield.effects ?? []).map(id => [id, actor.effects.get(id)?.flags?.["saga-edition"]?.shieldNow ?? 0]) } : null };
   // The threshold the hit is measured against: what it was before the hit changed anything.
   // Something on the creature halves the next damage it takes, or brings it to nothing: used up by this damage.
   // (One that answers a particular attack is for that attack's damage alone.)
-  const attackCard = message ? game.messages.get(message)?.flags?.["saga-edition"]?.roll?.verdict?.kind : "";
-  const wards = (amount > 0) ? actor.effects.filter(e => wardCounts(e.flags?.["saga-edition"], { from, message, isAttack: attackCard === "attack" })) : [];
-  // (Autofire that is turned aside still comes through: half of it on a hit, none on a miss.)
-  const warded = !wards.length ? "" : wards.some(e => e.flags["saga-edition"].nextDamage === "none") || (wards.some(e => e.flags["saga-edition"].nextDamage === "autofire") && !(when.includes("autofire") && areaHit)) ? "none" : "half";
+  const card = message ? game.messages.get(message)?.flags?.["saga-edition"] : null, power = card?.power ?? null;
+  const wards = (amount > 0) ? actor.effects.filter(e => wardCounts(e.flags?.["saga-edition"], { from, message, isAttack: (card?.roll?.verdict?.kind === "attack") || !!power })) : [];
+  // (Autofire that is turned aside still comes through, and a Force power that is turned aside as it is: half of it on a hit, none on a miss.)
+  const through = comesThrough({ when, areaHit, inArea, power });
+  const warded = !wards.length ? "" : wards.some(e => e.flags["saga-edition"].nextDamage === "none") || (wards.some(e => e.flags["saga-edition"].nextDamage === "autofire") && !through) ? "none" : "half";
   let toSuit = null;
   if ( warded ) {
     // (Turned away by a suit that takes the hit in its wearer's place, by a part of it: the suit takes it. parts.mjs)
@@ -200,7 +207,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const oldAgainstNew = (actor.type === "vehicle") && hasRule(actor, "archaic") && (shooter?.type === "vehicle") && !hasRule(shooter, "archaic");
   // (And what it has against this kind of damage alone: stun, ion, fire.)
   const againstKind = rollModifiers(s.modifiers?.reminders ?? [], ["threshold"], "", { kinds: [kind, ...types].filter(Boolean) }).bonus;
-  const thresholdWas = Math.max(0, Math.floor((s.threshold.total + againstKind - lessThreshold + (again?.threshold ?? 0)) / ((oldAgainstNew ? 2 : 1) * (halfThreshold ? 2 : 1))));
+  const thresholdWas = Math.max(0, Math.floor((s.threshold.total + againstKind + stepsSince(power?.ctx?.stoodAt?.[actor.token?.id ?? actor.id], s.condition ?? 0, CONFIG.SAGA.conditionTrack) - lessThreshold + (again?.threshold ?? 0)) / ((oldAgainstNew ? 2 : 1) * (halfThreshold ? 2 : 1))));
   // An energy shield that is up stops energy damage before anything else; other damage goes straight through it.
   let shielded = null, failedShield = false;
   // A shield stops all damage, or only the types it is set for.
@@ -284,7 +291,10 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   // Optional rule: an attack meant to maim does not kill. What would have, leaves the target crippled and alive.
   const maimed = maim && (r.outcome === "dead");
   if ( maimed ) r.outcome = "down";
-  await actor.update({ "system.hp.value": r.hp, "system.hp.temp": r.temp, "system.condition": r.condition, ...(worn ? { "system.unit.lost": worn.lost, ...(r.steps ? { "system.conditionPersistent": true } : {}) } : {}) }, { sagaDamage: true });
+  // (Something of its own makes a step that damage over its threshold brought persistent: a droid's faulty wiring.)
+  const lasts = (r.overThreshold && (r.steps > 0) && (r.outcome !== "dead") && s.rules?.has?.("persistentOverThreshold")) ? { "system.conditionPersistent": true,
+    "system.persistentFrom": [...new Set([...(s.persistentFrom ?? []), ...[...actor.items].filter(i => [...(i.system.rules ?? [])].includes("persistentOverThreshold")).map(i => i.name)])] } : {};
+  await actor.update({ "system.hp.value": r.hp, "system.hp.temp": r.temp, "system.condition": r.condition, ...lasts, ...(worn ? { "system.unit.lost": worn.lost, ...(r.steps ? { "system.conditionPersistent": true } : {}) } : {}) }, { sagaDamage: true });
   const t = (key, data) => game.i18n.format(`SAGA.Damage.${key}`, data);
   const lines = [t(r.outcome === "immune" ? "immune" : (kind ? `taken${kind === "stun" ? "Stun" : "Ion"}` : "taken"), { name: actor.name, taken: r.taken })];
   if ( shielded?.absorbed ) lines.unshift(t("shield", { absorbed: shielded.absorbed, rating: shielded.rating }));
@@ -346,7 +356,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   // Killed, Force-sensitive and with a destiny: dying in fulfilling it may make a Force spirit of them (the GM's call).
   const spirit = (r.outcome === "dead") && (actor.type !== "vehicle") && !!s.rules?.has?.("forceSensitivity") && (actor.itemTypes?.destiny ?? []).length > 0;
   // Anything of the creature's that matters when it is hit: evasion, reactions, immunities.
-  const notes = rollModifiers(s.modifiers?.reminders ?? [], ["damageTaken"]).notes;
+  const notes = rollModifiers(s.modifiers?.reminders ?? [], ["damageTaken"], "", { when: r.overThreshold ? ["overThreshold"] : [] }).notes;
   const escape = foundry.utils.escapeHTML;
   const note = await foundry.documents.ChatMessage.implementation.create({
     speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }),
@@ -376,7 +386,7 @@ export async function undoDamage(message, { quiet = false } = {}) {
   const actor = was ? fromUuidSync(was.actor) : null;
   if ( !was || message.flags["saga-edition"].undone ) return;
   if ( !actor?.isOwner ) return ui.notifications.warn("SAGA.Damage.nobody", { localize: true });
-  await actor.update({ "system.hp.value": was.hp, "system.hp.temp": was.temp, "system.condition": was.condition, "system.downAt": was.downAt, "system.wakeTries": was.wakeTries, "system.downBy": was.downBy,
+  await actor.update({ "system.hp.value": was.hp, "system.hp.temp": was.temp, "system.condition": was.condition, ...((was.persistent !== undefined) ? { "system.conditionPersistent": was.persistent, "system.persistentFrom": was.persistentFrom ?? [] } : {}), "system.downAt": was.downAt, "system.wakeTries": was.wakeTries, "system.downBy": was.downBy,
     ...(was.unit ? { "system.unit.lost": was.unit.lost, "system.unit.disbanded": was.unit.disbanded, "system.conditionPersistent": was.unit.persistent } : {}) }, { sagaQuiet: true, sagaUndo: true });
   if ( was.unit && !was.unit.disbanded ) await game.combat?.combatants.find(c => (c.actor === actor) && c.defeated && c.isOwner)?.update({ defeated: false });
   // (Another client may take the same mark off as the track moves: whoever is second finds it gone, and that is all right.)

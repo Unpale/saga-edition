@@ -28,7 +28,9 @@
       {
         "label": "Each target beyond the first (trained, full-round action)",
         "value": -5,
-        "to": "check"
+        "to": "check",
+        "counted": true,
+        "auto": "targets"
       },
       {
         "label": "Piloting a vehicle, untrained in Pilot",

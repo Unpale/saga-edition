@@ -60,6 +60,7 @@
         "sure": true,
         "perMoved": 0
       }
-    ]
+    ],
+    "staysOnMiss": true
   }
 }

@@ -9,7 +9,7 @@
       "Galactic Guidance",
       "Self-Reliant"
     ],
-    "requirements": "Trained in Persuasion, Trained in Knowledge (Galactic Lore)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -97,6 +97,10 @@
     "shortcut": "combat",
     "grantsUses": [
       "persuasion-temporary-allies"
+    ],
+    "needSkills": [
+      "persuasion",
+      "knowledgeGalacticLore"
     ]
   },
   "effects": [],

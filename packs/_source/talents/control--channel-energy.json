@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Control",
-    "prerequisites": [],
-    "requirements": "Negate Energy",
+    "prerequisites": [
+      "Negate Energy"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

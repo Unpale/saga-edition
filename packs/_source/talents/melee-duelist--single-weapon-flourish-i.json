@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Melee Duelist",
-    "prerequisites": [],
-    "requirements": "Double Attack (Advanced Melee Weapons, an exotic melee weapon, or Lightsabers), Weapon Finesse",
+    "prerequisites": [
+      "Weapon Finesse"
+    ],
+    "requirements": "Double Attack (Advanced Melee Weapons, an exotic melee weapon, or Lightsabers)",
     "repeatable": false,
     "limit": "",
     "used": false,

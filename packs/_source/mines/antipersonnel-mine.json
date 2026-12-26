@@ -58,6 +58,7 @@
       "droid",
       "vehicle",
       "object"
-    ]
+    ],
+    "ownDc": 10
   }
 }

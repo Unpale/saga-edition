@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Strength 15",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,

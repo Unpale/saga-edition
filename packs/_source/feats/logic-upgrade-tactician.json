@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Droid, Base attack bonus +4",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -41,7 +41,9 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "minBab": 4,
+    "needBody": "droid"
   },
   "effects": [],
   "folder": null,

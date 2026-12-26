@@ -16,6 +16,12 @@ const choice = (label, keys, prefix, initial = "") => new f.StringField({ requir
  * worked out when it is asked for, from whoever sits in each station at that moment. See module/vehicle.mjs.
  */
 export class VehicleData extends foundry.abstract.TypeDataModel {
+  /** The starship fighting space was once kept in words ("1 square", "2x2 squares"): read once, as squares along a side. */
+  static migrateData(source) {
+    if ( typeof source?.space?.starship === "string" ) source.space.starship = parseInt(source.space.starship, 10) || 0;
+    return super.migrateData(source);
+  }
+
   static defineSchema() {
     return {
       kind: choice("SAGA.Vehicle.kind", Object.keys(SAGA.vehicleKinds), "SAGA.Vehicle.kinds", "speeder"),
@@ -34,8 +40,8 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
       condition: int("SAGA.Condition.label", 0, { min: 0, max: SAGA.conditionTrack.length - 1 }),
       speed: new f.SchemaField({ character: int("SAGA.Vehicle.speedCharacter", 0, { min: 0 }), starship: int("SAGA.Vehicle.speedStarship", 0, { min: 0 }) }),
       maxVelocity: text("SAGA.Vehicle.maxVelocity"),
-      // Fighting space: squares along a side at character scale, and words for starship scale.
-      space: new f.SchemaField({ character: int("SAGA.Vehicle.spaceCharacter", 2, { min: 1 }), starship: text("SAGA.Vehicle.spaceStarship") }),
+      // Fighting space: squares along a side at character scale and at starship scale (0: it has none there, and keeps the other).
+      space: new f.SchemaField({ character: int("SAGA.Vehicle.spaceCharacter", 2, { min: 1 }), starship: int("SAGA.Vehicle.spaceStarship", 0, { min: 0 }) }),
       cover: choice("SAGA.Vehicle.cover", Object.keys(SAGA.crewCover), "SAGA.Vehicle.covers", "total"),
       // The crew it is listed with. Their quality stands in for any station nobody sits in.
       crew: int("SAGA.Vehicle.crew", 1, { min: 0 }),
@@ -66,6 +72,8 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
         role: choice("SAGA.Vehicle.role", [...new Set([...SAGA.crewRoles, ...SAGA.unitRoles])], "SAGA.Vehicle.roles", "pilot"),
         label: text("SAGA.Vehicle.stationName"),
         actor: new f.StringField({ required: true, blank: true, initial: "" }),
+        // A droid's socket: the droid seated there works the craft by the pilot's leave (craftrules.mjs).
+        socket: new f.BooleanField({ label: "SAGA.Vehicle.socket" }),
         cover: choice("SAGA.Vehicle.cover", ["", ...Object.keys(SAGA.crewCover)], "SAGA.Vehicle.covers")
       })),
       // How it is being flown right now. The pilot sets these; those marked "turn" end when the pilot's next turn starts.
@@ -289,6 +297,9 @@ export class VehicleSystemData extends BaseItemData {
       driveSpeed: int("SAGA.VehicleSystem.driveSpeed", 0, { min: 0 }),
       // A hyperdrive: its class, the multiplier of travel time (0: not a hyperdrive).
       hyperdriveClass: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0, label: "SAGA.VehicleSystem.hyperdriveClass" }),
+      // The sizes of craft it can be fitted to (none: any).
+      smallest: choice("SAGA.VehicleSystem.smallest", ["", ...Object.keys(SAGA.vehicleSizes)], "SAGA.Vehicle.sizes"),
+      largest: choice("SAGA.VehicleSystem.largest", ["", ...Object.keys(SAGA.vehicleSizes)], "SAGA.Vehicle.sizes"),
       // Cargo: tons it adds; a hidden hold, as a share of the ship's cargo (per cent) or in kilograms; these for each point of the ship's cost modifier
       // except the share. It dumps cargo.
       cargoAdds: new f.NumberField({ required: true, nullable: false, initial: 0, min: 0, label: "SAGA.Cargo.field.adds" }),

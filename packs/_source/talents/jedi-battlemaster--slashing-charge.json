@@ -7,9 +7,10 @@
     "tree": "Jedi Battlemaster",
     "prerequisites": [
       "Block",
-      "Riposte"
+      "Riposte",
+      "Weapon Focus (Lightsabers)"
     ],
-    "requirements": "Weapon Focus (Lightsabers)",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,

@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Droid, Intelligence 13",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -40,7 +40,8 @@
       "int": 13,
       "wis": 0,
       "cha": 0
-    }
+    },
+    "needBody": "droid"
   },
   "effects": [],
   "folder": null,

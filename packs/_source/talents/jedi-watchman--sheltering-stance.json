@@ -6,9 +6,10 @@
   "system": {
     "tree": "Jedi Watchman",
     "prerequisites": [
-      "Vigilance"
+      "Vigilance",
+      "Block | Deflect"
     ],
-    "requirements": "Block or Deflect",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

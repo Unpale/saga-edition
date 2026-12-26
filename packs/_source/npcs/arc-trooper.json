@@ -35,6 +35,7 @@
       "temp": 0
     },
     "speed": 6,
+    "loadOwn": 70.6,
     "speeds": [],
     "languages": [
       "Mando'a"
@@ -51,6 +52,7 @@
     "forcePoints": {
       "value": 4
     },
+    "darkSide": 2,
     "threshold": {
       "misc": 0
     },
@@ -67,16 +69,14 @@
     },
     "skills": {
       "initiative": {
-        "trained": true,
-        "misc": 10
+        "trained": true
       },
       "perception": {
         "trained": true,
         "misc": 0
       },
       "stealth": {
-        "trained": true,
-        "misc": 10
+        "trained": true
       }
     },
     "notes": "<p>Medium Human Nonheroic 6/Soldier 3/Elite Trooper 3</p><p>Dark Side Score 2</p>"
@@ -613,7 +613,11 @@
             "action": "",
             "confirm": true,
             "dice": 2,
-            "state": []
+            "state": [],
+            "insteadOf": [
+              "Deadeye",
+              "Rapid Shot"
+            ]
           },
           {
             "kind": "",

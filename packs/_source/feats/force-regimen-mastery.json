@@ -8,7 +8,7 @@
       "Force Sensitivity"
     ],
     "grantsFeats": [],
-    "requirements": "Trained in Use the Force",
+    "requirements": "",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -33,7 +33,10 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "useTheForce"
+    ]
   },
   "effects": [],
   "folder": null,

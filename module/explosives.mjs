@@ -6,7 +6,7 @@
  *   hazard   what it does (a hazard, its damage and radius already those of whoever set it), area and centre: where
  *   by       "timer" (goes off at world time `end`), "trigger" (the button above the clock of whoever set it) or "own" (a mine's own)
  *   state    "loose" (nothing is set to set it off yet) or "armed"
- *   setDc    the check to set its detonator; dc: the check to disarm it (SAGA.charges)
+ *   setDc    the check to set its detonator (or its own trigger: the hazard's `ownDc`); dc: the check to disarm it (SAGA.charges)
  *   place    what the care in placing it does to the structure it lies against: { times, ignoreDR }
  *   gear     the items it was made of, given back when it is picked up; seen: whether the players know of it
  *   beam     a laser mine's line: { from, to, squares }: the square it lies in, the middle of the square its beam ends at, every square of the line
@@ -27,7 +27,7 @@ import { showArea, clearArea } from "./placement.mjs";
 import { spaceOf } from "./cover.mjs";
 import { takeAction } from "./turn.mjs";
 import { shownTime, leftText, startClock } from "./clock.mjs";
-import { chargeTotal, chargeExtras, askShape, placeHazard, moreDice, togetherDice, hazardByName, hazardAttack, plain } from "./hazards.mjs";
+import { chargeTotal, chargeExtras, askShape, placeHazard, moreDice, togetherDice, hazardByName, hazardAttack, plain, variantOf } from "./hazards.mjs";
 
 const ID = "saga-edition", USE = "mechanics-handle-explosives", PROGRAM = "use-computer-program-mine";
 const X = (key, data) => data ? game.i18n.format(`SAGA.Explosive.${key}`, data) : game.i18n.localize(`SAGA.Explosive.${key}`);
@@ -147,10 +147,11 @@ async function askSet({ hazard, actor, most, token, extras = [], onto = [] }) {
   const place = ["", "roll", ...(game.combat?.started ? [] : ["10", "20"])];
   return foundry.applications.api.DialogV2.prompt({ window: { title: X("setTitle", { name: hazard.name }), icon: "fa-solid fa-bomb" }, classes: ["saga", "saga-roll-window"], position: { width: 460 }, rejectClose: false,
     content: `<div class="saga-roll-dialog saga-attack saga-set-charge">
-      <h4>${esc(X("setOffBy"))}</h4><div class="chips set">${ways.map(w => chip("by", w, w === usual, esc(X(`by.${w}`)) + (open(w) ? "" : ` <small>${esc(X("none"))}</small>`), !open(w))).join("")}</div>
+      <h4>${esc(X("setOffBy"))}</h4><div class="chips set">${ways.map(w => chip("by", w, w === usual, esc(X(`by.${w}`)) + (!open(w) ? ` <small>${esc(X("none"))}</small>` : ((w === "own") && actor && (h.ownDc > 0)) ? ` <small>${esc(X("ownDc", { dc: h.ownDc }))}</small>` : ""), !open(w))).join("")}</div>
       <div class="form-group" data-for="timer"><label>${esc(X("after"))}</label><div class="form-fields"><input type="number" name="n" min="1" step="1" value="5"><select name="unit"><option value="6">${esc(X("rounds"))}</option><option value="60">${esc(X("minutes"))}</option></select></div></div>
       ${!mine && (most > 1) ? `<div class="form-group"><label>${esc(X("together"))}</label><div class="form-fields"><input type="number" name="count" min="1" max="${most}" step="1" value="1"><span class="readout" data-dice></span></div></div>` : ""}
       <div data-for="timer trigger"><h4>${esc(X("hard"))}</h4><div class="chips set">${SAGA.charges.disarmChoices.map((dc, i) => chip("dc", dc, !i, `${dc} <small>${esc(X("setsAt", { dc: setDcFor(dc) }))}</small>`)).join("")}</div></div>
+      ${mine && (h.variants ?? []).length ? `<h4>${esc(X("laidHow"))}</h4><div class="chips set">${chip("way", "", true, esc(X("laidSet")))}${h.variants.map((v, i) => chip("way", String(i), false, esc(v.label))).join("")}</div>` : ""}
       ${onto.length ? `<h4>${esc(X("fixedTo"))}</h4><div class="chips set">${chip("fixed", "", true, esc(X("placing.no")))}${onto.map(t => chip("fixed", t.id, false, esc(t.name))).join("")}</div>` : ""}
       <h4>${esc(X("against"))}</h4><div class="chips set">${place.map(p => chip("place", p, !p, esc(X(`placing.${p || "no"}`)))).join("")}</div>
       ${extras.length ? `<h4>${esc(X("extra"))}</h4><div class="chips">${extras.map((e, i) => `<label class="saga-chip"><input type="checkbox" name="extra.${i}"><span>${esc(e.short)} <small>+${e.value}d</small></span></label>`).join("")}</div>` : ""}
@@ -190,9 +191,12 @@ export async function setExplosive(hazard, { actor = null, item = null, at = nul
   // What it is fastened to: a player is offered only what it holds on, the GM is told.
   const holder = how.fixed ? canvas.scene.tokens.get(how.fixed) : null;
   if ( holder && !mayFix(hazard.system, fixKind(holder)) && !refuse(X("noHold", { what: hazard.name, name: holder.name })) ) return;
-  const by = how.by ?? "own", checks = !!actor && (by !== "own");
+  const by = how.by ?? "own", ownDc = (by === "own") ? (hazard.system.ownDc ?? 0) : 0, checks = !!actor && ((by !== "own") || (ownDc > 0));
   if ( checks && !gm && !actor.system.skills.mechanics?.trained ) return refuse(X("untrained", { name: actor.name }));
   const h = plain(hazard), s = h.system, count = Math.max(1, Math.min(gm && !item ? 20 : most, Math.floor(Number(how.count) || 1)));
+  // (How it is put down is settled now, not as it goes off.)
+  const way = (mine && (s.variants ?? []).length) ? (s.variants[how.way === "" ? -1 : Number(how.way ?? -1)] ?? null) : null;
+  if ( mine && (s.variants ?? []).length ) Object.assign(s, variantOf(s, way));
   const added = extras.filter((e, i) => how[`extra.${i}`]);
   s.damage = moreDice(s.damage, chargeTotal(actor, "charge.dice", s.explosive) + added.reduce((n, e) => n + e.value, 0) + togetherDice(count));
   if ( ["burst", "cord"].includes(s.area) ) s.areaRadius += chargeTotal(actor, "charge.radius", s.explosive);
@@ -214,16 +218,17 @@ export async function setExplosive(hazard, { actor = null, item = null, at = nul
   const program = (mine && (by === "own") && (s.programDc > 0)) ? { within: Math.max(0, Math.min(Math.max(1, s.areaRadius ?? 1), Math.floor(Number(how.within) || 0))), least: Math.max(1, Math.floor(Number(how.least) || 1)),
     sizes: Object.keys(SAGA.sizes).filter(k => how[`size.${k}`]), dc: s.programDc, ok: !actor } : null;
   const seconds = (by === "timer") ? Math.min(SAGA.charges.longest, Math.max(1, Number(how.n) || 1) * Number(how.unit)) : (s.fuse ?? 0) * 6;
-  if ( by === "own" && actor && !(await takeAction(actor, chargeTotal(actor, "charge.quickMine", "mine") ? "standard" : (item?.system.action || "fullRound"), { what: hazard.name })) ) return;
-  const det = checks ? (await detonators(actor, by))[0] : null, dc = Number(how.dc) || SAGA.charges.disarm;
+  if ( by === "own" && actor && !(await takeAction(actor, way?.action ? way.action : chargeTotal(actor, "charge.quickMine", "mine") ? "standard" : (item?.system.action || "fullRound"), { what: hazard.name })) ) return;
+  const det = (checks && (by !== "own")) ? (await detonators(actor, by))[0] : null, dc = Number(how.dc) || SAGA.charges.disarm;
   const id = await relay("explosiveLay", { scene: canvas.scene.id, item: item?.uuid ?? "", count, detonator: det?.uuid ?? "", by, explosive: { hazard: h, area, centre: area.centre ?? area.origin, by, seconds, count, level: canvas.level?.id ?? "",
-    state: checks ? "loose" : "armed", end: null, dc, setDc: setDcFor(dc), setter: actor?.uuid ?? "", setterName: actor?.name ?? "", safe: chargeTotal(actor, "charge.safe", s.explosive) > 0, breach: chargeTotal(actor, "charge.breach", s.explosive) > 0,
+    state: checks ? "loose" : "armed", end: null, dc, setDc: ownDc || setDcFor(dc), setter: actor?.uuid ?? "", setterName: actor?.name ?? "", safe: chargeTotal(actor, "charge.safe", s.explosive) > 0, breach: chargeTotal(actor, "charge.breach", s.explosive) > 0,
     ground: how.ground ?? "", place: { times: 1, ignoreDR: false }, seen: !!actor?.hasPlayerOwner, ...(beam ? { beam } : {}), ...(program ? { program } : {}),
     ...(holder ? { fixed: { token: holder.id, dx: (area.centre ?? area.origin).x - holder.x, dy: (area.centre ?? area.origin).y - holder.y } } : {}) } });
   if ( typeof id !== "string" ) return;
   if ( added.length ) await (await import("./effects.mjs")).markUsed(actor, added);
   if ( how.place ) await relay("explosivePlace", { scene: canvas.scene.id, id, actor: actor?.uuid ?? "", how: how.place });
-  if ( checks ) return rollSet(canvas.scene, id, actor);
+  // (Its own trigger is part of setting it, and the action for that has been taken.)
+  if ( checks ) return rollSet(canvas.scene, id, actor, by === "own");
   if ( program && actor ) return rollProgram(canvas.scene, id, actor, program.dc);
 }
 
@@ -258,13 +263,13 @@ async function rollProgram(scene, id, actor, dc) {
 /** What a mine was programmed for, in a line. */
 const programText = p => [X((p.within === 1) ? "program.saysWithinOne" : "program.saysWithin", { n: p.within }), p.sizes?.length ? p.sizes.map(k => game.i18n.localize(SAGA.sizes[k]?.label ?? k)).join(", ") : "", (p.least > 1) ? X("program.saysLeast", { n: p.least }) : ""].filter(Boolean).join(" · ");
 
-/** The check to set its detonator. */
-async function rollSet(scene, id, actor) {
+/** The check to set its detonator, or its own trigger where that takes one. */
+async function rollSet(scene, id, actor, paid) {
   const x = dataOf(scene.regions.get(id)) ?? await new Promise(resolve => setTimeout(() => resolve(dataOf(scene.regions.get(id))), 500));
-  return x ? roll(actor, `explosive:${scene.id}:${id}:set`, x.setDc, false) : null;
+  return x ? roll(actor, `explosive:${scene.id}:${id}:set`, x.setDc, false, paid) : null;
 }
-async function roll(actor, call, dc, hidden) {
-  const { findUse, rollUse } = await import("./skilluse.mjs"), { promptCheck } = await import("./rolls.mjs"), use = findUse(USE, actor);
+async function roll(actor, call, dc, hidden, paid = false) {
+  const { findUse, rollUse } = await import("./skilluse.mjs"), { promptCheck } = await import("./rolls.mjs"), found = findUse(USE, actor), use = (found && paid) ? { ...found, action: "", takesUnit: "" } : found;
   return use ? rollUse(actor, "mechanics", use, { prompt: promptCheck, call: { id: call, dc, hidden } }) : null;
 }
 
@@ -325,7 +330,8 @@ export async function judge(message, again = false, here = false) {
   judged.set(message.id, r.total);
   if ( deed === "set" ) {
     if ( x.state !== "loose" ) return;
-    const out = setResult(r.total, x.setDc, x.safe);
+    // (Only a detonator goes off in the hands of who sets it: a mine's own trigger badly set is merely not set.)
+    const out = setResult(r.total, x.setDc, x.safe || (x.by === "own"));
     if ( out === "armed" ) { await change(region, started(x)); sfx("chargeSet", { scene: region.parent, gm: !x.seen }); return say(X("armed", { name, what: x.hazard.name })); }
     if ( out === "boom" ) { await say(X("slipped", { name, what: x.hazard.name })); return explode(region); }
     return again ? null : say(X("notSet", { name, what: x.hazard.name }));
@@ -549,12 +555,12 @@ async function menu(scene, id) {
   const near = token && (squaresTo(spaceOf(token), x.centre, scene.grid.size) <= 1), armed = x.state === "armed", mine = !!x.setter && !!fromUuidSync(x.setter)?.isOwner;
   const facts = [X(armed ? "isArmed" : "isLoose"), (gm || mine) ? `${X(`by.${x.by}`)}${x.seconds ? ` (${leftText(armed && x.end ? x.end - shownTime() : x.seconds)})` : ""}` : "", (gm || mine) && x.by !== "own" ? X("dcs", { dc: x.dc }) : "", (gm || mine) ? X("damage", { damage: x.hazard.system.damage }) : "", ((gm || mine) && x.program) ? (x.program.ok ? programText(x.program) : X("program.not")) : "",
     x.fixed ? X("onto", { name: scene.tokens.get(x.fixed.token)?.name ?? "?" }) : "", ((gm || mine) && x.links?.length) ? X("linkedTo", { n: linkedWith(id, new Map(chargesOn(scene).map(r => [r.id, dataOf(r).links ?? []]))).length - 1 }) : ""].filter(Boolean), others = (near && actor && (x.hazard.system.linkDc > 0) && (gm || mine)) ? linkable(scene, region) : [];
-  const can = [near && actor && armed ? ["disarm", "fa-scissors"] : null, near && actor && !armed && (x.by !== "own") ? ["set", "fa-screwdriver-wrench"] : null, near && actor && !armed ? ["take", "fa-hand"] : null, near && actor && x.program && !x.program.ok && (gm || mine) ? ["program", "fa-microchip"] : null, others.length ? ["link", "fa-link"] : null,
+  const can = [near && actor && armed ? ["disarm", "fa-scissors"] : null, near && actor && !armed && ((x.by !== "own") || (x.hazard.system.ownDc > 0)) ? ["set", "fa-screwdriver-wrench"] : null, near && actor && !armed ? ["take", "fa-hand"] : null, near && actor && x.program && !x.program.ok && (gm || mine) ? ["program", "fa-microchip"] : null, others.length ? ["link", "fa-link"] : null,
 (armed && (x.by === "own") && x.hazard.system.commandAction && (gm || mine)) ? ["command", "fa-tower-broadcast"] : null,
     gm ? [x.seen ? "hide" : "show", x.seen ? "fa-eye-slash" : "fa-eye"] : null, gm && !armed ? ["arm", "fa-toggle-on"] : null, gm ? ["setOff", "fa-burst"] : null, gm ? ["remove", "fa-trash"] : null].filter(Boolean);
   if ( !can.length ) return ui.notifications.info(X("tooFar", { what: region.name }));
   const did = await foundry.applications.api.DialogV2.wait({ window: { title: region.name, icon: "fa-solid fa-bomb" }, classes: ["saga", "saga-roll-window"], position: { width: 400 }, rejectClose: false, content: `<p>${esc(facts.join(" · "))}</p>`,
-    buttons: can.map(([action, icon]) => ({ action, label: X(`do.${action}`), icon: `fa-solid ${icon}` })) });
+    buttons: can.map(([action, icon]) => ({ action, label: X(`do.${((action === "set") && (x.by === "own")) ? "setOwn" : action}`), icon: `fa-solid ${icon}` })) });
   if ( !did ) return;
   if ( did === "disarm" ) {
     const kit = SAGA.charges.kit.toLowerCase();

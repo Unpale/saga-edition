@@ -4,9 +4,11 @@
   "type": "feat",
   "img": "icons/svg/book.svg",
   "system": {
-    "prerequisites": [],
+    "prerequisites": [
+      "Skill Focus (Knowledge (Galactic Lore)) | Skill Focus (Knowledge (Social Sciences))"
+    ],
     "grantsFeats": [],
-    "requirements": "Skill Focus (Knowledge (Galactic Lore)) or Skill Focus (Knowledge (Social Sciences))",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,

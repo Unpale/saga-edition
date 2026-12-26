@@ -61,7 +61,10 @@
     "form": "",
     "stackable": true,
     "quantity": 1,
-    "plural": "Smoke Grenades"
+    "plural": "Smoke Grenades",
+    "leavesCloud": "smoke",
+    "leavesRounds": 10,
+    "leavesHazard": "Smoke"
   },
   "effects": [],
   "folder": null,

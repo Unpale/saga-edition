@@ -25,6 +25,8 @@ import { takeAction } from "./turn.mjs";
 import { actionFor, rollModifiers } from "./modifiers.mjs";
 import { bareDamage } from "./unarmed.mjs";
 import { tokenIn } from "./standing.mjs";
+import { spaceOf } from "./cover.mjs";
+import { reachOf, squaresApart } from "./threat.mjs";
 
 const ID = "saga-edition";
 const G = (key, data) => data ? game.i18n.format(`SAGA.Grapple.${key}`, data) : game.i18n.localize(`SAGA.Grapple.${key}`);
@@ -124,6 +126,18 @@ export function partners(actor, scene, both = false) {
 }
 const act = (token, flags, name) => relay("applyEffects", { keep: false, tempHp: null, targets: [{ ...where(token), data: { name, flags: { [ID]: flags } }, steps: 0 }] });
 const drop = (actor, ids) => ids.length ? relay("endEffects", { actor: actor.uuid, ids }) : null;
+
+/** The holds on a creature that end because it is out of the reach of whoever has it. (Held from farther off to begin with, by a net: not by reach.) */
+export function endOutOfReach(token, was) {
+  const grid = token.parent.grid.size, now = spaceOf(token), before = { ...now, x: was.x, y: was.y };
+  const gone = holdsOn(token.actor).filter(e => {
+    const by = [...token.parent.tokens].find(t => t.actor?.uuid === holdOf(e).by);
+    if ( !by ) return false;
+    const far = Math.max(1, reachOf(by.actor)), from = spaceOf(by);
+    return (squaresApart(from, now, grid) > far) && (squaresApart(from, before, grid) <= far);
+  });
+  return drop(token.actor, gone.map(e => e.id));
+}
 
 /** Let go of a creature, or of everything held. */
 export async function release(actor, token = null) {
@@ -517,10 +531,15 @@ export function registerGrapple() {
     if ( !dx && !dy ) return;
     for ( const t of heldBy(token.actor, token.parent) ) t.update({ x: t.x + dx, y: t.y + dy, action: "displace" }, { sagaPushed: true, animate: true });
   });
-  // Held, a creature does not move itself: whoever holds it lets go first, or it breaks free.
-  Hooks.on("preUpdateToken", (token, changed) => {
-    if ( game.user.isGM || !(("x" in changed) || ("y" in changed)) ) return;
-    if ( holdsOn(token.actor).length ) { ui.notifications.warn(G("cannotMove", { name: token.name })); return false; }
+  // Held, a creature does not move itself: whoever holds it lets go first, or it breaks free. A player is refused, the GM told.
+  Hooks.on("preUpdateToken", (token, changed, options) => {
+    if ( (game.user.isGM && options?.sagaPushed) || !(("x" in changed) || ("y" in changed)) ) return;
+    if ( holdsOn(token.actor).length ) { ui.notifications.warn(G("cannotMove", { name: token.name })); if ( !game.user.isGM ) return false; }
+  });
+  // Taken out of its holder's reach all the same, it is held no longer.
+  Hooks.on("moveToken", (token, movement, options) => {
+    if ( !game.users.activeGM?.isSelf || options?.sagaPushed || !token.actor || !movement?.origin ) return;
+    return endOutOfReach(token, movement.origin);
   });
   // Whoever held a creature is gone, or cannot hold any longer: the hold goes with them.
   Hooks.on("deleteToken", token => { if ( game.users.activeGM?.isSelf && token.actor ) for ( const t of heldBy(token.actor, token.parent) ) drop(t.actor, holdsOn(t.actor).filter(e => holdOf(e).by === token.actor.uuid).map(e => e.id)); });

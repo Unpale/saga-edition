@@ -6,7 +6,7 @@
   "system": {
     "tree": "Elite Droid",
     "prerequisites": [],
-    "requirements": "base attack bonus +5",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -77,7 +77,8 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "minBab": 5
   },
   "effects": [],
   "folder": null,

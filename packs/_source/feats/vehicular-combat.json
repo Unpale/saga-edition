@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Trained in Pilot",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -50,6 +50,9 @@
     "actionTimes": 1,
     "grantsUses": [
       "pilot-vehicular-combat"
+    ],
+    "needSkills": [
+      "pilot"
     ]
   },
   "effects": [],

@@ -8,7 +8,7 @@
     "prerequisites": [
       "White Current Adept"
     ],
-    "requirements": "Trained in Stealth",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -76,7 +76,10 @@
     "forceTalent": true,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "stealth"
+    ]
   },
   "effects": [],
   "folder": null,

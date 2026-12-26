@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Armor Specialist",
-    "prerequisites": [],
-    "requirements": "Armor Proficiency (Light)",
+    "prerequisites": [
+      "Armor Proficiency (Light)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

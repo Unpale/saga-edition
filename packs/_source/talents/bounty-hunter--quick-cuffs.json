@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Bounty Hunter",
-    "prerequisites": [],
-    "requirements": "Quick Draw",
+    "prerequisites": [
+      "Quick Draw"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

@@ -8,7 +8,7 @@
     "prerequisites": [
       "Presence"
     ],
-    "requirements": "Trained in Persuasion",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -66,7 +66,10 @@
     "grantsUses": [
       "persuasion-intimidating-defense"
     ],
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSkills": [
+      "persuasion"
+    ]
   },
   "effects": [],
   "folder": null,

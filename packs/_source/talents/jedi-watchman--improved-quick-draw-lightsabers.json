@@ -5,8 +5,11 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Jedi Watchman",
-    "prerequisites": [],
-    "requirements": "Quick Draw, Weapon Focus (Lightsabers)",
+    "prerequisites": [
+      "Quick Draw",
+      "Weapon Focus (Lightsabers)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

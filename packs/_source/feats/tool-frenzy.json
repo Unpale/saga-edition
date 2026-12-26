@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Droid, Small or larger, 2 or more Tool Appendages",
+    "requirements": "Small or larger, 2 or more Tool Appendages",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -77,7 +77,8 @@
     "usedCount": 0,
     "action": "standard",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needBody": "droid"
   },
   "effects": [],
   "folder": null,

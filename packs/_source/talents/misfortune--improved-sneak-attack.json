@@ -6,9 +6,10 @@
   "system": {
     "tree": "Misfortune",
     "prerequisites": [
-      "Sneak Attack"
+      "Sneak Attack",
+      "Point-Blank Shot"
     ],
-    "requirements": "Point-Blank Shot",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

@@ -33,21 +33,26 @@
         "dc": 26,
         "requires": "",
         "text": "Grabs the edge; +5 circumstance bonus to Reflex Defense against falling in.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "climb",
         "dc": 26,
         "requires": "",
         "text": "Catches the wall while falling, halving the damage.",
-        "ends": false
+        "ends": false,
+        "cuts": "half"
       },
       {
         "skill": "jump",
         "dc": 21,
         "requires": "",
         "text": "Jumps across the opening; +2 circumstance bonus to Reflex Defense against falling in.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       }
     ],
     "special": "",

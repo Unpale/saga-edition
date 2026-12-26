@@ -43,7 +43,9 @@
     "chosenDefense": "reflex",
     "modifiers": [],
     "effects": [],
-    "rules": [],
+    "rules": [
+      "lockedAccess"
+    ],
     "description": "<p>The droid's shutdown switch is secured or internal, so an opponent cannot switch it off. It can be shut down only after it has been disabled or otherwise made helpless.</p>",
     "builtInWeapons": [],
     "costBasis": ""

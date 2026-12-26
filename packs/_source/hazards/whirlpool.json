@@ -97,6 +97,7 @@
         "attackMore": 0
       }
     ],
-    "rough": true
+    "rough": true,
+    "staysOnMiss": true
   }
 }

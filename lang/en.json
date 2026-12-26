@@ -499,7 +499,7 @@
       "Shortcut": "Shortcut on the sheet",
       "ShieldNow": "Shield Rating",
       "OfferOnAttack": "Offered in the attack dialog",
-      "Prerequisites": "Prerequisite Talents (checked)",
+      "Prerequisites": "Needs: These Feats, Talents or Powers (A | B: either)",
       "Requirements": "Other Requirements (not checked)",
       "Repeatable": "Can Be Taken More Than Once",
       "Limit": "Limited Use",
@@ -708,7 +708,18 @@
       "HidesFroms": {
         "none": "Nobody's computers",
         "alliance": "Galactic Alliance computers"
-      }
+      },
+      "AnswersPowers": "Force powers it answers as it does an attack",
+      "PocketCount": "Slots, one thing to each (0: none)",
+      "PocketWeight": "Most a thing in a slot weighs (kg, 0: anything)",
+      "PocketTiny": "A weapon goes in a slot by its size: Tiny or smaller",
+      "ComesWith": "Sold With It",
+      "ComesWithAdd": "Add an item",
+      "ComesWithName": "Item",
+      "LeavesCloud": "Leaves over Its Area",
+      "LeavesNothing": "Nothing",
+      "LeavesRounds": "Rounds It Hangs There",
+      "LeavesHazard": "Attacks Whoever Begins a Turn in It"
     },
     "Tab": {
       "followers": "Followers",
@@ -1433,7 +1444,10 @@
           "quirkGone": "{name} no longer has {quirk}.",
           "quirkBackGm": "{name}: the repair did not beat its DC by 10, so {quirk} comes back in {days} days. It is noted on the droid for you to bring back when the time has come.",
           "quirkBack": "{quirk} is back in {name}."
-        }
+        },
+        "notOff": "{use}: {name} has to be shut down for it.",
+        "wipeSkills": "Trained Skills Lost",
+        "wipeHp": "Hit points left (of {n})"
       },
       "fitPick": "Roll",
       "noneTrained": "No character you control is trained in {skill}.",
@@ -1472,7 +1486,8 @@
         "translator": "Translator unit"
       },
       "partNotFor": "{name} cannot have {item} built in.",
-      "shellTitle": "Droid Shell"
+      "shellTitle": "Droid Shell",
+      "destroyed": "{name} is destroyed: it cannot be repaired."
     },
     "DroidSystem": {
       "locomotion": "Locomotion",
@@ -1732,7 +1747,8 @@
       "alsoRequires": "also requires {text}",
       "gainTechnique": "A Force technique: add it on the Force tab.",
       "gainSecret": "A Force secret: add it on the Force tab.",
-      "takenOff": "Taken off {name}: {names}."
+      "takenOff": "Taken off {name}: {names}.",
+      "notListed": "not on this class's bonus feat list"
     },
     "SkillsAuto": "automatic",
     "SkillGranted": "Trained automatically by a species, feat or talent",
@@ -1978,7 +1994,9 @@
       "oneMove": "One move action a turn, and no run",
       "reductionLikeArmor": "Class damage reduction holds against lightsabers when the armor's does",
       "clearsPath": "Vehicle hits may drive the target away from one's own craft",
-      "fliesThroughLarge": "Flies through and into the space of a Colossal (Frigate) or larger craft without a collision"
+      "fliesThroughLarge": "Flies through and into the space of a Colossal (Frigate) or larger craft without a collision",
+      "persistentOverThreshold": "A step from damage over its threshold is persistent",
+      "lockedAccess": "Its shutdown switch is secured (shut down only while helpless)"
     },
     "Armor": {
       "worn": "Worn",
@@ -2257,7 +2275,8 @@
       "suite.notLight": "Force powers that must not be of the light side",
       "sensorDc": "DC to find it with sensors",
       "fireControl": "Fire control: off what a vehicle's Intelligence adds to attacks (never below +0)",
-      "sensorStep": "Squares for each −5 on using sensors (in place of 10)"
+      "sensorStep": "Squares for each −5 on using sensors (in place of 10)",
+      "disarm.safe": "A failed disarm gives the target no free attack (1)"
     },
     "SkillVia": "via",
     "Mark": {
@@ -2436,7 +2455,6 @@
       "take10Hint": "Only when not rushed, threatened or distracted.",
       "take10Fight": "Not in a fight: threats and distractions rule it out.",
       "take20": "Take 20",
-      "take20Initiative": "Not allowed on an Initiative check",
       "take20Fight": "Not in a fight: it takes time, and no threat.",
       "take20Hint": "Takes 20 times as long. Only with plenty of time and no penalty for failing.",
       "twice": "Roll twice, keep {keep}",
@@ -2482,7 +2500,8 @@
       "notForUse": "Not allowed for this use.",
       "addButton": "Add: {source} (+{bonus})",
       "forAPoint": "{source} (a Force Point)",
-      "asTen": "{source}: the {natural} rolled becomes a 10."
+      "asTen": "{source}: the {natural} rolled becomes a 10.",
+      "take20Never": "Not allowed with this skill"
     },
     "SkillNotClass": "Not a class skill for this character, so it cannot be trained",
     "Edit": {
@@ -3419,7 +3438,9 @@
       "share": {
         "full": "full damage",
         "half": "half damage",
-        "none": "no damage"
+        "none": "no damage",
+        "inside": "in the area",
+        "outside": "behind total cover"
       },
       "reason": {
         "low": "the roll did not reach 10",
@@ -3469,7 +3490,8 @@
       "braceFolded": "With its stock folded it cannot be braced.",
       "squareHint": "Fires into a 2x2 square area.",
       "coneFar": "The cone must open from a corner you can see, at most {n} squares away.",
-      "sameAgain": "autofire, same area as last turn"
+      "sameAgain": "autofire, same area as last turn",
+      "needOne": "Target the creature to fire at first."
     },
     "Range": {
       "kind": {
@@ -3506,7 +3528,9 @@
       "insideSpace": "In the target's space: a creature this small attacks from there.",
       "enterSpace": "A creature this small must move into the target's space to attack it (moving in provokes attacks of opportunity).",
       "reachOut": "Out of reach: the target is {away} squares away and your reach is {reach}",
-      "reachUnmeasured": "Your reach is {reach} squares. Target a token to measure."
+      "reachUnmeasured": "Your reach is {reach} squares. Target a token to measure.",
+      "stunReach": "Stun reaches {range} squares.",
+      "stunIn": "{distance} squares to the target: stun reaches {range}, with no range penalty"
     },
     "Stun": {
       "setting": {
@@ -3760,7 +3784,8 @@
       "heavyLoad": "the craft carries a heavy load of arrays",
       "allianceSystem": "a Galactic Alliance computer",
       "leansWell": "when it helps",
-      "leansIll": "when it misleads"
+      "leansIll": "when it misleads",
+      "overThreshold": "the damage is over its threshold"
     },
     "State": {
       "armorNone": "wearing no armor",
@@ -4072,7 +4097,8 @@
         "arm": "Arm it",
         "setOff": "Set it off",
         "remove": "Remove it",
-        "link": "Link it with another"
+        "link": "Link it with another",
+        "setOwn": "Set its trigger"
       },
       "lift": "Lift the cover",
       "detonate": "Detonate",
@@ -4085,7 +4111,10 @@
       "linkedTo": "linked with {n} more",
       "away": "{name}, {n} squares away",
       "linked": "{name} links two of them: {what}. They go off together.",
-      "notLinked": "{name} does not get {what} linked."
+      "notLinked": "{name} does not get {what} linked.",
+      "ownDc": "Mechanics DC {dc}",
+      "laidHow": "How it is laid",
+      "laidSet": "Set in place"
     },
     "Cargo": {
       "open": "Open to the party",
@@ -5036,7 +5065,8 @@
         "threshold": "Damage Threshold",
         "bab": "Base attack bonus",
         "grapple": "Grapple",
-        "attack": "Attack: {name}"
+        "attack": "Attack: {name}",
+        "speed": "Speed (squares)"
       },
       "agreeAll": "All {n} printed numbers agree with what the pieces come to.",
       "agreeSome": "{n} other printed numbers agree with what the pieces come to.",
@@ -5631,7 +5661,9 @@
       "regenerates": "{name} regenerates 1 hit point.",
       "nullified": "{name} cannot use the Force here: {by} empties it of the Force within 6 squares.",
       "nullifiedGM": "{name} cannot use the Force here: {by} empties it of the Force within 6 squares (going on, as the GM).",
-      "powersEnd": "{name} is where the Force fails: {powers} ends."
+      "powersEnd": "{name} is where the Force fails: {powers} ends.",
+      "insensitive": "{name} has no Force Sensitivity: no Use the Force checks and no Force powers.",
+      "insensitiveGM": "{name} has no Force Sensitivity, and by the rules makes no Use the Force checks and uses no Force powers."
     },
     "Hazard": {
       "reacts": {
@@ -5846,7 +5878,10 @@
         "label": "Success cuts its damage",
         "none": "No",
         "half": "To half",
-        "collision": "As a collision"
+        "collision": "As a collision",
+        "fall": "A shorter fall, more for every 10 points over",
+        "fallOnce": "A fall 3 meters shorter",
+        "defense": "By a better defense"
       },
       "cutAlready": "{name} has already cut the damage of this one.",
       "cutTried": "{name} has already made this check.",
@@ -5977,7 +6012,10 @@
         "fixesFrom": "of this size or larger",
         "hitsFixed": "Hits what it is fastened to without a roll",
         "drOnlyFixed": "Ignores only the damage reduction of what it is fastened to",
-        "linkDc": "Linked with another of its kind: Mechanics DC (0: it cannot be)"
+        "linkDc": "Linked with another of its kind: Mechanics DC (0: it cannot be)",
+        "staysOnMiss": "A miss leaves it to come back",
+        "crashBy": "In a trap room: a craft beside it whose Pilot check fails by this much is struck",
+        "ownDc": "Setting its own trigger: Mechanics DC (0: no check)"
       },
       "grabsKind": {
         "none": "no",
@@ -6002,7 +6040,13 @@
       "skillNoAction": "None of its own",
       "kills": "{name} is at 0 hit points: {what} kills it.",
       "rolledTwice": "rolled twice, the lower counts",
-      "darkens": "{name}: {what} raises its Dark Side Score by {n}."
+      "darkens": "{name}: {what} raises its Dark Side Score by {n}.",
+      "skillMore": "Better by",
+      "skillTrained": "Trained only",
+      "fallShorter": "Next Fall {n} Meters Shorter",
+      "trainedOnly": "{name} is not trained in {skill}.",
+      "variantAction": "Put down with",
+      "variantActionPlain": "As usual"
     },
     "Run": {
       "heading": "Powered upgrades",
@@ -6285,7 +6329,7 @@
       "speedStarship": "Speed, starship scale (squares)",
       "maxVelocity": "Maximum velocity",
       "spaceCharacter": "Fighting space, character scale (squares a side)",
-      "spaceStarship": "Fighting space, starship scale",
+      "spaceStarship": "Fighting space, starship scale (squares a side, 0 for none)",
       "cover": "Crew cover",
       "covers": {
         "none": "No cover",
@@ -6366,7 +6410,8 @@
         "held": "Held by a tractor beam",
         "inGroup": "In a fighter group",
         "leadsGroup": "Leads a fighter group",
-        "persistent": "Persistent condition"
+        "persistent": "Persistent condition",
+        "destroyed": "Destroyed"
       },
       "pilotStation": "Pilot's station",
       "shieldShort": "SR",
@@ -6508,7 +6553,8 @@
         "firing": "Set up to fire: it does not move until it is under way again.",
         "notFiring": "Under way: its weapons fire only once it is set up to fire.",
         "changing": "Changing over: it neither moves nor fires until that is done.",
-        "wrongScale": "This weapon cannot be fired at this scale."
+        "wrongScale": "This weapon cannot be fired at this scale.",
+        "dogfightMove": "{name} is in a dogfight: it has to disengage before it leaves its square."
       },
       "hpMore": "{own} as built; {max} with its bulkheads made stronger",
       "battlefield": "May have a Battlefield Effect",
@@ -6648,7 +6694,10 @@
         "noShields": "This vehicle has no shield generator.",
         "avoidAllOut": "A collision cannot be avoided at all-out speed.",
         "noHyperdrive": "This vehicle has no hyperdrive fitted with a class.",
-        "uselessThere": "{weapon} does nothing inside {what}."
+        "uselessThere": "{weapon} does nothing inside {what}.",
+        "dogfightFar": "{name} is {n} squares away: a dogfight starts within {within}.",
+        "feintTarget": "Target whoever is to be thrown off by the feint.",
+        "nobodyToAid": "Nobody else aboard could use {name}'s help."
       },
       "did": {
         "scraped": "{name} takes only a glancing blow: the critical hit is an ordinary one.",
@@ -6694,7 +6743,9 @@
         "dogfightShot": "{name} wins the exchange: one attack with a vehicle weapon as a swift action.",
         "evaded": "{name} gets clear: the hit is negated.",
         "notEvaded": "{name} does not get clear: the hit stands.",
-        "persistent": "{name}'s condition is persistent: only repair shifts it."
+        "persistent": "{name}'s condition is persistent: only repair shifts it.",
+        "feinted": "{name} falls for it: flat-footed against {by}'s first attack.",
+        "notFeinted": "{name} does not fall for {by}'s feint."
       },
       "defensiveAsk": "Will the pilot attack this turn?",
       "defensive": {
@@ -6702,7 +6753,6 @@
         "noAttacks": "No attacks: {reflex} Reflex, attacks {gunners}"
       },
       "note": {
-        "feint": "If it beats the target, the target is flat-footed against the pilot's first attack, not against the gunners'.",
         "sensors": "Against something not hiding: DC −15 Colossal, −10 Gargantuan, −5 Huge, 0 Large. At starship scale −5 for every 10 squares away, and −5 if the target is powered down.",
         "search": "DC 10: its size and whether its shields are up. DC 15: its make and how many weapon systems it has. Range penalties as for sensors.",
         "comJammed": "Jammed by {name}: DC {dc} to send or receive a message.",
@@ -6754,7 +6804,8 @@
         "burstOwn": "Burst",
         "burstEased": "Burst eased by the weapon",
         "zone": "Fire zone",
-        "crew": "Its crew"
+        "crew": "Its crew",
+        "feintDull": "Feinting against a dull mind {n}"
       },
       "band": {
         "pointBlank": "Point-blank",
@@ -6837,7 +6888,10 @@
         "burstPlain": "Beyond {band} range a burst adds no dice with this weapon.",
         "pierceHint": "Penetration {n}: the shot ignores that much damage reduction and Shield Rating.",
         "linkHint": "All its launchers or barrels at once, for more damage and more ammunition. Switching it on or off is a swift action.",
-        "tooFew": "{what}: an attack uses {uses}, and only {left} left."
+        "tooFew": "{what}: an attack uses {uses}, and only {left} left.",
+        "outflown": "{name}: Reflex Defense {gain} higher, the attack misses.",
+        "outflownHalf": "{name}: Reflex Defense {gain} higher, half damage.",
+        "stillHits": "{name}: Reflex Defense {gain} higher, the attack still hits."
       },
       "weaponGone": "That weapon is no longer fitted.",
       "destroyed": "{name} is destroyed. Everyone aboard takes {amount} damage: half of what went over its damage threshold. Aboard: {names}.",
@@ -6981,7 +7035,10 @@
         "dimmer": "Until then, Perception and Use Computer checks with its equipment take −5."
       },
       "collisionNoAvoid": "{name} cannot try to avoid this collision.",
-      "harderBeside": "{what}: DC +{n}"
+      "harderBeside": "{what}: DC +{n}",
+      "feintOpposed": "Initiative against a feint",
+      "feinted": "Flat-footed against {name}'s first attack.",
+      "socket": "Droid's socket"
     },
     "VehicleSystem": {
       "category": "Kind of system",
@@ -7081,7 +7138,9 @@
       },
       "forgedAs": "Passes for",
       "forgedTotal": "Forgery (Deception)",
-      "checkpoints": "Guards the decks with checkpoints"
+      "checkpoints": "Guards the decks with checkpoints",
+      "smallest": "Smallest craft it can be fitted to",
+      "largest": "Largest craft it can be fitted to"
     },
     "Maneuver": {
       "switchedOff": "Starship maneuvers are not used in this game.",
@@ -7686,7 +7745,8 @@
           "reflex": "Reflex bonus",
           "fortitude": "Fortitude bonus",
           "maxDex": "Maximum Dexterity bonus",
-          "armorType": "Armor weight"
+          "armorType": "Armor weight",
+          "availability": "Licence it needs"
         },
         "how": {
           "add": "Add",
@@ -7868,7 +7928,9 @@
         "fitted": "{item} now has {trait}.",
         "spent": "{item} was modified in haste: all its traits are gone."
       },
-      "holdsReduction": "Lightsabers do not ignore the armor's damage reduction"
+      "holdsReduction": "Lightsabers do not ignore the armor's damage reduction",
+      "fitTime": "Fitting takes",
+      "fitTimeSlots": "By the slots it takes"
     },
     "Prestige": {
       "notMet": "{name} has conditions this character does not meet:",
@@ -8189,7 +8251,21 @@
       "scanVehiclesSkill": "A second check that tells it of vehicles",
       "scanVehiclesDc": "DC of that second check",
       "several": "{source}: up to {n} creatures at once",
-      "severalForce": "{source}: up to {n} creatures at once (a Force Point)"
+      "severalForce": "{source}: up to {n} creatures at once (a Force Point)",
+      "needsMarked": "{name} needs a weapon in hand on which {mark} was used.",
+      "cuts": "What a success does to damage just taken",
+      "userKind": "Made by",
+      "userKinds": {
+        "any": "Anyone",
+        "droid": "Droids",
+        "living": "Living creatures"
+      },
+      "notSelf": "Not on oneself",
+      "notMaker": "{name} is only for {kind}: {who} is not one.",
+      "notOnSelf": "{who} cannot use {name} on themselves.",
+      "barredByRule": "Not on a creature with the rule, unless it is helpless",
+      "barredByNone": "nothing",
+      "barredBy": "{name}: {rule}."
     },
     "Load": {
       "state": {
@@ -8208,7 +8284,13 @@
       "slowedTip": "A heavy load slows you to three-quarters speed; overloaded, to 1 square a round.",
       "holds": "holds {inside} / {holds} kg",
       "holdsAny": "holds {inside} kg",
-      "full": "{item} ({more} kg) does not fit in {name}: it holds {holds} kg and has {inside} kg in it."
+      "full": "{item} ({more} kg) does not fit in {name}: it holds {holds} kg and has {inside} kg in it.",
+      "own": "Printed gear",
+      "ownTip": "Weight of the gear its printed figures were worked out with: it does not weigh on it.",
+      "slots": "{used} / {slots} slots",
+      "noSlots": "{item} takes {need} of the {slots} slots of {name}, and {free} are free.",
+      "slotFull": "{item} ({more} kg) does not go in {name}: each of its slots holds up to {most} kg.",
+      "slotTiny": "{item} does not go in {name}: each of its slots holds a Tiny weapon or a piece of equipment of up to {most} kg."
     },
     "Workshop": {
       "toProject": "Add to the project",
@@ -8430,7 +8512,10 @@
       "oneMore": "{name} has one more use of {what}.",
       "tooFar": "{name} is more than {n} squares away.",
       "makes": "{name} puts together: {what}.",
-      "noThing": "There is no {what} to be found in the compendiums."
+      "noThing": "There is no {what} to be found in the compendiums.",
+      "disarmTake": "Take {name}'s weapon",
+      "disarmTaken": "{by} takes the {weapon} from {name}.",
+      "disarmFailed": "{name}: Free attack on {other}"
     },
     "Fitted": {
       "field": {
@@ -8453,7 +8538,8 @@
         "gathersFuel": "Fuel units gathered in an hour",
         "ramPerDie": "Ramming: damage more for each die",
         "collisionHalf": "Takes half damage from collisions",
-        "ramLocks": "A ram that moves its target down the track locks the two together"
+        "ramLocks": "A ram that moves its target down the track locks the two together",
+        "fitBy": "Put on and taken off with"
       },
       "swaps": {
         "none": "No",
@@ -8498,7 +8584,11 @@
       "wreckedBy": "{name}: the check failed by 10 or more. {what} is destroyed and the cost is lost.",
       "barsFeat": "{name}: a {species} can never take {feat}.",
       "tied": "{name}: {n} of this suite's places hold only {kind} powers.",
-      "tiedSwift": "{name}'s last swift action is for {skill} alone."
+      "tiedSwift": "{name}'s last swift action is for {skill} alone.",
+      "fitBy": {
+        "none": "the checks of its category",
+        "restrainingBolt": "Attach or Remove Restraining Bolt"
+      }
     },
     "Riding": {
       "on": "Mounting",
@@ -11925,7 +12015,7 @@
         "aidAnySkill": "Help with a skill",
         "anySkill": "Skill check"
       },
-      "aidTip": "+2 for you, or for the one ally you have targeted",
+      "aidTip": "+2 for you, or for the one ally you have targeted; with an enemy targeted, against that enemy",
       "moves": "{name} may move up to {squares} squares now.",
       "helps": "{name} helps {whom}: +{amount} on {what}.",
       "helpOf": "{name}'s help",
@@ -11952,7 +12042,8 @@
         "step": "{name} is hit: 1 step down the condition track.",
         "worn": "{name} is hit and has had enough: it is disabled at the bottom of the condition track.",
         "wrecked": "The hit met {name}'s damage threshold ({threshold}): 5 steps down the condition track. It is disabled."
-      }
+      },
+      "helpsAgainst": "{name} helps {whom} against {foe}: +{amount} on {what}."
     },
     "Upkeep": {
       "title": "Running Costs",
@@ -13656,6 +13747,41 @@
       },
       "turn": {
         "unmet": "{name}'s turn from {item} is over without one of these: {needs}."
+      },
+      "wall": "{name} flies into {wall}.",
+      "tooSmall": "{name} needs a craft of at least {size} size.",
+      "tooLarge": "{name} goes on craft of up to {size} size."
+    },
+    "Needs": {
+      "name": "{name}",
+      "score": "{ability} {need}",
+      "level": "character level {need}",
+      "bab": "base attack bonus +{need}",
+      "skill": "training in {skills}",
+      "anySkill": "training in {skills}",
+      "species": "to be of the species {name}",
+      "droid": "to be a droid",
+      "living": "not to be a droid",
+      "darkSide": "a Dark Side Score of {need}",
+      "talents": "{need} talents from {trees} (now {have})",
+      "techniques": "{need} Force techniques (now {have})",
+      "known": "already known, and taken only once",
+      "tree": "the talent tree {tree} is not open to this character",
+      "noRoom": {
+        "feat": "no level has a feat left to choose",
+        "talent": "no level has a talent left to choose"
+      },
+      "focus": "{name} is not trained in {skill}: Skill Focus is for a trained skill.",
+      "field": {
+        "anySkill": "... any one of those skills is enough",
+        "species": "Needs: one of these species",
+        "body": "Needs: to be",
+        "darkSide": "Needs: a Dark Side Score of at least"
+      },
+      "body": {
+        "any": "anything",
+        "droid": "a droid",
+        "living": "not a droid"
       }
     }
   }

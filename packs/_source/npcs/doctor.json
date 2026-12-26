@@ -35,6 +35,7 @@
       "temp": 0
     },
     "speed": 6,
+    "loadOwn": 34.7,
     "speeds": [],
     "languages": [
       "Basic"
@@ -51,7 +52,7 @@
     },
     "defenses": {
       "reflex": {
-        "misc": 1
+        "misc": 0
       },
       "fortitude": {
         "misc": 0
@@ -72,9 +73,6 @@
       },
       "useComputer": {
         "trained": true
-      },
-      "initiative": {
-        "misc": 10
       }
     },
     "notes": "<p>Medium Nonheroic 3</p>"

@@ -7,9 +7,12 @@
     "tree": "Melee Duelist",
     "prerequisites": [
       "Dual Weapon Flourish I",
-      "Master of Elegance"
+      "Master of Elegance",
+      "Dual Weapon Mastery I",
+      "Dual Weapon Mastery II",
+      "Weapon Finesse"
     ],
-    "requirements": "Dual Weapon Mastery I, Dual Weapon Mastery II, Weapon Finesse",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

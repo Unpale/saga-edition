@@ -6,7 +6,7 @@
   "system": {
     "tree": "Squad Leader (Elite Trooper)",
     "prerequisites": [],
-    "requirements": "Charisma 13",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -42,7 +42,15 @@
     "forceTalent": false,
     "openTo": "",
     "action": "standard",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needScores": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 13
+    }
   },
   "effects": [],
   "folder": null,

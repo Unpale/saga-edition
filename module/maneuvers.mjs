@@ -17,9 +17,9 @@
  */
 import { SAGA } from "./config.mjs";
 import { takeAction } from "./turn.mjs";
-import { allOutTimes } from "./craftrules.mjs";
-import { craftToken, around, sizeRank, tierAt, change, putOn, craftEffect, under, moveSpots, nearestSpot, spaceIn } from "./fleet.mjs";
-import { fireWeapon, targeted, pickWeapon, offerShots, nearer } from "./gunnery.mjs";
+import { allOutTimes, intoWall } from "./craftrules.mjs";
+import { apart, craftToken, around, sizeRank, tierAt, change, putOn, craftEffect, under, moveSpots, nearestSpot, spaceIn } from "./fleet.mjs";
+import { fireWeapon, targeted, pickWeapon, offerShots, nearer, rejudge } from "./gunnery.mjs";
 import { vehicleView, crewNumbers, occupantOf, isVehicle, crewCheck, settle, collide, crewManeuvers } from "./vehicle.mjs";
 import { relay } from "./relay.mjs";
 
@@ -38,6 +38,19 @@ const speedKey = vehicle => (vehicle.system.scale === "starship") ? "speedStarsh
 /* -------------------------------------------- */
 /*  Dogfights                                   */
 /* -------------------------------------------- */
+
+/**
+ * Whether a dogfight may be started with this craft: at starship scale it is in the next square, or within what a maneuver reaches.
+ * A player is refused, the GM is told and may go on.
+ */
+export function mayDogfight(vehicle, target, within = 1) {
+  const them = target?.actor ?? null, here = craftToken(vehicle);
+  if ( !isVehicle(them) || !here || (vehicle.system.scale !== "starship") || (target.parent !== here.parent) ) return true;
+  const n = apart(spaceIn(here), spaceIn(target));
+  if ( n <= within ) return true;
+  ui.notifications.warn(V("refuse.dogfightFar", { name: them.name, n, within }));
+  return game.user.isGM;
+}
 
 /**
  * Start a dogfight, attack within one, or break off: an opposed Pilot check against the other pilot.
@@ -67,6 +80,8 @@ export async function dogfight(vehicle, crew, act, { together = 0, extra = 0, na
   if ( other ) {
     const theirs = await crewCheck(other, them, { skill: "pilot", role: "pilot", extra: them.handling, title: V("dogfightOpposed"), tags: ["Dogfight", what[1]], against: [vehicle.uuid], quiet: true });
     won = (await settle(crew, mine, theirs.total, { strict: true })).pass;
+    // (The other pilot's check that falls short beside a wall costs that craft as much: craftrules.mjs.)
+    if ( won ) await intoWall(other, mine.total - theirs.total);
     // An elusive pilot who wins throws the other's aim.
     const [winner, loser, pilot] = won ? [vehicle, other, crew] : [other, vehicle, them];
     if ( pilot.has("elusiveDogfighter") ) await putOn(loser, await craftEffect({ name: V("elusive", { name: winner.name }), lasts: "round", from: winner, modifiers: [{ target: "attack.ranged", value: R().elusive, when: ["asPilot"] }], more: { elusive: true } }), { instead: "elusive" });
@@ -170,6 +185,7 @@ export async function useManeuver(vehicle, crew, item, station) {
     if ( !target ) return;
   }
   if ( (AIMED.includes(m.does) || m.collides) && !target ) return refuse("maneuver.noTarget");
+  if ( (m.does === "dogfight") && !mayDogfight(vehicle, target, Math.max(1, m.answersWithin ?? 0)) ) return;
   const weapon = ATTACKS.includes(m.does) ? await pickWeapon(vehicle, station, item.name, m.spreads) : null;
   if ( ATTACKS.includes(m.does) && !weapon ) return;
   // (One lent by a squadron's leader is gone once used; one's own may be passed to the squadron.)
@@ -203,6 +219,7 @@ export async function useManeuver(vehicle, crew, item, station) {
   const own = item.system.toObject().modifiers ?? [], got = own.filter(x => (x.atResult > 0) && ((m.check === "none") || (total >= x.atResult)));
   const top = Math.max(0, ...got.map(x => x.atResult));
   const modifiers = failed ? [] : [...own.filter(x => !(x.atResult > 0)), ...got.filter(x => x.atResult === top)];
+  const reflexWas = reflexOf(vehicle);
   const entry = { id: item.id, name: item.name, modifiers, pattern, by: (crew.actor ?? vehicle).uuid, does: m.does, target: target?.actor.uuid ?? "", targetName: target?.name ?? "",
     ...((m.does === "reflex") ? { reflexSet: total } : {}), ...((m.does === "weave") ? { speedTimes: 0.5 } : {}) };
   const inPlay = (vehicle.flags?.[ID]?.maneuvers ?? []).filter(x => (x.id !== item.id) && !(pattern && x.pattern && (x.by === (crew.actor ?? vehicle).uuid)));
@@ -219,6 +236,8 @@ export async function useManeuver(vehicle, crew, item, station) {
     return collide(vehicle, crew, target, { lines: [V("collisionNoAvoid", { name: vehicle.name })] });
   }
   if ( failed ) return;
+  // The Reflex Defense it gives counts for the attack it answers as well.
+  if ( m.does === "reflex" ) await rejudge(vehicle, item.name, reflexOf(vehicle) - reflexWas);
   // An action gained: the pilot's, or the craft's where the craft alone is in the turn order.
   if ( reached?.gives && game.combat?.started ) await relay("giveAction", { actor: (crew.actor && game.combat.getCombatantsByActor(crew.actor).length) ? crew.actor.uuid : vehicle.uuid, kind: reached.gives });
   return act(vehicle, crew, item, reached, { weapon, target, station, miss });

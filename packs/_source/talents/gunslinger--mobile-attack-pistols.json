@@ -6,9 +6,11 @@
   "system": {
     "tree": "Gunslinger",
     "prerequisites": [
-      "Multiattack Proficiency (Pistols)"
+      "Multiattack Proficiency (Pistols)",
+      "Dual Weapon Mastery I",
+      "Weapon Focus (Pistols)"
     ],
-    "requirements": "Dual Weapon Mastery I, Weapon Focus (Pistols)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

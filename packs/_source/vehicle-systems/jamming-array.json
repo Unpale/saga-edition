@@ -191,7 +191,8 @@
     "description": "<p>Blinds the sensors and fire control of every enemy starship within 6 squares (starship scale), whatever its size: -6 for starfighters, -4 for space transports, -2 for capital ships on Use Computer checks to use communications or sensors and on fire control, which cannot drop Intelligence modifier on attacks below +0. A system operator can spend a swift action on an opposed Use Computer check to ignore this until their next turn. Colossal or larger ships only.</p>",
     "grantsUses": [
       "use-computer-jam-nearby-ships"
-    ]
+    ],
+    "smallest": "colossal"
   },
   "effects": [],
   "folder": null,

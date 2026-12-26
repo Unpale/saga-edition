@@ -37,7 +37,43 @@
     "rules": [],
     "description": "<p>A belt with 10 pouches, each holding up to 0.5 kg. Comes filled with 3 ration packs, a medpac, a tool kit, a power pack, an energy cell, a glow rod, a short-range comlink and a liquid cable dispenser with a small grappling hook.</p>",
     "stackable": false,
-    "size": "tiny"
+    "size": "tiny",
+    "slots": 10,
+    "slotWeight": 0.5,
+    "comesWith": [
+      {
+        "name": "Ration Pack",
+        "count": 3
+      },
+      {
+        "name": "Medpac",
+        "count": 1
+      },
+      {
+        "name": "Tool Kit",
+        "count": 1
+      },
+      {
+        "name": "Power Pack",
+        "count": 1
+      },
+      {
+        "name": "Energy Cell",
+        "count": 1
+      },
+      {
+        "name": "Glow Rod",
+        "count": 1
+      },
+      {
+        "name": "Comlink, Short-Range",
+        "count": 1
+      },
+      {
+        "name": "Liquid Cable Dispenser (15 meters)",
+        "count": 1
+      }
+    ]
   },
   "effects": [],
   "folder": null,

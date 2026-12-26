@@ -8,7 +8,7 @@
       "Point-Blank Shot"
     ],
     "grantsFeats": [],
-    "requirements": "Base attack bonus +2",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -48,7 +48,8 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "minBab": 2
   },
   "effects": [],
   "folder": null,

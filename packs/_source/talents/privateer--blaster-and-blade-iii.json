@@ -7,9 +7,12 @@
     "tree": "Privateer",
     "prerequisites": [
       "Blaster and Blade I",
-      "Blaster and Blade II"
+      "Blaster and Blade II",
+      "Dual Weapon Mastery I",
+      "Weapon Proficiency (Advanced Melee Weapons)",
+      "Weapon Proficiency (Pistols)"
     ],
-    "requirements": "Dual Weapon Mastery I, Weapon Proficiency (Advanced Melee Weapons), Weapon Proficiency (Pistols)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

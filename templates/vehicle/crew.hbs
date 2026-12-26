@@ -49,6 +49,7 @@
         <select data-station-field="role" aria-label="{{localize 'SAGA.Vehicle.role'}}">{{selectOptions ../roles selected=role localize=true}}</select>
         <input type="text" data-station-field="label" value="{{label}}" placeholder="{{localize 'SAGA.Vehicle.stationName'}}">
         <select data-station-field="cover" aria-label="{{localize 'SAGA.Vehicle.cover'}}">{{selectOptions ../stationCovers selected=coverStored localize=true}}</select>
+        <label class="saga-chip"><input type="checkbox" data-station-field="socket" {{checked socket}}><span>{{localize "SAGA.Vehicle.socket"}}</span></label>
       </div>{{/if}}
       {{> saga.stationActions this}}
     </article>

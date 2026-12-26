@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Droid, Small or larger, 2 or more appendages, Strength 13",
+    "requirements": "Small or larger, 2 or more appendages",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -87,7 +87,8 @@
       "int": 0,
       "wis": 0,
       "cha": 0
-    }
+    },
+    "needBody": "droid"
   },
   "effects": [],
   "folder": null,

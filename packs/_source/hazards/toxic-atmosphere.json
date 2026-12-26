@@ -46,6 +46,7 @@
       "poison",
       "inhaled"
     ],
-    "grade": null
+    "grade": null,
+    "staysOnMiss": true
   }
 }

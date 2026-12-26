@@ -40,6 +40,7 @@
       "temp": 0
     },
     "speed": 6,
+    "loadOwn": 21.2,
     "skills": {
       "knowledgeLifeSciences": {
         "trained": true

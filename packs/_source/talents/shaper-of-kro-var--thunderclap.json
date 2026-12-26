@@ -5,8 +5,11 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Shaper of Kro Var",
-    "prerequisites": [],
-    "requirements": "Bantha Rush, Force Training",
+    "prerequisites": [
+      "Bantha Rush",
+      "Force Training"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

@@ -53,6 +53,7 @@
     "special": "The water rises 1 square per minute (10 rounds) until the cavern is full; then creatures must hold their breath or drown.",
     "description": "<p>A cavern filling with water.</p>",
     "kinds": [],
-    "grade": null
+    "grade": null,
+    "staysOnMiss": true
   }
 }

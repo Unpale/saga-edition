@@ -6,7 +6,7 @@
   "system": {
     "tree": "1st-Degree Droid",
     "prerequisites": [],
-    "requirements": "Trained in Knowledge (Life Sciences) and Knowledge (Physical Sciences)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -102,7 +102,11 @@
     "forceTalent": false,
     "openTo": "droid1",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "knowledgeLifeSciences",
+      "knowledgePhysicalSciences"
+    ]
   },
   "effects": [],
   "folder": null,

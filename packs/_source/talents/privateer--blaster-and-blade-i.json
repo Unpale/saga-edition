@@ -5,8 +5,12 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Privateer",
-    "prerequisites": [],
-    "requirements": "Dual Weapon Mastery I, Weapon Proficiency (Advanced Melee Weapons), Weapon Proficiency (Pistols)",
+    "prerequisites": [
+      "Dual Weapon Mastery I",
+      "Weapon Proficiency (Advanced Melee Weapons)",
+      "Weapon Proficiency (Pistols)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

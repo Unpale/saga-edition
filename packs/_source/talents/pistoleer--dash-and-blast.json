@@ -5,8 +5,11 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Pistoleer",
-    "prerequisites": [],
-    "requirements": "Dual Weapon Mastery I, Running Attack",
+    "prerequisites": [
+      "Dual Weapon Mastery I",
+      "Running Attack"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,

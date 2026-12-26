@@ -6,9 +6,10 @@
   "system": {
     "tree": "Infamy",
     "prerequisites": [
-      "Notorious"
+      "Notorious",
+      "Skill Focus (Persuasion)"
     ],
-    "requirements": "Skill Focus (Persuasion)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

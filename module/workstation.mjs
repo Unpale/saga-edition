@@ -22,7 +22,7 @@ import { SAGA } from "./config.mjs";
 import { creditText } from "./config.mjs";
 import { downtimeOn, stateNow, loadOn, schedule } from "./downtime.mjs";
 import { featCovers } from "./upgrades.mjs";
-import { fitUpgrade, fitNeed, installCheck, roughTime, rollMechanics, settle, afterCard } from "./upgrades.mjs";
+import { fitUpgrade, fitNeed, removeNeed, isMade, roughTime, rollMechanics, settle, afterCard } from "./upgrades.mjs";
 import { BUILDABLE, buildNeed, buildDc, materialsCost, pickBuildable } from "./projects.mjs";
 import { openWorkshop } from "./workshop.mjs";
 import { promptCheck, rollCheck } from "./rolls.mjs";
@@ -75,6 +75,9 @@ export function totals(p, priceOf = s => nextPrice(s)) {
   const total = charged + ahead, funded = salvage + credits;
   return { total, charged, salvage, credits, funded, free: funded - charged, toGo: Math.max(0, total - funded) };
 }
+
+/** A project with what its rolled checks have used: a try whose result is known, though its day is not over, has had its price. */
+export const withRolled = (p, priceOf = s => nextPrice(s)) => ({ ...p, steps: (p.steps ?? []).map(s => (s.roll && !s.roll.plain) ? { ...s, charged: (s.charged ?? 0) + priceOf(s) } : s) });
 
 /** Who gets what back when a project ends. Salvage is used up first, then credits in the order they were paid in. */
 export function refunds(p) {
@@ -397,7 +400,7 @@ async function close(pid, { finished }) {
     const p = st.projects.find(x => x.id === pid);
     if ( !p ) return;
     const item = W.items.get(p.item), real = finished || (p.mode === "own") || p.steps.some(s => ["buy", "build"].includes(s.kind) && (s.state === "done"));
-    const t = totals(p), back = refunds(p);
+    const used = withRolled(p, s => priceNow(W, p, s)), t = totals(used), back = refunds(used);
     await payBack(st, back, S("refund", { item: p.name }));
     for ( const b of back ) note(p, S("refunded", { name: b.name, amount: cr(b.amount) }));
     // Salvage nothing was spent from goes back on the shelf whole.
@@ -570,11 +573,11 @@ async function stepNeed(step, quick = false) {
   const kind = step.kind ?? "fit", T = SAGA.upgrades.timeHours;
   if ( quick && ["fit", "remove"].includes(kind) ) { const base = await stepNeed(step); return { ...base, hours: T["1 minute"], quick: true }; }
   if ( kind === "strip" ) return { dc: SAGA.upgrades.strip.dc, hours: (step.state === "failed") ? 1 : SAGA.upgrades.strip.hours, take10: true, shared: false };
-  if ( kind === "remove" ) { const r = installCheck(step.slots, { scratch: step.scratch, remove: true }); return { dc: r.dc, hours: T[step.rough ? roughTime(r.time) : r.time] ?? 1, take10: true, take20: !step.rough, shared: false }; }
+  if ( kind === "remove" ) { const r = removeNeed(station()?.items.get(step.part)?.system ?? { slots: step.slots, scratchBuilt: step.scratch }); return { dc: r.dc, hours: T[step.rough ? roughTime(r.time) : r.time] ?? 1, take10: true, take20: !step.rough, shared: false }; }
   const s = (await fromUuid(step.uuid))?.system ?? {};
-  const need = fitNeed({ slots: step.slots, scratchBuilt: step.scratch, fitDc: s.fitDc, fitDaysPer: s.fitDaysPer }, step.price);
+  const need = fitNeed({ slots: step.slots, scratchBuilt: step.scratch, fitDc: s.fitDc, fitDaysPer: s.fitDaysPer, fitTime: s.fitTime }, step.price);
   // (Only those with Tech Specialist may assist an advanced modification.)
-  return { dc: need.dc, hours: need.days ? need.days * SAGA.station.perDay : (T[need.time] ?? 1), take10: !(s.fitDc > 0), shared: s.fitDc > 0, helperRule: (s.needsRule === SAGA.yard.superior.rule) ? SAGA.yard.superior.helperRule : "" };
+  return { dc: need.dc, hours: need.days ? need.days * SAGA.station.perDay : (T[need.time] ?? 1), take10: !isMade(s), shared: isMade(s), helperRule: (s.needsRule === SAGA.yard.superior.rule) ? SAGA.yard.superior.helperRule : "" };
 }
 
 /** Whether its crafter may swap a part on this item in a minute: a lightsaber they made, and the rule for it (Quick Modification). */

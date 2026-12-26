@@ -142,7 +142,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     // How it is being flown: what the pilot has set, said in a word each.
     const st = system.state;
     context.states = [
-      !st.powered && "unpowered", view.disabled && "disabled", st.fullStop && "fullStop", st.allOut && "allOut", st.attackRun && "attackRun",
+      !st.powered && "unpowered", vehicle.statuses.has("dead") ? "destroyed" : view.disabled && "disabled", st.fullStop && "fullStop", st.allOut && "allOut", st.attackRun && "attackRun",
       st.defensive && `defensive.${st.defensive}`, st.dogfight && "dogfight", st.gunnersHindered && "gunnersHindered", (st.speedBoost > 0) && "speedBoost",
       view.held && "held", system.group.leader && "inGroup", view.group.length && "leadsGroup", system.conditionPersistent && "persistent"
     ].filter(Boolean).map(key => V(`state.${key}`));
@@ -268,7 +268,7 @@ export class SagaVehicleSheet extends ScrollingSheet(HandlebarsApplicationMixin(
     for ( const input of this.element.querySelectorAll("[data-station-field]") ) {
       input.addEventListener("change", event => {
         event.stopPropagation();
-        editStation(this.actor, input.closest("[data-station-id]").dataset.stationId, { [input.dataset.stationField]: input.value });
+        editStation(this.actor, input.closest("[data-station-id]").dataset.stationId, { [input.dataset.stationField]: (input.type === "checkbox") ? input.checked : input.value });
       });
     }
     for ( const input of this.element.querySelectorAll("[data-item-field]") ) {

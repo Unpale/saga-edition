@@ -6,7 +6,7 @@
   "system": {
     "tree": "Squadron Leader",
     "prerequisites": [],
-    "requirements": "Charisma 13",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -55,7 +55,15 @@
     "openTo": "",
     "action": "swift",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needScores": {
+      "str": 0,
+      "dex": 0,
+      "con": 0,
+      "int": 0,
+      "wis": 0,
+      "cha": 13
+    }
   },
   "effects": [],
   "folder": null,

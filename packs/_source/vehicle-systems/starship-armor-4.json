@@ -55,7 +55,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Extra hull plating. Gives a +4 equipment bonus to the armor bonus the starship adds to its Reflex Defense. A pilot who uses character level in place of the ship's armor bonus gains nothing from it. Only for ships of Colossal (frigate) size or larger.</p>"
+    "description": "<p>Extra hull plating. Gives a +4 equipment bonus to the armor bonus the starship adds to its Reflex Defense. A pilot who uses character level in place of the ship's armor bonus gains nothing from it. Only for ships of Colossal (frigate) size or larger.</p>",
+    "smallest": "colossalFrigate"
   },
   "effects": [],
   "folder": null,

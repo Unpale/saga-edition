@@ -93,7 +93,16 @@
     "action": "",
     "actionTimes": 1,
     "improves": [],
-    "alters": [],
+    "alters": [
+      {
+        "field": "availability",
+        "how": "set",
+        "value": "illegal",
+        "on": "",
+        "cap": 0,
+        "form": ""
+      }
+    ],
     "shortcut": "combat",
     "description": "<p>A target the weapon moves down the condition track can spend only 2 swift actions each turn to recover, until it has no conditions left. Damage rolls with the weapon take a -2 penalty, and the weapon is illegal.</p>"
   },

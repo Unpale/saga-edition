@@ -6,7 +6,7 @@
   "system": {
     "tree": "Dark Side",
     "prerequisites": [],
-    "requirements": "Dark Side Score 1 or higher",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -45,7 +45,8 @@
     "forceTalent": true,
     "openTo": "forceSensitive",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needDarkSide": 1
   },
   "effects": [],
   "folder": null,

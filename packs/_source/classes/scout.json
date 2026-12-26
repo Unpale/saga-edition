@@ -133,6 +133,10 @@
       "Vehicle Systems Expertise",
       "Vehicular Combat",
       "Vehicular Surge",
+      "Weapon Proficiency (Advanced Melee Weapons)",
+      "Weapon Proficiency (Pistols)",
+      "Weapon Proficiency (Rifles)",
+      "Weapon Proficiency (Simple Weapons)",
       "Wilderness First Aid"
     ],
     "conditionalFeats": [

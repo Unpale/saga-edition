@@ -8,7 +8,7 @@
     "prerequisites": [
       "Jury-Rigger"
     ],
-    "requirements": "Trained in Mechanics",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -86,7 +86,10 @@
     "grantsUses": [
       "mechanics-tripwire"
     ],
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSkills": [
+      "mechanics"
+    ]
   },
   "effects": [],
   "folder": null,

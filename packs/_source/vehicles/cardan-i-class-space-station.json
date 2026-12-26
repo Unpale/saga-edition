@@ -34,7 +34,7 @@
     "maxVelocity": "",
     "space": {
       "character": 6,
-      "starship": "2x2 squares"
+      "starship": 2
     },
     "cover": "total",
     "crew": 1200,

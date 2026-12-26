@@ -35,6 +35,7 @@
       "temp": 0
     },
     "speed": 6,
+    "loadOwn": 44.8,
     "speeds": [],
     "languages": [
       "Basic"
@@ -62,8 +63,7 @@
     },
     "skills": {
       "initiative": {
-        "trained": true,
-        "misc": 10
+        "trained": true
       },
       "knowledgeTactics": {
         "trained": true

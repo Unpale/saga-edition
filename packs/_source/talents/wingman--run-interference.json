@@ -6,9 +6,10 @@
   "system": {
     "tree": "Wingman",
     "prerequisites": [
-      "Escort Pilot"
+      "Escort Pilot",
+      "Vehicular Combat"
     ],
-    "requirements": "Vehicular Combat",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

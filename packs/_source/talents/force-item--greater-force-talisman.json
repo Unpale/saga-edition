@@ -39,7 +39,8 @@
             "value": 1,
             "type": "force"
           }
-        ]
+        ],
+        "takesPlaceOf": "Force Talisman"
       }
     ],
     "practice": true

@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Charisma 13",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,

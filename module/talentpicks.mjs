@@ -4,6 +4,8 @@
  * and what is owned follows that field, whoever changes it. One it lends is named in its effects as "@picked1", "@picked2".
  */
 
+import { NEED_INDEX, needsOf, needsUnmet, needWords, needsWho } from "./needs.mjs";
+
 const ID = "saga-edition";
 const T = (key, data) => data ? game.i18n.format(`SAGA.Talent.${key}`, data) : game.i18n.localize(`SAGA.Talent.${key}`);
 const low = text => String(text ?? "").trim().toLowerCase();
@@ -16,13 +18,13 @@ const low = text => String(text ?? "").trim().toLowerCase();
  * The talents that may be chosen, each with what is missing for it.
  * @param {object[]} list  { id, name, img, tree, openTo, prerequisites, requirements, repeatable }
  * @param {object} o       from: a tree, or "@open"; trees: those of the ordinary classes; open: who its trees are open to besides
- *                         ("forceSensitive", "droid3"); owned, known, picked: names (known: talents and feats)
+ *                         ("forceSensitive", "droid3"); owned, known, picked: names (known: talents and feats); who: see needs.mjs
  */
-export function pickable(list, { from = "", trees = [], open = [], owned = [], known = [], picked = [] } = {}) {
+export function pickable(list, { from = "", trees = [], open = [], owned = [], known = [], picked = [], who = null } = {}) {
   const set = names => new Set([...names].map(low)), T = set(trees), mine = set(owned), have = set(known), taken = set(picked), want = low(from);
   return list.filter(t => (want === "@open") ? (T.has(low(t.tree)) || (!!t.openTo && open.includes(t.openTo))) : (low(t.tree) === want))
     .filter(t => !taken.has(low(t.name)) && (!mine.has(low(t.name)) || (t.repeatable && (want !== "@open"))))
-    .map(t => ({ ...t, missing: [...(t.prerequisites ?? [])].filter(name => !name.split("|").some(one => have.has(low(one)))) }))
+    .map(t => ({ ...t, missing: who ? needWords(needsUnmet(t, who)) : [...(t.prerequisites ?? [])].filter(name => !name.split("|").some(one => have.has(low(one)))) }))
     .sort((a, b) => (a.missing.length ? 1 : 0) - (b.missing.length ? 1 : 0) || a.tree.localeCompare(b.tree) || a.name.localeCompare(b.name));
 }
 
@@ -51,8 +53,8 @@ export const picksView = item => (item.system.picksCount > 0) ? { left: picksLef
 export async function pickTalents(actor, item) {
   const pack = game.packs.get(`${ID}.talents`);
   if ( !pack || !actor.isOwner ) return;
-  const index = await pack.getIndex({ fields: ["img", "system.tree", "system.openTo", "system.prerequisites", "system.requirements", "system.repeatable"] });
-  const list = [...index].map(e => ({ id: e._id, name: e.name, img: e.img, tree: e.system?.tree ?? "", openTo: e.system?.openTo ?? "", prerequisites: [...(e.system?.prerequisites ?? [])], requirements: e.system?.requirements ?? "", repeatable: !!e.system?.repeatable }));
+  const index = await pack.getIndex({ fields: ["img", "system.tree", "system.openTo", ...NEED_INDEX, "system.repeatable"] });
+  const list = [...index].map(e => ({ id: e._id, name: e.name, img: e.img, tree: e.system?.tree ?? "", openTo: e.system?.openTo ?? "", ...needsOf(e.system), repeatable: !!e.system?.repeatable }));
   const classes = await game.packs.get(`${ID}.classes`)?.getIndex({ fields: ["system.prestige", "system.talentTrees"] }) ?? [];
   const trees = [...classes, ...game.items.filter(i => i.type === "class")].filter(c => !c.system?.prestige).flatMap(c => [...(c.system?.talentTrees ?? [])]);
   const s = actor.system, open = [...(s.rules?.has("forceSensitivity") ? ["forceSensitive"] : []), ...(s.hasDroidSystems ? [`droid${s.droid.degree}`] : [])];
@@ -60,7 +62,7 @@ export async function pickTalents(actor, item) {
   while ( picksLeft(item) > 0 ) {
     const owned = (actor.itemTypes.talent ?? []).filter(t => !t.flags?.[ID]?.fromEffect && !t.flags?.[ID]?.lasts).map(t => t.name), known = [...owned, ...(actor.system.featNames ?? [])];
     // (Only the GM is shown those whose prerequisites are not met.)
-    const can = pickable(list, { from: item.system.picksFrom, trees, open, owned, known, picked: item.system.picked }).filter(t => !t.missing.length || game.user.isGM);
+    const can = pickable(list, { from: item.system.picksFrom, trees, open, owned, known, picked: item.system.picked, who: needsWho(actor) }).filter(t => !t.missing.length || game.user.isGM);
     if ( !can.length ) return ui.notifications.warn(T("pickNone", { name: actor.name }));
     const got = await pickFrom(can.map(t => ({ id: t.id, name: t.name, img: t.img, words: [t.tree, t.requirements, t.missing.length ? T("needsText", { names: t.missing.join(", ") }) : ""].filter(Boolean).join(" · ") })), { title: `${item.name}: ${T("pickTitle", { n: picksLeft(item) })}` });
     if ( !got ) return;

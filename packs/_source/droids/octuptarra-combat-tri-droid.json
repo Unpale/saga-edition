@@ -175,7 +175,11 @@
             "action": "",
             "confirm": true,
             "dice": 2,
-            "state": []
+            "state": [],
+            "insteadOf": [
+              "Deadeye",
+              "Rapid Shot"
+            ]
           },
           {
             "kind": "",

@@ -60,7 +60,9 @@
     "onlyNames": [],
     "onlyCategories": [],
     "improves": [],
-    "helmet": true
+    "helmet": true,
+    "fitDc": 20,
+    "fitTime": "1 hour"
   },
   "effects": [],
   "folder": null,

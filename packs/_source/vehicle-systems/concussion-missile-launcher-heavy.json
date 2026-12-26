@@ -61,7 +61,8 @@
     "pierce": {
       "attack": -5,
       "penetration": 10
-    }
+    },
+    "smallest": "colossal"
   },
   "effects": [],
   "folder": null,

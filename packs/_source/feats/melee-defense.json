@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Intelligence 13",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

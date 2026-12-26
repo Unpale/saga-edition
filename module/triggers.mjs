@@ -15,6 +15,7 @@
  * any attack at all, is offered on that attack's own card.
  */
 import { sameFloor } from "./cover.mjs";
+import { areaReaches } from "./area.mjs";
 import { canPayForce } from "./darksite.mjs";
 import { wentSomewhere, squaresOf as squaresTaken, standsRough } from "./ground.mjs";
 import { SAGA } from "./config.mjs";
@@ -205,6 +206,8 @@ function answering(actor, ev, { spent = false } = {}) {
     if ( def.triggerPointBlank && (ev.pointBlank === undefined) ) ev.pointBlank = pointBlankOf(actor);
     // (A part's or template's effect answers what was done with the weapon it is on, or to the wearer of the armor it is on.)
     if ( (item.type === "upgrade") && def.trigger && !partAnswers(actor, item, ev) ) continue;
+    // (What a weapon's own hit brings, that weapon's hit brings.)
+    if ( (item.type === "weapon") && ["attack", "landed", "miss"].includes(def.trigger) && (ev.weapon !== item.id) ) continue;
     if ( !(def.forAllies > 0) && setsOff(def, ev, item.system.weaponGroup, item.system.chosenPower, special, item.system.chosenSkill) && (!def.spendsEffect || givenUp(actor, item, def, ev.weapon)) && followerBy(actor, def, ev.whom) ) { if ( ready(actor, item, index) ) out.push({ item, index, def }); else if ( spent && spentOut(actor, item, index) ) out.push({ item, index, def, gone: true }); }
   }
   return out;
@@ -986,6 +989,21 @@ async function answerDamage(actor, item, def, note, vars = {}) {
 /*  On the cards                                */
 /* -------------------------------------------- */
 
+/** Those an area attack's own effect goes on: with "landed" those it hit, else everybody it reached. */
+export const reachedBy = (r, def) => (r?.area ?? []).filter(t => (def.trigger === "landed") ? t.hit : areaReaches(t, r));
+
+/** What an area attack's own effect does, to all it goes on at once: each that has a Grapple check against it makes that first. */
+async function takeForArea(actor, item, index, message) {
+  const r = message.flags[ID].roll, def = item.system.effects[index], done = message.flags[ID].areaDone ?? [], on = [];
+  if ( done.includes(index) ) return;
+  if ( message.canUserModify(game.user, "update") ) await message.update({ [`flags.${ID}.areaDone`]: [...done, index] });
+  for ( const t of reachedBy(r, def) ) {
+    const doc = game.scenes.get(t.scene)?.tokens.get(t.token);
+    if ( doc?.actor && (!def.rollsGrapple || await (await import("./duel.mjs")).beatsGrapple(doc.actor, r.total ?? 0, item.name)) ) on.push({ actor: doc.actor, document: doc, id: doc.id, name: doc.name, isOwner: doc.isOwner });
+  }
+  if ( on.length ) return useEffect(actor, item, index, { tokens: on, trigger: true, weapon: item.id, vars: { message: message.id, total: r.total ?? 0 } });
+}
+
 /** What an attack's card offers the one who made it and the one it was made against (`answer`). */
 export function cardOffers(message, { spent = false, old = false } = {}) {
   const r = message.flags?.[ID]?.roll, v = r?.verdict;
@@ -995,7 +1013,9 @@ export function cardOffers(message, { spent = false, old = false } = {}) {
   if ( r?.area?.length ) {
     const by = (r.card?.attack && (old || game.messages.contents.slice(-12).includes(message))) ? fromUuidSync(r.actor) : null;
     if ( !by?.isOwner || !by.items ) return [];
-    return answering(by, eventOf(message, by, null, new Set(["attack"]))).filter(x => [...(x.def.triggerTags ?? [])].length)
+    // (What the weapon itself does to those it reached, or hit: for all of them at once, and once.)
+    const own = x => (x.item.id === r.item) && (x.def.applies === "target"), done = message.flags[ID].areaDone ?? [];
+    return answering(by, eventOf(message, by, null, new Set(["attack", "landed"]))).filter(x => own(x) ? (!done.includes(x.index) && reachedBy(r, x.def).length) : ((x.def.trigger === "attack") && [...(x.def.triggerTags ?? [])].length))
       .map(x => ({ actor: by.uuid, other: "", item: x.item.id, index: x.index, label: offerText(by, x.item, x.def), answer: false, gone: false }));
   }
   if ( (v?.kind !== "attack") || !(old || game.messages.contents.slice(-12).includes(message)) ) return [];
@@ -1083,6 +1103,7 @@ export async function takeCardOffer(message, o) {
   const actor = fromUuidSync(o.actor), item = actor?.items?.get(o.item), r = message?.flags?.[ID]?.roll ?? {}, other = o.other ? fromUuidSync(o.other) : null;
   // (One check an attack.)
   if ( item && message && (item.system.effects[o.index]?.triggerNth > 0) ) await item.setFlag(ID, "answered", message.id);
+  if ( item && r.area?.length && (item.id === r.item) && (item.system.effects[o.index]?.applies === "target") ) return takeForArea(actor, item, o.index, message);
   if ( item ) return take(actor, item, o.index, other, r.item ?? "", { vars: { message: message?.id ?? "", total: r.total ?? 0, defense: r.verdict?.defense ?? 0, about: r.verdict?.target ?? "", other: defensesOf(other) } });
 }
 
@@ -1187,7 +1208,8 @@ export async function afterCheck(message, actor, { success, tokens = [], tags = 
   const r = message?.flags?.[ID]?.roll ?? {}, about = { tags: [...tags, ...((r.natural === 20) ? ["natural20"] : [])], versus, total, dc: r.verdict?.dc ?? r.verdict?.defense ?? 0, message: message?.id ?? "", when: [...when, ...(r.forceBonus ? ["forceSpent"] : [])], power: powerName };
   // (A check that answered an attack: about whoever made that attack, with what is true of it.)
   const met = message?.sagaAnswers ? game.messages.get(message.sagaAnswers)?.flags?.[ID]?.roll : null;
-  if ( met ) about.when = [...about.when, ...(met.when ?? [])];
+  // (A Force power turned aside is turned aside as autofire is: what waits for a single shot does not answer it.)
+  if ( met ) about.when = [...about.when, ...(met.when ?? []), ...(game.messages.get(message.sagaAnswers).flags[ID].power ? ["autofire"] : [])];
   // (A power that an option widened to those around its target: what its hit sets off is about that target alone.)
   const pw = power ? message?.flags?.[ID]?.power : null, chief = widenedFrom(pw);
   if ( own.length ) for ( const u of (others.length ? others : [met?.actor ?? null]) ) await tell(actor, u ? fromUuidSync(u) : null, (chief && (u !== chief)) ? own.filter(k => k !== "powerHit") : own, about);

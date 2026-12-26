@@ -23,7 +23,8 @@
       {
         "label": "Each 1 day cut from travel time (declared before rolling)",
         "value": 5,
-        "to": "dc"
+        "to": "dc",
+        "counted": true
       },
       {
         "label": "Voluntarily double the travel time",

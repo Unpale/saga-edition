@@ -7,9 +7,10 @@
     "tree": "Jedi Battlemaster",
     "prerequisites": [
       "Battle Meditation",
-      "Jedi Battle Commander"
+      "Jedi Battle Commander",
+      "Block | Deflect"
     ],
-    "requirements": "Block or Deflect",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

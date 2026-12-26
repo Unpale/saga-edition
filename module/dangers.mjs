@@ -389,12 +389,13 @@ export function flowAt(token) {
 export const groundFrom = hazards => ({ rough: hazards.some(h => !!h.rough), with: hazards.find(h => h.flowWith > 0)?.flowWith ?? 0, against: hazards.find(h => h.flowAgainst > 0)?.flowAgainst ?? 0,
   // (Cover its squares give, what its protrusions add to the DC of Pilot checks beside them, and what a craft's weapons are worth inside.)
   cover: hazards.some(h => !!h.givesCover), pilotDc: Math.max(0, ...hazards.map(h => h.pilotDcBeside ?? 0)),
+  crash: hazards.filter(h => h.crashBy > 0).map(h => ({ by: h.crashBy, hazard: h.crashName ?? "" }))[0] ?? null,
   out: [...new Set(hazards.flatMap(h => [...(h.weaponsOut ?? [])]))], worse: [...new Set(hazards.flatMap(h => [...(h.weaponsWorse ?? [])]))], worseBy: Math.min(0, ...hazards.map(h => h.weaponsWorseBy ?? 0)) });
 const PLAIN = groundFrom([]);
 async function groundSync(region) {
   const z = zoneData(region);
   if ( !z || !isGM() || !region.parent ) return;
-  const now = (z.does === "hazard") ? groundFrom((await zoneHazards(region.parent, region)).map(h => h.system)) : PLAIN, was = { ...PLAIN, ...(z.ground ?? {}) };
+  const now = (z.does === "hazard") ? groundFrom((await zoneHazards(region.parent, region)).map(h => ({ ...h.system, crashName: h.name }))) : PLAIN, was = { ...PLAIN, ...(z.ground ?? {}) };
   if ( Object.keys(now).some(k => JSON.stringify(now[k]) !== JSON.stringify(was[k])) ) await region.update({ [`flags.${ID}.danger.ground`]: now });
 }
 globalThis.SAGA_groundZones = token => zonesOf(token?.parent).filter(r => { const z = zoneData(r); return z.on && z.ground && (z.ground.rough || z.ground.with || z.ground.against); }).map(r => ({ region: r, ...zoneData(r).ground, flow: zoneData(r).flow ?? null }));

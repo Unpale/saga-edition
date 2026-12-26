@@ -16,7 +16,7 @@ import { unleashedAt, unleashedOf } from "./unleashed.mjs";
 import { SAGA } from "./config.mjs";
 import { promptCheck, rollWeaponAttack, rollCheck } from "./rolls.mjs";
 import { applyRuleEffect, useEffect, usesOf, spendItemUse } from "./effects.mjs";
-import { spendForcePoint } from "./forcepoints.mjs";
+import { spendForcePoint, spentThisRound } from "./forcepoints.mjs";
 import { takeAction, turnContext } from "./turn.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { rollModifiers } from "./modifiers.mjs";
@@ -107,6 +107,20 @@ export function besideSpaces(user, mover, others = [], grid = 100) {
   }
   return out.sort((a, b) => (a.far - b.far) || (a.y - b.y) || (a.x - b.x));
 }
+
+/**
+ * Whether damage held for a later moment has run out. Counted to the end of its user's turn in the round `until` (begun on the turn at
+ * place `startTurn` of the round): over once that turn is past. Damage that falls as its user's turn ends still falls at the end of that
+ * last turn: `endedRound` is the round of its user's own turn that has just ended, null when it is another moment.
+ */
+export function pulseOver({ until = null, startTurn = 0 }, { round = 0, turn = 0 }, endedRound = null) {
+  if ( until === null ) return false;
+  if ( endedRound !== null ) return endedRound > until;
+  return (round > until) || ((round === until) && (turn > startTurn));
+}
+
+/** Whether a check reaches the first of a power's results. Under it nothing happens, whatever defense it beat, and there is nothing to keep going. */
+export const reachesFirst = (tiers, total) => !(tiers ?? []).length || !!regimenTier(tiers, total);
 
 /** The Force powers an item for one power may be chosen for: those its owner knows, less those another of the same thing already has. */
 export function powersToChoose(known = [], taken = []) {
@@ -620,6 +634,14 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
   // Not on one who has already held out against it, where something keeps it from being tried on them again.
   const mind = await import("./minddeeds.mjs");
   if ( !s.area && !plain && mind.refusedPower(actor, item.name, game.user.targets) ) return;
+  // Farther than it reaches, whatever is chosen with it: a player is refused, the GM is told and may go on. (One made in answer to something is
+  // aimed by that; one that fills an area is placed.)
+  const farthest = (maintain || plain || answering || s.area || s.versusAttack || s.rebukes) ? 0 : powerShape(s, always, allPicks).reach, stand = farthest ? userToken(actor) : null;
+  const beyond = !stand ? [] : [...(game.user.targets ?? [])].filter(t => t.actor && (t.document.parent === stand.parent)).map(t => ({ name: t.name, n: squaresApart(placeOf(stand), placeOf(t.document), stand.parent.grid.size), reach: farthest })).filter(x => x.n > farthest);
+  if ( beyond.length ) {
+    ui.notifications.warn(P("outOfReach", beyond[0]));
+    if ( !game.user.isGM ) return;
+  }
   // Its action is taken once the dialog is confirmed; one that takes several is paid for first.
   const several = !maintain && !free && ((s.actionTimes ?? 1) > 1);
   if ( several && !(await takeAction(actor, s.action, { times: s.actionTimes, what: item.name })) ) return;
@@ -721,8 +743,8 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
     ${!one.length ? "" : split ? list("power.cost", one.filter(o => !shapes.includes(o)), P("optionWhat")) + list("power.shape", shapes, P("optionShape")) : list("power.cost", one, "")}
     ${ticks.length ? `<div class="chips">${ticks.map(o => `<label class="saga-chip"><input type="checkbox" name="power.tick.${picks.indexOf(o)}"><span>${escape(priced(o))}</span></label>`).join("")}</div>` : ""}
     ${picks.some(o => o.def.cost === "forcePoint") ? `<p class="hint">${escape(P("forcePointEither"))}</p>` : ""}</fieldset>` : "";
-  // Set against an attack made on its user: that attack's roll is asked for, the latest one aimed at them offered.
-  const attackOn = s.versusAttack ? game.messages.contents.toReversed().find(m => { const v = m.flags?.[ID]?.roll?.verdict; return (v?.kind === "attack") && (v.target === actor.uuid); }) : null, lastAttack = attackOn?.flags[ID].roll.total ?? null;
+  // Set against an attack made on its user: that attack's roll is asked for, the one it answers offered. (None is waiting: nothing is offered.)
+  const attackOn = s.versusAttack ? (await import("./reactions.mjs")).attackWaiting(actor, answering) : null, lastAttack = attackOn?.flags[ID].roll.total ?? null;
   const asks = s.versusAttack ? `<fieldset class="saga-use"><legend>${escape(P("incomingHead"))}</legend>
     <div class="cover-line"><span class="who">${escape(P("attackToBeat"))}</span><input type="number" name="power.attack" value="${lastAttack ?? ""}" step="1"></div></fieldset>` : "";
   let incoming = null, incomingFrom = "";
@@ -730,6 +752,8 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
   const lastAttacker = attackOn?.flags[ID].roll.actor ?? "";
   const actionFor = pick => free ? "" : maintain ? keeping : several ? "" : powerShape(s, always, pick).action;
   const against = answered ? [P("rebukeAgainst", { name: game.messages.get(answered.message.id)?.flags?.[ID]?.power?.name ?? "", total: answered.message.flags[ID].power.ctx?.reflected?.dc ?? answered.message.flags[ID].roll?.total ?? 0 })] : [];
+  // (What was chosen and not paid for after all: the card does not speak of it.)
+  const turnedDown = new Set();
   const message = await promptCheck(actor, { mod: actor.system.skills.useTheForce.total, flavor: `${item.name} (${game.i18n.localize("TYPES.Item.forcePower")}${maintain ? `, ${P("maintained")}` : ""})`,
     targets: ["skill.useTheForce", "skill.all"],
     use: { named: item.name, action: actionFor(stays), actionOf: picked => actionFor(pickOf(picked)), chargeOf: picked => pickOf(picked).some(o => o.def.atCharge), versus: s.versus || "", kinds, take20: false, power: item.uuid, html: html + asks,
@@ -739,15 +763,23 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
       remember: async picked => {
         if ( s.versusAttack && (picked?.["power.attack"] !== undefined) && (picked["power.attack"] !== "") && (picked["power.attack"] !== null) ) { incoming = Number(picked["power.attack"]); incomingFrom = (incoming === lastAttack) ? lastAttacker : ""; }
         const chosen = pickOf(picked);
+        let paidForce = false;
+        turnedDown.clear(); for ( const o of chosen ) turnedDown.add(o);
         for ( const o of chosen ) {
           const destiny = actor.system.destinyPoints?.value ?? 0;
           // (Two that take the same use of a talent: the first has it.)
           if ( !o.own && ((usesOf(actor, o.from, o.index)?.left ?? 1) < 1) ) { ui.notifications.warn(game.i18n.format("SAGA.Effect.usedUp", { name: o.def.label || o.from.name })); continue; }
           // (One that asks a Destiny Point besides is not bought without it.)
           if ( (o.def.alsoDestiny || (o.def.cost === "destinyPoint")) && (destiny < 1) ) { ui.notifications.warn("SAGA.Destiny.none", { localize: true }); continue; }
-          if ( (o.def.cost === "forcePoint") && !(await spendForcePoint(actor, { ask: false, tags: ["force power"] })) ) continue;
+          // (Only one Force Point in a round unless something allows more: a second for the same use is asked about, in a fight or out of one.)
+          if ( o.def.cost === "forcePoint" ) {
+            if ( paidForce && !spentThisRound(actor) && !(await foundry.applications.api.DialogV2.confirm({ window: { title: "SAGA.Force.title" }, rejectClose: false, content: `<p>${game.i18n.localize("SAGA.Force.again")}</p>` })) ) continue;
+            const had = actor.system.forcePoints?.value ?? 0;
+            if ( !(await spendForcePoint(actor, { tags: ["force power"] })) ) continue;
+            paidForce ||= (actor.system.forcePoints?.value ?? 0) < had;
+          }
           if ( o.def.alsoDestiny || (o.def.cost === "destinyPoint") ) await actor.update({ "system.destinyPoints.value": destiny - 1 });
-          bought.push(o);
+          bought.push(o); turnedDown.delete(o);
           // (A Force Point put into a technique or a secret: whoever has something that answers that.)
           if ( (o.def.cost === "forcePoint") && ["forceTechnique", "forceSecret"].includes(o.from.type) ) import("./triggers.mjs").then(T => T.tell(actor, null, ["lorePaid"], { tags: [o.from.name] }));
           // (A talent's own count of uses is kept as anywhere.)
@@ -757,7 +789,7 @@ export async function usePower(actor, item, { maintain = false, free = false, pl
         if ( powerShape(s, always, bought).area || !game.user.isGM ) mind.leaveBarred(actor, item.name);
       },
       resolve: (picked = {}) => {
-        const chosen = pickOf(picked), counts = [...(chosen.some(o => o.def.plain) ? [] : always), ...stays, ...chosen], bonus = counts.filter(o => o.def.checkBonus);
+        const chosen = pickOf(picked).filter(o => !turnedDown.has(o)), counts = [...(chosen.some(o => o.def.plain) ? [] : always), ...stays, ...chosen], bonus = counts.filter(o => o.def.checkBonus);
         // (The condition track's penalty is in the skill's own number: one that is left out is given back.)
         const eased = counts.find(o => o.def.ignoresCondition);
         const penalty = SAGA.conditionTrack[actor.system.condition ?? 0]?.penalty ?? 0;
@@ -797,6 +829,8 @@ export async function settlePower(actor, item, message, total, ctx, first = true
   const natural = message.flags?.[ID]?.roll?.natural ?? 0;
   // (Worked out again on whichever screen is asked to, which may show another scene: a creature is then taken by its token's document.)
   const all = (ctx.targets ?? []).map(t => standIn(game.scenes.get(t.scene)?.tokens.get(t.token))).filter(t => t?.actor);
+  // How each stood on the condition track when it was used: the damage it does them is measured against the threshold they had then.
+  for ( const t of all ) (ctx.stoodAt ??= {})[t.actor.token?.id ?? t.actor.id] ??= t.actor.system.condition ?? 0;
   // (Those who turned it aside are left out of it; with nobody left it comes to nothing.)
   const aimed = all.filter(t => !(ctx.spared ?? []).includes(t.id)), aside = (all.length > 0) && !aimed.length;
   const target = aimed[0] ?? null;
@@ -977,8 +1011,8 @@ export async function settlePower(actor, item, message, total, ctx, first = true
     // (Replaced, not ended: what the power has given stays.)
     if ( old.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", old, { sagaKeep: true });
     // Set against a defense it goes on whether or not anyone was beaten: the next check may do better.
-    // (Unless it may only be kept going on one it took hold of.)
-    if ( (out.works || s.versus) && !aside && !(s.keepNeedsHit && ((many ? anyBeat : beat) === false)) ) {
+    // (Unless it may only be kept going on one it took hold of, or came to nothing at all: under its first result.)
+    if ( (out.works || (s.versus && reachesFirst(s.toObject().tiers, reached))) && !aside && !(s.keepNeedsHit && ((many ? anyBeat : beat) === false)) ) {
       const mine = game.combat?.started ? game.combat.getCombatantsByActor(actor)[0] : null;
       await actor.createEmbeddedDocuments("ActiveEffect", [{ name: keeps ? P("maintaining", { name: item.name }) : item.name, img: item.img, origin: item.uuid,
         description: keeps ? P("maintainRemind") : "",
@@ -1296,15 +1330,14 @@ export function registerForce() {
     if ( (was.round ?? 0) > combat.round || (((was.round ?? 0) === combat.round) && ((was.turn ?? -1) >= (combat.turn ?? 0))) ) return;
     const now = combat.combatant?.token ?? null;
     const ended = was.combatantId ? (combat.combatants.get(was.combatantId)?.token ?? null) : null;
-    for ( const c of combat.combatants ) {
-      const actor = c.actor, mine = c.token;
-      if ( !actor || !mine ) continue;
-      for ( const e of [...actor.effects] ) {
-        const p = e.flags?.[ID]?.pulse;
-        if ( !p ) continue;
-        // One that has run out at the turn just ended is over, even if it has not been cleared away yet.
+    // (All of them noted first: one whose last turn has just ended is being cleared away while the others are rolled.)
+    const held = [...combat.combatants].filter(c => c.actor && c.token).map(c => ({ actor: c.actor, mine: c.token, list: [...c.actor.effects].filter(e => e.flags?.[ID]?.pulse) }));
+    for ( const { actor, mine, list } of held ) {
+      for ( const e of list ) {
+        const p = e.flags[ID].pulse;
+        // One that has run out at the turn just ended is over, even if it has not been cleared away yet. (What falls at the end of its user's turn falls at the end of the last one too.)
         const until = (roundsOf(e.duration) && (e.start?.round !== null) && (e.start?.round !== undefined)) ? e.start.round + roundsOf(e.duration) : null;
-        if ( (until !== null) && ((combat.round > until) || ((combat.round === until) && ((combat.turn ?? 0) > (e.start.turn ?? 0)))) ) continue;
+        if ( pulseOver({ until, startTurn: e.start?.turn ?? 0 }, { round: combat.round, turn: combat.turn ?? 0 }, ((p.when === "userTurnEnd") && (ended === mine)) ? (was.round ?? 0) : null) ) continue;
         // (In a square that stays: whoever starts inside it, its maker too.)
         if ( p.stays ) { const r = regionOf(e); if ( r && now?.actor && (now.parent === r.parent) && inArea(placeOf(now), squareOf(r), r.parent.grid.size) ) await pulse(actor, p, [now], P("pulse.turnStart", { target: now.name })); continue; }
         // Round its user, for as long as it lasts: whoever stands there as each of its user's turns ends.

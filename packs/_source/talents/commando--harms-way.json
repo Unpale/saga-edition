@@ -6,7 +6,7 @@
   "system": {
     "tree": "Commando",
     "prerequisites": [],
-    "requirements": "Trained in Initiative",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -45,7 +45,10 @@
     "openTo": "",
     "action": "swift",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSkills": [
+      "initiative"
+    ]
   },
   "effects": [],
   "folder": null,

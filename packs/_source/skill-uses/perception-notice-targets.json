@@ -21,51 +21,64 @@
     "dcs": [
       {
         "label": "Colossal target",
-        "dc": -15
+        "dc": -15,
+        "auto": "targetSize:colossal"
       },
       {
         "label": "Gargantuan target",
-        "dc": -10
+        "dc": -10,
+        "auto": "targetSize:gargantuan"
       },
       {
         "label": "Huge target",
-        "dc": -5
+        "dc": -5,
+        "auto": "targetSize:huge"
       },
       {
         "label": "Large target",
-        "dc": 0
+        "dc": 0,
+        "auto": "targetSize:large"
       },
       {
         "label": "Medium target",
-        "dc": 5
+        "dc": 5,
+        "auto": "targetSize:medium"
       },
       {
         "label": "Small target",
-        "dc": 10
+        "dc": 10,
+        "auto": "targetSize:small"
       },
       {
         "label": "Tiny target",
-        "dc": 15
+        "dc": 15,
+        "auto": "targetSize:tiny"
       },
       {
         "label": "Diminutive target",
-        "dc": 20
+        "dc": 20,
+        "auto": "targetSize:diminutive"
       },
       {
         "label": "Fine target",
-        "dc": 25
+        "dc": 25,
+        "auto": "targetSize:fine"
       }
     ],
     "adjust": [
       {
         "label": "Per 10 squares of distance",
         "value": -5,
-        "to": "check"
+        "to": "check",
+        "counted": true,
+        "auto": "squares:10"
       },
       {
         "label": "Per square of range at starship scale",
         "value": -5,
-        "to": "check"
+        "to": "check",
+        "counted": true,
+        "auto": "starSquares:1"
       },
       {
         "label": "Target has concealment or cover",

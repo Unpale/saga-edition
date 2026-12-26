@@ -53,6 +53,7 @@
     "grade": null,
     "damageType": "ion",
     "aboard": "half",
-    "aboardType": "radiation"
+    "aboardType": "radiation",
+    "staysOnMiss": true
   }
 }

@@ -6,7 +6,7 @@
   "system": {
     "tree": "Infiltration",
     "prerequisites": [],
-    "requirements": "Trained in Stealth",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -44,7 +44,10 @@
     "openTo": "",
     "action": "swift",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSkills": [
+      "stealth"
+    ]
   },
   "effects": [],
   "folder": null,

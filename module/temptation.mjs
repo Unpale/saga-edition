@@ -12,6 +12,7 @@
  * On the actor: the flags "borrowed" (how many talents), "levelUse" (by the use's key, the level it was last made on them) and "atoned" (the level).
  */
 import { SAGA } from "./config.mjs";
+import { NEED_INDEX, needsOf, needsUnmet, needWords, needsWho, knowsName } from "./needs.mjs";
 import { onRelay, relay } from "./relay.mjs";
 
 const ID = "saga-edition";
@@ -30,7 +31,7 @@ export const resistDc = (score, wisdom) => ((score * 2 > wisdom) && (score < wis
 /** Of some talents, those that may be borrowed: of the trees, not known yet (unless it may be taken again), and with what it is built on known. */
 export function borrowable(talents, known) {
   const trees = new Set(SAGA.temptingTrees.map(low)), has = new Set([...known].map(low));
-  return talents.filter(t => trees.has(low(t.system.tree)) && (t.system.repeatable || !has.has(low(t.name))) && [...(t.system.prerequisites ?? [])].every(n => has.has(low(n))));
+  return talents.filter(t => trees.has(low(t.system.tree)) && (t.system.repeatable || !has.has(low(t.name))) && [...(t.system.prerequisites ?? [])].every(n => knowsName(known, n)));
 }
 
 /** Whether something done once at each level may be done now. last: the level it was last done at. */
@@ -83,10 +84,10 @@ async function borrow(actor) {
   if ( (actor.system.forcePoints?.value ?? 0) < 1 ) return ui.notifications.warn("SAGA.Force.none", { localize: true });
   const { every, openTo, lostPowers, taughtTo } = await import("./holocron.mjs"), { pickFrom } = await import("./picker.mjs");
   const powers = openTo((await every("forcePower", "force-powers", ["system.descriptors"])).filter(e => [...(e.system.descriptors ?? [])].includes("darkSide")), lostPowers(), taughtTo(actor));
-  const talents = borrowable(await every("talent", "talents", ["system.tree", "system.prerequisites", "system.requirements", "system.repeatable"]), actor.items.filter(i => ["talent", "feat"].includes(i.type)).map(i => i.name));
+  const talents = borrowable(await every("talent", "talents", ["system.tree", ...NEED_INDEX, "system.repeatable"]), needsWho(actor).names), who = needsWho(actor);
   const words = (...w) => w.filter(Boolean).join(" · ");
   const got = await pickFrom([...powers.map(e => ({ ...e, words: game.i18n.localize("TYPES.Item.forcePower") })),
-    ...talents.map(e => ({ ...e, words: words(game.i18n.localize("TYPES.Item.talent"), e.system.tree, e.system.requirements) }))], { title: T("borrow") });
+    ...talents.map(e => ({ ...e, words: words(game.i18n.localize("TYPES.Item.talent"), e.system.tree, ...needWords(needsUnmet(needsOf(e.system), who)), e.system.requirements) }))], { title: T("borrow") });
   if ( !got ) return;
   const { spendForcePoint } = await import("./forcepoints.mjs");
   if ( !(await spendForcePoint(actor)) ) return;
