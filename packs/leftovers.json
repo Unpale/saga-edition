@@ -532,8 +532,8 @@
     "The use is offered at that action in its own window; the line names where it comes from."
   ],
   "hazards/Death Sticks|cannot be spent during the euphoria": [
-    "gm",
-    "The GM runs the creature and picks the attack; the figures are on its sheet."
+    "hand",
+    "Force Points are not refused during the euphoria: the player keeps from spending them."
   ],
   "hazards/High Gravity|to lift or move a heavy unsecured object": [
     "hand",
@@ -676,8 +676,8 @@
     "No credits are charged by the system for a secret, so the player simply does not pay."
   ],
   "species/Ryn|Musical Obfuscation: Create a Diversion to Hide as a Swift Action": [
-    "hand",
-    "No credits are charged by the system for a secret, so the player simply does not pay."
+    "works",
+    "The swift action is offered on the use itself."
   ],
   "species/Toydarian|Flies no higher than 2 squares; can hover": [
     "hand",
@@ -1140,8 +1140,8 @@
     "One of the modes of the weapon, with its own dice, range and shots."
   ],
   "weapons/Ascension Gun|Ascension Gun tether: pulled upward 12 squares per round, or slide down a zipline at 12 squares per round": [
-    "hand",
-    "Twelve squares a round along a rope: the player moves the token."
+    "works",
+    "Fire the tether does it: the line, its length and the ride along it."
   ],
   "weapons/Atlatl|with the Atlatl: Gungans are proficient if they have Weapon Proficiency (Simple Weapons)": [
     "works",
@@ -1260,12 +1260,12 @@
     "The weapon's own fields say it: shots, stun range, familiarity, rate of fire."
   ],
   "weapons/Heavy Variable Blaster|with this weapon: base 3d6; 3d8 uses x10 shots, 3d10 uses x20 shots (swift action to change)": [
-    "hand",
-    "Twelve squares a round along a rope: the player moves the token."
+    "works",
+    "The three settings are forms of the weapon, with their dice, shots and swift action."
   ],
   "weapons/Heavy Variable Blaster|with this weapon in Ascension mode: fires a tether dart up to 30 squares; lifts you 12 squares per round or forms a zipline": [
-    "hand",
-    "Twelve squares a round along a rope: the player moves the token."
+    "works",
+    "Fire the tether does it: the line, its length and the ride along it."
   ],
   "weapons/HH-15 Projectile Launcher|with this weapon: Aim first to acquire a target lock": [
     "hand",
