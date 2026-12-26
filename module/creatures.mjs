@@ -45,8 +45,10 @@ export function forceNullified(actor) {
  * refused, the GM told. (Asked twice for one roll, by the power and by its check: said once.)
  */
 let lackSaid = { who: "", at: 0 };
-export function mayUseForce(actor) {
-  if ( actor?.system?.rules?.has && !actor.system.rules.has("forceSensitivity") ) {
+export function mayUseForce(actor, key = "") {
+  // (A use something of its own gives it, telepathy a species is born with, asks for no sensitivity.)
+  const given = !!key && [...(actor?.items ?? [])].some(i => ["species", "trait"].includes(i.type) && [...(i.system.grantsUses ?? [])].includes(key));
+  if ( !given && actor?.system?.rules?.has && !actor.system.rules.has("forceSensitivity") ) {
     if ( (lackSaid.who !== actor.uuid) || (Date.now() - lackSaid.at > 3000) ) ui.notifications.warn(C(game.user.isGM ? "insensitiveGM" : "insensitive", { name: actor.name }));
     lackSaid = { who: actor.uuid, at: Date.now() };
     if ( !game.user.isGM ) return false;

@@ -28,8 +28,8 @@
     "Needs damage reduction that knows a simple weapon."
   ],
   "abilities/Head Butt|Head Butt: after a charge": [
-    "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "build",
+    "The attack already knows when it is a charge: the bonus could wait for that by itself."
   ],
   "abilities/Leathery Scales|Leathery Scales: damage above its damage threshold is halved; it still moves down the condition track": [
     "build",
@@ -41,7 +41,7 @@
   ],
   "abilities/Screech|a check that needs concentration (not counted again on Perception)": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "The rules do not list which checks need concentration."
   ],
   "armor/Energy Shield, Heavy (SR 25)|Energy shield: its Shield Rating stops only Energy damage; other damage types bypass it": [
     "works",
@@ -92,8 +92,8 @@
     "The shield's Shield Rating is set to stop energy damage only, and its charge and time are counted."
   ],
   "armor/Half-Vest|Half-Vest (once per encounter, free action): negate the bonus damage of an attack made while you are denied your Dex bonus to Reflex Defense": [
-    "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "build",
+    "Once an encounter it takes the sneak attack's dice off a hit: a button on the damage card could do it."
   ],
   "armor/Katarn-Class Commando Armor|Built-in retractable wrist vibroblade": [
     "hand",
@@ -101,11 +101,11 @@
   ],
   "armor/Marine Armor|Magnetic boots: walk on metal surfaces in vacuum; no penalty in zero gravity": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "Walking on a hull: moving the token is the whole rule."
   ],
   "armor/Model 210 Personal Armor|to lift, drag or pull an object": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "Only when lifting or dragging, and the GM says when a check is needed."
   ],
   "armor/Shield Gauntlet|Shield Gauntlet: Kilian Ranger talents can use it to deflect ranged attacks": [
     "hand",
@@ -113,11 +113,11 @@
   ],
   "armor/Vacuum Pod|Thrusters: fly speed 6 in zero gravity": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "In zero gravity everybody already flies at their own speed on the map."
   ],
   "armor/Venom Assault Armor|Jump jets (Swift Action, needs Armor Proficiency (Heavy)): move at normal speed in zero gravity": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "In zero gravity everybody already flies at their own speed on the map."
   ],
   "armor/Zero-Gravity Stormtrooper Armor|Built-in grenade launchers, blaster cannon and miniature proton torpedo launcher": [
     "hand",
@@ -129,7 +129,7 @@
   ],
   "backgrounds/Bankrupt|Bankrupt: Survival also sustains you in urban or civilized surroundings": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Widens where Survival works; no number changes."
   ],
   "droid-systems/Audio-Radial Stunner|Audio-Radial Stunner: If you start your turn adjacent to {source}, make a DC 20 Endurance check or move -1 step on the condition track.": [
     "build",
@@ -137,39 +137,39 @@
   ],
   "droid-systems/Basic Processor|Basic Processor: behavioral inhibitors may forbid harming sentient beings": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "How a droid behaves, not a number: the player or the GM plays it."
   ],
   "droid-systems/Blaster Recharge Interface|Blaster Recharge Interface: recharging a power pack (swift action) costs hit points equal to the blaster's damage die size (d8 = 8)": [
-    "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "build",
+    "A button that takes the droid's hit points and fills the power pack: both are already numbers on the sheet."
   ],
   "droid-systems/Burrower Drive|Burrower Drive as a weapon: a hit deals damage as the droid's Self-Destruct System, and the droid moves -1 persistent step on the condition track": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "A drill used as a bomb, once: the damage is rolled from the Self-Destruct entry."
   ],
   "droid-systems/Claw|Claw: DC 15 for a task that needs a true hand; on a failure the object is dropped": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "A flat DC 15 whenever a claw does a hand's job. Only the GM can say which jobs those are."
   ],
   "droid-systems/Concealed Item|Concealed Item: deploying a fully concealed weapon is a swift action, with the same bonuses and penalties as drawing a weapon": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Its swift action would be charged on the turn tracker; marking it there takes the same click."
   ],
   "droid-systems/Droid Oil Bath|After at least 30 minutes in a Droid Oil Bath, may catch a second wind even if already used today": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Happens between scenes: the GM gives the second wind back with one click on its box."
   ],
   "droid-systems/Droid Remote Control|Droid Remote Control: when steered by a droid caller, moves at half speed and can do nothing else": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Who steers the droid is said at the table. An effect with half speed could be added, for a part few droids have."
   ],
   "droid-systems/Easily Distracted|Easily Distracted: attacked at +5 on any task longer than a full-round action": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "A quirk about long tasks, which are told rather than played square by square."
   ],
   "droid-systems/Gyroscopic Stabilizers|stability bonus against attempts to knock it prone (stacks with Extra Legs)": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "Works by itself against a trip. Against anything else that knocks prone it is one tick in the window."
   ],
   "droid-systems/Heuristic Processor|Heuristic Processor: may use weapons without proficiency (usual -5); may work around behavioral inhibitors if it can justify the action": [
     "works",
@@ -177,35 +177,35 @@
   ],
   "droid-systems/Hidden Core|Hidden Core: a searcher's Use Computer check against Will Defense finds it (Will Defense 30 for the double-cost version)": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "One check, once, when somebody searches a captured droid."
   ],
   "droid-systems/Hidden Holster|Hidden Holster: free action to open; draw or holster the stored weapon as a swift action (requires base attack bonus +1)": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Which weapon is in the holster is not recorded; the player marks the swift action."
   ],
   "droid-systems/Holographic Image Disguiser|Advanced model only: full-round action at no penalty": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Tells the advanced model from the basic one; the action is marked on the tracker."
   ],
   "droid-systems/Instrument|Instrument: carrying capacity with a clamping instrument uses one-quarter of the Strength score": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Matters only when a droid lifts something heavy with a clamping instrument."
   ],
   "droid-systems/Interference Generator|Interference Generator: Adjacent squares are masked: eavesdropping on or reviewing recordings of them needs a DC 30 Perception or Use Computer check.": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "The GM sets the DC of a check to eavesdrop anyway, and sets it to 30."
   ],
   "droid-systems/Magnetic Feet|Magnetic Feet: can cling to a ship's hull, even at high speed": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "Clinging to a hull: the token stays where it is."
   ],
   "droid-systems/Magnetic Hands|against attempts to knock the droid off a hull, with Magnetic Hands and Magnetic Feet both active": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "Being knocked off a hull is rare, and only the GM knows an attack does that."
   ],
   "droid-systems/Magnetic Hands|While Magnetic Hands are active the droid cannot attack or use anything that needs its hands": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "The player knows the hands are busy; a player is not stopped from attacking for it."
   ],
   "droid-systems/Mesh Tape Dispenser|Mesh Tape Dispenser: on a hit against an adjacent enemy, hinder its arms or its legs; with Pin, a pinned enemy stays pinned until the tape is removed": [
     "works",
@@ -221,35 +221,35 @@
   ],
   "droid-systems/Multifunction Apparatus|Multifunction Apparatus: up to three tools or weapons on one appendage, one active at a time; switching is a swift action": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "The player says which tool is out and marks the swift action."
   ],
   "droid-systems/Multispectrum Searchlight|Searchlight: standard action, ranged attack vs Fortitude of each target in a 6-square cone; targets in the cone take -10 on Stealth": [
-    "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "build",
+    "Cones and their targets exist for weapons: the light could mark those in it with -10 on Stealth."
   ],
   "droid-systems/Personality Downloader|Personality Downloader: a Use Computer check against Will Defense suppresses this droid's personality": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "One check in a story scene."
   ],
   "droid-systems/Possessive|Possessive: Persuasion against its Will Defense to make it give an item up": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "A quirk: a Persuasion check the GM asks for when it comes up."
   ],
   "droid-systems/Radiant Heat Element|Radiant Heat Element on highest setting: the droid takes 1 damage each turn; characters ending their turn adjacent take 1d4 fire damage": [
-    "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "build",
+    "Damage to the droid and to those beside it each turn: the same missing piece as the Audio-Radial Stunner."
   ],
   "droid-systems/Remote Limb Control|Remote Limb Control: a detached appendage hovers up to 6 squares and functions within 24 squares of the droid; deluxe version controls 1 + Int modifier appendages (minimum 1)": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "The limb can be a token of its own; how far it may go is seen on the map."
   ],
   "droid-systems/Remote Receiver Jammer|Remote Receiver Jammer: Jammed by {source}: if a droid with a remote receiver and no backup processor, takes no actions and is flat-footed until the start of its next turn.": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "The GM marks the droid flat-footed with one click. The droid's processor decides whether it works at all."
   ],
   "droid-systems/Restraining Bolt|Restraining Bolt: heuristic droid, standard action, DC 20 to start removing its own bolt; on a failure no retry for 24 hours": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "One check. The 24 hours before another try are a note, by your ruling on long times."
   ],
   "droid-systems/Self-Destruct System|Self-destruct: {source} self-destructs: area attack at +5 against your Reflex Defense, with damage and burst radius set by the droid's size.": [
     "works",
@@ -257,19 +257,19 @@
   ],
   "droid-systems/Shield Expansion Module|Extend shield: You use {source}'s Shield Rating while you stay in the chosen square and {source} stays adjacent to it.": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "Two tokens that must stay beside each other: seen on the map."
   ],
   "droid-systems/Silence-Bubble Generator|Silence bubble: Sound-damping bubble out to 3 squares: those outside take -10 on Perception checks to hear anything inside.": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "The -10 belongs to whoever listens from outside. They seldom roll, and the GM knows when they do."
   ],
   "droid-systems/Spring-Loaded Mechanism|Spring-Loaded Mechanism: standard action, launch a stowed item (4 kg or less) up to 8 meters; attack against Reflex Defense 10 to hit the chosen square, a miss lands in a random adjacent square": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Throwing an item to a square is an ordinary attack against 10."
   ],
   "droid-systems/Stabilized Mount|Stabilized Mount: the weapon on this tool appendage is used as if wielded two-handed": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "The weapon is set to two hands on the sheet once."
   ],
   "droid-systems/Tactician Battle Computer|Tactician Battle Computer: standard action to give +2 on the next attack to allies up to Intelligence modifier (minimum 1)": [
     "works",
@@ -277,19 +277,19 @@
   ],
   "droid-systems/Telescopic Appendage|Telescopic Appendage: attacks with this appendage have twice the normal reach for the droid's size": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "The reach is typed on that one appendage's weapon once."
   ],
   "droid-systems/Tool|Tool: DC 15 to lift, carry or drag an object it was not designed for; on a failure the object is dropped": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "A flat DC 15 when a tool is used as a hand, on the GM's word."
   ],
   "droid-systems/Voice-Print Command Lock|against a Use Computer check to make the droid obey a recorded command": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "One check against one trick."
   ],
   "equipment/ABC Scrambler|against grenade launchers, micro grenade launchers and missile launchers": [
-    "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "build",
+    "The attacker's weapon is known: the bonus could wait for a launcher by itself."
   ],
   "equipment/Antipersonnel Mine|Antipersonnel Mine: DC 10 to rig its tripwire; DC 10 for each further mine linked to it": [
     "works",
@@ -300,12 +300,12 @@
     "It counts as the kit wherever one is asked for."
   ],
   "equipment/Bacta Tank (Empty)|Bacta tank: success heals extra hit points equal to the patient's character level": [
-    "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "build",
+    "The extra healing equals the patient's level: the healing card could add it by itself."
   ],
   "equipment/BioTech Borg Construct AJ-6|Borg construct: issue routine commands as a swift action (free action with Gimmick); links to computers within 10 m": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Changes an action's length for computer commands; marked on the tracker."
   ],
   "equipment/Biotech Tool Kit|Biotech Tool Kit is required": [
     "works",
@@ -317,19 +317,19 @@
   ],
   "equipment/Celegian Life-Support Chamber|The Celegian Life-Support Chamber has DR 10": [
     "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "The tank's own damage reduction, only when somebody attacks the tank."
   ],
   "equipment/Climbing Harness|With the harness on a line, you fall only if you fail by 10 or more": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "The Climb card shows by how much the check failed, and the GM reads it off."
   ],
   "equipment/Code Cylinder|Code Cylinder: Will Defense 15, starts hostile; failing by 5 or more destroys it": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "The cylinder's defense for a slicer. It would need to be an actor to be a target."
   ],
   "equipment/Computer Spike|Computer Spike: swift action; the spike makes one check to improve access with its own bonus (+2 per 1,500 credits), then is used up": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Its bonus depends on what was paid for it, so it is a number typed once."
   ],
   "equipment/Detonite|Detonite: 5d6 energy, 1-square burst; needs a timer": [
     "works",
@@ -337,11 +337,11 @@
   ],
   "equipment/Emergency Vacuum Seal|Emergency Vacuum Seal: jury-rigging a starship with a hull breach moves it +1 additional step on the condition track": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "One step more when a breached hull is patched, once in a campaign."
   ],
   "equipment/Energy-Binding Prosthesis|Shield Breaker: on an unarmed hit against an adjacent target, disable an energy shield of SR 15 or less for the encounter, or reduce a higher SR by 5 (not against targets more than one size larger)": [
-    "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "build",
+    "The shield's rating is a number on the target: the hit could lower it."
   ],
   "equipment/Explosive Charge|Explosive Charge: 10d6 energy, 1-square burst; placing it requires a Mechanics check": [
     "works",
@@ -357,23 +357,23 @@
   ],
   "equipment/Holoshroud|Holoshroud: creating or removing the appearance is a swift action with no rushed penalty": [
     "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "A swift action the player marks on the tracker."
   ],
   "equipment/Holster (Concealed)|Concealed holster: draw the concealed weapon as a move action instead of a standard action": [
-    "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "build",
+    "Drawing is already charged by action. It needs a record of which weapon sits in the holster."
   ],
   "equipment/Hush-About Personal Jet Pack|Flying with this jet pack: no penalty for speed, even on a double move or run": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "Frees the wearer of a flying penalty the system does not charge."
   ],
   "equipment/Hypoinjector Wristband|Inject a dose: Which dose is injected is chosen from those loaded; a dose carried is loaded with a standard action.": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Which dose goes in is the player's choice, and using that dose does the rest."
   ],
   "equipment/Lectroticker|Lectroticker: swift action; the device makes one check to disable an electronic lock with its own bonus (+2 per 1,500 credits)": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Its bonus depends on what was paid for it, so it is a number typed once."
   ],
   "equipment/Manual Trigger|Manual Trigger: on a successful check, detonate the explosive as a swift action from within 30 squares": [
     "works",
@@ -385,31 +385,31 @@
   ],
   "equipment/Propulsion Pack|without Seatrooper Armor's stabilizing fins: 25% less": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "Swim speed without the matching suit; rare, and typed once."
   ],
   "equipment/Repulsor Boots|Repulsor boots: hover up to 0.5 m above the ground, moving at most 2 squares per round this way": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "Two squares a round: movement is only shown, never blocked."
   ],
   "equipment/Repulsor Pad|Opposed Strength check when another creature pulls a repulsor pad the other way; the winner moves it": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "An opposed Strength check, rolled from both sheets."
   ],
   "equipment/Rhen-Orm Biocomputer|Rhen-Orm Biocomputer: when tracking, add the quarry's Force Point total as a bonus": [
     "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "The quarry is seldom on the map, and its Force Points are the GM's secret: the GM says the number."
   ],
   "equipment/Sensory Enhancement|Sensory enhancement: reduce by 2 any penalty to notice a target with concealment or total concealment": [
-    "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "build",
+    "The penalty for concealment is already in the Perception check and could be lowered by 2."
   ],
   "equipment/Sith Amulet|Sith Amulet: the object hurled deals 2d6 damage instead of 1d6": [
-    "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "build",
+    "The hurled object's damage is rolled by the system: the amulet could raise it to 2d6."
   ],
   "equipment/Sith Battle Harness|The harness cockpit gives its rider improved cover": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "The GM sets improved cover on the rider."
   ],
   "equipment/Space Suit|Space Suit: 24 hours of life support": [
     "hand",
@@ -428,8 +428,8 @@
     "It counts as the kit wherever one is asked for."
   ],
   "equipment/Tremor Sensor|Tremor sensor: no penalty to notice a target with concealment or total concealment if it moved on its last turn": [
-    "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "build",
+    "The map knows who moved last turn: the concealment penalty could be waived by itself."
   ],
   "equipment/Vacuum Survival Pouch|Vacuum Survival Pouch: auto-deploys on pressure loss; survive hard vacuum for up to 2 hours (no radiation protection; bubble has 2 hit points)": [
     "hand",
@@ -445,15 +445,15 @@
   ],
   "feats/Biotech Specialist|only others with Biotech Specialist may aid": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Who may help on a project between sessions: the helpers know who they are."
   ],
   "feats/Experienced Medic|Surgery on up to Intelligence modifier (min 2) creatures at once; one check each": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Each patient has a check of their own, so the medic makes the check once per patient."
   ],
   "feats/Expert Droid Repair|Repair Droid on up to Intelligence modifier (min 2) droids at once; one check each": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Each droid has a check of its own, so the mechanic makes the check once per droid."
   ],
   "feats/Force Readiness|may spend Force Points as a free action, even outside your turn": [
     "works",
@@ -461,15 +461,15 @@
   ],
   "feats/Hyperblazer|astrogation in the Hyperspace Tangle: half calculation time and penalties; mapping new routes takes half the time": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Holds in one region of space only; the time and penalty are halved by whoever plots the jump."
   ],
   "feats/Impersonate|impersonating a specific person, voice included: always a Moderate deception": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "The GM chooses the difficulty of a deception, and here it is Moderate."
   ],
   "feats/Improved Sleight of Hand|Sleight of Hand: swift-action Deception check first; Perception must beat both; draw and palm a weapon two sizes smaller as one action": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Two checks in a row, both on the skill list; the GM compares them with Perception."
   ],
   "feats/Lightning Draw|drawn and used as one standard action": [
     "works",
@@ -485,7 +485,7 @@
   ],
   "feats/Nimble Team|Tumble: 1 extra square": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "One square more in a Tumble; movement is only shown, never blocked."
   ],
   "feats/Overwhelming Attack|: on an attack roll made to negate the attack of {source}": [
     "works",
@@ -537,15 +537,15 @@
   ],
   "hazards/High Gravity|to lift or move a heavy unsecured object": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "Only the GM knows an object is heavy and loose; offered as a tick on the check."
   ],
   "hazards/Low Gravity|to lift or move a heavy unsecured object": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "Only the GM knows an object is heavy and loose; offered as a tick on the check."
   ],
   "hazards/Zero Gravity|to lift or move a heavy unsecured object, not to stop one already moving": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "Only the GM knows an object is heavy and loose; offered as a tick on the check."
   ],
   "skill-uses/Reach an Escape Pod|Stuck in the wreck: About an hour of air and heat.": [
     "hand",
@@ -557,7 +557,7 @@
   ],
   "skill-uses/Lure Closer|Lured closer: Moves half its speed toward you, avoiding hazards, without provoking.": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "The GM moves the token."
   ],
   "skill-uses/Assault Tactics|The target: Designated by {source}.": [
     "works",
@@ -577,7 +577,7 @@
   ],
   "skill-uses/Install a Rocket Arm|Badly fitted: The arm may misfire and explode on the droid when it is used.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "The GM's secret: the arm may misfire later."
   ],
   "skill-uses/Natural Curiosity|Natural Curiosity: {source} has spotted a weakness in you: +1 insight bonus on its attack rolls against you.": [
     "works",
@@ -593,27 +593,27 @@
   ],
   "skill-uses/Pulling the Strings|Pulled toward you: Moves up to half its speed toward the user by the safest route.": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "The GM moves the token."
   ],
   "skill-uses/Raider's Surge|Withdraw or -1 on attacks: unless you withdrew on your next action": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "The target chooses between withdrawing and the penalty, on its own turn."
   ],
   "skill-uses/Recruit Enemy|Recruited: Takes half the killing damage instead and fights on your side for the encounter.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "The GM hands the token over, or moves it for the player."
   ],
   "skill-uses/Temporary Allies|Temporary Ally: Allied with {source} for the encounter and following their direction.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "The GM hands the token over, or moves it for the player."
   ],
   "skill-uses/True Betrayal|Attacks your choice of target: Makes a free attack against a target you choose (melee if adjacent, ranged within point-blank range).": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "The attack is made from the victim's own sheet."
   ],
   "skill-uses/Eject the Cockpit|Half damage: Those in the cockpit take half the damage over the damage threshold.": [
-    "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "build",
+    "Those aboard already take their share of the damage: it could be halved for an ejected cockpit."
   ],
   "skill-uses/Wilderness First Aid|Improvised Medpac: Counts as having a Medpac for Treat Injury checks.": [
     "works",
@@ -621,11 +621,11 @@
   ],
   "skill-uses/Electronic Sabotage|Locked down: Unfriendly to everyone but you; your check result is its Will Defense against attitude changes until made indifferent.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "The effect keeps the number; the next slicer's check is set against it by the GM."
   ],
   "skill-uses/Illusion|Believes the illusion: Believes the illusion until it interacts with it.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "What a creature believes is played, not counted."
   ],
   "species/Anarrian|Strength Surge: reroll using a doubled Strength modifier (minimum +1)": [
     "works",
@@ -636,56 +636,56 @@
     "One choice in the roll window, counted once per encounter."
   ],
   "species/Celegian|Broadcast Telepath: may use Telepathy untrained without Force Sensitivity; automatic success with willing targets within 60 squares in line of sight": [
-    "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "works",
+    "Telepathy is offered to the species untrained and without Force Sensitivity."
   ],
   "species/Celegian|it can hover": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "Hovering needs no number."
   ],
   "species/Clawdite|while shapeshifted: full-round action, no penalty": [
     "works",
     "The use is offered at that action in its own window; the line names where it comes from."
   ],
   "species/Gen'Dai|Hibernation: may use Force Trance untrained and without Force Sensitivity, indefinitely; no aging, food, water or air needed while in it": [
-    "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "works",
+    "Force Trance is offered to the species untrained and without Force Sensitivity."
   ],
   "species/Khil|Self-Sustaining: immune to starvation except in sterile environments": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Food is not counted, so nothing needs switching off."
   ],
   "species/Lugubraa|Accelerated Learning: Intelligence at most 8 before age 50; then increases by 1d4+2": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Once in a life: the ability score is typed on the sheet."
   ],
   "species/Near-Human (Empath)|Empath: may use Telepathy untrained without Force Sensitivity; equalling or beating the target's Will Defense also shows its emotions": [
-    "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "works",
+    "Telepathy is offered to the species untrained and without Force Sensitivity; the emotions are told."
   ],
   "species/Near-Human (Strength Surge)|Strength Surge: reroll using a doubled Strength modifier (minimum +1)": [
     "works",
     "Offered as a reroll, once per encounter, with the doubled modifier already in it."
   ],
   "species/Polis Massan|Limited Telepathy: may use Telepathy untrained without Force Sensitivity; no check needed for a willing target within 10 squares": [
-    "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "works",
+    "Telepathy is offered to the species untrained and without Force Sensitivity."
   ],
   "species/Ryn|Connections: Learn Secret Information without paying credits; a retry after failure costs credits": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "No credits are charged by the system for a secret, so the player simply does not pay."
   ],
   "species/Ryn|Musical Obfuscation: Create a Diversion to Hide as a Swift Action": [
-    "works",
-    "The use is offered at that action in its own window; the line names where it comes from."
+    "hand",
+    "No credits are charged by the system for a secret, so the player simply does not pay."
   ],
   "species/Toydarian|Flies no higher than 2 squares; can hover": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "How high it flies matters only on the GM's word."
   ],
   "species/Utai|Animal Handler: may change the attitude of undomesticated creatures with Intelligence 2 or lower": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Widens which animals Persuasion works on: the GM allows the check."
   ],
   "species/Yevetha|Mechanical Aptitude: treat the die as a natural 20": [
     "works",
@@ -697,7 +697,7 @@
   ],
   "talents/Scomp Link Slicer|physically linked to a friendly computer: 5 minutes, DC 15": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "A shorter time and a fixed DC, between a droid and a friendly computer."
   ],
   "talents/Nuanced|once per encounter, in addition to Charisma": [
     "works",
@@ -709,19 +709,19 @@
   ],
   "talents/Just a Droid|sneak in plain sight as an ordinary droid, counting as trained": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Whether it can pass as an ordinary droid is the GM's call."
   ],
   "talents/Expanded Horizon|Search Your Feelings: 1 hour ahead, 8 with a Force Point, 24 with a Destiny Point": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "How far ahead the vision reaches is told by the GM."
   ],
   "talents/Entreat Beast|: Performing one minor task for {source}.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "The beast does one favor, played by the GM."
   ],
   "talents/Electronic Trail|once per day: get the electronic trail of a target you have located": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Information the GM gives once a day."
   ],
   "talents/Hunter's Target|: Designated as {source}'s Hunter's Target.": [
     "works",
@@ -732,8 +732,8 @@
     "The use is offered at that action in its own window; the line names where it comes from."
   ],
   "talents/Enemy Tactics|: Shares an insight or morale bonus an enemy within 12 squares received, under the same limits.": [
-    "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "build",
+    "Sharing the exact bonus an enemy received needs the bonus read off that enemy's effects."
   ],
   "talents/Reactive Stealth|after the move: hide as a reaction, if still covered or concealed": [
     "works",
@@ -741,7 +741,7 @@
   ],
   "talents/Self-Reliant|: May use one of your Inspiration talents on yourself this encounter.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "The effect says it is allowed; the Inspiration talent is then used on oneself."
   ],
   "talents/Primitive Block|-5 for each use since your last turn": [
     "works",
@@ -753,7 +753,7 @@
   ],
   "talents/Guardian Spirit|consult your spirit to learn immediate consequences": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "A question to the GM."
   ],
   "talents/Hidden Attacker|Snipe as a swift action": [
     "works",
@@ -761,19 +761,19 @@
   ],
   "talents/Silent Movement|no penalty for environmental noise": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "The GM leaves out a penalty for noise that the GM adds in the first place."
   ],
   "talents/Custom Model|the item may carry one Tech Specialist modification at no extra value": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "A choice made once in the workshop."
   ],
   "talents/Presence|intimidate as a standard action": [
     "works",
     "The use is offered at that action in its own window; the line names where it comes from."
   ],
   "talents/Force Repair|Force Trance gives you back hit points as natural healing does": [
-    "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "build",
+    "Night's rest already gives hit points back: a droid in a Force Trance could be counted in."
   ],
   "talents/Call Weapon|Move Light Object: call a lightsaber you built to your hand and ignite it as a free action": [
     "works",
@@ -785,23 +785,23 @@
   ],
   "talents/Jedi Network|Equipment or funds: Jedi Network: restricted gear or credits up to your Jedi Knight level x 500.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "A favor the GM grants."
   ],
   "talents/Jedi Network|Medical care: Jedi Network: free private medical care for you and up to three allies, up to 24 hours.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "A favor the GM grants."
   ],
   "talents/Jedi Network|Safe house: Jedi Network: safe house for you and up to three allies for days equal to your Jedi Knight level.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "A favor the GM grants."
   ],
   "talents/Dampen Presence|: Will not remember interacting with {source}. Mind-affecting.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "What somebody remembers is played."
   ],
   "talents/Sense Primal Force|Sense Surroundings in natural wilderness: 30-square radius, no line of sight needed": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "How far the senses reach outdoors is told by the GM."
   ],
   "talents/Improved Quick Draw (Lightsabers)|drawn and ignited at no action": [
     "works",
@@ -809,11 +809,11 @@
   ],
   "talents/Force Cloak Mastery|Cover you and your allies: Inside {source}'s Force Cloak: shielded from electronic surveillance, sensors and communications.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Hides from cameras and sensors: the GM does not roll for them."
   ],
   "talents/Force Cloak|: Shielded from electronic surveillance, sensors and communications.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Hides from cameras and sensors: the GM does not roll for them."
   ],
   "talents/Influential Friends|a contact makes this check for you; it takes 10 minutes times the result": [
     "works",
@@ -841,15 +841,15 @@
   ],
   "talents/Quick Fix|once per encounter: on something that is not disabled": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "A limit of once an encounter on one kind of repair; the player says it is used."
   ],
   "talents/Black Market Buyer|automatically locate a black market merchant": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "No check to find a dealer: the GM simply says yes."
   ],
   "talents/Excellent Kit|: on objects {source} purchased": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "Nothing records who bought an object."
   ],
   "talents/Team Recruiting|also when an ally deals the killing damage": [
     "works",
@@ -889,7 +889,7 @@
   ],
   "talents/Perfect Telepathy|Telepathy: send full sentences and thoughts": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "What can be said by telepathy; no number changes."
   ],
   "talents/Stick Together|: When an ally moves, you may immediately move up to your speed, ending within 3 squares of it.": [
     "works",
@@ -900,16 +900,16 @@
     "The use is offered at that action in its own window; the line names where it comes from."
   ],
   "talents/Adapt and Survive|: You also have the morale or insight bonus an enemy in sight just received.": [
-    "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "build",
+    "Taking over the exact bonus an enemy received needs the bonus read off that enemy's effects."
   ],
   "talents/Quick Study|: May use the talent the enemy just used against you, without its prerequisites, on your next turn.": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "Any talent in the game may be borrowed: drag it on and take it off again."
   ],
   "talents/Force Immersion|Sneak also beats sensors: observers using Use Computer must beat your check": [
     "hand",
-    "Told by the player and answered by the GM: a talent about the story, not about a number."
+    "The GM sets the sensor check against the Stealth result that is on the card."
   ],
   "unleashed/Unleashed Skirmisher|: a hit is a critical hit": [
     "build",
@@ -925,43 +925,43 @@
   ],
   "upgrades/Cheater|on the gambling check while using the cheater": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "A tick on the gambling check: only the player knows the cheater is in use."
   ],
   "upgrades/Cheater|Cheater: anyone who beats this gambling check by 6 or more realises you are cheating": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "The card shows the margin. Who watches the game is the GM's to say."
   ],
   "upgrades/Climbing Claws|Climbing Claws: usable as a melee weapon two sizes smaller than you, slashing damage as a beast's claw of that size (1d4 for a Medium wearer); proficient if proficient with the armor": [
     "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "The claws are a weapon of their own: drag a claw of the right size onto the sheet."
   ],
   "upgrades/Componentization (Basic)|Componentization: a full-round action to assemble the item from its two parts": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "A full-round action the player marks on the tracker."
   ],
   "upgrades/Componentization (Deluxe)|Componentization: two full-round actions to assemble the item from its four parts": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Two full-round actions the player marks on the tracker."
   ],
   "upgrades/Echani General Template (Armor)|Unhindered movement: full speed for this round, as if not wearing the armor": [
     "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "One round at full speed; movement is only shown, never blocked."
   ],
   "upgrades/Electrograpple Handle|to rip the item free with the attuned grapple gauntlet": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "Only when somebody pulls the item free with the glove."
   ],
   "upgrades/Electrograpple Handle|Electrograpple handle: move action to retrieve the item from up to 6 squares with the attuned gauntlet": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "The player marks the move action and sets the weapon to held."
   ],
   "upgrades/Flash Suppressor/Silencer|Flash Suppressor/Silencer: -10 on Perception checks to hear or see the shot": [
     "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "Whether anybody hears a shot is the GM's check, made behind the screen."
   ],
   "upgrades/Gyro|stability bonus against attempts to knock you prone": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "Works by itself against a trip. Against anything else that knocks prone it is one tick in the window."
   ],
   "upgrades/Improved Energy Cell|Improved Energy Cell: the Tech Specialist damage modification, if fitted, is a +3 equipment bonus": [
     "hand",
@@ -975,9 +975,9 @@
     "works",
     "Fixed on the weapon it is fitted to, and undone with it."
   ],
-  "upgrades/Radiation Shielding|Radiation Shielding: reduce radiation damage by 5; the first time a radiation hazard would cause a persistent condition step, a DC 20 Endurance check negates it": [
+  "upgrades/Radiation Shielding|Radiation Shielding: the first time a radiation hazard would cause a persistent condition step, a DC 20 Endurance check negates it": [
     "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "Once per radiation hazard. The GM has the check rolled and gives the step back."
   ],
   "upgrades/Rangefinder|Rangefinder: does not stack with a targeting scope": [
     "works",
@@ -985,35 +985,31 @@
   ],
   "upgrades/Refitted Weapon Template|needs 1 hour of maintenance with a tool kit each week; each day past that without it, this weapon moves 1 persistent step down the condition track": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
-  ],
-  "upgrades/Repulsorlift Unit|Repulsorlift Unit: while on, take half damage from falling": [
-    "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "Weekly maintenance: a note, by your ruling on long times."
   ],
   "upgrades/Silverplate|Silverplate: the item itself has +2 DR (maximum 20) against attacks aimed at it; the wearer or carrier gains none": [
     "hand",
-    "A handful of times in a campaign, and one Mechanics or Use Computer check settles it."
+    "Only when somebody attacks the item itself, which you said you do not care about."
   ],
   "upgrades/Slinker|Slinker: may attack a chosen unseen square with a +0 attack bonus along a path with one turn of up to 90 degrees": [
     "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "Firing round a corner at an unseen square: the shooter picks the square, and the roll is +0."
   ],
   "upgrades/Sniper Switch|Sniper switch: no reduced autofire penalty when braced": [
     "works",
     "Fixed on the weapon it is fitted to, and undone with it."
   ],
   "upgrades/Targeting Scope, Low-Light|Low-light targeting scope: after aiming, concealment (not total) from darkness is ignored against that target": [
-    "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "build",
+    "Concealment from darkness is read off the map: aiming could take it away."
   ],
   "upgrades/Weapon Mount, Standard|Weapon Mount: a mounted weapon cannot be disarmed and need not be drawn; you are proficient only if proficient with both the weapon and the armor": [
-    "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "build",
+    "Keeping hold of a weapon is built. It needs a record of which weapon is mounted on the armor."
   ],
   "vehicle-systems/Amphibious Seals|Amphibious seals: underwater, swim speed is half fly speed (minimum 1 square) and top velocity is one tenth of atmospheric velocity": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "The craft's speed under water, for the rare scene that has one."
   ],
   "vehicle-systems/Anti-Aircraft Flak Pod|Flak pod: target a 2x2-square area (starship scale) against Reflex Defense 10, then compare the roll to each ship in it; half damage on a miss": [
     "hand",
@@ -1024,8 +1020,8 @@
     "Hours or uses of air and life support: a note on the sheet is quicker than a clock nobody watches."
   ],
   "vehicle-systems/Chaff Gun|Chaff cloud: In a chaff cloud: attacks against this vehicle other than area attacks take -5 while it stays in the square; other vehicles entering the square take -5 on Pilot checks.": [
-    "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "build",
+    "A cloud on one square with penalties for those in and entering it, as smoke already is on foot."
   ],
   "vehicle-systems/Defoliator Shell|Defoliator shell: droids and creatures sealed in vehicles, environmental suits or energy shields are immune; a living creature damaged takes the same damage at the start of each later turn until dead or until it passes through an energy shield": [
     "hand",
@@ -1033,11 +1029,11 @@
   ],
   "vehicle-systems/Discord Missile Launcher|Discord missile: attack a square (Reflex Defense 10); on a hit it releases three buzz droids in separate squares next to it (in the target square at starship scale)": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "The GM places three buzz droids."
   ],
   "vehicle-systems/Docking Clamps|Docking clamps: when the ship takes damage above its damage threshold, all ships clamped to it are shaken off": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "The GM moves the clamped ships off."
   ],
   "vehicle-systems/Docking Gun|Docking gun: a character-scale weapon that counts as a heavy weapon, needs no power packs while the ship has power, and has no effect in starship-scale combat": [
     "hand",
@@ -1045,7 +1041,7 @@
   ],
   "vehicle-systems/Droid Jammer|against droid-controlled spacecraft within 5 squares while the droid jammer is in use": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "Needs to know which enemy craft are flown by droids; the crew ticks it."
   ],
   "vehicle-systems/Energy Bomblet Generator|Energy bomblet generator: makes one bomblet every 10 rounds, up to ten held": [
     "hand",
@@ -1092,8 +1088,8 @@
     "The jam and the way out of it are buttons with their opposed check."
   ],
   "vehicle-systems/Microtractor-Pressor|Microtractor-pressor: on a successful grapple you may push the target 10 squares away (1 at starship scale)": [
-    "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "build",
+    "The grapple card already has a button that pulls: a second one could push."
   ],
   "vehicle-systems/Security Bracing|Security bracing: when the ship is destroyed, occupants of the braced area (passenger conversion or escape pods) subtract the ship's DR from the damage they take": [
     "hand",
@@ -1121,7 +1117,7 @@
   ],
   "vehicle-systems/Tractor Beam|Tractor beam: once the target is in your square (or you are in a larger target's square), docking clamps can attach the ships for boarding": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "Ships in one square may be clamped together: seen on the map."
   ],
   "vehicle-systems/Turbolaser, Orbital|Orbital turbolaser: a shot at the ground from orbit is always at long range (-10), and lands 10 rounds after it is called": [
     "hand",
@@ -1137,7 +1133,7 @@
   ],
   "weapons/Archaic Lightsaber|against a disarm attempt on this weapon: the attempt disconnects its power cord and shuts off the blade": [
     "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "Only on a disarm attempt against this one old weapon; putting the blade out is one click."
   ],
   "weapons/Ascension Gun|with this weapon: swift action to switch between Blaster and Ascension mode; in Ascension mode fires a tethered grappling dart, range 30 squares": [
     "works",
@@ -1145,7 +1141,7 @@
   ],
   "weapons/Ascension Gun|Ascension Gun tether: pulled upward 12 squares per round, or slide down a zipline at 12 squares per round": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "Twelve squares a round along a rope: the player moves the token."
   ],
   "weapons/Atlatl|with the Atlatl: Gungans are proficient if they have Weapon Proficiency (Simple Weapons)": [
     "works",
@@ -1185,15 +1181,11 @@
   ],
   "weapons/Darkstick|with a Darkstick: adjacent attackers without darkvision treat you as having total concealment": [
     "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
-  ],
-  "weapons/Darkstick|with Darksticks: if proficient, two or more held in one hand deal 2d8 instead of 1d6": [
-    "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "The GM marks total concealment on the target. Few attackers stand beside a wielder without darkvision."
   ],
   "weapons/Darkstick|with the Darkstick thrown: returns to your hand if the attack beats Reflex Defense by 5 or more": [
-    "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "build",
+    "The card knows the margin: the weapon could come back to hand on a hit by 5 or more."
   ],
   "weapons/Darter|with this weapon: a poisoned dart delivers its poison if it deals damage": [
     "hand",
@@ -1223,10 +1215,6 @@
     "hand",
     "The table counts one round between shots; the attacks that need more than one shot are already not offered."
   ],
-  "weapons/Double-Barreled Blaster Carbine|with this weapon: Double-Shot mode (swift action to switch) hits a 2-by-2 area for full damage (half with Evasion), uses 2 shots, no multi-shot abilities; can always make attacks of opportunity": [
-    "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
-  ],
   "weapons/Double-Bladed Lightsaber|with this weapon: a double weapon only while both blades are ignited": [
     "works",
     "One of the modes of the weapon, with its own dice, range and shots."
@@ -1237,7 +1225,7 @@
   ],
   "weapons/E-Web Repeating Blaster|with this weapon, if a crewman has not regulated its power generator since your last turn": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "Whether a crewman tended the generator is said at the table; a tick on the attack."
   ],
   "weapons/Electropole|with this weapon: Gungans with Weapon Proficiency (Simple Weapons) are proficient with it": [
     "works",
@@ -1272,12 +1260,12 @@
     "The weapon's own fields say it: shots, stun range, familiarity, rate of fire."
   ],
   "weapons/Heavy Variable Blaster|with this weapon: base 3d6; 3d8 uses x10 shots, 3d10 uses x20 shots (swift action to change)": [
-    "works",
-    "One of the modes of the weapon, with its own dice, range and shots."
+    "hand",
+    "Twelve squares a round along a rope: the player moves the token."
   ],
   "weapons/Heavy Variable Blaster|with this weapon in Ascension mode: fires a tether dart up to 30 squares; lifts you 12 squares per round or forms a zipline": [
     "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "Twelve squares a round along a rope: the player moves the token."
   ],
   "weapons/HH-15 Projectile Launcher|with this weapon: Aim first to acquire a target lock": [
     "hand",
@@ -1429,15 +1417,15 @@
   ],
   "weapons/Survival Knife|with a Survival Knife you always know which way is north": [
     "hand",
-    "Seen by the roll it changes too rarely to earn a setting; the bonus is typed in the window."
+    "No number in it: the knife knows north."
   ],
   "weapons/Tactical Tractor Beam|with this weapon: grabs Huge or smaller targets; move a grabbed object up to 10 squares, or hurl it at a target within 10 squares (falling-object damage)": [
-    "hand",
-    "Where the droid or its load stands on the map says it; moving the token is the whole rule."
+    "build",
+    "Hurling the grabbed object could roll falling-object damage by its size."
   ],
   "weapons/Tactical Tractor Beam|with this weapon, if a crewman has not regulated its power generator since your last turn": [
     "hand",
-    "One tick in the roll window: only the table knows whether it applies just then."
+    "Whether a crewman tended the generator is said at the table; a tick on the attack."
   ],
   "weapons/Thud Bug|with this weapon: may deal stun damage instead of normal damage at point-blank or short range": [
     "works",

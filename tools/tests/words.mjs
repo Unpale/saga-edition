@@ -31,6 +31,11 @@ const drawn = [{ target: "action.draw", action: "swift", weapons: ["id:gun"] }, 
 same("the action a part gives", ["gun", "other", "third"].map(id => drawOf({ system: { modifiers: { reminders: drawn } } }, { id })), ["swift", "free", ""]);
 same("drawn with it", [carryAction("carried", "held", { weapon: true, draw: "free" }).action, carryAction("carried", "held", { weapon: true }).action], ["free", "move"]);
 
+// Telepathy a species is born with asks for no Force Sensitivity; any other use of the Force does.
+globalThis.ui ??= { notifications: { warn() {} } }; globalThis.game.user ??= { isGM: false };
+const { mayUseForce } = await at("creatures.mjs"), born = { uuid: "a", name: "A", system: { rules: new Set() }, items: [{ type: "species", system: { grantsUses: ["telepathy"] } }], effects: [], getActiveTokens: () => [] };
+same("a use the species gives", [mayUseForce(born, "telepathy"), mayUseForce(born, "trance"), mayUseForce(born)], [true, false, false]);
+
 const en = JSON.parse(fs.readFileSync(path.join(root, "lang/en.json"), "utf8")).SAGA;
 for ( const r of ["roughDoubled", "onlyProficient", "ionShielded"] ) same(`rule ${r}`, [SAGA.rules.includes(r), typeof en.Rule[r]], [true, "string"]);
 console.log(bad ? `${bad} FAILED` : "words ok");

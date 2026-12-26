@@ -518,7 +518,7 @@ SAGA.attackKeys = ["melee", "ranged", "unarmed", "natural", "lightsaber", "exoti
  * only against a check or attack of one of those kinds.
  */
 SAGA.effectKinds = ["useTheForce", "forcePower", "darkUser", "darkSidePower", "lightSidePower", "deception", "persuasion", "mindAffecting", "fear",
-  "poison", "disease", "radiation", "cold", "heat", "hazard", "stun", "reprogram",
+  "poison", "disease", "radiation", "cold", "heat", "hazard", "fall", "stun", "reprogram",
   "atmosphere", "inhaled", "contact", "ingested", "acid", "vacuum", "drowning", "senseForce", "senseSurroundings", "telepathy", "pheromone"];
 /**
  * The immunities a creature can have, and the kinds of effect each turns away: all of "all", one of "any"

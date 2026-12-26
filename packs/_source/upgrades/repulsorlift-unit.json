@@ -27,11 +27,12 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "damageTaken",
-        "value": 0,
-        "condition": "Repulsorlift Unit: while on, take half damage from falling",
-        "group": "",
-        "useSkill": ""
+        "target": "taken.half",
+        "keep": "second",
+        "max": 1,
+        "againstTags": [
+          "fall"
+        ]
       }
     ],
     "effects": [],

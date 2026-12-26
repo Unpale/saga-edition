@@ -40,9 +40,19 @@
       {
         "target": "damageTaken",
         "value": 0,
-        "condition": "Radiation Shielding: reduce radiation damage by 5; the first time a radiation hazard would cause a persistent condition step, a DC 20 Endurance check negates it",
+        "condition": "Radiation Shielding: the first time a radiation hazard would cause a persistent condition step, a DC 20 Endurance check negates it",
         "group": "",
         "useSkill": ""
+      },
+      {
+        "target": "dr",
+        "value": 5,
+        "keep": "second",
+        "max": 1,
+        "firm": true,
+        "againstTags": [
+          "radiation"
+        ]
       }
     ],
     "effects": [],

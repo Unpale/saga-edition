@@ -695,7 +695,7 @@ function repeats(actor, use) {
  * @param {boolean} [o.paid]       Given by something whose own use was counted already: the giver's limit is not looked at again
  */
 export async function rollUse(actor, skill, use, { prompt, fast = false, call = null, on = null, paid = false, cutOn = null } = {}) {
-  if ( (skill === "useTheForce") && !(await import("./creatures.mjs")).mayUseForce(actor) ) return;
+  if ( (skill === "useTheForce") && !(await import("./creatures.mjs")).mayUseForce(actor, use?.key) ) return;
   // Something of theirs rules the skill out (a quirk, a species): a player is refused, the GM is told and may go on.
   const never = barredBy(actor.system.modifiers?.reminders, skill, use ? [use.name, use.key, ...(use.tags ?? [])] : []);
   if ( never ) { ui.notifications.warn(U("barredSkill", { name: actor.name, skill: game.i18n.localize(`SAGA.Skill.${skill}`), source: never.source })); if ( !game.user.isGM ) return; }

@@ -691,10 +691,10 @@ export async function promptCheck(actor, { mod, flavor, targets, fast = false, u
   if ( !attack && use && (use.versus === undefined) ) use = { ...use, versus: false, notice: use.notice ?? false };
   // (Kept from noticing somebody: no such check on them.)
   if ( targets.includes("skill.perception") && (await import("./minddeeds.mjs")).mayNotNotice(actor, targets, use?.call ?? null) ) return null;
-  // (No Use the Force check without Force Sensitivity, nor where the Force fails.)
   // A mind too simple for a weapon it was not made for: a player is refused, the GM told.
   if ( attack?.item && attack.props?.includes("notProficient") && actor.system.rules?.has("onlyProficient") ) { ui.notifications.warn(game.i18n.format("SAGA.Roll.onlyProficient", { name: actor.name, weapon: attack.item.name })); if ( !game.user.isGM ) return null; }
-  if ( !attack && targets.includes("skill.useTheForce") && !(await import("./creatures.mjs")).mayUseForce(actor) ) return null;
+  // (No Use the Force check without Force Sensitivity, nor where the Force fails.)
+  if ( !attack && targets.includes("skill.useTheForce") && !(await import("./creatures.mjs")).mayUseForce(actor, (use?.when ?? []).find(k => k.startsWith("use:"))?.slice(4)) ) return null;
   // Something of theirs rules the skill out (a rage): a player is refused, the GM is told and may go on. (A named use has asked already: skilluse.mjs.)
   const ruledOut = (attack || use?.barAsked) ? null : targets.filter(t => t.startsWith("skill.") && (t !== "skill.all")).map(t => ({ skill: t.slice(6), by: barredBy(actor.system.modifiers?.reminders, t.slice(6), use?.tags ?? []) })).find(x => x.by);
   if ( ruledOut ) { ui.notifications.warn(game.i18n.format("SAGA.SkillUse.barredSkill", { name: actor.name, skill: game.i18n.localize(`SAGA.Skill.${ruledOut.skill}`), source: ruledOut.by.source })); if ( !game.user.isGM ) return null; }

@@ -72,25 +72,6 @@
         "action": ""
       },
       {
-        "target": "damage.melee",
-        "value": 0,
-        "condition": "with Darksticks: if proficient, two or more held in one hand deal 2d8 instead of 1d6",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
         "target": "attack.ranged",
         "value": 0,
         "condition": "with the Darkstick thrown: returns to your hand if the attack beats Reflex Defense by 5 or more",

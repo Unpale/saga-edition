@@ -50,7 +50,9 @@
       }
     ],
     "special": "",
-    "kinds": [],
+    "kinds": [
+      "fall"
+    ],
     "grade": null,
     "statuses": [],
     "lasts": 0,
