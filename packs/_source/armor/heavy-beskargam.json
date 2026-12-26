@@ -2,7 +2,7 @@
   "_id": "sagaAfb1c273e465",
   "name": "Heavy Beskar'gam",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-heavy.svg",
   "system": {
     "armorType": "heavy",
     "reflex": 10,

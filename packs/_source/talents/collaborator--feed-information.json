@@ -68,7 +68,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, give one enemy +1 on its next attack roll before your next turn, and one ally +2 on its next attack roll.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, give one enemy +1 on its next attack roll before your next turn, and one ally +2 on its next attack roll.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -2,7 +2,7 @@
   "_id": "sagaW3d7ff55f7d9",
   "name": "Felucian Skullblade",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/knife.svg",
   "system": {
     "group": "Felucian Skullblade",
     "damage": "2d6",

@@ -91,6 +91,8 @@ export async function refusals(actor, target, { melee = false, opportunity = fal
   for ( const e of actor.effects ?? [] ) {
     const f = e.flags?.[ID], bar = f?.bars;
     if ( !e.active || !bar?.on ) continue;
+    // (From every attack, whoever it is on and whoever put it there: a bolt that cuts motor control.)
+    if ( bar.on === "any" ) { out.push(A("noAttack", { name: actor.name, why: e.name })); continue; }
     const by = fromUuidSync(f.fromActor ?? ""), from = tokenOf(by), them = target?.actor;
     if ( !by || (by === actor) || (!them && (bar.on !== "melee")) ) continue;
     const friends = (from?.parent?.tokens ?? []).filter(t => (t !== from) && (t.disposition === from.disposition) && upright(t)).map(t => apart(from, t));
@@ -101,6 +103,13 @@ export async function refusals(actor, target, { melee = false, opportunity = fal
       out.push(A(bar.on === "melee" ? "noMelee" : "refused", { name: actor.name, target: target?.name ?? "", why: e.name }));
   }
   return out;
+}
+
+/** Whether something keeps a creature from every attack, whoever it is on: said in a word. */
+export function neverAttacks(actor) {
+  const e = [...(actor.effects ?? [])].find(x => x.active && (x.flags?.[ID]?.bars?.on === "any"));
+  if ( e ) ui.notifications.warn(A("noAttack", { name: actor.name, why: e.name }));
+  return !!e;
 }
 
 /** Whether an attack may go on: a player's is refused, the GM is told and may go on. */

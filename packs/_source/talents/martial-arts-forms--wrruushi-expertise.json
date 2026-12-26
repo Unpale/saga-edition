@@ -58,7 +58,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per turn, after damaging with an unarmed attack, make a free attack against the target's Fortitude Defense; on success it can take only a swift action next turn. Light or no armor only.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per turn, after damaging with an unarmed attack, make a free attack against the target's Fortitude Defense; on success it can take only a swift action next turn. Light or no armor only.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

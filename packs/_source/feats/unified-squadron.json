@@ -45,7 +45,7 @@
     "rules": [
       "unifiedSquadron"
     ],
-    "description": "<p>+3 competence bonus on Pilot checks, +1 more per ally within 12 squares who also has this feat (max +7). You always succeed at Avoid Collision with vehicles piloted by allies who have this feat.</p><p><em>Applied automatically. Collisions with squadron mates who have the feat are always avoided.</em></p>",
+    "description": "<p>+3 competence bonus on Pilot checks, +1 more per ally within 12 squares who also has this feat (max +7). You always succeed at Avoid Collision with vehicles piloted by allies who have this feat.</p><p><em>Collisions with squadron mates who have the feat are always avoided.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -27,7 +27,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Point-blank range of rifles and carbines you use extends 5 squares further; short range starts later but ends at the same distance. Can be taken twice, for up to 10 squares.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Point-blank range of rifles and carbines you use extends 5 squares further; short range starts later but ends at the same distance. Can be taken twice, for up to 10 squares.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

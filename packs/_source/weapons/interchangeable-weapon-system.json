@@ -2,7 +2,7 @@
   "_id": "sagaW60c677a3bca",
   "name": "Interchangeable Weapon System",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "",
@@ -105,7 +105,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Switches as a standard action between Blaster-Rifle mode (a normal blaster rifle), Sniper-Rifle mode (built-in standard targeting scope, -2 against targets at unmodified point-blank range) and Anti-Armor mode (a single-shot grenade launcher counted as a heavy weapon, firing anti-armor rounds with a 3-square burst).</p><p><em>Damage in full: Varies.</em></p><p><em>Stun setting: Varies.</em></p>",
+    "description": "<p>Switches as a standard action between Blaster-Rifle mode (a normal blaster rifle), Sniper-Rifle mode (built-in standard targeting scope, -2 against targets at unmodified point-blank range) and Anti-Armor mode (a single-shot grenade launcher counted as a heavy weapon, firing anti-armor rounds with a 3-square burst).</p>",
     "arc": false,
     "damageTypeAlt": "",
     "damageTypeMode": "",

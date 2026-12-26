@@ -44,7 +44,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you create an illusion of a humanoid with Illusion, you can see and hear as if standing in its space.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you create an illusion of a humanoid with Illusion, you can see and hear as if standing in its space.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

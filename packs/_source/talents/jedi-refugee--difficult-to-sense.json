@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Reroll opposed Use the Force checks to hide your presence from those sensing Force-users, keeping the better result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Reroll opposed Use the Force checks to hide your presence from those sensing Force-users, keeping the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

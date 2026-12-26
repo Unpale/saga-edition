@@ -67,10 +67,10 @@ export async function sell(actor, item, count = null, { to = null } = {}) {
   const { changeCredits } = await import("./ledger.mjs");
   await changeCredits(actor, price, to ? L("whyTo", { what, vendor: to.name }) : L("why", { what }));
   const qty = item.system.quantity ?? 1;
-  // Sold to a vendor whole, a single thing goes on that vendor's shelf as it stands, at its price.
-  if ( to && (qty === 1) && !chartedWorth(item) ) {
+  // Sold to a vendor it goes on that vendor's shelf as it stands, at its price: as many as were sold.
+  if ( to && !chartedWorth(item) ) {
     const { snapshot } = await import("./shop.mjs"), data = snapshot(item), { relay } = await import("./relay.mjs");
-    await relay("shopBuy", { vendor: to.id, name: item.name, img: item.img, data, av: [...(item.system.availability ?? [])],
+    await relay("shopBuy", { vendor: to.id, n: count, name: item.name, img: item.img, data, av: [...(item.system.availability ?? [])],
       price: data.reduce((sum, d) => sum + (Number(d.system.cost) || 0), 0) });
   }
   if ( count >= qty ) {

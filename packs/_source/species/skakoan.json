@@ -85,7 +85,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Skakoverbal (spoken), Skakoform (written), Basic.</p><p>Bonus Feat: gains Armor Proficiency (Light). Conditional Bonus Feat: Skill Focus (Mechanics) if trained in Mechanics. Mechanical Savant: once per encounter, may make a standard-action Mechanics or Use Computer check as a swift action. Special Equipment: without a pressure suit outside its native atmosphere it takes 1d6 damage each round and suffocates; starts with a light pressure suit at no cost.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Skakoverbal (spoken), Skakoform (written), Basic.</p><p>Bonus Feat: gains Armor Proficiency (Light). Conditional Bonus Feat: Skill Focus (Mechanics) if trained in Mechanics. Mechanical Savant: once per encounter, may make a standard-action Mechanics or Use Computer check as a swift action. Special Equipment: without a pressure suit outside its native atmosphere it takes 1d6 damage each round and suffocates; starts with a light pressure suit at no cost.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

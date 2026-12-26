@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Add your Wisdom bonus (minimum +1) to damage on a successful Charge.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Add your Wisdom bonus (minimum +1) to damage on a successful Charge.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

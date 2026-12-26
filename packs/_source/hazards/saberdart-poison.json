@@ -1,0 +1,100 @@
+{
+  "_id": "sagaHzq4sa02b8d3",
+  "name": "Saberdart Poison",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Artificial",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A living creature is damaged by a saberdart.",
+    "attack": 15,
+    "defense": "fortitude",
+    "damage": "2d6",
+    "halfOnMiss": false,
+    "steps": -2,
+    "persistent": false,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "Each round until treated.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 25,
+        "requires": "Medical kit",
+        "text": "Treats the poison.",
+        "ends": true
+      }
+    ],
+    "special": "",
+    "description": "<p>The lethal poison of a Kaminoan saberdart. Even where it fails it moves its victim a step down the condition track, and whoever it brings to the end of the track dies.</p>",
+    "kinds": [
+      "poison"
+    ],
+    "grade": null,
+    "staysOnMiss": true,
+    "riders": [
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": -1,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0,
+        "addsUp": false
+      },
+      {
+        "on": "bottom",
+        "margin": 0,
+        "label": "",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": true,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 0,
+        "addsUp": false
+      }
+    ]
+  }
+}

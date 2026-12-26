@@ -32,7 +32,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As Attract Minion, but the minion is a nonheroic character with class level equal to your character level.</p><p><em> Its Use button on the Talents tab picks the minion.</em></p>",
+    "description": "<p>As Attract Minion, but the minion is a nonheroic character with class level equal to your character level.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

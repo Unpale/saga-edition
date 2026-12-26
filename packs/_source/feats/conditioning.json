@@ -133,7 +133,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Reroll Strength- or Constitution-based skill checks for trained skills, keeping the second result. Once per encounter, as a reaction, add your Strength modifier to Fortitude Defense until the start of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Reroll Strength- or Constitution-based skill checks for trained skills, keeping the second result. Once per encounter, as a reaction, add your Strength modifier to Fortitude Defense until the start of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "reaction",

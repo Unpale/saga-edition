@@ -97,7 +97,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Wis. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Snivvian.</p><p>Cold Resistance: +5 species bonus to Fortitude Defense against extreme cold. Observant: once per encounter, may use its Perception modifier in place of its Deception or Persuasion modifier.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Snivvian.</p><p>Cold Resistance: +5 species bonus to Fortitude Defense against extreme cold. Observant: once per encounter, may use its Perception modifier in place of its Deception or Persuasion modifier.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

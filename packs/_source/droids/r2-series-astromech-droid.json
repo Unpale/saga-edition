@@ -154,7 +154,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -192,7 +192,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -228,7 +228,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -286,7 +286,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 hit point per character level.</p><p><em>Applied automatically: 1 hit point per level, for characters with a level history.</em></p>",
+        "description": "<p>Gain +1 hit point per character level.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -324,7 +324,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1105,7 +1105,7 @@
       "_id": "de8f5d4126c41eec",
       "name": "Electroshock Probe",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/baton.svg",
       "system": {
         "group": "Simple Weapons",
         "damage": "1d8",
@@ -1184,7 +1184,7 @@
       "_id": "6de022e7a24c689d",
       "name": "Fire Extinguisher",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-tools.svg",
       "system": {
         "category": "Tools",
         "implant": "",
@@ -1231,7 +1231,7 @@
       "_id": "f889385b7c492ff1",
       "name": "Recording Unit, Holorecorder",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-detection.svg",
       "system": {
         "category": "Detection and Surveillance",
         "implant": "",
@@ -1282,7 +1282,7 @@
       "_id": "3e75eb70368e163d",
       "name": "Personal Holoprojector",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-computer.svg",
       "system": {
         "category": "Computers and Storage",
         "implant": "",

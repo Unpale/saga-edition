@@ -62,7 +62,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When a Persuasion check changes an enemy's attitude, it takes -5 Will Defense until the end of your next turn, or the encounter if you spend a Force Point. Mind-affecting.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+    "description": "<p>When a Persuasion check changes an enemy's attitude, it takes -5 Will Defense until the end of your next turn, or the encounter if you spend a Force Point. Mind-affecting.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

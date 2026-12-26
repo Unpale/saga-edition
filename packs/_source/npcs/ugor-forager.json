@@ -91,7 +91,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Ugor Scout 3</p><p>Special actions: Amorphous Nature</p><ul><li>Species not in the compendium: Ugor</li><li>Carries: Various Items of Value</li></ul>"
+    "notes": "<p>Medium Ugor Scout 3</p><p>Special actions: Amorphous Nature</p><ul><li>Species: Ugor</li><li>Carries: Various Items of Value</li></ul>"
   },
   "prototypeToken": {
     "name": "Ugor Forager",
@@ -302,7 +302,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Catch your Second Wind one more time per day, still only once per encounter. Can be taken more than once. A nonheroic character taking it for the first time gains one Second Wind per day.</p><p><em>Applied automatically: one more second wind per day.</em></p>",
+        "description": "<p>Catch your Second Wind one more time per day, still only once per encounter. Can be taken more than once. A nonheroic character taking it for the first time gains one Second Wind per day.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -387,7 +387,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -441,7 +441,7 @@
         "rules": [
           "trip"
         ],
-        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it falls Prone in its space and is no longer grappled. Prone: -5 on its melee attacks, +5 to melee attacks against it, -5 to ranged attacks against it. Cannot use Pin and Trip in the same round.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it falls Prone in its space and is no longer grappled. Prone: -5 on its melee attacks, +5 to melee attacks against it, -5 to ranged attacks against it. Cannot use Pin and Trip in the same round.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -479,7 +479,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -517,7 +517,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -555,7 +555,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -609,7 +609,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Reroll Persuasion checks made to haggle, accepting the second result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Reroll Persuasion checks made to haggle, accepting the second result.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -665,7 +665,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Reroll Mechanics checks made to jury-rig, accepting the second result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Reroll Mechanics checks made to jury-rig, accepting the second result.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -685,7 +685,7 @@
       "_id": "3fc040448e450e66",
       "name": "Flight Suit",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-life-support.svg",
       "system": {
         "category": "Life Support",
         "implant": "",
@@ -755,7 +755,7 @@
       "_id": "445267d11cc2c3be",
       "name": "Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d6",
@@ -838,7 +838,7 @@
       "_id": "b46b07a8b7eb289f",
       "name": "Ion Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d6",
@@ -938,7 +938,7 @@
       "_id": "273b819548afdec0",
       "name": "Mace",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/mace.svg",
       "system": {
         "group": "Simple Weapons",
         "damage": "1d8",
@@ -1343,7 +1343,7 @@
             ]
           }
         ],
-        "description": "<p>Ability modifiers: -2 Wis. Size: Medium. Speed: 4 squares. Languages: Basic, Ugor. Amorphous Nature: as a full-round action, moves up to 5 points between Strength, Dexterity and Constitution, none more than 5 above or below where it began. Bonus Class Skill: Persuasion. Ability modifiers, size and base speed are applied when the species is dropped on a character.</p>",
+        "description": "<p>Ability modifiers: -2 Wis. Size: Medium. Speed: 4 squares. Languages: Basic, Ugor. Amorphous Nature: as a full-round action, moves up to 5 points between Strength, Dexterity and Constitution, none more than 5 above or below where it began. Bonus Class Skill: Persuasion.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Your Sneak also hides you from sensors and electronic surveillance; one Stealth check sets the DC for both Perception and Use Computer checks to detect you.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Your Sneak also hides you from sensors and electronic surveillance; one Stealth check sets the DC for both Perception and Use Computer checks to detect you.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

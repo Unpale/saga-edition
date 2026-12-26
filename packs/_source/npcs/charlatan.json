@@ -408,7 +408,7 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -550,7 +550,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>On your turn designate an opponent: +1 dodge bonus to Reflex Defense against its attacks. You may switch opponents on any action. Lost whenever you lose your Dexterity bonus to Reflex Defense.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>On your turn designate an opponent: +1 dodge bonus to Reflex Defense against its attacks. You may switch opponents on any action. Lost whenever you lose your Dexterity bonus to Reflex Defense.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -799,7 +799,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -837,7 +837,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -930,7 +930,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -968,7 +968,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1026,7 +1026,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Once per encounter, as a standard action, allies in sight gain +4 instead of +2 on melee attacks when flanking, until line of sight breaks, you fall, or the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per encounter, as a standard action, allies in sight gain +4 instead of +2 on melee attacks when flanking, until line of sight breaks, you fall, or the encounter ends.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1085,7 +1085,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>As a swift action, make a Deception check against the Will Defense of an enemy within 6 squares in sight. On a success it takes -5 on attacks against you until your next turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>As a swift action, make a Deception check against the Will Defense of an enemy within 6 squares in sight. On a success it takes -5 on attacks against you until your next turn.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1149,7 +1149,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Once per turn, as a swift action, make a Persuasion check against the Will Defense of opponents in sight. Those beaten cannot attack you while an ally is within 6 squares of you. Not with Draw Fire in the same round.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Once per turn, as a swift action, make a Persuasion check against the Will Defense of opponents in sight. Those beaten cannot attack you while an ally is within 6 squares of you. Not with Draw Fire in the same round.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1338,7 +1338,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Once per encounter each, as a standard action, make one attack: then attack the target as a reaction if it attacks you before your next turn; or the target can make only attacks of opportunity against you until your next turn; or against a target that has not attacked you since your last turn, +2 attack and damage.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per encounter each, as a standard action, make one attack: then attack the target as a reaction if it attacks you before your next turn; or the target can make only attacks of opportunity against you until your next turn; or against a target that has not attacked you since your last turn, +2 attack and damage.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1419,7 +1419,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>+5 Will Defense against skill checks to read your emotions or change your attitude. A target you feint is flat-footed against your attacks until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>+5 Will Defense against skill checks to read your emotions or change your attitude. A target you feint is flat-footed against your attacks until the end of your next turn.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1439,7 +1439,7 @@
       "_id": "1828a9b0fb29ba29",
       "name": "Hold-Out Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol-holdout.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d4",
@@ -1543,7 +1543,7 @@
       "_id": "71e5f4d8497b8f56",
       "name": "Comlink, Long-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",
@@ -1594,7 +1594,7 @@
       "_id": "c224007e22cee72a",
       "name": "Credit Chip",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-computer.svg",
       "system": {
         "category": "Computers and Storage",
         "implant": "",
@@ -1647,7 +1647,7 @@
       "_id": "ef1ab45da5c6e817",
       "name": "Standard Datapad",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-computer.svg",
       "system": {
         "category": "Computers and Storage",
         "implant": "",
@@ -1697,7 +1697,7 @@
       "_id": "63aa527779a8ed18",
       "name": "Pocket Scrambler",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",
@@ -1753,7 +1753,7 @@
         ],
         "effects": [],
         "rules": [],
-        "description": "<p>Add-on for any communications device. Outgoing messages are encoded so only a device with a linked scrambler can read them; anyone intercepting one needs a DC 30 Use Computer check to decrypt it.</p><p><em>Data types N/A.</em></p>",
+        "description": "<p>Add-on for any communications device. Outgoing messages are encoded so only a device with a linked scrambler can read them; anyone intercepting one needs a DC 30 Use Computer check to decrypt it.</p>",
         "stackable": false,
         "size": "diminutive"
       },
@@ -1769,7 +1769,7 @@
       "_id": "e731a14c1f442f64",
       "name": "Recording Unit, Holorecorder",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-detection.svg",
       "system": {
         "category": "Detection and Surveillance",
         "implant": "",

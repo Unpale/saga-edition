@@ -59,7 +59,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Make First Aid, Treat Disease and Treat Poison checks without a medical kit if suitable natural substitutes are at hand.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Make First Aid, Treat Disease and Treat Poison checks without a medical kit if suitable natural substitutes are at hand.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per day, spend an hour and make a DC 25 Mechanics check to build a temporary item worth up to 200 credits x class level, not rare, illegal or unique. It falls apart after 24 hours.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per day, spend an hour and make a DC 25 Mechanics check to build a temporary item worth up to 200 credits x class level, not rare, illegal or unique. It falls apart after 24 hours.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

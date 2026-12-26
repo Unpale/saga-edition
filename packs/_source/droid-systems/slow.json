@@ -39,10 +39,121 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [],
+    "modifiers": [
+      {
+        "target": "speed",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ofChoice": "Speed"
+      },
+      {
+        "target": "skill.initiative",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ofChoice": "Initiative"
+      },
+      {
+        "target": "skill.knowledgeBureaucracy",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ofChoice": "Intelligence skills"
+      },
+      {
+        "target": "skill.knowledgeGalacticLore",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ofChoice": "Intelligence skills"
+      },
+      {
+        "target": "skill.knowledgeLifeSciences",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ofChoice": "Intelligence skills"
+      },
+      {
+        "target": "skill.knowledgePhysicalSciences",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ofChoice": "Intelligence skills"
+      },
+      {
+        "target": "skill.knowledgeSocialSciences",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ofChoice": "Intelligence skills"
+      },
+      {
+        "target": "skill.knowledgeTactics",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ofChoice": "Intelligence skills"
+      },
+      {
+        "target": "skill.knowledgeTechnology",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ofChoice": "Intelligence skills"
+      },
+      {
+        "target": "skill.mechanics",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ofChoice": "Intelligence skills"
+      },
+      {
+        "target": "skill.useComputer",
+        "value": -2,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "ofChoice": "Intelligence skills"
+      }
+    ],
     "effects": [],
     "rules": [],
-    "description": "<p>Slow to move or to think. One of these, chosen when the quirk is gained: −2 squares of speed, −2 to Initiative checks, or −2 to Intelligence-based skill checks. Set the one chosen as a modifier on this quirk.</p><p><em>Hardware or software, chosen when the quirk is gained: a hardware quirk goes when the faulty part is replaced, a software one with a memory wipe.</em></p>",
+    "description": "<p>Slow to move or to think. One of these, chosen when the quirk is gained: −2 squares of speed, −2 to Initiative checks, or −2 to Intelligence-based skill checks.</p><p><em>Hardware or software, chosen when the quirk is gained: a hardware quirk goes when the faulty part is replaced, a software one with a memory wipe.</em></p>",
     "builtInWeapons": [],
     "costBasis": "",
     "origin": "either"

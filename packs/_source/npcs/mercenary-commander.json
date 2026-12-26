@@ -503,7 +503,7 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -687,7 +687,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>If you Aim before a ranged attack and hit, deal one extra weapon die of damage. Does not stack with Burst Fire or Rapid Shot.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>If you Aim before a ranged attack and hit, deal one extra weapon die of damage. Does not stack with Burst Fire or Rapid Shot.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -765,7 +765,7 @@
         "rules": [
           "martialArts"
         ],
-        "description": "<p>Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -844,7 +844,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -908,7 +908,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -946,7 +946,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -984,7 +984,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1022,7 +1022,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1085,7 +1085,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a move action, make a DC 15 Knowledge (Tactics) check to designate a target. You and allies who can hear you deal +1d6 damage to it until your next turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>As a move action, make a DC 15 Knowledge (Tactics) check to designate a target. You and allies who can hear you deal +1d6 damage to it until your next turn.</p>",
         "effects": [],
         "maxUses": 1,
         "usedCount": 0,
@@ -1146,7 +1146,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>You can catch a second wind one extra time per day.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+        "description": "<p>You can catch a second wind one extra time per day.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1166,7 +1166,7 @@
       "_id": "e896b467263f9bc9",
       "name": "Blaster Carbine",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/carbine.svg",
       "system": {
         "group": "Rifles",
         "damage": "3d8",
@@ -1268,7 +1268,7 @@
       "_id": "b55f4c868c61c4e3",
       "name": "Comlink, Short-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",
@@ -1319,7 +1319,7 @@
       "_id": "0bc0cfec5ba9f4e0",
       "name": "Credit Chip",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-computer.svg",
       "system": {
         "category": "Computers and Storage",
         "implant": "",
@@ -1372,7 +1372,7 @@
       "_id": "a4be80e01367bd72",
       "name": "Standard Datapad",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-computer.svg",
       "system": {
         "category": "Computers and Storage",
         "implant": "",

@@ -43,7 +43,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When your melee attack moves a target down the condition track, it cannot take standard or full-round actions on its next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When your melee attack moves a target down the condition track, it cannot take standard or full-round actions on its next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

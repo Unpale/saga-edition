@@ -2,7 +2,7 @@
   "_id": "sagaW5c9874a948c",
   "name": "Riot Shield",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/shield.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d6",

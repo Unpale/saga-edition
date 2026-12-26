@@ -33,14 +33,19 @@
         "dc": 24,
         "requires": "",
         "text": "Reads how the crowd will move; +5 bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "persuasion",
         "dc": 19,
         "requires": "",
         "text": "Gets the crowd to make way for the character and allies; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2,
+        "who": "allies"
       }
     ],
     "special": "",

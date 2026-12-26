@@ -127,7 +127,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Sluiussese.</p><p>Careful Worker: +10 circumstance bonus on a Mechanics check when taking twice the normal time. Conditional Bonus Feat: Tech Specialist if trained in Mechanics. Serpentine: always counts as having a running start for Jump checks, and gains a +5 stability bonus on Grapple checks against the Trip feat.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Sluiussese.</p><p>Careful Worker: +10 circumstance bonus on a Mechanics check when taking twice the normal time. Conditional Bonus Feat: Tech Specialist if trained in Mechanics. Serpentine: always counts as having a running start for Jump checks, and gains a +5 stability bonus on Grapple checks against the Trip feat.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -75,7 +75,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Int, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Tusken.</p><p>Sneaky: may reroll Stealth checks to sneak, keeping the second result. Survival Instinct: may reroll Survival checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Int, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Tusken.</p><p>Sneaky: may reroll Stealth checks to sneak, keeping the second result. Survival Instinct: may reroll Survival checks, keeping the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

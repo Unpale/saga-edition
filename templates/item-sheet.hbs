@@ -13,15 +13,17 @@
       </div>
       {{/if}}
     </div>
+    <div class="head-tools">
     {{#if (ifThen gear.fixed false gear)}}<button type="button" class="wrench" data-action="openWorkshop" data-tooltip="{{localize (ifThen gear.owned 'SAGA.Workshop.open' 'SAGA.Workshop.needsOwner')}}"><i class="fa-solid fa-wrench" inert></i></button>{{/if}}
     {{#if isHazard}}<button type="button" class="wrench" data-action="useHazard" data-tooltip="{{localize 'SAGA.Hazard.useTip'}}"><i class="fa-solid fa-triangle-exclamation" inert></i></button>{{/if}}
     {{#if canEdit}}<button type="button" class="cog" data-action="toggleEdit" data-tooltip="{{localize 'SAGA.Sheet.editTip'}}"><i class="fa-solid fa-gear" inert></i></button>{{/if}}
     {{#if item.system.action}}<span class="header-action">{{{sagaAction item.system.action item.system.actionTimes}}}</span>{{/if}}
+    </div>
   </header>
 
   <div class="pane view" data-pane-body="view">
     {{#if display.tiles.length}}
-    <div class="tiles">{{#each display.tiles}}<div class="tile"><span class="l">{{label}}</span><span class="v">{{value}}</span>{{#if sub}}<small>{{sub}}</small>{{/if}}</div>{{/each}}</div>
+    <div class="tiles" data-count="{{display.tiles.length}}">{{#each display.tiles}}<div class="tile"><span class="l">{{label}}</span><span class="v">{{value}}</span>{{#if sub}}<small>{{sub}}</small>{{/if}}</div>{{/each}}</div>
     {{/if}}
     {{#if suitTrack}}
     <div class="suit-condition">
@@ -35,7 +37,7 @@
       <div class="saga-ammo{{#if ammo.empty}} empty{{else}}{{#if ammo.low}} low{{/if}}{{/if}}">
         <i class="fa-solid fa-car-battery" inert></i><span class="kind">{{ammo.type}}</span>
         {{#if ammo.counted}}<span class="bar"><i style="width:{{ammo.pct}}%"></i></span><span class="num">{{ammo.left}} / {{ammo.capacity}}</span>{{else}}<span class="note">{{ammo.note}}</span>{{/if}}
-        <span class="spare">{{ammo.spareLabel}}</span>
+        {{#if ammo.spareLabel}}<span class="spare">{{ammo.spareLabel}}</span>{{/if}}
       </div>
       {{#if owned}}<button type="button" data-action="reloadWeapon" data-tooltip="{{localize 'SAGA.Ammo.reloadTip'}}"><i class="fa-solid fa-rotate" inert></i> {{localize "SAGA.Ammo.reload"}}{{#if ammo.action}} {{{sagaAction ammo.action}}}{{/if}}</button>{{/if}}
     </div>
@@ -108,11 +110,21 @@
       {{#if (eq s.cuts "defense")}}<label><span>{{localize "SAGA.Hazard.skillMore"}}</span><input type="number" min="0" data-path="{{path}}.more" data-dtype="Number" value="{{s.more}}"></label>{{/if}}
       <label class="check"><input type="checkbox" data-path="{{path}}.slows" data-dtype="Boolean" {{checked s.slows}}><span>{{localize "SAGA.Hazard.skillSlows"}}</span></label>
       <label class="check"><input type="checkbox" data-path="{{path}}.trained" data-dtype="Boolean" {{checked s.trained}}><span>{{localize "SAGA.Hazard.skillTrained"}}</span></label>
-      {{#if s.avoids}}<label><span>{{localize "SAGA.Hazard.skillStation"}}</span><select data-path="{{path}}.station">{{selectOptions @root.hazardStations selected=s.station}}</select></label>{{/if}}
+      {{#if (or s.avoids s.cuts)}}<label><span>{{localize "SAGA.Hazard.skillStation"}}</span><select data-path="{{path}}.station">{{selectOptions @root.hazardStations selected=s.station}}</select></label>{{/if}}
       <a class="mod-delete" data-action="deleteRow" data-list="skills" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
     </div><div class="mod-line">
       <label class="grow"><span>{{localize "SAGA.Hazard.skillText"}}</span><input type="text" data-path="{{path}}.text" value="{{s.text}}"></label>
       <label class="grow"><span>{{localize "SAGA.Hazard.skillRequires"}}</span><input type="text" data-path="{{path}}.requires" value="{{s.requires}}"></label>
+    </div><div class="mod-line">
+      <label><span>{{localize "SAGA.Hazard.skillWho.label"}}</span><select data-path="{{path}}.who">{{selectOptions @root.hazardWho selected=s.who}}</select></label>
+      <label><span>{{localize "SAGA.Hazard.skillStays.label"}}</span><select data-path="{{path}}.stays">{{selectOptions @root.hazardStays selected=s.stays}}</select></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.noSteps" data-dtype="Boolean" {{checked s.noSteps}}><span>{{localize "SAGA.Hazard.skillNoSteps"}}</span></label>
+      <label><span>{{localize "SAGA.Hazard.skillOpposed"}}</span><input type="number" data-path="{{path}}.opposed" data-dtype="NumberOrNone" value="{{s.opposed}}"></label>
+      <label><span>{{localize "SAGA.Hazard.skillDcMore"}}</span><input type="number" min="0" data-path="{{path}}.dcMore" data-dtype="Number" value="{{s.dcMore}}"></label>
+      {{#if s.dcMore}}<label class="grow"><span>{{localize "SAGA.Hazard.skillDcMoreFor"}}</span><input type="text" data-path="{{path}}.dcMoreFor" value="{{s.dcMoreFor}}"></label>{{/if}}
+      <label><span>{{localize "SAGA.Hazard.skillHelps"}}</span><input type="number" min="0" data-path="{{path}}.helps" data-dtype="Number" value="{{s.helps}}"></label>
+      {{#if s.helps}}<label class="grow"><span>{{localize "SAGA.Hazard.skillHelpsWith"}}</span><input type="text" data-path="{{path}}.helpsWith" data-dtype="List" value="{{helpsWith}}"></label>
+      <label class="grow"><span>{{localize "SAGA.Hazard.skillHelpsNote"}}</span><input type="text" data-path="{{path}}.helpsNote" value="{{s.helpsNote}}"></label>{{/if}}
     </div></div>
     {{/each}}
   </section>
@@ -146,6 +158,7 @@
       <label><span>{{localize "SAGA.Hazard.riderMove"}}</span><input type="number" min="0" data-path="{{path}}.move" data-dtype="Number" value="{{r.move}}"></label>
       <label><span>{{localize "SAGA.Hazard.riderMoveWay"}}</span><select data-path="{{path}}.moveWay">{{selectOptions @root.moveWays selected=r.moveWay}}</select></label>
       <label class="grow"><span>{{localize "SAGA.Hazard.riderSets"}}</span><input type="text" data-path="{{path}}.setsHazard" value="{{r.setsHazard}}"></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.addsUp" data-dtype="Boolean" {{checked r.addsUp}}><span>{{localize "SAGA.Hazard.riderAddsUp"}}</span></label>
     </div></div>
     {{/each}}
   </section>
@@ -163,6 +176,9 @@
       <label class="check"><input type="checkbox" data-path="{{path}}.ignoresSR" data-dtype="Boolean" {{checked v.ignoresSR}}><span>{{localize "SAGA.Hazard.field.ignoresSR"}}</span></label>
       <label><span>{{localize "SAGA.Hazard.variantAction"}}</span><select data-path="{{path}}.action">{{selectOptions @root.variantActions selected=v.action localize=true}}</select></label>
       <label><span>{{localize "SAGA.Hazard.variantPerMoved"}}</span><input type="number" min="0" data-path="{{path}}.perMoved" data-dtype="Number" value="{{v.perMoved}}"></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.noCheck" data-dtype="Boolean" {{checked v.noCheck}}><span>{{localize "SAGA.Hazard.variantNoCheck"}}</span></label>
+      <label class="check"><input type="checkbox" data-path="{{path}}.armsClear" data-dtype="Boolean" {{checked v.armsClear}}><span>{{localize "SAGA.Hazard.variantArmsClear"}}</span></label>
+      <label><span>{{localize "SAGA.Hazard.variantNoticeDc"}}</span><input type="number" min="0" data-path="{{path}}.noticeDc" data-dtype="Number" value="{{v.noticeDc}}"></label>
       <a class="mod-delete" data-action="deleteRow" data-list="variants" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>
     </div></div>
     {{/each}}
@@ -217,6 +233,8 @@
     <textarea rows="4" data-path="system.dcs" data-dtype="Rows" data-rows="dcs" placeholder="{{localize 'SAGA.SkillUse.dcsHint'}}">{{useRows.dcs}}</textarea></div>
   <div class="form-group stacked"><label>{{localize "SAGA.SkillUse.adjust"}}</label>
     <textarea rows="4" data-path="system.adjust" data-dtype="Rows" data-rows="adjust" placeholder="{{localize 'SAGA.SkillUse.adjustHint'}}">{{useRows.adjust}}</textarea></div>
+  <div class="form-group stacked"><label>{{localize "SAGA.SkillUse.fails"}}</label>
+    <textarea rows="3" data-path="system.fails" data-dtype="Rows" data-rows="fails" placeholder="{{localize 'SAGA.SkillUse.failsHint'}}">{{useRows.fails}}</textarea></div>
   {{/if}}
   {{#if (ne tiersText null)}}
   <div class="form-group stacked"><label>{{localize tiersLabel}}</label>

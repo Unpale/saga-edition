@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While wielding a light lightsaber, when you Block a melee attack the attacker cannot make further melee attacks until its next turn or until you are no longer adjacent. Ends early if you move, attack or act.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>While wielding a light lightsaber, when you Block a melee attack the attacker cannot make further melee attacks until its next turn or until you are no longer adjacent. Ends early if you move, attack or act.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

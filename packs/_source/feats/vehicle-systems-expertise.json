@@ -24,7 +24,7 @@
     "rules": [
       "quickSystems"
     ],
-    "description": "<p>Use Recharge Shields or Reroute Power with two swift actions instead of three. Once per encounter, try either as a single swift action with a DC 30 Mechanics check.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "description": "<p>Use Recharge Shields or Reroute Power with two swift actions instead of three. Once per encounter, try either as a single swift action with a DC 30 Mechanics check.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",

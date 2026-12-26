@@ -2,7 +2,7 @@
   "_id": "sagaEc4383a2c913",
   "name": "Energy Cell",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-tools.svg",
   "system": {
     "category": "Tools",
     "implant": "",

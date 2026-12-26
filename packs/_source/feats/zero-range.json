@@ -81,7 +81,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Ranged attacks against a target in or adjacent to your fighting space get +1 on the attack roll and +1 die of damage. Not with heavy or vehicle weapons or in vehicle combat; the damage does not stack with Burst Fire or Rapid Shot.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Ranged attacks against a target in or adjacent to your fighting space get +1 on the attack roll and +1 die of damage. Not with heavy or vehicle weapons or in vehicle combat; the damage does not stack with Burst Fire or Rapid Shot.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

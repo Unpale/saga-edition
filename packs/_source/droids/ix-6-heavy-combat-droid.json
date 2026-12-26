@@ -284,7 +284,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -324,7 +324,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -513,7 +513,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -592,7 +592,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -650,7 +650,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -688,7 +688,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -726,7 +726,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -764,7 +764,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -858,7 +858,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you make a ranged attack with a pistol or rifle, allies within 6 squares gain +1 Reflex Defense until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When you make a ranged attack with a pistol or rifle, allies within 6 squares gain +1 Reflex Defense until your next turn.</p>",
         "effects": [
           {
             "label": "",
@@ -945,7 +945,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a swift action, make a Persuasion check against the Will Defense of enemies in sight. Those you beat cannot attack anyone within 6 squares of you except you, until your next turn, unless you have cover from them.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>As a swift action, make a Persuasion check against the Will Defense of enemies in sight. Those you beat cannot attack anyone within 6 squares of you except you, until your next turn, unless you have cover from them.</p>",
         "effects": [],
         "maxUses": 1,
         "usedCount": 0,
@@ -1341,7 +1341,7 @@
       "_id": "9293443ae9958d55",
       "name": "Blaster Rifle",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/rifle.svg",
       "system": {
         "group": "Rifles",
         "damage": "3d8",

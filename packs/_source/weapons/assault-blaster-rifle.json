@@ -2,7 +2,7 @@
   "_id": "sagaW75fe4fcc81f",
   "name": "Assault Blaster Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",

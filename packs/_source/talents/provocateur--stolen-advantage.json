@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a reaction when an enemy in sight uses aid another, the aid fails and one ally of yours in sight gains +2 on its next attack roll before the end of your next turn.</p><p><em>Offered on the enemy's roll; with more than one ally in sight you pick which.</em></p>",
+    "description": "<p>As a reaction when an enemy in sight uses aid another, the aid fails and one ally of yours in sight gains +2 on its next attack roll before the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

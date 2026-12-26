@@ -40,7 +40,7 @@
       {
         "target": "skill.deception",
         "value": 8,
-        "condition": "rushed: -2 instead of -10 (tick the rushed row as well)",
+        "condition": "rushed: -2 instead of -10",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -62,7 +62,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Gain a +5 insight bonus on Deception checks to create a Deceptive Appearance. Rushing one costs only -2 instead of -10.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Gain a +5 insight bonus on Deception checks to create a Deceptive Appearance. Rushing one costs only -2 instead of -10.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

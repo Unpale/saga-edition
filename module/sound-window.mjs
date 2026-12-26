@@ -71,8 +71,7 @@ class SoundWindow extends foundry.applications.api.ApplicationV2 {
       <ul>${(weapons && this.family) ? familyRows(this.family) : ((this.group === "lightsabers") ? familyRows("lightsaber") : "") + moments.map(([key, def]) => {
         const s = setFor(key, all);
         return rowHTML(key, S(`moment.${key}`), s, { gm: s.gm, fixed: !!def.gm });
-      }).join("")}</ul>
-      <p class="own">${esc(S("ownHint"))}</p>`;
+      }).join("")}</ul>`;
   }
 
   /** @override */

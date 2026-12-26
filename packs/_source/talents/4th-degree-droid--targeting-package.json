@@ -58,7 +58,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Spend two swift actions in one round to gain +2 on attack and damage rolls with your next attack against a target in point-blank range or reach and in sight. Lost if you take another action first. Stacks with Point-Blank Shot.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Spend two swift actions in one round to gain +2 on attack and damage rolls with your next attack against a target in point-blank range or reach and in sight. Lost if you take another action first. Stacks with Point-Blank Shot.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

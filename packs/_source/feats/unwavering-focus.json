@@ -43,7 +43,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a reaction when a mind-affecting effect makes a skill check against your Will Defense, that check takes -2.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a reaction when a mind-affecting effect makes a skill check against your Will Defense, that check takes -2.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "reaction",

@@ -2,7 +2,7 @@
   "_id": "sagaWd857ff4e41d",
   "name": "Thud Bug",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/bug.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "2d8",

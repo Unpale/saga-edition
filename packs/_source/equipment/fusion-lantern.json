@@ -2,7 +2,7 @@
   "_id": "sagaEeaad9fc9ded",
   "name": "Fusion Lantern",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-detection.svg",
   "system": {
     "category": "Detection and Surveillance",
     "implant": "",

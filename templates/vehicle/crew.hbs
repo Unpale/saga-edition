@@ -21,11 +21,10 @@
   {{/if}}
   <div class="block-head">
     <h3>{{localize "SAGA.Vehicle.stations"}}</h3>
-    {{#if troops}}<span class="hint">{{localize "SAGA.Unit.stationsHint"}}</span>{{else}}
-    {{#if setup}}<span class="hint">{{localize "SAGA.Vehicle.stationsHint"}}</span>
-    <button type="button" class="add" data-action="addStation"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Vehicle.addStation"}}</button>{{/if}}
+    {{#unless troops}}
+    {{#if setup}}<button type="button" class="add" data-action="addStation"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Vehicle.addStation"}}</button>{{/if}}
     {{#if editable}}<button type="button" class="add{{#if setup}} is-on{{/if}}" data-action="setupStations" aria-pressed="{{setup}}"><i class="fa-solid fa-gear" inert></i> {{localize "SAGA.Bridge.sheet.setup"}}</button>{{/if}}
-    {{/if}}
+    {{/unless}}
   </div>
   <div class="station-grid">
     {{#each stations}}

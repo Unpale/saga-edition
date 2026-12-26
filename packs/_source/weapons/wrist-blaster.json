@@ -2,7 +2,7 @@
   "_id": "sagaW5e5f4e2533a",
   "name": "Wrist Blaster",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/blaster-wrist.svg",
   "system": {
     "group": "Pistols",
     "damage": "3d4",

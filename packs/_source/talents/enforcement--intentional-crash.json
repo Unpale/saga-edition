@@ -21,7 +21,7 @@
     "rules": [
       "intentionalCrash"
     ],
-    "description": "<p>When you damage a vehicle by ramming, your vehicle takes half the ram damage, and a target vehicle of your size or smaller cannot move next round.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>When you damage a vehicle by ramming, your vehicle takes half the ram damage, and a target vehicle of your size or smaller cannot move next round.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

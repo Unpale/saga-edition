@@ -2,7 +2,7 @@
   "_id": "sagaWae1cad820ad",
   "name": "Blaster Pistol",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol.svg",
   "system": {
     "group": "Pistols",
     "damage": "3d6",

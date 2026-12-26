@@ -19,7 +19,7 @@
     "rules": [
       "elusiveDogfighter"
     ],
-    "description": "<p>In a dogfight, enemy pilots take -10 on attack rolls when you win the opposed Pilot check.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>In a dogfight, enemy pilots take -10 on attack rolls when you win the opposed Pilot check.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

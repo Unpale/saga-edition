@@ -559,7 +559,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -599,7 +599,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -661,7 +661,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you succeed at intimidating a creature with Persuasion, instead of the normal result it takes -5 on all skill checks (including Use the Force) and -2 on all attacks while you are in its line of sight, until the end of your next turn. Against vehicles, it must see or detect yours. Not with Maniacal Charge.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When you succeed at intimidating a creature with Persuasion, instead of the normal result it takes -5 on all skill checks (including Use the Force) and -2 on all attacks while you are in its line of sight, until the end of your next turn. Against vehicles, it must see or detect yours. Not with Maniacal Charge.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -739,7 +739,7 @@
         "rules": [
           "martialArts"
         ],
-        "description": "<p>Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -818,7 +818,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -977,7 +977,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>With a proficient ranged weapon, fire two shots as one attack on one target: -2 on the attack (-5 with non-vehicle weapons if Strength is under 13), +1 die of damage. Needs enough ammunition. Does not stack with Burst Fire or Deadeye. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>With a proficient ranged weapon, fire two shots as one attack on one target: -2 on the attack (-5 with non-vehicle weapons if Strength is under 13), +1 die of damage. Needs enough ammunition. Does not stack with Burst Fire or Deadeye.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1013,7 +1013,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1071,7 +1071,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1109,7 +1109,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1147,7 +1147,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1185,7 +1185,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1277,7 +1277,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per encounter, as a swift action, allies in sight gain +1 on attack rolls for as long as they can see you. Not yourself.</p><p><em>Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per encounter, as a swift action, allies in sight gain +1 on attack rolls for as long as they can see you. Not yourself.</p>",
         "effects": [
           {
             "label": "",
@@ -1341,7 +1341,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you make a ranged attack with a pistol or rifle, allies within 6 squares gain +1 Reflex Defense until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When you make a ranged attack with a pistol or rifle, allies within 6 squares gain +1 Reflex Defense until your next turn.</p>",
         "effects": [
           {
             "label": "",
@@ -1409,7 +1409,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Allies keep the Born Leader bonus even if they lose sight of you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Allies keep the Born Leader bonus even if they lose sight of you.</p>",
         "effects": [
           {
             "label": "",
@@ -1552,7 +1552,7 @@
       "_id": "713250214b925a7c",
       "name": "Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d6",
@@ -1634,7 +1634,7 @@
       "_id": "61b487c7a3041373",
       "name": "Combat Gloves",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/gauntlet.svg",
       "system": {
         "group": "Simple Weapons",
         "damage": "",
@@ -1744,7 +1744,7 @@
       "_id": "c244e8286128eee4",
       "name": "Code Cylinder",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-computer.svg",
       "system": {
         "category": "Computers and Storage",
         "implant": "",
@@ -1804,7 +1804,7 @@
       "_id": "530bda03663615ea",
       "name": "Comlink, Short-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",

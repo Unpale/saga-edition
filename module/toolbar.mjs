@@ -14,8 +14,8 @@ const MENU = "saga";
 /** The parts of the menu, in the order a session goes: what is opened at its start, in a fight, between adventures, in space, on the map. */
 export const GROUPS = ["session", "encounter", "downtime", "space", "scene", "more"];
 /** The order inside the parts: what is used together stands together, the most used first. */
-const ORDER = ["sagaSessionBegin", "sagaSession", "sagaBriefing", "sagaContacts", "sagaOrg", "sagaIdeas",
-  "sagaEncounter", "sagaCallCheck", "sagaChallenge", "sagaChallengeNow", "sagaLoot", "sagaNpcPaste", "sagaDice",
+const ORDER = ["sagaSessionBegin", "sagaSession", "sagaBriefing", "sagaContacts", "sagaOrg", "sagaIdeas", "sagaDice",
+  "sagaEncounter", "sagaCallCheck", "sagaChallenge", "sagaChallengeNow", "sagaLoot", "sagaNpcPaste",
   "sagaTime", "sagaDowntime", "sagaShop", "sagaWorkstation", "sagaGamble", "sagaChips",
   "sagaGalaxy", "sagaJump", "sagaSpaceHazard", "sagaCentre",
   "sagaConsoles", "sagaObjects", "sagaBackdropMove"];

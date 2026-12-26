@@ -29,7 +29,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, move up to your speed as a swift action.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, move up to your speed as a swift action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

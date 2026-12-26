@@ -130,7 +130,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per turn, as a reaction when an enemy drops to 0 hit points or moves down the condition track, one ally in sight may catch a second wind as a free action. Its second winds also restore extra hit points equal to your class level.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per turn, as a reaction when an enemy drops to 0 hit points or moves down the condition track, one ally in sight may catch a second wind as a free action. Its second winds also restore extra hit points equal to your class level.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

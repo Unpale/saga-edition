@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per round, as a swift action, pick a target within 12 squares and in sight and a skill. Until the start of your turn, it takes -5 on checks with that skill. Mind-affecting.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per round, as a swift action, pick a target within 12 squares and in sight and a skill. Until the start of your turn, it takes -5 on checks with that skill. Mind-affecting.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

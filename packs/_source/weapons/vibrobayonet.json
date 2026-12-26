@@ -2,7 +2,7 @@
   "_id": "sagaW70fa60b3755",
   "name": "Vibrobayonet",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/vibroblade.svg",
   "system": {
     "group": "Advanced Melee Weapons",
     "damage": "2d6",

@@ -33,7 +33,9 @@
         "dc": 19,
         "requires": "",
         "text": "Resists breathing underwater; +2 circumstance bonus to Fortitude Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "perception",
@@ -47,7 +49,9 @@
         "dc": 14,
         "requires": "",
         "text": "Moves through the water; +1 circumstance bonus to Fortitude Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 1
       }
     ],
     "special": "The water rises 1 square per minute (10 rounds) until the cavern is full; then creatures must hold their breath or drown.",

@@ -111,7 +111,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you attack as a standard action, choose one: Bodyguard (if that target damages you before the end of your next turn, the attack may be turned on an adjacent follower), Diversion Attack (if it attacks you or an ally before your next turn, a follower may move its speed straight toward it) or The Best Defense (it has -1 on attacks until your next turn for each follower with a ranged weapon who sees it).</p><p><em>A button for each, pressed with the attack. The Best Defense counts your followers on the map; for Diversion Attack the follower and how far it goes are picked on the map.</em></p>",
+    "description": "<p>When you attack as a standard action, choose one: Bodyguard (if that target damages you before the end of your next turn, the attack may be turned on an adjacent follower), Diversion Attack (if it attacks you or an ally before your next turn, a follower may move its speed straight toward it) or The Best Defense (it has -1 on attacks until your next turn for each follower with a ranged weapon who sees it).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -44,7 +44,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+5 species bonus to Fortitude Defense against all natural hazards.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+5 species bonus to Fortitude Defense against all natural hazards.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

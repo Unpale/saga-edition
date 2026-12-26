@@ -30,6 +30,16 @@
     "common": true,
     "opposedSkill": "perception",
     "opposedUse": "perception-notice-targets",
-    "opposedBonus": 5
+    "opposedBonus": 5,
+    "fails": [
+      {
+        "by": 1,
+        "text": "You do not get the item, but the target does not notice."
+      },
+      {
+        "by": 5,
+        "text": "You do not get the item, and the target catches you in the act."
+      }
+    ]
   }
 }

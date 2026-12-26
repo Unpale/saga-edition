@@ -8,7 +8,7 @@
       "Weapon Focus"
     ],
     "grantsFeats": [],
-    "requirements": "Weapon Focus (chosen weapon)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -37,12 +37,15 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>While wielding a weapon you have Weapon Focus with, take two consecutive swift actions to widen the critical threat range of your next melee attack by 1. A natural 19 is still not an automatic hit. Lost if you lose line of sight or take another action first.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While wielding a weapon you have Weapon Focus with, take two consecutive swift actions to widen the critical threat range of your next melee attack by 1. A natural 19 is still not an automatic hit. Lost if you lose line of sight or take another action first.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",
     "actionTimes": 2,
-    "minBab": 9
+    "minBab": 9,
+    "needSameChoice": [
+      "Weapon Focus"
+    ]
   },
   "effects": [],
   "folder": null,

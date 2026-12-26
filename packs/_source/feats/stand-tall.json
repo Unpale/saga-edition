@@ -32,7 +32,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, when you take damage, every ally within 6 squares and in your line of sight can make a single attack against the attacker as a reaction.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per encounter, when you take damage, every ally within 6 squares and in your line of sight can make a single attack against the attacker as a reaction.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "reaction",

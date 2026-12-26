@@ -60,7 +60,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, when an ally hits in melee a target adjacent to you, you may make a melee attack against it as a reaction with +2 on the roll.</p><p><em>Offered when that happens; the +2 is in the roll. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, when an ally hits in melee a target adjacent to you, you may make a melee attack against it as a reaction with +2 on the roll.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

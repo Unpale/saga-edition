@@ -472,7 +472,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -534,7 +534,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When attacking with two weapons or both ends of a double weapon in a full attack, the penalty on all attacks until your next turn is -5 instead of -10. Only with proficient weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>When attacking with two weapons or both ends of a double weapon in a full attack, the penalty on all attacks until your next turn is -5 instead of -10. Only with proficient weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -742,7 +742,7 @@
         "rules": [
           "martialArts"
         ],
-        "description": "<p>Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -780,7 +780,7 @@
         "rules": [
           "weaponFinesse"
         ],
-        "description": "<p>With light melee weapons and lightsabers you may use your Dexterity modifier instead of Strength on attack rolls.</p><p><em>Applied automatically to lightsabers and to weapons marked as light: Dexterity is used for the attack when it is higher than Strength.</em></p>",
+        "description": "<p>With light melee weapons and lightsabers you may use your Dexterity modifier instead of Strength on attack rolls.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -864,7 +864,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -902,7 +902,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -940,7 +940,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -993,7 +993,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1030,7 +1030,7 @@
         "rules": [
           "evasion"
         ],
-        "description": "<p>You take half damage from an area attack that hits you and none from one that misses. Applies to a vehicle you pilot.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+        "description": "<p>You take half damage from an area attack that hits you and none from one that misses. Applies to a vehicle you pilot.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1085,7 +1085,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>+1 damage with melee attacks.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>+1 damage with melee attacks.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1105,7 +1105,7 @@
       "_id": "9c0bf5a6dd781762",
       "name": "Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d6",
@@ -1188,7 +1188,7 @@
       "_id": "7ba2e9f894daf520",
       "name": "Quarterstaff",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/staff.svg",
       "system": {
         "group": "Simple Weapons",
         "damage": "1d6",

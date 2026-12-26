@@ -44,7 +44,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>At the start of a surprise round in which you are not surprised, one ally within 6 squares keeps its Dexterity bonus to Reflex Defense for that round.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>At the start of a surprise round in which you are not surprised, one ally within 6 squares keeps its Dexterity bonus to Reflex Defense for that round.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

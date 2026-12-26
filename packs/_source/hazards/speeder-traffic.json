@@ -33,21 +33,27 @@
         "dc": 23,
         "requires": "",
         "text": "Weaves through; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "jump",
         "dc": 23,
         "requires": "",
         "text": "Dodges or leaps between speeders; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "perception",
         "dc": 18,
         "requires": "",
         "text": "Watches for oncoming speeders; +1 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 1
       }
     ],
     "special": "",

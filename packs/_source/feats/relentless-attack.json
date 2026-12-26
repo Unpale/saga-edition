@@ -8,7 +8,7 @@
       "Double Attack"
     ],
     "grantsFeats": [],
-    "requirements": "Double Attack (chosen weapon)",
+    "requirements": "",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -63,11 +63,14 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Choose a weapon group or exotic weapon you have Double Attack with. When you miss a target with it, gain +2 competence on your next attack against that target before the end of your next turn. Can be taken more than once, for a different weapon each time.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Choose a weapon group or exotic weapon you have Double Attack with. When you miss a target with it, gain +2 competence on your next attack against that target before the end of your next turn. Can be taken more than once, for a different weapon each time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSameChoice": [
+      "Double Attack"
+    ]
   },
   "effects": [],
   "folder": null,

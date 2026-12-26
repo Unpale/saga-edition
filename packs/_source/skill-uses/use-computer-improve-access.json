@@ -106,6 +106,16 @@
         "flatFooted": false,
         "blocksUse": false
       }
+    ],
+    "fails": [
+      {
+        "by": 1,
+        "text": "No change. A Hostile computer traces your location and alerts the nearest security."
+      },
+      {
+        "by": 5,
+        "text": "The attitude worsens one step and the administrator is notified. A Hostile computer isolates your connection and rejects your access attempts for 24 hours."
+      }
     ]
   }
 }

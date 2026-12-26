@@ -46,7 +46,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Set explosive: 10d6 energy damage to everything in a 1-square burst radius, negligible beyond it. Placed with a Mechanics check rather than thrown.</p><p><em>Damage 10d6*; Type Energy; Size Diminutive.</em></p>",
+    "description": "<p>Set explosive: 10d6 energy damage to everything in a 1-square burst radius, negligible beyond it. Placed with a Mechanics check rather than thrown.</p><p><em>Damage 10d6; Type Energy; Size Diminutive.</em></p>",
     "stackable": true,
     "size": "diminutive",
     "hazard": "Explosive Charge",

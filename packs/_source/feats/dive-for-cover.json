@@ -58,7 +58,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per turn, as a reaction to being targeted by a ranged attack, make a Jump check to Long Jump. If you land in a square with cover from the attacker, you get the cover bonus against that attack. You always land prone.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Once per turn, as a reaction to being targeted by a ranged attack, make a Jump check to Long Jump. If you land in a square with cover from the attacker, you get the cover bonus against that attack. You always land prone.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "reaction",

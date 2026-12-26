@@ -74,7 +74,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, or as a reaction to someone using Sense Force on you, spend a Force Point to be undetectable by Sense Force and Farseeing for 1 hour. Ends if you make a Use the Force check.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, or as a reaction to someone using Sense Force on you, spend a Force Point to be undetectable by Sense Force and Farseeing for 1 hour. Ends if you make a Use the Force check.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

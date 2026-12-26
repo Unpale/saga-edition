@@ -90,7 +90,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each: aid another on an allied droid's attack as a standard action (+3 with Weapon Focus); aid a droid with a trained skill as a standard action (+5 with Skill Focus); or as a swift action give an ally an immediate swift action.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each: aid another on an allied droid's attack as a standard action (+3 with Weapon Focus); aid a droid with a trained skill as a standard action (+5 with Skill Focus); or as a swift action give an ally an immediate swift action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -2,7 +2,7 @@
   "_id": "sagaE404fe43702c",
   "name": "Panic Ring",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-comlink.svg",
   "system": {
     "category": "Communications",
     "implant": "",
@@ -35,7 +35,7 @@
     "modifiers": [],
     "effects": [],
     "rules": [],
-    "description": "<p>Concealed emergency transmitter. Its hidden catch takes a DC 25 Perception check to find; pressing it broadcasts a continuous encrypted preset alert to a chosen group out to 100 km. Changing the signal takes a DC 25 Mechanics check, and failing by 5 or more sets the ring off.</p><p><em>Data types N/A.</em></p>",
+    "description": "<p>Concealed emergency transmitter. Its hidden catch takes a DC 25 Perception check to find; pressing it broadcasts a continuous encrypted preset alert to a chosen group out to 100 km. Changing the signal takes a DC 25 Mechanics check, and failing by 5 or more sets the ring off.</p>",
     "stackable": false,
     "size": "fine",
     "grantsUses": [

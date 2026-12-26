@@ -115,7 +115,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you attack as a standard action, choose one, counting your followers with a ranged weapon who see the target: Forward Scouting (as many allies have +2 insight on attacks against it), Group Sniping (you and your followers have +1 on Stealth for each) or Sweep the Area (the same on Perception), until the end of your next turn.</p><p><em>A button for each, pressed with the target still targeted. Followers are counted on the map.</em></p>",
+    "description": "<p>When you attack as a standard action, choose one, counting your followers with a ranged weapon who see the target: Forward Scouting (as many allies have +2 insight on attacks against it), Group Sniping (you and your followers have +1 on Stealth for each) or Sweep the Area (the same on Perception), until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

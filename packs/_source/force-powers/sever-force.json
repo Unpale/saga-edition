@@ -123,7 +123,8 @@
     ],
     "description": "<p>Cut a Force-user off from the Force. The check must equal or exceed the target's Will Defense as well as the fixed DC; the result then decides how hard it is for the target to keep using the Force for a number of hours equal to its Dark Side Score.</p>",
     "range": 12,
-    "needsSight": true
+    "needsSight": true,
+    "onlyOn": "darkSide"
   },
   "effects": [],
   "folder": null,

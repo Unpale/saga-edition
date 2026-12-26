@@ -67,7 +67,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Cha, -2 Con. <strong>Size:</strong> Small. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Fosh.</p><p>Deceptive: may reroll any Deception check, keeping the second result. Healing Glands: always counts as having a medpac or medical kit for Treat Injury, and may use trained-only applications of Treat Injury while untrained.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Cha, -2 Con. <strong>Size:</strong> Small. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Fosh.</p><p>Deceptive: may reroll any Deception check, keeping the second result. Healing Glands: always counts as having a medpac or medical kit for Treat Injury, and may use trained-only applications of Treat Injury while untrained.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

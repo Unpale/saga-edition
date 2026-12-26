@@ -48,7 +48,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, make a Use the Force check against the Will Defense of a target within 12 squares in sight. On success it takes -2 Reflex Defense against you and allies who can hear you until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, make a Use the Force check against the Will Defense of a target within 12 squares in sight. On success it takes -2 Reflex Defense against you and allies who can hear you until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

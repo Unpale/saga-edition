@@ -27,11 +27,13 @@
       {
         "label": "Halve damage from a falling object",
         "dc": 15,
-        "cuts": "half"
+        "cuts": "half",
+        "says": "The damage of the falling object is halved."
       },
       {
         "label": "Guide your descent on a long fall",
-        "dc": 20
+        "dc": 20,
+        "says": "You steer your landing by 1 square for every 60 meters (40 squares) fallen."
       }
     ],
     "adjust": [],

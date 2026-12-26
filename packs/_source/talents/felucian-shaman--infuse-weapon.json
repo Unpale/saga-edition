@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a full-round action, spend a Force Point to infuse an unpowered melee weapon: its damage reduction doubles and lightsabers do not ignore it. When you spend a Force Point on its attack roll, add twice the Force Point roll to damage on a hit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a full-round action, spend a Force Point to infuse an unpowered melee weapon: its damage reduction doubles and lightsabers do not ignore it. When you spend a Force Point on its attack roll, add twice the Force Point roll to damage on a hit.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

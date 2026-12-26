@@ -108,7 +108,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per day, a 10-minute ritual lets you spend Force Points. That day, reroll Perception, Stealth, Farseeing Use the Force checks or attack rolls once per point spent, keeping the second result. Unused rerolls return as Force Points.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per day, a 10-minute ritual lets you spend Force Points. That day, reroll Perception, Stealth, Farseeing Use the Force checks or attack rolls once per point spent, keeping the second result. Unused rerolls return as Force Points.</p>",
     "maxUses": 1,
     "usedCount": 1,
     "forceTalent": false,

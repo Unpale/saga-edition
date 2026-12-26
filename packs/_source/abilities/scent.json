@@ -8,30 +8,7 @@
     "rules": [
       "scent"
     ],
-    "modifiers": [
-      {
-        "target": "skill.survival",
-        "value": 0,
-        "formula": "",
-        "type": "",
-        "condition": "Scent: no penalty from poor visibility",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "skillUse": "survival-track"
-      }
-    ]
+    "modifiers": []
   },
   "flags": {
     "saga-edition": {

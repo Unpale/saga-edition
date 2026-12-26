@@ -2,7 +2,7 @@
   "_id": "sagaW3e5df112d60",
   "name": "Energy Lance",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pike.svg",
   "system": {
     "group": "Advanced Melee Weapons",
     "damage": "2d8",

@@ -38,7 +38,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a full-round action, make a DC 15 Use the Force check to regain one spent Force power.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a full-round action, make a DC 15 Use the Force check to regain one spent Force power.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

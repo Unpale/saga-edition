@@ -138,8 +138,8 @@ export const itemThing = {
 export async function hurtItem(item, now) {
   if ( !item ) return;
   const was = hurtOf(item.flags), destroyed = !!now.destroyed, down = !!now.down || destroyed, hp = figuresOf(item)?.hp ?? Infinity;
-  // (It has no fewer than no hit points.)
-  return item.update({ [`flags.${ID}.object`]: { taken: Math.min(hp, Math.max(now.taken ?? 0, was.taken)), steps: Math.min(SAGA.objectDisabledSteps, Math.max(now.steps ?? 0, was.steps)), destroyed }, ...(down ? { "system.broken": true } : {}),
+  // (It has no fewer than no hit points. Disabled, by whichever road, is the bottom of its track.)
+  return item.update({ [`flags.${ID}.object`]: { taken: Math.min(hp, Math.max(now.taken ?? 0, was.taken)), steps: down ? SAGA.objectDisabledSteps : Math.min(SAGA.objectDisabledSteps, Math.max(now.steps ?? 0, was.steps)), destroyed }, ...(down ? { "system.broken": true } : {}),
     // (Switched on, it is so no more.)
     ...((down && item.system.active) ? { "system.active": false } : {}) });
 }
@@ -148,7 +148,8 @@ export async function hurtItem(item, now) {
 export function trackOf(item) {
   const stats = (item?.isEmbedded && (item.type === "armor")) ? figuresOf(item) : null;
   if ( !stats ) return null;
-  const h = hurtOf(item.flags), at = Math.min(h.steps, SAGA.objectDisabledSteps);
+  // (With no hit points left it is disabled, whatever its steps say.)
+  const h = hurtOf(item.flags), at = (h.taken >= stats.hp) ? SAGA.objectDisabledSteps : Math.min(h.steps, SAGA.objectDisabledSteps);
   return { step: at, fixed: !game.user.isGM || h.destroyed, note: h.destroyed ? I("rowDestroyed") : h.taken ? I("rowHurt", { left: Math.max(0, stats.hp - h.taken), hp: stats.hp }) : "",
     steps: SAGA.conditionTrack.map((x, index) => ({ index, label: (index === SAGA.objectDisabledSteps) ? "SAGA.ItemTarget.bottom" : x.label, active: index === at, passed: index < at })) };
 }
@@ -157,6 +158,8 @@ export function trackOf(item) {
 export async function setTrack(item, step) {
   const h = hurtOf(item?.flags), stats = figuresOf(item);
   if ( !game.user.isGM || !stats || h.destroyed ) return;
+  // (Out of hit points it stays disabled until a repair gives it some.)
+  if ( (h.taken >= stats.hp) && (step < SAGA.objectDisabledSteps) ) return void ui.notifications.warn(I("noneLeft", { item: item.name }));
   const now = setOnTrack(h, step, { hp: stats.hp, broken: !!item.system.broken, stripping: !!item.system.pendingStrip });
   return item.update({ [`flags.${ID}.object`]: { taken: h.taken, steps: now.steps, destroyed: false }, "system.broken": now.broken, ...((now.broken && item.system.active) ? { "system.active": false } : {}) });
 }

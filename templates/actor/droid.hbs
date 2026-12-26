@@ -27,7 +27,7 @@
   <p class="hint droid-traits">{{droid.running.text}}{{#if droid.running.counted}} <strong>{{droid.running.since}}</strong>{{/if}} <button type="button" class="add" data-action="maintainDroid"><i class="fa-solid fa-dice-d20" inert></i> {{localize "SAGA.Skill.endurance"}}</button>
     {{#if droid.running.gm}}<button type="button" class="add" data-action="countRunning" data-tooltip="{{localize 'SAGA.Droid.countTip'}}"><i class="fa-solid fa-clock" inert></i> {{localize (ifThen droid.running.counted "SAGA.Droid.countOff" "SAGA.Droid.countOn")}}</button>{{/if}}</p>
   {{#if droid.running.overdue}}<p class="hint droid-traits warn"><i class="fa-solid fa-triangle-exclamation" inert></i> {{droid.running.overdue}}</p>{{/if}}
-  <p class="hint droid-traits">{{localize (ifThen droid.heuristic "SAGA.Droid.heuristic" "SAGA.Droid.notHeuristic")}} {{localize (ifThen droid.inhibited "SAGA.Droid.inhibited" "SAGA.Droid.notInhibited")}} {{localize "SAGA.Droid.nonliving"}}</p>
+  <p class="droid-traits"><span class="tag" data-tooltip="{{localize (ifThen droid.heuristic 'SAGA.Droid.heuristic' 'SAGA.Droid.notHeuristic')}}">{{localize (ifThen droid.heuristic "SAGA.Droid.tag.heuristic" "SAGA.Droid.tag.basic")}}</span> <span class="tag" data-tooltip="{{localize (ifThen droid.inhibited 'SAGA.Droid.inhibited' 'SAGA.Droid.notInhibited')}}">{{localize (ifThen droid.inhibited "SAGA.Droid.tag.inhibited" "SAGA.Droid.tag.free")}}</span> <span class="tag" data-tooltip="{{localize 'SAGA.Droid.nonliving'}}">{{localize "SAGA.Droid.tag.nonliving"}}</span></p>
   {{/if}}
   {{#each droidSystems}}
   <div class="block-head">

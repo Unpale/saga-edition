@@ -44,7 +44,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+2 on attacks of opportunity made with rifles.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+2 on attacks of opportunity made with rifles.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Weapon Proficiency with the chosen weapon",
+    "requirements": "",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -42,11 +42,14 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Pick the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+    "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSameChoice": [
+      "Weapon Proficiency"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -45,7 +45,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>An ally using an action you granted can reroll any attack or check made during it, keeping the better result.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>An ally using an action you granted can reroll any attack or check made during it, keeping the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

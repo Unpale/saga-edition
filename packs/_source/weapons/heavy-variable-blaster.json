@@ -2,7 +2,7 @@
   "_id": "sagaW929b4a53b9f",
   "name": "Heavy Variable Blaster",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d6",
@@ -95,7 +95,7 @@
       }
     ],
     "rules": [],
-    "description": "<p>As a swift action you set its damage: 3d6, 3d8 (ten times the shots) or 3d10 (twenty times). As a swift action it switches to Ascension mode, firing a tethered dart up to 30 squares that can lift you 12 squares per round or form a zipline. Power pack lasts 500 shots.</p><p><em>Damage in full: Special.</em></p>",
+    "description": "<p>As a swift action you set its damage: 3d6, 3d8 (ten times the shots) or 3d10 (twenty times). As a swift action it switches to Ascension mode, firing a tethered dart up to 30 squares that can lift you 12 squares per round or form a zipline. Power pack lasts 500 shots.</p>",
     "arc": false,
     "damageTypeAlt": "",
     "damageTypeMode": "",

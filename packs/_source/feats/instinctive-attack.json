@@ -45,7 +45,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you spend a Force Point on an attack with a proficient weapon, reroll the attack and keep the better result, then add the Force Point die.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you spend a Force Point on an attack with a proficient weapon, reroll the attack and keep the better result, then add the Force Point die.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

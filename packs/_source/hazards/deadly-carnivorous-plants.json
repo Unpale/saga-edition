@@ -33,7 +33,8 @@
         "dc": 24,
         "requires": "",
         "text": "As part of a move action, passes within 3 squares without setting the plant off.",
-        "ends": false
+        "ends": false,
+        "cuts": "all"
       },
       {
         "skill": "knowledgeLifeSciences",

@@ -49,7 +49,7 @@
       "treatInjury"
     ],
     "rules": [],
-    "description": "<p>Use your Use the Force modifier in place of Treat Injury, and count as trained in Treat Injury. You can give first aid and treat disease, poison and radiation without a medical kit or medpac.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Use your Use the Force modifier in place of Treat Injury, and count as trained in Treat Injury. You can give first aid and treat disease, poison and radiation without a medical kit or medpac.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

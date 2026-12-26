@@ -2,7 +2,7 @@
   "_id": "sagaW73e3bf3b326",
   "name": "Sonic Disruptor",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol.svg",
   "system": {
     "group": "Pistols",
     "damage": "2d6",

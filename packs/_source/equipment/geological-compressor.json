@@ -2,7 +2,7 @@
   "_id": "sagaEe4db8c40bcf",
   "name": "Geological Compressor",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-tools.svg",
   "system": {
     "category": "Tools",
     "implant": "",

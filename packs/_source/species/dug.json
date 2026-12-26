@@ -112,7 +112,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Cha. <strong>Size:</strong> Small. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Dug.</p><p>Athletic: may reroll Climb and Jump checks, keeping the second result, and may take 10 on Climb and Jump even when distracted or threatened.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Cha. <strong>Size:</strong> Small. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Dug.</p><p>Athletic: may reroll Climb and Jump checks, keeping the second result, and may take 10 on Climb and Jump even when distracted or threatened.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

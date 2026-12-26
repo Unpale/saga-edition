@@ -44,7 +44,7 @@
     "chosenDefense": "reflex",
     "modifiers": [],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Str. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Neimoidian.</p><p>Conditional Bonus Feats: Skill Focus (Deception) if trained in Deception, and Skill Focus (Persuasion) if trained in Persuasion.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Str. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Neimoidian.</p><p>Conditional Bonus Feats: Skill Focus (Deception) if trained in Deception, and Skill Focus (Persuasion) if trained in Persuasion.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -19,7 +19,7 @@
     "rules": [
       "sprint"
     ],
-    "description": "<p>When you run you move up to five times your speed instead of four.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>When you run you move up to five times your speed instead of four.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

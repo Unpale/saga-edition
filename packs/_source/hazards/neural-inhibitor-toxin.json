@@ -1,0 +1,76 @@
+{
+  "_id": "sagaHzq4ne01a7c2",
+  "name": "Neural Inhibitor Toxin",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "cl": 0,
+    "keywords": [
+      "Artificial",
+      "Poison"
+    ],
+    "environment": "Poisons",
+    "trigger": "A living creature is hit by a neural inhibitor's dart.",
+    "attack": 5,
+    "defense": "fortitude",
+    "damage": "",
+    "halfOnMiss": false,
+    "steps": -1,
+    "persistent": true,
+    "prone": false,
+    "effect": "",
+    "missEffect": "",
+    "recurs": "turnStart",
+    "recurrence": "At the start of each of the target's turns until treated, or until it falls unconscious.",
+    "initiative": null,
+    "endsOnMiss": false,
+    "livingOnly": true,
+    "ignoresEquipment": true,
+    "ignoresDR": true,
+    "ignoresSR": true,
+    "skills": [
+      {
+        "skill": "treatInjury",
+        "dc": 20,
+        "requires": "Medical kit",
+        "text": "Treats the poison.",
+        "ends": true
+      }
+    ],
+    "special": "",
+    "description": "<p>The dart's neurotoxin. Each time it fails, its next attack is 1 better.</p>",
+    "kinds": [
+      "poison"
+    ],
+    "grade": null,
+    "staysOnMiss": true,
+    "endsAtBottom": true,
+    "riders": [
+      {
+        "on": "miss",
+        "margin": 0,
+        "label": "its next attack is better",
+        "statuses": [],
+        "blocksActions": [],
+        "rules": [],
+        "immune": [],
+        "sizeUnder": "",
+        "target": "",
+        "value": 0,
+        "lasts": 0,
+        "lastsDice": "",
+        "steps": 0,
+        "persistent": false,
+        "damage": "",
+        "prone": false,
+        "kills": false,
+        "final": false,
+        "move": 0,
+        "moveWay": "",
+        "setsHazard": "",
+        "attackMore": 1,
+        "addsUp": true
+      }
+    ]
+  }
+}

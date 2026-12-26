@@ -122,7 +122,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Allies within 6 squares gain +5 Force bonus on checks to escape grapples or immobilizing hazards. Spend a Force Point as a reaction to negate forced movement on an ally within 6 squares.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Allies within 6 squares gain +5 Force bonus on checks to escape grapples or immobilizing hazards. Spend a Force Point as a reaction to negate forced movement on an ally within 6 squares.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

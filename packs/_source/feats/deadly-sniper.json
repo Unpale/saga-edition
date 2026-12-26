@@ -71,7 +71,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Ranged attacks against a target unaware of you gain +2 on the attack roll, and the first such attack each turn deals +1 die of damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Ranged attacks against a target unaware of you gain +2 on the attack roll, and the first such attack each turn deals +1 die of damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

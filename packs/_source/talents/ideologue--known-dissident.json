@@ -50,7 +50,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, make a Persuasion check against the Will Defense of an opponent who can hear and understand you. On success it cannot attack you or your vehicle until your next turn; +5 if higher level. Ends if it is attacked. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, make a Persuasion check against the Will Defense of an opponent who can hear and understand you. On success it cannot attack you or your vehicle until your next turn; +5 if higher level. Ends if it is attacked. Mind-affecting.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

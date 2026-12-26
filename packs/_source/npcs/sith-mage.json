@@ -91,7 +91,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Medium Human Noble 6/Jedi 1/Sith Apprentice 1</p><p>Dark Side Score 15</p><ul><li>Feat not in the compendium: Force TrainingH (3)</li><li>Carries: Robes</li></ul>"
+    "notes": "<p>Medium Human Noble 6/Jedi 1/Sith Apprentice 1</p><p>Dark Side Score 15</p><ul><li>Feat: Force TrainingH (3)</li><li>Carries: Robes</li></ul>"
   },
   "prototypeToken": {
     "name": "Sith Mage",
@@ -484,7 +484,7 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -525,7 +525,7 @@
         "rules": [
           "forceSensitivity"
         ],
-        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -660,7 +660,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -758,7 +758,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you spend a Force Point to add to an attack roll, skill check or ability check, roll d8s instead of d6s.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>When you spend a Force Point to add to an attack roll, skill check or ability check, roll d8s instead of d6s.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -796,7 +796,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -834,7 +834,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -872,7 +872,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1053,7 +1053,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a full-round action, make a DC 15 Use the Force check to regain one spent Force power.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>As a full-round action, make a DC 15 Use the Force check to regain one spent Force power.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,
@@ -1134,7 +1134,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>As a standard action, spend a Force Point to create an illusion and make a Use the Force check; viewers whose Will Defense it exceeds believe it until they interact with it. Lasts minutes equal to your heroic level. Size penalties: -1 Huge, -2 Gargantuan, -5 Colossal, -10 Colossal (Frigate) or larger. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, spend a Force Point to create an illusion and make a Use the Force check; viewers whose Will Defense it exceeds believe it until they interact with it. Lasts minutes equal to your heroic level. Size penalties: -1 Huge, -2 Gargantuan, -5 Colossal, -10 Colossal (Frigate) or larger. Mind-affecting.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,
@@ -1232,7 +1232,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per day, use a Force power that takes a standard or move action as a swift action.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per day, use a Force power that takes a standard or move action as a swift action.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,
@@ -2526,7 +2526,7 @@
       "_id": "de3baa6329c03c70",
       "name": "Hold-Out Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol-holdout.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d4",
@@ -2630,7 +2630,7 @@
       "_id": "72829b055e830b73",
       "name": "Sith Sword",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/sword.svg",
       "system": {
         "group": "Simple Weapons",
         "damage": "1d8",
@@ -2788,7 +2788,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p><p><em>Applied automatically: the Force tab shows how many powers your suite may hold.</em></p>",
+        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -2802,7 +2802,7 @@
       "_id": "fb45795715b05b4b",
       "name": "Sith Talisman",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-artifact.svg",
       "system": {
         "category": "Sith Artifacts",
         "implant": "",

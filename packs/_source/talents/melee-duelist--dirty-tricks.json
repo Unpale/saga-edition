@@ -41,7 +41,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Feint with Deception as two swift actions against an opponent you threaten.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Feint with Deception as two swift actions against an opponent you threaten.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

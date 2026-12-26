@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a reaction, make a lightsaber attack against a creature whose non-area melee attack you just negated with Block.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a reaction, make a lightsaber attack against a creature whose non-area melee attack you just negated with Block.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

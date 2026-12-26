@@ -2,7 +2,7 @@
   "_id": "sagaEe6b5847e6ed",
   "name": "Celegian Life-Support Chamber",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-life-support.svg",
   "system": {
     "category": "Life Support",
     "implant": "",

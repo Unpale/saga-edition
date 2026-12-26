@@ -36,7 +36,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Use Assault Tactics, Deployment Tactics or Field Tactics as a swift action instead of a move action.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>Use Assault Tactics, Deployment Tactics or Field Tactics as a swift action instead of a move action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

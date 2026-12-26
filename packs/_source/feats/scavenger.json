@@ -43,7 +43,7 @@
     "rules": [
       "scavenger"
     ],
-    "description": "<p>Spend 1 hour scavenging vehicles or objects and make a Perception check: you gain raw materials worth the result x 30 credits toward building one object. One object at a time, and only once per object.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Spend 1 hour scavenging vehicles or objects and make a Perception check: you gain raw materials worth the result x 30 credits toward building one object. One object at a time, and only once per object.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -41,7 +41,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Use your Knowledge (Bureaucracy) modifier for Gather Information checks, counting as trained. Any Gather Information reroll you are entitled to applies to that check instead.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Use your Knowledge (Bureaucracy) modifier for Gather Information checks, counting as trained. Any Gather Information reroll you are entitled to applies to that check instead.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

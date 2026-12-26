@@ -2,7 +2,7 @@
   "_id": "sagaW09ac8ae1516",
   "name": "Pulse-Wave Pistol",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol.svg",
   "system": {
     "group": "Pistols",
     "damage": "2d6",

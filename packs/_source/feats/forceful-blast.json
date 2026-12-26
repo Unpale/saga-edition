@@ -45,7 +45,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When a grenade or thermal detonator damages a Large or smaller creature and the attack roll also meets its Fortitude Defense, move it 1 square as a free action. Works on every eligible creature damaged. Not grabbed or grappled targets, and not into solid objects or occupied squares.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When a grenade or thermal detonator damages a Large or smaller creature and the attack roll also meets its Fortitude Defense, move it 1 square as a free action. Works on every eligible creature damaged. Not grabbed or grappled targets, and not into solid objects or occupied squares.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

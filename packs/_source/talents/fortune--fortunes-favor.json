@@ -39,7 +39,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you score a critical hit you gain a free standard action, which must be used before your turn ends.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+    "description": "<p>When you score a critical hit you gain a free standard action, which must be used before your turn ends.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

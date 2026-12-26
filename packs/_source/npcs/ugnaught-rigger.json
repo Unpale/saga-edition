@@ -68,7 +68,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Small Ugnaught Nonheroic 6</p><p>Special actions: Mechanical Savant</p><ul><li>Species not in the compendium: Ugnaught</li><li>Carries: Worker's Clothes</li></ul>"
+    "notes": "<p>Small Ugnaught Nonheroic 6</p><p>Special actions: Mechanical Savant</p><ul><li>Species: Ugnaught</li><li>Carries: Worker's Clothes</li></ul>"
   },
   "prototypeToken": {
     "name": "Ugnaught Rigger",
@@ -274,7 +274,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -338,7 +338,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -376,7 +376,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -412,7 +412,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -450,7 +450,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -488,7 +488,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -506,7 +506,7 @@
       "_id": "65b03c320b9431be",
       "name": "Heavy Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol-heavy.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d8",
@@ -588,7 +588,7 @@
       "_id": "5de0ce24cf8f8338",
       "name": "Comlink, Short-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",
@@ -639,7 +639,7 @@
       "_id": "fc797470e251eab5",
       "name": "Utility Belt",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-tools.svg",
       "system": {
         "category": "Tools",
         "implant": "",
@@ -653,8 +653,8 @@
         "hands": 1,
         "container": "",
         "availability": [],
-        "isContainer": false,
-        "capacity": 0,
+        "isContainer": true,
+        "capacity": 5,
         "action": "",
         "actionTimes": 1,
         "grantsFeats": [],
@@ -675,7 +675,43 @@
         "description": "<p>A belt of ten pouches, each holding up to 0.5 kg. As sold it holds three ration packs, a medpac, a tool kit, a power pack, an energy cell, a glow rod, a short-range comlink and a liquid cable dispenser with a small grappling hook.</p>",
         "stackable": false,
         "size": "tiny",
-        "hazard": ""
+        "hazard": "",
+        "slots": 10,
+        "slotWeight": 0.5,
+        "comesWith": [
+          {
+            "name": "Ration Pack",
+            "count": 3
+          },
+          {
+            "name": "Medpac",
+            "count": 1
+          },
+          {
+            "name": "Tool Kit",
+            "count": 1
+          },
+          {
+            "name": "Power Pack",
+            "count": 1
+          },
+          {
+            "name": "Energy Cell",
+            "count": 1
+          },
+          {
+            "name": "Glow Rod",
+            "count": 1
+          },
+          {
+            "name": "Comlink, Short-Range",
+            "count": 1
+          },
+          {
+            "name": "Liquid Cable Dispenser (15 meters)",
+            "count": 1
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -773,7 +809,7 @@
           }
         ],
         "effects": [],
-        "description": "<p>Ability modifiers: +2 Con, +2 Int, -2 Dex, -2 Cha. Size: Small. Speed: 4 squares. Languages: Ugnaught. Conditional Bonus Feat: Skill Focus (Endurance) if trained in Endurance. Mechanical Savant: once per encounter, a Mechanics or Use Computer check that takes a standard action takes a swift action instead. Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show on the rolls they can affect.</p>",
+        "description": "<p>Ability modifiers: +2 Con, +2 Int, -2 Dex, -2 Cha. Size: Small. Speed: 4 squares. Languages: Ugnaught. Conditional Bonus Feat: Skill Focus (Endurance) if trained in Endurance. Mechanical Savant: once per encounter, a Mechanics or Use Computer check that takes a standard action takes a swift action instead. Other traits show on the rolls they can affect.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

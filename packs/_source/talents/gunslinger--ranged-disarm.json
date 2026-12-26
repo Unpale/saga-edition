@@ -30,7 +30,7 @@
     "rules": [
       "rangedDisarm"
     ],
-    "description": "<p>You can disarm with a ranged attack, and a failed attempt gives your opponent no free attack.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>You can disarm with a ranged attack, and a failed attempt gives your opponent no free attack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

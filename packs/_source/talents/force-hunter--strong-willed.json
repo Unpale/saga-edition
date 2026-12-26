@@ -43,7 +43,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Add your class level to your Will Defense against Use the Force checks.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Add your class level to your Will Defense against Use the Force checks.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

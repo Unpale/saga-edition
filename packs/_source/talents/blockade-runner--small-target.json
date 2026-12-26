@@ -21,7 +21,7 @@
     "rules": [
       "smallTarget"
     ],
-    "description": "<p>Piloting a Colossal or smaller vehicle, capital ship weapons with a -20 penalty against it score a critical on a natural 20 only if the total would hit; otherwise normal damage.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>Piloting a Colossal or smaller vehicle, capital ship weapons with a -20 penalty against it score a critical on a natural 20 only if the total would hit; otherwise normal damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

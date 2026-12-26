@@ -40,7 +40,7 @@
     "rules": [
       "fullThrottle"
     ],
-    "description": "<p>Take 10 on Pilot checks to increase vehicle speed. All-out movement moves your vehicle five times its speed instead of four.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Take 10 on Pilot checks to increase vehicle speed. All-out movement moves your vehicle five times its speed instead of four.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -46,7 +46,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per day, instead of raging, gain a +5 bonus to Will Defense until the end of the encounter. This uses your Rage for the day.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per day, instead of raging, gain a +5 bonus to Will Defense until the end of the encounter. This uses your Rage for the day.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

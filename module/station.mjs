@@ -20,6 +20,9 @@ const D = (key, data) => data ? game.i18n.format(`SAGA.Danger.${key}`, data) : g
 let panel = null, wipeRounds = SAGA.consoleWipe;
 const where = () => game.settings.get(ID, "stationPlace") ?? {};
 
+/** Whether anything of somebody here, or of the players' characters, goes by whose computers these are (an XCalq stealth pack does). */
+const sideMatters = scene => [...new Set([...scene.tokens.map(t => t.actor), ...game.actors.filter(a => a.hasPlayerOwner)])].some(a => a?.system?.modifiers?.reminders?.some(r => [...(r.when ?? []), ...(r.whenAny ?? []), ...(r.unless ?? [])].includes("allianceSystem")));
+
 export function openStation() {
   if ( panel ) return closeStation();
   if ( !canvas?.scene ) return;
@@ -27,9 +30,10 @@ export function openStation() {
   panel.id = "saga-stationpanel";
   panel.className = "saga saga-dialog saga-attack";
   document.body.append(panel);
-  const at = where();
-  panel.style.left = `${Math.min(Math.max(0, at.left ?? 110), window.innerWidth - 80)}px`;
-  panel.style.top = `${Math.min(Math.max(0, at.top ?? 90), window.innerHeight - 60)}px`;
+  // Dragged nowhere yet, it stands beside the sidebar: clear of the toolbar's list and of the clock.
+  const at = where(), side = document.getElementById("ui-right")?.getBoundingClientRect(), edge = (side?.width ? side.left : window.innerWidth) - panel.offsetWidth - 12;
+  panel.style.left = `${Math.min(Math.max(0, at.left ?? edge), window.innerWidth - 80)}px`;
+  panel.style.top = `${Math.min(Math.max(0, at.top ?? 16), window.innerHeight - 60)}px`;
   showLines(true);
   refreshStation();
 }
@@ -43,7 +47,7 @@ export function refreshStation() {
   const st = stationOf(scene), left = st.alarm ? st.alarm.end - game.time.worldTime : 0, list = consolesOf(scene);
   panel.innerHTML = `<div class="top"><i class="fa-solid fa-grip-vertical grip" inert></i><b>${esc(K("station"))}</b><button type="button" class="fold" data-close aria-label="${esc(K("close"))}"><i class="fa-solid fa-xmark" inert></i></button></div>
     <h4>${esc(K("level"))}</h4><div class="chips level">${chip(false, `data-cl="-1" aria-label="${esc(K("lower"))}"`, "−")}<span class="cl">${st.cl}</span>${chip(false, `data-cl="1" aria-label="${esc(K("higher"))}"`, "+")}<small>${esc(K("dcs", { medium: dcOf(scene, "medium"), moderate: dcOf(scene, "moderate"), hard: dcOf(scene, "hard") }))}</small></div>
-    <h4>${esc(K("whose"))}</h4><div class="chips">${["", "alliance"].map(k => chip((st.owner ?? "") === k, `data-owner="${k}"`, esc(K(`owner.${k || "other"}`)))).join("")}</div>
+    ${(st.owner || sideMatters(scene)) ? `<h4>${esc(K("whose"))}</h4><div class="chips">${["", "alliance"].map(k => chip((st.owner ?? "") === k, `data-owner="${k}"`, esc(K(`owner.${k || "other"}`)))).join("")}</div>` : ""}
     <h4>${esc(K("alert"))}</h4><div class="chips">${[0, 1, 2].map(i => chip(st.alert === i, `data-alert="${i}"`, esc(K(`alerts.${i}`)))).join("")}</div>
     <h4>${esc(K("alarm"))}</h4>${st.alarm ? `<div class="chips"><span class="left">${esc((left > 0) ? leftText(left) : K("here"))}</span><small>${esc(K((st.alarm.level === 1) ? "techniciansCome" : "guardsCome"))}</small>${chip(false, "data-hush", esc(K("callOff")))}</div>`
       : `<div class="chips">${[1, 2, 3].map(i => chip(false, `data-alarm="${i}"`, esc(K("alarmLevel", { n: i })))).join("")}</div>`}

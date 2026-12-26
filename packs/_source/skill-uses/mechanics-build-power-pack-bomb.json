@@ -59,6 +59,16 @@
         "atMargin": 0,
         "atFailBy": 10
       }
+    ],
+    "fails": [
+      {
+        "by": 1,
+        "text": "With a timing device, it goes off at once."
+      },
+      {
+        "by": 10,
+        "text": "It goes off at once."
+      }
     ]
   }
 }

@@ -4,9 +4,11 @@
   "type": "feat",
   "img": "icons/svg/book.svg",
   "system": {
-    "prerequisites": [],
+    "prerequisites": [
+      "Vehicular Combat"
+    ],
     "grantsFeats": [],
-    "requirements": "Vehicular Combat and trained in Pilot (or Gunnery Specialist, limited to [Gunner] maneuvers)",
+    "requirements": "",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -26,7 +28,15 @@
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSkills": [
+      "pilot"
+    ],
+    "needInstead": {
+      "names": [
+        "Gunnery Specialist"
+      ]
+    }
   },
   "effects": [],
   "folder": null,

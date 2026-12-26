@@ -38,7 +38,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a move action, make a DC 15 Knowledge (Tactics) check. You and allies gain +1 on attacks against flanked opponents or +1 Reflex Defense against attacks of opportunity until your next turn. +2 if you have Born Leader or Battle Analysis.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a move action, make a DC 15 Knowledge (Tactics) check. You and allies gain +1 on attacks against flanked opponents or +1 Reflex Defense against attacks of opportunity until your next turn. +2 if you have Born Leader or Battle Analysis.</p>",
     "effects": [
       {
         "label": "Flank attack: allies",

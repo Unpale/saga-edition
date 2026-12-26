@@ -45,7 +45,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Gain a +2 bonus on attacks of opportunity made with ranged weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Gain a +2 bonus on attacks of opportunity made with ranged weapons.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

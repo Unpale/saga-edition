@@ -34,7 +34,9 @@
         "dc": 14,
         "requires": "",
         "text": "Notices the trap in advance; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "mechanics",
@@ -48,7 +50,13 @@
         "dc": 19,
         "requires": "",
         "text": "Works out what creature the trap is meant for; +1 bonus to spot that creature for 1 hour.",
-        "ends": false
+        "ends": false,
+        "helps": 1,
+        "helpsWith": [
+          "perception"
+        ],
+        "stays": "hour",
+        "helpsNote": "to spot the creature the trap was set for"
       }
     ],
     "special": "",

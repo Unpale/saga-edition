@@ -2,7 +2,7 @@
   "_id": "sagaWc7ec28cfb66",
   "name": "Datadagger",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/knife.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d4",

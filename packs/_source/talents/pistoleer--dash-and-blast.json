@@ -57,7 +57,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a full-round action wielding two pistols, move up to twice your speed and make a ranged attack with each pistol, with the usual two-weapon penalties.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a full-round action wielding two pistols, move up to twice your speed and make a ranged attack with each pistol, with the usual two-weapon penalties.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

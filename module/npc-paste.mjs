@@ -163,7 +163,7 @@ export const lacks = block => [!block.name ? "name" : "", !block.classes.length 
 const abilityBase = text => norm(String(text).replace(/\s*\(.*$/, "").replace(/\s*[+-]?\d+(?:\s*squares?)?$/i, ""));
 const NOTHING_TO_MAKE = new Set(["autofire", "bonus feat", "bonus trained skill", "bonus talent", "conditional bonus feat", "natural armor", "radiation immunity", "damage reduction"]);
 const MODES = { walking: "", flying: "fly", swimming: "swim", climbing: "climb", burrowing: "burrow", fly: "fly", swim: "swim", climb: "climb", burrow: "burrow", walk: "" };
-const ALIAS = new Map(Object.entries({ "comlink": "comlink short range", "datapad": "standard datapad", "medpacs": "medpac", "utility belt with medpac": "utility belt", "binder cuffs": "binder cuffs", "near human": "human" }));
+const ALIAS = new Map(Object.entries({ "comlink": "comlink short range", "datapad": "standard datapad", "medpacs": "medpac", "utility belt": "utility belt standard", "utility belt with medpac": "utility belt standard", "binder cuffs": "binder cuffs", "near human": "human" }));
 const NATURAL = [[/bite|fang|jaw|beak|gore|horn|tusk|sting|spine|talon|mandible|pincer|quill/i, "piercing"], [/claw|rake|slash/i, "slashing"]];
 const TOKEN = { large: 2, huge: 3, gargantuan: 4, colossal: 6 };
 const SENSES = { "low-light vision": "lowLightVision", darkvision: "darkvision", scent: "scent", tremorsense: "tremorsense", "motion vision": "motionVision", "force sight": "forceSight", "heat sense": "heatSense", "limited vision": "limitedVision", blind: "sightless" };

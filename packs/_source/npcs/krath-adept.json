@@ -266,7 +266,7 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -307,7 +307,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -345,7 +345,7 @@
         "rules": [
           "forceSensitivity"
         ],
-        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -405,7 +405,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p><p><em>Applied automatically: the Force tab shows how many powers your suite may hold.</em></p>",
+        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -443,7 +443,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -479,7 +479,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -517,7 +517,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -555,7 +555,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -600,7 +600,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Once per encounter, when spending a Force Point on an act that would raise your Dark Side Score, treat the die as its maximum.</p><p><em>Offered when a Force Point is spent from a roll's card. Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per encounter, when spending a Force Point on an act that would raise your Dark Side Score, treat the die as its maximum.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,
@@ -668,7 +668,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Once per encounter, as a swift action, add 1 die of damage to a damaging Force power or extend a ranged power's range by 6 squares. The power gains the [Dark Side] descriptor.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per encounter, as a swift action, add 1 die of damage to a damaging Force power or extend a ranged power's range by 6 squares. The power gains the [Dark Side] descriptor.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,
@@ -886,7 +886,7 @@
       "_id": "6ad7988b12f77213",
       "name": "Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d6",
@@ -968,7 +968,7 @@
       "_id": "4ffd5bcd352d0579",
       "name": "Short Sword",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/sword.svg",
       "system": {
         "group": "Simple Weapons",
         "damage": "1d6",
@@ -1038,7 +1038,7 @@
       "_id": "b5b9576f5b8f05e7",
       "name": "Standard Datapad",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-computer.svg",
       "system": {
         "category": "Computers and Storage",
         "implant": "",
@@ -1088,7 +1088,7 @@
       "_id": "d61978be40123102",
       "name": "Comlink, Short-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",

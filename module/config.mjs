@@ -648,7 +648,7 @@ SAGA.droidFit = {
 SAGA.droidWork = { reprogram: { skillPackage: 100, package: 1000, featPenalty: -5, featMinutes: 30 }, transfer: { same: 20, degree: 25, other: 35, intDc: 15, intLoss: "1d6" }, quirk: { forGood: 10, backIn: "1d12", softwareDc: 30 } };
 /** Systems put on and taken off by a use of their own (its key), and not by the checks of their category: a droid system's `fitBy`. */
 SAGA.droidFitBy = { restrainingBolt: "mechanics-attach-or-remove-restraining-bolt" };
-SAGA.droidUses = { mechanics: "mechanics-modify-droid", useComputer: "usecomputer-install-droid-processor", maintenance: "endurance-droid-maintenance" };
+SAGA.droidUses = { mechanics: "mechanics-modify-droid", useComputer: "usecomputer-install-droid-processor", softQuirk: "usecomputer-remove-software-quirk", maintenance: "endurance-droid-maintenance" };
 /** The kinds of appendage, and the unarmed damage of each on a droid of each size ("-": it cannot strike). */
 SAGA.appendages = ["probe", "instrument", "tool", "claw", "hand"];
 /** A quick-release coupling: what swapping a part of its kind takes (no check). */
@@ -784,6 +784,9 @@ SAGA.gravity = {
     easedBy: "steadyInZeroGravity", eased: [{ target: "attack.all", value: -2 }, { target: "skill.all", value: -2 }] }
 };
 /** The penalties a gravity gives a creature with these rules: none to one used to it, the eased ones to one that has made its check (`easedBy`). */
+/** What a check made in answer to a hazard may take away of it (see answeredBy in hazards.mjs). */
+SAGA.hazardCuts = ["", "half", "all", "lesser", "collision", "fall", "fallOnce", "defense", "rest", "prone", "move"];
+
 SAGA.gravityPenalties = (key, rules) => { const g = SAGA.gravity[key]; return (!g || rules.has("gravityAdapted") || rules.has(`${key}GravityNative`)) ? [] : rules.has(g.easedBy) ? g.eased : g.penalties; };
 
 SAGA.wielderStates = ["fightingDefensively", "armorNone", "armorLight", "armorMedium", "armorHeavy", "armorAny", "armorLightOrNone", "shieldUp",
@@ -853,7 +856,7 @@ SAGA.wallSubstances = {
 SAGA.objectDisabledSteps = 5;
 /** Which result stands after a reroll or a roll of two dice. */
 /** Weapon groups by what the weapons in them are, in lower case: read from the weapons there are once the world is up (module/registry.mjs). */
-SAGA.groupsOf = { exotic: new Set(), lightsaber: new Set() };
+SAGA.groupsOf = { exotic: new Set(), exoticMelee: new Set(), lightsaber: new Set() };
 SAGA.keepChoices = ["second", "better", "either", "add"];
 /** How often a modifier's option may be used. "item" shares the uses counted on the item itself. */
 SAGA.usePeriods = ["", "item", "encounter", "day", "round", "turn"];
@@ -970,6 +973,8 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   "use.dc", "use.failBy", "use.noNeeds", "use.repeat",
   // A jump counts as made with a running start (the value: up to so many squares; 1: any distance); squares added to what a jump clears.
   "use.runUp", "use.squares",
+  // Squares of distance that take nothing off a use; a bonus on it for each Force Point its quarry has; the rounds a breath is held without a check, so many times more.
+  "use.squaresFree", "use.perForcePoint", "breath.times",
   // A DC that something of a creature, a thing or a craft sets for a check made on it (onlyFor: the uses or the skill). What heals the living heals droids too (onlyFor: the powers).
   "checkDc", "effect.alsoDroids",
   // ... the minutes it takes, or half its time; it cannot fail; its penalties left out; more tries on one creature; steps on the track it gives,

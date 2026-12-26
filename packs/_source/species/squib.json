@@ -113,7 +113,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Squibbian.</p><p>Natural Diplomat: +5 species bonus on Persuasion checks to Haggle; Persuasion is always a class skill. Tech Savvy: may reroll Knowledge (Technology), keeping the second result, and is not limited to Common Knowledge when untrained. Weapon Familiarity: treats the Squib Tensor Rifle as a rifle rather than an exotic weapon.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus class skills can be trained whatever the character's classes. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Squibbian.</p><p>Natural Diplomat: +5 species bonus on Persuasion checks to Haggle; Persuasion is always a class skill. Tech Savvy: may reroll Knowledge (Technology), keeping the second result, and is not limited to Common Knowledge when untrained. Weapon Familiarity: treats the Squib Tensor Rifle as a rifle rather than an exotic weapon.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

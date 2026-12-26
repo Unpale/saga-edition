@@ -2,7 +2,7 @@
   "_id": "sagaW3c48f022470",
   "name": "Archaic Lightfoil",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/lightsaber.svg",
   "system": {
     "group": "Lightsabers",
     "damage": "2d8",

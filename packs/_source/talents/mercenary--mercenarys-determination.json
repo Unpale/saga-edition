@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a free action on your turn, spend a Force Point to double your speed for 1 round. Wait 5 rounds between uses.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a free action on your turn, spend a Force Point to double your speed for 1 round. Wait 5 rounds between uses.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

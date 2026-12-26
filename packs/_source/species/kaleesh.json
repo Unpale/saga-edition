@@ -85,7 +85,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Con, +2 Cha, -2 Dex, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Kaleesh.</p><p>Conditional bonus feat: Skill Focus (Survival) while trained in Survival. Darkvision: ignores all concealment from darkness, but sees no color in total darkness. Driven: +5 species bonus to Will Defense against mind-affecting effects. Persistent: may reroll Endurance checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Con, +2 Cha, -2 Dex, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Kaleesh.</p><p>Conditional bonus feat: Skill Focus (Survival) while trained in Survival. Darkvision: ignores all concealment from darkness, but sees no color in total darkness. Driven: +5 species bonus to Will Defense against mind-affecting effects. Persistent: may reroll Endurance checks, keeping the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

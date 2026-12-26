@@ -99,7 +99,7 @@ SAGA.options.heirloomItems = true;
 eq("heirlooms on: the choice is offered", HL.heirloomFields(heir, "none").includes("name=\"heirloom\""), true);
 eq("saber lock is listed only with its rule", src("skill-uses/initiative-saber-lock").system.onlyWithRule, "saberLock");
 const en = JSON.parse(fs.readFileSync(`${sys}/lang/en.json`, "utf8")).SAGA.Settings;
-for ( const key of ["heirloomItems", "simpleDroids", "saberLock", "droidQuirks", "shipUpkeep", "backgrounds"] ) eq(`${key} is named an optional rule`, en[key].name.startsWith("Optional rule: "), true);
+for ( const key of ["heirloomItems", "simpleDroids", "saberLock", "droidQuirks", "shipUpkeep", "backgrounds"] ) eq(`${key} is named an optional rule`, en[key].name.startsWith("Optional Rule: "), true);
 
 // An ability check has no level in it (Core Rulebook, Abilities): none of the places that make one adds half the level.
 for ( const file of ["sheets/actor-sheet", "challenge-run", "temptation", "dangers", "recovery", "hazards", "contest"] ) {
@@ -108,7 +108,7 @@ for ( const file of ["sheets/actor-sheet", "challenge-run", "temptation", "dange
 }
 const CT = await load("contest");
 eq("a Strength check against being moved: Strength, attack bonus, size", CT.strengthBonus({ halfLevel: 4, str: 3, bab: 6, size: "large" }, { large: 5 }), 14);
-for ( const key of ["destinies", "apprentices"] ) eq(`${key} is named an optional rule`, en[key].name.startsWith("Optional rule: "), true);
+for ( const key of ["destinies", "apprentices"] ) eq(`${key} is named an optional rule`, en[key].name.startsWith("Optional Rule: "), true);
 for ( const [file, fort, will] of [["beck-tori", 13, 11], ["kkayeh-dreambeast", 8, 8]] ) { const d = src(`npcs/${file}`).system.defenses; eq(`${file}: printed defenses`, [d.fortitude.misc, d.will.misc], [fort, will]); }
 
 //END

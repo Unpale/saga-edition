@@ -37,7 +37,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While wielding a lightsaber, spend a Force Point as a swift action to make an opponent flat-footed against your next lightsaber attack this turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>While wielding a lightsaber, spend a Force Point as a swift action to make an opponent flat-footed against your next lightsaber attack this turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

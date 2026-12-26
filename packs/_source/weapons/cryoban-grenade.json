@@ -2,7 +2,7 @@
   "_id": "sagaW2377229d9d2",
   "name": "CryoBan Grenade",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/grenade.svg",
   "system": {
     "group": "Grenades",
     "damage": "3d6",
@@ -54,8 +54,16 @@
         "group": "",
         "addTo": "",
         "text": "Coated by {source}'s CryoBan grenade: your speed is 2 squares until the end of your next turn.",
-        "modifiers": [],
-        "action": ""
+        "modifiers": [
+          {
+            "target": "speed.cap",
+            "value": 2
+          }
+        ],
+        "action": "",
+        "trigger": "landed",
+        "triggerDefense": "fortitude",
+        "theirClock": true
       }
     ],
     "rules": [],

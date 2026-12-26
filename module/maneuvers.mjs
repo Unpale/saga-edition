@@ -20,7 +20,7 @@ import { takeAction } from "./turn.mjs";
 import { allOutTimes, intoWall } from "./craftrules.mjs";
 import { apart, craftToken, around, sizeRank, tierAt, change, putOn, craftEffect, under, moveSpots, nearestSpot, spaceIn } from "./fleet.mjs";
 import { fireWeapon, targeted, pickWeapon, offerShots, nearer, rejudge } from "./gunnery.mjs";
-import { vehicleView, crewNumbers, occupantOf, isVehicle, crewCheck, settle, collide, crewManeuvers } from "./vehicle.mjs";
+import { squaresText, vehicleView, crewNumbers, occupantOf, isVehicle, crewCheck, settle, collide, crewManeuvers } from "./vehicle.mjs";
 import { relay } from "./relay.mjs";
 
 const ID = "saga-edition";
@@ -48,7 +48,7 @@ export function mayDogfight(vehicle, target, within = 1) {
   if ( !isVehicle(them) || !here || (vehicle.system.scale !== "starship") || (target.parent !== here.parent) ) return true;
   const n = apart(spaceIn(here), spaceIn(target));
   if ( n <= within ) return true;
-  ui.notifications.warn(V("refuse.dogfightFar", { name: them.name, n, within }));
+  ui.notifications.warn(V("refuse.dogfightFar", { name: them.name, n: squaresText(n), within }));
   return game.user.isGM;
 }
 
@@ -260,9 +260,9 @@ export async function moveCraft(vehicle, crew, item, target) {
   const g = mine.parent.grid.size, me = spaceIn(mine), them = (m.moves === "free") ? null : spaceIn(target);
   const n = Math.floor(vehicleView(vehicle).speed * (m.movesTimes || allOutTimes(vehicle, crew.has("fullThrottle") ? R().fullThrottle : R().allOutSpeed)));
   const spots = moveSpots(m.moves, me, them, n);
-  if ( !spots.length ) { ui.notifications.warn(V("maneuver.outOfReach", { name: item.name, target: target?.name ?? "", craft: vehicle.name, n })); return false; }
+  if ( !spots.length ) { ui.notifications.warn(V("maneuver.outOfReach", { name: item.name, target: target?.name ?? "", craft: vehicle.name, n: squaresText(n) })); return false; }
   const { placeToken } = await import("./placement.mjs");
-  const spot = await placeToken({ token: mine, hint: V("maneuver.pickSpot", { name: item.name, craft: vehicle.name, n }),
+  const spot = await placeToken({ token: mine, hint: V("maneuver.pickSpot", { name: item.name, craft: vehicle.name, n: squaresText(n) }),
     snap: p => { const s = nearestSpot(spots, me, { i: p.x / g, j: p.y / g }); return { x: s.i * g, y: s.j * g }; } });
   if ( spot ) await relay("pushToken", { uuid: mine.uuid, x: spot.x, y: spot.y });
   return spot;
@@ -316,8 +316,9 @@ function missOn(vehicle) {
 async function redirect(item, tier, target, was) {
   const f = foundry.utils.deepClone(was.flags[ID]), defense = reflexOf(target.actor), total = f.roll.total + (tier?.attack ?? 0), hit = total > defense;
   const title = `${item.name}: ${f.roll.card.title}`;
-  f.roll = { ...f.roll, total, name: title, natural: Math.min(f.roll.natural, 19), history: [], damageRoll: null, forced: true, check: null, area: null, verdict: { kind: "attack", name: target.name, defense: defense + (hit ? 0 : 1), target: target.actor.uuid, label: game.i18n.localize("SAGA.Defense.reflex") },
-    card: { ...f.roll.card, title, crit: false, outcome: [V("maneuver.redirected", { name: target.name })] } };
+  f.roll = { ...f.roll, total, name: title, natural: Math.min(f.roll.natural, 19), history: [], damageRoll: null, forced: true, check: null, area: null, verdict: { kind: "attack", name: target.name, defense: defense + (hit ? 0 : 1), target: target.actor.uuid, label: game.i18n.localize("SAGA.Defense.reflex"), line: 0 },
+    // (What was said of the craft it missed, its cover and the verdict, was the first shot's: the card says the one it now stands against.)
+    card: { ...f.roll.card, title, crit: false, lines: ["", ...(f.roll.card.lines ?? []).filter(l => !f.roll.verdict.name || !String(l).includes(f.roll.verdict.name))], outcome: [V("maneuver.redirected", { name: target.name })] } };
   f.vehicleShot = { ...f.vehicleShot, redirected: true, crit: false, extra: 0, kinds: ["hit"], targets: [{ scene: target.parent.id, token: target.id }] };
   delete f.damage;
   return Msg().create({ speaker: was.speaker, content: `<p>${escape(title)}</p>`, flags: { [ID]: f } });

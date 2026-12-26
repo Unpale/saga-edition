@@ -40,7 +40,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you spend a Force Point on a Perception check, the die rises two steps (d6 to d10, d8 to d12).</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you spend a Force Point on a Perception check, the die rises two steps (d6 to d10, d8 to d12).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -74,7 +74,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Spend a Force Point and a full-round action to make a talisman. While you carry it, gain +2 Force bonus to one chosen defense against [Light Side] powers. One active at a time; if destroyed, wait 24 hours to make another.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Spend a Force Point and a full-round action to make a talisman. While you carry it, gain +2 Force bonus to one chosen defense against [Light Side] powers. One active at a time; if destroyed, wait 24 hours to make another.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

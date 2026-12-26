@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, when you fail an attack roll, skill check or opposed talent check, move up to your speed as a reaction.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, when you fail an attack roll, skill check or opposed talent check, move up to your speed as a reaction.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

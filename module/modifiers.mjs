@@ -53,6 +53,7 @@
  */
 import { readyDice } from "./formula.mjs";
 import { tiedTo } from "./usedwith.mjs";
+import { modifierWords } from "./itemwords.mjs";
 
 const DEFENSES = ["reflex", "fortitude", "will"];
 
@@ -126,6 +127,8 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
     for ( const [index, modifier] of (s.modifiers ?? []).entries() ) {
       // A class's line gained at a later class level does not exist before it.
       if ( (modifier.fromLevel > 0) && (item.type === "class") && ((s.levels ?? 0) < modifier.fromLevel) ) continue;
+      // One of several things its item may be: only the one picked exists.
+      if ( modifier.ofChoice && (modifier.ofChoice !== (s.pickedChoice ?? "")) ) continue;
       // Tied to a state of the character (the armor worn, what is in hand): out of that state it does not exist.
       const needs = [...(modifier.state ?? [])];
       if ( needs.length && states && !needs.every(key => states.has(key)) ) continue;
@@ -189,7 +192,7 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
         notSpecies: [...(modifier.notSpecies ?? [])].map(name => `species:${name.trim().toLowerCase()}`),
         dropCompetence: !!modifier.dropCompetence, dieFrom: modifier.dieFrom ?? 0, dieTo: modifier.dieTo ?? 0, dieAs: modifier.dieAs ?? 0,
         beyond: modifier.beyond ?? 0, inLight: modifier.inLight ?? "", until: modifier.until ?? "",
-        action: modifier.action ?? "", actionTimes: modifier.actionTimes ?? 1, perStep: modifier.perStep ?? 0, forItem: modifier.forItem ?? "", afterCrit: !!modifier.afterCrit, against: [...(modifier.against ?? [])], insteadOf: [...(modifier.insteadOf ?? [])], switchesOff: !!modifier.switchesOff, replaces: !!modifier.replaces, shape: modifier.shape ?? "", skillUse: (useTag && !whens.includes(useTag)) ? useTag : "", when: whens, whenAny: either, weapons, foes, onlyFor, notGroups, perAlly: modifier.perAlly ?? "", perAllyMost: modifier.perAllyMost ?? 0, extraType: modifier.extraType ?? "", extraTypeDice: modifier.extraTypeDice ?? 0, allyNamed: String(modifier.allyNamed ?? "").trim().toLowerCase(), unless: [...(modifier.unless ?? [])], within: modifier.within ?? 0, allyWithin: modifier.allyWithin ?? 0, allyMin: modifier.allyMin ?? 0, craft, versusKinds: [...(modifier.versusKinds ?? [])], rider: !!modifier.rider, goesWith: modifier.goesWith ?? "",
+        action: modifier.action ?? "", actionTimes: modifier.actionTimes ?? 1, perStep: modifier.perStep ?? 0, forItem: modifier.forItem ?? "", afterCrit: !!modifier.afterCrit, against: [...(modifier.against ?? [])], insteadOf: [...(modifier.insteadOf ?? [])], switchesOff: !!modifier.switchesOff, replaces: !!modifier.replaces, shape: modifier.shape ?? "", skillUse: (useTag && !whens.includes(useTag)) ? useTag : "", when: whens, whenAny: either, weapons, foes, onlyFor, notFor: [...(modifier.notFor ?? [])].map(name => String(name).trim().toLowerCase()).filter(Boolean), notGroups, perAlly: modifier.perAlly ?? "", perAllyMost: modifier.perAllyMost ?? 0, extraType: modifier.extraType ?? "", extraTypeDice: modifier.extraTypeDice ?? 0, allyNamed: String(modifier.allyNamed ?? "").trim().toLowerCase(), unless: [...(modifier.unless ?? [])], within: modifier.within ?? 0, allyWithin: modifier.allyWithin ?? 0, allyMin: modifier.allyMin ?? 0, craft, versusKinds: [...(modifier.versusKinds ?? [])], rider: !!modifier.rider, goesWith: modifier.goesWith ?? "",
         differentTargets: !!modifier.differentTargets, heirloom: !!modifier.heirloom, costsForce: !!modifier.costsForce, onePoint: !!modifier.onePoint, extraDamage: String(modifier.extraDamage ?? "").includes("@") ? readyDice(String(modifier.extraDamage).replace(/@[a-zA-Z][\w.]*/g, name => (name === "@otherWeapon") ? name : String(resolve(item, name, modifier)))) : (modifier.extraDamage ?? ""), confirm: !!modifier.confirm, attacks: modifier.attacks ?? 0, darkSide: modifier.darkSide ?? 0, dice: modifier.dice ?? 0, shots: modifier.shots ?? 0, per: modifier.per ?? "", max: modifier.max ?? 1, span: modifier.per === "item" ? (s.limit ?? "") : (modifier.per ?? "")
       };
       let target = modifier.target;
@@ -251,7 +254,7 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
         // Tied only to a state of the character, a bonus is simply in force while the state holds: its
         // condition text is then just the name of the rule, and it goes on the sheet like any plain bonus.
         else if ( (modifier.condition && !stateOnly) || group || modifier.versus || modifier.marked || modifier.kind || whens.length || modifier.confirm || modifier.dice
-          || modifier.attacks || onlyFor.length || notGroups.length || modifier.rider || modifier.within || modifier.extraDamage || modifier.extraType || [...(modifier.unless ?? [])].length || either.length || weapons.length || foes.length || craft.length || modifier.perAlly || modifier.allyWithin || modifier.allyMin || [...(modifier.notSpecies ?? [])].length || modifier.holdingGroup || modifier.beyond || modifier.inLight || modifier.until || [...(modifier.versusKinds ?? [])].length || OFFSET_TYPES.has(type) ) {
+          || modifier.attacks || onlyFor.length || [...(modifier.notFor ?? [])].length || notGroups.length || modifier.rider || modifier.within || modifier.extraDamage || modifier.extraType || [...(modifier.unless ?? [])].length || either.length || weapons.length || foes.length || craft.length || modifier.perAlly || modifier.allyWithin || modifier.allyMin || [...(modifier.notSpecies ?? [])].length || modifier.holdingGroup || modifier.beyond || modifier.inLight || modifier.until || [...(modifier.versusKinds ?? [])].length || OFFSET_TYPES.has(type) ) {
           reminders.push({ target: key, value: amount, condition: modifier.condition ?? "", group, type,
             source: item.name, versus: modifier.versus ?? "", special: modifier.special ?? "", marked: !!modifier.marked,
             markSource: modifier.markedBy || item.name, markOwner: modifier.markOf ?? "", ...link });
@@ -403,8 +406,9 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
     if ( r.skillUse && !when.includes(r.skillUse) ) continue;
     if ( r.group && !(weaponGroup && sameGroup(r.group, weaponGroup)) ) continue;
     if ( barred(r, weaponGroup) ) continue;
-    // Only for rolls of certain powers or uses: any other roll never sees it.
+    // Only for rolls of certain powers or uses: any other roll never sees it. (Or for all but some.)
     if ( r.onlyFor?.length && !r.onlyFor.some(tag => tags.includes(tag)) ) continue;
+    if ( r.notFor?.length && r.notFor.some(tag => tags.includes(tag)) ) continue;
     if ( r.on ) {
       // (One tied to a weapon is set off by that weapon's rolls alone, where the roll says which weapon it is.)
       if ( r.weapons?.length && weaponNames.length && !r.weapons.some(name => weaponNames.includes(name)) ) continue;
@@ -572,15 +576,8 @@ export function critThreshold(reminders, weaponGroup = "", { when = null, source
   return lowest;
 }
 
-/** A one-line description of a modifier, for the item sheet. */
-export function describeModifier(modifier, labelFor) {
-  const value = modifier.useSkill ? `= ${labelFor(`skill.${modifier.useSkill}`)}`
-    : modifier.formula ? `${modifier.value ? `${modifier.value} + ` : "+ "}${modifier.formula}${modifier.type ? ` ${modifier.type}` : ""}`
-    : modifier.value ? `${modifier.value > 0 ? "+" : ""}${modifier.value}${modifier.type ? ` ${modifier.type}` : ""}` : "";
-  const group = modifier.group ? ` [${modifier.group === "@chosen" ? "chosen weapon group" : modifier.group}]` : "";
-  const condition = modifier.condition ? `: ${modifier.condition}` : "";
-  return `${labelFor(modifier.target)} ${value}${group}${condition}`.replace(/\s+/g, " ").trim();
-}
+/** A one-line description of a modifier, for the item sheet ("" for one with nothing to tell). */
+export const describeModifier = (modifier, labelFor) => modifierWords(modifier, labelFor);
 
 /**
  * A modifier's option and limit as short tags for the item sheet: ["reroll", "keep the better", "2 per encounter"].

@@ -2,7 +2,7 @@
   "_id": "sagaAad20da2b95e",
   "name": "Shield Gauntlet",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/gauntlet.svg",
   "system": {
     "armorType": "light",
     "reflex": 0,

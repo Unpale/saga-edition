@@ -2,7 +2,7 @@
   "_id": "sagaWc82ef2e1691",
   "name": "Heavy Blaster Cannon",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/cannon-mounted.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "4d12",

@@ -8,7 +8,7 @@
       "Double Attack"
     ],
     "grantsFeats": [],
-    "requirements": "Double Attack (chosen weapon)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -48,11 +48,14 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Choose a weapon group or exotic weapon you have Double Attack with. In a full attack, once your first attack hits a target, each later hit against it deals +1 die of damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Choose a weapon group or exotic weapon you have Double Attack with. In a full attack, once your first attack hits a target, each later hit against it deals +1 die of damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSameChoice": [
+      "Double Attack"
+    ]
   },
   "effects": [],
   "folder": null,

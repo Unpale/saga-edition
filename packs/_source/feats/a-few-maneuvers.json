@@ -50,7 +50,7 @@
     "rules": [
       "missilesMiss"
     ],
-    "description": "<p>Piloting a Colossal or smaller vehicle, it gains +2 dodge bonus to Reflex Defense. A missile or torpedo attack on you that misses by 5 or more self-destructs.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>Piloting a Colossal or smaller vehicle, it gains +2 dodge bonus to Reflex Defense. A missile or torpedo attack on you that misses by 5 or more self-destructs.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

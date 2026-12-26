@@ -71,6 +71,16 @@
         "grants": "move",
         "grantSquares": "max(1, floor(@speed / 4))"
       }
+    ],
+    "fails": [
+      {
+        "by": 1,
+        "text": "You make no progress."
+      },
+      {
+        "by": 5,
+        "text": "You go underwater, holding your breath with Endurance checks until a successful Swim check brings you to the surface."
+      }
     ]
   }
 }

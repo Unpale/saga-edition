@@ -37,7 +37,7 @@
     "chosenDefense": "reflex",
     "modifiers": [],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Cheunh.</p><p>Bonus Trained Skill: one extra trained class skill at 1st level. Low-Light Vision: ignores concealment (not total) from darkness and still distinguishes color and detail.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus trained skill is added to the trained skill count. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Cheunh.</p><p>Bonus Trained Skill: one extra trained class skill at 1st level. Low-Light Vision: ignores concealment (not total) from darkness and still distinguishes color and detail.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -21,7 +21,7 @@
     "rules": [
       "dogfightGunner"
     ],
-    "description": "<p>No attack penalty with vehicle weapons while your vehicle is in a dogfight, even if you are not the pilot.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>No attack penalty with vehicle weapons while your vehicle is in a dogfight, even if you are not the pilot.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

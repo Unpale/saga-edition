@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Have a Destiny, Gamemaster's approval",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -22,11 +22,13 @@
     "rules": [
       "unleashed"
     ],
-    "description": "<p>You can spend a Destiny Point to use an Unleashed Ability. The Destiny tab lists those you qualify for; one that goes with a Force power is chosen when that power is used. Those for Force powers and Force talents also need the Force Sensitivity feat.</p>",
+    "description": "<p>You can spend a Destiny Point to use an Unleashed Ability. Those for Force powers and Force talents also need the Force Sensitivity feat.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needDestiny": true,
+    "needApproval": true
   },
   "effects": [],
   "folder": null,

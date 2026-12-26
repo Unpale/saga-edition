@@ -40,7 +40,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Take 10 on Acrobatics checks to tumble even when threatened, and each threatened square you tumble through costs only 1 square of movement.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Take 10 on Acrobatics checks to tumble even when threatened, and each threatened square you tumble through costs only 1 square of movement.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

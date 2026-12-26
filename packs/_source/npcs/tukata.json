@@ -163,7 +163,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

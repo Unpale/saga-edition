@@ -31,7 +31,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you hit a flanked target, or one denied its Dexterity bonus, spend a Force Point as a free action to deal 1d6 extra damage per class level (maximum 10d6).</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you hit a flanked target, or one denied its Dexterity bonus, spend a Force Point as a free action to deal 1d6 extra damage per class level (maximum 10d6).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -2,7 +2,7 @@
   "_id": "sagaAdb70e2405fe",
   "name": "Mesh Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-medium.svg",
   "system": {
     "armorType": "medium",
     "reflex": 6,

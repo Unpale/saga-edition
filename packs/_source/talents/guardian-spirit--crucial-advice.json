@@ -39,7 +39,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, when you fail a skill check, reroll it with a +2 circumstance bonus.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, when you fail a skill check, reroll it with a +2 circumstance bonus.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

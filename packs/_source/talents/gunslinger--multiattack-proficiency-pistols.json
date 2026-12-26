@@ -58,7 +58,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Reduce the penalty for multiple attacks with a pistol in a full attack by 2. Can be taken more than once.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Reduce the penalty for multiple attacks with a pistol in a full attack by 2. Can be taken more than once.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

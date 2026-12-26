@@ -2,7 +2,7 @@
   "_id": "sagaW2e1996de1b1",
   "name": "Hunting Blaster Carbine",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/carbine.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",

@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a swift action, allies in sight gain +1 on attack rolls for as long as they can see you. Not yourself.</p><p><em>Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per encounter, as a swift action, allies in sight gain +1 on attack rolls for as long as they can see you. Not yourself.</p>",
     "effects": [
       {
         "label": "",

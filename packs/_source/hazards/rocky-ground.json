@@ -33,7 +33,9 @@
         "dc": 14,
         "requires": "",
         "text": "Jumps over the rubble; +5 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "stealth",

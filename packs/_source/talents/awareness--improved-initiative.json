@@ -39,7 +39,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Reroll any Initiative check, but you must accept the second result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Reroll any Initiative check, but you must accept the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

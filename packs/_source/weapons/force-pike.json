@@ -2,7 +2,7 @@
   "_id": "sagaWf9c9778fa8f",
   "name": "Force Pike",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pike.svg",
   "system": {
     "group": "Advanced Melee Weapons",
     "damage": "2d8",

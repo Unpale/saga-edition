@@ -78,7 +78,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>After you Tumble to avoid a foe's Attack of Opportunity, your next attack roll against that foe before the end of this turn gets a +2 competence bonus.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>After you Tumble to avoid a foe's Attack of Opportunity, your next attack roll against that foe before the end of this turn gets a +2 competence bonus.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

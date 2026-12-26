@@ -302,7 +302,7 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>Deals no damage. On a hit against Reflex Defense, make an opposed grapple check; if you win, the target is grabbed. A target of your size or smaller cannot move and loses its Dexterity bonus to Reflex Defense; each round win another grapple check to hold it or pull it 10 squares (1 at starship scale) closer, or it slips free. A larger target moves freely, but you may move 10 squares closer to it. Leaving the beam's range breaks the hold. Nonstandard on transports and starfighters.</p><p><em>Damage: Special.</em></p>"
+        "description": "<p>Deals no damage. On a hit against Reflex Defense, make an opposed grapple check; if you win, the target is grabbed. A target of your size or smaller cannot move and loses its Dexterity bonus to Reflex Defense; each round win another grapple check to hold it or pull it 10 squares (1 at starship scale) closer, or it slips free. A larger target moves freely, but you may move 10 squares closer to it. Leaving the beam's range breaks the hold. Nonstandard on transports and starfighters.</p>"
       },
       "effects": [],
       "folder": null,

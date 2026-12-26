@@ -42,7 +42,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+1 on attack rolls with vehicle weapons.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>+1 on attack rolls with vehicle weapons.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

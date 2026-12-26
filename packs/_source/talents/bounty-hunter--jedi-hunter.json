@@ -84,7 +84,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+1 insight bonus to Fortitude and Will Defense, and +1 die of damage against characters with the Force Sensitivity feat.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+1 insight bonus to Fortitude and Will Defense, and +1 die of damage against characters with the Force Sensitivity feat.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

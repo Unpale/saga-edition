@@ -48,7 +48,7 @@
         "heal": "5 + @halfLevel"
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +4 Str, -4 Dex. <strong>Size:</strong> Large. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Herglic.</p><p>Conditional Bonus Feat: Skill Focus (Gather Information) if trained in Gather Information. Sturdy: when catching a second wind, regains an extra 5 + half its level hit points.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +4 Str, -4 Dex. <strong>Size:</strong> Large. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Herglic.</p><p>Conditional Bonus Feat: Skill Focus (Gather Information) if trained in Gather Information. Sturdy: when catching a second wind, regains an extra 5 + half its level hit points.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

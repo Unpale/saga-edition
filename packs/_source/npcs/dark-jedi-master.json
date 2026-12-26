@@ -518,7 +518,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>After you Tumble to avoid a foe's Attack of Opportunity, your next attack roll against that foe before the end of this turn gets a +2 competence bonus.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>After you Tumble to avoid a foe's Attack of Opportunity, your next attack roll against that foe before the end of this turn gets a +2 competence bonus.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -619,7 +619,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>On your turn designate an opponent: +1 dodge bonus to Reflex Defense against its attacks. You may switch opponents on any action. Lost whenever you lose your Dexterity bonus to Reflex Defense.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>On your turn designate an opponent: +1 dodge bonus to Reflex Defense against its attacks. You may switch opponents on any action. Lost whenever you lose your Dexterity bonus to Reflex Defense.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -665,7 +665,7 @@
         "rules": [
           "forceSensitivity"
         ],
-        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -725,7 +725,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p><p><em>Applied automatically: the Force tab shows how many powers your suite may hold.</em></p>",
+        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -845,7 +845,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>With a proficient melee weapon, strike twice as one attack on one target: -2 on the attack (-5 with non-light weapons if Dexterity is under 13), +1 die of damage. Does not stack with Mighty Swing. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>With a proficient melee weapon, strike twice as one attack on one target: -2 on the attack (-5 with non-light weapons if Dexterity is under 13), +1 die of damage. Does not stack with Mighty Swing.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -883,7 +883,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -981,7 +981,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you spend a Force Point to add to an attack roll, skill check or ability check, roll d8s instead of d6s.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>When you spend a Force Point to add to an attack roll, skill check or ability check, roll d8s instead of d6s.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1038,7 +1038,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose a weapon you are proficient with (or Unarmed Attack, or a specific vehicle weapon). Critical hits with it deal triple damage instead of double. Can be taken again for a different weapon; effects do not stack.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose a weapon you are proficient with (or Unarmed Attack, or a specific vehicle weapon). Critical hits with it deal triple damage instead of double. Can be taken again for a different weapon; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1096,7 +1096,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1134,7 +1134,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1172,7 +1172,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1304,7 +1304,7 @@
           "initiative"
         ],
         "rules": [],
-        "description": "<p>Use your Use the Force modifier in place of Initiative, and count as trained in Initiative.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>Use your Use the Force modifier in place of Initiative, and count as trained in Initiative.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1361,7 +1361,7 @@
           "perception"
         ],
         "rules": [],
-        "description": "<p>Use your Use the Force modifier in place of Perception to avoid surprise, notice enemies and sense deception or influence, and count as trained in Perception.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>Use your Use the Force modifier in place of Perception to avoid surprise, notice enemies and sense deception or influence, and count as trained in Perception.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,
@@ -1511,7 +1511,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per day, use a Force power that takes a standard or move action as a swift action.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per day, use a Force power that takes a standard or move action as a swift action.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,
@@ -1563,7 +1563,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you roll a natural 20 to activate a [Telekinetic] power, you may use it again at once as a free action.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+        "description": "<p>When you roll a natural 20 to activate a [Telekinetic] power, you may use it again at once as a free action.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,
@@ -1613,7 +1613,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per encounter, as a swift action, return one [Telekinetic] power to your suite without spending a Force Point. Can be taken more than once for extra uses.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per encounter, as a swift action, return one [Telekinetic] power to your suite without spending a Force Point. Can be taken more than once for extra uses.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,
@@ -1684,7 +1684,7 @@
         "rules": [
           "weaponSpecialization"
         ],
-        "description": "<p>+2 on melee damage rolls with lightsabers.</p><p><em>Added automatically to rolls with weapons of that group.</em></p>",
+        "description": "<p>+2 on melee damage rolls with lightsabers.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -3554,7 +3554,7 @@
       "_id": "ff5a6b35a94835ea",
       "name": "Lightsaber",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/lightsaber.svg",
       "system": {
         "group": "Lightsabers",
         "damage": "2d8",
@@ -3628,7 +3628,7 @@
       "_id": "a022dc304e865261",
       "name": "Utility Belt",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-tools.svg",
       "system": {
         "category": "Tools",
         "implant": "",
@@ -3642,8 +3642,8 @@
         "hands": 1,
         "container": "",
         "availability": [],
-        "isContainer": false,
-        "capacity": 0,
+        "isContainer": true,
+        "capacity": 5,
         "action": "",
         "actionTimes": 1,
         "grantsFeats": [],
@@ -3664,7 +3664,43 @@
         "description": "<p>A belt of ten pouches, each holding up to 0.5 kg. As sold it holds three ration packs, a medpac, a tool kit, a power pack, an energy cell, a glow rod, a short-range comlink and a liquid cable dispenser with a small grappling hook.</p>",
         "stackable": false,
         "size": "tiny",
-        "hazard": ""
+        "hazard": "",
+        "slots": 10,
+        "slotWeight": 0.5,
+        "comesWith": [
+          {
+            "name": "Ration Pack",
+            "count": 3
+          },
+          {
+            "name": "Medpac",
+            "count": 1
+          },
+          {
+            "name": "Tool Kit",
+            "count": 1
+          },
+          {
+            "name": "Power Pack",
+            "count": 1
+          },
+          {
+            "name": "Energy Cell",
+            "count": 1
+          },
+          {
+            "name": "Glow Rod",
+            "count": 1
+          },
+          {
+            "name": "Comlink, Short-Range",
+            "count": 1
+          },
+          {
+            "name": "Liquid Cable Dispenser (15 meters)",
+            "count": 1
+          }
+        ]
       },
       "effects": [],
       "folder": null,

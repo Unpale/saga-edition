@@ -40,7 +40,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Spend Force Points as a free action, even when it is not your turn. Other limits on Force Point use still apply.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Spend Force Points as a free action, even when it is not your turn. Other limits on Force Point use still apply.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

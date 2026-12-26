@@ -33,7 +33,9 @@
         "dc": 27,
         "requires": "",
         "text": "As a reaction, grabs something solid and is not moved; a character already secured can instead hold an adjacent creature in place.",
-        "ends": false
+        "ends": false,
+        "cuts": "move",
+        "who": "one"
       }
     ],
     "special": "",

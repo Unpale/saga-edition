@@ -266,7 +266,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   const worn = isUnit(actor) ? wornBy({ hp: r.hp, max: s.hp.max, lost: s.unit.lost, condition: r.condition, bottom: CONFIG.SAGA.conditionTrack.length - 1 }) : null;
   if ( worn ) { r.condition = worn.condition; r.steps = worn.condition - s.condition; }
   // A coup de grace: a creature it brings to 0 hit points, or one that was unconscious or disabled, dies.
-  if ( (when ?? []).includes("coupDeGrace") && (r.taken > 0) && ((r.hp === 0) || s.helpless || actor.statuses?.has("unconscious")) && (actor.type !== "vehicle") ) Object.assign(r, { outcome: "dead", condition: CONFIG.SAGA.conditionTrack.length - 1, steps: CONFIG.SAGA.conditionTrack.length - 1 - s.condition });
+  if ( (when ?? []).includes("coupDeGrace") && (r.taken > 0) && ((r.hp === 0) || s.helpless || actor.statuses?.has("unconscious")) && (actor.type !== "vehicle") ) Object.assign(r, { coup: true, outcome: "dead", condition: CONFIG.SAGA.conditionTrack.length - 1, steps: CONFIG.SAGA.conditionTrack.length - 1 - s.condition });
   // Answered so: one step of it at most; or the bottom of the track is not reached by it.
   if ( again?.oneStep && (r.steps > 1) && !r.outcome ) { r.condition = s.condition + 1; r.steps = 1; }
   if ( again?.notBottom && (r.condition === CONFIG.SAGA.conditionTrack.length - 1) && (r.hp > 0) ) { r.condition = Math.max(s.condition, r.condition - 1); r.steps = r.condition - s.condition; r.outcome = ""; }
@@ -312,7 +312,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   if ( plain ) { lines.length = 0; if ( shielded?.absorbed ) lines.push(t("shield", { absorbed: shielded.absorbed, rating: shielded.rating })); if ( r.reduced ) lines.push(t("reduced", { reduced: r.reduced }));
     lines.push(game.i18n.format(`SAGA.Protocol.hit.${!r.taken ? "nothing" : r.outcome ? (r.overThreshold ? "wrecked" : "worn") : "step"}`, { name: actor.name, threshold: thresholdWas })); }
   else if ( (r.outcome === "immune") || worn ) { /* nothing more to say */ }
-  else if ( r.outcome ) lines.push(t(r.outcome, { threshold: thresholdWas }));
+  else if ( r.outcome ) lines.push(t(((r.outcome === "dead") && r.coup) ? "coup" : (["dead", "down"].includes(r.outcome) && (s.hasDroidSystems || (actor.type === "vehicle"))) ? `${r.outcome}Machine` : r.outcome, { threshold: thresholdWas }));
   else if ( kind && r.steps ) lines.push(t("thresholdTwo", { threshold: thresholdWas }));
   else if ( r.steps ) lines.push(t("threshold", { threshold: thresholdWas }));
   // Down: unconscious (or disabled) and prone, from now. Dead: marked so, and out of the fight.
@@ -395,6 +395,10 @@ export async function undoDamage(message, { quiet = false } = {}) {
   for ( const [id, now] of (was.shield?.effects ?? []) ) await actor.effects.get(id)?.update({ "flags.saga-edition.shieldNow": now });
   if ( was.suit ) await (await import("./parts.mjs")).suitBack(actor, was.suit);
   if ( message.canUserModify(game.user, "update") ) await message.update({ "flags.saga-edition.undone": true });
+  // (The card it was dealt from no longer counts this creature among those who have had it.)
+  const card = quiet ? null : game.messages.get(message.flags["saga-edition"].dealt?.opts?.message ?? ""), had = card?.flags?.["saga-edition"]?.damage?.taken ?? [];
+  const still = had.filter(key => { const [scene, token] = String(key).split("."); return game.scenes.get(scene)?.tokens.get(token)?.actor?.uuid !== actor.uuid; });
+  if ( (still.length < had.length) && card.canUserModify(game.user, "update") ) await card.update({ "flags.saga-edition.damage.taken": still });
   if ( !quiet ) ui.notifications.info(game.i18n.format("SAGA.Damage.undone", { name: actor.name }));
 }
 

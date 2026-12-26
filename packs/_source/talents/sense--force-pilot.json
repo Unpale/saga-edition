@@ -40,7 +40,7 @@
       "pilot"
     ],
     "rules": [],
-    "description": "<p>Use your Use the Force modifier in place of Pilot, and count as trained in Pilot.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Use your Use the Force modifier in place of Pilot, and count as trained in Pilot.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

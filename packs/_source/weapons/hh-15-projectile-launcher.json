@@ -2,7 +2,7 @@
   "_id": "sagaW3603cb23326",
   "name": "HH-15 Projectile Launcher",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/launcher.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "6d6",

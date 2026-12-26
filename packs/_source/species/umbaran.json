@@ -62,7 +62,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Wis, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Umbarese.</p><p>Conditional Bonus Feat: Skill Focus (Gather Information) if trained in Gather Information. Darkvision: ignores concealment and total concealment from darkness, but sees no colors in total darkness. Sneaky: may reroll any Stealth check, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Wis, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Umbarese.</p><p>Conditional Bonus Feat: Skill Focus (Gather Information) if trained in Gather Information. Darkvision: ignores concealment and total concealment from darkness, but sees no colors in total darkness. Sneaky: may reroll any Stealth check, keeping the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

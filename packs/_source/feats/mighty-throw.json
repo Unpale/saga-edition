@@ -40,7 +40,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Add your Strength modifier, as well as Dexterity, to ranged attacks with thrown weapons, grenades included. Each range category of a thrown weapon grows by squares equal to your Strength modifier.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Add your Strength modifier, as well as Dexterity, to ranged attacks with thrown weapons, grenades included. Each range category of a thrown weapon grows by squares equal to your Strength modifier.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

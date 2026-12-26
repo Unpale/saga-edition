@@ -25,7 +25,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>With access to a computer network, use Use Computer in place of Gather Information.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With access to a computer network, use Use Computer in place of Gather Information.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

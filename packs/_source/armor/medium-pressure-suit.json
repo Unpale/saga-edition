@@ -2,7 +2,7 @@
   "_id": "sagaA6ad08e69484",
   "name": "Medium Pressure Suit",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-medium.svg",
   "system": {
     "armorType": "medium",
     "reflex": 8,

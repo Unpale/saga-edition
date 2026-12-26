@@ -34,21 +34,28 @@
         "dc": 27,
         "requires": "",
         "text": "Tumbles away; +5 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "jump",
         "dc": 27,
         "requires": "",
         "text": "Jumps over or away; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "knowledgePhysicalSciences",
         "dc": 22,
         "requires": "",
         "text": "Predicts where the lava will go; the character and allies get +1 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 1,
+        "who": "allies"
       }
     ],
     "special": "",

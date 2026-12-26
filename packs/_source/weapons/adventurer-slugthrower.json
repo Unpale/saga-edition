@@ -2,7 +2,7 @@
   "_id": "sagaW65dc950a236",
   "name": "Adventurer Slugthrower",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle-slug.svg",
   "system": {
     "group": "Rifles",
     "damage": "2d10",

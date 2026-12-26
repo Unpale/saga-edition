@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, invoke your powerful contact to take 20 on one Persuasion check without taking extra time.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, invoke your powerful contact to take 20 on one Persuasion check without taking extra time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -66,7 +66,15 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 1 · Licensed · 11,080 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, Bocce, Huttese</p><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 15 here, 14 printed</li><li>Fortitude: 11 here, 12 printed</li><li>Damage threshold: 11 here, 12 printed</li></ul>"
+    "notes": "<p>CL 1 · Licensed · 11,080 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, Bocce, Huttese</p>",
+    "defenses": {
+      "reflex": {
+        "misc": -1
+      },
+      "fortitude": {
+        "misc": 1
+      }
+    }
   },
   "prototypeToken": {
     "name": "MK-Series Maintenance Droid",
@@ -304,7 +312,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -342,7 +350,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -378,7 +386,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -416,7 +424,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -470,7 +478,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Reroll Mechanics checks made to jury-rig, accepting the second result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Reroll Mechanics checks made to jury-rig, accepting the second result.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,

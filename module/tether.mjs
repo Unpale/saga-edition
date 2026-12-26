@@ -4,7 +4,7 @@
  * An effect with `tether` (the squares the dart reaches) fires it at a point picked on the map, so many squares up or
  * down; the rope then holds between the token and that point (the token's flag `tether`: { x, y, up, item }). Used again,
  * the wielder rides the line `tetherSpeed` squares toward the point, rising or sinking with it, or lets go. Each firing
- * uses one of the effect's `tetherRopes`. Nothing here knows any weapon: it is all the effect's fields.
+ * uses one of the effect's `tetherRopes`; with none left the same Use puts in new ones, up to `tetherMost`, out of gear marked `rope`. Nothing here knows any weapon: it is all the effect's fields.
  *
  * Firing the dart is firing the weapon: the action its effect names, else a standard action (SAGA.tether.fire). Riding the line is movement:
  * a move action (SAGA.tether.ride), and no more than `tetherSpeed` squares in a round of a fight (the token's flag `tetherRode`). A player
@@ -65,6 +65,31 @@ const fightNow = actor => [game.combat, ...(game.combats ?? [])].filter(Boolean)
 /** The action a firing or a ride takes: with none left a player is refused, the GM is warned and may go on. */
 const pay = async (actor, kind, what) => (await import("./turn.mjs")).needAction(actor, kind, { what });
 
+/** The gear of a character's that can be a new rope for one. (A copy made before the field was goes by what it was copied from.) */
+export async function ropesOf(actor) {
+  const pack = game.packs.get(`${ID}.equipment`), known = pack ? await pack.getIndex({ fields: ["system.rope"] }) : [];
+  return actor.items.filter(i => (i.type === "equipment") && ((i.system.quantity ?? 1) > 0) && (i.system.carry !== "dropped") && (i.system.rope || known.find(e => e.uuid === i._stats?.compendiumSource)?.system?.rope));
+}
+
+/** How many new ropes go in: as many as there is room for, or as there are. */
+export const newRopes = (left, most, have) => Math.max(0, Math.min((most ?? 0) - (left ?? 0), have));
+
+/** Its ropes are used up: new ones out of its user's gear, for the action that loading the weapon takes. */
+async function loadRope(actor, item, index, def) {
+  const ropes = await ropesOf(actor), have = ropes.reduce((n, i) => n + (i.system.quantity ?? 1), 0), n = newRopes(def.tetherRopes, def.tetherMost, have);
+  if ( !n ) { ui.notifications.warn(T("noRope", { name: item.name })); return false; }
+  const { actionFor } = await import("./modifiers.mjs"), cost = actionFor(actor.system.modifiers?.reminders, "reload", item.system.reloadAction || "move");
+  const yes = await foundry.applications.api.DialogV2.confirm({ window: { title: item.name, icon: "fa-solid fa-link" }, rejectClose: false, content: `<p>${esc(T((n > 1) ? "loadAsk" : "loadAskOne", { n, name: ropes[0].name, action: game.i18n.localize(`SAGA.Action.${cost.kind}`) }))}</p>`, yes: { label: T("load") } });
+  if ( !yes || !(await pay(actor, cost.kind, `${item.name}: ${T("load")}`)) ) return false;
+  let left = n;
+  for ( const r of ropes ) { const q = r.system.quantity ?? 1, take = Math.min(q, left); if ( !take ) break; left -= take; if ( q > take ) await r.update({ "system.quantity": q - take }); else await r.delete(); }
+  const effects = item.system.toObject().effects;
+  effects[index].tetherRopes = (def.tetherRopes ?? 0) + n;
+  await item.update({ "system.effects": effects });
+  await say(actor, T("loaded", { name: actor.name, item: item.name, n: effects[index].tetherRopes }));
+  return true;
+}
+
 /**
  * The Use of a tether: fire it, or with one holding, ride it or let go.
  * @returns {Promise<boolean>} whether anything was done
@@ -96,7 +121,7 @@ export async function useTether(actor, item, index, def) {
     await say(actor, T(r.there ? "arrived" : "rode", { name: actor.name, n: r.moved }));
     return true;
   }
-  if ( !((def.tetherRopes ?? 0) > 0) ) { ui.notifications.warn(T("noRope", { name: item.name })); return false; }
+  if ( !((def.tetherRopes ?? 0) > 0) ) return loadRope(actor, item, index, def);
   const P = await import("./placement.mjs"), at = await P.pickCorner({ hint: T("aim", { name: item.name, reach: def.tether }) });
   if ( !at ) return false;
   const picked = await foundry.applications.api.DialogV2.prompt({ window: { title: item.name, icon: "fa-solid fa-link" }, rejectClose: false,

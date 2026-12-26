@@ -29,7 +29,7 @@ class OrganizationWindow extends foundry.applications.api.ApplicationV2 {
   /** @override */
   async _renderHTML() {
     const gm = game.user.isGM, list = this.list, org = this.org;
-    if ( !org ) return `<div class="org empty">${gm ? `<h4>${esc(T("firstTitle"))}</h4><p class="none">${esc(T("firstText"))}</p>${this.#kinds()}` : `<p class="none">${esc(T("none"))}</p>`}</div>`;
+    if ( !org ) return `<div class="org empty">${gm ? `<h4>${esc(T("firstTitle"))}</h4>${this.#kinds()}` : `<p class="none">${esc(T("none"))}</p>`}</div>`;
     const tabs = gm ? ["members", "mission", "setup"] : ["members", ...(org.mission?.heroes.some(u => actorOf(u)?.isOwner) ? ["mission"] : [])], tab = tabs.includes(this.tab) ? this.tab : "members";
     const body = (tab === "setup") ? this.#setup(org) : (tab === "mission") ? this.#mission(org) : gm ? this.#members(org) : this.#mine(org);
     return `<div class="org${(gm || list.length > 1) ? " many" : ""}">${(gm || list.length > 1) ? `<nav class="roster">${list.map(o => `<button type="button" class="one${o.id === org.id ? " on" : ""}" data-go="${o.id}"><img src="${esc(o.img)}" alt=""><span><b>${esc(o.name)}</b><small>${esc(T(`type.${o.type}`))}</small></span></button>`).join("")}${gm ? act("data-new", T("new")) : ""}${this.picking ? this.#kinds() : ""}</nav>` : ""}

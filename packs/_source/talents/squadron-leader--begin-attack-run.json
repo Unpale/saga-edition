@@ -48,7 +48,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, designate one target; vehicles in your squadron making an Attack Run against it get +5 on attacks instead of +2. One target at a time.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, designate one target; vehicles in your squadron making an Attack Run against it get +5 on attacks instead of +2. One target at a time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

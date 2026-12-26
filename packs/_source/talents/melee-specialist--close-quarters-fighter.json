@@ -45,7 +45,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+1 circumstance bonus on melee attack rolls against a target that is adjacent to you or in your square.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+1 circumstance bonus on melee attack rolls against a target that is adjacent to you or in your square.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

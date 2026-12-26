@@ -2,7 +2,7 @@
   "_id": "sagaW1e0309e13bc",
   "name": "Disruptor Pistol",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol-heavy.svg",
   "system": {
     "group": "Pistols",
     "damage": "3d6",

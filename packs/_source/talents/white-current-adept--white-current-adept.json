@@ -41,7 +41,7 @@
     ],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Use Use the Force in place of Stealth and count as trained in Stealth. Stealth rerolls apply to your Use the Force check.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Use Use the Force in place of Stealth and count as trained in Stealth. Stealth rerolls apply to your Use the Force check.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

@@ -2,7 +2,7 @@
   "_id": "sagaE6324d304ad4",
   "name": "Comlink, Short-Range",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-comlink.svg",
   "system": {
     "category": "Communications",
     "implant": "",

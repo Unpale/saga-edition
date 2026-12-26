@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you roll a natural 20 on an attack made aboard a starship, gain a temporary Force Point that lasts until the encounter ends.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+    "description": "<p>When you roll a natural 20 on an attack made aboard a starship, gain a temporary Force Point that lasts until the encounter ends.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

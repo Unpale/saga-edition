@@ -174,7 +174,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, reroll a check with a Knowledge skill you are trained in and keep the better result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a swift action, reroll a check with a Knowledge skill you are trained in and keep the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -58,7 +58,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Gotal.</p><p>Energy Reading: as a standard action, makes a Perception check against the Will Defense of a sentient within 6 squares to learn its emotional state. Low-Light Vision: ignores concealment (not total concealment) from darkness. Sensor Cones: may use the Sense Force and Sense Surroundings applications of Use the Force untrained.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Gotal.</p><p>Energy Reading: as a standard action, makes a Perception check against the Will Defense of a sentient within 6 squares to learn its emotional state. Low-Light Vision: ignores concealment (not total concealment) from darkness. Sensor Cones: may use the Sense Force and Sense Surroundings applications of Use the Force untrained.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

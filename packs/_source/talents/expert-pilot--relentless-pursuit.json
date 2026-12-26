@@ -43,7 +43,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Roll twice for the opposed Pilot check to start a dogfight and keep the better result.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>Roll twice for the opposed Pilot check to start a dogfight and keep the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -2,7 +2,7 @@
   "_id": "sagaW2534422cccd",
   "name": "Shockboxing Gloves",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/gauntlet.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "",

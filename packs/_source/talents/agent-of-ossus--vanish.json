@@ -48,7 +48,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, make a Use the Force check against a target's Will Defense; on success you have total concealment from it until your next turn or until you attack or make a skill check against it.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, make a Use the Force check against a target's Will Defense; on success you have total concealment from it until your next turn or until you attack or make a skill check against it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

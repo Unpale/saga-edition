@@ -61,7 +61,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Use Use the Force in place of Acrobatics, rerolling Use the Force where an Acrobatics reroll applies. Spend a Force Point when grappling or breaking free to count as one size larger.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Use Use the Force in place of Acrobatics, rerolling Use the Force where an Acrobatics reroll applies. Spend a Force Point when grappling or breaking free to count as one size larger.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

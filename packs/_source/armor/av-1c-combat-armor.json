@@ -2,7 +2,7 @@
   "_id": "sagaA5c13acb39bb",
   "name": "AV-1C Combat Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-heavy.svg",
   "system": {
     "armorType": "heavy",
     "reflex": 9,

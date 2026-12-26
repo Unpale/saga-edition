@@ -2,7 +2,7 @@
   "_id": "sagaWf7fc0fec87d",
   "name": "Thermal Detonator",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/grenade.svg",
   "system": {
     "group": "Grenades",
     "damage": "8d6",

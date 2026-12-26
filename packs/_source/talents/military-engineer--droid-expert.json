@@ -31,7 +31,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you repair a droid, restore 1 extra hit point for each point your Mechanics check beats DC 20.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you repair a droid, restore 1 extra hit point for each point your Mechanics check beats DC 20.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

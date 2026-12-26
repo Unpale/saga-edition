@@ -2,7 +2,7 @@
   "_id": "sagaW49ad0302c70",
   "name": "Wrist Rocket Launcher",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/blaster-wrist.svg",
   "system": {
     "group": "Wrist Rocket Launcher",
     "damage": "",
@@ -64,7 +64,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Uses pistol ranges. Worn on the forearm; fires only wrist rocket ammunition, which sets damage, type and area, so it is an area attack weapon through its ammunition. Must be reloaded after each shot.</p><p><em>Damage in full: Varies.</em></p><p><em>Stun setting: Varies.</em></p>",
+    "description": "<p>Uses pistol ranges. Worn on the forearm; fires only wrist rocket ammunition, which sets damage, type and area, so it is an area attack weapon through its ammunition. Must be reloaded after each shot.</p>",
     "arc": false,
     "damageTypeAlt": "",
     "damageTypeMode": "",

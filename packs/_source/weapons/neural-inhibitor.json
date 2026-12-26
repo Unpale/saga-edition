@@ -2,7 +2,7 @@
   "_id": "sagaWf21d73e1178",
   "name": "Neural Inhibitor",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol.svg",
   "system": {
     "group": "Neural Inhibitor",
     "damage": "1d6",
@@ -53,9 +53,14 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Poisoned by {source}'s dart: 1d20+5 (+1 per earlier miss) vs your Fortitude each turn start; a hit moves you -1 step (persistent). DC 20 Treat Injury cures.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "hit",
+        "targetNeeds": [
+          "living"
+        ],
+        "setsHazard": "Neural Inhibitor Toxin"
       }
     ],
     "rules": [],

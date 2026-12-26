@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a standard action, allies in sight grant an extra +1 when they aid another, until your next turn. Can be taken more than once, to a maximum of +5.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, allies in sight grant an extra +1 when they aid another, until your next turn. Can be taken more than once, to a maximum of +5.</p>",
     "effects": [
       {
         "label": "",

@@ -476,7 +476,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -533,7 +533,7 @@
         "rules": [
           "pin"
         ],
-        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -569,7 +569,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -605,7 +605,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -641,7 +641,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -677,7 +677,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -731,7 +731,7 @@
         "rules": [
           "trip"
         ],
-        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it falls Prone in its space and is no longer grappled. Prone: -5 on its melee attacks, +5 to melee attacks against it, -5 to ranged attacks against it. Cannot use Pin and Trip in the same round.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it falls Prone in its space and is no longer grappled. Prone: -5 on its melee attacks, +5 to melee attacks against it, -5 to ranged attacks against it. Cannot use Pin and Trip in the same round.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -769,7 +769,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -807,7 +807,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -845,7 +845,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -883,7 +883,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -943,7 +943,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Reroll any Perception check, but you must accept the second result. Also covers Use Computer checks to perceive ships with sensors.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Reroll any Perception check, but you must accept the second result. Also covers Use Computer checks to perceive ships with sensors.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -986,7 +986,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>No penalty on Survival checks to follow tracks while moving at normal speed.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>No penalty on Survival checks to follow tracks while moving at normal speed.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1021,7 +1021,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>If you aim before a ranged attack and it deals damage, the target moves 1 step down the condition track. Characters only.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>If you aim before a ranged attack and it deals damage, the target moves 1 step down the condition track. Characters only.</p>",
         "effects": [
           {
             "label": "",
@@ -1105,7 +1105,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per encounter, as a free action, designate an opponent. For the rest of the encounter your successful attacks against it deal extra damage equal to your class level.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per encounter, as a free action, designate an opponent. For the rest of the encounter your successful attacks against it deal extra damage equal to your class level.</p>",
         "effects": [
           {
             "label": "",
@@ -1177,7 +1177,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Reroll Gather Information checks made to locate an individual, but you must accept the second result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Reroll Gather Information checks made to locate an individual, but you must accept the second result.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1197,7 +1197,7 @@
       "_id": "af620610ebc4cc38",
       "name": "Flight Suit",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-life-support.svg",
       "system": {
         "category": "Life Support",
         "implant": "",
@@ -1267,7 +1267,7 @@
       "_id": "8a97ffa732173940",
       "name": "Blaster Carbine",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/carbine.svg",
       "system": {
         "group": "Rifles",
         "damage": "3d8",
@@ -1369,7 +1369,7 @@
       "_id": "bab06e534311c2d0",
       "name": "Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d6",
@@ -1451,7 +1451,7 @@
       "_id": "0134461e566709a2",
       "name": "Vibroblade",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/vibroblade.svg",
       "system": {
         "group": "Advanced Melee Weapons",
         "damage": "2d6",
@@ -1523,7 +1523,7 @@
       "_id": "7e09650849105ab2",
       "name": "Stun Grenade",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/grenade.svg",
       "system": {
         "group": "Grenades",
         "damage": "",
@@ -1596,7 +1596,7 @@
       "_id": "fd66bc9a1758482c",
       "name": "Binder Cuffs",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-tools.svg",
       "system": {
         "category": "Tools",
         "implant": "",
@@ -1646,7 +1646,7 @@
       "_id": "3a8ac1b473b2450e",
       "name": "Comlink, Short-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",
@@ -1697,7 +1697,7 @@
       "_id": "df812d7b224e581e",
       "name": "Credit Chip",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-computer.svg",
       "system": {
         "category": "Computers and Storage",
         "implant": "",
@@ -1750,7 +1750,7 @@
       "_id": "c1d9330334cebd7a",
       "name": "Electrobinoculars",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-detection.svg",
       "system": {
         "category": "Detection and Surveillance",
         "implant": "",
@@ -1811,7 +1811,7 @@
       "_id": "52e974877a3402ce",
       "name": "Field Kit",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-survival.svg",
       "system": {
         "category": "Survival",
         "implant": "",
@@ -1869,7 +1869,7 @@
       "_id": "ca64b78f4db0ec02",
       "name": "Glow Rod",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-detection.svg",
       "system": {
         "category": "Detection and Surveillance",
         "implant": "",
@@ -1919,7 +1919,7 @@
       "_id": "802a9b095b4c8b0d",
       "name": "Utility Belt",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-tools.svg",
       "system": {
         "category": "Tools",
         "implant": "",
@@ -1933,8 +1933,8 @@
         "hands": 1,
         "container": "",
         "availability": [],
-        "isContainer": false,
-        "capacity": 0,
+        "isContainer": true,
+        "capacity": 5,
         "action": "",
         "actionTimes": 1,
         "grantsFeats": [],
@@ -1955,7 +1955,43 @@
         "description": "<p>A belt of ten pouches, each holding up to 0.5 kg. As sold it holds three ration packs, a medpac, a tool kit, a power pack, an energy cell, a glow rod, a short-range comlink and a liquid cable dispenser with a small grappling hook.</p>",
         "stackable": false,
         "size": "tiny",
-        "hazard": ""
+        "hazard": "",
+        "slots": 10,
+        "slotWeight": 0.5,
+        "comesWith": [
+          {
+            "name": "Ration Pack",
+            "count": 3
+          },
+          {
+            "name": "Medpac",
+            "count": 1
+          },
+          {
+            "name": "Tool Kit",
+            "count": 1
+          },
+          {
+            "name": "Power Pack",
+            "count": 1
+          },
+          {
+            "name": "Energy Cell",
+            "count": 1
+          },
+          {
+            "name": "Glow Rod",
+            "count": 1
+          },
+          {
+            "name": "Comlink, Short-Range",
+            "count": 1
+          },
+          {
+            "name": "Liquid Cable Dispenser (15 meters)",
+            "count": 1
+          }
+        ]
       },
       "effects": [],
       "folder": null,

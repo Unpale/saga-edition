@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>The Inspire Fear penalty becomes -2.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>The Inspire Fear penalty becomes -2.</p>",
     "effects": [
       {
         "applies": "enemies",

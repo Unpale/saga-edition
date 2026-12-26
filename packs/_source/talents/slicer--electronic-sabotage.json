@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, lock down a computer with a Use Computer check. It is unfriendly to everyone else and your result replaces its Will Defense against attitude changes until someone makes it indifferent. No taking 20.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a standard action, lock down a computer with a Use Computer check. It is unfriendly to everyone else and your result replaces its Will Defense against attitude changes until someone makes it indifferent. No taking 20.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

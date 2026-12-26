@@ -195,7 +195,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -233,7 +233,7 @@
         "rules": [
           "weaponFinesse"
         ],
-        "description": "<p>With light melee weapons and lightsabers you may use your Dexterity modifier instead of Strength on attack rolls.</p><p><em>Applied automatically to lightsabers and to weapons marked as light: Dexterity is used for the attack when it is higher than Strength.</em></p>",
+        "description": "<p>With light melee weapons and lightsabers you may use your Dexterity modifier instead of Strength on attack rolls.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

@@ -101,7 +101,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Ssi-Ruuvi.</p><p>Conditional Bonus Feat: Skill Focus (Persuasion) if trained in Persuasion. Force Blind: cannot take Force Sensitivity, cannot make Use the Force checks and never gains Force Points, though it can gain Dark Side points and is affected by the Force normally. Natural armor +2 to Reflex Defense. Silver Tongued: may reroll any Persuasion check, keeping the better result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Ssi-Ruuvi.</p><p>Conditional Bonus Feat: Skill Focus (Persuasion) if trained in Persuasion. Force Blind: cannot take Force Sensitivity, cannot make Use the Force checks and never gains Force Points, though it can gain Dark Side points and is affected by the Force normally. Natural armor +2 to Reflex Defense. Silver Tongued: may reroll any Persuasion check, keeping the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

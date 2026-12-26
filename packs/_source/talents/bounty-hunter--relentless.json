@@ -20,7 +20,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Attacks and effects from your Hunter's Target that would move you down the condition track do not.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Attacks and effects from your Hunter's Target that would move you down the condition track do not.</p>",
     "effects": [
       {
         "label": "",

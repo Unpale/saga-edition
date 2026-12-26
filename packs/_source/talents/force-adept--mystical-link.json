@@ -81,7 +81,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, make a DC 30 Use the Force check. On success the GM grants one: a Force power returns to your suite, a temporary Force Point for the encounter, an extra use of a once-per-encounter Force talent or feat, or an extra die on a Use the Force check, keeping the highest.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a standard action, make a DC 30 Use the Force check. On success the GM grants one: a Force power returns to your suite, a temporary Force Point for the encounter, an extra use of a once-per-encounter Force talent or feat, or an extra die on a Use the Force check, keeping the highest.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

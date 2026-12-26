@@ -140,6 +140,8 @@ t(same(["right", "below", "left", "above"].map(s => X.turnedName({ x: 0.2, side:
   t(same(X.placeNames([m(100, 100), m(140, 100)]), ["right", "left"].reverse().length ? X.placeNames([m(100, 100), m(140, 100)]) : []) && X.placeNames([m(100, 100), m(140, 100)])[0] !== "right", "a name does not lie over the next world's mark");
   t(same(X.placeNames([m(100, 100, { fixed: "above" }), m(100, 100)]), ["above", "right"]), "a turned name keeps its side and the other goes by it");
   t(same(X.placeNames([m(100, 100, { rank: 4 }), m(100, 100, { rank: 0 })]), ["left", "right"]), "where the party is comes first");
-  t(same(X.placeNames([m(100, 100), m(100, 100, { w: 0 })]), ["right", "right"]), "a name not shown takes no room"); }
+  t(same(X.placeNames([m(100, 100), m(100, 100, { w: 0 })]), ["right", "right"]), "a name not shown takes no room");
+  const b = (x, y, more = {}) => ({ x, y, w: 40, h: 12, ...more });
+  t(same(X.givenWay([b(0, 0), b(20, 4), b(100, 0), b(10, 0, { stay: true }), b(105, 5, { w: 0 })]), [1]), "of two names over each other the later one waits, but for one that stays"); }
 console.log(`${pass} pass ${fail} fail`);
 process.exit(fail ? 1 : 0);

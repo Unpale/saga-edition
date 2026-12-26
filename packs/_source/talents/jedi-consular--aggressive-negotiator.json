@@ -45,7 +45,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>After you damage an opponent with a lightsaber, you can take 10 on Persuasion checks until the end of your next turn, even when normally unable to.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>After you damage an opponent with a lightsaber, you can take 10 on Persuasion checks until the end of your next turn, even when normally unable to.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -6,7 +6,7 @@
   "system": {
     "tree": "5th-Degree Droid",
     "prerequisites": [],
-    "requirements": "Medium or larger size",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -58,13 +58,14 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Add double your Strength bonus to melee and unarmed damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Add double your Strength bonus to melee and unarmed damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "droid5",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSize": "medium"
   },
   "effects": [],
   "folder": null,

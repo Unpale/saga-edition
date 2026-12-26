@@ -2,7 +2,7 @@
   "_id": "sagaW05aca6d230c",
   "name": "Sniper Blaster Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle-long.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d10",

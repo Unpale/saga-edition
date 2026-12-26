@@ -46,7 +46,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Mouldable set explosive: 5d6 energy damage to everything in a 1-square burst radius, negligible beyond it. Stable; it needs a timer to go off and is placed with a Mechanics check.</p><p><em>Damage 5d6*; Type Energy; Size Fine.</em></p>",
+    "description": "<p>Mouldable set explosive: 5d6 energy damage to everything in a 1-square burst radius, negligible beyond it. Stable; it needs a timer to go off and is placed with a Mechanics check.</p><p><em>Damage 5d6; Type Energy; Size Fine.</em></p>",
     "stackable": true,
     "size": "fine",
     "hazard": "Detonite",

@@ -35,7 +35,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, make a Knowledge (Galactic Lore) check against DC 15 + a target's CL. On success you threaten a critical on 19-20 against it for the encounter, or widen another extended range by 1. Only a natural 20 auto-hits.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a swift action, make a Knowledge (Galactic Lore) check against DC 15 + a target's CL. On success you threaten a critical on 19-20 against it for the encounter, or widen another extended range by 1. Only a natural 20 auto-hits.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>After using Share Talent, make a Knowledge (Tactics) check as a free action. Its result replaces the DC of Military Tactics talents using Knowledge (Tactics) used against you or your allies.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>After using Share Talent, make a Knowledge (Tactics) check as a free action. Its result replaces the DC of Military Tactics talents using Knowledge (Tactics) used against you or your allies.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -49,7 +49,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you redirect a blaster bolt and hit the target, the redirected attack deals +1 die of damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you redirect a blaster bolt and hit the target, the redirected attack deals +1 die of damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

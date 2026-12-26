@@ -66,7 +66,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per turn, as a move action, let an ally in sight move up to its speed as a reaction. If anything makes an attack of opportunity against it on the way, you may make one against that enemy.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per turn, as a move action, let an ally in sight move up to its speed as a reaction. If anything makes an attack of opportunity against it on the way, you may make one against that enemy.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

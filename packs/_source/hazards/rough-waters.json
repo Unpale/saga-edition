@@ -40,14 +40,16 @@
         "dc": 14,
         "requires": "",
         "text": "As a reaction, steers a water vehicle clear of the hazard.",
-        "ends": false
+        "ends": false,
+        "cuts": "all"
       },
       {
         "skill": "swim",
         "dc": 14,
         "requires": "",
         "text": "As a reaction, avoids the hazard.",
-        "ends": false
+        "ends": false,
+        "cuts": "all"
       }
     ],
     "special": "",

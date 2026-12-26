@@ -392,7 +392,7 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -452,7 +452,7 @@
         "rules": [
           "pin"
         ],
-        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -531,7 +531,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -595,7 +595,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -631,7 +631,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -667,7 +667,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -725,7 +725,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 hit point per character level.</p><p><em>Applied automatically: 1 hit point per level, for characters with a level history.</em></p>",
+        "description": "<p>Gain +1 hit point per character level.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -763,7 +763,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -801,7 +801,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -839,7 +839,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -893,7 +893,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a swift action, make a Persuasion check against the Will Defense of enemies in sight. Those you beat cannot attack anyone within 6 squares of you except you, until your next turn, unless you have cover from them.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>As a swift action, make a Persuasion check against the Will Defense of enemies in sight. Those you beat cannot attack anyone within 6 squares of you except you, until your next turn, unless you have cover from them.</p>",
         "effects": [],
         "maxUses": 1,
         "usedCount": 0,
@@ -933,7 +933,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per round, as a swift action, shield an adjacent ally: attacks against it target you instead until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per round, as a swift action, shield an adjacent ally: attacks against it target you instead until your next turn.</p>",
         "effects": [
           {
             "label": "Shield an ally beside you",
@@ -1011,7 +1011,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>You can catch a second wind one extra time per day.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+        "description": "<p>You can catch a second wind one extra time per day.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1031,7 +1031,7 @@
       "_id": "32cda4c63298bf41",
       "name": "Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d6",
@@ -1113,7 +1113,7 @@
       "_id": "f18f71cfccfd57d1",
       "name": "Comlink, Short-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",

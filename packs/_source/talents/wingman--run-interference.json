@@ -24,7 +24,7 @@
     "rules": [
       "runInterference"
     ],
-    "description": "<p>As a reaction, use Vehicular Combat to negate an attack on an adjacent ally-piloted vehicle of Colossal size or smaller. Counts against your Vehicular Combat uses.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "description": "<p>As a reaction, use Vehicular Combat to negate an attack on an adjacent ally-piloted vehicle of Colossal size or smaller. Counts against your Vehicular Combat uses.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

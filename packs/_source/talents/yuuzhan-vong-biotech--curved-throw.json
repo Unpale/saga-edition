@@ -37,7 +37,7 @@
     "rules": [
       "biotechAdept"
     ],
-    "description": "<p>As a swift action, your next thud bug or razor bug attack this turn ignores cover, though not total cover.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a swift action, your next thud bug or razor bug attack this turn ignores cover, though not total cover.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

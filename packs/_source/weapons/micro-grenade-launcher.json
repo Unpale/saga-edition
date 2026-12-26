@@ -2,7 +2,7 @@
   "_id": "sagaW4c91cc6bf4f",
   "name": "Micro Grenade Launcher",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/launcher.svg",
   "system": {
     "group": "Rifles",
     "damage": "",
@@ -64,7 +64,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Fires micro grenades, which follow the normal rules for their grenade type (including its area) but deal 2 fewer dice of damage. Holds four micro grenades; reloading is a full-round action. Can be mounted on a rifle in 1 minute with a DC 15 Mechanics check.</p><p><em>Damage in full: Special.</em></p><p><em>Stun setting: Special.</em></p>",
+    "description": "<p>Fires micro grenades, which follow the normal rules for their grenade type (including its area) but deal 2 fewer dice of damage. Holds four micro grenades; reloading is a full-round action. Can be mounted on a rifle in 1 minute with a DC 15 Mechanics check.</p>",
     "arc": false,
     "damageTypeAlt": "",
     "damageTypeMode": "",

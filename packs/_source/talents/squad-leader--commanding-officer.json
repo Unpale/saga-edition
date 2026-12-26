@@ -19,7 +19,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Gain a follower of any of the follower templates, with one armor proficiency it qualifies for and proficiency with rifles. Can be taken more than once, to at most three followers.</p><p><em>Followers are recruited on the Followers tab.</em></p>",
+    "description": "<p>Gain a follower of any of the follower templates, with one armor proficiency it qualifies for and proficiency with rifles. Can be taken more than once, to at most three followers.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

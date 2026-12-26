@@ -36,7 +36,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you aid another to suppress an enemy, its next attack takes -5 instead of -2. Only one character can apply this to a given target at a time.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you aid another to suppress an enemy, its next attack takes -5 instead of -2. Only one character can apply this to a given target at a time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -4,7 +4,7 @@
  * confirms the arrival and, in cartography, chooses the picture and marks the worlds; the players watch, and whoever
  * astrogates plots the jump. What it all means is in galaxy.mjs.
  */
-import { GALAXY, stateNow, save, worldOf, withWorld, withoutWorld, courseTo, visitsOf, dayOf, progress, shipOf, daysText, factsOf, astrogators, plotJump, confirmArrival, syncScenes, cleanWorld, zoomAbout, panWithin, turnedName, placeNames } from "./galaxy.mjs";
+import { GALAXY, stateNow, save, worldOf, withWorld, withoutWorld, givenWay, nameBox, courseTo, visitsOf, dayOf, progress, shipOf, daysText, factsOf, astrogators, plotJump, confirmArrival, syncScenes, cleanWorld, zoomAbout, panWithin, turnedName, placeNames } from "./galaxy.mjs";
 import { dayWord } from "./calendar.mjs";
 
 import { LANES } from "./galaxy-grid.mjs";
@@ -185,6 +185,8 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     };
     this.namesAt = null;
     this.#show();
+    // Measured again once the window has its size and its letters.
+    document.fonts?.ready.then(() => requestAnimationFrame(() => { if ( this.rendered ) { this.namesAt = null; this.#show(); } }));
     systemsDrawn(this);
   }
 
@@ -208,19 +210,24 @@ class GalaxyWindow extends foundry.applications.api.ApplicationV2 {
     chart.querySelector('[data-act="fit"]').disabled = this.view.k <= 1;
     chart.querySelector('[data-act="zoomOut"]').disabled = this.view.k <= 1;
     chart.querySelector('[data-act="zoomIn"]').disabled = this.view.k >= ZOOM_MAX;
-    if ( this.namesAt !== this.view.k ) this.#names();
+    if ( this.namesAt !== `${this.view.k}|${fit.w}` ) { this.namesAt = `${this.view.k}|${fit.w}`; this.#names(); }
     drawSystems(this);
   }
 
   /** The names step out of each other's way: worked out anew whenever the chart is drawn or its size changes. */
   #names() {
     const plate = this.element?.querySelector(".plate"); if ( !plate ) return;
-    this.namesAt = this.view.k;
     const W = plate.offsetWidth, H = plate.offsetHeight, all = [...plate.querySelectorAll("button[data-world]")];
     const marks = all.map(b => { const l = b.querySelector(".lbl"), c = b.classList;
       return { cx: (parseFloat(b.style.left) / 100) * W, cy: (parseFloat(b.style.top) / 100) * H, w: l.offsetWidth, h: l.offsetHeight, fixed: b.dataset.side, first: (parseFloat(b.style.left) > 80) ? "left" : "right",
         rank: c.contains("here") ? 0 : c.contains("dest") ? 1 : c.contains("sel") ? 2 : c.contains("seen") ? 3 : c.contains("t2") ? 6 : c.contains("t1") ? 5 : 4 }; });
-    placeNames(marks).forEach((side, i) => { for ( const s of ["left", "below", "above"] ) all[i].classList.toggle(s, s === side); });
+    const sides = placeNames(marks);
+    sides.forEach((side, i) => { for ( const s of ["left", "below", "above"] ) all[i].classList.toggle(s, s === side); });
+    // Where no side is free, the lesser name (and a territory's behind it) waits until the view is closer. Fully zoomed in, every name is there.
+    const els = [...all.keys()].sort((a, b) => (marks[a].rank - marks[b].rank) || (a - b)).map(i => ({ el: all[i], ...nameBox(marks[i], sides[i]), stay: marks[i].rank < 3 }))
+      .concat([...plate.querySelectorAll(".ground-words .tn")].map(el => ({ el, x: el.offsetLeft - (el.offsetWidth / 2), y: el.offsetTop - (el.offsetHeight / 2), w: el.offsetWidth, h: el.offsetHeight })));
+    const late = (Number(plate.dataset.tier) < 2) ? givenWay(els) : [];
+    els.forEach((e, i) => e.el.classList.toggle("waits", late.includes(i)));
   }
 
   /** Zoom to a size about where a pointer is (about the middle with none). */

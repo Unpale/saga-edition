@@ -77,7 +77,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>With a proficient weapon, gain +2 on damage rolls against droids, or +4 with a weapon that deals ion damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With a proficient weapon, gain +2 on damage rolls against droids, or +4 with a weapon that deals ion damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

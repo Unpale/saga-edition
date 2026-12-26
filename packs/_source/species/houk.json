@@ -76,7 +76,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Houkese.</p><p>Natural Armor: +1 natural armor bonus to Reflex Defense, stacking with armor. Physically Intimidating: uses its Strength modifier instead of its Charisma modifier on Persuasion checks to Intimidate.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Houkese.</p><p>Natural Armor: +1 natural armor bonus to Reflex Defense, stacking with armor. Physically Intimidating: uses its Strength modifier instead of its Charisma modifier on Persuasion checks to Intimidate.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

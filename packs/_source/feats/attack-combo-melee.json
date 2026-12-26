@@ -48,7 +48,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>After hitting one target with two consecutive melee or unarmed attacks in a turn, further melee or unarmed attacks until the end of your next turn deal +1 die of damage, including attacks of opportunity and reactions. Stacks with other extra damage.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>After hitting one target with two consecutive melee or unarmed attacks in a turn, further melee or unarmed attacks until the end of your next turn deal +1 die of damage, including attacks of opportunity and reactions. Stacks with other extra damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

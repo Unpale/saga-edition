@@ -32,7 +32,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>In a surprise round, when you make a ranged attack against a surprised target, you can Aim at it as a free action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>In a surprise round, when you make a ranged attack against a surprised target, you can Aim at it as a free action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

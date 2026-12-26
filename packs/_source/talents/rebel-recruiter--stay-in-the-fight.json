@@ -49,7 +49,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>A target you recruit can immediately catch a second wind as a reaction, if able.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>A target you recruit can immediately catch a second wind as a reaction, if able.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

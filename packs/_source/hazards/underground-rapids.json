@@ -33,21 +33,27 @@
         "dc": 27,
         "requires": "",
         "text": "Tumbles across the rocks; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "jump",
         "dc": 27,
         "requires": "",
         "text": "Leaps from rock to rock; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "perception",
         "dc": 22,
         "requires": "",
         "text": "Picks the steadiest rocks; +5 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       }
     ],
     "special": "",

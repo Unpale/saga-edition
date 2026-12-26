@@ -83,7 +83,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Dex, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Gamorrean (spoken only); understands, reads and writes Basic but cannot speak it.</p><p>Bonus Feat: gains Improved Damage Threshold. Great Fortitude: +2 species bonus to Fortitude Defense. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Weapon Familiarity: treats the Arg'garok as an advanced melee weapon instead of exotic.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Dex, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Gamorrean (spoken only); understands, reads and writes Basic but cannot speak it.</p><p>Bonus Feat: gains Improved Damage Threshold. Great Fortitude: +2 species bonus to Fortitude Defense. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Weapon Familiarity: treats the Arg'garok as an advanced melee weapon instead of exotic.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

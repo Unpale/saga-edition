@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Spend a Force Point as a reaction to gain a bonus to Will Defense equal to your Charisma modifier, minimum +1, against Use the Force checks until the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Spend a Force Point as a reaction to gain a bonus to Will Defense equal to your Charisma modifier, minimum +1, against Use the Force checks until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

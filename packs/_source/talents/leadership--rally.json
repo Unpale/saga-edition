@@ -20,7 +20,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a swift action, allies in sight below half hit points gain +2 Reflex Defense, +2 Will Defense and +2 on damage rolls for the rest of the encounter.</p><p><em>Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per encounter, as a swift action, allies in sight below half hit points gain +2 Reflex Defense, +2 Will Defense and +2 on damage rolls for the rest of the encounter.</p>",
     "effects": [
       {
         "label": "",

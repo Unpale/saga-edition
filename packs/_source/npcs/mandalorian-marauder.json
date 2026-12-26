@@ -353,7 +353,7 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -394,7 +394,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -733,7 +733,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>With a proficient melee weapon, strike twice as one attack on one target: -2 on the attack (-5 with non-light weapons if Dexterity is under 13), +1 die of damage. Does not stack with Mighty Swing. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>With a proficient melee weapon, strike twice as one attack on one target: -2 on the attack (-5 with non-light weapons if Dexterity is under 13), +1 die of damage. Does not stack with Mighty Swing.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -837,7 +837,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -875,7 +875,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -913,7 +913,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -951,7 +951,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -989,7 +989,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1042,7 +1042,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Reroll any Stealth check, but you must accept the second result. Also applies to starship stealth.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Reroll any Stealth check, but you must accept the second result. Also applies to starship stealth.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1103,7 +1103,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>No Stealth penalty for moving at your normal speed. Also applies to starship stealth.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>No Stealth penalty for moving at your normal speed. Also applies to starship stealth.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1169,7 +1169,7 @@
         "rules": [
           "totalConcealment"
         ],
-        "description": "<p>Anything that would give you concealment gives you total concealment instead.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+        "description": "<p>Anything that would give you concealment gives you total concealment instead.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1189,7 +1189,7 @@
       "_id": "b7d46c2bc8c740a8",
       "name": "Neo-Crusader Light Armor",
       "type": "armor",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/saga-edition/icons/items/armor-light.svg",
       "system": {
         "armorType": "light",
         "reflex": 6,
@@ -1276,7 +1276,7 @@
       "_id": "52b6983f5e432c78",
       "name": "Dire Vibroblade",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/sword-great.svg",
       "system": {
         "group": "Advanced Melee Weapons",
         "damage": "2d6",
@@ -1368,7 +1368,7 @@
       "_id": "29448ff8f4de850d",
       "name": "Heavy Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol-heavy.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d8",
@@ -1450,7 +1450,7 @@
       "_id": "951ae9e454107f95",
       "name": "Utility Belt",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-tools.svg",
       "system": {
         "category": "Tools",
         "implant": "",
@@ -1464,8 +1464,8 @@
         "hands": 1,
         "container": "",
         "availability": [],
-        "isContainer": false,
-        "capacity": 0,
+        "isContainer": true,
+        "capacity": 5,
         "action": "",
         "actionTimes": 1,
         "grantsFeats": [],
@@ -1486,7 +1486,43 @@
         "description": "<p>A belt of ten pouches, each holding up to 0.5 kg. As sold it holds three ration packs, a medpac, a tool kit, a power pack, an energy cell, a glow rod, a short-range comlink and a liquid cable dispenser with a small grappling hook.</p>",
         "stackable": false,
         "size": "tiny",
-        "hazard": ""
+        "hazard": "",
+        "slots": 10,
+        "slotWeight": 0.5,
+        "comesWith": [
+          {
+            "name": "Ration Pack",
+            "count": 3
+          },
+          {
+            "name": "Medpac",
+            "count": 1
+          },
+          {
+            "name": "Tool Kit",
+            "count": 1
+          },
+          {
+            "name": "Power Pack",
+            "count": 1
+          },
+          {
+            "name": "Energy Cell",
+            "count": 1
+          },
+          {
+            "name": "Glow Rod",
+            "count": 1
+          },
+          {
+            "name": "Comlink, Short-Range",
+            "count": 1
+          },
+          {
+            "name": "Liquid Cable Dispenser (15 meters)",
+            "count": 1
+          }
+        ]
       },
       "effects": [],
       "folder": null,
@@ -1500,7 +1536,7 @@
       "_id": "6dfaf9bd63110af5",
       "name": "Built-in Jet Pack",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-survival.svg",
       "system": {
         "category": "Survival",
         "implant": "",
@@ -1539,7 +1575,7 @@
         ],
         "effects": [],
         "rules": [],
-        "description": "<p>A jet pack built into a suit of armor, on the sheet for as long as the armor is. Swift action to switch on: fly speed 6 squares until the end of the turn, with 10 charges; kept running, later rounds need no swift action. Landing after more than 12 squares in one turn needs a DC 20 Pilot check, or the wearer falls prone.</p>",
+        "description": "<p>A jet pack built into a suit of armor. Swift action to switch on: fly speed 6 squares until the end of the turn, with 10 charges; kept running, later rounds need no swift action. Landing after more than 12 squares in one turn needs a DC 20 Pilot check, or the wearer falls prone.</p>",
         "stackable": false,
         "size": "medium",
         "charges": 10,

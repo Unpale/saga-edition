@@ -83,7 +83,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per turn, when you miss with an attack, reroll it and keep the second result. You take -2 to Reflex Defense until the end of your next turn, or -5 if the miss was a natural 1.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per turn, when you miss with an attack, reroll it and keep the second result. You take -2 to Reflex Defense until the end of your next turn, or -5 if the miss was a natural 1.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

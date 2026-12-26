@@ -39,7 +39,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Choose a trained skill. Once per encounter, use it one action faster (minimum swift). Not for tasks taking more than a round.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Choose a trained skill. Once per encounter, use it one action faster (minimum swift). Not for tasks taking more than a round.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

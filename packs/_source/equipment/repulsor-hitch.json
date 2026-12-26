@@ -2,7 +2,7 @@
   "_id": "sagaEf1a6636df72",
   "name": "Repulsor Hitch",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-tools.svg",
   "system": {
     "category": "Tools",
     "implant": "",

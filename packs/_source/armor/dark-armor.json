@@ -2,7 +2,7 @@
   "_id": "sagaAaf112fa54b8",
   "name": "Dark Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-medium.svg",
   "system": {
     "armorType": "medium",
     "reflex": 7,

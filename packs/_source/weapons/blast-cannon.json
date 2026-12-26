@@ -2,7 +2,7 @@
   "_id": "sagaW1575646e2be",
   "name": "Blast Cannon",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/cannon.svg",
   "system": {
     "group": "Blast Cannon",
     "damage": "3d8",

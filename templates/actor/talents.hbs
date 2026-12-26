@@ -2,9 +2,8 @@
   <div class="suite-bar">
     {{#if isGM}}<button type="button" class="regain" data-action="resetUses" data-limit="day"><i class="fa-solid fa-sun" inert></i> {{localize "SAGA.Limit.newDay"}}</button>
     <button type="button" class="regain" data-action="rest" data-tooltip="{{localize 'SAGA.Recovery.restTip'}}"><i class="fa-solid fa-bed" inert></i> {{localize "SAGA.Recovery.restTitle"}}</button>{{/if}}
-    <p class="hint">{{localize "SAGA.Limit.hint"}}</p>
   </div>
-  {{#if pendingChoices}}<p class="armor-note warn">{{localize "SAGA.Talent.pending"}} {{pendingChoices}}</p>{{/if}}
+  {{#if pendingTalents.length}}<p class="armor-note warn">{{localize "SAGA.Feat.pending"}} {{#each pendingTalents}}<a data-action="editItem" data-item-id="{{id}}">{{name}}</a>{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
   <div class="block-head">
       <h3>{{localize "SAGA.Talent.title"}}</h3>
       <button type="button" class="add" data-action="createItem" data-type="talent"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Talent.add"}}</button>

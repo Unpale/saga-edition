@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, add your Wisdom bonus as well as your Charisma bonus to a Persuasion check.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, add your Wisdom bonus as well as your Charisma bonus to a Persuasion check.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

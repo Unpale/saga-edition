@@ -2,7 +2,7 @@
   "_id": "sagaW58b242b8979",
   "name": "Garrote",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/garrote.svg",
   "system": {
     "group": "Garrote",
     "damage": "1d6",

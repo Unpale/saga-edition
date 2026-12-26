@@ -21,7 +21,7 @@ import { wentSomewhere, squaresOf as squaresTaken, standsRough } from "./ground.
 import { SAGA } from "./config.mjs";
 import { relay, onRelay } from "./relay.mjs";
 import { travelOf } from "./attacks.mjs";
-import { usesOf, useEffect, answersDamage, startFor, spendItemUse, countsApart, followsOwnUse, markTaken, EFFECT_DURATIONS, aidOnRoll } from "./effects.mjs";
+import { effectName, kindOf, usesOf, useEffect, answersDamage, startFor, spendItemUse, countsApart, followsOwnUse, markTaken, EFFECT_DURATIONS, aidOnRoll } from "./effects.mjs";
 import { reworkDamage } from "./damage.mjs";
 import { placeOf } from "./near.mjs";
 import { squaresApart, squaresOff } from "./threat.mjs";
@@ -207,7 +207,7 @@ function answering(actor, ev, { spent = false } = {}) {
     // (A part's or template's effect answers what was done with the weapon it is on, or to the wearer of the armor it is on.)
     if ( (item.type === "upgrade") && def.trigger && !partAnswers(actor, item, ev) ) continue;
     // (What a weapon's own hit brings, that weapon's hit brings.)
-    if ( (item.type === "weapon") && ["attack", "landed", "miss"].includes(def.trigger) && (ev.weapon !== item.id) ) continue;
+    if ( (item.type === "weapon") && ["attack", "landed", "miss", "hit", "crit", "natural20", "damage", "threshold", "drop", "destroyed"].includes(def.trigger) && (ev.weapon !== item.id) ) continue;
     if ( !(def.forAllies > 0) && setsOff(def, ev, item.system.weaponGroup, item.system.chosenPower, special, item.system.chosenSkill) && (!def.spendsEffect || givenUp(actor, item, def, ev.weapon)) && followerBy(actor, def, ev.whom) ) { if ( ready(actor, item, index) ) out.push({ item, index, def }); else if ( spent && spentOut(actor, item, index) ) out.push({ item, index, def, gone: true }); }
   }
   return out;
@@ -292,8 +292,8 @@ function firstOf({ item, index, def }, ev, actor) {
 
 /** What it offers, in words: the attack or the move, with its name. */
 function offerText(actor, item, def) {
-  const more = def.grants === "move" ? T((squaresOf(actor, def) === 1) ? "toMoveOne" : "toMove", { n: squaresOf(actor, def) }) : def.grants ? T(`to.${def.grants}`).replace(T("noAction"), def.action ? `: ${game.i18n.localize(`SAGA.Action.${def.action}`).toLowerCase()}` : T("noAction")) : def.pushes ? T((def.pushes === 1) ? "toPushOne" : "toPush", { n: def.pushes }) : def.pushesFormula ? T("toPushSome") : def.takesFor ? T(`takes.${def.takesFor}`) : ((def.cutTimes ?? null) !== null) ? T(def.cutTimes ? "cutTimes" : "cutAll", { n: def.cutTimes }) : def.cutBy ? T("cutBy") : "";
-  return [def.label ? `${item.name}: ${def.label}` : item.name, more].filter(Boolean).join(" · ") + (def.cost ? ` (${T("costsForce")})` : "");
+  const more = def.grants === "move" ? T((squaresOf(actor, def) === 1) ? "toMoveOne" : "toMove", { n: squaresOf(actor, def) }) : def.grants ? T(`to.${def.grants}`).replace(T("noAction"), def.action ? `: ${game.i18n.localize(`SAGA.Action.${def.action}`).toLowerCase()}` : T("noAction")) : def.pushes ? T((def.pushes === 1) ? "toPushOne" : "toPush", { n: def.pushes }) : def.pushesFormula ? T("toPushSome") : def.takesFor ? T(`takes.${def.takesFor}`) : ((def.cutTimes ?? null) !== null) ? (!def.cutTimes ? T("cutAll") : def.label ? "" : T((def.cutTimes === 0.5) ? "cutHalf" : "cutTimes", { n: def.cutTimes })) : def.cutBy ? T("cutBy") : "";
+  return [effectName(item, def), more].filter(Boolean).join(" · ") + (def.cost ? ` (${T("costsForce")})` : "");
 }
 const squaresOf = (actor, def) => Math.max(0, Math.floor(evalFormula(def.grantSquares || "@speed", { speed: actor.system.movement?.total ?? actor.system.speed ?? 6, level: actor.system.level ?? 1,
   abilities: Object.fromEntries(Object.entries(actor.system.abilities ?? {}).map(([k, a]) => [k, { mod: a.mod, value: a.value }])) })));
@@ -322,6 +322,8 @@ async function settle(actor, other, ev, { note = "", attacker = null, only = nul
   // (`only`: told again for a narrower reason, to what asks for that reason alone.)
   // (What goes by the hit alone has been done as the attack hit: settleForgets.)
   let all = answering(actor, ev).filter(x => !(x.def.forgetsRepeat && (x.def.trigger === "hit"))).filter(x => !only || only(x.def)).filter(x => !full(x.def) || void ui.notifications.info(T("noRoom", { name: actor.name, other: other.name }))).filter(x => (!answersDamage(x.def) || note) &&  (other || !["attack", "meleeAttack", "rangedAttack"].includes(x.def.grants) || ["secondWind", "useSuccess"].includes(x.def.trigger)) && !(ev.keys.has("drop") && (x.def.applies === "target") && (x.def.steps > 0)));
+  // (What works on the living alone is not set off by anything else.)
+  if ( other && (kindOf(other) !== "living") ) all = all.filter(x => !((x.def.applies === "target") && [...(x.def.targetNeeds ?? [])].includes("living")));
   // What hangs on the target's Grapple check: one is rolled for it, for all of them.
   if ( other && all.some(x => x.def.rollsGrapple) ) {
     const beat = await (await import("./duel.mjs")).beatsGrapple(other, ev.total ?? 0, all.find(x => x.def.rollsGrapple).item.name);
@@ -965,7 +967,7 @@ async function answerDamage(actor, item, def, note, vars = {}) {
     shieldCut = Math.min(sr, f.dealt?.amount ?? 0);
     await them.items.get(info.item)?.update({ "system.shieldCurrent": sr - shieldCut });
   }
-  const change = { why: def.label ? `${item.name}: ${def.label}` : item.name, times: def.cutTimes ?? 1, less: shieldCut + (def.cutBy ? Math.max(0, await rolled(def.cutBy)) : 0), more: def.addsTaken ? Math.max(0, await rolled(def.addsTaken)) : 0,
+  const change = { why: effectName(item, def), times: def.cutTimes ?? 1, less: shieldCut + (def.cutBy ? Math.max(0, await rolled(def.cutBy)) : 0), more: def.addsTaken ? Math.max(0, await rolled(def.addsTaken)) : 0,
     steps: def.cutSteps ?? 0, oneStep: !!def.oneStep, notBottom: !!def.notBottom, noSteps: !!def.noSteps, stun: !!def.asStun, threshold: def.raiseThreshold ? await rolled(def.raiseThreshold) : 0, leavesAt: def.leavesAt || 0 };
   if ( def.takesFor ) {
     const whole = f.dealt?.amount ?? 0;
@@ -990,7 +992,9 @@ async function answerDamage(actor, item, def, note, vars = {}) {
 /* -------------------------------------------- */
 
 /** Those an area attack's own effect goes on: with "landed" those it hit, else everybody it reached. */
-export const reachedBy = (r, def) => (r?.area ?? []).filter(t => (def.trigger === "landed") ? t.hit : areaReaches(t, r));
+export const reachedBy = (r, def) => (r?.area ?? []).filter(t => ((def.trigger === "landed") ? t.hit : areaReaches(t, r)) && beatsToo(t, r, def));
+/** One that asks for another defense beaten besides (`triggerDefense`) is judged against each of them. */
+const beatsToo = (t, r, def) => !["fortitude", "will"].includes(def.triggerDefense) || ((r.total ?? 0) >= (globalThis.game?.scenes?.get(t.scene)?.tokens.get(t.token)?.actor?.system.defenses?.[def.triggerDefense]?.total ?? Infinity));
 
 /** What an area attack's own effect does, to all it goes on at once: each that has a Grapple check against it makes that first. */
 async function takeForArea(actor, item, index, message) {
@@ -1001,6 +1005,8 @@ async function takeForArea(actor, item, index, message) {
     const doc = game.scenes.get(t.scene)?.tokens.get(t.token);
     if ( doc?.actor && (!def.rollsGrapple || await (await import("./duel.mjs")).beatsGrapple(doc.actor, r.total ?? 0, item.name)) ) on.push({ actor: doc.actor, document: doc, id: doc.id, name: doc.name, isOwner: doc.isOwner });
   }
+  // (A hazard is set on all of them by one attack of its own.)
+  if ( on.length && def.setsHazard ) return (await import("./deeds.mjs")).burn(actor, item, def, on.map(t => t.document));
   if ( on.length ) return useEffect(actor, item, index, { tokens: on, trigger: true, weapon: item.id, vars: { message: message.id, total: r.total ?? 0 } });
 }
 
@@ -1015,7 +1021,9 @@ export function cardOffers(message, { spent = false, old = false } = {}) {
     if ( !by?.isOwner || !by.items ) return [];
     // (What the weapon itself does to those it reached, or hit: for all of them at once, and once.)
     const own = x => (x.item.id === r.item) && (x.def.applies === "target"), done = message.flags[ID].areaDone ?? [];
-    return answering(by, eventOf(message, by, null, new Set(["attack", "landed"]))).filter(x => own(x) ? (!done.includes(x.index) && reachedBy(r, x.def).length) : ((x.def.trigger === "attack") && [...(x.def.triggerTags ?? [])].length))
+    // (Another defense it asks for besides is judged for each of them: reachedBy.)
+    const ev = eventOf(message, by, null, new Set(["attack", "landed"])); ev.beats = { ...ev.beats, fortitude: true, will: true };
+    return answering(by, ev).filter(x => own(x) ? (!done.includes(x.index) && reachedBy(r, x.def).length) : ((x.def.trigger === "attack") && [...(x.def.triggerTags ?? [])].length))
       .map(x => ({ actor: by.uuid, other: "", item: x.item.id, index: x.index, label: offerText(by, x.item, x.def), answer: false, gone: false }));
   }
   if ( (v?.kind !== "attack") || !(old || game.messages.contents.slice(-12).includes(message)) ) return [];

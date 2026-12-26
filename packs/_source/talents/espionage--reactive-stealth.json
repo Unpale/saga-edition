@@ -87,7 +87,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When a ranged attack misses you and you have cover or concealment from the attacker, move up to half speed as a reaction and make a Stealth check to hide, if still covered or concealed.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When a ranged attack misses you and you have cover or concealment from the attacker, move up to half speed as a reaction and make a Stealth check to hide, if still covered or concealed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

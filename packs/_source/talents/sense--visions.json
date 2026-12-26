@@ -20,7 +20,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you use Farseeing, spend a Force Point as a swift action to look into the target's past or future, up to 1 year per character level.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>When you use Farseeing, spend a Force Point as a swift action to look into the target's past or future, up to 1 year per character level.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

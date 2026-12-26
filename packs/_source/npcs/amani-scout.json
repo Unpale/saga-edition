@@ -354,7 +354,7 @@
             ]
           }
         ],
-        "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Amanese (spoken only; no written form).</p><p>Acceleration: when using the Run action, may roll into a ball to double its speed, taking -5 on Perception checks. Expert Climber: may take 10 on Climb even when distracted or threatened. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Reach: natural reach of 2 squares. Resilient: +1 species bonus to Fortitude Defense.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Amanese (spoken only; no written form).</p><p>Acceleration: when using the Run action, may roll into a ball to double its speed, taking -5 on Perception checks. Expert Climber: may take 10 on Climb even when distracted or threatened. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Reach: natural reach of 2 squares. Resilient: +1 species bonus to Fortitude Defense.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -646,7 +646,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -684,7 +684,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -737,7 +737,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Reroll any Stealth check, but you must accept the second result. Also applies to starship stealth.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Reroll any Stealth check, but you must accept the second result. Also applies to starship stealth.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -798,7 +798,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>No Stealth penalty for moving at your normal speed. Also applies to starship stealth.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>No Stealth penalty for moving at your normal speed. Also applies to starship stealth.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -818,7 +818,7 @@
       "_id": "eee2488727718ee1",
       "name": "Spear",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/spear.svg",
       "system": {
         "group": "Simple Weapons",
         "damage": "1d8",

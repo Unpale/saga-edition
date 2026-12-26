@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>You gain a loyal nonheroic minion whose level is three-quarters of your character level. Can be taken more than once for more minions, though normally only one travels with you.</p><p><em> Its Use button on the Talents tab picks the minion.</em></p>",
+    "description": "<p>You gain a loyal nonheroic minion whose level is three-quarters of your character level. Can be taken more than once for more minions, though normally only one travels with you.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

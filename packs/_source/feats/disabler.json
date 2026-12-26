@@ -49,7 +49,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>With proficient ion weapons: Ion Grenade burst radius becomes 3 squares, Ion Pistol damage dice become d8 instead of d6, and the Ion Rifle counts as an Accurate weapon.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With proficient ion weapons: Ion Grenade burst radius becomes 3 squares, Ion Pistol damage dice become d8 instead of d6, and the Ion Rifle counts as an Accurate weapon.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

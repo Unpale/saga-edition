@@ -34,7 +34,9 @@
         "dc": 23,
         "requires": "",
         "text": "For the rest of this movement, can pass next to unhatched eggs without setting them off.",
-        "ends": false
+        "ends": false,
+        "cuts": "all",
+        "who": "all"
       },
       {
         "skill": "knowledgeLifeSciences",

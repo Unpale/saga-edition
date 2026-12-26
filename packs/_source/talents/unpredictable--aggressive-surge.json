@@ -30,7 +30,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, when you catch a second wind, you may make a charge as a free action if a legal target is available.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, when you catch a second wind, you may make a charge as a free action if a legal target is available.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

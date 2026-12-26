@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you catch a second wind, regain 1d6 extra hit points per Force Point you have, maximum 10d6.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+    "description": "<p>When you catch a second wind, regain 1d6 extra hit points per Force Point you have, maximum 10d6.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

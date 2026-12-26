@@ -2,7 +2,7 @@
   "_id": "sagaW8d440d12cf8",
   "name": "Ion Carbine",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/carbine.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",

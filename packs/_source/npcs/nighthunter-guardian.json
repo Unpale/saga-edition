@@ -149,7 +149,7 @@
         "rules": [
           "forceSensitivity"
         ],
-        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -209,7 +209,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p><p><em>Applied automatically: the Force tab shows how many powers your suite may hold.</em></p>",
+        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -266,7 +266,7 @@
         "rules": [
           "pin"
         ],
-        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

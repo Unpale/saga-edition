@@ -33,7 +33,11 @@
         "dc": 28,
         "requires": "",
         "text": "As a move action, gets +5 circumstance bonus to Reflex Defense against the next falling-ice attack at the start of its next turn.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5,
+        "stays": "next",
+        "action": "move"
       },
       {
         "skill": "perception",

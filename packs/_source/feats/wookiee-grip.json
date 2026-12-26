@@ -22,7 +22,7 @@
     "rules": [
       "oneHandGrip"
     ],
-    "description": "<p>Wield a proficient two-handed weapon in one hand, at -2 on attack rolls with it. Set the weapon to one hand on the sheet.</p>",
+    "description": "<p>Wield a proficient two-handed weapon in one hand, at -2 on attack rolls with it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

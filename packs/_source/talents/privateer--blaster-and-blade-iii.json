@@ -53,7 +53,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While wielding an advanced melee weapon and a pistol, make a full attack as a standard action if you attack with both.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While wielding an advanced melee weapon and a pistol, make a full attack as a standard action if you attack with both.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

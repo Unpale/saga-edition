@@ -63,7 +63,7 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Works as a tractor beam, but the ship's grapple bonus is halved (rounded down) when using it. On a successful grapple the ship may instead push the grappled target 10 squares away (1 square at starship scale).</p><p><em>Damage: Special.</em></p>"
+    "description": "<p>Works as a tractor beam, but the ship's grapple bonus is halved (rounded down) when using it. On a successful grapple the ship may instead push the grappled target 10 squares away (1 square at starship scale).</p>"
   },
   "effects": [],
   "folder": null,

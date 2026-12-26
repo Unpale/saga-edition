@@ -146,7 +146,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Tibranese.</p><p>Swim speed 4 squares. Breathe Underwater: cannot drown. Ecological Awareness: may reroll Knowledge (Life Sciences), keeping the better result. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Low-Light Vision. Natural Weapons: beak, 1d6 piercing in place of unarmed damage; always armed.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Tibranese.</p><p>Swim speed 4 squares. Breathe Underwater: cannot drown. Ecological Awareness: may reroll Knowledge (Life Sciences), keeping the better result. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Low-Light Vision. Natural Weapons: beak, 1d6 piercing in place of unarmed damage; always armed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

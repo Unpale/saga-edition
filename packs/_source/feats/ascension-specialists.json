@@ -52,7 +52,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+3 competence bonus on Climb checks, +1 more per ally within 12 squares who also has this feat (max +7). You climb at half speed as a move action or full speed as a full-round action.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+3 competence bonus on Climb checks, +1 more per ally within 12 squares who also has this feat (max +7). You climb at half speed as a move action or full speed as a full-round action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

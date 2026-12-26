@@ -9,6 +9,7 @@ import { modeView, switchMode } from "../firemode.mjs";
 import { historyView, logHistory } from "../history.mjs";
 import { featuresText, goodsText, parseFeatures, parseGoods } from "../prestige.mjs";
 import { describeModifier, modifierTags } from "../modifiers.mjs";
+import { capital, namedValue, sourceWords } from "../itemwords.mjs";
 import { SAGA } from "../config.mjs";
 import { weaponDR } from "../powerfields.mjs";
 import { ratingOf, RATINGS } from "../loot-rules.mjs";
@@ -27,7 +28,7 @@ const { ItemSheetV2 } = foundry.applications.sheets;
  */
 const SECTIONS = {
   basics: ["group", "category", "kind", "armorType", "size", "clearance", "quantity", "plural", "stackable", "useOnly", "cost", "isScrap", "scrap", "costText", "costShare", "costMin", "weight", "availability", "licence", "fit", "slots", "only", "scratchBuilt", "prefix", "weaponKind", "builtIn", "refit", "fits", "costTimes"],
-  damage: ["damage", "damage2", "damageType", "damageTypeMode", "damageTypeAlt", "ignoresDR", "critRange", "ion", "plainDamage", "stun", "stunDamage", "stunRange", "area", "areaRadius", "leavesCloud", "leavesRounds", "leavesHazard", "addsDice", "autofireFor", "linkAdds", "linkCounted"],
+  damage: ["damage", "damage2", "damageType", "damageTypeMode", "damageTypeAlt", "ignoresDR", "critRange", "ion", "plainDamage", "stun", "stunDamage", "stunRange", "area", "areaRadius", "leavesCloud", "leavesRounds", "leavesTurn", "leavesHazard", "addsDice", "autofireFor", "linkAdds", "linkCounted"],
   range: ["ranged", "range", "ranges", "rangeBandsLost", "accuracy", "shortNoPenalty", "arc", "single", "autofire", "thrown", "reach"],
   ammo: ["ammoType", "ammoCapacity", "ammoLeft", "shotsEach", "reloadAction", "generator", "onGenerator"],
   protection: ["helmet", "reflex", "fortitude", "maxDex", "powered", "noSpeedPenalty", "layered", "attuned", "shieldRating", "shieldCurrent", "shieldAgainst", "charges", "chargesLeft"],
@@ -39,7 +40,7 @@ const SECTIONS = {
   changes: ["holdsReduction", "addMaxDex", "addReflex", "addFortitude", "addSlots", "ammoTimes", "selectiveFire", "bladeColor", "bladeGlow", "runs", "runUnit", "runLeft", "runOn", "runPerUse", "stores", "storesLeft", "formAction", "overloadRadius", "overloadAttack", "mounts", "inForm", "setsHazard", "nativeTo", "fumble", "fumbleUpTo", "overheats", "poisonAttack", "asLightsaber", "bladeLock", "lightDc", "trapDamage", "trapType", "trapDc", "tethered", "takesHitsAs", "firmsReduction"],
   attacks: ["cl", "keywords", "kinds", "grade", "environment", "trigger", "attack", "defense", "damage", "halfOnMiss", "gravityDice", "area", "areaRadius", "areaLength", "explosive", "senses", "reactsTo", "sparesSetter", "commandAction", "beam", "programDc", "fuse", "placeBonus", "fixesTo", "fixesFrom", "hitsFixed", "drOnlyFixed", "linkDc", "ownDc", "areaAttack", "sizeBonus", "versusBonus", "disarms", "keepNeedsHit", "keepNeedsStill", "wields", "attacksMissHalf", "rebukes", "hurls", "grappleAnswers", "notDarkWith", "steps", "persistent", "prone", "effect", "missEffect"],
   owned: ["limit", "reach", "aura", "who", "onDamage", "sizeUpTo", "grabs", "statuses", "blocksActions", "lasts", "fastHealing", "crushDamage", "answers", "answersWithin", "answersOnly"],
-  comesBack: ["recurs", "recurrence", "initiative", "againSure", "againAttack", "againDefense", "againDamage", "againSteps", "againHarmless", "againDarkSide", "endsRepaired", "endsOnMiss", "endsOnMissBy", "endsAfterMisses", "staysOnMiss", "setsHazard", "killsAtZero", "livingOnly", "ignoresEquipment", "ignoresDR", "ignoresSR", "curedForGood", "endAction", "initiativeFixed", "evasion", "againAttackPer", "then", "thenAfter", "persistentNote", "carries", "rough", "flowWith", "flowAgainst", "givesCover", "pilotDcBeside", "crashBy", "weaponsOut", "weaponsWorse", "weaponsWorseBy", "aboard", "aboardType", "aboardLess", "sealedCounts", "plus", "object", "special"],
+  comesBack: ["recurs", "recurrence", "initiative", "againSure", "againAttack", "againDefense", "againDamage", "againSteps", "againHarmless", "againDarkSide", "endsRepaired", "endsOnMiss", "endsOnMissBy", "endsAfterMisses", "endsAtBottom", "staysOnMiss", "setsHazard", "killsAtZero", "livingOnly", "ignoresEquipment", "ignoresDR", "ignoresSR", "curedForGood", "endAction", "initiativeFixed", "evasion", "againAttackPer", "then", "thenAfter", "persistentNote", "carries", "rough", "flowWith", "flowAgainst", "givesCover", "pilotDcBeside", "crashBy", "weaponsOut", "weaponsWorse", "weaponsWorseBy", "aboard", "aboardType", "aboardLess", "sealedCounts", "plus", "object", "special"],
   fitsOnly: ["onlyTypes", "onlyWay", "onlyGroups", "onlyExotic", "onlyNotGroups", "onlyDamage", "onlySizeMin", "onlySizeMax", "onlyArmor", "onlyLoaded", "onlyHas", "onlyAutofireOnly", "onlySingleShot", "onlyNotLightsaber", "onlyNotDouble", "onlyNames", "onlyCategories"],
   leads: ["follower", "followersOnly", "followerTrade", "setScores", "abilityChoices", "abilityBonus", "ability", "baseAttack", "feats", "skillPicks", "only"],
   use: ["action", "actionTimes", "answers", "answersWithin", "answersOnly", "answersPowers", "charges", "chargesLeft", "refillWith", "limit", "maxUses", "activatable", "repeatable", "requirements", "grantsFeats", "weaponGroup", "chosenSkill", "givesUpSkill", "chosenDefense", "givesUpDefense", "chosenDegree", "chosenPower", "chosenItem", "leaning", "addsClassSkills", "givesWeapons", "givesGear", "rules", "immune", "offerOnAttack", "tags"]
@@ -51,19 +52,19 @@ const EFFECT_FIELDS = { turnNeeds: "text", theyPay: "check", triggerDamageOver: 
   aroundTarget: "number", asAreaAttack: "check", sharesWithin: "number", insteadOf: "check", fullDamage: "check", nextTurn: "check", strikes: "text", strikeAttack: "text", strikeVersus: "text", strikeWithin: "number", strikeHeals: "check", uncountedWith: "text",
   leads: "text", leadsMost: "text", buildsWeapon: "text", buildsBonus: "text", sharesTalent: "text", placesCover: "text", failsWeapon: "check", tempts: "check", needsState: "text", onRoughGround: "check", markNeeds: "list",
   blastDamage: "text", blastAttack: "text", blastDefense: "text", blastHalf: "check", blastArea: "text", blastSize: "number", hurtsNear: "text", hurtsWithin: "number", hurtsWho: "text", hurtsOne: "check", hurtsCheck: "check",
-  redirects: "text", endsWhenHurt: "check", givesConcealment: "check", givesTotalConcealment: "check", concealsAlso: ["", "side", "marked"], noOpportunityOn: "check", noOpportunityBeside: "check", onlyUnseenBy: "check", followerBeside: "check", noAttackOn: ["", "source", "marked", "others", "side", "companion", "melee"], noAttackWithin: "number", stillOpportunity: "check", coverFrees: "check", endsWhenTried: ["", "mine", "mineAll", "side", "any"], losesEverywhere: "list", sacrifices: "check", actsSurprised: "check", actsOnlyFor: "list", halfOnMiss: "check", recallsWeapon: "check", cutSteps: "number", regainsUse: "text", endsAtTop: "check", travelsTo: ["", "darkSite"], possesses: "check", notWithRule: "text", turnOnce: "check", stepStatus: "text", stepStatusAt: "number", makesCrit: "check", nearDealer: "check", turnHealMost: "text", attackSteps: "number", marksWeapon: "check", marksWhich: ["", "any", "powered", "unpowered"], endsAtFullHp: "check", checkSkillAlt: "text", checkVersus: ["", "reflex", "fortitude", "will"], keepsUse: "check", landsOn: ["", "ally", "enemy", "about"], grantMost: "text", grantGroup: "text", grantBonus: "number", squad: ["", "squad", "squadron"], squadMost: "text", reachesCrew: "check", belowHalfOnly: "check", firstTurnOnly: "check", turnsRunning: "number", turnTempHp: "text", costsSwift: ["", "standard", "attack"], takesForce: "check", placesBeyond: "number", pushesAround: "number", pushesAboutSelf: "check", pushesBeats: "text", windShare: ["", "half", "none"], windMore: "text", untypes: "text", poisonAttack: "text", poisonDamage: "text", poisonDc: "text", rerollsInitiative: ["", "stands", "better", "nextRound"], wakesSurprised: "text", givesPower: ["", "ally", "from"], lendsLore: ["", "forceSecret", "forceTechnique"], addsUse: "check", picksSkill: "check", takesSkill: "check", lendsSkills: "check", onlyShared: "check", oncePerTarget: "check", tempHalf: "check", spendsUse: "text", onMount: "check", sparesDarkSide: "check", rangeMore: "number", lendsDefense: ["", "reflex", "fortitude", "will"], mountKinds: "list", followerSpecies: "text", packBomb: "text", grazes: "check", duel: "check", startsFight: "check", takesWeapon: "check", turnsInto: "text", setsHazard: "text", tramples: "check", extendsPower: "text", banksAim: "check", lowerTier: "check", onePower: "check", barsPower: "check", keepsDie: "check", lendsOwnDefense: "check", cannotNotice: "check", inSight: "check", onlyTrained: "text", lendsNot: "list", rerollsPower: ["", "second", "better"],
-  triggerNotTags: "list", triggerOtherHas: "text", triggerNth: "number", oneAtATime: "check", letsGo: "check", openToTarget: "check", withItem: "text", turnForce: "check", followsSteps: "text", spendsEffect: "text", makesItem: "text", laysWire: "check", snare: "check", hideBonus: "number", blastOf: "text", rerollStands: "check", stopsPush: "check", holdsDamage: "check", spendsPower: "text", spendsCharge: "text", allowsAgain: "text", turnDamageType: "text", lendsTalent: "text", designates: "check", suffocates: "check", moreTargets: "text", rangeTimes: "number", rangeAny: "check", movesTarget: "number", sizeUpTo: "text", moveAnywhere: "check", moveTimes: "number", sizeMore: "number", lendKeeps: "check", alsoDestiny: "check", onVehicle: "check", triggerNotLower: "check", pushesFormula: "text", undoesSteps: "check", grantCostThreatened: "number", ownRough: "check", grantAimed: "check", grantVersus: "text", grantSizeBonus: "check", grantUnarmed: "check", grantAs: "text", grantDamage: "text", raisesDarkSide: "number", markLimit: "number", forAllies: "number", strikeOnHit: "check", strikeMissImmune: "check", strikeKinds: "list", strikeNotAttitude: "text", attunesArmor: "check", thresholdLess: "number", costEach: "check", setsItemUses: "check", endsKinds: "list", endsCount: "number", bottomAttitude: "text", primesWeapon: "check", endsWhenChosen: "check", placeSide: "number", crossHazard: "text", holdsInside: "check", placeWide: "number", placeLong: "number", lingers: "number", tether: "number", tetherSpeed: "number", tetherRopes: "number", tetherLifts: "number", bringsMinion: "text", plain: "check", addsPower: "text", oneUse: "check", reserveForce: "number", reserveFor: "list", triggerAboutHas: "text", triggerBound: "text", nearOther: "check", cutFromShield: "check", lendsResult: "check",
+  redirects: "text", endsWhenHurt: "check", givesConcealment: "check", givesTotalConcealment: "check", concealsAlso: ["", "side", "marked"], noOpportunityOn: "check", noOpportunityBeside: "check", onlyUnseenBy: "check", followerBeside: "check", noAttackOn: ["", "source", "marked", "others", "side", "companion", "melee", "any"], noAttackWithin: "number", stillOpportunity: "check", coverFrees: "check", endsWhenTried: ["", "mine", "mineAll", "side", "any"], losesEverywhere: "list", sacrifices: "check", actsSurprised: "check", actsOnlyFor: "list", halfOnMiss: "check", recallsWeapon: "check", cutSteps: "number", regainsUse: "text", endsAtTop: "check", travelsTo: ["", "darkSite"], possesses: "check", notWithRule: "text", turnOnce: "check", stepStatus: "text", stepStatusAt: "number", makesCrit: "check", nearDealer: "check", turnHealMost: "text", attackSteps: "number", marksWeapon: "check", marksWhich: ["", "any", "powered", "unpowered"], endsAtFullHp: "check", checkSkillAlt: "text", checkVersus: ["", "reflex", "fortitude", "will"], keepsUse: "check", landsOn: ["", "ally", "enemy", "about"], grantMost: "text", grantGroup: "text", grantBonus: "number", squad: ["", "squad", "squadron"], squadMost: "text", reachesCrew: "check", belowHalfOnly: "check", firstTurnOnly: "check", turnsRunning: "number", turnTempHp: "text", costsSwift: ["", "standard", "attack"], takesForce: "check", placesBeyond: "number", pushesAround: "number", pushesAboutSelf: "check", pushesBeats: "text", windShare: ["", "half", "none"], windMore: "text", untypes: "text", poisonAttack: "text", poisonDamage: "text", poisonDc: "text", rerollsInitiative: ["", "stands", "better", "nextRound"], wakesSurprised: "text", givesPower: ["", "ally", "from"], lendsLore: ["", "forceSecret", "forceTechnique"], addsUse: "check", picksSkill: "check", takesSkill: "check", lendsSkills: "check", onlyShared: "check", oncePerTarget: "check", tempHalf: "check", spendsUse: "text", onMount: "check", sparesDarkSide: "check", rangeMore: "number", lendsDefense: ["", "reflex", "fortitude", "will"], mountKinds: "list", followerSpecies: "text", packBomb: ["", "make", "arm"], grazes: "check", duel: "check", startsFight: "check", takesWeapon: "check", turnsInto: "text", setsHazard: "text", tramples: "check", extendsPower: "text", banksAim: "check", lowerTier: "check", onePower: "check", barsPower: "check", keepsDie: "check", lendsOwnDefense: "check", cannotNotice: "check", inSight: "check", onlyTrained: "text", lendsNot: "list", rerollsPower: ["", "second", "better"],
+  triggerNotTags: "list", triggerOtherHas: "text", triggerNth: "number", oneAtATime: "check", letsGo: "check", openToTarget: "check", withItem: "text", turnForce: "check", followsSteps: "text", spendsEffect: "text", makesItem: "text", laysWire: "check", snare: "check", hideBonus: "number", blastOf: "text", rerollStands: "check", stopsPush: "check", holdsDamage: "check", spendsPower: "text", spendsCharge: "text", allowsAgain: "text", turnDamageType: "text", lendsTalent: "text", designates: "check", suffocates: "check", moreTargets: "text", rangeTimes: "number", rangeAny: "check", movesTarget: "number", sizeUpTo: "text", moveAnywhere: "check", moveTimes: "number", sizeMore: "number", lendKeeps: "check", alsoDestiny: "check", onVehicle: "check", triggerNotLower: "check", pushesFormula: "text", undoesSteps: "check", grantCostThreatened: "number", ownRough: "check", grantAimed: "check", grantVersus: "text", grantSizeBonus: "check", grantUnarmed: "check", grantAs: "text", grantDamage: "text", raisesDarkSide: "number", markLimit: "number", forAllies: "number", strikeOnHit: "check", strikeMissImmune: "check", strikeKinds: "list", strikeNotAttitude: "text", attunesArmor: "check", thresholdLess: "number", costEach: "check", setsItemUses: "check", endsKinds: "list", endsCount: "number", bottomAttitude: "text", primesWeapon: "check", endsWhenChosen: "check", placeSide: "number", crossHazard: "text", holdsInside: "check", placeWide: "number", placeLong: "number", lingers: "number", tether: "number", tetherSpeed: "number", tetherRopes: "number", tetherMost: "number", theirClock: "check", evasionLess: "check", onlySighted: "check", tetherLifts: "number", bringsMinion: "text", plain: "check", addsPower: "text", oneUse: "check", reserveForce: "number", reserveFor: "list", triggerAboutHas: "text", triggerBound: "text", nearOther: "check", cutFromShield: "check", lendsResult: "check",
   sizeStep: "number", eachRound: "check", flanksFrom: "check", flanksFromStart: "check", flanksWith: "text", endsTogether: "check", needsEffect: "text", triggerFailBy: "number", triggerLower: "check", triggerOtherDark: "check", damageKind: "text", stepsFormula: "text", maintainFor: "text",
   needsItem: "text", missesHalf: "check", staysChosen: "check", harmsWeapon: "check", wieldsMore: "number", wieldAttack: "number", pullsBeside: "check", choosesSpace: "check", lendsLanguage: "check", needsComlink: "check", jamsComms: "number", onPulse: "check", attitudePer: "number", onlyLower: "check", onOne: "check", notCrewed: "check", proneAfter: "check", endsWhenStruck: "check", allConcealed: "text", hurtsVersus: "text", hurtsType: "text", barsAnswers: "list", hoursFormula: "text", lastsTimes: "number", powerSteps: "number", drainsItem: "check",
   contestEvery: "number", contestDamage: "text", contestNoSize: "check", contestTimes: "number", contestPerSquare: "check",
-  asksOnly: "text", targetNeeds: "list", takesPlaceOf: "text", endsWhen: "list", alsoTarget: "check", gmTells: "check", seenByGiver: "check" };
-const MODIFIER_FIELDS = { onePoint: "check", afterCrit: "check", foeLower: "check", needsOwned: "text", extraType: "text", perAllyMost: "number", notSpecies: "list", needsTrained: "text", holdingGroup: "text", forceBack: "check", rerollSkill: "text", perTarget: "check", lentWithin: "number", lentBeside: "check", beyond: "number", inLight: ["", "bright", "dim"], allyNamed: "text", targetDegree: "check", goesWith: "text", holding: "list", wearing: "list", under: "list", insteadOf: "list", switchesOff: "check", perStep: "number", hostSizes: "list", makerFocus: "text", makerNot: "text", until: ["", "turnStart", "turnEnd"] };
+  asksOnly: "text", targetNeeds: "list", takesPlaceOf: "text", inForce: "text", endsWhen: "list", alsoTarget: "check", gmTells: "check", seenByGiver: "check" };
+const MODIFIER_FIELDS = { notFor: "list", ofChoice: "text", onePoint: "check", afterCrit: "check", foeLower: "check", needsOwned: "text", extraType: "text", perAllyMost: "number", notSpecies: "list", needsTrained: "text", holdingGroup: "text", forceBack: "check", rerollSkill: "text", perTarget: "check", lentWithin: "number", lentBeside: "check", beyond: "number", inLight: ["", "bright", "dim"], allyNamed: "text", targetDegree: "check", goesWith: "text", holding: "list", wearing: "list", under: "list", insteadOf: "list", switchesOff: "check", perStep: "number", hostSizes: "list", makerFocus: "text", makerNot: "text", until: ["", "turnStart", "turnEnd"] };
 const PLACES = { pushesBeats: "fortitude", onlyTrained: "useTheForce", lendsNot: "Force Point Recovery", amountSteps: "2, 5", checkUse: "persuasion-intimidate", placesGun: "3d6", needsOwned: "Crush", extraType: "fire", losesEverywhere: "morale, insight", checkSkillAlt: "useComputer", grantMost: "max(1, @abilities.cha.mod)", grantGroup: "@chosen", squadMost: "4", turnTempHp: "10", windMore: "@classLevel", untypes: "Leadership", poisonAttack: "@level", poisonDamage: "1d6 + @halfLevel", poisonDc: "10 + @level", wakesSurprised: "max(1, @abilities.wis.mod)", spendsUse: "Rage", rerollSkill: "deception", needsItem: "Vaapad", allConcealed: "concealment, total", hurtsVersus: "fortitude", hurtsType: "slashing", barsAnswers: "Block, Primitive Block", hoursFormula: "@target.darkSide", locksWeapons: "Bite", turnDamageDown: "1d6", turnDamageDownType: "acid", bottomStatus: "immobilized", setsInitiative: "@initiative + 5, @first", strikes: "(@classLevel)d6", strikeVersus: "fortitude", roundsFormula: "5 + @abilities.con.mod", losesTypes: "morale, insight", forgetsRepeat: "block-deflect", leads: "stealth", leadsMost: "@abilities.cha.mod", buildsWeapon: "600 * @classLevel", sharesTalent: "floor(@classLevel / 2)", placesCover: "floor(@classLevel / 2)", needsState: "armorLightOrNone", blastDamage: "3d6", blastAttack: "@level", blastDefense: "fortitude", blastArea: "cone, burst", hurtsNear: "1d6", hurtsWho: "enemies", redirects: "ally, enemy, mount, any", strikeAttack: "@attack.ranged", damageKind: "stun", stepsFormula: "0 - @amount", maintainFor: "@abilities.cha.mod", goesWith: "Rapid Shot", holding: "atlatl, cesta", insteadOf: "Sneak Attack, Rapid Shot", grantVersus: "fortitude", grantAs: "opportunity", grantDamage: "floor(@damage / 2)", strikeKinds: "mindAffecting", endsKinds: "fear", strikeNotAttitude: "hostile", bottomAttitude: "friendly", wearing: "Ubese Environmental Suit" };
-const fieldRows = (fields, of, path) => Object.entries(fields).map(([key, kind]) => ({ path: `${path}.${key}`, label: game.i18n.localize(`SAGA.Edit.${key}`), check: kind === "check", number: kind === "number", list: kind === "list", choices: Array.isArray(kind) ? Object.fromEntries(kind.map(k => [k, game.i18n.localize(`SAGA.Edit.pick.${key}.${k || "none"}`)])) : null, place: PLACES[key] ?? "",
+const fieldRows = (fields, of, path) => Object.entries(fields).map(([key, kind]) => ({ path: `${path}.${key}`, label: game.i18n.localize(`SAGA.Edit.${key}`), check: kind === "check", number: kind === "number", list: kind === "list", choices: Array.isArray(kind) ? Object.fromEntries(kind.map(k => [k, game.i18n.localize(`SAGA.Edit.pick.${key}.${k || (kind.includes("none") ? "unset" : "none")}`)])) : null, place: PLACES[key] ?? "",
   value: (kind === "list") ? [...(of[key] ?? [])].join(", ") : of[key] }));
 
-/** A field's label without its asides in brackets: "Shots a load holds (0: not counted)" reads "Shots a load holds". */
-const plainLabel = field => game.i18n.localize(field.label ?? "").replace(/\s*\([^)]*\)/g, "").trim();
+/** A field's label without its asides in brackets, and without the dots of one that goes on from the field before it. */
+const plainLabel = field => capital(game.i18n.localize(field.label ?? "").replace(/\s*\([^)]*\)/g, "").replace(/^\.\.\.\s*/, "").trim());
 
 /** A field's value in words, or null when there is nothing to say (empty, zero, no). true: a yes-or-no field that is on. */
 function inWords(field, value) {
@@ -88,12 +89,12 @@ function inWords(field, value) {
   return named(value);
 }
 
-/** Who made a thing, by their name now: "unknown" when nobody known did. */
+/** Who made a thing, by their name now: "" when nobody known did. */
 export function madeByName(s) {
-  if ( !s?.madeBy ) return game.i18n.localize("SAGA.Item.madeByUnknown");
+  if ( !s?.madeBy ) return "";
   let who = null;
   try { who = fromUuidSync(s.madeBy); } catch { who = null; }
-  return who?.name || s.madeByName || game.i18n.localize("SAGA.Item.madeByUnknown");
+  return who?.name || s.madeByName || "";
 }
 
 /**
@@ -108,7 +109,10 @@ function displayOf(item, fields, gear) {
   const s = item.system, F = s.schema.fields;
   const T = key => game.i18n.localize(`SAGA.Sheet.tile.${key}`);
   const word = name => F[name] ? inWords(F[name], s[name]) : null;
-  const tiles = [], used = new Set(["nickname", "history", "ammoLeft", "carry", "hands", "upgradeSlots", "stripped", "enlarged", "madeBy", "madeByName"]);
+  const tiles = [], used = new Set(["nickname", "history", "ammoLeft", "carry", "hands", "upgradeSlots", "stripped", "enlarged", "madeBy", "madeByName", "rules", "immune"]);
+  // (The key of a skill's use is for whoever edits it; one of an action is what an action is.)
+  if ( item.type === "skillUse" ) used.add("key");
+  if ( s.actionTimes === 1 ) used.add("actionTimes");
   const tile = (label, value, sub = "", ...names) => { for ( const n of names ) used.add(n); if ( (value !== null) && (value !== undefined) && (value !== "") ) tiles.push({ label, value, sub: sub || "" }); };
   const money = n => !n ? null : Number.isFinite(Number(n)) ? creditText(Number(n).toLocaleString("en-US")) : (F.cost?.choices ? word("cost") : String(n));
   const signed = n => `${n >= 0 ? "+" : "\u2212"}${Math.abs(n)}`;
@@ -137,13 +141,14 @@ function displayOf(item, fields, gear) {
   for ( const { field, name, value } of fields ) {
     const key = name.split(".")[1];
     if ( used.has(key) || name.split(".").length > 2 ) continue;
-    const said = inWords(field, value);
+    const plain = inWords(field, value), said = (plain && (plain !== true)) ? (namedValue(key, value) ?? plain) : plain;
     if ( said === null ) continue;
-    if ( said === true ) chips.push(plainLabel(field)); else facts.push({ label: plainLabel(field), value: said });
+    if ( said === true ) chips.push(plainLabel(field)); else facts.push({ label: plainLabel(field), value: capital(said) });
   }
   const fitted = (gear && item.parent) ? (item.parent.itemTypes.upgrade ?? []).filter(u => u.system.fittedTo === item.id).map(u => u.name) : [];
   // Who made it, by their name now; gone, by the name they had.
-  if ( "madeBy" in F ) facts.unshift({ label: game.i18n.localize("SAGA.Item.madeBy"), value: madeByName(s) });
+  const maker = ("madeBy" in F) ? madeByName(s) : "";
+  if ( maker ) facts.unshift({ label: game.i18n.localize("SAGA.Item.madeBy"), value: maker });
   return { tiles, chips, facts, fitted };
 }
 
@@ -362,10 +367,9 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       isPlain: !kind, isReroll: kind === "reroll", hasKeep: ["reroll", "rollTwice"].includes(kind), isMinDie: kind === "minDie",
       counted: !!m.per && (m.per !== "item"),
       // In plain words, what this line does.
-      says: [describeModifier(m, labelFor), ...(inEffect ? [] : modifierTags(m, E))].filter(Boolean).join(" \u00b7 ")
-        + ([...(m.when ?? [])].length ? ` \u00b7 ${E("saysWhen")} ${[...m.when].map(key => game.i18n.localize(`SAGA.When.${key}`)).join(", ")}` : "")
-        + ([...(m.state ?? [])].length ? ` \u00b7 ${E("saysState")} ${[...m.state].map(key => game.i18n.localize(`SAGA.State.${key}`)).join(", ")}` : "")
-        + (m.dice ? ` \u00b7 ${game.i18n.format("SAGA.Edit.saysDice", { dice: m.dice })}` : "")
+      says: [describeModifier(m, labelFor), ...(inEffect ? [] : modifierTags(m.condition ? m : { ...m, kind: "", per: "" }, E))].filter(Boolean).join(" \u00b7 ")
+        + ((m.condition && [...(m.when ?? [])].length) ? ` \u00b7 ${E("saysWhen")} ${[...m.when].map(key => game.i18n.localize(`SAGA.When.${key}`)).join(", ")}` : "")
+        + ((m.condition && [...(m.state ?? [])].length) ? ` \u00b7 ${E("saysState")} ${[...m.state].map(key => game.i18n.localize(`SAGA.State.${key}`)).join(", ")}` : "")
         + (m.confirm ? ` \u00b7 ${E("saysConfirm")}` : "")
         + ((!kind && !inEffect && !m.condition && !m.group && !m.on && ![...(m.when ?? [])].length && !m.confirm) ? ` \u00b7 ${E("saysAlways")}` : "")
         + ((!kind && !inEffect && m.condition && !m.on && ![...(m.when ?? [])].length && !m.confirm) ? ` \u00b7 ${E(m.value || m.formula ? "saysTick" : "saysNote")}` : "")
@@ -399,8 +403,8 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     hidden.add("goods");
     // A class that is not a prestige class has none of a prestige class's conditions.
     if ( (item.type === "class") && !system.prestige ) for ( const name of ["minLevel", "minBab", "needSkills", "needFeats", "needTalents", "needTalentTrees", "needForceTalents", "needTalentNames", "needSystems", "needTradition", "needTechniques", "needPowers", "needDarkSideWis", "needDroid", "needSpecies", "needSpecial", "needOrgTypes", "needBuiltLightsaber"] ) hidden.add(name);
-    context.useRows = (item.type === "skillUse") ? { dcs: rowsText(system.dcs, "dcs"), adjust: rowsText(system.adjust, "adjust") } : null;
-    for ( const name of ["dcs", "adjust", "tiers"] ) hidden.add(name);
+    context.useRows = (item.type === "skillUse") ? { dcs: rowsText(system.dcs, "dcs"), adjust: rowsText(system.adjust, "adjust"), fails: rowsText(system.fails, "fails") } : null;
+    for ( const name of ["dcs", "adjust", "tiers", "fails"] ) hidden.add(name);
     if ( item.type === "skillUse" ) hidden.add("actionTimes");
     context.isManeuver = item.type === "maneuver";
     context.tiersText = ["forceRegimen", "forcePower", "skillUse", "maneuver"].includes(item.type) ? (system.tiers ?? []).map(tier => `${tier.dc}: ${tier.text}${(item.type === "maneuver") ? ["attack", "dice", "check", "speed", "shield", "handling", "damage", "gives"].filter(key => tier[key]).map(key => ` | ${key} ${tier[key]}`).join("") : `${tier.damage ? ` | ${tier.damage}` : ""}${tier.rounds ? ` | rounds ${tier.rounds}` : ""}${tier.size ? ` | size ${tier.size}` : ""}`}${[...(tier.rules ?? [])].length ? ` | rules: ${[...tier.rules].join(", ")}` : ""}${tier.trained ? " | trained" : ""}${tier.covered ? " | covered" : ""}`).join("\n") : null;
@@ -437,7 +441,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( (item.type === "weapon") && !system.stackable ) hidden.add("quantity");
     if ( !system.shieldRating ) hidden.add("shieldCurrent").add("charges").add("chargesLeft");
     if ( !system.area ) hidden.add("areaRadius");
-    if ( item.type === "weapon" ) { if ( !system.area ) hidden.add("leavesCloud"); if ( !system.area || !system.leavesCloud ) hidden.add("leavesRounds").add("leavesHazard"); }
+    if ( item.type === "weapon" ) { if ( !system.area ) hidden.add("leavesCloud"); if ( !system.area || !system.leavesCloud ) hidden.add("leavesRounds").add("leavesTurn").add("leavesHazard"); }
     if ( system.area !== "cord" ) hidden.add("areaLength");
     if ( item.type === "weapon" ) {
       if ( !system.ranged ) for ( const name of ["range", "ranges", "accuracy", "arc", "single", "autofire"] ) hidden.add(name);
@@ -520,14 +524,16 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if ( ["weaponProficiency", "armorProficiency"].some(rule => system.rules?.has(rule)) ) hidden.delete("weaponGroup");
     // A species with alternative ability modifiers: one select to choose between them.
     const signed = n => `${n > 0 ? "+" : "\u2212"}${Math.abs(n)}`;
-    context.variants = (system.variants ?? []).map(v => ({
+    context.variants = ((item.type === "species") ? system.variants ?? [] : []).map(v => ({
       label: v.label, selected: v.label === system.variant,
       text: `${v.label} (${Object.entries(v.abilities).filter(([, n]) => n).map(([key, n]) => `${signed(n)} ${game.i18n.localize(`SAGA.AbilityAbbr.${key}`)}`).join(", ")})`
     }));
     if ( item.type === "species" ) for ( const name of ["repeatable", "requirements"] ) hidden.add(name);
+    if ( (item.type === "trait") && !system.template?.kind ) hidden.add("template");
     const labelFor = target => {
       const [kind, key] = target.split(".");
       if ( key === "@chosen" ) return game.i18n.localize(kind === "skill" ? "SAGA.Item.ChosenSkill" : "SAGA.Item.ChosenDefense");
+      if ( ["@skill", "@picked"].includes(key) ) return game.i18n.localize(`SAGA.Words.skillOf.${key.slice(1)}`);
       if ( kind === "score" ) return game.i18n.format("SAGA.Edit.score", { ability: game.i18n.localize(SAGA.abilities[key]) });
       const map = { skill: "SAGA.Skill", defense: "SAGA.Defense", ability: "SAGA.Ability" };
       if ( map[kind] && (key !== "all") ) return game.i18n.localize(`${map[kind]}.${key}`);
@@ -545,9 +551,11 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     }
     if ( item.type === "hazard" ) {
       context.isHazard = true;
-      context.hazardRows = (system.skills ?? []).map((s, i) => ({ s, index: i, path: `skills.${i}` }));
+      context.hazardRows = (system.skills ?? []).map((s, i) => ({ s, index: i, path: `skills.${i}`, helpsWith: [...(s.helpsWith ?? [])].join(", ") }));
       context.hazardActions = Object.fromEntries(SAGA.actions.map(key => [key, key ? game.i18n.localize(`SAGA.Action.${key}`) : game.i18n.localize("SAGA.Hazard.skillNoAction")]));
-      context.hazardCuts = Object.fromEntries(["", "half", "all", "lesser", "collision", "fall", "fallOnce", "defense"].map(key => [key, game.i18n.localize(`SAGA.Hazard.skillCuts.${key || "none"}`)]));
+      context.hazardWho = Object.fromEntries(["", "allies", "all", "one"].map(key => [key, game.i18n.localize(`SAGA.Hazard.skillWho.${key || "self"}`)]));
+      context.hazardStays = Object.fromEntries(["", "round", "next", "hour"].map(key => [key, game.i18n.localize(`SAGA.Hazard.skillStays.${key || "this"}`)]));
+      context.hazardCuts = Object.fromEntries(SAGA.hazardCuts.map(key => [key, game.i18n.localize(`SAGA.Hazard.skillCuts.${key || "none"}`)]));
       context.hazardStations = { "": game.i18n.localize("SAGA.Hazard.skillStationNone"), ...Object.fromEntries(SAGA.crewRoles.map(key => [key, game.i18n.localize(`SAGA.Vehicle.roles.${key}`)])) };
       context.hazardSkills = Object.fromEntries([...Object.keys(SAGA.skills), "strength"].map(key => [key, game.i18n.localize(`SAGA.Skill.${key}`)]));
       context.canHazard = this.isEditable;
@@ -573,23 +581,26 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       ...[...(system.featChoices ?? [])].map(text => game.i18n.format("SAGA.Species.featChoiceLine", { feats: text.split("|").map(t => t.trim()).filter(Boolean).join(" / ") })),
       ...[...(system.rules ?? [])].map(rule => game.i18n.localize(`SAGA.Rule.${rule}`)),
       ...[...(system.immune ?? [])].map(key => game.i18n.format("SAGA.Immune.gives", { what: game.i18n.localize(`SAGA.Immune.name.${key}`) })),
-      ...modifiers.map(m => describeModifier(m, labelFor) + tiedWords(item, m)),
+      ...modifiers.map(m => { const said = describeModifier(m, labelFor), tied = tiedWords(item, m); return said ? said + tied : tied ? labelFor(m.target) + tied : ""; }),
       ...(system.effects ?? []).map(effect => {
         if ( effect.addTo ) {
-          const parts = [...effect.modifiers.map(m => describeModifier(m, labelFor)), effect.text].filter(Boolean);
+          const parts = [...effect.modifiers.map(m => describeModifier(m, labelFor)), sourceWords(effect.text, item)].filter(Boolean);
           return `${game.i18n.format("SAGA.Effect.addsTo", { name: effect.addTo })}: ${parts.join("; ")}`;
         }
-        const head = `${game.i18n.localize("SAGA.Effect.button")} "${effect.label || game.i18n.localize("SAGA.Effect.use")}" \u2013 ${game.i18n.localize(`SAGA.Effect.applies.${effect.applies}`)}, ${game.i18n.localize(`SAGA.Effect.duration.${effect.duration}`)}`;
         const parts = [
-          effect.steps ? game.i18n.format("SAGA.Effect.steps", { steps: `${effect.steps > 0 ? "+" : ""}${effect.steps}` }) : "",
+          effect.steps ? game.i18n.format(`SAGA.Words.steps${effect.steps > 0 ? "Up" : "Down"}${Math.abs(effect.steps) === 1 ? "One" : ""}`, { n: Math.abs(effect.steps) }) : "",
           ...effect.modifiers.map(m => describeModifier(m, labelFor)),
-          effect.text
+          sourceWords(effect.text, item)
         ].filter(Boolean);
+        // One that comes with a result of the check is said by its DC, not as a button; and what only marks which result it was lasts for nothing.
+        const label = effect.label || game.i18n.localize("SAGA.Effect.use"), moment = (item.type === "forcePower") && !parts.length && (effect.duration === "manual");
+        const named = (effect.atResult > 1) ? (/^DC\s*\d/.test(label) ? label : game.i18n.format("SAGA.Words.fromDc", { dc: effect.atResult, line: label })) : `${game.i18n.localize("SAGA.Effect.button")} "${label}"`;
+        const head = moment ? named : `${named} \u2013 ${game.i18n.localize(`SAGA.Effect.applies.${effect.applies}`)}, ${game.i18n.localize(`SAGA.Effect.duration.${effect.duration}`)}`;
         // What something sets off says what that is, and has no button on the sheet.
         if ( effect.trigger ) return [`${game.i18n.localize(`SAGA.Trigger.on.${effect.trigger}`)}: ${effect.label || item.name}`, ...parts].join("; ");
         return parts.length ? `${head}: ${parts.join("; ")}` : head;
       })
-    ];
+    ].filter(Boolean);
     // The editor for modifiers and effects, on every item that can have them.
     context.editable = this.isEditable && ("modifiers" in system.schema.fields);
     context.hasEffects = "effects" in system.schema.fields;

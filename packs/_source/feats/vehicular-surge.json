@@ -22,7 +22,7 @@
     "rules": [
       "vehicularSurge"
     ],
-    "description": "<p>Once per day, as a swift action, a Colossal or smaller vehicle you pilot that is below half its maximum hit points gains bonus hit points equal to one-quarter of its maximum. They are lost at the end of the encounter and do not stack.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "description": "<p>Once per day, as a swift action, a Colossal or smaller vehicle you pilot that is below half its maximum hit points gains bonus hit points equal to one-quarter of its maximum. They are lost at the end of the encounter and do not stack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",

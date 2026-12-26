@@ -32,7 +32,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Treat Short, Medium and Long Range as one category closer: no penalty at Short, -2 at Medium, -5 at Long Range.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Treat Short, Medium and Long Range as one category closer: no penalty at Short, -2 at Medium, -5 at Long Range.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

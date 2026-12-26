@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Allies keep the Born Leader bonus even if they lose sight of you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Allies keep the Born Leader bonus even if they lose sight of you.</p>",
     "effects": [
       {
         "label": "",

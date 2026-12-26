@@ -5,7 +5,7 @@
  */
 import { SAGA } from "./config.mjs";
 import { sitePays, whoPays } from "./darksite.mjs";
-import { destinyGain, sortDestinies } from "./destiny.mjs";
+import { choosesFirst, destinyGain, sortDestinies } from "./destiny.mjs";
 import { takeAction } from "./turn.mjs";
 import { thisLevel } from "./temptation.mjs";
 import { heldByLock, hitPointsAfter } from "./progression.mjs";
@@ -338,19 +338,19 @@ export async function useForcePoint(actor) {
   const slow = !!SAGA.options?.slowAtonement, atoned = slow && !thisLevel(actor.getFlag(ID, "atoned"), s.level), lost = lostToDark(s.darkSide ?? 0, s.abilities.wis.value);
   // What lowering the score by 1 costs: a point, and more for some.
   const price = 1 + Math.max(0, s.modifiers?.totals?.["darkSide.price"] ?? 0), poor = (s.forcePoints?.value ?? 0) < price;
-  const option = (value, label, hint, off = false) => `<label class="saga-tick mode${off ? " off" : ""}"><input type="radio" name="use" value="${value}"${off ? " disabled" : ""}><span>${label}<small>${hint}</small></span></label>`;
+  // (What it takes, or why it is shut, behind the chip; what it costs beyond a point, on it.)
+  const option = (value, label, hint, off = false, cost = "") => `<label class="saga-tick mode${off ? " off" : ""}" data-tooltip="${escape(hint)}"><input type="radio" name="use" value="${value}"${off ? " disabled" : ""}><span>${label}${cost ? `<small>${cost}</small>` : ""}</span></label>`;
   const content = `<div class="saga-roll-dialog">
-    <p class="hint">${F("useHint")}</p>
-    ${option("darkSide", F("lower"), `${F(lost ? "lowerLost" : atoned ? "lowerDone" : slow ? "lowerSlow" : "lowerHint")}${(price > 1) ? ` ${game.i18n.format("SAGA.Force.lowerPrice", { n: price })}` : ""}`, !(s.darkSide > 0) || poor || lost || atoned || (slow && !!combatantOf(actor)))}
+    ${option("darkSide", F("lower"), F(lost ? "lowerLost" : atoned ? "lowerDone" : slow ? "lowerSlow" : "lowerHint"), !(s.darkSide > 0) || poor || lost || atoned || (slow && !!combatantOf(actor)), (price > 1) ? game.i18n.format("SAGA.Force.lowerPrice", { n: price }) : "")}
     ${option("death", F("death"), F("deathHint"), !actor.statuses.has("dead"))}
     ${option("power", F("power"), F("powerHint"), !powers.length)}
-    ${powers.length ? `<div class="form-group"><label>${F("which")}</label><div class="form-fields"><select name="power">${powers.map(p => `<option value="${p.id}">${escape(p.name)}</option>`).join("")}</select></div></div>` : ""}
-    ${((powers.length > 1) && (s.modifiers?.totals?.["power.regain"] > 0)) ? `<div class="form-group"><label>${F("whichToo")}</label><div class="form-fields"><select name="power2">${powers.map((p, i) => `<option value="${p.id}"${(i === 1) ? " selected" : ""}>${escape(p.name)}</option>`).join("")}</select></div></div>` : ""}
+    ${powers.length ? `<div class="form-group" data-for="power"><label>${F("which")}</label><div class="form-fields"><select name="power">${powers.map(p => `<option value="${p.id}">${escape(p.name)}</option>`).join("")}</select></div></div>` : ""}
+    ${((powers.length > 1) && (s.modifiers?.totals?.["power.regain"] > 0)) ? `<div class="form-group" data-for="power"><label>${F("whichToo")}</label><div class="form-fields"><select name="power2">${powers.map((p, i) => `<option value="${p.id}"${(i === 1) ? " selected" : ""}>${escape(p.name)}</option>`).join("")}</select></div></div>` : ""}
     ${spentThisRound(actor) ? `<p class="hint">${F("already")}</p>` : ""}
   </div>`;
   const picked = await foundry.applications.api.DialogV2.prompt({
     window: { title: "SAGA.Force.title", icon: "fa-solid fa-star" },
-    classes: ["saga", "saga-roll-window"], position: { width: 420 }, content,
+    classes: ["saga", "saga-roll-window"], position: { width: 420 }, content, render: (event, dialog) => choosesFirst(dialog.element),
     ok: { label: F("spendButton"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object },
     rejectClose: false
   });
@@ -370,5 +370,5 @@ export async function useForcePoint(actor) {
   // (Some have two back for it.)
   const back = [...new Set([power, (s.modifiers?.totals?.["power.regain"] > 0) ? actor.items.get(picked.power2) : null].filter(Boolean))];
   if ( back.length ) await actor.updateEmbeddedDocuments("Item", back.map(p => ({ _id: p.id, "system.spent": false })));
-  return say(actor, game.i18n.format("SAGA.Force.didPower", { name: actor.name, power: back.map(p => p.name).join(", ") }));
+  return say(actor, game.i18n.format((back.length > 1) ? "SAGA.Force.didPowers" : "SAGA.Force.didPower", { name: actor.name, power: back[0]?.name ?? "", other: back[1]?.name ?? "" }));
 }

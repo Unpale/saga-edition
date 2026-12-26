@@ -30,7 +30,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you spend a Force Point on a bowcaster attack and hit, gain a competence bonus on the damage roll equal to the amount the Force Point added.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you spend a Force Point on a bowcaster attack and hit, gain a competence bonus on the damage roll equal to the amount the Force Point added.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

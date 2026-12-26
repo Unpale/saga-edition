@@ -2,7 +2,7 @@
   "_id": "sagaW790957a505b",
   "name": "Carbonite Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/sprayer.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "",
@@ -55,7 +55,12 @@
         "addTo": "",
         "text": "Encased in carbonite by {source}: you are immobilized until the end of your next turn.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "threshold",
+        "statuses": [
+          "immobilized"
+        ],
+        "theirClock": true
       }
     ],
     "rules": [],

@@ -628,7 +628,7 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -669,7 +669,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -709,7 +709,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -757,7 +757,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Treat Short, Medium and Long Range as one category closer: no penalty at Short, -2 at Medium, -5 at Long Range.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Treat Short, Medium and Long Range as one category closer: no penalty at Short, -2 at Medium, -5 at Long Range.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -890,7 +890,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -928,7 +928,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -964,7 +964,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1000,7 +1000,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1038,7 +1038,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1076,7 +1076,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1114,7 +1114,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1147,7 +1147,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you hit an opponent denied its Dexterity bonus to Reflex Defense, it moves 1 step down the condition track. Characters only.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When you hit an opponent denied its Dexterity bonus to Reflex Defense, it moves 1 step down the condition track. Characters only.</p>",
         "effects": [
           {
             "label": "",
@@ -1226,7 +1226,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1261,7 +1261,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Spend two swift actions to suppress all morale and insight bonuses on enemies in sight until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Spend two swift actions to suppress all morale and insight bonuses on enemies in sight until your next turn.</p>",
         "effects": [
           {
             "label": "",
@@ -1333,7 +1333,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Intimidate with Persuasion as a standard action instead of a full-round action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Intimidate with Persuasion as a standard action instead of a full-round action.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1353,7 +1353,7 @@
       "_id": "7f66abdf55b7f169",
       "name": "Battle Armor",
       "type": "armor",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/saga-edition/icons/items/armor-medium.svg",
       "system": {
         "armorType": "medium",
         "reflex": 8,
@@ -1409,7 +1409,7 @@
       "_id": "366320f8cd0bd92a",
       "name": "Blaster Rifle",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/rifle.svg",
       "system": {
         "group": "Rifles",
         "damage": "3d8",
@@ -1491,7 +1491,7 @@
       "_id": "70f0af44a7ec065a",
       "name": "Combat Gloves",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/gauntlet.svg",
       "system": {
         "group": "Simple Weapons",
         "damage": "",
@@ -1601,7 +1601,7 @@
       "_id": "8f140c134c7c0690",
       "name": "Frag Grenade",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/grenade.svg",
       "system": {
         "group": "Grenades",
         "damage": "4d6",
@@ -1674,7 +1674,7 @@
       "_id": "eee4d5316db229df",
       "name": "Thermal Detonator",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/grenade.svg",
       "system": {
         "group": "Grenades",
         "damage": "8d6",

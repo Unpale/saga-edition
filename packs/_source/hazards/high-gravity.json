@@ -35,7 +35,12 @@
         "requires": "",
         "text": "Trained only: no penalty on attack rolls from the gravity.",
         "ends": false,
-        "trained": true
+        "trained": true,
+        "helps": 2,
+        "helpsWith": [
+          "attack.all"
+        ],
+        "stays": "round"
       }
     ],
     "special": "",

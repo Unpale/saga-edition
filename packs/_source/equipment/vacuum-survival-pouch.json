@@ -2,7 +2,7 @@
   "_id": "sagaEd3be5ffefb7",
   "name": "Vacuum Survival Pouch",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-survival.svg",
   "system": {
     "category": "Survival",
     "implant": "",

@@ -73,7 +73,7 @@ export async function readWeaponGroups() {
   const all = [];
   for ( const pack of game.packs ) {
     if ( pack.documentName !== "Item" ) continue;
-    const index = await pack.getIndex({ fields: ["system.group", "system.exotic", "system.lightsaber"] });
+    const index = await pack.getIndex({ fields: ["system.group", "system.exotic", "system.lightsaber", "system.ranged"] });
     for ( const entry of index ) if ( entry.type === "weapon" ) all.push(entry.system ?? {});
   }
   for ( const item of game.items ) if ( item.type === "weapon" ) all.push(item.system);
@@ -85,7 +85,7 @@ export async function readWeaponGroups() {
 export function weaponGroupsOf(weapons) {
   const key = w => String(w.group ?? "").trim().toLowerCase(), named = weapons.filter(w => key(w));
   const common = new Set(named.filter(w => !w.exotic).map(key));
-  return { exotic: new Set(named.filter(w => w.exotic && !common.has(key(w))).map(key)), lightsaber: new Set(named.filter(w => w.lightsaber && !w.exotic).map(key)) };
+  return { exotic: new Set(named.filter(w => w.exotic && !common.has(key(w))).map(key)), exoticMelee: new Set(named.filter(w => w.exotic && !w.ranged && !common.has(key(w))).map(key)), lightsaber: new Set(named.filter(w => w.lightsaber && !w.exotic).map(key)) };
 }
 
 /** Read every feat's built-in rules, then work every character out again now that they are known. */

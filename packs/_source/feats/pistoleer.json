@@ -54,7 +54,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>With proficient pistols: the Blaster Pistol counts as Accurate, the Heavy Blaster Pistol is not Inaccurate, and a Hold-Out Blaster Pistol gets +2 on attacks against a target that has not yet acted in combat, until that target attacks.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With proficient pistols: the Blaster Pistol counts as Accurate, the Heavy Blaster Pistol is not Inaccurate, and a Hold-Out Blaster Pistol gets +2 on attacks against a target that has not yet acted in combat, until that target attacks.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

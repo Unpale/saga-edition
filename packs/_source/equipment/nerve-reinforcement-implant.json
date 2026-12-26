@@ -2,7 +2,7 @@
   "_id": "sagaEd28738a6247",
   "name": "Nerve Reinforcement Implant",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-implant.svg",
   "system": {
     "category": "Implants",
     "implant": "implant",

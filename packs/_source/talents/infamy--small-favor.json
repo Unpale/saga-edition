@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per day, make a DC 25 Persuasion check. On success you gain +10 competence on one Gather Information or Knowledge check within 24 hours.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per day, make a DC 25 Persuasion check. On success you gain +10 competence on one Gather Information or Knowledge check within 24 hours.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

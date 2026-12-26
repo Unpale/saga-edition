@@ -155,7 +155,7 @@
         "rules": [
           "pin"
         ],
-        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -193,7 +193,7 @@
         "rules": [
           "weaponFinesse"
         ],
-        "description": "<p>With light melee weapons and lightsabers you may use your Dexterity modifier instead of Strength on attack rolls.</p><p><em>Applied automatically to lightsabers and to weapons marked as light: Dexterity is used for the attack when it is higher than Strength.</em></p>",
+        "description": "<p>With light melee weapons and lightsabers you may use your Dexterity modifier instead of Strength on attack rolls.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",

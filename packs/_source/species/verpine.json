@@ -104,7 +104,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Verpine.</p><p>Conditional Bonus Feat: Skill Focus (Mechanics) if trained in Mechanics. Heightened Awareness: may reroll any Perception check, keeping the second result. Hive Mind: mental contact with any Verpine within 1 kilometer. Natural armor +1 to Reflex Defense. Weapon Familiarity: treats the Verpine Shattergun as a pistol rather than an exotic weapon.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Verpine.</p><p>Conditional Bonus Feat: Skill Focus (Mechanics) if trained in Mechanics. Heightened Awareness: may reroll any Perception check, keeping the second result. Hive Mind: mental contact with any Verpine within 1 kilometer. Natural armor +1 to Reflex Defense. Weapon Familiarity: treats the Verpine Shattergun as a pistol rather than an exotic weapon.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -22,7 +22,7 @@
     "rules": [
       "forceSensitivity"
     ],
-    "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+    "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

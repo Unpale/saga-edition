@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Hovering, Flying, Wheeled or Tracked locomotion",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -53,7 +53,10 @@
       "wis": 0,
       "cha": 0
     },
-    "needBody": "droid"
+    "needBody": "droid",
+    "needSystems": [
+      "Hovering | Flying | Wheeled | Tracked"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>If you start your turn with total cover or total concealment from a target, make a Stealth check as a swift action against its Perception; on success it is flat-footed against you until your turn ends.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>If you start your turn with total cover or total concealment from a target, make a Stealth check as a swift action against its Perception; on success it is flat-footed against you until your turn ends.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

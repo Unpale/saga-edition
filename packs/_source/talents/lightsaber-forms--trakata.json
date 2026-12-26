@@ -46,7 +46,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>While wielding a lightsaber, spend two swift actions to make a Deception check to feint.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While wielding a lightsaber, spend two swift actions to make a Deception check to feint.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

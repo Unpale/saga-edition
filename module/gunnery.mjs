@@ -28,7 +28,7 @@ import { craftToken, craftWhen, craftRoll, craftCrit, againstMe, around, under, 
 import { holdLock, isMissile, quarryOf, flyBy, course, aloft } from "./missiles.mjs";
 import { armed, isRefit, switched, shotsWith, linkWords } from "./refit.mjs";
 import { crewKnows, crewLines, crewItem, ownBurst, burstPlain, burstEases, inZone, boredInto, boreOn, fasten, snare, mayAim, drainPower } from "./specials.mjs";
-import { weaponGroupOf as groupOf, groupDamage, vehicleView, weaponView, aiderOf, aidFor, useAid, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName, firesFrom } from "./vehicle.mjs";
+import { squaresText, weaponGroupOf as groupOf, groupDamage, vehicleView, weaponView, aiderOf, aidFor, useAid, rangeBand, squaresApart, moreDice, batteryHits, crewNumbers, occupantOf, systemsOf, isVehicle, crewCheck, shotsLeft, stationName, firesFrom } from "./vehicle.mjs";
 
 const ID = "saga-edition";
 const R = () => SAGA.vehicleRules;
@@ -339,7 +339,7 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
       <p class="hint">${escape(wv.attack.parts.map(([key, value]) => `${V(`part.${key}`)} ${signed(value)}`).join(", "))}</p>
       ${known2.length ? `<p class="saga-known">${known2.map(text => `<span>${escape(text)}</span>`).join("")}</p>` : ""}
       <fieldset><legend>${escape(V("fire.range"))}</legend>
-        <div class="form-group"><label>${escape(target ? V("fire.rangeTo", { name: target.name, distance: distance ?? "?" }) : V("fire.rangeNone"))}</label><div class="form-fields">
+        <div class="form-group"><label>${escape(target ? V("fire.rangeTo", { name: target.name, distance: squaresText(distance ?? "?") }) : V("fire.rangeNone"))}</label><div class="form-fields">
           <select name="band">${BANDS.map((key, i) => `<option value="${i}"${(bandShown(band) === i) ? " selected" : ""}>${escape(V(`band.${key}`))} (${signed(SAGA.vehicleRangePenalties[i])})${wv.ranges ? ` ≤ ${wv.ranges[i]}` : ""}</option>`).join("")}</select></div></div>
         ${(band === -1) ? `<p class="hint">${escape(V("fire.outOfRange"))}</p>` : ""}
       </fieldset>
@@ -594,9 +594,9 @@ export async function tractorGrapple(vehicle, target, holding = false) {
   const won = a.total > b.total, sizes = Object.keys(SAGA.vehicleSizes);
   const smaller = sizes.indexOf(target.system.size) <= sizes.indexOf(vehicle.system.size);
   const pull = (vehicle.system.scale === "starship") ? R().tractor.pullStarship : R().tractor.pull;
-  const lines = [V("tractor.theirs", { name: target.name, total: b.total }), V(won ? (smaller ? "tractor.held" : "tractor.heldBigger") : (holding ? "tractor.slips" : "tractor.fails"), { name: target.name, pull })];
+  const lines = [V("tractor.theirs", { name: target.name, total: b.total }), V(won ? (smaller ? "tractor.held" : "tractor.heldBigger") : (holding ? "tractor.slips" : "tractor.fails"), { name: target.name, pull: squaresText(pull) })];
   await a.toMessage({ speaker: speakerOf(vehicle), flavor: `${escape(V("tractor.check", { name: vehicle.name, target: target.name }))}<ul class="saga-roll-notes">${lines.map(l => `<li>${escape(l)}</li>`).join("")}</ul>`
-    + ((won && smaller) ? `<div class="saga-card-buttons"><button type="button" data-saga-vehicle-pull="1">${escape(V("tractor.pull", { name: target.name, pull }))}</button></div>` : ""),
+    + ((won && smaller) ? `<div class="saga-card-buttons"><button type="button" data-saga-vehicle-pull="1">${escape(V("tractor.pull", { name: target.name, pull: squaresText(pull) }))}</button></div>` : ""),
     flags: { [ID]: (won && smaller) ? { vehiclePull: { holder: vehicle.uuid, target: target.uuid, pull } } : {} } });
   return change(target, { "system.state.heldBy": won ? vehicle.uuid : "" });
 }
@@ -608,7 +608,7 @@ export async function tractorPull({ holder, target, pull }) {
   if ( fromUuidSync(target)?.system.state?.heldBy !== holder ) return ui.notifications.warn(V("tractor.notHeld", { name: them.name }));
   const to = nearer(them, from, pull, from.parent.grid.size);
   await relay("pushToken", { uuid: them.uuid, x: to.x, y: to.y });
-  return say(fromUuidSync(holder), V(to.alongside ? "tractor.alongside" : "tractor.pulled", { name: them.name, n: to.steps }));
+  return say(fromUuidSync(holder), V(to.alongside ? "tractor.alongside" : "tractor.pulled", { name: them.name, n: squaresText(to.steps) }));
 }
 
 /** Where a token stands after so many squares toward another, no nearer than alongside. (x and y in pixels, width and height in squares.) */

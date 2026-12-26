@@ -2,7 +2,7 @@
   "_id": "sagaWd4c7a3b965a",
   "name": "Variable Blaster",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d4",
@@ -64,7 +64,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>As a swift action you set its damage: 3d4 (normal shot use), 3d6 (five times the shots per attack) or 3d8 (ten times the shots). Its power pack lasts 500 shots.</p><p><em>Damage in full: Special.</em></p>",
+    "description": "<p>As a swift action you set its damage: 3d4 (normal shot use), 3d6 (five times the shots per attack) or 3d8 (ten times the shots). Its power pack lasts 500 shots.</p>",
     "arc": false,
     "damageTypeAlt": "",
     "damageTypeMode": "",

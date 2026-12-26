@@ -108,7 +108,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Jawaese, Jawa Trade Language.</p><p>Darkvision. Desert Dweller: may reroll Survival checks to resist extreme heat, keeping the better result. Scavenger: when it damages a droid or vehicle with an ion weapon, adds half its character level in ion damage. Tinkerer: may reroll Mechanics checks, keeping the second result; Mechanics is always a class skill.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus class skills can be trained whatever the character's classes. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Jawaese, Jawa Trade Language.</p><p>Darkvision. Desert Dweller: may reroll Survival checks to resist extreme heat, keeping the better result. Scavenger: when it damages a droid or vehicle with an ion weapon, adds half its character level in ion damage. Tinkerer: may reroll Mechanics checks, keeping the second result; Mechanics is always a class skill.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -2,7 +2,7 @@
   "_id": "sagaAc05a61599ba",
   "name": "Camo Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-medium.svg",
   "system": {
     "armorType": "medium",
     "reflex": 5,

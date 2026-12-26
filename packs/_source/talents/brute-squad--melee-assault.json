@@ -51,7 +51,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you attack in melee a target adjacent to one of your allies, compare the roll to its Fortitude as well as Reflex Defense. If both are hit, the attack deals +1 die of damage and knocks the target prone.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you attack in melee a target adjacent to one of your allies, compare the roll to its Fortitude as well as Reflex Defense. If both are hit, the attack deals +1 die of damage and knocks the target prone.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

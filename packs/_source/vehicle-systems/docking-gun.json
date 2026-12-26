@@ -63,7 +63,7 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A mount that fits any character-scale ranged weapon to the vehicle; the weapon is bought separately. Once fitted it counts as a heavy weapon whatever it was before, and it runs on the ship's power instead of power packs for as long as the ship has power. It has no effect in starship-scale combat.</p><p><em>Damage: By Weapon.</em></p>"
+    "description": "<p>A mount that fits any character-scale ranged weapon to the vehicle; the weapon is bought separately. Once fitted it counts as a heavy weapon whatever it was before, and it runs on the ship's power instead of power packs for as long as the ship has power. It has no effect in starship-scale combat.</p>"
   },
   "effects": [],
   "folder": null,

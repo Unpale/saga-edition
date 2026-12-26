@@ -46,7 +46,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a reaction, ignore one non-Force effect, talent, skill or ability that beats your Will Defense. Spend a Force Point to ignore a mind-affecting effect even from a Force power, technique or secret.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a reaction, ignore one non-Force effect, talent, skill or ability that beats your Will Defense. Spend a Force Point to ignore a mind-affecting effect even from a Force power, technique or secret.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

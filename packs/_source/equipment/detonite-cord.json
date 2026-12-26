@@ -47,7 +47,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>A reel of explosive cable covering 6 squares; reels can be spliced together. 4d6 energy damage in a 1-square burst radius from every square the cord occupies. Needs a timer or manual trigger. +5 equipment bonus on the Mechanics check to make the blast ignore the damage reduction of the object it is attached to.</p><p><em>Damage 4d6*; Type Energy; Size Tiny.</em></p>",
+    "description": "<p>A reel of explosive cable covering 6 squares; reels can be spliced together. 4d6 energy damage in a 1-square burst radius from every square the cord occupies. Needs a timer or manual trigger. +5 equipment bonus on the Mechanics check to make the blast ignore the damage reduction of the object it is attached to.</p><p><em>Damage 4d6; Type Energy; Size Tiny.</em></p>",
     "stackable": true,
     "size": "diminutive",
     "hazard": "Detonite Cord",

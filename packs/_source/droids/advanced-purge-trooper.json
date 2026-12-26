@@ -54,7 +54,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 18</p><p>Languages: Basic (understand only), Binary</p><ul><li>System not in the compendium: Magnetic Grappler Boots (+5 vs Forced Movement)</li><li>System not in the compendium: Cortosis Plating (Lightsabers don't ignore Droid's DR)</li></ul>"
+    "notes": "<p>CL 18</p><p>Languages: Basic (understand only), Binary</p><ul><li>System: Magnetic Grappler Boots (+5 vs Forced Movement)</li><li>System: Cortosis Plating (Lightsabers don't ignore Droid's DR)</li></ul>"
   },
   "prototypeToken": {
     "name": "Advanced Purge Trooper",
@@ -510,7 +510,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -550,7 +550,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -673,7 +673,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Whenever you move a creature with Bantha Rush, it is also knocked prone.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Whenever you move a creature with Bantha Rush, it is also knocked prone.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -750,7 +750,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, a full attack gains one extra attack, but all your attack rolls take -5 until your next turn. Can be taken again for a different weapon; Heavy Weapons also covers vehicle weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, a full attack gains one extra attack, but all your attack rolls take -5 until your next turn. Can be taken again for a different weapon; Heavy Weapons also covers vehicle weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1029,7 +1029,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>With a proficient melee weapon, strike twice as one attack on one target: -2 on the attack (-5 with non-light weapons if Dexterity is under 13), +1 die of damage. Does not stack with Mighty Swing. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>With a proficient melee weapon, strike twice as one attack on one target: -2 on the attack (-5 with non-light weapons if Dexterity is under 13), +1 die of damage. Does not stack with Mighty Swing.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1130,7 +1130,7 @@
         "rules": [
           "trip"
         ],
-        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it falls Prone in its space and is no longer grappled. Prone: -5 on its melee attacks, +5 to melee attacks against it, -5 to ranged attacks against it. Cannot use Pin and Trip in the same round.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it falls Prone in its space and is no longer grappled. Prone: -5 on its melee attacks, +5 to melee attacks against it, -5 to ranged attacks against it. Cannot use Pin and Trip in the same round.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1188,7 +1188,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1246,7 +1246,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1284,7 +1284,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1322,7 +1322,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1360,7 +1360,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1420,7 +1420,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>+5 on attacks of opportunity with melee weapons you are proficient with.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>+5 on attacks of opportunity with melee weapons you are proficient with.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1481,7 +1481,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Once per encounter, declare it before a melee attack roll: on a hit, add half your level to damage instead of the +1 from Melee Smash. Does not stack with Powerful Charge damage.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per encounter, declare it before a melee attack roll: on a hit, add half your level to damage instead of the +1 from Melee Smash. Does not stack with Powerful Charge damage.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1536,7 +1536,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>+1 on attack rolls with the chosen weapon or group. Stacks with Weapon Focus. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "description": "<p>+1 on attack rolls with the chosen weapon or group. Stacks with Weapon Focus. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1591,7 +1591,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>+1 on attack rolls with the chosen weapon or group. Stacks with Weapon Focus. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "description": "<p>+1 on attack rolls with the chosen weapon or group. Stacks with Weapon Focus. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1649,7 +1649,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>+2 on damage rolls with the chosen weapon or group. Stacks with Weapon Specialization. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "description": "<p>+2 on damage rolls with the chosen weapon or group. Stacks with Weapon Specialization. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1684,7 +1684,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per day, as a swift action, move 5 steps up the condition track. Does not remove persistent conditions. Can be taken more than once for extra uses.</p><p><em>Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per day, as a swift action, move 5 steps up the condition track. Does not remove persistent conditions. Can be taken more than once for extra uses.</p>",
         "effects": [
           {
             "label": "",
@@ -1756,7 +1756,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>+1 damage with melee attacks.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>+1 damage with melee attacks.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1832,7 +1832,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Reduce the penalty for multiple attacks with a heavy weapon in a full attack by 2. Can be taken more than once.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Reduce the penalty for multiple attacks with a heavy weapon in a full attack by 2. Can be taken more than once.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1887,7 +1887,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. +2 on damage rolls with it. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. +2 on damage rolls with it. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -2273,7 +2273,7 @@
       "_id": "3d29dbe26046ed41",
       "name": "Purge Blade",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/vibroblade.svg",
       "system": {
         "group": "Advanced Melee Weapons",
         "damage": "2d10",
@@ -2343,7 +2343,7 @@
       "_id": "cb85e458863303da",
       "name": "Missile Launcher",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/launcher.svg",
       "system": {
         "group": "Heavy Weapons",
         "damage": "6d6",

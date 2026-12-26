@@ -67,7 +67,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Gain a +5 insight bonus to Fortitude and Will Defense against attacks and effects that require a Use the Force check.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Gain a +5 insight bonus to Fortitude and Will Defense against attacks and effects that require a Use the Force check.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -2,7 +2,7 @@
   "_id": "sagaW472085f94ee",
   "name": "Discblade",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/shuriken.svg",
   "system": {
     "group": "Discblade",
     "damage": "2d8",

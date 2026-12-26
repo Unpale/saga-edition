@@ -183,7 +183,7 @@
         "rules": [
           "forceSensitivity"
         ],
-        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -303,7 +303,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>With a proficient melee weapon, strike twice as one attack on one target: -2 on the attack (-5 with non-light weapons if Dexterity is under 13), +1 die of damage. Does not stack with Mighty Swing. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>With a proficient melee weapon, strike twice as one attack on one target: -2 on the attack (-5 with non-light weapons if Dexterity is under 13), +1 die of damage. Does not stack with Mighty Swing.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -339,7 +339,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -394,7 +394,7 @@
           "perception"
         ],
         "rules": [],
-        "description": "<p>Use your Use the Force modifier in place of Perception to avoid surprise, notice enemies and sense deception or influence, and count as trained in Perception.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>Use your Use the Force modifier in place of Perception to avoid surprise, notice enemies and sense deception or influence, and count as trained in Perception.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,

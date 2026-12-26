@@ -2,7 +2,7 @@
   "_id": "sagaW1ca954bbbdc",
   "name": "Bite",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d6",

@@ -42,7 +42,7 @@
     ],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Use your Perception modifier for Initiative checks, rerolling Perception when allowed an Initiative reroll. You count as trained in Initiative.</p><p><em>Applied automatically. </em></p>",
+    "description": "<p>Use your Perception modifier for Initiative checks, rerolling Perception when allowed an Initiative reroll. You count as trained in Initiative.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

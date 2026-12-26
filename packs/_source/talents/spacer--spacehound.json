@@ -20,7 +20,7 @@
       "starshipWeapons",
       "gravityAdapted"
     ],
-    "description": "<p>No attack penalty in low or zero gravity, no space sickness, and you are proficient with all starship weapons.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>No attack penalty in low or zero gravity, no space sickness, and you are proficient with all starship weapons.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

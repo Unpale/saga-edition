@@ -43,7 +43,7 @@
     "rules": [
       "wanShenGrapple"
     ],
-    "description": "<p>With a wan-shen in hand, treat it as Medium, use Pin and Trip with your wan-shen attack bonus in place of grapple, and reduce double-weapon attack penalties by 1.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With a wan-shen in hand, treat it as Medium, use Pin and Trip with your wan-shen attack bonus in place of grapple, and reduce double-weapon attack penalties by 1.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

@@ -46,7 +46,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Wielding two weapons or a weapon you can use Double Attack with, spend a Force Point to make two attacks as a standard action. The usual penalties apply, and you never make more than two attacks this way.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Wielding two weapons or a weapon you can use Double Attack with, spend a Force Point to make two attacks as a standard action. The usual penalties apply, and you never make more than two attacks this way.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "standard",

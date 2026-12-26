@@ -2,7 +2,7 @@
   "_id": "sagaEc54b3eb0b86",
   "name": "Heat Sensor",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-detection.svg",
   "system": {
     "category": "Detection and Surveillance",
     "implant": "",

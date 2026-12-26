@@ -39,7 +39,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Choose a trained skill. Force Points you add to it use a die one step larger, up to d12. Can be taken again for a different skill.</p><p><em>Choose the skill on this talent.</em></p>",
+    "description": "<p>Choose a trained skill. Force Points you add to it use a die one step larger, up to d12. Can be taken again for a different skill.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

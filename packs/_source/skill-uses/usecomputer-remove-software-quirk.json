@@ -1,0 +1,34 @@
+{
+  "_id": "sagaKce48a36a465",
+  "name": "Remove a Software Quirk",
+  "type": "skillUse",
+  "img": "icons/svg/d20-grey.svg",
+  "system": {
+    "skills": [
+      "useComputer"
+    ],
+    "key": "usecomputer-remove-software-quirk",
+    "trained": true,
+    "action": "",
+    "actionTimes": 1,
+    "time": "",
+    "needs": [],
+    "only": "",
+    "against": "dc",
+    "dc": 30,
+    "defense": "",
+    "opposed": "",
+    "dcs": [],
+    "adjust": [],
+    "take10": true,
+    "take20": false,
+    "retry": "",
+    "success": "The quirk is gone.",
+    "failure": "The quirk stays, and the work leaves another software quirk.",
+    "tiers": [],
+    "description": "<p>Optional rule. Talk a droid's own programming out of a quirk without wiping its memory. On a failure the droid gains another software quirk.</p>",
+    "common": false,
+    "effects": [],
+    "onlyWithRule": "droidQuirks"
+  }
+}

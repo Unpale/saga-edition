@@ -60,7 +60,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Dosh.</p><p>Bonus Feat: gains Toughness. Darkvision: ignores concealment, including total concealment, from darkness, but sees no colors in total darkness. Limb Regeneration: regrows a lost limb in 1d10 days, which removes the persistent conditions from losing it. Natural Armor: +1 natural armor bonus to Reflex Defense, stacking with armor.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Dosh.</p><p>Bonus Feat: gains Toughness. Darkvision: ignores concealment, including total concealment, from darkness, but sees no colors in total darkness. Limb Regeneration: regrows a lost limb in 1d10 days, which removes the persistent conditions from losing it. Natural Armor: +1 natural armor bonus to Reflex Defense, stacking with armor.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

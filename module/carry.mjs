@@ -54,6 +54,16 @@ export function fitsIn(capacity, inside, more) {
   return !(capacity > 0) || ((inside + more) <= capacity + 1e-9);
 }
 
+/**
+ * What is worn on the head already and leaves no room for this: armor with a helmet (its own, or one fitted to it) and anything made for the head do
+ * not go together. Null: there is room.
+ */
+export function headClash(item, items) {
+  const all = [...items].filter(i => i.id !== item.id), worn = i => i.system.carry === "worn";
+  const helmeted = i => (i.type === "armor") && (!!i.system.helmet || all.some(u => (u.type === "upgrade") && u.system.helmet && (u.system.fittedTo === i.id))), onHead = i => (i.type === "equipment") && (i.system.wear === "head");
+  return onHead(item) ? all.find(i => worn(i) && (helmeted(i) || onHead(i))) ?? null : helmeted(item) ? all.find(i => worn(i) && onHead(i)) ?? null : null;
+}
+
 /** What lies in a container itself, not in another one inside it. items: { id, name, type, system } */
 export const lyingIn = (id, items) => [...items].filter(i => (i.id !== id) && (i.system.carry === "stowed") && (i.system.container === id));
 

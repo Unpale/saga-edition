@@ -64,7 +64,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per round, as a swift action, designate one enemy beyond point-blank range. Your ranged hits that damage it add your Dexterity bonus (minimum +1) to damage, until it is unconscious, dead or out of sight. One target at a time.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per round, as a swift action, designate one enemy beyond point-blank range. Your ranged hits that damage it add your Dexterity bonus (minimum +1) to damage, until it is unconscious, dead or out of sight. One target at a time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -43,7 +43,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, when using only weapons you are proficient with, take a full attack action as a standard action.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per encounter, when using only weapons you are proficient with, take a full attack action as a standard action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "standard",

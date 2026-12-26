@@ -144,7 +144,7 @@
         "persistent": true
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Chistori.</p><p>Cold-Blooded: -5 to Fortitude Defense to resist extreme cold. Damage Reduction: DR 2 from thick scales. Rage: once per day as a swift action, +2 rage bonus on melee attack and damage rolls for 5 + Con modifier rounds; cannot use patient skills such as Mechanics, Stealth or Use the Force; afterwards -1 persistent condition step until 10 minutes of rest.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Chistori.</p><p>Cold-Blooded: -5 to Fortitude Defense to resist extreme cold. Damage Reduction: DR 2 from thick scales. Rage: once per day as a swift action, +2 rage bonus on melee attack and damage rolls for 5 + Con modifier rounds; cannot use patient skills such as Mechanics, Stealth or Use the Force; afterwards -1 persistent condition step until 10 minutes of rest.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

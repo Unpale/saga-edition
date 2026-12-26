@@ -39,7 +39,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Choose a skill. On its checks you may give up competence bonuses to roll twice and keep either result. Can be taken again for a different skill.</p><p><em>Shown as a reminder on the rolls it can affect. Choose the skill on this talent.</em></p>",
+    "description": "<p>Choose a skill. On its checks you may give up competence bonuses to roll twice and keep either result. Can be taken again for a different skill.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

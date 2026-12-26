@@ -2,7 +2,7 @@
   "_id": "sagaW4d9899b247c",
   "name": "Heavy Blaster Pistol",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol-heavy.svg",
   "system": {
     "group": "Pistols",
     "damage": "3d8",

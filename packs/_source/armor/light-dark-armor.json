@@ -2,7 +2,7 @@
   "_id": "sagaA19df8cce6b8",
   "name": "Light Dark Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-light.svg",
   "system": {
     "armorType": "light",
     "reflex": 4,

@@ -2,7 +2,7 @@
   "_id": "sagaW9cbebe11c05",
   "name": "Stokhli Spray Stick",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/sprayer.svg",
   "system": {
     "group": "Rifles",
     "damage": "",
@@ -62,7 +62,21 @@
         "action": ""
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Webbed",
+        "applies": "target",
+        "duration": "manual",
+        "steps": 0,
+        "tempHp": "",
+        "text": "Caught in {source}'s webbing: Grabbed or Grappled. Escape with a DC 15 Acrobatics check or break out with a DC 20 Strength check.",
+        "modifiers": [],
+        "trigger": "landed",
+        "asks": true,
+        "holds": "grab",
+        "holdDc": 15
+      }
+    ],
     "rules": [],
     "description": "<p>Deals only stun damage (3d8). Its webbing acts as a net, so you can initiate a Grab or Grapple against the target at range. A spraymist canister lasts 80 shots and costs 100 credits.</p>",
     "arc": false,

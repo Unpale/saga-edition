@@ -362,8 +362,7 @@ export async function openJump() {
   const row = () => { const s = game.scenes.get(to); return s ? `${s.thumb ? `<img src="${esc(s.thumb)}" alt="">` : ""}<span>${esc(s.name)}</span>` : `<span>${esc(J("choose"))}</span>`; };
   const content = `<div class="saga-attack saga-jump"><h4>${esc(J("where"))}</h4>
     <button type="button" class="saga-jump-to" data-pick style="display:flex;align-items:center;gap:8px;width:100%;height:auto;min-height:36px;justify-content:flex-start">${row()}</button>
-    <div class="chips"><label class="saga-chip"><input type="checkbox" name="everyone" checked><span>${esc(J("everyone"))}</span></label></div>
-    <p class="hint">${esc(out ? J("tokens") : `${J("plotted")} ${J("tokens")}`)}</p></div>`;
+    <div class="chips"><label class="saga-chip"><input type="checkbox" name="everyone" checked><span>${esc(J("everyone"))}</span></label></div></div>`;
   const did = await foundry.applications.api.DialogV2.wait({ window: { title: J(out ? "leave" : "title"), icon: "fa-solid fa-shuttle-space" }, classes: ["saga", "saga-roll-window"], position: { width: 400 }, rejectClose: false, content,
     render: (event, dialog) => {
       const pick = dialog.element.querySelector("[data-pick]"), goButton = dialog.element.querySelector("button[data-action=go]");

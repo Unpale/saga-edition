@@ -19,7 +19,7 @@
     "rules": [
       "surefooted"
     ],
-    "description": "<p>Difficult terrain does not reduce your speed.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>Difficult terrain does not reduce your speed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

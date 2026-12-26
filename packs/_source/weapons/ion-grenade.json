@@ -2,7 +2,7 @@
   "_id": "sagaW8562e009e00",
   "name": "Ion Grenade",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/grenade.svg",
   "system": {
     "group": "Grenades",
     "damage": "4d6",

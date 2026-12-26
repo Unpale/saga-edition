@@ -2,7 +2,7 @@
   "_id": "sagaEed438b940bb",
   "name": "Bio-Stabilizer Implant",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-implant.svg",
   "system": {
     "category": "Implants",
     "implant": "implant",

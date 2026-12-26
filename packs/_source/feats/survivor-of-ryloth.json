@@ -41,7 +41,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per hour in extreme heat or cold, make a Survival check; you and up to 10 allies can use the result in place of Fortitude Defense against the hazard's hourly attack.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Once per hour in extreme heat or cold, make a Survival check; you and up to 10 allies can use the result in place of Fortitude Defense against the hazard's hourly attack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

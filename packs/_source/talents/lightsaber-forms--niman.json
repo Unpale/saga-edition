@@ -66,7 +66,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+1 Reflex Defense and +1 Will Defense while wielding a lightsaber. Switch this on while you wield one.</p><p><em>Its bonuses apply while it is switched on, on the Talents tab.</em></p>",
+    "description": "<p>+1 Reflex Defense and +1 Will Defense while you wield a lightsaber.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

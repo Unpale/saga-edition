@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Gladiatorial Combat",
-    "prerequisites": [],
-    "requirements": "Exotic Weapon Proficiency (any)",
+    "prerequisites": [
+      "Exotic Weapon Proficiency"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

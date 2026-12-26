@@ -2,7 +2,7 @@
   "_id": "sagaWc27766d3c4f",
   "name": "Electronet",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/net.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "",

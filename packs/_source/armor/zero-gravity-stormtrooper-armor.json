@@ -2,7 +2,7 @@
   "_id": "sagaAbef32ddb667",
   "name": "Zero-Gravity Stormtrooper Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-heavy.svg",
   "system": {
     "armorType": "heavy",
     "reflex": 9,

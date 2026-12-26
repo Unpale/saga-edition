@@ -50,7 +50,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you roll initiative, also make a Deception check against the Will Defense of each enemy in sight. Those you beat cannot attack you and do not treat you as an enemy until you harm or hinder them or their allies. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you roll initiative, also make a Deception check against the Will Defense of each enemy in sight. Those you beat cannot attack you and do not treat you as an enemy until you harm or hinder them or their allies. Mind-affecting.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

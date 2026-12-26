@@ -106,7 +106,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you damage an enemy with an unarmed attack, it takes -5 on melee attack and damage rolls until the start of your next turn; after an attack of opportunity against an organic enemy, until the start of its next turn.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you damage an enemy with an unarmed attack, it takes -5 on melee attack and damage rolls until the start of your next turn; after an attack of opportunity against an organic enemy, until the start of its next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -34,14 +34,17 @@
         "dc": 19,
         "requires": "",
         "text": "Jumps over the ice; +5 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "pilot",
         "dc": 14,
         "requires": "",
         "text": "Keeps control of a wheeled vehicle even if the attack hits.",
-        "ends": false
+        "ends": false,
+        "cuts": "rest"
       },
       {
         "skill": "stealth",

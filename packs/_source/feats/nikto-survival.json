@@ -40,7 +40,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Choose a Nikto subspecies. In an environment suited to it, reroll any Survival check and keep the better result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Choose a Nikto subspecies. In an environment suited to it, reroll any Survival check and keep the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

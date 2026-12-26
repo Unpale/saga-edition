@@ -41,6 +41,12 @@
         "atMargin": 0,
         "atFailBy": 10
       }
+    ],
+    "fails": [
+      {
+        "by": 10,
+        "text": "The two collide."
+      }
     ]
   }
 }

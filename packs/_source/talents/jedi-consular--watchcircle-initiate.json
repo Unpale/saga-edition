@@ -56,7 +56,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a reaction, spend a Farseeing use and make a DC 15 Use the Force check. On a success, move 1 Force Point from your total (not temporary ones) to an ally in sight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a reaction, spend a Farseeing use and make a DC 15 Use the Force check. On a success, move 1 Force Point from your total (not temporary ones) to an ally in sight.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

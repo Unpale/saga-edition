@@ -52,7 +52,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>An enemy you suppress with aid another takes -5 on attack rolls until the start of your next turn. Autofire at an area gives each enemy in it -2 on attack rolls until your next turn, hit or miss.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>An enemy you suppress with aid another takes -5 on attack rolls until the start of your next turn. Autofire at an area gives each enemy in it -2 on attack rolls until your next turn, hit or miss.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

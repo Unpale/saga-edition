@@ -86,7 +86,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+5 bonus on Strength-based skill checks, and your carrying capacity doubles.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>+5 bonus on Strength-based skill checks, and your carrying capacity doubles.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

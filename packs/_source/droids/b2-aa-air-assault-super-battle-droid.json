@@ -346,7 +346,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -386,7 +386,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -510,7 +510,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When attacking with two weapons or both ends of a double weapon in a full attack, the penalty on all attacks until your next turn is -5 instead of -10. Only with proficient weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>When attacking with two weapons or both ends of a double weapon in a full attack, the penalty on all attacks until your next turn is -5 instead of -10. Only with proficient weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -582,7 +582,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When attacking with two weapons or both ends of a double weapon in a full attack, the penalty on all attacks until your next turn is -2 instead of -10. Only with proficient weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>When attacking with two weapons or both ends of a double weapon in a full attack, the penalty on all attacks until your next turn is -2 instead of -10. Only with proficient weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -711,7 +711,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>With a proficient ranged weapon, fire two shots as one attack on one target: -2 on the attack (-5 with non-vehicle weapons if Strength is under 13), +1 die of damage. Needs enough ammunition. Does not stack with Burst Fire or Deadeye. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>With a proficient ranged weapon, fire two shots as one attack on one target: -2 on the attack (-5 with non-vehicle weapons if Strength is under 13), +1 die of damage. Needs enough ammunition. Does not stack with Burst Fire or Deadeye.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -749,7 +749,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -787,7 +787,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -825,7 +825,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -878,7 +878,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage reduction as 5 lower. Can be taken more than once for different groups.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage reduction as 5 lower. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1125,7 +1125,7 @@
         ],
         "effects": [],
         "rules": [],
-        "description": "<p>For a droid with a Remote Receiver. When it successfully aids another droid linked to the same Remote Processor, the bonus it grants to that droid's check or roll is +5 instead of +2.</p><p><em>Applied automatically between droids whose receivers are linked to the same Remote Processor.</em></p>",
+        "description": "<p>For a droid with a Remote Receiver. When it successfully aids another droid linked to the same Remote Processor, the bonus it grants to that droid's check or roll is +5 instead of +2.</p>",
         "builtInWeapons": [],
         "costBasis": ""
       },
@@ -1387,7 +1387,7 @@
       "_id": "a6106b8c771e468f",
       "name": "Wrist Blaster",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/blaster-wrist.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d4",
@@ -1487,7 +1487,7 @@
       "_id": "3323508935fb8050",
       "name": "Wrist Blaster",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/blaster-wrist.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d4",
@@ -1587,7 +1587,7 @@
       "_id": "301004992fa6a1a3",
       "name": "Jet Pack",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-survival.svg",
       "system": {
         "category": "Survival",
         "implant": "",

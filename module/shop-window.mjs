@@ -5,14 +5,16 @@
 import { shopLines, shopAct, stockKey } from "./navdata.mjs";
 import { SAGA } from "./config.mjs";
 import { STARSHIPS } from "./organization-data.mjs";
-import { T, escape, cr, products, productOf, vendors, vendor, changeVendors, changeVendor, blankVendor, packs, packStock, savePack, dropPack, withStock, filtered, drawn, licenceOf, priceFor, costTo, waiveFees, forSale,
-  haggle, haggleBonus, mayHaggle, haggleDc, bargainOf, haggledBy, clearHaggling, sizeName, snapshot, docOf, checkout, callPlayers, locked, setLocked, mayDeal } from "./shop.mjs";
+import { T, escape, cr, products, productOf, leftOf, vendors, vendor, changeVendors, changeVendor, blankVendor, packs, packStock, savePack, dropPack, withStock, filtered, drawn, licenceOf, priceFor, costTo, waiveFees, forSale,
+  haggle, haggleBonus, mayHaggle, haggleDc, bargainOf, dealOf, haggledBy, clearHaggling, sizeName, snapshot, docOf, checkout, callPlayers, locked, setLocked, mayDeal } from "./shop.mjs";
 
 import { sellable, saleOf, sell } from "./selling.mjs";
 const ID = "saga-edition", SHOWN = 400, SELL = "#sell";
 const sign = n => `${n < 0 ? "−" : "+"}${Math.abs(n)}`;
 const D2 = () => foundry.applications.api.DialogV2;
 const form = (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object;
+/** How many there are of what came from somebody's hands. */
+const leftWord = p => (leftOf(p) > 1) ? T("onlyN", { n: leftOf(p) }) : T("onlyOne");
 const tag = av => [licenceOf(av), av?.includes("rare") ? "rare" : ""].filter(Boolean).map(k => `<span class="lic ${k}">${escape(game.i18n.localize(`SAGA.Shop.licence.${k}`))}</span>`).join("");
 const option = (list, at) => list.map(([k, label]) => `<option value="${escape(k)}" ${k === at ? "selected" : ""}>${escape(label)}</option>`).join("");
 
@@ -140,7 +142,7 @@ class Market extends ShopWindow {
       const c = costTo(actor, v, p), n = this.cart[p.key] ?? 0, head = (!this.shelf && (shelf !== p.shelf)) ? `<li class="head"><h4>${escape(shelf = p.shelf)}</h4></li>` : "";
       return `${head}<li class="ware${n ? " in" : ""}"><img src="${escape(p.img)}" alt="" loading="lazy"><button type="button" class="name" data-do="look" data-k="${escape(p.key)}" aria-expanded="${this.open === p.key}">${escape(p.name)}</button><span class="what">${escape(p.what)}</span>${tag(p.av)}
         <span class="price">${c.price < c.was ? `<s>${escape(cr(c.was))}</s> ` : ""}${escape(cr(c.price))}</span><button type="button" class="put" data-do="add" data-k="${escape(p.key)}" aria-label="${escape(T("addOne", { name: p.name }))}">${n ? `<b>${n}</b>` : ""}<i class="fa-solid fa-plus" inert></i></button>
-        ${p.one ? `<span class="one">${escape(T("onlyOne"))}</span>` : ""}${this.open === p.key ? this.detail : ""}</li>`;
+        ${p.one ? `<span class="one">${escape(leftWord(p))}</span>` : ""}${this.open === p.key ? this.detail : ""}</li>`;
     }).join("") + (list.length > SHOWN ? `<li class="more hint">${escape(T("more", { n: list.length - SHOWN }))}</li>` : "") || `<li class="hint none">${escape(T("nothing"))}</li>`;
   }
 
@@ -148,12 +150,12 @@ class Market extends ShopWindow {
   #mine(list) {
     const low = this.find.trim().toLowerCase();
     return list.filter(i => !low || i.name.toLowerCase().includes(low)).sort((a, b) => a.name.localeCompare(b.name)).map(i => { const n = i.system.quantity ?? 1;
-      return `<li class="ware"><img src="${escape(i.img)}" alt="" loading="lazy"><span class="name">${escape(i.name)}${n > 1 ? ` <small>${n}</small>` : ""}</span>
+      return `<li class="ware mine"><img src="${escape(i.img)}" alt="" loading="lazy"><span class="name">${escape(i.name)}${n > 1 ? ` <small>${n}</small>` : ""}</span>
         <span class="price">${escape(cr(saleOf(i, 1)))}</span><button type="button" class="put" data-do="sell" data-k="${i.id}" aria-label="${escape(T("sellThis", { name: i.name }))}" data-tooltip="${escape(T("sellThis", { name: i.name }))}"><i class="fa-solid fa-coins" inert></i></button></li>`; }).join("") || `<li class="hint none">${escape(T("sellNone"))}</li>`;
   }
 
   /** What is in the cart and still for sale. */
-  #lines(v, all) { const sale = new Map(forSale(v, all).map(p => [p.key, p])); return Object.entries(this.cart).filter(([k, n]) => (n > 0) && sale.has(k)).map(([k, n]) => ({ product: sale.get(k), n: sale.get(k).one ? 1 : n, size: this.sizes[k] ?? sale.get(k).size ?? "" })); }
+  #lines(v, all) { const sale = new Map(forSale(v, all).map(p => [p.key, p])); return Object.entries(this.cart).filter(([k, n]) => (n > 0) && sale.has(k)).map(([k, n]) => ({ product: sale.get(k), n: Math.min(n, leftOf(sale.get(k))), size: this.sizes[k] ?? sale.get(k).size ?? "" })); }
 
   #bill(v, all, actor) {
     const lines = this.#lines(v, all).map(l => ({ ...l, ...costTo(actor, v, l.product, l.size) }));
@@ -161,7 +163,7 @@ class Market extends ShopWindow {
     const ships = v.issue && (v.issue.left.ships !== undefined), space = l => ships && STARSHIPS.includes(l.product.shelf), total = lines.filter(l => !space(l)).reduce((sum, l) => sum + ((l.price + l.fee) * l.n), 0), have = v.issue ? v.issue.left.gear : (actor?.system.credits ?? 0);
     const fleet = lines.filter(space).reduce((sum, l) => sum + (l.price * l.n), 0), over = ships && (fleet > v.issue.left.ships);
     return `<h4>${escape(v.name)}</h4><div class="lines scrolls" data-keep="bill">${lines.map(l => {
-      const bonus = actor ? haggleBonus(actor, l.product) : 0, b = actor ? bargainOf(actor, v, l.product.key) : null, k = escape(l.product.key);
+      const bonus = actor ? haggleBonus(actor, l.product) : 0, b = dealOf(actor, v, l.product.key), k = escape(l.product.key);
       return `<div class="li"><div class="top"><span>${escape(l.product.name)}</span><span>${b?.ok ? `<s>${escape(cr(l.full * l.n))}</s> ` : ""}${escape(cr(l.price * l.n))}</span></div>
         ${l.product.sizes ? `<label class="fits">${escape(T("fits"))} <select data-size="${k}">${option(Object.keys(l.product.sizes).map(s => [s, sizeName(s)]), l.size)}</select></label>` : ""}
         ${l.fee ? `<div class="fee"><span>${escape(T("fee", { licence: T(`licence.${licenceOf(l.product.av)}`) }))}</span><span>${escape(cr(l.fee * l.n))}</span></div>` : ""}
@@ -192,7 +194,7 @@ class Market extends ShopWindow {
       case "leave": this.at = ""; break;
       case "shelf": this.shelf = k; { const ul = this.element.querySelector(".wares ul"); if ( ul ) ul.scrollTop = 0; } break;
       case "look": await this.look(k, v); break;
-      case "add": this.cart[k] = productOf(all, v, k)?.one ? 1 : (this.cart[k] ?? 0) + 1; break;
+      case "add": this.cart[k] = Math.min(leftOf(productOf(all, v, k)), (this.cart[k] ?? 0) + 1); break;
       case "less": this.cart[k] = Math.max(0, (this.cart[k] ?? 0) - 1); break;
       case "sell": if ( v && actor?.items.get(k) ) await sell(actor, actor.items.get(k), null, { to: v }); break;
       case "drop": delete this.cart[k]; break;
@@ -214,7 +216,7 @@ class Workbench extends ShopWindow {
 
   tab = "vendors"; at = ""; pack = ""; group = "Weapons"; scope = "stock"; shelves = new Set(); many = 20; last = null; find = ""; max = 0; hide = new Set(); open = "";
 
-  get title() { return T("bench"); }
+  get title() { return T("title"); }
 
   /** What is being worked on: a vendor, or a pack in the same shape. */
   async holder() {
@@ -297,7 +299,7 @@ class Workbench extends ShopWindow {
       return `${head}<li class="ware${on ? "" : " off"}"><button type="button" class="lamp${on ? " on" : ""}" data-do="flip" data-k="${k}" aria-pressed="${on}" aria-label="${escape(p.name)}">${escape((isV && !on && p.sold) ? T("sold") : T(isV ? (on ? "available" : "not") : (on ? "inPack" : "notIn")))}</button><img src="${escape(p.img)}" alt="" loading="lazy">
         <button type="button" class="name" data-do="look" data-k="${k}" aria-expanded="${this.open === p.key}">${escape(p.name)}</button><span class="what">${escape(p.what)}</span>${priceless ? `<span class="lic illegal">${escape(T("needsPrice"))}</span>` : ""}${tag(p.av)}
         <label class="cost">${escape(T("credits", { n: "" }).trim())} <input type="number" min="0" data-price="${k}" value="${s?.price ?? ""}" placeholder="${p.price || "?"}" aria-label="${escape(T("priceOf", { name: p.name }))}"></label>
-        ${p.one ? `<span class="one">${escape((!on && p.sold) ? T("soldTo", { name: p.sold.name }) : T("onlyOne"))}</span>` : ""}
+        ${p.one ? `<span class="one">${escape((!on && p.sold) ? T("soldTo", { name: p.sold.name }) : leftWord(p))}</span>` : ""}
         ${this.open === p.key ? `${this.detail}<div class="text">${p.from === "own" ? `<button type="button" class="${p.one ? "on" : ""}" data-do="one" data-k="${k}" aria-pressed="${!!p.one}">${escape(T("onlyOne"))}</button>` : ""}${p.uuid ? `<button type="button" data-do="sheet" data-k="${k}">${escape(T("openSheet"))}</button>` : ""}${p.from === "own" ? `<button type="button" data-do="editOwn" data-k="${k}">${escape(T("change"))}</button>` : ""}${s ? `<button type="button" data-do="out" data-k="${k}">${escape(T("takeOut"))}</button>` : ""}</div>` : ""}</li>`;
     }).join("") + (list.length > SHOWN ? `<li class="more hint">${escape(T("more", { n: list.length - SHOWN }))}</li>` : "") || `<li class="hint none">${escape(T(h.stock.length ? "nothing" : "emptyShop"))}</li>`;
   }
@@ -363,7 +365,7 @@ class Workbench extends ShopWindow {
     const key = `own:${foundry.utils.randomID(8)}`, text = String(doc.system.description ?? doc.system.notes ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     const cost = (Number(String(doc.system.cost ?? "").replace(/,/g, "").replace(/[^\d].*$/, "")) || 0) + fitted.reduce((sum, u) => sum + ((u.system.cost ?? 0) * (u.system.worthTimes ?? 1)), 0);
     Object.assign(this, { scope: "stock", shelves: new Set(), find: "", max: 0, open: "" });
-    return this.edit(h => { (h.own ??= []).push({ key, name: (mine && ("nickname" in doc.system)) ? namesOf(doc).shown : doc.name, img: doc.img, price: cost, one: craft ? !doc.pack : mine, ...(mine ? { data: snapshot(doc) } : {}), what: (mine && doc.system.nickname) ? namesOf(doc).built : "", shelf: T("ownShelf"), text, ...(mine ? {} : { uuid: doc.uuid }), av: [...(doc.system.availability ?? [])].filter(a => SAGA.availabilities.includes(a)), actor: doc.documentName === "Actor" }); h.stock.push({ k: key, on: true }); });
+    return this.edit(h => { (h.own ??= []).push({ key, name: (mine && ("nickname" in doc.system)) ? namesOf(doc).shown : doc.name, img: doc.img, price: cost, one: craft ? !doc.pack : mine, ...((mine && (doc.system.quantity > 1)) ? { left: doc.system.quantity } : {}), ...(mine ? { data: snapshot(doc) } : {}), what: (mine && doc.system.nickname) ? namesOf(doc).built : "", shelf: T("ownShelf"), text, ...(mine ? {} : { uuid: doc.uuid }), av: [...(doc.system.availability ?? [])].filter(a => SAGA.availabilities.includes(a)), actor: doc.documentName === "Actor" }); h.stock.push({ k: key, on: true }); });
   }
 
   /** The GM's own product: anything with a name and a price. */

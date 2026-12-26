@@ -19,7 +19,7 @@
     "rules": [
       "evasion"
     ],
-    "description": "<p>You take half damage from an area attack that hits you and none from one that misses. Applies to a vehicle you pilot.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>You take half damage from an area attack that hits you and none from one that misses. Applies to a vehicle you pilot.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

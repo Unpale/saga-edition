@@ -29,7 +29,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Your Wisdom counts as 4 higher when determining Force powers from Force Training, giving two extra powers per Force Training feat.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Your Wisdom counts as 4 higher when determining Force powers from Force Training, giving two extra powers per Force Training feat.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

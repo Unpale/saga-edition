@@ -2,7 +2,7 @@
   "_id": "sagaEe0fa66a0248",
   "name": "Glow Rod",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-detection.svg",
   "system": {
     "category": "Detection and Surveillance",
     "implant": "",

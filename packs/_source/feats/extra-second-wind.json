@@ -42,7 +42,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Catch your Second Wind one more time per day, still only once per encounter. Can be taken more than once. A nonheroic character taking it for the first time gains one Second Wind per day.</p><p><em>Applied automatically: one more second wind per day.</em></p>",
+    "description": "<p>Catch your Second Wind one more time per day, still only once per encounter. Can be taken more than once. A nonheroic character taking it for the first time gains one Second Wind per day.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

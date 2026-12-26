@@ -110,7 +110,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each, as a standard action attack: Hold the Line (on a hit, allies within 6 squares get +2 morale to defenses), Lead the Assault (on a hit, allies within 6 squares get +2 morale on attack and damage), both until your next turn ends; Turn the Tide (on damage, allies up to your Charisma modifier move half speed).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each, as a standard action attack: Hold the Line (on a hit, allies within 6 squares get +2 morale to defenses), Lead the Assault (on a hit, allies within 6 squares get +2 morale on attack and damage), both until your next turn ends; Turn the Tide (on damage, allies up to your Charisma modifier move half speed).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

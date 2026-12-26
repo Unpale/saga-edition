@@ -37,7 +37,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+1 damage with melee attacks.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>+1 damage with melee attacks.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per day, as a swift action, move 5 steps up the condition track. Does not remove persistent conditions. Can be taken more than once for extra uses.</p><p><em>Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per day, as a swift action, move 5 steps up the condition track. Does not remove persistent conditions. Can be taken more than once for extra uses.</p>",
     "effects": [
       {
         "label": "",

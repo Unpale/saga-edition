@@ -60,7 +60,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+2 circumstance bonus on attack rolls against a target you have concealment from.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+2 circumstance bonus on attack rolls against a target you have concealment from.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

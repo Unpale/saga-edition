@@ -2,7 +2,7 @@
   "_id": "sagaEf7bab48f8f9",
   "name": "Sith Amulet",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-artifact.svg",
   "system": {
     "category": "Sith Artifacts",
     "implant": "",

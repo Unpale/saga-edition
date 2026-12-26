@@ -38,7 +38,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>You can catch a second wind one extra time per day.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+    "description": "<p>You can catch a second wind one extra time per day.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

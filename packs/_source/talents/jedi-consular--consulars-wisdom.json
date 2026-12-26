@@ -48,7 +48,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a swift action, one ally in sight who can hear and understand you adds your Wisdom bonus to its Will Defense against mind-affecting effects for the rest of the encounter.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a swift action, one ally in sight who can hear and understand you adds your Wisdom bonus to its Will Defense against mind-affecting effects for the rest of the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

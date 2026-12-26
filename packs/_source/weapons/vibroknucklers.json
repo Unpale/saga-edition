@@ -2,7 +2,7 @@
   "_id": "sagaW0cee6851729",
   "name": "Vibroknucklers",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/gauntlet.svg",
   "system": {
     "group": "Advanced Melee Weapons",
     "damage": "",

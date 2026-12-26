@@ -77,7 +77,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Ryl.</p><p>Deceptive: may reroll Deception checks, keeping the second result. Great Fortitude: +2 species bonus to Fortitude Defense. Low-Light Vision: ignores concealment (not total) from darkness.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Ryl.</p><p>Deceptive: may reroll Deception checks, keeping the second result. Great Fortitude: +2 species bonus to Fortitude Defense. Low-Light Vision: ignores concealment (not total) from darkness.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

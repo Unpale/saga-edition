@@ -37,7 +37,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, gain low-light vision, ignoring concealment but not total concealment from darkness, for 5 minutes or until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, gain low-light vision, ignoring concealment but not total concealment from darkness, for 5 minutes or until the encounter ends.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

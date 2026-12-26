@@ -110,6 +110,7 @@ const makeCombatClass = () => class SagaCombat extends foundry.documents.Combat 
     await this.setFlag(ID, "surprise", surprise);
     // Those who act now make their Initiative checks: the opponents' are rolled, the players are asked for theirs.
     await this.#callForInitiative(everyone.filter((c, i) => !surprise || aware[i]));
+    if ( !(await this.#haveInitiative(everyone.filter((c, i) => !surprise || aware[i]))) ) return this;
     // The fight opens on the turn of the first who is aware: no turn begins for somebody caught unaware (who would stop being flat-footed by it).
     if ( surprise ) Hooks.once("combatStart", (combat, start) => { const first = (combat === this) ? nextAwareTurn(this.turns.map(isAware), -1) : null; if ( first !== null ) start.turn = first; });
     await super.startCombat();
@@ -119,6 +120,8 @@ const makeCombatClass = () => class SagaCombat extends foundry.documents.Combat 
       // The first to act must be someone who is aware.
       const first = nextAwareTurn(this.turns.map(isAware), -1);
       if ( (first !== null) && (first !== this.turn) ) await this.update({ turn: first });
+      // (The surprised roll theirs before the first regular round needs it.)
+      await this.#askPlayers(everyone.filter((c, i) => !aware[i]));
     }
     else await this.springTrap();
     return this;
@@ -159,7 +162,7 @@ const makeCombatClass = () => class SagaCombat extends foundry.documents.Combat 
     }
   }
 
-  /** Roll Initiative for those of these combatants with no check yet  /** Roll Initiative for those of these combatants with no check yet who are not a player's; name the players' own. */
+  /** Roll Initiative for those of these combatants with no check yet who are not a player's; the players' own are asked for theirs on a card with a button for each, once. */
   async #callForInitiative(combatants) {
     const missing = combatants.filter(c => c.initiative === null);
     const mine = missing.filter(c => !c.hasPlayerOwner).map(c => c.id);
@@ -171,9 +174,44 @@ const makeCombatClass = () => class SagaCombat extends foundry.documents.Combat 
       await this.updateEmbeddedDocuments("Combatant", mine.map(id => ({ _id: id, initiative: roll.total })));
     }
     else if ( mine.length ) await this.rollInitiative(mine);
-    const theirs = missing.filter(c => c.hasPlayerOwner);
-    if ( theirs.length ) await say(`<p>${escape(L("rollYours", { names: theirs.map(c => c.name).join(", ") }))}</p>`);
+    await this.#askPlayers(missing);
   }
+
+  /** The request card for the players' characters among these who have no check yet and were not asked in this fight. */
+  async #askPlayers(combatants) {
+    const theirs = combatants.filter(c => c.hasPlayerOwner && c.actor && (c.initiative === null) && !this.#asked.has(c.id));
+    if ( !theirs.length ) return;
+    for ( const c of theirs ) this.#asked.add(c.id);
+    const { postCall } = await import("./skilluse.mjs"), card = await postCall({ skill: "initiative", actors: theirs.map(c => c.actor) });
+    await card?.update({ [`flags.${ID}.call.combat`]: this.id });
+  }
+  #asked = new Set();
+
+  /**
+   * The order is needed now, and some of the players' checks are still to come: the GM is told whose, and may begin without them. It goes on by
+   * itself as soon as the last of them has rolled.
+   * @returns {Promise<boolean>} false: not yet
+   */
+  async #haveInitiative(combatants) {
+    const late = () => combatants.filter(c => this.combatants.has(c.id) && c.hasPlayerOwner && (c.initiative === null));
+    if ( !game.user.isGM || !late().length ) return true;
+    if ( this.#waiting ) return false;
+    this.#waiting = true;
+    let box = null, done = false;
+    const line = () => escape(L("stillToRoll", { names: late().map(c => c.name).join(", ") }));
+    const hook = Hooks.on("updateCombatant", entry => {
+      if ( entry.parent !== this ) return;
+      if ( !late().length ) { done = true; box?.close(); }
+      else if ( box?.element ) { const p = box.element.querySelector("[data-late]"); if ( p ) p.innerHTML = line(); }
+    });
+    try {
+      const go = await foundry.applications.api.DialogV2.wait({ window: { title: "SAGA.Skill.initiative", icon: "fa-solid fa-hourglass-half" }, classes: ["saga", "saga-roll-window"], position: { width: 380 }, rejectClose: false,
+        content: `<p data-late>${line()}</p>`, buttons: [{ action: "go", label: L("beginWithout"), callback: () => true }], render: (event, dialog) => { box = dialog; if ( done ) dialog.close(); } });
+      return done || !!go;
+    }
+    finally { Hooks.off("updateCombatant", hook); this.#waiting = false; }
+  }
+  #waiting = false;
 
   /**
    * In the surprise round only the aware have a turn. When the last of them has acted, the surprise
@@ -195,10 +233,11 @@ const makeCombatClass = () => class SagaCombat extends foundry.documents.Combat 
 
   /** The surprise round is over: everyone who has no Initiative check makes one, and the first regular round begins. */
   async endSurpriseRound() {
+    await this.#callForInitiative(this.combatants.contents);
+    if ( !(await this.#haveInitiative(this.combatants.contents)) ) return this;
     await this.setFlag(ID, "surprise", false);
     const limited = this.combatants.filter(c => c.getFlag(ID, "only"));
     if ( limited.length ) await this.updateEmbeddedDocuments("Combatant", limited.map(c => ({ _id: c.id, [`flags.${ID}.only`]: new foundry.data.operators.ForcedDeletion() })));
-    await this.#callForInitiative(this.combatants.contents);
     await say(`<p><strong>${escape(L("surpriseOver"))}</strong></p>`);
     // The next round, as Foundry begins one: with its turn events, and effects that end then ending.
     return super.nextRound();
@@ -247,6 +286,10 @@ export function configureCombat() {
   // A check the GM's client rolls for the window that opens a fight is the GM's alone to see.
   Hooks.on("preCreateChatMessage", message => { if ( String(message.flags?.[ID]?.roll?.call ?? "").startsWith("surprise:") ) message.updateSource({ blind: true, whisper: game.users.filter(u => u.isGM).map(u => u.id) }); });
   Hooks.on("updateCombatant", (entry, changed) => { if ( "initiative" in changed ) entry.parent?.springTrap?.(); });
+  // A craft's check, made by its pilot for the request of a fight: the craft's place in the order.
+  Hooks.on("updateChatMessage", (message, changed) => { const id = changed.flags?.[ID]?.roll?.call, call = id ? game.messages.get(id)?.flags?.[ID]?.call : null, r = message.flags?.[ID]?.roll;
+    const craft = (call?.combat && game.users.activeGM?.isSelf) ? call.actors.find(a => a.uuid === r?.actor)?.craft : null, entry = craft ? game.combats.get(call.combat)?.combatants.find(c => c.actor?.uuid === craft) : null;
+    if ( entry && Number.isFinite(r.total) ) entry.update({ initiative: r.total }); });
 }
 
 /** In the surprise round, each turn is a single action: said when the turn begins. */

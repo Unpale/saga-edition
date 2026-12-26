@@ -51,7 +51,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per turn on your turn, when a single non-area Rapid Strike attack deals damage, make a second attack at -2 against another target within your reach. On a hit it takes half the original attack's damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Once per turn on your turn, when a single non-area Rapid Strike attack deals damage, make a second attack at -2 against another target within your reach. On a hit it takes half the original attack's damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

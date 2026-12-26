@@ -21,7 +21,7 @@
     "rules": [
       "quickTrigger"
     ],
-    "description": "<p>When an enemy vehicle leaves your square or an adjacent one, make an attack of opportunity against it.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>When an enemy vehicle leaves your square or an adjacent one, make an attack of opportunity against it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

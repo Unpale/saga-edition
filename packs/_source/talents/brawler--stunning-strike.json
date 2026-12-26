@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When your melee damage equals or exceeds the target's damage threshold, it moves an extra step down the condition track.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When your melee damage equals or exceeds the target's damage threshold, it moves an extra step down the condition track.</p>",
     "effects": [
       {
         "label": "Extra step",

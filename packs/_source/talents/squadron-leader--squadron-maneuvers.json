@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Choose an Expert Pilot or Gunner talent you have. Once per encounter, as a standard action, give its benefits to your whole squadron until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Choose an Expert Pilot or Gunner talent you have. Once per encounter, as a standard action, give its benefits to your whole squadron until the encounter ends.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

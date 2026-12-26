@@ -45,7 +45,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Choose a skill you are trained in. Allies untrained in it get a +2 competence bonus on it while within 12 squares of you; for Use the Force only allies with Force Sensitivity benefit. Can be taken more than once, for a different skill each time.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Choose a skill you are trained in. Allies untrained in it get a +2 competence bonus on it while within 12 squares of you; for Use the Force only allies with Force Sensitivity benefit. Can be taken more than once, for a different skill each time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

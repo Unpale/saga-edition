@@ -54,7 +54,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per day, make a DC 20 Survival check (the GM may adjust it). On a success, when you use Basic Survival you count as having a Medpac for Treat Injury checks until the end of the day.</p><p><em>Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per day, make a DC 20 Survival check (the GM may adjust it). On a success, when you use Basic Survival you count as having a Medpac for Treat Injury checks until the end of the day.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

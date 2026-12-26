@@ -79,7 +79,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While the vehicle you pilot is adjacent to an ally-piloted vehicle of Colossal size or smaller, you and that ally get +5 on Pilot checks to avoid being drawn into a dogfight as an attack of opportunity.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>While the vehicle you pilot is adjacent to an ally-piloted vehicle of Colossal size or smaller, you and that ally get +5 on Pilot checks to avoid being drawn into a dogfight as an attack of opportunity.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

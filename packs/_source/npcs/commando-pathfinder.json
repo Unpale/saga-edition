@@ -358,7 +358,7 @@
         "chosenDefense": "reflex",
         "modifiers": [],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: one extra feat of choice at 1st level. Bonus Trained Skill: one extra trained skill at 1st level, chosen from the class skill list.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -419,7 +419,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Your damage threshold increases by 5. Can be taken more than once; the increases stack.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>Your damage threshold increases by 5. Can be taken more than once; the increases stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -478,7 +478,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When a grenade or thermal detonator damages a Large or smaller creature and the attack roll also meets its Fortitude Defense, move it 1 square as a free action. Works on every eligible creature damaged. Not grabbed or grappled targets, and not into solid objects or occupied squares.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When a grenade or thermal detonator damages a Large or smaller creature and the attack roll also meets its Fortitude Defense, move it 1 square as a free action. Works on every eligible creature damaged. Not grabbed or grappled targets, and not into solid objects or occupied squares.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -557,7 +557,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -621,7 +621,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -705,7 +705,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -743,7 +743,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -781,7 +781,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -819,7 +819,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -857,7 +857,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -903,7 +903,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>As a swift action, pick an adjacent ally. Until your next turn, when you move it can move the same distance if it ends adjacent to you. You cannot move farther than its speed.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a swift action, pick an adjacent ally. Until your next turn, when you move it can move the same distance if it ends adjacent to you. You cannot move farther than its speed.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -965,7 +965,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>No Stealth penalty for moving at your normal speed. Also applies to starship stealth.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>No Stealth penalty for moving at your normal speed. Also applies to starship stealth.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1020,7 +1020,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Reroll any Stealth check, but you must accept the second result. Also applies to starship stealth.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Reroll any Stealth check, but you must accept the second result. Also applies to starship stealth.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1087,7 +1087,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>As a swift action, allies within 6 squares in sight treat the first square of difficult terrain as normal each time they move.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a swift action, allies within 6 squares in sight treat the first square of difficult terrain as normal each time they move.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1125,7 +1125,7 @@
         "rules": [
           "surefooted"
         ],
-        "description": "<p>Difficult terrain does not reduce your speed.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+        "description": "<p>Difficult terrain does not reduce your speed.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1145,7 +1145,7 @@
       "_id": "4a29a9f413018a32",
       "name": "Heavy Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol-heavy.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d8",
@@ -1227,7 +1227,7 @@
       "_id": "81c3d275a2b0180d",
       "name": "Vibrodagger",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/vibroblade.svg",
       "system": {
         "group": "Advanced Melee Weapons",
         "damage": "2d4",
@@ -1297,7 +1297,7 @@
       "_id": "444959710b4f5f16",
       "name": "Frag Grenade",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/grenade.svg",
       "system": {
         "group": "Grenades",
         "damage": "4d6",
@@ -1414,7 +1414,7 @@
         ],
         "effects": [],
         "rules": [],
-        "description": "<p>Mouldable set explosive: 5d6 energy damage to everything in a 1-square burst radius, negligible beyond it. Stable; it needs a timer to go off and is placed with a Mechanics check.</p><p><em>Damage 5d6*; Type Energy; Size Fine.</em></p>",
+        "description": "<p>Mouldable set explosive: 5d6 energy damage to everything in a 1-square burst radius, negligible beyond it. Stable; it needs a timer to go off and is placed with a Mechanics check.</p><p><em>Damage 5d6; Type Energy; Size Fine.</em></p>",
         "stackable": true,
         "size": "fine",
         "plural": "Charges of Detonite"
@@ -1431,7 +1431,7 @@
       "_id": "4732636492f8f16f",
       "name": "Comlink, Short-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",
@@ -1482,7 +1482,7 @@
       "_id": "86e694ff05f2d4bb",
       "name": "Field Kit",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-survival.svg",
       "system": {
         "category": "Survival",
         "implant": "",

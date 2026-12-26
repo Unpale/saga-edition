@@ -41,7 +41,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Use Mechanics to repair a droid or object as a standard action. Only once per day for each droid, object or vehicle repaired.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Use Mechanics to repair a droid or object as a standard action. Only once per day for each droid, object or vehicle repaired.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

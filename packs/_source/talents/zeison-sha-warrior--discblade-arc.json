@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Zeison Sha Warrior",
-    "prerequisites": [],
-    "requirements": "Proficient with discblade",
+    "prerequisites": [
+      "Weapon Proficiency (Discblade)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -33,7 +35,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a full-round action, make an area attack with your discblade against three targets within point-blank range, one attack roll against each Reflex Defense.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a full-round action, make an area attack with your discblade against three targets within point-blank range, one attack roll against each Reflex Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

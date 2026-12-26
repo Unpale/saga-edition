@@ -61,7 +61,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Add your Charisma modifier instead of Constitution to Fortitude Defense. Spend a Force Point as a swift action to become immune to poison, radiation and disease for the encounter.</p><p><em>Applied automatically. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Add your Charisma modifier instead of Constitution to Fortitude Defense. Spend a Force Point as a swift action to become immune to poison, radiation and disease for the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

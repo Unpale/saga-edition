@@ -261,8 +261,9 @@ export async function grapple(actor, { free = false, held = false, token = null,
       <p class="headline"><span>${escape(G("check"))}</span><strong>${signed(mine)}</strong></p>
       <p class="hint">${escape(G("versus", { name: target.name, bonus: signed(theirs) }))}</p>
       <div class="cover-line"><span class="who">${escape(G("onWin"))}</span><select name="option">${options.map(o => `<option value="${escape(o.id)}">${escape(label(o))}</option>`).join("")}</select></div>
-      <div class="cover-line"><span class="who">${escape(G("damage"))}</span><input type="text" name="damage" value="${escape(crush)}" data-tooltip="${escape(G("damageTip"))}"></div>
+      <div class="cover-line" data-harm><span class="who">${escape(G("damage"))}</span><input type="text" name="damage" value="${escape(crush)}" data-tooltip="${escape(G("damageTip"))}"></div>
     </div>`,
+    render: (event, dialog) => { const el = dialog.element ?? dialog, pick = el.querySelector("[name=option]"), show = () => { el.querySelector("[data-harm]").hidden = !["pinCrush", "tripThrow"].includes(pick.value); }; pick.addEventListener("change", show); show(); },
     ok: { label: G(already || held ? "rollCheck" : "attackFirst"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object } });
   if ( !picked ) return;
   // (One pinned already may be held on to at less of the turn, where something says so.)

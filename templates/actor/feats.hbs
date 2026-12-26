@@ -1,5 +1,5 @@
 <section class="tab saga-tab {{tab.cssClass}}" data-group="primary" data-tab="feats">
-  {{#if pendingChoices}}<p class="armor-note warn">{{localize "SAGA.Feat.pending"}} {{pendingChoices}}</p>{{/if}}
+  {{#if pendingFeats.length}}<p class="armor-note warn">{{localize "SAGA.Feat.pending"}} {{#each pendingFeats}}{{#if id}}<a data-action="editItem" data-item-id="{{id}}">{{name}}</a>{{else}}{{name}}{{/if}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
   <div class="block-head">
       <h3>{{localize "SAGA.Feat.title"}}</h3>
       <button type="button" class="add" data-action="createItem" data-type="feat"><i class="fa-solid fa-plus" inert></i> {{localize "SAGA.Feat.add"}}</button>
@@ -12,4 +12,16 @@
     {{else}}
     <p class="empty">{{localize "SAGA.Empty.feats"}}</p>
     {{/if}}
+  {{#if givenFeats.length}}
+  <div class="block-head"><h3>{{localize "SAGA.Feat.given"}}</h3></div>
+  <ol class="item-list">
+    {{#each givenFeats}}
+    <li class="item-row"><div class="item-line">
+      <img src="{{img}}" alt="">
+      {{#if uuid}}<a class="item-name" data-action="openGivenFeat" data-uuid="{{uuid}}">{{name}}</a>{{else}}<span class="item-name plain">{{name}}</span>{{/if}}
+      {{#if from}}<span class="tags"><span class="tag">{{from}}</span></span>{{/if}}
+    </div></li>
+    {{/each}}
+  </ol>
+  {{/if}}
 </section>

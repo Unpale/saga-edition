@@ -70,7 +70,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Choose a vehicle type: airspeeder, capital ship, space transport, speeder, starfighter or walker. As its pilot or gunner you gain +2 on attacks with its vehicle weapons and can always take 10 on Pilot checks.</p><p><em>Choose the kind of vehicle on the talent. Applied automatically aboard one.</em></p>",
+    "description": "<p>Choose a vehicle type: airspeeder, capital ship, space transport, speeder, starfighter or walker. As its pilot or gunner you gain +2 on attacks with its vehicle weapons and can always take 10 on Pilot checks.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -60,7 +60,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When making multiple attacks with simple weapons as a full attack, reduce the attack penalty by 2. Can be taken more than once; each adds another 2.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When making multiple attacks with simple weapons as a full attack, reduce the attack penalty by 2. Can be taken more than once; each adds another 2.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

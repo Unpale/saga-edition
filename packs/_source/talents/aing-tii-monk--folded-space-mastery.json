@@ -44,7 +44,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While piloting, use Fold Space to move your vehicle and its occupants if your check could move an object its size, using your Use the Force result in place of an astrogation Use Computer check. Travel is instant and needs no hyperdrive.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While piloting, use Fold Space to move your vehicle and its occupants if your check could move an object its size, using your Use the Force result in place of an astrogation Use Computer check. Travel is instant and needs no hyperdrive.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

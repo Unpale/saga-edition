@@ -633,30 +633,9 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "skill.survival",
-            "value": 0,
-            "condition": "Scent: no penalty from poor visibility",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
-            "skillUse": "survival-track"
-          }
-        ],
+        "modifiers": [],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Wis, -4 Cha. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Honoghran.</p><p>Conditional Bonus Feat: Running Attack at 1st level if it meets the prerequisite (Dexterity 13). Primitive: no starting proficiency with pistols, rifles or heavy weapons. Scent: within 10 squares ignores cover and concealment for Perception, and suffers no poor-visibility penalty when tracking.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Wis, -4 Cha. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Honoghran.</p><p>Conditional Bonus Feat: Running Attack at 1st level if it meets the prerequisite (Dexterity 13). Primitive: no starting proficiency with pistols, rifles or heavy weapons. Scent: within 10 squares ignores cover and concealment for Perception, and suffers no poor-visibility penalty when tracking.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -702,7 +681,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -742,7 +721,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -821,7 +800,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -942,7 +921,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>With a proficient ranged weapon, fire two shots as one attack on one target: -2 on the attack (-5 with non-vehicle weapons if Strength is under 13), +1 die of damage. Needs enough ammunition. Does not stack with Burst Fire or Deadeye. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>With a proficient ranged weapon, fire two shots as one attack on one target: -2 on the attack (-5 with non-vehicle weapons if Strength is under 13), +1 die of damage. Needs enough ammunition. Does not stack with Burst Fire or Deadeye.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1062,7 +1041,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>With a proficient melee weapon, strike twice as one attack on one target: -2 on the attack (-5 with non-light weapons if Dexterity is under 13), +1 die of damage. Does not stack with Mighty Swing. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>With a proficient melee weapon, strike twice as one attack on one target: -2 on the attack (-5 with non-light weapons if Dexterity is under 13), +1 die of damage. Does not stack with Mighty Swing.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1195,7 +1174,7 @@
         "rules": [
           "weaponFinesse"
         ],
-        "description": "<p>With light melee weapons and lightsabers you may use your Dexterity modifier instead of Strength on attack rolls.</p><p><em>Applied automatically to lightsabers and to weapons marked as light: Dexterity is used for the attack when it is higher than Strength.</em></p>",
+        "description": "<p>With light melee weapons and lightsabers you may use your Dexterity modifier instead of Strength on attack rolls.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1253,7 +1232,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1291,7 +1270,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1329,7 +1308,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1382,7 +1361,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1417,7 +1396,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a standard action, spend a Force Point to gain one of these for the rest of the encounter: +1 on attack rolls, +5 on skill checks, or +1 to all defenses.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a standard action, spend a Force Point to gain one of these for the rest of the encounter: +1 on attack rolls, +5 on skill checks, or +1 to all defenses.</p>",
         "effects": [
           {
             "label": "Attacks",
@@ -1682,7 +1661,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. +2 on damage rolls with it. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. +2 on damage rolls with it. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1702,7 +1681,7 @@
       "_id": "57dd9ca96314a28e",
       "name": "Vibrodagger",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/vibroblade.svg",
       "system": {
         "group": "Advanced Melee Weapons",
         "damage": "2d4",
@@ -1773,7 +1752,7 @@
       "_id": "3b2e3444d1f604ee",
       "name": "Comlink, Short-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",

@@ -53,7 +53,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Whenever an attack or skill check against your Fortitude Defense fails, you gain a +2 circumstance bonus to Fortitude Defense until the start of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Whenever an attack or skill check against your Fortitude Defense fails, you gain a +2 circumstance bonus to Fortitude Defense until the start of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

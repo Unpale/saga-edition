@@ -423,7 +423,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -463,7 +463,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -526,7 +526,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>If you Aim before a ranged attack and hit, deal one extra weapon die of damage. Does not stack with Burst Fire or Rapid Shot.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>If you Aim before a ranged attack and hit, deal one extra weapon die of damage. Does not stack with Burst Fire or Rapid Shot.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -604,7 +604,7 @@
         "rules": [
           "martialArts"
         ],
-        "description": "<p>Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -683,7 +683,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -747,7 +747,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -868,7 +868,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>With a proficient ranged weapon, fire two shots as one attack on one target: -2 on the attack (-5 with non-vehicle weapons if Strength is under 13), +1 die of damage. Needs enough ammunition. Does not stack with Burst Fire or Deadeye. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>With a proficient ranged weapon, fire two shots as one attack on one target: -2 on the attack (-5 with non-vehicle weapons if Strength is under 13), +1 die of damage. Needs enough ammunition. Does not stack with Burst Fire or Deadeye.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -917,7 +917,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Your ranged attacks always ignore soft cover (cover provided by characters, creatures or droids), without needing to Aim.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Your ranged attacks always ignore soft cover (cover provided by characters, creatures or droids), without needing to Aim.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -975,7 +975,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1013,7 +1013,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1051,7 +1051,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1089,7 +1089,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1115,7 +1115,7 @@
         "rules": [
           "armoredDefense"
         ],
-        "description": "<p>While wearing armor you are proficient with, your Reflex Defense uses your heroic level or your armor bonus, whichever is higher.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>While wearing armor you are proficient with, your Reflex Defense uses your heroic level or your armor bonus, whichever is higher.</p>",
         "modifiers": [],
         "maxUses": 1,
         "usedCount": 0,
@@ -1171,7 +1171,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1226,7 +1226,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>+1 on attack rolls with the chosen weapon or group. Stacks with Weapon Focus. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "description": "<p>+1 on attack rolls with the chosen weapon or group. Stacks with Weapon Focus. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1284,7 +1284,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>+2 on damage rolls with the chosen weapon or group. Stacks with Weapon Specialization. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "description": "<p>+2 on damage rolls with the chosen weapon or group. Stacks with Weapon Specialization. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1339,7 +1339,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage reduction as 5 lower. Can be taken more than once for different groups.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage reduction as 5 lower. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1394,7 +1394,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. +2 on damage rolls with it. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. +2 on damage rolls with it. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1414,7 +1414,7 @@
       "_id": "67607938c4db5e07",
       "name": "Battle Armor",
       "type": "armor",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/saga-edition/icons/items/armor-medium.svg",
       "system": {
         "armorType": "medium",
         "reflex": 8,
@@ -1470,7 +1470,7 @@
       "_id": "73624843104a04ee",
       "name": "Heavy Blaster Rifle",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/rifle.svg",
       "system": {
         "group": "Rifles",
         "damage": "3d10",
@@ -1551,7 +1551,7 @@
       "_id": "95282f90fadbc9d6",
       "name": "Frag Grenade",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/grenade.svg",
       "system": {
         "group": "Grenades",
         "damage": "4d6",
@@ -1624,7 +1624,7 @@
       "_id": "6bf4bf88d60dad5a",
       "name": "Ion Grenade",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/grenade.svg",
       "system": {
         "group": "Grenades",
         "damage": "4d6",
@@ -1717,7 +1717,7 @@
       "_id": "f71e98560eacfa65",
       "name": "Comlink, Short-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",
@@ -1768,7 +1768,7 @@
       "_id": "e0a4cf6d488fdaaf",
       "name": "Utility Belt",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-tools.svg",
       "system": {
         "category": "Tools",
         "implant": "",
@@ -1782,8 +1782,8 @@
         "hands": 1,
         "container": "",
         "availability": [],
-        "isContainer": false,
-        "capacity": 0,
+        "isContainer": true,
+        "capacity": 5,
         "action": "",
         "actionTimes": 1,
         "grantsFeats": [],
@@ -1804,7 +1804,43 @@
         "description": "<p>A belt of ten pouches, each holding up to 0.5 kg. As sold it holds three ration packs, a medpac, a tool kit, a power pack, an energy cell, a glow rod, a short-range comlink and a liquid cable dispenser with a small grappling hook.</p>",
         "stackable": false,
         "size": "tiny",
-        "hazard": ""
+        "hazard": "",
+        "slots": 10,
+        "slotWeight": 0.5,
+        "comesWith": [
+          {
+            "name": "Ration Pack",
+            "count": 3
+          },
+          {
+            "name": "Medpac",
+            "count": 1
+          },
+          {
+            "name": "Tool Kit",
+            "count": 1
+          },
+          {
+            "name": "Power Pack",
+            "count": 1
+          },
+          {
+            "name": "Energy Cell",
+            "count": 1
+          },
+          {
+            "name": "Glow Rod",
+            "count": 1
+          },
+          {
+            "name": "Comlink, Short-Range",
+            "count": 1
+          },
+          {
+            "name": "Liquid Cable Dispenser (15 meters)",
+            "count": 1
+          }
+        ]
       },
       "effects": [],
       "folder": null,

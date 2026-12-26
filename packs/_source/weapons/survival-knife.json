@@ -2,7 +2,7 @@
   "_id": "sagaW7b4ca6c7103",
   "name": "Survival Knife",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/knife.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d6",

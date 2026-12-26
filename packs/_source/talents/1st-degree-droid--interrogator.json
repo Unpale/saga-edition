@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When adjacent, use your Treat Injury modifier for Persuasion checks to change attitude or intimidate.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When adjacent, use your Treat Injury modifier for Persuasion checks to change attitude or intimidate.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

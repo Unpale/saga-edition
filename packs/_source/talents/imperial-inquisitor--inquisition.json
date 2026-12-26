@@ -68,7 +68,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+1 on attack rolls and +1 die of damage against targets with the Force Sensitivity feat.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+1 on attack rolls and +1 die of damage against targets with the Force Sensitivity feat.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

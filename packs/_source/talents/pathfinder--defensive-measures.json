@@ -37,7 +37,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Enemies treat your Safe Zone as difficult terrain.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Enemies treat your Safe Zone as difficult terrain.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

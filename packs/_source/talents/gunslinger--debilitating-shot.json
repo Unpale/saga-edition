@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>If you aim before a ranged attack with a pistol or rifle and it deals damage, the target moves 1 step down the condition track. Characters only.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>If you aim before a ranged attack with a pistol or rifle and it deals damage, the target moves 1 step down the condition track. Characters only.</p>",
     "effects": [
       {
         "label": "Pistol",

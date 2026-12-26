@@ -2,7 +2,7 @@
   "_id": "sagaEf7cf0876466",
   "name": "Lock Breaking Kit",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-tools.svg",
   "system": {
     "category": "Tools",
     "implant": "",

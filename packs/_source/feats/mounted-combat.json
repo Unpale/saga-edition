@@ -44,7 +44,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a swift action, DC 20 Ride check (no Take 10): your living mount gets +2 squares of speed until the start of your next turn, or moves -1 step on the condition track on a failure; later uses this encounter need a DC 20 Endurance check by the mount first. Once per round, as a reaction, negate a weapon hit on you or your mount with a Ride check against the attack roll.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a swift action, DC 20 Ride check (no Take 10): your living mount gets +2 squares of speed until the start of your next turn, or moves -1 step on the condition track on a failure; later uses this encounter need a DC 20 Endurance check by the mount first. Once per round, as a reaction, negate a weapon hit on you or your mount with a Ride check against the attack roll.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -2,7 +2,7 @@
   "_id": "sagaW8907bcf2bd8",
   "name": "Double-Bladed Sword",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/sword-double.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d6",

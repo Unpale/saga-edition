@@ -21,7 +21,7 @@
     "rules": [
       "hyperspacePilot"
     ],
-    "description": "<p>While piloting a vehicle, use Pilot in place of Use Computer to astrogate or use sensors.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>While piloting a vehicle, use Pilot in place of Use Computer to astrogate or use sensors.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

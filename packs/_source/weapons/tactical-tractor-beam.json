@@ -2,7 +2,7 @@
   "_id": "sagaWc97c5b56dcc",
   "name": "Tactical Tractor Beam",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/cannon-mounted.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "",
@@ -83,7 +83,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Works like a tractor beam against Huge or smaller targets. A grabbed object can be moved up to 10 squares in any direction, or hurled at another target within 10 squares with a ranged attack against Reflex Defense, dealing falling-object damage by size. Counts as Large on its tripod. Needs a power generator that a second crewman regulates as a standard action; unregulated, attacks take -2.</p><p><em>Damage in full: Special.</em></p>",
+    "description": "<p>Works like a tractor beam against Huge or smaller targets. A grabbed object can be moved up to 10 squares in any direction, or hurled at another target within 10 squares with a ranged attack against Reflex Defense, dealing falling-object damage by size. Counts as Large on its tripod. Needs a power generator that a second crewman regulates as a standard action; unregulated, attacks take -2.</p>",
     "arc": false,
     "damageTypeAlt": "",
     "damageTypeMode": "",

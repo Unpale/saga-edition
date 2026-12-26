@@ -6,7 +6,7 @@
   "system": {
     "tree": "Specialized Droid",
     "prerequisites": [],
-    "requirements": "Binary as a learned language",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -46,7 +46,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needLanguages": [
+      "Binary"
+    ]
   },
   "effects": [],
   "folder": null,

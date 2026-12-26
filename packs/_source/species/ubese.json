@@ -94,7 +94,7 @@
         "text": "Hit by {source}'s charge: {source}'s charge bonus against you lasts the encounter."
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Ubese; also the Ubeninal sign language.</p><p>Aggressive: after hitting with a Charge, its +2 charge bonus on attacks against that target lasts the rest of the encounter. Conditional Bonus Feat: Skill Focus (Perception) if trained in Perception. Survival Instinct: may reroll Survival checks, keeping the second result. Special Equipment: suffocates without a breath mask; starts with an environmental suit (as a combat jumpsuit with +2 equipment bonus to Fortitude Defense and a voice modulator).</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Ubese; also the Ubeninal sign language.</p><p>Aggressive: after hitting with a Charge, its +2 charge bonus on attacks against that target lasts the rest of the encounter. Conditional Bonus Feat: Skill Focus (Perception) if trained in Perception. Survival Instinct: may reroll Survival checks, keeping the second result. Special Equipment: suffocates without a breath mask; starts with an environmental suit (as a combat jumpsuit with +2 equipment bonus to Fortitude Defense and a voice modulator).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

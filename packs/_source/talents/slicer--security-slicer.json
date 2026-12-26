@@ -50,7 +50,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Disable Device with Mechanics without a security kit, and something goes wrong only if you fail by 10 or more.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Disable Device with Mechanics without a security kit, and something goes wrong only if you fail by 10 or more.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

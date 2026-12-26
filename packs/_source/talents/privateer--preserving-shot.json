@@ -21,7 +21,7 @@
     "rules": [
       "preservingShot"
     ],
-    "description": "<p>When vehicle weapon damage would destroy a vehicle, you may deal half damage, move it -1 step on the condition track, and disable its engines and hyperdrive until repaired.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "description": "<p>When vehicle weapon damage would destroy a vehicle, you may deal half damage, move it -1 step on the condition track, and disable its engines and hyperdrive until repaired.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

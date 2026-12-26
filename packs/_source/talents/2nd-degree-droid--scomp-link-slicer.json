@@ -6,7 +6,7 @@
   "system": {
     "tree": "2nd-Degree Droid",
     "prerequisites": [],
-    "requirements": "Any two talents from the Slicer talent tree (Burst Transfer can count as one)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -55,13 +55,20 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While physically linked, once per encounter each: disable or erase a program on a friendly computer (5 minutes, DC 15); lock out a rival programmer you beat; or as a reaction avoid a trace when you fail by 10 or less.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>While physically linked, once per encounter each: disable or erase a program on a friendly computer (5 minutes, DC 15); lock out a rival programmer you beat; or as a reaction avoid a trace when you fail by 10 or less.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "droid2",
     "action": "reaction",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needTalents": 2,
+    "needTalentTrees": [
+      "Slicer"
+    ],
+    "needTalentsAlso": [
+      "Burst Transfer"
+    ]
   },
   "effects": [],
   "folder": null,

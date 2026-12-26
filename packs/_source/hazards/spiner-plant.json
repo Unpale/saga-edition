@@ -42,14 +42,18 @@
         "dc": 23,
         "requires": "",
         "text": "Spots the plant before it fires; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "stealth",
         "dc": 28,
         "requires": "",
         "text": "Harvests the plant without setting it off; +5 bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       }
     ],
     "special": "",

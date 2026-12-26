@@ -46,7 +46,7 @@
       }
     ],
     "rules": [],
-    "description": "<p>Improvised from 2-5 power packs and mesh tape. Mechanics DC 15 over 2 minutes (fail by 10+: it explodes at once); with a timing device DC 25 and a tool kit (any failure explodes); Tech Specialist lowers either DC by 5. Explodes 1d6 rounds after arming and cannot be disarmed. Area attack, 2-square burst: 2 damage dice per pack, of that pack's weapon die (d6 for a standard cell). Can be thrown like a grenade or placed.</p><p><em>Damage Varies**; Type Energy; Size Small.</em></p><p><em>Cost: N/A.</em></p>",
+    "description": "<p>Improvised from 2-5 power packs and mesh tape. Mechanics DC 15 over 2 minutes (fail by 10+: it explodes at once); with a timing device DC 25 and a tool kit (any failure explodes); Tech Specialist lowers either DC by 5. Explodes 1d6 rounds after arming and cannot be disarmed. Area attack, 2-square burst: 2 damage dice per pack, of that pack's weapon die (d6 for a standard cell). Can be thrown like a grenade or placed.</p><p><em>Damage Varies; Type Energy; Size Small.</em></p>",
     "stackable": true,
     "size": "fine",
     "plural": "Power Pack Bombs",

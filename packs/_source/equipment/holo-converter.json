@@ -2,7 +2,7 @@
   "_id": "sagaEbb4edc0ea6d",
   "name": "Holo Converter",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-comlink.svg",
   "system": {
     "category": "Communications",
     "implant": "",

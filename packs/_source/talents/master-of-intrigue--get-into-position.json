@@ -41,7 +41,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, at the start of your first turn, two allies in sight within 12 squares may move up to their speed as a reaction.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, at the start of your first turn, two allies in sight within 12 squares may move up to their speed as a reaction.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

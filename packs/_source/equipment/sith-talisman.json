@@ -2,7 +2,7 @@
   "_id": "sagaE6b1bcae28ba",
   "name": "Sith Talisman",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-artifact.svg",
   "system": {
     "category": "Sith Artifacts",
     "implant": "",

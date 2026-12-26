@@ -28,7 +28,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>An enemy using a mind-affecting effect against you rolls twice and keeps the lower result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>An enemy using a mind-affecting effect against you rolls twice and keeps the lower result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -36,7 +36,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a reaction when an ally within 12 squares in sight takes damage or moves down the condition track, give a different ally in range bonus hit points equal to 5 + your Charisma modifier, minimum +1, until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a reaction when an ally within 12 squares in sight takes damage or moves down the condition track, give a different ally in range bonus hit points equal to 5 + your Charisma modifier, minimum +1, until the encounter ends.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

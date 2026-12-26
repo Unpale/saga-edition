@@ -103,7 +103,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Dashadi.</p><p>Environmental Adaptation: +5 species bonus to Fortitude Defense against extreme temperatures and radiation. Force Resistance: +5 to Will Defense against any use of Use the Force. Frightening Visage: may reroll Persuasion checks to Intimidate, keeping the better result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Dashadi.</p><p>Environmental Adaptation: +5 species bonus to Fortitude Defense against extreme temperatures and radiation. Force Resistance: +5 to Will Defense against any use of Use the Force. Frightening Visage: may reroll Persuasion checks to Intimidate, keeping the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

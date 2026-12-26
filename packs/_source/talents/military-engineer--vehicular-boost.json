@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, make a DC 15 Mechanics check to give a vehicle you occupy bonus hit points equal to 5 x your class level until the encounter ends. Does not stack with other bonus hit points.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a standard action, make a DC 15 Mechanics check to give a vehicle you occupy bonus hit points equal to 5 x your class level until the encounter ends. Does not stack with other bonus hit points.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

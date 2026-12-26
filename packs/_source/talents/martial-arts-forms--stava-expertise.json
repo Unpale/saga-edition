@@ -64,7 +64,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>A creature you Grab needs an opposed Grab check to break free. Reroll grapple checks you initiate, accepting the second result. Light or no armor only.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>A creature you Grab needs an opposed Grab check to break free. Reroll grapple checks you initiate, accepting the second result. Light or no armor only.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

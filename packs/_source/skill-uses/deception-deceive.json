@@ -60,6 +60,17 @@
     "description": "<p>Make another character believe something untrue, either by a deceptive appearance (disguise, forgery; opposed by Perception) or by deceptive information (a lie; against Will Defense). How believable the deception is and how much it asks of the target modify the check. On a success the target reacts as you wish for a short time or believes it until contradicted. When something is both an appearance and information, one check is compared to both the Perception check and the Will Defense.</p>",
     "common": true,
     "retryWait": "never",
-    "retryPer": "target"
+    "retryPer": "target",
+    "versusToo": true,
+    "fails": [
+      {
+        "by": 1,
+        "text": "If it asked something risky, the target is merely reluctant to go along."
+      },
+      {
+        "by": 11,
+        "text": "If it asked something risky, the target has seen through the deception."
+      }
+    ]
   }
 }

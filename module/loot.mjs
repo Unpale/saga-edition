@@ -47,12 +47,14 @@ export const spoilsOf = actor => lootOf(actor.items).length + ((actor.system.cre
 /** The dead enemies of a scene. */
 const bodiesOn = scene => [...new Set([...(scene?.tokens ?? [])].map(t => t.actor).filter(a => a && mayLoot(a)))];
 
-/** Those who may be given something: the players' characters (a player's own only), then the ships they may load. */
-function takers() {
+/** Those who may be given something: the players' characters (a player's own only), those who are where the body is before the rest, then the ships they may load. */
+function takers(body) {
   const own = a => game.user.isGM ? a.hasPlayerOwner : a.isOwner;
   const people = game.actors.filter(a => ["character", "npc"].includes(a.type) && own(a)).sort((a, b) => ((a.type === "npc") - (b.type === "npc")) || a.name.localeCompare(b.name));
+  const scene = tokenOf(body)?.parent ?? canvas?.scene ?? null, fights = [...(game.combats ?? [])].filter(c => c.started && c.combatants.some(x => x.actor === body));
+  const here = new Set([...(scene?.tokens ?? []), ...fights.flatMap(c => [...c.combatants])].map(t => t.actor?.id).filter(Boolean));
   const crewed = v => v.system.cargoOpen || v.hasPlayerOwner || game.actors.some(a => (a.flags?.[ID]?.vehicle === v.uuid) && a.hasPlayerOwner);
-  return { people, ships: game.actors.filter(a => (a.type === "vehicle") && mayUse(a) && crewed(a)).sort((a, b) => a.name.localeCompare(b.name)) };
+  return { people: people.filter(a => here.has(a.id)), away: people.filter(a => !here.has(a.id)), ships: game.actors.filter(a => (a.type === "vehicle") && mayUse(a) && crewed(a)).sort((a, b) => a.name.localeCompare(b.name)) };
 }
 
 /* -------------------------------------------- */
@@ -111,11 +113,12 @@ class LootWindow extends foundry.applications.api.ApplicationV2 {
   get title() { return T("title", { name: this.called }); }
   get body() { return actorAt(this.uuid); }
 
-  #to(all) { const list = [...all.people, ...all.ships]; return list.find(a => a.uuid === taker) ?? list.find(a => a === game.user.character) ?? list.find(a => a.getActiveTokens?.().some(t => t.controlled)) ?? list[0] ?? null; }
+  // (With nobody of theirs at hand the GM says who takes it: the first name of the whole world's would be a guess.)
+  #to(all) { const near = [...all.people, ...all.ships], list = [...near, ...all.away]; return list.find(a => a.uuid === taker) ?? list.find(a => a === game.user.character) ?? near.find(a => a.getActiveTokens?.().some(t => t.controlled)) ?? all.people[0] ?? (game.user.isGM ? null : (all.away[0] ?? all.ships[0] ?? null)); }
 
   /** @override */
   async _renderHTML() {
-    const body = this.body, all = takers(), to = this.#to(all), ship = to?.type === "vehicle", money = body?.system.credits ?? 0, off = to ? "" : " disabled";
+    const body = this.body, all = takers(body), to = this.#to(all), some = !!(all.people.length || all.away.length || all.ships.length), ship = to?.type === "vehicle", money = body?.system.credits ?? 0, off = to ? "" : " disabled";
     this.to = to?.uuid ?? "";
     const tags = item => {
       const s = item.system, rating = ratingOf(item), out = [], ammo = (item.type === "weapon") ? ammoView(null, item) : null;
@@ -136,7 +139,7 @@ class LootWindow extends foundry.applications.api.ApplicationV2 {
     const rows = body ? lootOf(body.items) : [], part = (key, types) => { const those = rows.filter(r => types.includes(r.item.type)); return those.length ? `<h4>${esc(T(key))}</h4><ul class="things">${those.map(row).join("")}</ul>` : ""; };
     const option = a => `<option value="${esc(a.uuid)}"${(a === to) ? " selected" : ""}>${esc(a.name)}</option>`;
     this.all = rows.map(r => ({ id: r.item.id }));
-    return `<header><img src="${esc(body ? faceOf(body) : "")}" alt=""><label><span>${esc(T("for"))}</span><select data-to${off}>${all.people.map(option).join("")}${all.ships.length ? `<optgroup label="${esc(T("holds"))}">${all.ships.map(option).join("")}</optgroup>` : ""}${to ? "" : `<option>${esc(T("nobody"))}</option>`}</select></label>
+    return `<header><img src="${esc(body ? faceOf(body) : "")}" alt=""><label><span>${esc(T("for"))}</span><select data-to${some ? "" : " disabled"}>${(some && !to) ? `<option value="" selected>${esc(T("choose"))}</option>` : ""}${all.people.map(option).join("")}${all.away.length ? (all.people.length ? `<optgroup label="${esc(T("elsewhere"))}">${all.away.map(option).join("")}</optgroup>` : all.away.map(option).join("")) : ""}${all.ships.length ? `<optgroup label="${esc(T("holds"))}">${all.ships.map(option).join("")}</optgroup>` : ""}${some ? "" : `<option>${esc(T("nobody"))}</option>`}</select></label>
         ${game.user.isGM ? `<label class="saga-chip"><input type="checkbox" data-shut${body?.getFlag(ID, "lootShut") ? "" : " checked"}><span>${esc(T("players"))}</span></label>` : ""}</header>
       <div class="pile">${(money > 0) ? `<h4>${esc(game.i18n.localize("SAGA.Credits"))}</h4><ul class="things"><li><div class="thing"><span class="sum">${esc(creditText(num(money)))}</span>
           <input type="number" class="wide" name="credits" min="1" max="${money}" step="1" value="${money}" aria-label="${esc(game.i18n.localize("SAGA.Credits"))}"${ship ? " disabled" : ""}><button type="button" data-credits${(to && !ship) ? "" : " disabled"}${ship ? ` data-tooltip="${esc(T("noPurse"))}"` : ""}>${esc(T("take"))}</button></div></li></ul>` : ""}

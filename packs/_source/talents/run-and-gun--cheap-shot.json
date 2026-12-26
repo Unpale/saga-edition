@@ -34,7 +34,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, make an attack of opportunity against an opponent that withdraws from a space threatened by an ally within point-blank range.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, make an attack of opportunity against an opponent that withdraws from a space threatened by an ally within point-blank range.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

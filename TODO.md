@@ -40,7 +40,10 @@ Things decided on but not built yet.
   words, each with its reason in that script's output: a falling Gargantuan or Colossal object forced downward (it counts as two sizes larger, and
   the table ends at Colossal: no figure is printed). By the owner's ruling nothing counts minutes, hours or days or the air a mask holds: such a
   hazard stays on the creature with the GM's "comes back now". Icy Ground spares whoever wears spiked footwear or the like (the rule "grip on
-  ice"), and no published gear is of that kind: an item is given the rule by hand.
+  ice"), and no published gear is of that kind: an item is given the rule by hand. Of the checks against a hazard these stay words: one round
+  less in an Acidic Storm, one square out of a Black Hole or a Sarlacc Pit and swimming on in a Flash Flood (the GM moves the token), staying out of a
+  Carbonite Freezing Chamber and climbing out of a Trap Door (made before or after the hazard, not against it), Move Object at a Jagged Sinkhole (no DC
+  is printed), and what is only recognized.
 - **A Bantha Rush in zero gravity.** The rules call it easier and give no number (Core Rulebook, Gravity; wiki page "Gravity"), so nothing
   is added. All else of `tools/authoring/worded-left.md` applies itself now.
 
@@ -48,7 +51,6 @@ Things decided on but not built yet.
 
 - **Escape pods.** Escape pods taken out fail the ship's inspection for its Operating License; the fines for being noticed (the rule says "might") are the GM's.
 - **Calendar.** A jump opens its period on the calendar for the party's ship only.
-- **Shops.** Of a stack sold to a vendor nothing goes on its shelf.
 - **Tech Specialist and Superior Tech modifications.** The yard's before-and-after table does not show the figures of Superior Tech's traits.
 - **An overloaded weapon.** An overloaded weapon two sizes larger than its wielder cannot be
   thrown: that it goes off where it is at the end of the turn is a line in its description.
@@ -77,7 +79,7 @@ Things decided on but not built yet.
 ## Vehicles
 
 - **Atmospheric thrusters** add their share at character scale, taken as "in atmosphere"; a fight at character scale in space counts them too.
-- **A craft's own crew** (the feats and talents its statistics give its crew: "What its own crew knows" on the Crew tab). At a seat nobody
+- **A craft's own crew** (the feats and talents its statistics give its crew: "Crew Feats" on the Crew tab). At a seat nobody
   sits in they count for a shot's numbers, more attacks, a burst, the critical multiplier and what the damage ignores. What such a crew has
   as a check of its own (the 181st's Battle Analysis) and a reroll after the dice (Dark Squadron's Assured Attack) come only with a
   character who has them at that seat.

@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a standard action, spend a Force Point to gain damage reduction 10 for 1 minute.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, spend a Force Point to gain damage reduction 10 for 1 minute.</p>",
     "effects": [
       {
         "label": "",

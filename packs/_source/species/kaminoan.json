@@ -61,7 +61,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Kaminoan.</p><p>Conditional bonus feat: Skill Focus (Treat Injury) while trained in Treat Injury. Resilient: +1 species bonus to Fortitude Defense.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Kaminoan.</p><p>Conditional bonus feat: Skill Focus (Treat Injury) while trained in Treat Injury. Resilient: +1 species bonus to Fortitude Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

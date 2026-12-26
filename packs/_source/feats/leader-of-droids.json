@@ -39,7 +39,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you give allies a beneficial mind-affecting effect, choose up to your Intelligence modifier (minimum 1) willing droids among them; they ignore their mind-affecting immunity for that effect.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you give allies a beneficial mind-affecting effect, choose up to your Intelligence modifier (minimum 1) willing droids among them; they ignore their mind-affecting immunity for that effect.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -46,7 +46,7 @@
     "rules": [
       "tacticalGenius"
     ],
-    "description": "<p>At the end of any round in which you roll a natural 20 on an attack roll, regain all spent Starship Maneuvers.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>At the end of any round in which you roll a natural 20 on an attack roll, regain all spent Starship Maneuvers.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

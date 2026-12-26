@@ -38,7 +38,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Spend two swift actions to make a Deception check against the Will Defense of a target within 6 squares. If you succeed, it loses its Dexterity bonus to Reflex Defense against your attacks until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Spend two swift actions to make a Deception check against the Will Defense of a target within 6 squares. If you succeed, it loses its Dexterity bonus to Reflex Defense against your attacks until your next turn.</p>",
     "effects": [
       {
         "label": "",

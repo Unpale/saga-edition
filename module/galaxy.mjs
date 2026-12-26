@@ -86,6 +86,13 @@ export function placeNames(marks) {
   return out;
 }
 
+/** Which boxes give way until the view is closer: each that lies over one before it in the list, but for those that always stay ({ x, y, w, h, stay }). */
+export function givenWay(boxes) {
+  const held = [], out = [];
+  boxes.forEach((b, i) => { if ( !(b.w > 0) ) return; if ( !b.stay && held.some(h => boxesMeet(b, h)) ) out.push(i); else held.push(b); });
+  return out;
+}
+
 /** A world as it is kept. */
 export function cleanWorld(w = {}, g = GALAXY) {
   const one = (list, v, first) => list.includes(v) ? v : first, unit = n => Math.min(1, Math.max(0, Number(n) || 0));

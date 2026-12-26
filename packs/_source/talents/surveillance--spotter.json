@@ -93,7 +93,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a move action, make a Perception check at DC 10 + the CL of an enemy in sight. On a success, you and allies who can hear you gain +1 insight on attacks against it until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a move action, make a Perception check at DC 10 + the CL of an enemy in sight. On a success, you and allies who can hear you gain +1 insight on attacks against it until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

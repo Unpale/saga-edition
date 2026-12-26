@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>With a DC 20 Gather Information check, buy standard gear and transport at 50% of the price, or rare and restricted ones at 75%.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With a DC 20 Gather Information check, buy standard gear and transport at 50% of the price, or rare and restricted ones at 75%.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

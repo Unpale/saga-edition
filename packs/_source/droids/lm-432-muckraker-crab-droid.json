@@ -39,6 +39,12 @@
       "temp": 0
     },
     "speed": 6,
+    "speeds": [
+      {
+        "mode": "climb",
+        "squares": 3
+      }
+    ],
     "skills": {
       "climb": {
         "trained": true
@@ -147,7 +153,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -187,7 +193,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -228,7 +234,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing heavy armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -10.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in heavy armor.</em></p>",
+        "description": "<p>Wearing heavy armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -10.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -384,7 +390,7 @@
         "rules": [
           "pin"
         ],
-        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When your grapple attack succeeds and the foe fails the opposed grapple check, it is Pinned until the start of your next turn: it cannot move or act and loses its Dexterity bonus to Reflex Defense. Cannot use Pin and Trip in the same round.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -592,7 +598,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you Charge you gain an extra +2 on the melee attack roll, and on a hit deal extra damage equal to half your level.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>When you Charge you gain an extra +2 on the melee attack roll, and on a hit deal extra damage equal to half your level.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -630,7 +636,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -668,7 +674,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -700,7 +706,7 @@
         "speeds": {
           "small": 4,
           "medium": 6,
-          "large": 8
+          "large": 6
         },
         "appendage": "",
         "armorType": "",
@@ -1090,7 +1096,7 @@
       "_id": "3c5841780abc32c8",
       "name": "Blaster Cannon",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/cannon.svg",
       "system": {
         "group": "Heavy Weapons",
         "damage": "3d12",

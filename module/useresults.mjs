@@ -43,13 +43,20 @@ const toldTags = (item, ctx) => [item.name, item.system.key, ctx.skill, ...(item
  * @param {Token[]} [o.tokens]        The creatures it was made on
  * @returns {Promise<string[]>}  What was given, by label
  */
-export async function applyByResult(actor, item, { total, success = null, by = 0, tokens = [], given = null, vars = {}, leeway = 0, shield = null, noTarget = false }) {
+export async function applyByResult(actor, item, { total, success = null, by = 0, tokens = [], given = null, vars = {}, leeway = 0, shield = null, noTarget = false, brings = null }) {
   // (noTarget: it was made on a thing that takes no effects; what would go on its target is left out.)
   const all = (item.system.effects ?? []).map((def, index) => ({ def, index })).filter(e => !noTarget || (e.def.applies !== "target"));
   const said = [];
   const levels = levelsFor(item.system.effects, formulaData({ system: actor.system, classes: actor.itemTypes?.class ?? [], talents: [] }).levels ?? {});
   if ( levels ) vars = { ...vars, levels };
   const give = async e => {
+    // What a failure brings on its maker (a fall): the card offers it, and what it puts an end to is over.
+    if ( e.def.setsHazard && (e.def.applies === "self") ) {
+      const { inPlaceOf } = await import("./effects.mjs"), gone = inPlaceOf(actor.effects, e.def.takesPlaceOf, actor.uuid).map(x => x.id);
+      if ( gone.length ) await actor.deleteEmbeddedDocuments("ActiveEffect", gone);
+      if ( brings ) brings.hazard = e.def.setsHazard;
+      return;
+    }
     if ( (await useEffect(actor, item, e.index, { free: true, given, vars, tokens: shield ? [shield] : tokens, asTarget: !!shield })) === false ) return;
     said.push(e.def.label || item.name);
     // (A use of something given back: an effect put in place for free does none of what it gives besides, so it is done here.)
@@ -175,10 +182,11 @@ export async function settleUse(actor, message, total, first = true) {
     ctx.base = kept;
     return message.canUserModify(game.user, "update") ? message.update({ [`flags.${ID}.useResult`]: ctx, [`flags.${ID}.roll.card.outcome`]: [...kept, ...lines] }) : null;
   }
-  const said = await applyByResult(actor, item, { total, success, by: (against === null) ? 0 : Math.abs(total - against), tokens, shield, given: ctx.given,
+  const brings = {}, said = await applyByResult(actor, item, { total, success, by: (against === null) ? 0 : Math.abs(total - against), tokens, shield, brings, given: ctx.given,
     noTarget: (ctx.targets ?? []).some(t => standingAt(t)?.document?.flags?.[ID]?.thing?.kind === "object"),
     vars: { ...once, total, margin: (against === null) ? 0 : total - against, dc: against ?? 0, skill: ctx.skill || "all", ...(ctx.madeOn ? { madeOn: ctx.madeOn } : {}) }, leeway: (item.type === "skillUse") ? (await import("./skilluse.mjs")).useChange(actor, { name: item.name, key: item.system.key, tags: [...(item.system.tags ?? [])] }, "failBy") : 0 });
   await drain();
+  ctx.brings = brings.hazard ?? "";
   // A result that stands in place of a defense is taken up from the card of what it answers (triggers.mjs lentButtons): the late cards
   // set against its maker are drawn again, so that it is offered there now and not only when something else redraws them.
   if ( (item.system.effects ?? []).some(e => e.lendsResult) ) for ( const m of game.messages.contents.slice(-12) ) { const w = m.flags?.[ID]?.roll?.verdict; if ( w && [w.target, w.on].includes(actor.uuid) ) ui.chat?.updateMessage?.(m); }
@@ -217,7 +225,14 @@ export async function settleUse(actor, message, total, first = true) {
     const by = fromUuidSync(ctx.attacker), r = game.messages.contents.slice(-25).toReversed().find(m => (m.flags?.[ID]?.roll?.actor === ctx.attacker) && (m.flags[ID].roll.verdict?.kind === "attack"))?.flags[ID].roll ?? {};
     if ( by ) setTimeout(() => import("./triggers.mjs").then(T => T.tell(actor, by, ["negatesAttack"], { tags: toldTags(item, ctx), when: [...(r.when ?? []), ...(r.area?.length ? ["area"] : [])] })), 350);
   }
-  const card = message.flags?.[ID]?.roll?.card ?? {};
+  // The words its result brought are those of the total now standing.
+  const card = message.flags?.[ID]?.roll?.card ?? {}, lines = [...(card.lines ?? [])];
+  if ( !first && (against !== null) && (item.type === "skillUse") && Number.isFinite(ctx.rolled) && (ctx.rolled !== total) ) {
+    const { useOutcome, useChange } = await import("./skilluse.mjs"), s = item.system.toObject(), leeway = useChange(actor, { name: item.name, key: s.key, tags: s.tags ?? [] }, "failBy");
+    const old = useOutcome(s, ctx.rolled, against, ctx.row ?? null, leeway), now = useOutcome(s, total, against, ctx.row ?? null, leeway), at = lines.findIndex(line => old.includes(line));
+    if ( at >= 0 ) { const rest = lines.filter(line => !old.includes(line)); rest.splice(at, 0, ...now); lines.splice(0, lines.length, ...rest); }
+    ctx.rolled = total;
+  }
   const base = first ? (card.outcome ?? []) : (ctx.base ?? []);
   ctx.base = base;
   // What it tells its maker is the GM's to say: the GM is asked, with the check and the rule's line for it (learns.mjs).
@@ -233,7 +248,7 @@ export async function settleUse(actor, message, total, first = true) {
   // Made in answer to something, with a result that stands in for a defense: what it answers is judged by it.
   await (await import("./powerdeeds.mjs")).standIn(actor, item, message, total);
   if ( !message.canUserModify(game.user, "update") ) return;
-  return message.update({ [`flags.${ID}.useResult`]: ctx,
+  return message.update({ [`flags.${ID}.useResult`]: ctx, ...(lines.length ? { [`flags.${ID}.roll.card.lines`]: lines } : {}),
     [`flags.${ID}.roll.card.outcome`]: [...base, ...((leapt !== null) ? [said.shift()] : []), ...(said.length ? [game.i18n.format("SAGA.ForcePower.given", { name: said.join(", ") })] : [])] });
 }
 

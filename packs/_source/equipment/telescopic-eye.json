@@ -2,7 +2,7 @@
   "_id": "sagaEe84f1709d3a",
   "name": "Telescopic Eye",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-cybernetics.svg",
   "system": {
     "category": "Advanced Cybernetics",
     "implant": "cybernetic",

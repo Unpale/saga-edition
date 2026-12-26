@@ -12,7 +12,8 @@ const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
 
 /** When an effect ends, in words. */
 function endsText(effect, combat) {
-  const d = effect.duration ?? {}, rounds = roundsOf(d) ?? 0;
+  // (What is left of it now, not how long it was given for.)
+  const d = effect.duration ?? {}, whole = roundsOf(d) ?? 0, rounds = (Number.isFinite(d.remaining) && (d.units === "rounds")) ? Math.min(whole, Math.max(0, Math.ceil(d.remaining))) : whole;
   const who = combat?.combatants.get(effect.start?.combatant?.id ?? effect.start?.combatant)?.name ?? "";
   if ( (d.expiry === "turnStart") && who ) return R((rounds > 1) ? "endsStartRounds" : "endsStart", { who, rounds });
   // On the turn of the one it is counted from, its end is the end of this turn.

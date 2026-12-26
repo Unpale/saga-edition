@@ -42,7 +42,7 @@
     "rules": [
       "closeScrape"
     ],
-    "description": "<p>Piloting a Colossal or smaller vehicle, make a Pilot check as a reaction against the attack roll of a critical hit; on success it becomes a normal hit.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "description": "<p>Piloting a Colossal or smaller vehicle, make a Pilot check as a reaction against the attack roll of a critical hit; on success it becomes a normal hit.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

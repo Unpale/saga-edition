@@ -34,7 +34,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a reaction, gain damage reduction 10 against one incoming attack if you have cover from the attacker, even if it uses Aim to ignore your cover.</p><p><em>Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per encounter, as a reaction, gain damage reduction 10 against one incoming attack if you have cover from the attacker, even if it uses Aim to ignore your cover.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "reaction",

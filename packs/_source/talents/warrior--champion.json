@@ -69,7 +69,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each: Champion's Pride (second wind also gives +1 condition step and removes a fear or mind-affecting effect), Disarming Hit (free disarm after damage meets threshold), Masterful Strike (unarmed or non-lightsaber melee hit deals +2 damage per 5 points the attack beats Reflex Defense).</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each: Champion's Pride (second wind also gives +1 condition step and removes a fear or mind-affecting effect), Disarming Hit (free disarm after damage meets threshold), Masterful Strike (unarmed or non-lightsaber melee hit deals +2 damage per 5 points the attack beats Reflex Defense).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -37,7 +37,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, become immune to Sense Force and appear as an ordinary droid. Ends if you make a Use the Force check or use any Force Power or Talent.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, become immune to Sense Force and appear as an ordinary droid. Ends if you make a Use the Force check or use any Force Power or Talent.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

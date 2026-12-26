@@ -100,7 +100,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, gain +1 on melee attacks, +1 die of melee damage and +2 squares of speed for half your heroic level in rounds; afterwards move -1 persistent step until repaired.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, gain +1 on melee attacks, +1 die of melee damage and +2 squares of speed for half your heroic level in rounds; afterwards move -1 persistent step until repaired.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

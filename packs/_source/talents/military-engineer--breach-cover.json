@@ -32,7 +32,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Weapons with a burst or splash radius that you fire or throw ignore the target's cover.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Weapons with a burst or splash radius that you fire or throw ignore the target's cover.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

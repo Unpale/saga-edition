@@ -41,14 +41,19 @@
         "dc": 32,
         "requires": "",
         "text": "Climbs more securely; +5 bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "knowledgeTactics",
         "dc": 23,
         "requires": "",
         "text": "Plans a safer route; everyone in the party gets +1 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 1,
+        "who": "allies"
       }
     ],
     "special": "",

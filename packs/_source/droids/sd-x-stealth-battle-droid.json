@@ -57,7 +57,12 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 9 · Military · 25,705 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 1 Unassigned</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 26 here, 24 printed</li><li>Damage threshold: 26 here, 24 printed</li></ul>"
+    "notes": "<p>CL 9 · Military · 25,705 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 1 Unassigned</p>",
+    "defenses": {
+      "fortitude": {
+        "misc": -2
+      }
+    }
   },
   "prototypeToken": {
     "name": "SD-X Stealth Battle Droid",
@@ -476,7 +481,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>If you Aim as a full-round action instead of two swift actions, gain +5 on your next attack with a proficient weapon against that target in the following round, as long as it stays in line of sight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>If you Aim as a full-round action instead of two swift actions, gain +5 on your next attack with a proficient weapon against that target in the following round, as long as it stays in line of sight.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -515,7 +520,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -555,7 +560,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -596,7 +601,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing heavy armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -10.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in heavy armor.</em></p>",
+        "description": "<p>Wearing heavy armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -10.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -674,7 +679,7 @@
         "rules": [
           "martialArts"
         ],
-        "description": "<p>Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Your unarmed damage rises by one die step, you gain a +1 dodge bonus to Reflex Defense, and your unarmed attacks do not provoke Attacks of Opportunity. Dodge bonuses are lost when you lose your Dexterity bonus.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -752,7 +757,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Your unarmed damage rises by another die step and you gain another +1 dodge bonus to Reflex Defense, stacking with Martial Arts I.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Your unarmed damage rises by another die step and you gain another +1 dodge bonus to Reflex Defense, stacking with Martial Arts I.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -831,7 +836,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -895,7 +900,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>No -5 penalty for shooting or throwing at a foe engaged in melee with your allies. As a gunner, no -5 for firing into a dogfight.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -931,7 +936,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -969,7 +974,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1007,7 +1012,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1045,7 +1050,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1083,7 +1088,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1109,7 +1114,7 @@
         "rules": [
           "armoredDefense"
         ],
-        "description": "<p>While wearing armor you are proficient with, your Reflex Defense uses your heroic level or your armor bonus, whichever is higher.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>While wearing armor you are proficient with, your Reflex Defense uses your heroic level or your armor bonus, whichever is higher.</p>",
         "modifiers": [],
         "maxUses": 1,
         "usedCount": 0,
@@ -1145,7 +1150,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per round, as a swift action, shield an adjacent ally: attacks against it target you instead until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per round, as a swift action, shield an adjacent ally: attacks against it target you instead until your next turn.</p>",
         "effects": [
           {
             "label": "Shield an ally beside you",
@@ -1228,7 +1233,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>No Stealth penalty for moving at your normal speed. Also applies to starship stealth.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>No Stealth penalty for moving at your normal speed. Also applies to starship stealth.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1283,7 +1288,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Reroll any Stealth check, but you must accept the second result. Also applies to starship stealth.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Reroll any Stealth check, but you must accept the second result. Also applies to starship stealth.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1349,7 +1354,7 @@
         "rules": [
           "totalConcealment"
         ],
-        "description": "<p>Anything that would give you concealment gives you total concealment instead.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+        "description": "<p>Anything that would give you concealment gives you total concealment instead.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1849,7 +1854,7 @@
       "_id": "e52879f3135ac46f",
       "name": "Blaster Rifle",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/rifle.svg",
       "system": {
         "group": "Rifles",
         "damage": "3d8",
@@ -1929,7 +1934,7 @@
       "_id": "a5b708781c4f7269",
       "name": "Vibrodagger",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/vibroblade.svg",
       "system": {
         "group": "Advanced Melee Weapons",
         "damage": "2d4",
@@ -1997,7 +2002,7 @@
       "_id": "92228ae03901984b",
       "name": "Vibrodagger",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/vibroblade.svg",
       "system": {
         "group": "Advanced Melee Weapons",
         "damage": "2d4",

@@ -26,7 +26,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Allies caught in your area attacks take no damage if your roll misses them and half damage if it hits.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Allies caught in your area attacks take no damage if your roll misses them and half damage if it hits.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

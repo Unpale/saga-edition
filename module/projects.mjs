@@ -81,7 +81,7 @@ class BuildPicker extends foundry.applications.api.ApplicationV2 {
 
   constructor(actor, query = "", onPick = null) { super({ id: `saga-build-picker-${actor.id}` }); this.actor = actor; this.query = query; this.kind = ""; this.onPick = onPick; }
 
-  get title() { return P("pickTitle", { name: this.actor.name }); }
+  get title() { return P("pickTitle"); }
 
   #rows() {
     const found = searchBuildable(names ?? [], this.query, this.kind);

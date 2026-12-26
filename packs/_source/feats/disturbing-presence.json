@@ -56,7 +56,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>With a DC 15 Deception check, move through enemies' threatened areas or fighting spaces as part of a move action without provoking attacks of opportunity. Each such square costs 2 squares of movement.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With a DC 15 Deception check, move through enemies' threatened areas or fighting spaces as part of a move action without provoking attacks of opportunity. Each such square costs 2 squares of movement.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "move",

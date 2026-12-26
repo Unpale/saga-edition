@@ -44,7 +44,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+5 species bonus on Use Computer checks to astrogate aboard a starship.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>+5 species bonus on Use Computer checks to astrogate aboard a starship.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

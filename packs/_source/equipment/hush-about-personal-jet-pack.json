@@ -2,7 +2,7 @@
   "_id": "sagaEd2fa0f06075",
   "name": "Hush-About Personal Jet Pack",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-survival.svg",
   "system": {
     "category": "Survival",
     "implant": "",

@@ -36,7 +36,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, when an enemy attacks you with a non-Force talent, you can use that talent against it on your next turn without its prerequisites, given the right weapon or item.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, when an enemy attacks you with a non-Force talent, you can use that talent against it on your next turn without its prerequisites, given the right weapon or item.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -43,7 +43,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When haggling over a bounty, reroll your Persuasion check and keep the better result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When haggling over a bounty, reroll your Persuasion check and keep the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

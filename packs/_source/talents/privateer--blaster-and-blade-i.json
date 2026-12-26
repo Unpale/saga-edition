@@ -51,7 +51,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>After a single attack with an advanced melee weapon as a standard action, make a pistol attack as a free action if holding both. Both attacks take the normal two-weapon penalties.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>After a single attack with an advanced melee weapon as a standard action, make a pistol attack as a free action if holding both. Both attacks take the normal two-weapon penalties.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

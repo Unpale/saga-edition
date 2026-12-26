@@ -2,7 +2,7 @@
   "_id": "sagaW488ded5fce5",
   "name": "Shyarn",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/knife.svg",
   "system": {
     "group": "Shyarn",
     "damage": "3d4",

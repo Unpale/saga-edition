@@ -107,7 +107,7 @@
         "addsToRoll": "-2"
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Iktotchese.</p><p>Natural armor: +1 to Reflex Defense, stacking with armor. Limited Precognition: once per encounter, as a reaction, grants itself or a vehicle it pilots a +2 species bonus to Reflex Defense against one attack. Expert Pilot: may reroll Pilot checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Iktotchese.</p><p>Natural armor: +1 to Reflex Defense, stacking with armor. Limited Precognition: once per encounter, as a reaction, grants itself or a vehicle it pilots a +2 species bonus to Reflex Defense against one attack. Expert Pilot: may reroll Pilot checks, keeping the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

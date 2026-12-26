@@ -13,6 +13,7 @@
  *
  * The pure parts touch nothing of Foundry and can be tested on their own.
  */
+import { creditText } from "./config.mjs";
 
 /** The most a kind of part takes off Use the Force checks. */
 export const FORCE_PENALTY_CAP = 5;
@@ -137,7 +138,7 @@ export async function installPart(actor, item) {
   const lines = [
     I(`surgery.${feat}`, { dc: SURGERY.dc }),
     actor.system.rules?.has(feat) ? I("surgeonSelf") : "",
-    s.surgeryCost ? I("surgeryCost", { cost: s.surgeryCost }) : "",
+    s.surgeryCost ? I("surgeryCost", { cost: creditText(s.surgeryCost.toLocaleString(game.i18n.lang)) }) : "",
     old.length ? I("replaces", { name: old.map(o => o.name).join(", ") }) : "",
     bonus ? I("rejectionRisk", { bonus, fortitude: actor.system.defenses.fortitude.total }) : I("noRejection"),
     closed.length ? I("closedNow", { parts: closed.map(placeName).join(", ") }) : "",
@@ -150,7 +151,8 @@ export async function installPart(actor, item) {
       ...surgeons.map((a, i) => ({ action: `by:${a.uuid}`, callback: said(`by:${a.uuid}`), label: I("operatedBy", { name: a.name, bonus: (a.system.skills?.treatInjury?.total ?? 0) - ((a === actor) ? SURGERY.selfPenalty : 0) }), icon: "fa-solid fa-user-doctor", default: i === 0 })),
       { action: "install", callback: said("install"), label: I(surgeons.length ? "installElsewhere" : (bonus ? "installRoll" : "install")), icon: "fa-solid fa-syringe", default: !surgeons.length },
       ...((careful && bonus) ? [{ action: "careful", callback: said("careful"), label: I("installBy", { name: careful.name, bonus: Math.floor(full / 2) }), icon: "fa-solid fa-user-doctor" }] : []),
-      { action: "had", callback: said("had"), label: I("alreadyHad"), icon: "fa-solid fa-check" }
+      // (Had from before, with no fee and no rejection: the GM's to say.)
+      ...(game.user.isGM ? [{ action: "had", callback: said("had"), label: I("alreadyHad"), icon: "fa-solid fa-check" }] : [])
     ],
     rejectClose: false
   });
@@ -161,6 +163,12 @@ export async function installPart(actor, item) {
   // An advanced cybernetic where one was rejected before: no more are tried there. (A player is refused, the GM told.)
   if ( (choice !== "had") && partClosed(s, place, closed) ) {
     ui.notifications.warn(I("partClosed", { name: actor.name, part: placeName(place) }));
+    if ( !game.user.isGM ) return null;
+  }
+  // Somebody hired for it takes the fee the part names: a player who cannot pay is refused, the GM told.
+  const fee = (choice === "install") ? (s.surgeryCost ?? 0) : 0, purse = actor.system.credits ?? 0;
+  if ( fee > purse ) {
+    ui.notifications.warn(I("cannotPay", { name: actor.name, cost: creditText(fee.toLocaleString(game.i18n.lang)), have: creditText(purse.toLocaleString(game.i18n.lang)) }));
     if ( !game.user.isGM ) return null;
   }
   // The surgeon's Treat Injury check: failed, nothing is installed and it can be tried again.
@@ -175,6 +183,7 @@ export async function installPart(actor, item) {
     if ( !made ) return null;
     how = surgeon?.system.rules?.has?.("gentleImplants") ? "careful" : "install";
   }
+  if ( fee ) await (await import("./ledger.mjs")).changeCredits(actor, -Math.min(fee, purse), I("feePaid", { name: item.name }));
   if ( old.length ) await actor.deleteEmbeddedDocuments("Item", old.map(o => o.id));
   const data = item.toObject();
   // (In the body it is neither held nor stowed.)

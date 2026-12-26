@@ -34,7 +34,10 @@
         "dc": 32,
         "requires": "",
         "text": "Dodges the mines; +5 circumstance bonus to the ship's Reflex Defense against them for the round.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5,
+        "stays": "round"
       }
     ],
     "special": "",

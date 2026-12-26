@@ -29,7 +29,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Reroll any 1s on unarmed damage dice.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Reroll any 1s on unarmed damage dice.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

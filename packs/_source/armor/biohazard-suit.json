@@ -2,7 +2,7 @@
   "_id": "sagaAda309676af7",
   "name": "Biohazard Suit",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-medium.svg",
   "system": {
     "armorType": "medium",
     "reflex": 0,

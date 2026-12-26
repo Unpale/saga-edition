@@ -50,7 +50,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per turn, when an opponent provokes an attack of opportunity from you, give up the attack to reduce its Reflex Defense by 5 until the end of its next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per turn, when an opponent provokes an attack of opportunity from you, give up the attack to reduce its Reflex Defense by 5 until the end of its next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

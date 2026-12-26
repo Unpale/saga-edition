@@ -36,7 +36,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>You can make attacks of opportunity with a ranged simple weapon against a single target. Not with grenades or other area attack weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>You can make attacks of opportunity with a ranged simple weapon against a single target. Not with grenades or other area attack weapons.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

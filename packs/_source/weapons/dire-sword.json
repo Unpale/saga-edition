@@ -2,7 +2,7 @@
   "_id": "sagaWc9680c59d5e",
   "name": "Dire Sword",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/sword-great.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d10",

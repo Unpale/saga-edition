@@ -45,7 +45,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+5 equipment bonus to Fortitude Defense against environmental hazards, including atmospheric hazards and acid.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+5 equipment bonus to Fortitude Defense against environmental hazards, including atmospheric hazards and acid.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

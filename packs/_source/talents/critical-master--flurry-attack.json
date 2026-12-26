@@ -6,7 +6,7 @@
   "system": {
     "tree": "Critical Master",
     "prerequisites": [],
-    "requirements": "Weapon Proficiency with the chosen weapon",
+    "requirements": "",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -52,13 +52,16 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Choose a weapon group or exotic weapon. When you score a critical hit with it, make one immediate extra attack against a target in range, once per turn. Can be taken more than once for different weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Choose a weapon group or exotic weapon. When you score a critical hit with it, make one immediate extra attack against a target in range, once per turn. Can be taken more than once for different weapons.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSameChoice": [
+      "Weapon Proficiency"
+    ]
   },
   "effects": [],
   "folder": null,

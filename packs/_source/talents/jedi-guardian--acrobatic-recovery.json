@@ -38,7 +38,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When something would knock you prone, make a DC 20 Acrobatics check to stay on your feet.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When something would knock you prone, make a DC 20 Acrobatics check to stay on your feet.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

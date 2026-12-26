@@ -48,7 +48,7 @@
     "rules": [
       "gunneryTraining"
     ],
-    "description": "<p>As a vehicle's gunner you are proficient with vehicle weapons. Once per encounter, after seeing the result but before damage, reroll an attack with a vehicle weapon and keep the second roll. Counts toward Starship Tactics prerequisites (Gunner maneuvers only, unless trained in Pilot with Vehicular Combat).</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>As a vehicle's gunner you are proficient with vehicle weapons. Once per encounter, after seeing the result but before damage, reroll an attack with a vehicle weapon and keep the second roll. Counts toward Starship Tactics prerequisites (Gunner maneuvers only, unless trained in Pilot with Vehicular Combat).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

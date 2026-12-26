@@ -21,7 +21,7 @@
     "rules": [
       "greatShot"
     ],
-    "description": "<p>When firing a vehicle weapon, treat the target as one range category closer.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>When firing a vehicle weapon, treat the target as one range category closer.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -27,7 +27,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>You can always make attacks of opportunity with a rifle.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>You can always make attacks of opportunity with a rifle.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

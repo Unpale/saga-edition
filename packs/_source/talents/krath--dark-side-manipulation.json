@@ -29,7 +29,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, when spending a Force Point on an act that would raise your Dark Side Score, treat the die as its maximum.</p><p><em>Offered when a Force Point is spent from a roll's card. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, when spending a Force Point on an act that would raise your Dark Side Score, treat the die as its maximum.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

@@ -2,7 +2,7 @@
   "_id": "sagaWd8d2667194b",
   "name": "Quarterstaff",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/staff.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d6",

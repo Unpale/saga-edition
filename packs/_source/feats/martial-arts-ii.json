@@ -62,7 +62,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Your unarmed damage rises by another die step and you gain another +1 dodge bonus to Reflex Defense, stacking with Martial Arts I.</p><p><em>Applied automatically. Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Your unarmed damage rises by another die step and you gain another +1 dodge bonus to Reflex Defense, stacking with Martial Arts I.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

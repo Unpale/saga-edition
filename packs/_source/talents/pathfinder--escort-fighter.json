@@ -30,7 +30,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, pick an adjacent ally. Until your next turn, when you move it can move the same distance if it ends adjacent to you. You cannot move farther than its speed.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, pick an adjacent ally. Until your next turn, when you move it can move the same distance if it ends adjacent to you. You cannot move farther than its speed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

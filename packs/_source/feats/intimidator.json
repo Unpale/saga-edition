@@ -46,7 +46,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you succeed at intimidating a creature with Persuasion, instead of the normal result it takes -5 on all skill checks (including Use the Force) and -2 on all attacks while you are in its line of sight, until the end of your next turn. Against vehicles, it must see or detect yours. Not with Maniacal Charge.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you succeed at intimidating a creature with Persuasion, instead of the normal result it takes -5 on all skill checks (including Use the Force) and -2 on all attacks while you are in its line of sight, until the end of your next turn. Against vehicles, it must see or detect yours. Not with Maniacal Charge.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

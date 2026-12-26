@@ -28,7 +28,7 @@
     "success": "The ally gains the Aid Another benefit on the next attack roll against that target.",
     "failure": "",
     "tiers": [],
-    "description": "<p>Aid Another on a ranged attack roll made by an ally or allied vehicle with a Perception check in place of an attack roll. You must see the target through the electrobinoculars, the target must be at least 50 squares (character scale) from both you and the ally, and the ally must be able to hear and understand you. Target the enemy, then click the ally on the map.</p>",
+    "description": "<p>Aid Another on a ranged attack roll made by an ally or allied vehicle with a Perception check in place of an attack roll. You must see the target through the electrobinoculars, the target must be at least 50 squares (character scale) from both you and the ally, and the ally must be able to hear and understand you.</p>",
     "common": false,
     "shortcut": "combat",
     "effects": [

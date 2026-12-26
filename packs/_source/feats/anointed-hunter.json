@@ -47,7 +47,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>If you end your move at least 2 squares from where you started, gain a +1 competence bonus on attacks with thrown weapons until the end of your turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>If you end your move at least 2 squares from where you started, gain a +1 competence bonus on attacks with thrown weapons until the end of your turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

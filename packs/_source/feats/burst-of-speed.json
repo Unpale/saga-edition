@@ -37,7 +37,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a move action, move up to twice your speed. At the end of the movement you move -1 step on the condition track.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a move action, move up to twice your speed. At the end of the movement you move -1 step on the condition track.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "move",

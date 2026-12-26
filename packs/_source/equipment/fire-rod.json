@@ -2,7 +2,7 @@
   "_id": "sagaEa18a15561fb",
   "name": "Fire Rod",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-tools.svg",
   "system": {
     "category": "Tools",
     "implant": "",

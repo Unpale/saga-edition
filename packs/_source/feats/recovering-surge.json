@@ -36,7 +36,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you catch a Second Wind, you also move +1 step on the condition track.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you catch a Second Wind, you also move +1 step on the condition track.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

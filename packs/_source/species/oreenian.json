@@ -74,7 +74,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> O'reenian.</p><p>Heightened Awareness: may reroll any Perception check, keeping the second result. Persistent: may reroll any Endurance check, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> O'reenian.</p><p>Heightened Awareness: may reroll any Perception check, keeping the second result. Persistent: may reroll any Endurance check, keeping the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

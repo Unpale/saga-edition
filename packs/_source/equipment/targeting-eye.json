@@ -2,7 +2,7 @@
   "_id": "sagaEa5f1b66e74f",
   "name": "Targeting Eye",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-cybernetics.svg",
   "system": {
     "category": "Advanced Cybernetics",
     "implant": "cybernetic",

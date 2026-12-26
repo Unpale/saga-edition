@@ -102,7 +102,7 @@
     "chosenDefense": "reflex",
     "modifiers": [],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> choose +2 Strength or +2 Dexterity or +2 Constitution or +2 Intelligence or +2 Wisdom or +2 Charisma. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Ability scores: starts with the fixed array Str 15, Dex 13, Con 10, Int 12, Wis 10, Cha 8, then raises one ability of the player's choice by 2. Bonus Feat: one extra feat at 1st level. Bonus Trained Skill: one extra trained class skill at 1st level.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its choice of ability modifiers is asked when it is dropped, and can be changed on this sheet. Its bonus feat is offered at 1st level in the level history. Its bonus trained skill is added to the trained skill count.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> choose +2 Strength or +2 Dexterity or +2 Constitution or +2 Intelligence or +2 Wisdom or +2 Charisma. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Ability scores: starts with the fixed array Str 15, Dex 13, Con 10, Int 12, Wis 10, Cha 8, then raises one ability of the player's choice by 2. Bonus Feat: one extra feat at 1st level. Bonus Trained Skill: one extra trained class skill at 1st level.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

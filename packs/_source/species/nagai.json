@@ -100,7 +100,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Cha, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Nagaian.</p><p>Lightning Reflexes: +2 species bonus to Reflex Defense. Soothing Voice: may reroll Persuasion checks, keeping the second result. Weapon Familiarity: treats Tehk'la blades as simple melee weapons instead of exotic.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Cha, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Nagaian.</p><p>Lightning Reflexes: +2 species bonus to Reflex Defense. Soothing Voice: may reroll Persuasion checks, keeping the second result. Weapon Familiarity: treats Tehk'la blades as simple melee weapons instead of exotic.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

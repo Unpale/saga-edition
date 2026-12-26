@@ -35,7 +35,14 @@
         "requires": "",
         "text": "Trained only, a swift action: the penalty on attack rolls and skill checks is -2 instead of -5.",
         "ends": false,
-        "trained": true
+        "trained": true,
+        "helps": 3,
+        "helpsWith": [
+          "attack.all",
+          "skill.all"
+        ],
+        "stays": "round",
+        "action": "swift"
       }
     ],
     "special": "",

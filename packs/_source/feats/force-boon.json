@@ -81,7 +81,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Gain three extra Force Points at each level.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Gain three extra Force Points at each level.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

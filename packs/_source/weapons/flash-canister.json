@@ -2,7 +2,7 @@
   "_id": "sagaWeda266d8f51",
   "name": "Flash Canister",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/grenade.svg",
   "system": {
     "group": "Grenades",
     "damage": "",
@@ -55,11 +55,14 @@
         "addTo": "",
         "text": "Dazzled by {source}'s flash canister: all targets have total concealment against you until the start of {source}'s next turn.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "landed",
+        "allConcealed": "total",
+        "onlySighted": true
       }
     ],
     "rules": [],
-    "description": "<p>Area attack with a 3-square burst that explodes on contact and deals no damage. Creatures hit treat all targets as having total concealment until the start of your next turn. Blind creatures are immune.</p><p><em>Damage in full: Special.</em></p>",
+    "description": "<p>Area attack with a 3-square burst that explodes on contact and deals no damage. Creatures hit treat all targets as having total concealment until the start of your next turn. Blind creatures are immune.</p>",
     "arc": false,
     "damageTypeAlt": "",
     "damageTypeMode": "",

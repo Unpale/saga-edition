@@ -41,7 +41,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While within 10 squares of an ally, your damage reduction is 2 higher.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While within 10 squares of an ally, your damage reduction is 2 higher.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

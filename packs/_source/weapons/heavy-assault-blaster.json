@@ -2,7 +2,7 @@
   "_id": "sagaWe5c9d59cacd",
   "name": "Heavy Assault Blaster",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/repeater.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d10",

@@ -79,7 +79,7 @@
         "grantSafe": true
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Elomin.</p><p>Driven: +5 species bonus to Will Defense against mind-affecting effects. Impose Order: once per encounter, as a swift action, each ally within 12 squares may move up to half its speed as a reaction without provoking attacks of opportunity.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Elomin.</p><p>Driven: +5 species bonus to Will Defense against mind-affecting effects. Impose Order: once per encounter, as a swift action, each ally within 12 squares may move up to half its speed as a reaction without provoking attacks of opportunity.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

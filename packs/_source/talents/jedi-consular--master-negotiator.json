@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>A successful Adept Negotiator moves the target 1 extra step down the condition track.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>A successful Adept Negotiator moves the target 1 extra step down the condition track.</p>",
     "effects": [
       {
         "label": "Extra step",

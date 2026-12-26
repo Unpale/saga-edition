@@ -31,7 +31,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Enemies making Stealth checks within 10 squares of you take -2. Does not stack with the same penalty from others with this feat.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Enemies making Stealth checks within 10 squares of you take -2. Does not stack with the same penalty from others with this feat.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

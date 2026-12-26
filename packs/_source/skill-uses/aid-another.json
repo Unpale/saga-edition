@@ -90,6 +90,7 @@
     ],
     "tags": [
       "aid"
-    ]
+    ],
+    "notSelf": true
   }
 }

@@ -83,7 +83,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Choose an exotic weapon or weapon group you are proficient with. When disarming with it, ignore the target's armor bonus to Reflex Defense. Once per encounter, as a free action, gain +10 on the disarm attack.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Choose an exotic weapon or weapon group you are proficient with. When disarming with it, ignore the target's armor bonus to Reflex Defense. Once per encounter, as a free action, gain +10 on the disarm attack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

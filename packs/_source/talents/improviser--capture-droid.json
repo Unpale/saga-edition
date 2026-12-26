@@ -48,7 +48,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a standard action, make a Mechanics check against the Will Defense of an adjacent disabled or 0 hit point enemy droid. On a success it moves +2 steps, regains 1d8 hit points and fights for you until the encounter ends, then is destroyed.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a standard action, make a Mechanics check against the Will Defense of an adjacent disabled or 0 hit point enemy droid. On a success it moves +2 steps, regains 1d8 hit points and fights for you until the encounter ends, then is destroyed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

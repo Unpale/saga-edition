@@ -152,7 +152,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Kreva.</p><p>Conditional Bonus Feat: Skill Focus (Climb) if trained in Climb. Carapace: natural armor +1 to Reflex and +1 to Fortitude Defense. Stoic: others take -5 on Sense Deception and Sense Influence checks against it. Grasping Tentacles: +2 species bonus on Climb checks and on Grab and Grapple checks.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Kreva.</p><p>Conditional Bonus Feat: Skill Focus (Climb) if trained in Climb. Carapace: natural armor +1 to Reflex and +1 to Fortitude Defense. Stoic: others take -5 on Sense Deception and Sense Influence checks against it. Grasping Tentacles: +2 species bonus on Climb checks and on Grab and Grapple checks.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

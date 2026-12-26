@@ -64,7 +64,8 @@
       {
         "label": "Poor visibility",
         "value": 5,
-        "to": "dc"
+        "to": "dc",
+        "auto": "askUnlessRule:scent"
       },
       {
         "label": "Target hides its trail (moving at half speed)",

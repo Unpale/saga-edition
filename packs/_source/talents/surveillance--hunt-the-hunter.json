@@ -53,7 +53,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you use a standard action to search for hidden enemies, you may make one melee or ranged attack against an enemy your Perception check reveals.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you use a standard action to search for hidden enemies, you may make one melee or ranged attack against an enemy your Perception check reveals.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

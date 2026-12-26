@@ -30,7 +30,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Use Use the Force in place of Persuasion to change the attitude of an undomesticated creature with Intelligence 2 or less, with no -5 penalty for a language barrier. Counts as the Dathomiri Witch talent of the same name.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Use Use the Force in place of Persuasion to change the attitude of an undomesticated creature with Intelligence 2 or less, with no -5 penalty for a language barrier. Counts as the Dathomiri Witch talent of the same name.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

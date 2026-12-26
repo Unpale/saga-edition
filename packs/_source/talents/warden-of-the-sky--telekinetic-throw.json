@@ -29,7 +29,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you successfully use the Throw feat, the opponent lands prone in any space up to 3 squares beyond your reach.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you successfully use the Throw feat, the opponent lands prone in any space up to 3 squares beyond your reach.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

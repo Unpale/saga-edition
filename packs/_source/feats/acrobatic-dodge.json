@@ -54,7 +54,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a reaction when a melee attack by an attacker you are aware of misses you, move to an adjacent square without provoking attacks of opportunity. Spend a Force Point to use it a second time in the encounter.</p><p><em>Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per encounter, as a reaction when a melee attack by an attacker you are aware of misses you, move to an adjacent square without provoking attacks of opportunity. Spend a Force Point to use it a second time in the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "reaction",

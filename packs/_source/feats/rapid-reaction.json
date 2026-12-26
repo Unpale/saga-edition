@@ -22,7 +22,7 @@
     "rules": [
       "secondReaction"
     ],
-    "description": "<p>Once per encounter, use two different reactions in response to the same trigger.</p><p><em>Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per encounter, use two different reactions in response to the same trigger.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

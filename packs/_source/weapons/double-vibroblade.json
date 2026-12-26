@@ -2,7 +2,7 @@
   "_id": "sagaW64cb1cb6164",
   "name": "Double Vibroblade",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/sword-double.svg",
   "system": {
     "group": "Advanced Melee Weapons",
     "damage": "2d6",

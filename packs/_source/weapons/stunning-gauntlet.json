@@ -2,7 +2,7 @@
   "_id": "sagaWe5960f4b50c",
   "name": "Stunning Gauntlet",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/gauntlet.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "",

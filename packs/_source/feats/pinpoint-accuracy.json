@@ -47,7 +47,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you damage a target using Aiming Accuracy, it cannot take the Recover action until the end of its next turn.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you damage a target using Aiming Accuracy, it cannot take the Recover action until the end of its next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

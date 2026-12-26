@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per round, when an opponent hits you in melee, spend a Force Point as a reaction to attack it immediately.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>Once per round, when an opponent hits you in melee, spend a Force Point as a reaction to attack it immediately.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

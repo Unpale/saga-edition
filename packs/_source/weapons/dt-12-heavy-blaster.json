@@ -2,7 +2,7 @@
   "_id": "sagaWc3b2dee4dbe",
   "name": "DT-12 Heavy Blaster",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol-heavy.svg",
   "system": {
     "group": "Pistols",
     "damage": "4d6",

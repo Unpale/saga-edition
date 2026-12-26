@@ -29,7 +29,7 @@ class ContactsWindow extends foundry.applications.api.ApplicationV2 {
   /** @override */
   async _renderHTML() {
     const gm = game.user.isGM, list = shownContacts(contacts(), gm).map(contactView).sort((a, b) => a.name.localeCompare(b.name));
-    return list.length ? `<div class="seek"><input type="search" data-find value="${esc(this.query)}" placeholder="${esc(T("search"))}" aria-label="${esc(T("search"))}" autocomplete="off"></div><ul class="contacts">${list.map(c => cardHTML(c, gm)).join("")}</ul><p class="none" data-nomatch hidden>${esc(T("noMatch"))}</p>` : `<p class="none">${esc(T(gm ? "noneGM" : "none"))}</p>`;
+    return list.length ? `<div class="seek"><input type="search" data-find value="${esc(this.query)}" placeholder="${esc(T("search"))}" aria-label="${esc(T("search"))}" autocomplete="off"></div><ul class="contacts">${list.map(c => cardHTML(c, gm)).join("")}</ul><p class="none" data-nomatch hidden>${esc(T("noMatch"))}</p>` : `<p class="none">${esc(T("none"))}</p>`;
   }
 
   /** @override */

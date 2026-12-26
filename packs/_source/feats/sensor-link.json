@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Droid or Cyborg Hybrid",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -43,12 +43,13 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a swift action, broadcast your sensors to a droid ally, comlink or receiver within 24 squares; that ally knows what you know and can aid your Perception checks without line of sight. If both of you have this feat, you share both ways and each gets +2 on Perception.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, broadcast your sensors to a droid ally, comlink or receiver within 24 squares; that ally knows what you know and can aid your Perception checks without line of sight. If both of you have this feat, you share both ways and each gets +2 on Perception.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needBody": "droidOrCyborg"
   },
   "effects": [],
   "folder": null,

@@ -93,7 +93,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, a droid that hears and understands you makes a Deception, Mechanics, Persuasion, Pilot, Ride, Treat Injury or Use Computer check as a free action, using your Intelligence modifier if it likes.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, a droid that hears and understands you makes a Deception, Mechanics, Persuasion, Pilot, Ride, Treat Injury or Use Computer check as a free action, using your Intelligence modifier if it likes.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

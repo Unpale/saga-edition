@@ -74,7 +74,7 @@
         "modifiers": []
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Ebruchese.</p><p>Bonus Feat: Improved Damage Threshold. Iron Will: +2 species bonus to Will Defense. Unsettling: once per encounter, after a successful Intimidate against a target within 6 squares, may move it -1 step on the condition track until the end of the encounter instead of a normal Intimidate result (mind-affecting).</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Ebruchese.</p><p>Bonus Feat: Improved Damage Threshold. Iron Will: +2 species bonus to Will Defense. Unsettling: once per encounter, after a successful Intimidate against a target within 6 squares, may move it -1 step on the condition track until the end of the encounter instead of a normal Intimidate result (mind-affecting).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

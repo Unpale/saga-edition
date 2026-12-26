@@ -44,7 +44,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Add half your Dark Side Score (minimum 1) to Use the Force checks to resist being detected with Sense Force.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Add half your Dark Side Score (minimum 1) to Use the Force checks to resist being detected with Sense Force.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

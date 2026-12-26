@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per turn, as a reaction to being targeted against your Will Defense, make a Use the Force check and use the result as your Will Defense. You then take -5 on Use the Force checks until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Once per turn, as a reaction to being targeted against your Will Defense, make a Use the Force check and use the result as your Will Defense. You then take -5 on Use the Force checks until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

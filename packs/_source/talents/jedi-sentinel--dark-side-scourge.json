@@ -46,7 +46,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Against creatures with a Dark Side Score of 1 or more, melee attacks deal extra damage equal to your Charisma bonus, minimum +1.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Against creatures with a Dark Side Score of 1 or more, melee attacks deal extra damage equal to your Charisma bonus, minimum +1.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

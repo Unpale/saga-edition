@@ -106,7 +106,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Dex, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Lugubraal.</p><p>Accelerated Learning: Intelligence is at most 8 before age 50, then rises by 1d4+2. Bonus Feat: Improved Damage Threshold. Darkvision (echolocation and heat sense): ignores concealment and total concealment from darkness, no colors. Lockbite: after a successful Grapple attack, latches on for +5 on later Grapple checks against that target. Natural Weapons: barbed tentacles, 1d6 in place of unarmed damage; always armed.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Dex, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Lugubraal.</p><p>Accelerated Learning: Intelligence is at most 8 before age 50, then rises by 1d4+2. Bonus Feat: Improved Damage Threshold. Darkvision (echolocation and heat sense): ignores concealment and total concealment from darkness, no colors. Lockbite: after a successful Grapple attack, latches on for +5 on later Grapple checks against that target. Natural Weapons: barbed tentacles, 1d6 in place of unarmed damage; always armed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

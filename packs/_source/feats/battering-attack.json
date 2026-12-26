@@ -48,7 +48,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Whenever you move a creature with Bantha Rush, it is also knocked prone.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Whenever you move a creature with Bantha Rush, it is also knocked prone.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

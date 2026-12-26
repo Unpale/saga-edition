@@ -19,7 +19,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Gain a follower of any of the follower templates, trained in Perception and Stealth by feats. Whenever you use Stealth, your followers can make their own Stealth checks as part of the same action. Can be taken up to three times.</p><p><em>Followers are recruited on the Followers tab. The Stealth checks are an order there.</em></p>",
+    "description": "<p>Gain a follower of any of the follower templates, trained in Perception and Stealth by feats. Whenever you use Stealth, your followers can make their own Stealth checks as part of the same action. Can be taken up to three times.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

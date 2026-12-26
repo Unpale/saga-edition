@@ -2,7 +2,7 @@
   "_id": "sagaEgandBreath1",
   "name": "Gand Breathing Apparatus",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-life-support.svg",
   "system": {
     "category": "Life Support",
     "implant": "",

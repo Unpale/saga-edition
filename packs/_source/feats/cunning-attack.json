@@ -45,7 +45,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+2 on attack rolls against a flat-footed enemy or one denied its Dexterity bonus to Reflex Defense.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+2 on attack rolls against a flat-footed enemy or one denied its Dexterity bonus to Reflex Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

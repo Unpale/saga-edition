@@ -76,7 +76,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>A ranged attack at the end of a charge with Charging Fire gains +2. You still take -2 to Reflex Defense but gain a +2 morale bonus to Will Defense until the start of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>A ranged attack at the end of a charge with Charging Fire gains +2. You still take -2 to Reflex Defense but gain a +2 morale bonus to Will Defense until the start of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

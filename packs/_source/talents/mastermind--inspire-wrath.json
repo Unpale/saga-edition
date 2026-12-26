@@ -77,7 +77,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, designate one target. While allies can see you and you are conscious, they gain +2 morale bonus on attack rolls and skill checks against it. One target at a time.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, designate one target. While allies can see you and you are conscious, they gain +2 morale bonus on attack rolls and skill checks against it. One target at a time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -346,7 +346,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -529,7 +529,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>With a proficient ranged weapon, fire two shots as one attack on one target: -2 on the attack (-5 with non-vehicle weapons if Strength is under 13), +1 die of damage. Needs enough ammunition. Does not stack with Burst Fire or Deadeye. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>With a proficient ranged weapon, fire two shots as one attack on one target: -2 on the attack (-5 with non-vehicle weapons if Strength is under 13), +1 die of damage. Needs enough ammunition. Does not stack with Burst Fire or Deadeye.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -587,7 +587,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 hit point per character level.</p><p><em>Applied automatically: 1 hit point per level, for characters with a level history.</em></p>",
+        "description": "<p>Gain +1 hit point per character level.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -625,7 +625,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -663,7 +663,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -701,7 +701,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -753,7 +753,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>When you aid another to suppress an enemy, its next attack takes -5 instead of -2. Only one character can apply this to a given target at a time.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>When you aid another to suppress an enemy, its next attack takes -5 instead of -2. Only one character can apply this to a given target at a time.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1000,7 +1000,7 @@
         ],
         "effects": [],
         "rules": [],
-        "description": "<p>For a droid with a Remote Receiver. When it successfully aids another droid linked to the same Remote Processor, the bonus it grants to that droid's check or roll is +5 instead of +2.</p><p><em>Applied automatically between droids whose receivers are linked to the same Remote Processor.</em></p>",
+        "description": "<p>For a droid with a Remote Receiver. When it successfully aids another droid linked to the same Remote Processor, the bonus it grants to that droid's check or roll is +5 instead of +2.</p>",
         "builtInWeapons": [],
         "costBasis": ""
       },
@@ -1189,7 +1189,7 @@
       "_id": "01f0386e079cf4d4",
       "name": "Wrist Blaster",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/blaster-wrist.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d4",
@@ -1289,7 +1289,7 @@
       "_id": "ba316edef65b523e",
       "name": "Missile Launcher",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/launcher.svg",
       "system": {
         "group": "Heavy Weapons",
         "damage": "6d6",
@@ -1365,7 +1365,7 @@
       "_id": "427f57a3c12ffb86",
       "name": "Missile Launcher",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/launcher.svg",
       "system": {
         "group": "Heavy Weapons",
         "damage": "6d6",
@@ -1441,7 +1441,7 @@
       "_id": "ea9846a288c98e93",
       "name": "Missile Launcher",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/launcher.svg",
       "system": {
         "group": "Heavy Weapons",
         "damage": "6d6",
@@ -1517,7 +1517,7 @@
       "_id": "85c30eb986f2d589",
       "name": "Missile Launcher",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/launcher.svg",
       "system": {
         "group": "Heavy Weapons",
         "damage": "6d6",

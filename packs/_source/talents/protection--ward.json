@@ -36,7 +36,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, designate an adjacent ally; you give it soft cover against all attacks while it stays adjacent, until the end of your next turn. You cannot be warded if you used Ward since your last turn, nor use it while you are warded.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, designate an adjacent ally; you give it soft cover against all attacks while it stays adjacent, until the end of your next turn. You cannot be warded if you used Ward since your last turn, nor use it while you are warded.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

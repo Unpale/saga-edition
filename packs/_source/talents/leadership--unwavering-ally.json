@@ -39,7 +39,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per turn, as a swift action, pick an ally in sight who can hear and understand you. Until your next turn it is immune to effects that make it flat-footed or deny its Dexterity bonus to Reflex Defense.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per turn, as a swift action, pick an ally in sight who can hear and understand you. Until your next turn it is immune to effects that make it flat-footed or deny its Dexterity bonus to Reflex Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

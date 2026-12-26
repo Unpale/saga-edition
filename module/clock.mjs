@@ -215,7 +215,10 @@ function build() {
   timer = setInterval(tick, 1000);
 }
 
-/** Where it sits: where it was dragged, or just above the players list. */
+/** The fight on the map this user looks at (or one tied to no map), once it has begun. */
+const fightHere = () => game.combats?.find(c => c.started && (!c.scene || (c.scene.id === globalThis.canvas?.scene?.id))) ?? null;
+
+/** Where it sits: where it was dragged, or just above the players list; beside the toolbar where it would lie on its buttons. */
 function place() {
   const at = where();
   if ( Number.isFinite(at.left) && Number.isFinite(at.top) ) {
@@ -228,10 +231,12 @@ function place() {
   panel.style.left = `${Math.max(8, players?.left ?? 8)}px`;
   panel.style.top = "";
   panel.style.bottom = `${(players && players.height) ? (window.innerHeight - players.top + 6) : 72}px`;
+  const last = [...document.querySelectorAll("#scene-controls-layers button")].at(-1)?.getBoundingClientRect(), mine = panel.getBoundingClientRect();
+  if ( last?.height && (mine.top < last.bottom) && (mine.left < last.right) ) panel.style.left = `${Math.round(last.right + last.width + 16)}px`;
 }
 
 function clockLine() {
-  const p = partsOf(shownTime()), fight = game.combats?.find(c => c.started);
+  const p = partsOf(shownTime()), fight = fightHere();
   const label = fight ? `<span class="tag">${escape(C("round", { n: fight.round }))}</span>` : `<span class="tag">${escape(dayWord(p.day, true))}</span>`;
   return `${label}<span class="time">${pad(p.h)}:${pad(p.m)}</span><span class="secs">:${pad(p.s)}</span>`;
 }
@@ -245,7 +250,7 @@ function countdownRows(gm, folded) {
 
 function render() {
   if ( !panel ) return;
-  const gm = game.user.isGM, folded = !!where().folded, state = inFight() ? C("inFight") : game.paused ? C("paused") : running() ? C("running") : C("stopped");
+  const gm = game.user.isGM, folded = !!where().folded, state = fightHere() ? C("inFight") : inFight() ? C("held") : game.paused ? C("paused") : running() ? C("running") : C("stopped");
   const step = Number(game.settings.get(ID, "clockStep")) || 900;
   const chip = (on, attrs, label) => `<button type="button" class="saga-chip${on ? " on" : ""}" ${attrs}><span>${label}</span></button>`;
   const bankRows = gm ? Object.entries(game.settings.get(ID, "timeBanks") ?? {}).map(([id, s]) => game.actors.get(id) ? `<li><span>${escape(game.actors.get(id).name)}</span><span class="bar"><i style="width:${Math.min(100, Math.round(100 * s / SAGA.timeBank))}%"></i></span><span>${escape(spanText(s))}</span></li>` : "").join("") : "";
@@ -264,6 +269,7 @@ function render() {
     ${bankRows ? `<ul class="banks">${bankRows}</ul>` : ""}` : ""}
     ${countdownRows(gm, folded)}`;
   wire();
+  place();
 }
 
 /** Each second: only the numbers change. Once a minute the GM's client moves the world's clock along. */
@@ -327,6 +333,9 @@ export function registerClock() {
   Hooks.on("preUpdateCombat", (combat, changed) => { if ( ("round" in changed) && !combat.started ) commit(); });
   for ( const hook of ["updateCombat", "deleteCombat", "createCombat"] ) Hooks.on(hook, () => { heard = Date.now(); render(); });
   window.addEventListener("resize", () => panel && place());
+  // Another map: its own fight or none; and more or fewer players, or buttons, move its place.
+  Hooks.on("canvasReady", () => render());
+  for ( const hook of ["renderPlayers", "renderSceneControls"] ) Hooks.on(hook, () => panel && place());
   // The GM's button on a long task's card.
   Hooks.on("renderChatMessageHTML", (message, html) => {
     // A hyperspace jump: its days become a countdown to arrival, and the GM may move the clock there.

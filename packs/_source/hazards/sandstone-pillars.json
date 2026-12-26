@@ -33,21 +33,27 @@
         "dc": 27,
         "requires": "",
         "text": "Keeps balance between pillars; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "jump",
         "dc": 27,
         "requires": "",
         "text": "Lands in the middle of the next pillar; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "perception",
         "dc": 22,
         "requires": "",
         "text": "Spots a weak pillar and avoids it; +5 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       }
     ],
     "special": "",

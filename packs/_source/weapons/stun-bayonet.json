@@ -2,7 +2,7 @@
   "_id": "sagaW4d95d99e148",
   "name": "Stun Bayonet",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/vibroblade.svg",
   "system": {
     "group": "Advanced Melee Weapons",
     "damage": "1d6",

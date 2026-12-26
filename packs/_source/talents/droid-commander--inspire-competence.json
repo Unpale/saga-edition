@@ -58,7 +58,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per turn, as a swift action, one droid ally in sight gains a competence bonus equal to half your class level on its next attack before your next turn. Your Network Mind target counts as having a Heuristic Processor.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per turn, as a swift action, one droid ally in sight gains a competence bonus equal to half your class level on its next attack before your next turn. Your Network Mind target counts as having a Heuristic Processor.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

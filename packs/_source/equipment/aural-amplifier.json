@@ -2,7 +2,7 @@
   "_id": "sagaEb814f0624f2",
   "name": "Aural Amplifier",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-detection.svg",
   "system": {
     "category": "Detection and Surveillance",
     "implant": "",

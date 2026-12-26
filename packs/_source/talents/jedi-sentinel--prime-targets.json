@@ -60,7 +60,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+1 die of damage when you hit with a lightsaber a target that has not been attacked since the end of your last turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+1 die of damage when you hit with a lightsaber a target that has not been attacked since the end of your last turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

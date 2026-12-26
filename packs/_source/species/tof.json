@@ -77,7 +77,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Cha, -2 Dex, -2 Wis. <strong>Size:</strong> Large. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Tof.</p><p>Bonus Feat: Rapid Shot or Rapid Strike (its choice) at 1st level. Conditional Bonus Feat: Mighty Swing at 1st level if it meets the prerequisite (Strength 13). Fearless: +5 species bonus to Will Defense against fear effects and against Intimidate.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Cha, -2 Dex, -2 Wis. <strong>Size:</strong> Large. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Tof.</p><p>Bonus Feat: Rapid Shot or Rapid Strike (its choice) at 1st level. Conditional Bonus Feat: Mighty Swing at 1st level if it meets the prerequisite (Strength 13). Fearless: +5 species bonus to Will Defense against fear effects and against Intimidate.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

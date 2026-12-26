@@ -21,7 +21,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When an ally in sight moves an opponent down the condition track with an attack, the opponent moves 1 extra step.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When an ally in sight moves an opponent down the condition track with an attack, the opponent moves 1 extra step.</p>",
     "effects": [
       {
         "label": "",

@@ -8,7 +8,7 @@
       "Double Attack"
     ],
     "grantsFeats": [],
-    "requirements": "Double Attack with the chosen weapon",
+    "requirements": "",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -64,12 +64,15 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Choose an exotic weapon or weapon group you have Double Attack with. A full attack with it gains another extra attack and another -5 on all attack rolls until your next turn, stacking with Double Attack. Can be taken again for a different weapon.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Choose an exotic weapon or weapon group you have Double Attack with. A full attack with it gains another extra attack and another -5 on all attack rolls until your next turn, stacking with Double Attack. Can be taken again for a different weapon.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
     "actionTimes": 1,
-    "minBab": 11
+    "minBab": 11,
+    "needSameChoice": [
+      "Double Attack"
+    ]
   },
   "effects": [],
   "folder": null,

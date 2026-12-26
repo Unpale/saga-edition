@@ -34,6 +34,7 @@
     "failure": "",
     "tiers": [],
     "description": "<p>When you fail a Deception check to convey deceptive information or a deceptive appearance, you may at once make a second Deception check at -10, against the same opposition, to avert suspicion.</p>",
-    "common": false
+    "common": false,
+    "versusToo": true
   }
 }

@@ -42,26 +42,6 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.survival",
-        "value": 0,
-        "condition": "no penalty from poor visibility",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "skillUse": "survival-track"
-      },
-      {
         "target": "skill.stealth",
         "value": 0,
         "condition": "may reroll; the second result stands",
@@ -82,7 +62,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Ewokese (spoken only; no written form).</p><p>Conditional Bonus Feat: Skill Focus (Survival) if trained in Survival. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Scent: within 10 squares ignores concealment and cover for Perception and takes no poor-visibility penalty when tracking. Sneaky: may reroll Stealth checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Ewokese (spoken only; no written form).</p><p>Conditional Bonus Feat: Skill Focus (Survival) if trained in Survival. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Scent: within 10 squares ignores concealment and cover for Perception and takes no poor-visibility penalty when tracking. Sneaky: may reroll Stealth checks, keeping the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

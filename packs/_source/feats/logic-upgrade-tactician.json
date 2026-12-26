@@ -37,7 +37,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, a successful Aid Another on an attack grants the ally +5 on its next attack roll against the opponent instead of +2.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per encounter, a successful Aid Another on an attack grants the ally +5 on its next attack roll against the opponent instead of +2.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

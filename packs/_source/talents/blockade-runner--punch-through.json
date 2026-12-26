@@ -21,7 +21,7 @@
     "rules": [
       "punchThrough"
     ],
-    "description": "<p>While you pilot a vehicle, smaller vehicles trying to dogfight you take -10 on their Pilot checks instead of -5.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>While you pilot a vehicle, smaller vehicles trying to dogfight you take -10 on their Pilot checks instead of -5.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

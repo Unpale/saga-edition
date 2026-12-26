@@ -48,7 +48,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a reaction to being damaged by an attack or power, spend a Force Point to gain total concealment until the end of your next turn, and take your second wind now if unused.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a reaction to being damaged by an attack or power, spend a Force Point to gain total concealment until the end of your next turn, and take your second wind now if unused.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

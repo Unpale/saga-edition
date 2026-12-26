@@ -33,7 +33,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>An autofire attack can cover a line 1 square wide and 4 squares long instead of a 2 by 2 area. With a jet pack, it can cover every square you fly over.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>An autofire attack can cover a line 1 square wide and 4 squares long instead of a 2 by 2 area. With a jet pack, it can cover every square you fly over.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

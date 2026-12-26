@@ -40,7 +40,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+2 on melee damage rolls with lightsabers. Stacks with Weapon Specialization.</p><p><em>Added automatically to rolls with weapons of that group.</em></p>",
+    "description": "<p>+2 on melee damage rolls with lightsabers. Stacks with Weapon Specialization.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

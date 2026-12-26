@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per round, as a reaction when an enemy damages an ally or moves it down the condition track, gain +1 morale on your next attack roll. Repeated uses before you attack stack to +5.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per round, as a reaction when an enemy damages an ally or moves it down the condition track, gain +1 morale on your next attack roll. Repeated uses before you attack stack to +5.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

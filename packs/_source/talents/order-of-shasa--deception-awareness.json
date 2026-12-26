@@ -68,7 +68,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+5 Will Defense against Deception. Use Use the Force instead of Perception to sense deception or influence, counting as trained, and Perception rerolls apply to it.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+5 Will Defense against Deception. Use Use the Force instead of Perception to sense deception or influence, counting as trained, and Perception rerolls apply to it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

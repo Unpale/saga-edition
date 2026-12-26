@@ -60,7 +60,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>You reacquire your acquired target as a reaction when it returns to sight, and get +5 on Perception to oppose its Stealth.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>You reacquire your acquired target as a reaction when it returns to sight, and get +5 on Perception to oppose its Stealth.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

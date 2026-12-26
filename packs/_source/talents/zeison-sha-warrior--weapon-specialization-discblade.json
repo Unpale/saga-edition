@@ -49,7 +49,7 @@
     "rules": [
       "weaponSpecialization"
     ],
-    "description": "<p>+2 on damage rolls with your discblade.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+2 on damage rolls with your discblade.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

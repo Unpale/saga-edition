@@ -41,7 +41,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you damage a target with a melee attack at the end of a charge, it is knocked prone if no more than one size larger than you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you damage a target with a melee attack at the end of a charge, it is knocked prone if no more than one size larger than you.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

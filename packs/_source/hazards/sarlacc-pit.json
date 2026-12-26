@@ -33,7 +33,8 @@
         "dc": 26,
         "requires": "",
         "text": "Avoids the tentacles but still takes the damage.",
-        "ends": false
+        "ends": false,
+        "cuts": "rest"
       },
       {
         "skill": "climb",
@@ -47,7 +48,9 @@
         "dc": 21,
         "requires": "",
         "text": "Recognizes the pit in advance; +5 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       }
     ],
     "special": "",

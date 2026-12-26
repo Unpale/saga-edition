@@ -2,7 +2,7 @@
   "_id": "sagaW01af5cd095b",
   "name": "Saberdart Launcher",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/dart.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d4",
@@ -51,9 +51,14 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Poisoned: each round 1d20+15 vs your Fortitude; hit = 2d6 damage and -2 steps, miss = -1 step. End of track = death. DC 25 Treat Injury cures.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "targetNeeds": [
+          "living"
+        ],
+        "setsHazard": "Saberdart Poison"
       }
     ],
     "rules": [],

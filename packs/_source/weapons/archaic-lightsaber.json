@@ -2,7 +2,7 @@
   "_id": "sagaWff8c0400a45",
   "name": "Archaic Lightsaber",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/lightsaber.svg",
   "system": {
     "group": "Lightsabers",
     "damage": "2d6",

@@ -34,7 +34,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you spend a Force Point to add to an attack roll with a lightsaber you built, add the same amount to damage if the attack hits.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you spend a Force Point to add to an attack roll with a lightsaber you built, add the same amount to damage if the attack hits.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

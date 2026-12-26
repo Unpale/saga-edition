@@ -27,7 +27,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>A failed Treat Injury check never causes your patient extra damage or death.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>A failed Treat Injury check never causes your patient extra damage or death.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

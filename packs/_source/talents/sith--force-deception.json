@@ -40,7 +40,7 @@
       "deception"
     ],
     "rules": [],
-    "description": "<p>Use your Use the Force modifier in place of Deception, and count as trained in Deception.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Use your Use the Force modifier in place of Deception, and count as trained in Deception.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

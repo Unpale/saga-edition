@@ -61,7 +61,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>The first time in an encounter that an attack exceeds your damage threshold, you do not move down the condition track.</p><p><em>Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>The first time in an encounter that an attack exceeds your damage threshold, you do not move down the condition track.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

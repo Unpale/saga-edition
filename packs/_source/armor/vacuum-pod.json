@@ -2,7 +2,7 @@
   "_id": "sagaA3557ededeb7",
   "name": "Vacuum Pod",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-heavy.svg",
   "system": {
     "armorType": "heavy",
     "reflex": 4,

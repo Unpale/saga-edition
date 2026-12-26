@@ -113,8 +113,7 @@ export function systemsBar(data, ui, gm) {
     focus = `<div class="sysfocus"><div class="top"><b>${esc(f.name)}</b><button type="button" data-act="sysShut" aria-label="${esc(S("shut"))}"><i class="fa-solid fa-xmark" inert></i></button></div>
       <p>${esc([f.square, regionWords(f.region), land].filter(Boolean).join(" · "))}</p>
       ${w ? "" : `<p class="hint">${esc(S(f.approx ? "offChartApprox" : "offChart"))}</p>`}
-      ${gm ? `<div class="chips">${chip("sysPoint", S(pointed ? "unpoint" : "point"), pointed)}${w ? ((w.known || !frame) ? "" : chip("sysStrike", S("strike"))) : chip("sysPut", S("put"))}${(w && (w.id === data.at)) ? "" : chip("sysCourse", S("course"))}</div>
-        ${(pointed && !w) ? `<p class="hint">${esc(S("pointHint"))}</p>` : ""}` : ""}</div>`;
+      ${gm ? `<div class="chips">${chip("sysPoint", S(pointed ? "unpoint" : "point"), pointed)}${w ? ((w.known || !frame) ? "" : chip("sysStrike", S("strike"))) : chip("sysPut", S("put"))}${(w && (w.id === data.at)) ? "" : chip("sysCourse", S("course"))}</div>` : ""}</div>`;
   }
   return `<div class="sysbar"><input type="search" data-sys-q value="${esc(st.q)}" placeholder="${esc(S(gm ? "findAll" : "find"))}" aria-label="${esc(S("find"))}" autocomplete="off" spellcheck="false">
     <ul class="sysres" hidden></ul>
@@ -203,6 +202,7 @@ export function drawSystems(win) {
     have.delete(key);
     el.style.left = `${Math.round(p.x * 10) / 10}px`; el.style.top = `${Math.round(p.y * 10) / 10}px`;
     // (A marked world the viewer found has its own name on the chart already; what the GM points out is always named.)
+    el.classList.toggle("named", !!w);
     el.querySelector("span").textContent = (w && (r.kind !== "point")) ? "" : r.name;
     if ( !w && !(gaz && everything(win)) ) { g.fillStyle = "rgba(196, 220, 255, 0.9)"; g.beginPath(); g.arc(p.x, p.y, 2.2, 0, 6.3); g.fill(); }
   }

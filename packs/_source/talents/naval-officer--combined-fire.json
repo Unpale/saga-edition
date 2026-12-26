@@ -39,7 +39,7 @@
     "rules": [
       "combinedFire"
     ],
-    "description": "<p>As a swift action, designate a target in sight; weapon batteries attacking it deal an extra die per 2 points the attack beats its Reflex Defense, instead of 3. With Tactical Fire on a capital ship, a weapon or battery can make a single attack.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, designate a target in sight; weapon batteries attacking it deal an extra die per 2 points the attack beats its Reflex Defense, instead of 3. With Tactical Fire on a capital ship, a weapon or battery can make a single attack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

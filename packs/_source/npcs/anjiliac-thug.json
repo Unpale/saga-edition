@@ -424,7 +424,7 @@
           }
         ],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Houkese.</p><p>Natural Armor: +1 natural armor bonus to Reflex Defense, stacking with armor. Physically Intimidating: uses its Strength modifier instead of its Charisma modifier on Persuasion checks to Intimidate.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Houkese.</p><p>Natural Armor: +1 natural armor bonus to Reflex Defense, stacking with armor. Physically Intimidating: uses its Strength modifier instead of its Charisma modifier on Persuasion checks to Intimidate.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -550,7 +550,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Spend two swift actions in a round to deal +1 die of damage on your next melee attack that round. Does not stack with Rapid Strike.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Spend two swift actions in a round to deal +1 die of damage on your next melee attack that round. Does not stack with Rapid Strike.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "swift",
@@ -718,7 +718,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -756,7 +756,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -794,7 +794,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -832,7 +832,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -850,7 +850,7 @@
       "_id": "539150eaf35b8360",
       "name": "Blaster Carbine",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/carbine.svg",
       "system": {
         "group": "Rifles",
         "damage": "3d8",
@@ -952,7 +952,7 @@
       "_id": "a133e2625abe523c",
       "name": "Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d6",
@@ -1034,7 +1034,7 @@
       "_id": "19f4e5215e6806f3",
       "name": "Combat Gloves",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/gauntlet.svg",
       "system": {
         "group": "Simple Weapons",
         "damage": "",
@@ -1145,7 +1145,7 @@
       "_id": "31a008f85c7b5d9e",
       "name": "Vibro-Axe",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/vibroaxe.svg",
       "system": {
         "group": "Advanced Melee Weapons",
         "damage": "2d10",

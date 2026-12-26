@@ -49,7 +49,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you damage a foe with a piercing weapon you have Weapon Specialization for, its speed drops by 2 squares until the end of your next turn. Does not stack.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you damage a foe with a piercing weapon you have Weapon Specialization for, its speed drops by 2 squares until the end of your next turn. Does not stack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

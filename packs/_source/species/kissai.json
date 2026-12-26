@@ -77,7 +77,7 @@
         ]
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Sith.</p><p>Inspired: any morale or insight bonus it receives is increased by +1. Warrior's Awareness: once per encounter as a Reaction, gains Uncanny Dodge I and II until the start of its next turn. Weapon Familiarity: treats the Massassi lanvarok as a simple ranged weapon.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Sith.</p><p>Inspired: any morale or insight bonus it receives is increased by +1. Warrior's Awareness: once per encounter as a Reaction, gains Uncanny Dodge I and II until the start of its next turn. Weapon Familiarity: treats the Massassi lanvarok as a simple ranged weapon.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

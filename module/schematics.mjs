@@ -163,6 +163,22 @@ function launcher() {
   return { art: out.join(""), parts: [[36, y - 20, 334, y + 18], [150, y - 40, 248, y - 15], [118, y + 15, 141, y + 54], [168, y + 15, 231, y + 60], [236, y + 15, 306, y + 35]], at: [[92, y - 15], [300, y - 15], [284, y + 35], [128, y + 52], [212, y + 58], [181, y - 40]] };
 }
 
+/** A crossbow seen from above: the bow across its front, the string drawn back to the lock, a bolt on the rail, a stock behind. */
+function crossbow() {
+  const out = [], y = 101, arm = s => `M92 ${y + s * 5}q-4 ${s * 24} 34 ${s * 43}l3 ${s * -4}q-26 ${s * -18} -25 ${s * -39}z`;
+  // The string first, so that it lies under the rail.
+  out.push(D(`M127 ${y - 46}L212 ${y}L127 ${y + 46}`));
+  for ( const s of [-1, 1] ) out.push(O(arm(s)), H(`M98 ${y + s * 14}l7 ${s * -2}M102 ${y + s * 26}l7 ${s * -3}M112 ${y + s * 37}l5 ${s * -5}`));
+  // Rail, stirrup and the block that holds the bow.
+  out.push(D(`M76 ${y - 10}h-14q-8 0 -8 8v4q0 8 8 8h14`), O(box(76, y - 6, 136, 12)), O(plate(84, y - 11, 24, 22, 3)), circle(90, y - 7, 1.6), circle(90, y + 7, 1.6), circle(102, y - 7, 1.6), circle(102, y + 7, 1.6));
+  // The bolt in its groove.
+  out.push(K(`M66 ${y}l12 -4v8z`), D(`M78 ${y}h126M192 ${y - 4}l12 0M192 ${y + 4}l12 0`), H(ribs(116, y - 6, 66, 12, 11)));
+  // The lock, the sight over it, and the stock.
+  out.push(O(plate(206, y - 14, 60, 28, 4)), K(box(212, y - 5, 16, 10)), circle(240, y, 5), circle(240, y, 1.5), H(hatch(250, y - 9, 12, 18, 4)), O(box(214, y - 19, 34, 5)), H(ribs(217, y - 19, 28, 5, 4)));
+  out.push(O(`M266 ${y - 10}h52q10 0 14 -6h14v32h-14q-4 -6 -14 -6h-52z`), D(`M336 ${y - 15}v30`), H(`M272 ${y - 4}h56M272 ${y + 4}h56`), H(ribs(338, y - 13, 6, 26, 3)));
+  return { art: out.join(""), parts: [[54, y - 11, 212, y + 11], [84, y - 49, 130, y + 49], [206, y - 19, 346, y + 16]], at: [[106, y - 38], [250, y - 19], [300, y + 10], [106, y + 38], [228, y + 14], [180, y - 6]] };
+}
+
 /** A heavy weapon on its mount: a thick barrel with a recoil sleeve, a boxy receiver with twin grips, a cradle and legs. */
 function cannon() {
   const out = [], y = 82;
@@ -433,6 +449,7 @@ export const SCHEMATICS = {
   heavyRifle: blaster({ muzzle: 30, barrel: 60, bore: 6.5, forend: 80, receiver: 92, up: 13, down: 15, stock: 68, grip: 40, pack: 30, packDepth: 26, bipod: true, fins: true }),
   repeater: blaster({ muzzle: 26, barrel: 74, bore: 6, forend: 62, receiver: 96, up: 13, down: 15, stock: 66, skeleton: true, grip: 40, drum: true, bipod: true, fins: true }),
   launcher: launcher(),
+  crossbow: crossbow(),
   cannon: cannon(),
   grenade: grenade(),
   saber: saber({ length: 268 }),
@@ -481,6 +498,8 @@ export function schematicFor(item) {
   if ( group === "Heavy Weapons" ) return burstOnly ? "repeater" : POWERED.has(s.ammoType) ? "cannon" : "launcher";
   if ( group === "Pistols" ) return (size === "tiny") ? "holdout" : small ? "pistol" : "heavyPistol";
   if ( group === "Rifles" ) return burstOnly ? "repeater" : big ? "heavyRifle" : s.autofire ? "rifle" : "marksman";
+  // One that needs no pack and lets fly something with a point: a bow, whichever way it is held.
+  if ( (group === "Simple Weapons") && (s.damageType === "piercing") && !small && !POWERED.has(s.ammoType) ) return "crossbow";
   // Anything else that shoots: by its size alone.
   return (size === "tiny") ? "holdout" : small ? "pistol" : big ? "heavyRifle" : "rifle";
 }

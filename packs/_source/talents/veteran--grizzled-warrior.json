@@ -80,7 +80,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each, as a standard action: Defy the Odds (attack and gain bonus hit points equal to your Constitution score), Double the Pain (Aid Another on an ally's attack within 6 squares adds half your level to its damage), Guarded Assault (attack and gain +2 dodge to Reflex until your next turn starts).</p><p><em>Guarded Assault and Defy the Odds are used from the Talents tab. Double the Pain is ticked in the attack window with Help an ally.</em></p>",
+    "description": "<p>Once per encounter each, as a standard action: Defy the Odds (attack and gain bonus hit points equal to your Constitution score), Double the Pain (Aid Another on an ally's attack within 6 squares adds half your level to its damage), Guarded Assault (attack and gain +2 dodge to Reflex until your next turn starts).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -90,7 +90,7 @@ export async function takeReadied(actor) {
   if ( !entry?.isOwner || !readied ) return;
   const combat = entry.parent, acting = combat.combatant;
   const count = (acting && (acting !== entry) && !actor.system.rules?.has("keepsCount")) ? countBefore(acting.initiative) : entry.initiative;
-  await entry.update({ initiative: count, [`flags.${ID}.readied`]: null });
+  await entry.update({ initiative: count, [`flags.${ID}.readied`]: null, [`flags.${ID}.tookReady`]: `${combat.round}.${acting?.id ?? ""}` });
   return say(actor, W("takes", { name: entry.name, count }));
 }
 

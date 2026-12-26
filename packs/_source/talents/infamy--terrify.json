@@ -69,7 +69,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, make a Persuasion check against the Will Defense of a target in sight affected by your Inspire Fear. On a success it must spend a move action moving away from you next turn, or its Inspire Fear penalty doubles until your next turn. Mind-affecting fear.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, make a Persuasion check against the Will Defense of a target in sight affected by your Inspire Fear. On a success it must spend a move action moving away from you next turn, or its Inspire Fear penalty doubles until your next turn. Mind-affecting fear.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

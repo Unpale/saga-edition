@@ -39,7 +39,7 @@
       "perception"
     ],
     "rules": [],
-    "description": "<p>Use your Use the Force modifier in place of Perception to avoid surprise, notice enemies and sense deception or influence, and count as trained in Perception.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Use your Use the Force modifier in place of Perception to avoid surprise, notice enemies and sense deception or influence, and count as trained in Perception.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

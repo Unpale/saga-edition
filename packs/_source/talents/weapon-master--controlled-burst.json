@@ -47,7 +47,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Your penalty for autofire or Burst Fire is -2. A braced autofire-only weapon has no penalty.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Your penalty for autofire or Burst Fire is -2. A braced autofire-only weapon has no penalty.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

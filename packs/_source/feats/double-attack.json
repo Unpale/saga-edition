@@ -62,7 +62,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, a full attack gains one extra attack, but all your attack rolls take -5 until your next turn. Can be taken again for a different weapon; Heavy Weapons also covers vehicle weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, a full attack gains one extra attack, but all your attack rolls take -5 until your next turn. Can be taken again for a different weapon; Heavy Weapons also covers vehicle weapons.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

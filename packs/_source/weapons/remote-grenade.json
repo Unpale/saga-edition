@@ -2,7 +2,7 @@
   "_id": "sagaWee3602acfc6",
   "name": "Remote Grenade",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/grenade.svg",
   "system": {
     "group": "Grenades",
     "damage": "4d6",

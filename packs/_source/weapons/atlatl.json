@@ -2,7 +2,7 @@
   "_id": "sagaWb282aa4ec3c",
   "name": "Atlatl",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/club.svg",
   "system": {
     "group": "Atlatl",
     "damage": "2d4",

@@ -2,7 +2,7 @@
   "_id": "sagaA2a0b7ef9c0e",
   "name": "Weave Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-medium.svg",
   "system": {
     "armorType": "medium",
     "reflex": 6,

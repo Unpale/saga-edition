@@ -28,7 +28,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a swift action, return a [Light Side] Force power to your suite without spending a Force Point. Can be taken more than once for extra uses.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a swift action, return a [Light Side] Force power to your suite without spending a Force Point. Can be taken more than once for extra uses.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

@@ -63,7 +63,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per round, when an ally within 6 squares damages a target, allies in sight gain a damage bonus against it equal to half your class level until the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per round, when an ally within 6 squares damages a target, allies in sight gain a damage bonus against it equal to half your class level until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

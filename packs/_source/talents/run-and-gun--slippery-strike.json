@@ -39,7 +39,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a reaction, an opponent you just damaged cannot make attacks of opportunity against you until the end of your next turn. Can share a reaction with Strike and Run.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a reaction, an opponent you just damaged cannot make attacks of opportunity against you until the end of your next turn. Can share a reaction with Strike and Run.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

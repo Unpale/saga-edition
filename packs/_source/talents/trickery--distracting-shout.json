@@ -54,7 +54,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a reaction when an ally is attacked, make a Deception check; the ally uses its result in place of any lower defenses for that attack. Not used up if the attack still hits.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a reaction when an ally is attacked, make a Deception check; the ally uses its result in place of any lower defenses for that attack. Not used up if the attack still hits.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -33,14 +33,18 @@
         "dc": 19,
         "requires": "",
         "text": "Jumps over the bushes; +5 circumstance bonus to Reflex Defense against them.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "perception",
         "dc": 14,
         "requires": "",
         "text": "Finds a thinner patch; +2 circumstance bonus to Reflex Defense against them.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "stealth",

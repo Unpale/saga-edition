@@ -33,7 +33,9 @@
         "dc": 28,
         "requires": "",
         "text": "Rolls clear of falling rock; +5 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "perception",

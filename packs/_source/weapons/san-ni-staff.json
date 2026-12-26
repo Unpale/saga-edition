@@ -2,7 +2,7 @@
   "_id": "sagaW6511c4d91f4",
   "name": "San-Ni Staff",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/staff.svg",
   "system": {
     "group": "Advanced Melee Weapons",
     "damage": "2d6",

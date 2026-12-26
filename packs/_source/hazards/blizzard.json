@@ -34,7 +34,9 @@
         "dc": 24,
         "requires": "",
         "text": "Pushes on through the storm; +5 circumstance bonus to Fortitude Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "knowledgePhysicalSciences",

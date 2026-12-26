@@ -2,7 +2,7 @@
   "_id": "sagaWdcb77210437",
   "name": "Model 434 DeathHammer",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol-heavy.svg",
   "system": {
     "group": "Pistols",
     "damage": "3d8",

@@ -51,7 +51,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While wielding no weapons other than combat gloves, a stunning gauntlet or shockboxing gloves, spend a Force Point to use Whirlwind Attack as a standard action without the feat. Counts as a prerequisite for Whirlwind Attack.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While wielding no weapons other than combat gloves, a stunning gauntlet or shockboxing gloves, spend a Force Point to use Whirlwind Attack as a standard action without the feat. Counts as a prerequisite for Whirlwind Attack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

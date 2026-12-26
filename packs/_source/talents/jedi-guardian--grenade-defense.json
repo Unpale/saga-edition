@@ -48,7 +48,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a reaction when attacked by a grenade, make a Use the Force check against the attack roll; on success the grenade is hurled away harmlessly. Either way take -5 on Use the Force checks until the start of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a reaction when attacked by a grenade, make a Use the Force check against the attack roll; on success the grenade is hurled away harmlessly. Either way take -5 on Use the Force checks until the start of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

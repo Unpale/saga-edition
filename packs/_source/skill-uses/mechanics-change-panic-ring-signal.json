@@ -41,6 +41,12 @@
         "atMargin": 0,
         "atFailBy": 5
       }
+    ],
+    "fails": [
+      {
+        "by": 5,
+        "text": "The ring goes off."
+      }
     ]
   }
 }

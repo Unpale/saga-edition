@@ -2,7 +2,7 @@
   "_id": "sagaEca3b11163a2",
   "name": "Credit Chip",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-computer.svg",
   "system": {
     "category": "Computers and Storage",
     "implant": "",

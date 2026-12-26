@@ -45,7 +45,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action while wielding two weapons or a double weapon, make one attack with each weapon or end, each against a different target.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a standard action while wielding two weapons or a double weapon, make one attack with each weapon or end, each against a different target.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

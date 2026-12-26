@@ -44,7 +44,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a reaction, add your Charisma modifier to your Will Defense until the end of your next turn.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per encounter, as a reaction, add your Charisma modifier to your Will Defense until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "reaction",

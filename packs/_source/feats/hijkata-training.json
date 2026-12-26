@@ -73,7 +73,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per round, when an adjacent enemy damages you in melee, make an unarmed Attack of Opportunity at -5 against it. Once per encounter, when your unarmed Attack of Opportunity damages an enemy, it takes a penalty on attacks equal to your Dexterity modifier (minimum -1) until the end of your next turn. Hijkata Expertise adds a guarded-ally option.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per round, when an adjacent enemy damages you in melee, make an unarmed Attack of Opportunity at -5 against it. Once per encounter, when your unarmed Attack of Opportunity damages an enemy, it takes a penalty on attacks equal to your Dexterity modifier (minimum -1) until the end of your next turn. Hijkata Expertise adds a guarded-ally option.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

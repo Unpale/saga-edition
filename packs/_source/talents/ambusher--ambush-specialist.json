@@ -59,7 +59,7 @@
     "rules": [
       "firstRoundSurprise"
     ],
-    "description": "<p>If you are not surprised, the first combat round counts as a surprise round for your surprise-round talents and feats. During the surprise round, as a free action, name a Prime Target: +2 on attacks against it for the encounter.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>If you are not surprised, the first combat round counts as a surprise round for your surprise-round talents and feats. During the surprise round, as a free action, name a Prime Target: +2 on attacks against it for the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

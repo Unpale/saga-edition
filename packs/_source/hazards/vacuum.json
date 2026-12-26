@@ -35,7 +35,10 @@
         "dc": 10,
         "requires": "",
         "text": "Holds breath for 1 round, giving the hazard -10 on its attack; the DC rises by 2 for each further round.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 10,
+        "dcMore": 2
       }
     ],
     "special": "",

@@ -2,7 +2,7 @@
   "_id": "sagaArmArmSpace0",
   "name": "Armored Space Suit",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-heavy.svg",
   "system": {
     "armorType": "heavy",
     "reflex": 9,

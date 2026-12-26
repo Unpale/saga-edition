@@ -249,15 +249,15 @@ async function turnInto(actor, item, into) {
   return actor.createEmbeddedDocuments("Item", [data]);
 }
 
-/** A hazard set on a creature: fire that catches, at its own attack bonus or at one its maker lends it. */
-async function burn(actor, item, def, token) {
+/** A hazard set on a creature, or on each of several: fire that catches, at its own attack bonus or at one its maker lends it. */
+export async function burn(actor, item, def, token) {
   // (One of its maker's own, a creature's toxin, before the world's and the packs': it is then its maker's attack.)
   const want = String(def.setsHazard ?? "").trim().toLowerCase(), own = token ? (actor.items.find(i => (i.type === "hazard") && (i !== item) && (i.name.trim().toLowerCase() === want)) ?? null) : null;
   const { hazardByName, hazardAttack } = await import("./hazards.mjs"), h = own ?? (token ? await hazardByName(def.setsHazard) : null);
   if ( !h ) return;
   const plain = { name: h.name, img: h.img, uuid: h.uuid, owner: own ? actor.uuid : "", ownerName: own ? actor.name : "", system: h.system.toObject() }, bonus = adds(actor, "hazard.attack", [h.name, item.name]);
   if ( bonus ) plain.system.attack = bonus;
-  return hazardAttack(plain, { tokens: [token] });
+  return hazardAttack(plain, { tokens: [token].flat() });
 }
 
 /** A mount's attack on each enemy it was ridden over this turn. */

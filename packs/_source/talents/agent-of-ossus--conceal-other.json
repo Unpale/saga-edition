@@ -53,7 +53,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Buried Presence and Vanish also affect one willing adjacent ally. Can be taken more than once for one more ally each time.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Buried Presence and Vanish also affect one willing adjacent ally. Can be taken more than once for one more ally each time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

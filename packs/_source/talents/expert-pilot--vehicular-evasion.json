@@ -19,7 +19,7 @@
     "rules": [
       "vehicularEvasion"
     ],
-    "description": "<p>A moving vehicle you pilot takes half damage from an area attack that hits and none from one that misses.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>A moving vehicle you pilot takes half damage from an area attack that hits and none from one that misses.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

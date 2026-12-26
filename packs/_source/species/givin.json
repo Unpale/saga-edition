@@ -209,7 +209,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Str. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Givin.</p><p>Damage Reduction: DR 2 from its shell (species bonus). Deductive Reasoning: may reroll any Knowledge check, keeping the second result. Great Fortitude: +2 species bonus to Fortitude Defense. Vacuum Immunity: immune to vacuum and to inhaled chemicals and poisons.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Str. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Givin.</p><p>Damage Reduction: DR 2 from its shell (species bonus). Deductive Reasoning: may reroll any Knowledge check, keeping the second result. Great Fortitude: +2 species bonus to Fortitude Defense. Vacuum Immunity: immune to vacuum and to inhaled chemicals and poisons.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

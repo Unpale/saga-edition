@@ -2,7 +2,7 @@
   "_id": "sagaEe95a1bfc507",
   "name": "Mechanical Interface Visor",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-tools.svg",
   "system": {
     "category": "Tools",
     "implant": "",

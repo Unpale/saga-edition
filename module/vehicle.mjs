@@ -180,6 +180,8 @@ const V = (key, data) => data ? game.i18n.format(`SAGA.Vehicle.${key}`, data) : 
 const escape = text => foundry.utils.escapeHTML(String(text ?? ""));
 const signed = n => (n >= 0 ? `+${n}` : `${n}`);
 const Msg = () => foundry.documents.ChatMessage.implementation;
+/** So many squares, in words: "1 square", "4 squares". */
+export const squaresText = n => (Number(n) === 1) ? V("soMany.one") : V("soMany.many", { n });
 const speakerOf = actor => Msg().getSpeaker({ actor });
 export const stationName = station => station.label?.trim() || V(`roles.${station.role}`);
 const say = (vehicle, text, more = "") => Msg().create({ speaker: speakerOf(vehicle), content: `<p>${escape(text)}</p>${more}` });
@@ -275,7 +277,8 @@ export function crewNumbers(vehicle, actor) {
   // Unified Squadron: one more for each friend near who flies as they do.
   const squad = n.actor?.system.rules?.has("unifiedSquadron") ? Math.min(R().unified.max, around(vehicle, R().unified.within).filter(x => x.ally && isVehicle(x.actor) && occupantOf(x.actor, "pilot")?.system.rules?.has("unifiedSquadron")).length) : 0;
   if ( squad ) { const skill = n.skill; n.skill = key => skill(key) + ((key === "pilot") ? squad : 0); }
-  n.pilot = n.skill("pilot") + handling + (totals["skill.pilot"] ?? 0) + (totals["skill.all"] ?? 0);
+  // (With what counts as the craft stands now, a heavy load among it: a check made there has it from crewCheck.)
+  n.pilot = n.skill("pilot") + handling + (totals["skill.pilot"] ?? 0) + (totals["skill.all"] ?? 0) + craftRoll(vehicle, ["skill.pilot", "skill.all"], { when: craftWhen(vehicle, { role: "pilot" }) }).bonus;
   // Trained in Pilot, a Pilot check may stand in for the Initiative check.
   n.initiative = (n.trained("pilot") ? Math.max(n.skill("initiative"), n.skill("pilot")) : n.skill("initiative")) + handling + (totals["skill.initiative"] ?? 0) + (totals["skill.all"] ?? 0);
   return n;
@@ -727,7 +730,6 @@ export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra
   // Flown next to a protrusion: every Pilot check is so much harder. (One with no number of its own is told of it: `harder` on what it gives back.)
   const juts = ((skill === "pilot") && !against.length) ? (globalThis.SAGA_groundAt?.(craftToken(vehicle), true) ?? []).filter(g => g.protrudes && (g.pilotDc > 0)).sort((a, b) => b.pilotDc - a.pilotDc)[0] : null, harder = juts?.pilotDc ?? 0;
   if ( harder ) { said.unshift(V("harderBeside", { n: harder, what: juts.name })); if ( dc !== null ) dc += harder; }
-  if ( dc !== null ) said.unshift(V("against", { dc }));
   const flavor = `${title} (${crew.name}, ${vehicle.name})`, actor = crew.actor;
   let message;
   if ( actor?.system?.modifiers ) {
@@ -741,8 +743,12 @@ export async function crewCheck(vehicle, crew, { skill = null, mod = null, extra
     if ( again?.rerolls?.some(r => r.keep !== "better") && (skill === "pilot") && crew.has("flawlessPilot") ) await message.update({ [`flags.${ID}.roll.check.rerolls`]: again.rerolls.map(r => ({ ...r, keep: "better" })) });
   }
   else {
+    // Nobody on record in that seat: the craft's own card, drawn as a character's is (card.mjs).
     const roll = await new foundry.dice.Roll("1d20 + @bonus", { bonus }).evaluate();
-    message = await roll.toMessage({ speaker: speakerOf(vehicle), flavor: `${escape(flavor)}${notes(said)}` });
+    message = await roll.toMessage({ speaker: speakerOf(vehicle), flavor: escape(flavor),
+      flags: { [ID]: { roll: { actor: vehicle.uuid, item: null, name: flavor, total: roll.total, natural: roll.dice[0]?.results?.[0]?.result ?? 0, tags, targets: [], damageKinds: [], history: [], check: null,
+        verdict: (dc === null) ? null : { kind: "dc", dc, line: 0 },
+        card: { title: flavor, sub: vehicle.name, banner: "", crit: false, lines: [...((dc === null) ? [] : [""]), ...said], notes: [], remember: [], mod: bonus, dice: "1d20", attack: false, areaKind: "" } } } } });
   }
   const r = { message, total: message.rolls[0].total, natural: message.rolls[0].dice[0]?.results?.find(x => x.active)?.result ?? 0, pass: null, harder, craft: ((skill === "pilot") && wall) ? vehicle : null };
   return (dc === null) ? r : settle(crew, r, dc);
@@ -933,11 +939,11 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
       return;
     }
     case "pilotCheck": return crewCheck(vehicle, crew, { skill: "pilot", role, extra: crew.handling, title: game.i18n.localize("SAGA.Skill.pilot") });
-    case "move": await state({ moved: true, fullStop: false }); return say(vehicle, V("did.move", { name: vehicle.name, speed: view.speed }));
+    case "move": await state({ moved: true, fullStop: false }); return say(vehicle, V("did.move", { name: vehicle.name, speed: squaresText(view.speed) }));
     case "allOut":
       if ( s.state.allOut ) return state({ allOut: false });
       await state({ allOut: true, moved: true, fullStop: false });
-      return say(vehicle, V("did.allOut", { name: vehicle.name, speed: view.speed * allOutTimes(vehicle, crew.has("fullThrottle") ? R().fullThrottle : R().allOutSpeed) }));
+      return say(vehicle, V("did.allOut", { name: vehicle.name, speed: squaresText(view.speed * allOutTimes(vehicle, crew.has("fullThrottle") ? R().fullThrottle : R().allOutSpeed)) }));
     case "fullStop":
       await state({ fullStop: !s.state.fullStop });
       return say(vehicle, V(s.state.fullStop ? "did.underWay" : "did.fullStop", { name: vehicle.name }));
@@ -973,7 +979,7 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
       if ( s.state.attackRun ) return state({ attackRun: false, shotDue: "" });
       // (The attack at the end of the approach is part of it.)
       await state({ attackRun: true, moved: true, fullStop: false, shotDue: "free" });
-      return say(vehicle, V(crew.has("attackRunAnyLine") ? "did.attackRunFree" : "did.attackRun", { name: vehicle.name, speed: view.speed, attack: signed(R().attackRun.attack), reflex: R().attackRun.reflex }));
+      return say(vehicle, V(crew.has("attackRunAnyLine") ? "did.attackRunFree" : "did.attackRun", { name: vehicle.name, speed: squaresText(view.speed), attack: signed(R().attackRun.attack), reflex: R().attackRun.reflex }));
     case "flyDefensively": {
       if ( s.state.defensive ) return state({ defensive: "" });
       const trained = crew.trained("pilot"), plain = R().defensive, best = R().masterDefensive;
@@ -1135,7 +1141,7 @@ export async function collide(vehicle, crew, target, { hit = true, view = vehicl
   const aboardTakes = Math.max(0, own - view.threshold);
   return roll.toMessage({ speaker: speakerOf(vehicle),
     flavor: `${escape(V("collision", { name: vehicle.name }))}
-      <p class="saga-banner">${escape(V(hit ? "collisionFull" : "collisionHalf", { dealt }))}</p>
+      <p class="saga-banner">${escape(V(hit ? "collisionFull" : rams ? "collisionHalf" : "collisionAvoided", { dealt }))}</p>
       ${notes([V("collisionBoth"), s.cover === "none" ? V("collisionAboardAll", { dealt: own }) : V("collisionAboard", { amount: aboardTakes, threshold: view.threshold }), ...(c.times > 1 ? [V("collisionDoubled")] : []), ...lines])}
       <div class="saga-card-buttons">
         ${target ? `<button type="button" data-saga-apply-damage="full" data-who="targets">${escape(game.i18n.format("SAGA.Damage.applyTargets", { names: target.name }))}</button>` : ""}
@@ -1174,7 +1180,7 @@ async function startFall(vehicle) {
   if ( !token || (up <= rule.first) || !game.combat?.started ) { if ( token && up ) await token.update({ elevation: 0 }); return fall(vehicle); }
   await token.update({ elevation: (up - rule.first) * per });
   await vehicle.setFlag(ID, "falling", { round: game.combat.round });
-  return say(vehicle, V("falling.drops", { name: vehicle.name, n: rule.first, left: up - rule.first }));
+  return say(vehicle, V("falling.drops", { name: vehicle.name, n: squaresText(rule.first), left: squaresText(up - rule.first) }));
 }
 
 /** Each new round, a falling craft drops further; reaching the ground, it hits. Run by the GM. */
@@ -1184,7 +1190,7 @@ async function keepFalling(combat) {
     const vehicle = c.actor, f = vehicle?.flags?.[ID]?.falling;
     if ( !f || (f.round >= combat.round) ) continue;
     const token = craftToken(vehicle), per = token?.parent?.grid.distance || 1, up = token ? Math.floor((token._source.elevation ?? 0) / per) : 0;
-    if ( up > rule.then ) { await token.update({ elevation: (up - rule.then) * per }); await vehicle.setFlag(ID, "falling", { round: combat.round }); await say(vehicle, V("falling.drops", { name: vehicle.name, n: rule.then, left: up - rule.then })); continue; }
+    if ( up > rule.then ) { await token.update({ elevation: (up - rule.then) * per }); await vehicle.setFlag(ID, "falling", { round: combat.round }); await say(vehicle, V("falling.drops", { name: vehicle.name, n: squaresText(rule.then), left: squaresText(up - rule.then) })); continue; }
     if ( token ) await token.update({ elevation: 0 });
     await vehicle.unsetFlag(ID, "falling");
     await fall(vehicle);

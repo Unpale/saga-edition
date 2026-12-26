@@ -6,7 +6,7 @@
   "system": {
     "tree": "Knight's Armor",
     "prerequisites": [],
-    "requirements": "Armor Proficiency with your armor",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -22,13 +22,14 @@
       "armoredDefense",
       "improvedArmoredDefense"
     ],
-    "description": "<p>For Reflex Defense you may use your heroic level plus half your armor bonus (rounded down), or your armor bonus alone, whichever is higher. Counts as Armored Defense and Improved Armored Defense for prerequisites.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>For Reflex Defense you may use your heroic level plus half your armor bonus (rounded down), or your armor bonus alone, whichever is higher. Counts as Armored Defense and Improved Armored Defense for prerequisites.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needArmor": "proficient"
   },
   "effects": [],
   "folder": null,

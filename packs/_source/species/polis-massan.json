@@ -63,7 +63,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Understands, reads and writes Basic and Massan; cannot speak (mute).</p><p>Conditional Bonus Feat: Skill Focus (Treat Injury) if trained in Treat Injury. Darkvision: ignores concealment, including total concealment, from darkness, but sees no colors in total darkness. Limited Telepathy: may use the Telepathy application of Use the Force untrained without being Force-sensitive, needing no check to contact a willing target within 10 squares. Mute: cannot speak; understands but cannot speak languages it learns.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Understands, reads and writes Basic and Massan; cannot speak (mute).</p><p>Conditional Bonus Feat: Skill Focus (Treat Injury) if trained in Treat Injury. Darkvision: ignores concealment, including total concealment, from darkness, but sees no colors in total darkness. Limited Telepathy: may use the Telepathy application of Use the Force untrained without being Force-sensitive, needing no check to contact a willing target within 10 squares. Mute: cannot speak; understands but cannot speak languages it learns.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

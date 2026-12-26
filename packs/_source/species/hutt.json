@@ -77,7 +77,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, +2 Int, -6 Dex. <strong>Size:</strong> Large. <strong>Speed:</strong> 2 squares. <strong>Languages:</strong> Basic, Huttese.</p><p>Force Resistance: +5 to Will Defense against any use of the Use the Force skill. Supreme Stability: cannot be knocked prone. Silver Tongued: may reroll Persuasion checks, keeping the better result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, +2 Int, -6 Dex. <strong>Size:</strong> Large. <strong>Speed:</strong> 2 squares. <strong>Languages:</strong> Basic, Huttese.</p><p>Force Resistance: +5 to Will Defense against any use of the Use the Force skill. Supreme Stability: cannot be knocked prone. Silver Tongued: may reroll Persuasion checks, keeping the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

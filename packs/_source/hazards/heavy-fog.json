@@ -34,7 +34,10 @@
         "dc": 31,
         "requires": "",
         "text": "A copilot warns the pilot of rock formations; +2 dodge bonus to the ship's Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2,
+        "station": "copilot"
       },
       {
         "skill": "pilot",
@@ -49,7 +52,9 @@
         "dc": 21,
         "requires": "",
         "text": "As a standard action, finds a safe route on sensors; +5 circumstance bonus to the ship's Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       }
     ],
     "special": "",

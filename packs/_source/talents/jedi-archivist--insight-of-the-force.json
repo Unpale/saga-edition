@@ -69,7 +69,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>For any Knowledge skill you are not trained in, you may roll Use the Force instead and count as trained. Knowledge rerolls you are entitled to apply to that Use the Force check.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>For any Knowledge skill you are not trained in, you may roll Use the Force instead and count as trained. Knowledge rerolls you are entitled to apply to that Use the Force check.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

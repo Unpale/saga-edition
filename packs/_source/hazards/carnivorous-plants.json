@@ -33,21 +33,26 @@
         "dc": 22,
         "requires": "",
         "text": "As a reaction, is not grabbed by the plant but still takes the damage.",
-        "ends": false
+        "ends": false,
+        "cuts": "rest"
       },
       {
         "skill": "knowledgeLifeSciences",
         "dc": 22,
         "requires": "",
         "text": "Identifies the plant; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "stealth",
         "dc": 27,
         "requires": "",
         "text": "When starting a turn within 3 squares, goes unnoticed by the plant for 1 round.",
-        "ends": false
+        "ends": false,
+        "cuts": "all",
+        "stays": "round"
       }
     ],
     "special": "",

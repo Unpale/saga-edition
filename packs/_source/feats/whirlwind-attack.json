@@ -35,7 +35,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a full-round action, make an area attack with your melee weapon: one attack roll applied to every target within your reach.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a full-round action, make an area attack with your melee weapon: one attack roll applied to every target within your reach.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "fullRound",

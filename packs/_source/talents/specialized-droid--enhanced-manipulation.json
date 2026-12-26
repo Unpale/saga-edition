@@ -115,7 +115,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>You can take 10 on any Dexterity-based skill check, even when threatened or otherwise unable to.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>You can take 10 on any Dexterity-based skill check, even when threatened or otherwise unable to.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

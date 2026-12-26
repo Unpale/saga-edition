@@ -48,7 +48,7 @@
     "rules": [
       "totalConcealment"
     ],
-    "description": "<p>Anything that would give you concealment gives you total concealment instead.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>Anything that would give you concealment gives you total concealment instead.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

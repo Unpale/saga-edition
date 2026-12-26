@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>A successful attack of opportunity against a target leaving your threatened area stops its movement and ends its action.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>A successful attack of opportunity against a target leaving your threatened area stops its movement and ends its action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

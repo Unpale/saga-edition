@@ -34,7 +34,10 @@
         "dc": 15,
         "requires": "",
         "text": "Avoids the collision. The DC is 2 higher for each round between the alarm and the check.",
-        "ends": false
+        "ends": false,
+        "cuts": "all",
+        "dcMore": 2,
+        "dcMoreFor": "Rounds since the alarm"
       }
     ],
     "special": "",

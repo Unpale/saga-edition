@@ -69,7 +69,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+5 Reflex Defense against Grab and Grapple attacks and +5 on opposed Grapple checks. Objects you hold or carry get +5 Reflex Defense when attacked.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+5 Reflex Defense against Grab and Grapple attacks and +5 on opposed Grapple checks. Objects you hold or carry get +5 Reflex Defense when attacked.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

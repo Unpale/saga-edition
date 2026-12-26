@@ -41,7 +41,7 @@
     ],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Use your Use the Force modifier in place of Treat Injury, and count as trained in Treat Injury for this. Treat Injury rerolls apply to the Use the Force check.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Use your Use the Force modifier in place of Treat Injury, and count as trained in Treat Injury for this. Treat Injury rerolls apply to the Use the Force check.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

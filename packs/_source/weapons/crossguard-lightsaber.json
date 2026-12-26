@@ -2,7 +2,7 @@
   "_id": "sagaW49c6f3adbcd",
   "name": "Crossguard Lightsaber",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/lightsaber-cross.svg",
   "system": {
     "group": "Lightsabers",
     "damage": "2d8",

@@ -457,7 +457,7 @@
           }
         ],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Yuuzhan Vong.</p><p>Biotech Proficiency: no penalties when wielding Yuuzhan Vong biotech. Force Immunity: cannot take Force Sensitivity, make Use the Force checks or gain Force Points, and is immune to Force effects that target Will Defense. Primitive: does not get Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats. Weapon Familiarity: treats the amphistaff as a simple melee weapon instead of exotic.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Yuuzhan Vong.</p><p>Biotech Proficiency: no penalties when wielding Yuuzhan Vong biotech. Force Immunity: cannot take Force Sensitivity, make Use the Force checks or gain Force Points, and is immune to Force effects that target Will Defense. Primitive: does not get Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats. Weapon Familiarity: treats the amphistaff as a simple melee weapon instead of exotic.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -668,7 +668,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -704,7 +704,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -740,7 +740,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -776,7 +776,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -814,7 +814,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -871,7 +871,7 @@
         "rules": [
           "biotechAdept"
         ],
-        "description": "<p>Reroll Treat Injury checks to repair or modify biotech objects; the reroll stands.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Reroll Treat Injury checks to repair or modify biotech objects; the reroll stands.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1006,7 +1006,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Once per encounter, as a standard action, give a willing adjacent living creature an implant granting +1 equipment bonus on attack rolls until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per encounter, as a standard action, give a willing adjacent living creature an implant granting +1 equipment bonus on attack rolls until the encounter ends.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1064,7 +1064,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Once per encounter, as a standard action, give a willing adjacent living creature an implant granting +1 die of damage on melee hits until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per encounter, as a standard action, give a willing adjacent living creature an implant granting +1 die of damage on melee hits until the encounter ends.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1085,7 +1085,7 @@
       "_id": "9c83635b35361310",
       "name": "Shaper Hand",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-bio.svg",
       "system": {
         "category": "Bio-Implants",
         "implant": "bioImplant",
@@ -1145,7 +1145,7 @@
       "_id": "8f6c69c5aa8c1637",
       "name": "Comlink, Short-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",

@@ -12,7 +12,7 @@
     "rules": [
       "armorMastery"
     ],
-    "description": "<p>The maximum Dexterity bonus of armor you are proficient with improves by 1.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>The maximum Dexterity bonus of armor you are proficient with improves by 1.</p>",
     "modifiers": [],
     "maxUses": 1,
     "usedCount": 0,

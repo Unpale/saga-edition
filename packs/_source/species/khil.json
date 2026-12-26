@@ -166,7 +166,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int, +2 Cha, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Khilese.</p><p>Cooperative Spirit: may Aid Another on an adjacent ally's skill check as a Swift Action, and adjacent allies may aid it the same way (Climb, Endurance, Gather Information, Jump, Knowledge, Mechanics, Pilot, Ride, Survival, Swim, Treat Injury, Use Computer). Dependable Worker: once per encounter, may treat one check with those skills as taking 10, after rolling but before the result is known. Self-Sustaining: immune to starvation except in sterile environments.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, +2 Cha, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Khilese.</p><p>Cooperative Spirit: may Aid Another on an adjacent ally's skill check as a Swift Action, and adjacent allies may aid it the same way (Climb, Endurance, Gather Information, Jump, Knowledge, Mechanics, Pilot, Ride, Survival, Swim, Treat Injury, Use Computer). Dependable Worker: once per encounter, may treat one check with those skills as taking 10, after rolling but before the result is known. Self-Sustaining: immune to starvation except in sterile environments.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

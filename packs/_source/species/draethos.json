@@ -80,7 +80,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Draethos.</p><p>Bonus Feat: Weapon Proficiency (Advanced Melee Weapons). Low-Light Vision: ignores concealment (not total concealment) from darkness. Natural Armor: +1 natural armor bonus to Reflex Defense. Natural Telepath: +5 species bonus on Use the Force checks to use Telepathy, and may use Telepathy untrained even without Force Sensitivity.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Draethos.</p><p>Bonus Feat: Weapon Proficiency (Advanced Melee Weapons). Low-Light Vision: ignores concealment (not total concealment) from darkness. Natural Armor: +1 natural armor bonus to Reflex Defense. Natural Telepath: +5 species bonus on Use the Force checks to use Telepathy, and may use Telepathy untrained even without Force Sensitivity.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

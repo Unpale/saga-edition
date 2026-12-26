@@ -33,14 +33,19 @@
         "dc": 27,
         "requires": "",
         "text": "While being choked, takes only half damage and no condition track movement for 1 round.",
-        "ends": false
+        "ends": false,
+        "cuts": "half",
+        "noSteps": true
       },
       {
         "skill": "knowledgeLifeSciences",
         "dc": 22,
         "requires": "",
         "text": "Identifies the vines; the character and allies get +1 circumstance bonus to Reflex Defense against them.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 1,
+        "who": "allies"
       }
     ],
     "special": "",

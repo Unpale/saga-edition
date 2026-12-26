@@ -2,7 +2,7 @@
   "_id": "sagaA3b4d2b417ee",
   "name": "Model 210 Personal Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-medium.svg",
   "system": {
     "armorType": "medium",
     "reflex": 7,

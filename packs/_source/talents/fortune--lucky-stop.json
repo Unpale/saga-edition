@@ -30,7 +30,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a reaction, negate the damage of one attack that would reduce you to 0 hit points.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a reaction, negate the damage of one attack that would reduce you to 0 hit points.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

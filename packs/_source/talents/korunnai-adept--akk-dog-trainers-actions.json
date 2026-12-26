@@ -98,7 +98,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you attack as a standard action, choose one: Attack in Concert (with your akk dog next to the target, a hit deals 1d6 + its Strength modifier more, piercing), Fall Upon Prey (your dog charges as well; both attacks have -5, in place of the charge's bonus) or Paired Maul (if you hit, your dog has +2 competence on its next attack against that target).</p><p><em>Attack in Concert and Paired Maul have buttons; Fall Upon Prey is an order on the Followers tab.</em></p>",
+    "description": "<p>When you attack as a standard action, choose one: Attack in Concert (with your akk dog next to the target, a hit deals 1d6 + its Strength modifier more, piercing), Fall Upon Prey (your dog charges as well; both attacks have -5, in place of the charge's bonus) or Paired Maul (if you hit, your dog has +2 competence on its next attack against that target).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

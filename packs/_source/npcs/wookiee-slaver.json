@@ -598,7 +598,7 @@
             "persistent": true
           }
         ],
-        "description": "<p><strong>Ability modifiers:</strong> +4 Str, +2 Con, -2 Dex, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Shyriiwook; understands Basic but cannot speak it.</p><p>Expert Climber: may take 10 on Climb even when distracted or threatened. Extraordinary Recuperation: regains hit points from natural healing at double the normal rate. Intimidating Presence: may reroll Persuasion checks to intimidate, keeping the second result. Rage: once per day as a swift action, +2 rage bonus on melee attack and damage rolls for 5 + Con modifier rounds; cannot use patient skills such as Mechanics, Stealth or Use the Force; afterwards -1 persistent condition step until 10 minutes of rest. Weapon Familiarity: treats the bowcaster as a rifle and the ryyk blade as an advanced melee weapon.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> +4 Str, +2 Con, -2 Dex, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Shyriiwook; understands Basic but cannot speak it.</p><p>Expert Climber: may take 10 on Climb even when distracted or threatened. Extraordinary Recuperation: regains hit points from natural healing at double the normal rate. Intimidating Presence: may reroll Persuasion checks to intimidate, keeping the second result. Rage: once per day as a swift action, +2 rage bonus on melee attack and damage rolls for 5 + Con modifier rounds; cannot use patient skills such as Mechanics, Stealth or Use the Force; afterwards -1 persistent condition step until 10 minutes of rest. Weapon Familiarity: treats the bowcaster as a rifle and the ryyk blade as an advanced melee weapon.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -647,7 +647,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -687,7 +687,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -766,7 +766,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -824,7 +824,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -862,7 +862,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -900,7 +900,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -938,7 +938,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -991,7 +991,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1048,7 +1048,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you score a critical hit you gain a free standard action, which must be used before your turn ends.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+        "description": "<p>When you score a critical hit you gain a free standard action, which must be used before your turn ends.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1078,7 +1078,7 @@
       "_id": "3b99225ba5426bec",
       "name": "Battle Armor",
       "type": "armor",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/saga-edition/icons/items/armor-medium.svg",
       "system": {
         "armorType": "medium",
         "reflex": 8,
@@ -1134,7 +1134,7 @@
       "_id": "35f4c3c3fabc5ce4",
       "name": "Bowcaster",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/bowcaster.svg",
       "system": {
         "group": "Bowcaster",
         "damage": "3d10",
@@ -1207,7 +1207,7 @@
       "_id": "36543364466ad60c",
       "name": "Stun Baton",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/baton.svg",
       "system": {
         "group": "Simple Weapons",
         "damage": "1d6",

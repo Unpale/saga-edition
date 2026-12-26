@@ -2,7 +2,7 @@
   "_id": "sagaEd4c756a8fd6",
   "name": "Mandalorian Jet Pack",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-survival.svg",
   "system": {
     "category": "Survival",
     "implant": "",

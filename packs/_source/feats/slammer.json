@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Small or larger, 2 or more appendages",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -75,7 +75,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a standard action, make a melee attack slamming two appendages together; on a hit deal unarmed damage with double your Strength bonus. If it exceeds the damage threshold, the target gains a persistent condition removed only by 8 hours of rest or a DC 20 Treat Injury check. With Crush, +1 die.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a standard action, make a melee attack slamming two appendages together; on a hit deal unarmed damage with double your Strength bonus. If it exceeds the damage threshold, the target gains a persistent condition removed only by 8 hours of rest or a DC 20 Treat Injury check. With Crush, +1 die.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "standard",
@@ -88,7 +88,11 @@
       "wis": 0,
       "cha": 0
     },
-    "needBody": "droid"
+    "needBody": "droid",
+    "needSize": "small",
+    "needSystems": [
+      "@appendage x2"
+    ]
   },
   "effects": [],
   "folder": null,

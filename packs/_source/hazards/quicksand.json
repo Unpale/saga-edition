@@ -33,14 +33,18 @@
         "dc": 23,
         "requires": "",
         "text": "Spots the quicksand in advance; +5 circumstance bonus to Reflex Defense against it (stacks with Survival).",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "survival",
         "dc": 23,
         "requires": "",
         "text": "Finds its edges; +5 circumstance bonus to Reflex Defense against it (stacks with Perception).",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "swim",

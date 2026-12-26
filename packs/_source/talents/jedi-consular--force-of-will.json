@@ -69,7 +69,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+2 insight bonus to Will Defense. As a swift action, spend a Force Point to give allies within 6 squares +2 insight to Will Defense for the encounter while they stay within 6 squares and you stay conscious.</p><p><em>Applied automatically. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>+2 insight bonus to Will Defense. As a swift action, spend a Force Point to give allies within 6 squares +2 insight to Will Defense for the encounter while they stay within 6 squares and you stay conscious.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

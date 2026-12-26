@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, remove one mind-affecting or fear effect from an ally within 12 squares and in sight; it also gains bonus hit points equal to 10 + your class level.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, remove one mind-affecting or fear effect from an ally within 12 squares and in sight; it also gains bonus hit points equal to 10 + your class level.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -2,7 +2,7 @@
   "_id": "sagaW695d99690e5",
   "name": "Aurial Blaster",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol.svg",
   "system": {
     "group": "Aurial Blaster",
     "damage": "3d6",
@@ -57,13 +57,12 @@
         "modifiers": [
           {
             "target": "skill.perception",
-            "value": -5,
-            "condition": "deafened by an aurial blaster",
-            "group": "",
-            "useSkill": ""
+            "value": -5
           }
         ],
-        "action": ""
+        "action": "",
+        "trigger": "hit",
+        "triggerDefense": "fortitude"
       }
     ],
     "rules": [],

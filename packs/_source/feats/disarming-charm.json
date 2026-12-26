@@ -75,7 +75,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>After you change a target's attitude with Persuasion, you gain a +2 circumstance bonus on Deception and Persuasion checks against it for 24 hours.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>After you change a target's attitude with Persuasion, you gain a +2 circumstance bonus on Deception and Persuasion checks against it for 24 hours.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

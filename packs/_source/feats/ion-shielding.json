@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Droid and Strength 13, or Cyborg Hybrid and Constitution 13",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -40,10 +40,15 @@
     "needScores": {
       "str": 13,
       "dex": 0,
-      "con": 13,
+      "con": 0,
       "int": 0,
       "wis": 0,
       "cha": 0
+    },
+    "needBody": "droid",
+    "needInstead": {
+      "body": "cyborg",
+      "con": 13
     }
   },
   "effects": [],

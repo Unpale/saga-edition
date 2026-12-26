@@ -35,9 +35,9 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Hold Breath: 25 x Constitution score rounds before Endurance checks",
+        "target": "breath.times",
+        "value": 24,
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -52,7 +52,7 @@
         "used": 0,
         "when": [],
         "action": "",
-        "skillUse": "endurance-hold-breath"
+        "skillUse": ""
       },
       {
         "target": "defense.fortitude",
@@ -106,7 +106,7 @@
         "bottomAttitude": "friendly"
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Falleen.</p><p>Hold Breath: can hold its breath for 25 x its Constitution score rounds before Endurance checks are needed. Pheromones: Standard Action special attack against an adjacent creature (bonus = character level + Charisma modifier) against Fortitude Defense; a hit moves the target -1 step on the condition track, and a target reduced to -5 steps becomes Friendly instead of unconscious. A miss makes the target immune for 24 hours. Works as an inhaled poison, once per round per creature, not on Hostile creatures. Pheromone Acclimation: +5 species bonus to Fortitude Defense against other Falleen pheromones.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Falleen.</p><p>Hold Breath: can hold its breath for 25 x its Constitution score rounds before Endurance checks are needed. Pheromones: Standard Action special attack against an adjacent creature (bonus = character level + Charisma modifier) against Fortitude Defense; a hit moves the target -1 step on the condition track, and a target reduced to -5 steps becomes Friendly instead of unconscious. A miss makes the target immune for 24 hours. Works as an inhaled poison, once per round per creature, not on Hostile creatures. Pheromone Acclimation: +5 species bonus to Fortitude Defense against other Falleen pheromones.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -2,7 +2,7 @@
   "_id": "sagaWded2d0abf78",
   "name": "Magna Caster",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/crossbow.svg",
   "system": {
     "group": "Magna Caster",
     "damage": "3d8",

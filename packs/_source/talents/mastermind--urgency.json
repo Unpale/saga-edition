@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, spend three swift actions on consecutive turns to give all allies in sight +2 speed until the start of your next turn after the third.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, spend three swift actions on consecutive turns to give all allies in sight +2 speed until the start of your next turn after the third.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

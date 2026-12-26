@@ -2,7 +2,7 @@
   "_id": "sagaW89acd839e38",
   "name": "Energy Ball",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/grenade.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "2d8",

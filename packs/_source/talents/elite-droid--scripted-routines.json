@@ -71,7 +71,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each: use an attack-modifying feat or talent one action faster; apply Independent Spirit a second time; or in combat add half your class level to one trained skill check taking a standard action or less.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each: use an attack-modifying feat or talent one action faster; apply Independent Spirit a second time; or in combat add half your class level to one trained skill check taking a standard action or less.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

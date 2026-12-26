@@ -142,7 +142,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -200,7 +200,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -408,7 +408,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you Charge you gain an extra +2 on the melee attack roll, and on a hit deal extra damage equal to half your level.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>When you Charge you gain an extra +2 on the melee attack roll, and on a hit deal extra damage equal to half your level.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -426,7 +426,7 @@
       "_id": "b8ff6927a5ee9f5d",
       "name": "Subcutaneous Comlink",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-cybernetics.svg",
       "system": {
         "category": "Advanced Cybernetics",
         "implant": "cybernetic",
@@ -517,7 +517,7 @@
       "_id": "UBqO2UmEU7Jnx5gB",
       "name": "Combat Jumpsuit",
       "type": "armor",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/saga-edition/icons/items/armor-light.svg",
       "system": {
         "armorType": "light",
         "reflex": 4,

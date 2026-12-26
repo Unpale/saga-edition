@@ -30,7 +30,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+5 circumstance bonus on Perception checks against a target you have concealment from.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+5 circumstance bonus on Perception checks against a target you have concealment from.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

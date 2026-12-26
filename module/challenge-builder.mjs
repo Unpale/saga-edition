@@ -39,6 +39,8 @@ const TRY = ["closeCall", "extreme", "recovery", "second", "antagonist", "catast
 
 class ChallengeBuilder extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = { id: "saga-challenges", classes: ["saga", "saga-attack", "saga-encounter", "saga-builder"], tag: "div", window: { icon: "fa-solid fa-list-check", resizable: true, title: "SAGA.Challenge.builder" }, position: { width: 960, height: 760 } };
+  /** Opened on what is saved; one of them, or a new one, is chosen first. */
+  chosen = false;
   at = 0; #run = 0; #timer = null; #busy = Promise.resolve();
 
   get #state() { const st = kept(); if ( !st.list.length ) st.list.push(wholeChallenge({}, this.#level(st))); if ( !st.list.some(e => e.id === st.now) ) st.now = st.list[0].id; return st; }
@@ -49,7 +51,9 @@ class ChallengeBuilder extends foundry.applications.api.ApplicationV2 {
 
   /** @override */
   async _renderHTML() {
-    const st = this.#state, ch = st.list.find(e => e.id === st.now);
+    const st = this.#state, ch = st.list.find(e => e.id === st.now), saved = st.list.filter(touched);
+    if ( !this.chosen && saved.length ) return `<div class="library"><ul>${saved.map(e => `<li><button type="button" data-pick="${e.id}"><b>${esc(e.name || T("unnamed"))}</b><small>${esc(T("cl"))} ${e.cl} · ${esc(T("needs", { n: e.need }))}</small>${e.stages[0]?.goal ? `<span>${esc(e.stages[0].goal)}</span>` : ""}</button></li>`).join("")}</ul><div class="chips">${chip(false, "data-new", esc(T("new")), " act")}${chip(false, "data-ready", esc(T("ready")), " act")}</div></div>`;
+    this.chosen = true;
     this.at = Math.min(this.at, ch.stages.length - 1);
     const stage = ch.stages[this.at], foe = foeOf(stage.fx), fights = (game.settings.get(ID, "encounters")?.list ?? []).filter(e => e.name || e.foes?.length), heroes = this.#heroes(st), xp = ch.lose.fight ? 0 : C.challengeXp(ch);
     const pick = (name, list, now, more = "") => `<select data-f="${name}" ${more}>${list.map(([v, l]) => `<option value="${esc(v)}"${(String(v) === String(now)) ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
@@ -69,7 +73,7 @@ class ChallengeBuilder extends foundry.applications.api.ApplicationV2 {
       containment: () => text(`fx.${k}.every`, x.every, T("roundIs")), timed: () => `${num(`fx.${k}.rounds`, x.rounds, 1, 30)}<small>${esc(T("rounds"))}</small>${text(`fx.${k}.line`, x.line, T("whyHurry"))}`
     })[k]?.() ?? "";
     return `<div class="enc"><div class="left">
-      <div class="chips tabs">${st.list.map(e => chip(e.id === ch.id, `data-pick="${e.id}"`, esc(e.name || T("unnamed")))).join("")}${chip(false, "data-new", esc(T("new")), " act")}${chip(false, "data-ready", esc(T("ready")), " act")}</div>
+      <div class="chips tabs">${st.list.filter(e => (e.id === ch.id) || touched(e)).map(e => chip(e.id === ch.id, `data-pick="${e.id}"`, esc(e.name || T("unnamed")))).join("")}${chip(false, "data-new", esc(T("new")), " act")}${chip(false, "data-ready", esc(T("ready")), " act")}</div>
       <div class="nameline">${text("name", ch.name, T("name"))}
         <button type="button" class="fold" data-copy aria-label="${esc(T("copy"))}" data-tooltip="${esc(T("copy"))}"><i class="fa-solid fa-copy" inert></i></button><button type="button" class="fold" data-del aria-label="${esc(T("remove"))}" data-tooltip="${esc(T("remove"))}"><i class="fa-solid fa-trash" inert></i></button></div>
       <div class="chips"><small>${esc(T("cl"))}</small>${num("cl", ch.cl, 1, 20)}<span class="gap"></span>${R().successes.map((n, i) => chip(ch.need === n, `data-need="${n}"`, `${esc(T(`length.${i}`))} <small>${esc(T("needs", { n }))}</small>`)).join("")}</div>
@@ -79,7 +83,7 @@ class ChallengeBuilder extends foundry.applications.api.ApplicationV2 {
       <h4>${esc(T("pictures"))}</h4><div class="reel">${ch.pics.map((p, i) => `<span><button type="button" class="${(stage.img ? (stage.img === p) : (!this.at && !i)) ? "on" : ""}" data-pic="${i}" data-tooltip="${esc(T("opensWith"))}"><img src="${esc(p)}" alt=""></button><button type="button" class="fold" data-pic-del="${i}" aria-label="${esc(T("remove"))}"><i class="fa-solid fa-xmark" inert></i></button></span>`).join("")}${chip(false, "data-pic-new", esc(T("addPic")), " act")}</div>
       <h4>${esc(T("ways"))}</h4><ul class="skills">${stage.skills.map((s, i) => `<li data-skill="${i}">${pick("skill", skills, s.skill)}${pick("how", hows, s.how)}${(s.how === "dc") ? num("dc", s.dc, 0, 80) : (s.how === "roll") ? pick("vs", [["", "–"], ...skills], s.vs) : ""}${text("line", s.line, T("wayLine"))}<button type="button" class="fold" data-skill-del aria-label="${esc(T("remove"))}"><i class="fa-solid fa-xmark" inert></i></button></li>`).join("")}</ul><div class="chips">${chip(false, "data-skill-new", esc(T("addWay")), " act")}</div>
       <h4>${esc(T("twists"))}</h4><div class="chips">${Object.keys(R().fx).map(k => chip(k in stage.fx, `data-fx="${k}" data-tooltip="${esc(`${T(`fx.${k}.tip`)} ${T(`fx.${k}.use`)}`)}"`, esc(T(`fx.${k}.name`)))).join("")}</div>
-      <ul class="fxset">${Object.entries(stage.fx).map(([k, x]) => { const f = F(k, x); return `<li><b>${esc(T(`fx.${k}.name`))}</b><p>${esc(T(`fx.${k}.tip`))} <small>${esc(T(`fx.${k}.use`))}</small></p>${f ? `<div class="line">${f}</div>` : ""}</li>`; }).join("")}</ul></div>
+      <ul class="fxset">${Object.entries(stage.fx).map(([k, x]) => { const f = F(k, x); return f ? `<li><b>${esc(T(`fx.${k}.name`))}</b><div class="line">${f}</div></li>` : ""; }).join("")}</ul></div>
       <div class="right"><h4>${esc(T("crew"))}</h4><div class="chips party">${this.#everyone(st).map(a => chip(!st.out.includes(a.id), `data-hero="${a.id}"`, esc(a.name))).join("")}${chip(false, "data-add-hero", esc(T("addHero")), " act")}</div>
       <h4>${esc(T("chances"))}</h4><div class="toll">${heroes.length ? "" : `<p class="none">${esc(T("noHeroes"))}</p>`}</div>
       <h4>${esc(T("ifWon"))}</h4>${area("win.text", ch.win.text, T("winText"))}
@@ -93,7 +97,7 @@ class ChallengeBuilder extends foundry.applications.api.ApplicationV2 {
   _replaceHTML(result, content) {
     const tops = [".left", ".right"].map(s => content.querySelector(s)?.scrollTop ?? 0), was = content.contains(document.activeElement) ? document.activeElement : null, where = was?.dataset?.f ? [was.dataset.f, was.closest("[data-skill]")?.dataset.skill] : null;
     content.innerHTML = result;
-    [".left", ".right"].forEach((s, i) => { content.querySelector(s).scrollTop = tops[i]; });
+    [".left", ".right"].forEach((s, i) => { const el = content.querySelector(s); if ( el ) el.scrollTop = tops[i]; });
     if ( where ) content.querySelector(`${where[1] ? `[data-skill="${where[1]}"] ` : ""}[data-f="${where[0]}"]`)?.focus();
     const on = (sel, fn, type = "click") => content.querySelectorAll(sel).forEach(el => el.addEventListener(type, () => fn(el))), pickFrom = async (...a) => (await import("./picker.mjs")).pickFrom(...a);
     on("[data-f]", el => {
@@ -104,15 +108,15 @@ class ChallengeBuilder extends foundry.applications.api.ApplicationV2 {
         foundry.utils.setProperty(root, rest, value);
       }, (el.tagName === "SELECT") || (el.type === "number") || ["name", "stage.title"].includes(path));
     }, "change");
-    on("[data-pick]", el => { this.at = 0; this.#change((c, s, st) => { st.now = el.dataset.pick; }); });
-    const add = make => { this.at = 0; return this.#change((c, s, st) => { const n = make(c, st); st.list = st.list.filter(touched); st.list.push(n); st.now = n.id; }); };
+    on("[data-pick]", el => { this.at = 0; this.chosen = true; this.#change((c, s, st) => { st.now = el.dataset.pick; }); });
+    const add = make => { this.at = 0; this.chosen = true; return this.#change((c, s, st) => { const n = make(c, st); st.list = st.list.filter(touched); st.list.push(n); st.now = n.id; }); };
     on("[data-new]", () => add((c, st) => wholeChallenge({}, this.#level(st))));
     on("[data-copy]", () => add(c => ({ ...clone(c), id: foundry.utils.randomID(8), name: T("copyOf", { name: c.name || T("unnamed") }) })));
     on("[data-ready]", async () => { const got = await pickFrom(READY.map((r, i) => ({ id: String(i), name: r.name, img: "icons/svg/clockwork.svg", words: `${T("needs", { n: r.need })} · ${r.stages[0].goal}` })), { title: T("ready") }); if ( got ) add((c, st) => wholeChallenge(READY[Number(got.id)], this.#level(st))); });
     on("[data-del]", async () => {
       const st = this.#state, ch = st.list.find(e => e.id === st.now);
       if ( !(await foundry.applications.api.DialogV2.confirm({ window: { title: T("remove") }, content: `<p>${esc(ch.name || T("unnamed"))}</p>`, rejectClose: false })) ) return;
-      this.at = 0; this.#change((c, s, now) => { now.list = now.list.filter(e => e.id !== ch.id); });
+      this.at = 0; this.chosen = false; this.#change((c, s, now) => { now.list = now.list.filter(e => e.id !== ch.id); });
     });
     on("[data-pic-new]", () => pickPicture(path => this.#change(ch => { if ( !ch.pics.includes(path) ) ch.pics.push(path); })));
     on("[data-pic]", el => this.#change((ch, stage) => { const p = ch.pics[Number(el.dataset.pic)]; stage.img = (stage.img === p) ? "" : p; }));
@@ -139,7 +143,7 @@ class ChallengeBuilder extends foundry.applications.api.ApplicationV2 {
     on("[data-secret]", () => this.#change(ch => { ch.secret = true; }));
     on("[data-open-game]", () => this.#change(ch => { ch.secret = false; }));
     on("[data-start]", async () => { await this.#busy; const st = this.#state, was = running()?.id; await begin(st.list.find(e => e.id === st.now), this.#heroes(st)); if ( running() && (running().id !== was) ) this.close(); });
-    content.querySelector(".toll").addEventListener("click", event => { const k = event.target.closest("[data-try]")?.dataset.try; if ( k ) this.#change((ch, stage) => { const has = k in stage.fx; for ( const s of ch.stages ) s.fx = fxWith(s.fx, k, !has); }); });
+    content.querySelector(".toll")?.addEventListener("click", event => { const k = event.target.closest("[data-try]")?.dataset.try; if ( k ) this.#change((ch, stage) => { const has = k in stage.fx; for ( const s of ch.stages ) s.fx = fxWith(s.fx, k, !has); }); });
     this.#soon();
   }
 

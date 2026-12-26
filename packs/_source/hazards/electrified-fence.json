@@ -35,7 +35,9 @@
         "dc": 21,
         "requires": "",
         "text": "Tumbles away; +5 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "jump",

@@ -66,7 +66,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, take 10 on one trained skill check even when rushed, unless the skill forbids it. Alternatively, take 20 on a trained skill in half the normal time.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per encounter, take 10 on one trained skill check even when rushed, unless the skill forbids it. Alternatively, take 20 on a trained skill in half the normal time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

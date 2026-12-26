@@ -34,7 +34,9 @@
         "dc": 22,
         "requires": "",
         "text": "Controls breathing; +2 circumstance bonus to Fortitude Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       }
     ],
     "special": "",

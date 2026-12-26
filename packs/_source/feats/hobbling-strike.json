@@ -59,7 +59,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Whenever you would deal extra damage from Sneak Attack, Rapid Shot or Rapid Strike, you may instead reduce the target's speed by 1 square until the end of the encounter.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Whenever you would deal extra damage from Sneak Attack, Rapid Shot or Rapid Strike, you may instead reduce the target's speed by 1 square until the end of the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

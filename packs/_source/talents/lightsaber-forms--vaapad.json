@@ -42,7 +42,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>With a lightsaber you score a critical hit on a natural 19 or 20. A natural 19 that misses is not a critical hit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With a lightsaber you score a critical hit on a natural 19 or 20. A natural 19 that misses is not a critical hit.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

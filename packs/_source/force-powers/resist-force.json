@@ -141,7 +141,8 @@
         ],
         "insteadOf": true,
         "optional": true,
-        "staysChosen": true
+        "staysChosen": true,
+        "inForce": "{n} Fortitude Defense"
       },
       {
         "label": "Will Defense",
@@ -161,7 +162,8 @@
         ],
         "insteadOf": true,
         "optional": true,
-        "staysChosen": true
+        "staysChosen": true,
+        "inForce": "{n} Will Defense"
       },
       {
         "label": "Force Point: Reflex and Fortitude Defense",
@@ -190,7 +192,8 @@
         ],
         "insteadOf": true,
         "cost": "forcePoint",
-        "staysChosen": true
+        "staysChosen": true,
+        "inForce": "{n} Reflex and Fortitude Defense"
       },
       {
         "label": "Force Point: Reflex and Will Defense",
@@ -219,7 +222,8 @@
         ],
         "insteadOf": true,
         "cost": "forcePoint",
-        "staysChosen": true
+        "staysChosen": true,
+        "inForce": "{n} Reflex and Will Defense"
       },
       {
         "label": "Force Point: Fortitude and Will Defense",
@@ -248,14 +252,16 @@
         ],
         "insteadOf": true,
         "cost": "forcePoint",
-        "staysChosen": true
+        "staysChosen": true,
+        "inForce": "{n} Fortitude and Will Defense"
       }
     ],
     "description": "<p>Shields you against Force powers by raising one of your Defenses, chosen when used, until your next turn begins.</p>",
     "maintain": "swift",
     "maintainHurt": true,
     "selfOnly": true,
-    "range": 0
+    "range": 0,
+    "usualLabel": "Reflex Defense"
   },
   "effects": [],
   "folder": null,

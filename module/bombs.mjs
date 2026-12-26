@@ -30,9 +30,9 @@ const packsOf = actor => actor.items.filter(i => (i.system.effects ?? []).some(e
 export async function makeBomb(actor, item) {
   const have = packsOf(actor).reduce((n, i) => n + (i.system.quantity ?? 1), 0), tech = actor.system.rules?.has("techSpecialist");
   const got = await foundry.applications.api.DialogV2.prompt({ window: { title: B("make"), icon: "fa-solid fa-bomb" }, classes: ["saga", "saga-roll-window"], position: { width: 420 }, rejectClose: false,
-    content: `<div class="saga-roll-dialog"><p class="hint">${escape(B("hint", { have }))}</p>
-      <h4>${escape(B("packs"))}</h4><div class="chips">${DICE.map((d, i) => `<span class="saga-chip step"><span>${escape(B(`die.${d}`))}</span><input type="number" name="${d}" min="0" max="5" step="1" value="${i ? 0 : 2}"></span>`).join("")}</div>
-      <div class="chips"><label class="saga-chip"><input type="checkbox" name="timer"><span>${escape(B("timer"))} <small>DC ${SAGA.packBomb.timerDc - (tech ? 5 : 0)}</small></span></label></div></div>`,
+    content: `<div class="saga-roll-dialog saga-attack saga-set-charge saga-bomb"><p class="hint">${escape(B("hint", { have }))}</p>
+      <h4>${escape(B("packs"))}</h4>${DICE.map((d, i) => `<div class="form-group"><label>${escape(B(`die.${d}`))}</label><div class="form-fields"><input type="number" name="${d}" min="0" max="5" step="1" value="${i ? 0 : 2}"></div></div>`).join("")}
+      <h4>${escape(B("detonator"))}</h4><div class="chips"><label class="saga-chip"><input type="checkbox" name="timer"><span>${escape(B("timer"))} <small>DC ${SAGA.packBomb.timerDc - (tech ? 5 : 0)}</small></span></label></div></div>`,
     ok: { label: B("makeButton"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object } });
   if ( !got ) return;
   const counts = Object.fromEntries(DICE.map(d => [d, Math.max(0, Math.floor(Number(got[d]) || 0))])), packs = DICE.reduce((n, d) => n + counts[d], 0);
@@ -74,7 +74,7 @@ export async function armBomb(actor, item) {
   let damage = bomb.damage;
   if ( extras.length ) {
     const got = await foundry.applications.api.DialogV2.prompt({ window: { title: item.name, icon: "fa-solid fa-bomb" }, classes: ["saga", "saga-roll-window"], rejectClose: false,
-      content: `<div class="saga-roll-dialog"><p>${escape(B("extra"))}</p><div class="chips">${extras.map((e, i) => `<label class="saga-chip"><input type="checkbox" name="${i}"><span>${escape(e.short)} <small>+${e.value}d</small></span></label>`).join("")}</div></div>`,
+      content: `<div class="saga-roll-dialog saga-attack saga-set-charge saga-bomb"><p>${escape(B("extra"))}</p><div class="chips">${extras.map((e, i) => `<label class="saga-chip"><input type="checkbox" name="${i}"><span>${escape(e.short)} <small>+${e.value}d</small></span></label>`).join("")}</div></div>`,
       ok: { label: B("arm"), callback: (event, button) => [...button.form.querySelectorAll("input:checked")].map(i => extras[Number(i.name)]) } });
     if ( !got ) return;
     if ( got.length ) { const more = got.reduce((n, e) => n + e.value, 0); damage = damage.replace(/\d+(?=d)/, n => String(Number(n) + more)); await (await import("./effects.mjs")).markUsed(actor, got); }

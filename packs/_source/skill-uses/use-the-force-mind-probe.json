@@ -41,6 +41,12 @@
     "effects": [],
     "reach": 1,
     "targetKind": "living",
-    "learns": "gm"
+    "learns": "gm",
+    "fails": [
+      {
+        "by": 1,
+        "text": "You do not learn it, and nobody notices the attempt."
+      }
+    ]
   }
 }

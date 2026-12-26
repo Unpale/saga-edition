@@ -37,7 +37,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When throwing a grenade or grenade-like weapon, bounce it off a nearby surface: if the attack roll beats Reflex Defense 15, ignore Cover and Improved Cover, but not Total Cover.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When throwing a grenade or grenade-like weapon, bounce it off a nearby surface: if the attack roll beats Reflex Defense 15, ignore Cover and Improved Cover, but not Total Cover.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

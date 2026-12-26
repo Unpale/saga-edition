@@ -53,7 +53,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you reduce an opponent to 0 hit points with an unarmed attack, make a Jump check as a free action and move that far. Surge can enhance it.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you reduce an opponent to 0 hit points with an unarmed attack, make a Jump check as a free action and move that far. Surge can enhance it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

@@ -51,7 +51,7 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 17</p><p>Languages: Basic (understand only), Binary</p><ul><li>System not in the compendium: Organic Brain</li></ul>"
+    "notes": "<p>CL 17</p><p>Languages: Basic (understand only), Binary</p><ul><li>System: Organic Brain</li></ul>"
   },
   "prototypeToken": {
     "name": "Shadow Security Droid",
@@ -398,7 +398,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in light armor.</em></p>",
+        "description": "<p>Wearing light armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -2.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -438,7 +438,7 @@
         "rules": [
           "armorProficiency"
         ],
-        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p><p><em>Applied automatically: no armor check penalty and full equipment bonuses in medium armor.</em></p>",
+        "description": "<p>Wearing medium armor imposes no armor check penalty on your attack rolls or skill checks, and you gain its special equipment bonuses. Without it the penalty is -5.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -646,7 +646,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, a full attack gains one extra attack, but all your attack rolls take -5 until your next turn. Can be taken again for a different weapon; Heavy Weapons also covers vehicle weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, a full attack gains one extra attack, but all your attack rolls take -5 until your next turn. Can be taken again for a different weapon; Heavy Weapons also covers vehicle weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -704,7 +704,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>Gain +1 to Reflex, Fortitude and Will Defense.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -781,7 +781,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose a weapon group or exotic weapon you have Double Attack with. When you miss a target with it, gain +2 competence on your next attack against that target before the end of your next turn. Can be taken more than once, for a different weapon each time.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose a weapon group or exotic weapon you have Double Attack with. When you miss a target with it, gain +2 competence on your next attack against that target before the end of your next turn. Can be taken more than once, for a different weapon each time.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -860,7 +860,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you have Double Attack with. A full attack with it gains another extra attack and another -5 on all attack rolls until your next turn, stacking with Double Attack. Can be taken again for a different weapon.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you have Double Attack with. A full attack with it gains another extra attack and another -5 on all attack rolls until your next turn, stacking with Double Attack. Can be taken again for a different weapon.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -917,7 +917,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose a weapon you are proficient with (or Unarmed Attack, or a specific vehicle weapon). Critical hits with it deal triple damage instead of double. Can be taken again for a different weapon; effects do not stack.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose a weapon you are proficient with (or Unarmed Attack, or a specific vehicle weapon). Critical hits with it deal triple damage instead of double. Can be taken again for a different weapon; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1000,7 +1000,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain a +5 insight bonus to Fortitude and Will Defense against attacks and effects that require a Use the Force check.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain a +5 insight bonus to Fortitude and Will Defense against attacks and effects that require a Use the Force check.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1058,7 +1058,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p><p><em>Type the weapon group on this feat. +1 is then added to attack rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group: +1 on attack rolls with it. Can be taken again for a different weapon or group; effects do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1096,7 +1096,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1134,7 +1134,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1172,7 +1172,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1210,7 +1210,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -1273,7 +1273,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Your penalty for autofire or Burst Fire is -2. A braced autofire-only weapon has no penalty.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Your penalty for autofire or Burst Fire is -2. A braced autofire-only weapon has no penalty.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1328,7 +1328,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, treat the target's damage threshold as 5 lower. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1385,7 +1385,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>Your critical range with heavy weapons widens by 1, such as 19-20. Only a natural 20 is an automatic hit.</p><p><em>Added automatically to rolls with weapons of that group.</em></p>",
+        "description": "<p>Your critical range with heavy weapons widens by 1, such as 19-20. Only a natural 20 is an automatic hit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1440,7 +1440,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>+1 on attack rolls with the chosen weapon or group. Stacks with Weapon Focus. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "description": "<p>+1 on attack rolls with the chosen weapon or group. Stacks with Weapon Focus. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1498,7 +1498,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>+2 on damage rolls with the chosen weapon or group. Stacks with Weapon Specialization. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "description": "<p>+2 on damage rolls with the chosen weapon or group. Stacks with Weapon Specialization. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1568,7 +1568,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>An enemy you suppress with aid another takes -5 on attack rolls until the start of your next turn. Autofire at an area gives each enemy in it -2 on attack rolls until your next turn, hit or miss.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>An enemy you suppress with aid another takes -5 on attack rolls until the start of your next turn. Autofire at an area gives each enemy in it -2 on attack rolls until your next turn, hit or miss.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1603,7 +1603,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per day, as a swift action, move 5 steps up the condition track. Does not remove persistent conditions. Can be taken more than once for extra uses.</p><p><em>Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>Once per day, as a swift action, move 5 steps up the condition track. Does not remove persistent conditions. Can be taken more than once for extra uses.</p>",
         "effects": [
           {
             "label": "",
@@ -1696,7 +1696,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Reduce the penalty for multiple attacks with a heavy weapon in a full attack by 2. Can be taken more than once.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Reduce the penalty for multiple attacks with a heavy weapon in a full attack by 2. Can be taken more than once.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1751,7 +1751,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. +2 on damage rolls with it. Can be taken more than once for different groups.</p><p><em>Type the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. +2 on damage rolls with it. Can be taken more than once for different groups.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1783,7 +1783,7 @@
         "weightText": "",
         "availability": [],
         "speeds": {
-          "small": 9,
+          "small": 8,
           "medium": 12,
           "large": 12
         },
@@ -2021,7 +2021,7 @@
       "_id": "7ca4e3b5e53adccb",
       "name": "Heavy Repeating Blaster",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/repeater.svg",
       "system": {
         "group": "Heavy Weapons",
         "damage": "3d10",

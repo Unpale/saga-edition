@@ -8,6 +8,7 @@
 import { sameLicence, takenData, withParts, divide, joins, countOf, licenceTaken } from "./loot-rules.mjs";
 import { registerLicences } from "./licence.mjs";
 import { today } from "./history.mjs";
+import { headClash } from "./carry.mjs";
 
 /** What can be a stack: equipment, and weapons that are thrown. */
 export const STACKING = ["equipment", "weapon"];
@@ -203,6 +204,12 @@ export function registerStacks() {
     return false;
   });
   Hooks.on("createItem", (item, options, userId) => { if ( userId === game.user.id ) unpack(item); });
+  // What would arrive worn on a head that is taken arrives carried.
+  Hooks.on("preCreateItem", item => {
+    if ( !item.parent?.items || (item.system?.carry !== "worn") ) return;
+    const other = headClash(item, item.parent.items);
+    if ( other ) item.updateSource({ "system.carry": "carried" });
+  });
   // Before a piece of equipment is added to a character: if a stack of it is there already, the stack grows
   // and no new line is made.
   Hooks.on("preCreateItem", (item, data, options) => {

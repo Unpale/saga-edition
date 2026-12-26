@@ -31,7 +31,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per turn, as a swift action, mark a 3x3 area in sight. Until your next turn ends, a target entering it can draw an attack of opportunity from one ally in sight, counting toward that ally's limit.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per turn, as a swift action, mark a 3x3 area in sight. Until your next turn ends, a target entering it can draw an attack of opportunity from one ally in sight, counting toward that ally's limit.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

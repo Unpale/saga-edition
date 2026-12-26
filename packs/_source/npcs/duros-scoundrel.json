@@ -354,7 +354,7 @@
           }
         ],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Int, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Durese.</p><p>Expert Pilot: may reroll Pilot checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Int, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Durese.</p><p>Expert Pilot: may reroll Pilot checks, keeping the second result.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -437,7 +437,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -473,7 +473,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -573,7 +573,7 @@
         "rules": [
           "vehicularCombat"
         ],
-        "description": "<p>Once per round as a reaction while piloting a vehicle or starship, negate a weapon hit with a Pilot check against the attack roll. While piloting you are proficient with pilot-operated vehicle weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Once per round as a reaction while piloting a vehicle or starship, negate a weapon hit with a Pilot check against the attack roll. While piloting you are proficient with pilot-operated vehicle weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "reaction",
@@ -614,7 +614,7 @@
         "rules": [
           "vehicularSurge"
         ],
-        "description": "<p>Once per day, as a swift action, a Colossal or smaller vehicle you pilot that is below half its maximum hit points gains bonus hit points equal to one-quarter of its maximum. They are lost at the end of the encounter and do not stack.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+        "description": "<p>Once per day, as a swift action, a Colossal or smaller vehicle you pilot that is below half its maximum hit points gains bonus hit points equal to one-quarter of its maximum. They are lost at the end of the encounter and do not stack.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "swift",
@@ -652,7 +652,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -690,7 +690,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -771,7 +771,7 @@
       "_id": "f6ed1edc1e266793",
       "name": "Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d6",
@@ -854,7 +854,7 @@
       "_id": "ada25a0e2a436491",
       "name": "Comlink, Short-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",
@@ -905,7 +905,7 @@
       "_id": "c738e6466fdd0bf5",
       "name": "Standard Datapad",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-computer.svg",
       "system": {
         "category": "Computers and Storage",
         "implant": "",
@@ -955,7 +955,7 @@
       "_id": "3531f861481532e5",
       "name": "Tool Kit",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-tools.svg",
       "system": {
         "category": "Tools",
         "implant": "",
@@ -993,13 +993,6 @@
             "group": "",
             "useSkill": "",
             "skillUse": "mechanics-repair"
-          },
-          {
-            "target": "attack.melee",
-            "value": -5,
-            "condition": "when using one of the kit's tools as a weapon (not for a droid with it on a tool mount)",
-            "group": "",
-            "useSkill": ""
           }
         ],
         "effects": [],

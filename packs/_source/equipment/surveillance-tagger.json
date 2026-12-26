@@ -2,7 +2,7 @@
   "_id": "sagaE8c6e4da89b5",
   "name": "Surveillance Tagger",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-detection.svg",
   "system": {
     "category": "Detection and Surveillance",
     "implant": "",

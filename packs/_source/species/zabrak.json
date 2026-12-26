@@ -75,7 +75,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Zabrak.</p><p>Heightened Awareness: may reroll Perception checks, keeping the second result. Superior Defenses: +1 species bonus to all Defenses.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Zabrak.</p><p>Heightened Awareness: may reroll Perception checks, keeping the second result. Superior Defenses: +1 species bonus to all Defenses.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -9,7 +9,7 @@
       "Penetrating Attack",
       "Greater Weapon Focus"
     ],
-    "requirements": "Greater Weapon Focus with the chosen weapon",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -51,7 +51,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSameChoice": [
+      "Greater Weapon Focus"
+    ]
   },
   "effects": [],
   "folder": null,

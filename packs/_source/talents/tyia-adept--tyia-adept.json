@@ -51,7 +51,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, spend a Force Point to link with a non-droid ally within 12 squares in sight. Until the end of your next turn, damage either of you takes is split in half between you, before damage thresholds.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, spend a Force Point to link with a non-droid ally within 12 squares in sight. Until the end of your next turn, damage either of you takes is split in half between you, before damage thresholds.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

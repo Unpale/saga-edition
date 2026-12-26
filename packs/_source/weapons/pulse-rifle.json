@@ -2,7 +2,7 @@
   "_id": "sagaW36293e18f0d",
   "name": "Pulse Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Pulse Rifle",
     "damage": "2d8",

@@ -28,7 +28,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a standard action, poison a non-energy slashing or piercing weapon. A hit that also beats Fortitude poisons the target: each round the poison attacks at 1d20 + your heroic level vs Fortitude for 1d6 + half your heroic level and -1 step, until it misses or is cured (Treat Injury DC 10 + your heroic level).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a standard action, poison a non-energy slashing or piercing weapon. A hit that also beats Fortitude poisons the target: each round the poison attacks at 1d20 + your heroic level vs Fortitude for 1d6 + half your heroic level and -1 step, until it misses or is cured (Treat Injury DC 10 + your heroic level).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

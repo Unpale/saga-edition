@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a swift action, take -5 to one defense to gain +2 to another until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, take -5 to one defense to gain +2 to another until your next turn.</p>",
     "effects": [
       {
         "label": "Reflex +2, Fortitude -5",

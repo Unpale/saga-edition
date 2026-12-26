@@ -2,7 +2,7 @@
   "_id": "sagaW44e1e3504a9",
   "name": "Squib Tensor Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Squib Tensor Rifle",
     "damage": "3d8",
@@ -42,27 +42,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with this weapon: compare the attack to Fortitude Defense; a hit moves the target -1 step",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Tensor Blast",
@@ -74,9 +54,10 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Hit by {source}'s tensor rifle: you move -1 step on the condition track.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "hit"
       }
     ],
     "rules": [],
@@ -102,7 +83,8 @@
     "generator": "",
     "onGenerator": false,
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "attackDefense": "fortitude"
   },
   "effects": [],
   "folder": null,

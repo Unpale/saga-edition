@@ -2,7 +2,7 @@
   "_id": "sagaE7e5864f8cbf",
   "name": "Pocket Scrambler",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-comlink.svg",
   "system": {
     "category": "Communications",
     "implant": "",
@@ -58,7 +58,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Add-on for any communications device. Outgoing messages are encoded so only a device with a linked scrambler can read them; anyone intercepting one needs a DC 30 Use Computer check to decrypt it.</p><p><em>Data types N/A.</em></p>",
+    "description": "<p>Add-on for any communications device. Outgoing messages are encoded so only a device with a linked scrambler can read them; anyone intercepting one needs a DC 30 Use Computer check to decrypt it.</p>",
     "stackable": false,
     "size": "diminutive"
   },

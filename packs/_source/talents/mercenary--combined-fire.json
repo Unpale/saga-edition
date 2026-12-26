@@ -61,7 +61,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+2 on damage rolls against a target an ally has damaged since the end of your last turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+2 on damage rolls against a target an ally has damaged since the end of your last turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

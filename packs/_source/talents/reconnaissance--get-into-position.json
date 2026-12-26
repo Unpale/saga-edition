@@ -21,7 +21,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a move action, one follower moves up to its speed and 2 squares more.</p><p><em>An order on the Followers tab.</em></p>",
+    "description": "<p>As a move action, one follower moves up to its speed and 2 squares more.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

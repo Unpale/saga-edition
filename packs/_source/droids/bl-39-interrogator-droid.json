@@ -61,7 +61,12 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 1 · Restricted · 13,000 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 1 Unassigned</p><p><strong>Differences from the printed block</strong></p><ul><li>Fortitude: 10 here, 9 printed</li><li>Damage threshold: 10 here, 9 printed</li></ul>"
+    "notes": "<p>CL 1 · Restricted · 13,000 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 1 Unassigned</p>",
+    "defenses": {
+      "fortitude": {
+        "misc": -1
+      }
+    }
   },
   "prototypeToken": {
     "name": "BL-39 Interrogator Droid",
@@ -307,7 +312,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -343,7 +348,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -379,7 +384,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -472,7 +477,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -530,7 +535,7 @@
         "grantedSkills": [],
         "grantsFeats": [],
         "rules": [],
-        "description": "<p>When adjacent, use your Treat Injury modifier for Persuasion checks to change attitude or intimidate.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>When adjacent, use your Treat Injury modifier for Persuasion checks to change attitude or intimidate.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -992,7 +997,7 @@
       "_id": "8d68cd5d41bc34c5",
       "name": "Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d6",
@@ -1119,7 +1124,7 @@
       "_id": "a05547bef8a8fd72",
       "name": "Recording Unit, Audiorecorder",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-detection.svg",
       "system": {
         "category": "Detection and Surveillance",
         "implant": "",
@@ -1170,7 +1175,7 @@
       "_id": "f71e71f2aaedfaa6",
       "name": "Recording Unit, Videorecorder",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-detection.svg",
       "system": {
         "category": "Detection and Surveillance",
         "implant": "",

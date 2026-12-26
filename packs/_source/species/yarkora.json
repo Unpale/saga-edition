@@ -57,7 +57,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, +2 Cha, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Yarkora.</p><p>Bonus Class Skill: Gather Information is always a class skill. Confusion: once per encounter as a Standard Action, makes a Deception check against the Will Defense of every target within 6 squares; each target beaten threatens no squares until the end of the Yarkora's next turn (mind-affecting). Deceptive: may reroll Deception checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus class skills can be trained whatever the character's classes. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, +2 Cha, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Yarkora.</p><p>Bonus Class Skill: Gather Information is always a class skill. Confusion: once per encounter as a Standard Action, makes a Deception check against the Will Defense of every target within 6 squares; each target beaten threatens no squares until the end of the Yarkora's next turn (mind-affecting). Deceptive: may reroll Deception checks, keeping the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -2,7 +2,7 @@
   "_id": "sagaW29ce377b210",
   "name": "Shock Stick",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/baton.svg",
   "system": {
     "group": "Advanced Melee Weapons",
     "damage": "",

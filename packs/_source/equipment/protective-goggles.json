@@ -2,7 +2,7 @@
   "_id": "sagaEprotGoggle1",
   "name": "Protective Goggles",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-life-support.svg",
   "system": {
     "category": "Life Support",
     "implant": "",

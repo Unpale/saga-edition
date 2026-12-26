@@ -98,7 +98,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Spend two swift actions to gain +5 on one Strength check or Strength-based skill check this round.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Spend two swift actions to gain +5 on one Strength check or Strength-based skill check this round.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

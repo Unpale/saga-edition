@@ -52,7 +52,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you drop a target to 0 hit points or knock it out, you and two allies in sight within 6 squares may move up to speed as a reaction without provoking.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you drop a target to 0 hit points or knock it out, you and two allies in sight within 6 squares may move up to speed as a reaction without provoking.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

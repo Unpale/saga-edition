@@ -80,7 +80,7 @@
         "text": "One claw attack against the creature just damaged in melee."
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 8 squares. <strong>Languages:</strong> Basic, Catharese.</p><p>Bonus Class Skills: Climb and Stealth are always class skills. Natural Weapons: claws deal 1d6 slashing instead of unarmed damage; always armed. Reactive Claw: once per encounter, after damaging a foe with a melee attack, may make one claw attack against it as a Swift Action (needs a free hand).</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus class skills can be trained whatever the character's classes. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 8 squares. <strong>Languages:</strong> Basic, Catharese.</p><p>Bonus Class Skills: Climb and Stealth are always class skills. Natural Weapons: claws deal 1d6 slashing instead of unarmed damage; always armed. Reactive Claw: once per encounter, after damaging a foe with a melee attack, may make one claw attack against it as a Swift Action (needs a free hand).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -52,7 +52,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you are recognized, opponents within 6 squares take -1 on attack rolls. Mind-affecting fear.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you are recognized, opponents within 6 squares take -1 on attack rolls. Mind-affecting fear.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

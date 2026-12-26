@@ -55,7 +55,7 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Ammunition for a discord missile launcher. Aimed at a square (Reflex Defense 10), it releases three buzz droids in separate squares next to that square, or in the square itself at starship scale. When a vehicle enters a square holding buzz droids, they make a melee attack as a reaction with a +5 equipment bonus; a droid that hits latches on and moves with the vehicle.</p><p><em>Damage: Special.</em></p>"
+    "description": "<p>Ammunition for a discord missile launcher. Aimed at a square (Reflex Defense 10), it releases three buzz droids in separate squares next to that square, or in the square itself at starship scale. When a vehicle enters a square holding buzz droids, they make a melee attack as a reaction with a +5 equipment bonus; a droid that hits latches on and moves with the vehicle.</p>"
   },
   "effects": [],
   "folder": null,

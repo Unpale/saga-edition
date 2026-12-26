@@ -2,7 +2,7 @@
   "_id": "sagaWf431869b7aa",
   "name": "Siang Lance",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Siang Lance",
     "damage": "3d8",

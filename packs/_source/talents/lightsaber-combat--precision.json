@@ -51,7 +51,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, make a lightsaber melee attack against an adjacent opponent. On a hit it takes normal damage and its speed drops to 2 squares until the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, make a lightsaber melee attack against an adjacent opponent. On a hit it takes normal damage and its speed drops to 2 squares until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

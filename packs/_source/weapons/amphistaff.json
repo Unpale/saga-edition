@@ -2,7 +2,7 @@
   "_id": "sagaWe55428a5868",
   "name": "Amphistaff",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/staff.svg",
   "system": {
     "group": "Amphistaff",
     "damage": "1d6",
@@ -104,7 +104,13 @@
         "addTo": "",
         "text": "Poisoned by {source}'s Amphistaff: -1 persistent step on the condition track.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerDefense": "fortitude",
+        "triggerTags": [
+          "piercing"
+        ],
+        "persistent": true
       },
       {
         "label": "Amphistaff Venom",
@@ -118,7 +124,10 @@
         "addTo": "",
         "text": "Hit by {source}'s Amphistaff venom: -1 persistent step on the condition track.",
         "modifiers": [],
-        "action": ""
+        "action": "standard",
+        "persistent": true,
+        "uses": "1",
+        "usesPer": "day"
       }
     ],
     "rules": [],

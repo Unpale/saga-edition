@@ -2,7 +2,7 @@
   "_id": "sagaW3778131b549",
   "name": "Dire Vibroblade",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/sword-great.svg",
   "system": {
     "group": "Advanced Melee Weapons",
     "damage": "2d6",

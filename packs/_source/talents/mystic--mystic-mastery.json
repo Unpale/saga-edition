@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Each time you gain a level, gain extra Force Points equal to your number of Force Talents, maximum +6.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Each time you gain a level, gain extra Force Points equal to your number of Force Talents, maximum +6.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

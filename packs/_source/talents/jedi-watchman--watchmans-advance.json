@@ -38,7 +38,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>In the surprise round, you and your allies gain an extra move action, at most one per character.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>In the surprise round, you and your allies gain an extra move action, at most one per character.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

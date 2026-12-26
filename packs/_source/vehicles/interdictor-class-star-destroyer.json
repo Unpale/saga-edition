@@ -286,7 +286,7 @@
         "effects": [],
         "action": "",
         "actionTimes": 1,
-        "description": "<p>Only for vehicles of Colossal (Frigate) size or larger. Deals no damage. As an area attack, the gunner picks a 4x4-square area (starship scale) within 10 starship squares (1,500 character-scale squares) and attacks Reflex Defense 10. On a success those squares hold a hyperspace interdiction field: a starship that starts its turn in one cannot activate its hyperdrive that turn.</p><p><em>Damage: Special.</em></p>"
+        "description": "<p>Only for vehicles of Colossal (Frigate) size or larger. Deals no damage. As an area attack, the gunner picks a 4x4-square area (starship scale) within 10 starship squares (1,500 character-scale squares) and attacks Reflex Defense 10. On a success those squares hold a hyperspace interdiction field: a starship that starts its turn in one cannot activate its hyperdrive that turn.</p>"
       },
       "effects": [],
       "folder": null,

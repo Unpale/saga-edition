@@ -43,7 +43,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you translate for an ally using Persuasion to change the attitude of a creature that does not understand the ally, the ally gets +2.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you translate for an ally using Persuasion to change the attitude of a creature that does not understand the ally, the ally gets +2.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

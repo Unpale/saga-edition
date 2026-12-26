@@ -78,7 +78,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: Martial Arts I at 1st level. Iron Will: +2 species bonus to Will Defense. Strength of Conviction: may use its Charisma modifier instead of its Wisdom modifier for Will Defense.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Bonus Feat: Martial Arts I at 1st level. Iron Will: +2 species bonus to Will Defense. Strength of Conviction: may use its Charisma modifier instead of its Wisdom modifier for Will Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

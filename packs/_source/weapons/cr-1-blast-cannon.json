@@ -2,7 +2,7 @@
   "_id": "sagaW361360e0518",
   "name": "CR-1 Blast Cannon",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/cannon.svg",
   "system": {
     "group": "CR-1 Blast Cannon",
     "damage": "3d8",

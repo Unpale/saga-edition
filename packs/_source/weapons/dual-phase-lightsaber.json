@@ -2,7 +2,7 @@
   "_id": "sagaW2a3db75fcff",
   "name": "Dual-Phase Lightsaber",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/lightsaber.svg",
   "system": {
     "group": "Lightsabers",
     "damage": "2d8",

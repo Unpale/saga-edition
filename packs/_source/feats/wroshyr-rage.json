@@ -39,7 +39,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you first enter your Rage, gain bonus hit points equal to 10 + half your level, lost at the end of the encounter. Bonus hit points do not stack.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you first enter your Rage, gain bonus hit points equal to 10 + half your level, lost at the end of the encounter. Bonus hit points do not stack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

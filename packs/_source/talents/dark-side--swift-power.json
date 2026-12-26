@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per day, use a Force power that takes a standard or move action as a swift action.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per day, use a Force power that takes a standard or move action as a swift action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

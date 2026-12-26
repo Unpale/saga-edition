@@ -355,26 +355,6 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "skill.survival",
-            "value": 0,
-            "condition": "no penalty from poor visibility",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": "",
-            "skillUse": "survival-track"
-          },
-          {
             "target": "skill.stealth",
             "value": 0,
             "condition": "may reroll; the second result stands",
@@ -395,7 +375,7 @@
           }
         ],
         "effects": [],
-        "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Ewokese (spoken only; no written form).</p><p>Conditional Bonus Feat: Skill Focus (Survival) if trained in Survival. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Scent: within 10 squares ignores concealment and cover for Perception and takes no poor-visibility penalty when tracking. Sneaky: may reroll Stealth checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Ewokese (spoken only; no written form).</p><p>Conditional Bonus Feat: Skill Focus (Survival) if trained in Survival. Primitive: no starting proficiency with pistols, rifles or heavy weapons even if the class grants it. Scent: within 10 squares ignores concealment and cover for Perception and takes no poor-visibility penalty when tracking. Sneaky: may reroll Stealth checks, keeping the second result.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -465,7 +445,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When attacking with two weapons or both ends of a double weapon in a full attack, the penalty on all attacks until your next turn is -5 instead of -10. Only with proficient weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>When attacking with two weapons or both ends of a double weapon in a full attack, the penalty on all attacks until your next turn is -5 instead of -10. Only with proficient weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -529,7 +509,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Whenever you reroll a Stealth check, keep the better result, even if you have several reroll abilities.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>Whenever you reroll a Stealth check, keep the better result, even if you have several reroll abilities.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -672,7 +652,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -708,7 +688,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -744,7 +724,7 @@
         "bonusTrainedSkills": 1,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p><p><em>Applied automatically: one more trained skill to pick on the Core tab.</em></p>",
+        "description": "<p>Become trained in one untrained class skill. Can be taken again for a different class skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -782,7 +762,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -817,7 +797,7 @@
         "rules": [
           "surefooted"
         ],
-        "description": "<p>Difficult terrain does not reduce your speed.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+        "description": "<p>Difficult terrain does not reduce your speed.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -837,7 +817,7 @@
       "_id": "7d6cf82b443bbfff",
       "name": "Knife",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/knife.svg",
       "system": {
         "group": "Simple Weapons",
         "damage": "1d4",

@@ -51,7 +51,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a swift action, allies within 12 squares and in sight move +2 steps on the condition track but take -2 on attack rolls and skill checks for rounds equal to your character level.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a swift action, allies within 12 squares and in sight move +2 steps on the condition track but take -2 on attack rolls and skill checks for rounds equal to your character level.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

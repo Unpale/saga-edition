@@ -75,7 +75,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Against a beast with a Dark Side Score of 1 or more, gain +1 Force bonus on attack rolls and +1 die of damage on lightsaber attacks.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Against a beast with a Dark Side Score of 1 or more, gain +1 Force bonus on attack rolls and +1 die of damage on lightsaber attacks.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

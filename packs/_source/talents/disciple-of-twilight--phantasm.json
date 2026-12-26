@@ -37,7 +37,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>After a mind-affecting Force power succeeds on a target, spend a Force Point as a swift action before the encounter ends: you and allies in its sight have concealment from it until the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>After a mind-affecting Force power succeeds on a target, spend a Force Point as a swift action before the encounter ends: you and allies in its sight have concealment from it until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

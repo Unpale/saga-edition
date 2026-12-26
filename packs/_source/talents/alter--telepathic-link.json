@@ -17,7 +17,7 @@
     "modifiers": [],
     "effects": [
       {
-        "label": "Telepathic Link",
+        "label": "Link",
         "applies": "target",
         "duration": "manual",
         "steps": 0,
@@ -29,10 +29,11 @@
         "text": "Telepathically linked with {source} within 1 kilometer; once per encounter one of you may use a Force power of the other.",
         "modifiers": [],
         "action": "swift",
-        "markLimit": 1
+        "markLimit": 1,
+        "inForce": "Telepathic Link"
       },
       {
-        "label": "Use one of the linked ally's powers",
+        "label": "Borrow a Power",
         "applies": "self",
         "duration": "manual",
         "givesPower": "from",
@@ -41,7 +42,7 @@
         "usesKey": "link"
       },
       {
-        "label": "Let the linked ally use one of yours",
+        "label": "Lend a Power",
         "applies": "self",
         "duration": "manual",
         "givesPower": "ally",
@@ -53,7 +54,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, link telepathically with a willing ally who has Force Sensitivity, communicating within 1 kilometer. Once per encounter, use a power from the ally's suite with consent, or let it use one of yours. One link at a time.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>As a swift action, link telepathically with a willing ally who has Force Sensitivity, communicating within 1 kilometer. Once per encounter, use a power from the ally's suite with consent, or let it use one of yours. One link at a time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

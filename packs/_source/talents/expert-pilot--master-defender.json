@@ -21,7 +21,7 @@
     "rules": [
       "masterDefender"
     ],
-    "description": "<p>When fighting defensively, your vehicle gets +5 Reflex Defense if you and your gunners take -2 on attacks, or +10 if you take -5.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>When fighting defensively, your vehicle gets +5 Reflex Defense if you and your gunners take -2 on attacks, or +10 if you take -5.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

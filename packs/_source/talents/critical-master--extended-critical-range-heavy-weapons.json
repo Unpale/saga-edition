@@ -41,7 +41,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Your critical range with heavy weapons widens by 1, such as 19-20. Only a natural 20 is an automatic hit.</p><p><em>Added automatically to rolls with weapons of that group.</em></p>",
+    "description": "<p>Your critical range with heavy weapons widens by 1, such as 19-20. Only a natural 20 is an automatic hit.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

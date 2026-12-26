@@ -2,7 +2,7 @@
   "_id": "sagaWb5a1df7c51c",
   "name": "Pulse-Wave Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/carbine.svg",
   "system": {
     "group": "Rifles",
     "damage": "2d8",

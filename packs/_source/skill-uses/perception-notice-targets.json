@@ -81,16 +81,6 @@
         "auto": "starSquares:1"
       },
       {
-        "label": "Target has concealment or cover",
-        "value": -5,
-        "to": "check"
-      },
-      {
-        "label": "Target has total concealment or total cover",
-        "value": -10,
-        "to": "check"
-      },
-      {
         "label": "You are asleep or unconscious",
         "value": -10,
         "to": "check"
@@ -110,6 +100,7 @@
     "answers": [
       "foeStealth"
     ],
-    "learns": "gm"
+    "learns": "gm",
+    "seesTarget": true
   }
 }

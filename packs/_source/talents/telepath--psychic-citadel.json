@@ -41,7 +41,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Force bonus to Will Defense equal to your class level.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Force bonus to Will Defense equal to your class level.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

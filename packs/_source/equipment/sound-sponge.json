@@ -2,7 +2,7 @@
   "_id": "sagaE18fa6a78f23",
   "name": "Sound Sponge",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-detection.svg",
   "system": {
     "category": "Detection and Surveillance",
     "implant": "",

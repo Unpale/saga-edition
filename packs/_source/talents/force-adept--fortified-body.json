@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>You are immune to disease, poison and radiation.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>You are immune to disease, poison and radiation.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

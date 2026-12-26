@@ -109,7 +109,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each, as a standard action, make one attack: on damage gain total concealment from the target until your next turn; or against a Dexterity-denied target or one you have concealment from, it gets only a swift action next turn; or gain +2 (concealment) or +5 (total concealment) on the attack.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each, as a standard action, make one attack: on damage gain total concealment from the target until your next turn; or against a Dexterity-denied target or one you have concealment from, it gets only a swift action next turn; or gain +2 (concealment) or +5 (total concealment) on the attack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

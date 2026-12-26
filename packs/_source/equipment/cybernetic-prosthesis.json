@@ -2,7 +2,7 @@
   "_id": "sagaE8aca92dd279",
   "name": "Cybernetic Prosthesis",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-cybernetics.svg",
   "system": {
     "category": "Cybernetics",
     "implant": "cybernetic",

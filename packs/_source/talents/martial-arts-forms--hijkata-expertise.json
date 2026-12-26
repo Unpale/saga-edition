@@ -37,7 +37,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When your unarmed attack damages a creature or droid, it takes a penalty equal to your Strength bonus on its next attack roll.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When your unarmed attack damages a creature or droid, it takes a penalty equal to your Strength bonus on its next attack roll.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

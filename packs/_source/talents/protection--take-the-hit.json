@@ -28,7 +28,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you take damage for an ally through a talent, including Harm's Way, your damage threshold is 5 higher.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you take damage for an ally through a talent, including Harm's Way, your damage threshold is 5 higher.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

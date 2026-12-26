@@ -2,7 +2,7 @@
   "_id": "sagaEd0de038c8d8",
   "name": "Syntherope (45 meters)",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-survival.svg",
   "system": {
     "category": "Survival",
     "implant": "",
@@ -38,7 +38,8 @@
     "description": "<p>A reusable 30-square coil of rope. It has Strength 30, safely supports up to 720 kg, and breaks on a DC 25 Strength check.</p>",
     "stackable": true,
     "size": "tiny",
-    "plural": "Coils of Syntherope (45 meters)"
+    "plural": "Coils of Syntherope (45 meters)",
+    "rope": true
   },
   "effects": [],
   "folder": null,

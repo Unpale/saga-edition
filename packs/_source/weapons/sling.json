@@ -2,7 +2,7 @@
   "_id": "sagaW8b5602f6aa1",
   "name": "Sling",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/sling.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d4",

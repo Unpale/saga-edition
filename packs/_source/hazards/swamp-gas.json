@@ -36,7 +36,9 @@
         "dc": 21,
         "requires": "",
         "text": "Rolls away as it ignites; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "knowledgePhysicalSciences",

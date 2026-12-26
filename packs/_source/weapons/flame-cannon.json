@@ -2,7 +2,7 @@
   "_id": "sagaW90285e3a840",
   "name": "Flame Cannon",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/flamethrower.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "5d6",

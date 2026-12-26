@@ -37,7 +37,9 @@
         "dc": 26,
         "requires": "",
         "text": "As part of a move action, passes next to mines without setting them off.",
-        "ends": false
+        "ends": false,
+        "cuts": "all",
+        "who": "all"
       }
     ],
     "special": "",

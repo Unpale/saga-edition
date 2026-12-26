@@ -36,7 +36,7 @@
   },
   "SAGA": {
     "Aura": {
-      "title": "What it does to those near it",
+      "title": "Aura",
       "radius": "Reach (squares)",
       "who": "Whom it reaches",
       "whom": {
@@ -109,28 +109,28 @@
       },
       "section": {
         "leads": "Followers",
-        "near": "What it does to those near it",
+        "near": "Aura",
         "basics": "Basics",
         "damage": "Damage",
-        "range": "Range and fire",
-        "ammo": "Ammunition and power",
+        "range": "Range and Fire",
+        "ammo": "Ammunition and Power",
         "protection": "Protection",
         "handling": "Handling",
-        "holds": "What it holds",
-        "slots": "Upgrade slots",
-        "use": "Use and limits",
+        "holds": "Contents",
+        "slots": "Upgrade Slots",
+        "use": "Use and Limits",
         "details": "Details",
-        "owned": "As a creature's own",
-        "attacks": "What it does",
-        "comesBack": "When it comes back, and whom it spares",
-        "fitsOnly": "What it may be fitted to",
-        "making": "Making it (a modification, not a bought part)",
-        "changes": "What it changes on the item"
+        "owned": "Natural Traits",
+        "attacks": "Attack and Effect",
+        "comesBack": "Recovery and Exceptions",
+        "fitsOnly": "Compatibility",
+        "making": "Construction",
+        "changes": "Changes to the Item"
       },
       "editTip": "Edit this item: its details, its text and its automation",
       "rulesTip": "What the system does with this item by itself. Only the GM sees this.",
       "rulesNote": "This is how the system applies the item for you: bonuses, conditions and buttons. Change it only if the item should work differently in your game.",
-      "does": "What the system does for you",
+      "does": "In Play",
       "objectLine": "DR {dr} · {hp} hp",
       "objectSub": "threshold {threshold} · Str {strength} · break DC {dc}",
       "tile": {
@@ -161,7 +161,7 @@
       "title": "Background",
       "idle": "Not in use: the backgrounds rule is off",
       "add": "Add background",
-      "none": "No background yet. Add one, or drag one here.",
+      "none": "No background yet.",
       "category": "Kind",
       "categories": {
         "event": "Event",
@@ -288,7 +288,7 @@
       "notTranslated": "{language} is not in the unit's database.",
       "unknownToUnit": "Met, and not in the unit's database",
       "nothingToTake": "{name} has no language that is new.",
-      "takeWhich": "Which language of {name}",
+      "takeWhich": "A Language of {name}",
       "lent": "Language: {language}"
     },
     "SpeedMode": {
@@ -297,11 +297,11 @@
       "climb": "Climb",
       "burrow": "Burrow",
       "add": "Add a way of moving",
-      "title": "Other speeds"
+      "title": "Other Speeds"
     },
     "Trait": {
-      "block": "Special abilities",
-      "hazards": "Attacks of its own kind",
+      "block": "Special Abilities",
+      "hazards": "Natural Attacks",
       "fastHealing": "Hit points regained at the end of each of its turns",
       "crushDamage": "Damage when it crushes a pinned creature",
       "healed": "{name} regains {healed} hit points ({hp} of {max}).",
@@ -421,8 +421,8 @@
       "damage": "Damage",
       "unarmedMelee": "Any melee attack",
       "unarmedRanged": "Any ranged attack",
-      "WeaponAttack": "{weapon} attack",
-      "WeaponDamage": "{weapon} damage",
+      "WeaponAttack": "{weapon} Attack",
+      "WeaponDamage": "{weapon} Damage",
       "NoDamage": "{weapon} has no damage dice. Open it and fill in Damage, for example 3d8.",
       "critical": "Natural 20: critical hit. It hits automatically and deals double damage.",
       "criticalMargin": "Critical hit: the attack beat the defense by {margin} or more. It deals double damage.",
@@ -431,15 +431,15 @@
       "natural20": "Natural 20.",
       "rollDamage": "Roll damage",
       "rollCritDamage": "Roll critical damage (x2)",
-      "WeaponCritDamage": "{weapon} critical damage",
+      "WeaponCritDamage": "{weapon} Critical Damage",
       "notYours": "Only the owner of that character can use this button.",
-      "ClubAttack": "{weapon} swung as a club",
+      "ClubAttack": "{weapon} Swung as a Club",
       "asClub": "{weapon} as a club",
       "clubLine": "Swung as a club (Gun Club)",
       "natural1Plain": "Natural 1.",
       "notProficient": "not proficient with {group}: {penalty}",
       "rollDamageSecond": "Roll damage (other end)",
-      "ThrownAttack": "{weapon} thrown",
+      "ThrownAttack": "{weapon} Thrown",
       "thrownLine": "Thrown",
       "sharedCover": "{name} shares the cover its attacker has: +{bonus}",
       "disarmReflex": "{name} has +{bonus} to Reflex Defense against being disarmed",
@@ -459,7 +459,6 @@
     },
     "Item": {
       "madeBy": "Made by",
-      "madeByUnknown": "unknown",
       "ChosenVehicle": "Kind of vehicle",
       "Description": "Description",
       "Levels": "Levels",
@@ -477,7 +476,7 @@
       "toggle": "Show or hide the description",
       "open": "Open to edit",
       "MaxDexShort": "Max Dex",
-      "noDescription": "No description yet. Open the item to write one.",
+      "noDescription": "No description yet.",
       "DroidCategory": "System Type",
       "GrantedSkills": "Skills Trained Automatically",
       "BonusTrainedSkills": "Extra Trained Skills to Pick",
@@ -514,7 +513,7 @@
         "droid": "Droids",
         "vehicle": "Vehicles"
       },
-      "AutomationTitle": "What the system does with this",
+      "AutomationTitle": "Automation",
       "TwoHanded": "Held in Two Hands",
       "ShortNoPenalty": "No range penalty at short range",
       "ObjectSize": "Size, as an object",
@@ -719,7 +718,10 @@
       "LeavesCloud": "Leaves over Its Area",
       "LeavesNothing": "Nothing",
       "LeavesRounds": "Rounds It Hangs There",
-      "LeavesHazard": "Attacks Whoever Begins a Turn in It"
+      "LeavesHazard": "Attacks Whoever Begins a Turn in It",
+      "linkedShip": "Ship it is bound to",
+      "Rope": "A New Rope for a Tether",
+      "LeavesTurn": "It Hangs There Until the End of Its User's Next Turn"
     },
     "Tab": {
       "followers": "Followers",
@@ -758,8 +760,8 @@
       "unarmed": "Unarmed or improvised",
       "melee": "Melee",
       "ranged": "Ranged",
-      "fight": "In a fight",
-      "powers": "Force powers",
+      "fight": "In a Fight",
+      "powers": "Force Powers",
       "none": "None yet.",
       "usesTip": "What this skill can be used for",
       "skillColumns": "Trained · Focus · Misc",
@@ -792,30 +794,29 @@
       "roleNone": "Neither",
       "destinyBonus": "Destiny Bonus",
       "destinyPenalty": "Destiny Penalty",
-      "whenFulfilled": "When fulfilled",
+      "whenFulfilled": "When Fulfilled",
       "inForce": "in force",
       "nothing": "Nothing set",
       "forcePoints": "Force Points {points}",
       "darkSideRises": "Dark Side Score rises to the Wisdom score",
       "darkSideNow": "Dark Side Score is now {score}",
-      "gmHint": "The GM decides when the character has clearly moved toward or away from their destiny.",
       "giveBonus": "Give the bonus",
       "givePenalty": "Give the penalty",
       "fulfil": "Fulfilled",
-      "empty": "No destiny yet. A character without one gains and spends no Destiny Points.",
-      "emptyIdle": "No destiny being pursued. The Destiny Points kept cannot be spent until there is a new one.",
-      "fulfilledTitle": "Fulfilled destinies",
+      "empty": "No destiny yet.",
+      "emptyIdle": "No destiny being pursued: the Destiny Points kept wait for a new one.",
+      "fulfilledTitle": "Fulfilled Destinies",
       "fulfilledHint": "Their benefits are permanent",
       "alliesToo": "Also for allies within {squares} squares: {names}",
       "noAllies": "No ally stands within {squares} squares",
       "gaveBonus": "{name} receives their Destiny Bonus.",
       "gavePenalty": "{name} takes their Destiny Penalty.",
-      "fulfilTitle": "Destiny fulfilled",
+      "fulfilTitle": "Destiny Fulfilled",
       "fulfilHint": "{name} is fulfilled: its permanent benefits begin now.",
       "pickAbility": "Ability score increased by {value}",
       "pickSkill": "Skill that gains the bonus",
       "pickForcePoints": "Force Points gained",
-      "handOver": "Give a Destiny Point to (one each; {points} to give; the rest are kept)",
+      "handOver": "Shared Destiny ({points} Points)",
       "fulfilButton": "Fulfil",
       "handed": "A Destiny Point each given to: {names}",
       "fulfilledNote": "{name} has fulfilled the destiny {destiny}.",
@@ -824,7 +825,7 @@
       "deathHint": "If this character dies pursuing their destiny:",
       "nobody": "There is no other character to hearten.",
       "nobleSacrifice": {
-        "title": "Noble sacrifice",
+        "title": "Noble Sacrifice",
         "ask": "{name} gave their life for a noble cause. Which allies are in the same star system?",
         "button": "Hearten them",
         "effect": "Noble sacrifice of {name}",
@@ -846,7 +847,7 @@
       "none": "No Destiny Points left.",
       "oneAtATime": "This character is already pursuing a destiny. It must be fulfilled or removed before another is taken.",
       "spendTitle": "Destiny Point",
-      "spendHint": "Spending one takes no action. You have {points}.",
+      "spendHint": "Destiny Points left: {points}",
       "spendButton": "Spend",
       "critWith": "Roll the critical damage of",
       "critNone": "Nothing: I will roll it myself",
@@ -919,7 +920,7 @@
     },
     "Combat": {
       "followerActs": "{name} follows {leader} and acts on their turn, so it has no place of its own in the order.",
-      "awareTitle": "Who is aware?",
+      "awareTitle": "The Element of Surprise",
       "begin": "Begin",
       "surpriseRound": "Surprise Round",
       "surpriseStart": "Surprise round",
@@ -929,7 +930,6 @@
       "unaware": "Unaware: does not act in the surprise round",
       "surpriseTurn": "{name}: one standard, move or swift action.",
       "surpriseOver": "The surprise round is over. Now everyone acts in order.",
-      "rollYours": "Initiative checks needed from: {names}",
       "groupRoll": "Initiative for {count} opponents together, with the lowest modifier among them",
       "onlyThis": "{name} was caught by surprise and acts in this round for one thing alone: {only}.",
       "aware": {
@@ -962,10 +962,12 @@
         "againstWatch": "against the Perception of those who may notice you",
         "againstStealth": "against the Stealth of those lying in wait",
         "againstNotice": "to notice the other side"
-      }
+      },
+      "stillToRoll": "Still to roll: {names}.",
+      "beginWithout": "Begin without Them"
     },
     "Turn": {
-      "title": "Actions this turn",
+      "title": "Actions This Turn",
       "yours": "Your turn",
       "surprise": "Surprise round: one action",
       "leftTip": "Not used yet. Click to mark it used.",
@@ -981,7 +983,7 @@
       "over": {
         "charge": "{name} has charged: no further actions this turn."
       },
-      "chargeShort": "A charge moves at least 2 squares in a straight line first: {name} has moved {moved} since it last did anything else.",
+      "chargeShort": "A charge moves at least 2 squares in a straight line first: {name} has moved {moved}.",
       "chargeFar": "A charge moves no more than its speed: {name} has moved {moved} squares, and its speed is {speed}.",
       "chargeBent": "A charge moves in a straight line: {name} did not.",
       "runBent": "A run goes in a straight line: {name} did not.",
@@ -1000,7 +1002,11 @@
         "swift": "Swift",
         "used": "Used",
         "extra": "+ {action}"
-      }
+      },
+      "outCold": "{name} cannot act: {state}.",
+      "notYours": "It is not {name}'s turn.",
+      "goOnTitle": "This Turn",
+      "goOn": "Go on anyway?"
     },
     "Recovery": {
       "recover": "Recover",
@@ -1017,7 +1023,7 @@
       "persistentTip": "A persistent condition cannot be removed by the Recover action, and stops natural healing, until its cause is dealt with",
       "wake": "Regain consciousness",
       "wakeTip": "Constitution check, DC 10, a minute after falling and every hour after a failure",
-      "wakeTitle": "Regain consciousness",
+      "wakeTitle": "Regain Consciousness",
       "tooSoonMinute": "The first check comes a minute after falling: about {left} rounds from now. Roll it anyway?",
       "tooSoonHour": "After a failed check the next comes an hour later: about {left} minutes from now. Roll it anyway?",
       "wakeCheck": "Constitution check to regain consciousness (DC {dc})",
@@ -1027,9 +1033,9 @@
         "dead": "{name} dies."
       },
       "avoidDeath": "Spend a Force Point to avoid death",
-      "restTitle": "Rest 8 hours",
+      "restTitle": "Rest 8 Hours",
       "restTip": "Eight uninterrupted hours: hit points equal to your level (once in 24 hours) and the condition track back to normal",
-      "restHint": "Eight uninterrupted hours of rest: regain {level} hit points, once in 24 hours, and return to a normal state.",
+      "restHint": "Hit points regained: {level}. Condition back to normal.",
       "restClears": "The rest removes the persistent condition",
       "restClearsHint": "True of one left by injuries. Not of poison, disease or the like, which need their own cure.",
       "restTooSoon": "Natural healing was already had in the last 24 hours: no hit points this time.",
@@ -1086,7 +1092,6 @@
       "newDay": "A new day: Force Points restored for {names}.",
       "initiative": "Initiative in the encounter is now {total}.",
       "useTip": "Spend a Force Point on something other than a roll",
-      "useHint": "On a roll, use the button on the roll's chat card, after rolling.",
       "lower": "Lower your Dark Side Score by 1",
       "lowerHint": "Swift action",
       "death": "Avoid death",
@@ -1099,7 +1104,7 @@
       "didLower": "{name} spends a Force Point: Dark Side Score lowered to {score}.",
       "didDeath": "{name} spends a Force Point to avoid death and falls unconscious instead.",
       "didPower": "{name} spends a Force Point: {power} is ready again.",
-      "powers": "Force powers",
+      "powers": "Force Powers",
       "add": "Add Force power",
       "inSuite": "Powers in suite",
       "recovered": "{name} recovers a Force Point spent in the encounter: now {points}.",
@@ -1112,10 +1117,11 @@
       "cardPlus": "+{bonus} ({source})",
       "lowerPrice": "It costs {n} Force Points.",
       "needsDark": "At least {n} of these powers must be of the dark side. So far there are {have}.",
-      "tooLight": "Light side powers more than the suite may hold: {n}."
+      "tooLight": "Light side powers more than the suite may hold: {n}.",
+      "didPowers": "{name} spends a Force Point: {power} and {other} are ready again."
     },
     "Starship": {
-      "maneuvers": "Starship maneuvers",
+      "maneuvers": "Starship Maneuvers",
       "add": "Add maneuver"
     },
     "Gear": {
@@ -1128,10 +1134,9 @@
       "addEquipment": "Add equipment"
     },
     "Talent": {
-      "title": "Talents by tree",
+      "title": "Talents by Tree",
       "add": "Add talent",
       "noTree": "No tree set",
-      "pending": "Type the chosen weapon group on these talents so their bonus can apply:",
       "picksFrom": "Tree its talents are chosen from (@open: any but a prestige class's)",
       "picksCount": "Talents chosen for it",
       "picksLend": "Chosen talents are only lent by its effects",
@@ -1147,7 +1152,8 @@
     "Feat": {
       "title": "Feats",
       "add": "Add feat",
-      "pending": "Choose the weapon group, skill or species option on these so they can apply:"
+      "pending": "Still to be chosen, a weapon group, skill or option for:",
+      "given": "Granted Feats"
     },
     "Class": {
       "title": "Classes",
@@ -1155,7 +1161,6 @@
       "heroicLevel": "Heroic level",
       "beast": "The class of beasts (Challenge Level is its levels less one)",
       "nonheroic": "Nonheroic or beast class (its levels are not heroic levels)",
-      "levelTyped": "Typed by hand for now. Add a class and gain a level in it, and your level will be worked out.",
       "hitDie": "Hit Die",
       "bab": "Base Attack Progression",
       "babFull": "Full (+1 per level)",
@@ -1273,7 +1278,7 @@
       "featChoices": "Bonus feats to choose from (one line each, choices split by |)",
       "givesGear": "Gear it starts with (armor or equipment, by name)",
       "featChoiceLine": "Bonus feat, chosen when taken: {feats}",
-      "chooseFeat": "Choose a bonus feat",
+      "chooseFeat": "Choose a Bonus Feat",
       "noPersistentFrom": "Steps from these are never persistent",
       "startingScores": "Ability scores all its members have",
       "scoresAsk": "All its members have the same scores: {scores}. Write them over the character's own?",
@@ -1291,18 +1296,18 @@
         "receiver": "A receiver run by one"
       },
       "linkedTo": "Linked to the Remote Processor of",
-      "chooseProcessor": "{name}: whose Remote Processor",
+      "chooseProcessor": "Remote Processor: {name}",
       "chooseProcessorHint": "Choose who carries the processor",
       "noProcessors": "Nobody in this world carries a Remote Processor yet.",
       "linkedNow": "{droid} now takes its orders from the Remote Processor of {name}.",
       "runsPool": "Runs a pool of droids",
       "pool": "Droids in its pool",
-      "choosePool": "{name}: add a droid to the pool",
+      "choosePool": "Droid Pool: {name}",
       "poolOut": "Take {name} out of the pool",
       "noComlink": "No comlink or Remote Processor",
       "noDroidsToPool": "There is no other droid in this world to add.",
       "poolCount": "{n} in its pool",
-      "whichStation": "Which command station",
+      "whichStation": "Choose a Command Station",
       "translatorDc": "Translator unit: DC to understand a language met for the first time",
       "degree": "Degree",
       "add": "Add system",
@@ -1325,15 +1330,10 @@
       "needsRepair": "A disabled droid does not wake by itself: it has to be repaired.",
       "repairTitle": "Repair",
       "repairTip": "An hour of work and a DC 20 Mechanics check by someone trained: hit points equal to the droid's level, and persistent conditions cleared",
-      "repairHint": "One hour of work and a Mechanics check against DC {dc}: {level} hit points restored and persistent conditions cleared. A droid repairing itself takes -5.",
       "repairer": "Who does the work",
       "someoneElse": "Somebody else",
       "someoneElseWords": "{n} more trained in it",
-      "itself": "itself, -5",
-      "repairButton": "Repair",
-      "noMechanic": "No character you control is trained in Mechanics.",
-      "repairCheck": "Mechanics check to repair {name} (DC {dc})",
-      "repaired": "{name} is repaired: {healed} hit points restored, persistent conditions cleared.",
+      "repaired": "{name} is repaired: +{healed} hit points, persistent conditions cleared.",
       "notRepaired": "The repair of {name} fails.",
       "shutDown": "Shut down",
       "swapOn": "{coupling}: {what} goes on {name} with no check ({n} x {action}).",
@@ -1352,13 +1352,13 @@
       },
       "appendageText": "An unarmed attack with this kind of appendage. Its damage follows the droid's size.",
       "install": {
-        "locomotion": "To fit or replace: DC 25 Mechanics, 1 day",
-        "processor": "To fit or replace: DC 20 Use Computer and DC 20 Mechanics, 1 day; never by the droid itself",
-        "appendage": "To fit or replace: DC 20 Mechanics, 1 hour",
-        "accessory": "To fit or replace: DC 15 Mechanics, 1 hour",
+        "locomotion": "Takes 1 day",
+        "processor": "Takes 1 day, never by the droid itself",
+        "appendage": "Takes 1 hour",
+        "accessory": "Takes 1 hour",
         "quirk": "Optional rule. A hardware quirk goes when the faulty part is replaced; a software quirk with a memory wipe"
       },
-      "sacrifice": "Sacrifice an appendage",
+      "sacrifice": "Sacrifice an Appendage",
       "sacrificeHint": "The droid loses a limb instead of being reduced to 0 hit points. It keeps 1 hit point. Choose a limb, not a tool it can easily do without.",
       "sacrificeWhich": "The limb lost",
       "sacrificeButton": "Sever it",
@@ -1368,7 +1368,7 @@
       "costUncounted": "Priced in words, not counted",
       "recharge": "Recharged",
       "rechargeTip": "The droid has shut down and recharged: what going without a recharge did to it is over",
-      "fitTitle": "Fit or replace a system",
+      "fitTitle": "System Refit",
       "fitNew": "Fit a System",
       "fitOff": "Take a System Off",
       "fitFailed": "{what} is not fitted to {name}: the check failed. It may be tried again.",
@@ -1395,21 +1395,21 @@
         "itemOff": "What {name} loses",
         "itemOn": "What {name} gains",
         "featRow": "A feat or talent",
-        "wipeTitle": "Wipe {name}'s memory",
+        "wipeTitle": "Memory Wipe: {name}",
         "wipeHint": "A class level goes for each minute of work. Wiped completely, the droid is a basic model again.",
-        "wipeLevels": "Levels erased",
-        "wipeLoses": "Lost with them",
+        "wipeLevels": "Levels Erased",
+        "wipeLoses": "Lost with Them",
         "noClasses": "It has no class levels.",
         "wipeButton": "Wipe",
         "chassis": "The chassis {name}'s memory goes into",
-        "transferTitle": "A new chassis for {name}",
+        "transferTitle": "A New Chassis for {name}",
         "sameAsk": "Is {body} the same model as {name} was?",
         "sameModel": "The same model (DC {dc})",
         "otherModel": "Another model (DC {dc})",
         "losesLevel": "The class {name} loses a level of",
         "intCheck": "{name}: Intelligence check, DC {dc}, as its memory is loaded",
         "skillsGo": {
-          "title": "{name}: trained skills lost",
+          "title": "{name}: Skills Lost",
           "ask": "With less Intelligence, {name} keeps fewer trained skills. Mark the {n} that go.",
           "ok": "These go",
           "count": "Mark exactly {n}."
@@ -1421,7 +1421,7 @@
         "undone": "{name} is as it was before the work.",
         "whichQuirk": "The quirk to take out of {name}",
         "whichPart": "The faulty part behind {quirk}",
-        "quirkTitle": "Repair a quirk",
+        "quirkTitle": "Repair a Quirk",
         "noHardQuirk": "{name} has no hardware quirk.",
         "noSoftQuirk": "{name} has no software quirk.",
         "ruleOff": "Droid quirks are an optional rule that is switched off.",
@@ -1447,12 +1447,16 @@
         },
         "notOff": "{use}: {name} has to be shut down for it.",
         "wipeSkills": "Trained Skills Lost",
-        "wipeHp": "Hit points left (of {n})"
+        "wipeHp": "Hit points left (of {n})",
+        "package": "Package {price}",
+        "packageHeld": "Package bought",
+        "packageShort": "{name} has {credits}. The package for {what} costs {price}.",
+        "packageBought": "{name} buys the package for {what}: {price}."
       },
       "fitPick": "Roll",
       "noneTrained": "No character you control is trained in {skill}.",
       "recharged": "{name} has shut down and recharged for {hours} hour.",
-      "maintenanceNote": "A droid recharges for {hours} hour after every {limit} hours of running. Past that it makes an Endurance check each hour, DC 10 + the hours over.",
+      "maintenanceNote": "Recharges {hours} hour after every {limit} hours of running.",
       "countTip": "Its running hours since the last recharge, worked out from the world clock. A player's droid is counted from its first recharge; any other only when switched on here.",
       "countOff": "Stop counting",
       "countOn": "Count its hours",
@@ -1460,9 +1464,9 @@
       "runFor": "Running {hours} of {limit} hours since its last recharge.",
       "quirkGained": "{name}: {total} against Fortitude Defense {fortitude}. It will have a quirk when it is repaired.",
       "quirkAvoided": "{name}: {total} against Fortitude Defense {fortitude}. No quirk.",
-      "chooseSystem": "{name}: built with",
+      "chooseSystem": "{name}: Built-In System",
       "chooseSystemLabel": "This chassis comes with one of these",
-      "boltOn": "{name}'s restraining bolt is switched on: it cannot move.",
+      "boltOn": "{name}'s restraining bolt is switched on: its motor control is cut.",
       "boltOff": "{name}'s restraining bolt is switched off.",
       "origin": "Where the quirk comes from",
       "originNone": "—",
@@ -1475,7 +1479,6 @@
       "quirkGiven": "{name} now has the quirk {quirk}.",
       "quirksWiped": "The memory wipe takes away {name}'s quirks: {quirks}.",
       "goodAsNew": "{name} is repaired and back in working order.",
-      "repairPlain": "One hour of work and a Mechanics check against DC {dc} puts it back in working order. A droid repairing itself takes -5.",
       "part": {
         "none": "Any other",
         "appendage": "Appendage",
@@ -1487,7 +1490,18 @@
       },
       "partNotFor": "{name} cannot have {item} built in.",
       "shellTitle": "Droid Shell",
-      "destroyed": "{name} is destroyed: it cannot be repaired."
+      "destroyed": "{name} is destroyed: it cannot be repaired.",
+      "tag": {
+        "heuristic": "Heuristic processor",
+        "basic": "Basic processor",
+        "inhibited": "Behavioral inhibitors",
+        "free": "No harm inhibitor",
+        "nonliving": "Nonliving"
+      },
+      "quirkLeft": "The work on {name} has left another quirk in it.",
+      "chooseLine": "Choose which",
+      "pickedChoice": "Which of its lines it is",
+      "repairButton": "Repair"
     },
     "DroidSystem": {
       "locomotion": "Locomotion",
@@ -1500,32 +1514,32 @@
       "title": "Notes"
     },
     "Empty": {
-      "weaponsCore": "No weapons yet. Add one on the Equipment tab and it will appear here with its own attack and damage rolls.",
-      "weapons": "No weapons yet. Add one, or drag a weapon here.",
-      "armor": "No armor yet. Add some, or drag armor here.",
-      "equipment": "No equipment yet. Add some, or drag equipment here.",
-      "forcePowers": "No Force powers yet. Add one, or drag a power here.",
-      "maneuvers": "No starship maneuvers yet. Add one, or drag a maneuver here.",
-      "talents": "No talents yet. Add one, or drag a talent here. Talents are grouped by the tree set on each one.",
-      "feats": "No feats yet. Add one, or drag a feat here.",
-      "classes": "No classes yet. Drag a class here from the Heroic Classes compendium to gain your first level in it.",
-      "species": "No species yet. Add one, or drag a species here.",
+      "weaponsCore": "No weapons yet.",
+      "weapons": "No weapons yet.",
+      "armor": "No armor yet.",
+      "equipment": "No equipment yet.",
+      "forcePowers": "No Force powers yet.",
+      "maneuvers": "No starship maneuvers yet.",
+      "talents": "No talents yet.",
+      "feats": "No feats yet.",
+      "classes": "No classes yet. Drag one here from the Heroic Classes compendium.",
+      "species": "No species yet.",
       "droidSystems": "Nothing installed."
     },
     "Name": "Name",
     "Settings": {
       "standIn": "{skill} is rolled as {by} ({source})",
-      "title": "Sheet settings",
+      "title": "Sheet Settings",
       "noCon": "No Constitution score",
       "noConHint": "For droids. Removes Constitution; Strength sets Fortitude Defense instead.",
       "droidSystems": "Droid systems",
       "droidSystemsHint": "Adds a Droid tab for locomotion, processor, appendages and accessories, and offers the droid talent tree of its degree when levelling up.",
       "downtime": {
         "name": "Calendar",
-        "hint": "Work that takes a Mechanics check is put on a shared calendar of days, which the GM moves on whenever they like, during an adventure or between two: helpers join it, everyone rolls on the day, and it is decided when the GM ends the day. Switched off, such work is rolled on the spot and help is typed into the roll."
+        "hint": "Work that takes a Mechanics check goes on a shared calendar of days. Helpers join it, everyone rolls on the day, and it is decided when the GM ends the day. Off: such work is rolled on the spot, with help typed into the roll."
       },
       "hpMode": {
-        "name": "Hit points gained per level",
+        "name": "Hit Points per Level",
         "hint": "How characters gain hit points at each level after their first. The first level always gives three times the hit die.",
         "rolled": "Rolled or typed in by the player",
         "average": "Always average (4 on a d6, 5 on a d8, 6 on a d10, 7 on a d12)",
@@ -1535,85 +1549,85 @@
       "traditionHint": "The talent tree of a tradition this character belongs to, for example Jensaarai Defender. With Force Sensitivity, its talents are then offered when levelling up.",
       "traditionPlaceholder": "Talent tree name",
       "multipleSecondWinds": {
-        "name": "Optional rule: several second winds a day",
+        "name": "Optional Rule: Extra Second Winds",
         "hint": "A heroic character has 1 + class bonus to Fortitude Defense + Constitution modifier second winds a day (at least 1). Anything that grants an extra second wind grants that many more. Still never more than one in an encounter."
       },
       "edgeOfExhaustion": {
-        "name": "Optional rule: the edge of exhaustion",
+        "name": "Optional Rule: The Edge of Exhaustion",
         "hint": "With no second wind left for the day, a character may catch one more by moving one persistent step down the condition track."
       },
       "groupInitiative": {
-        "name": "One Initiative check for all opponents",
+        "name": "Optional Rule: Group Initiative",
         "hint": "When opponents' Initiative is rolled for them, a single check is made for all of them with the lowest Initiative modifier among them."
       },
       "limitedFreeActions": {
-        "name": "Optional rule: free actions are counted",
+        "name": "Optional Rule: Limited Free Actions",
         "hint": "Each round a character may take a number of free actions equal to 1 plus their Charisma or Intelligence modifier, whichever is higher (at least 1). The sheet then counts them during their turn."
       },
       "dailyForcePoints": {
-        "name": "Optional rule: daily Force Points",
+        "name": "Optional Rule: Daily Force Points",
         "hint": "Force Points come back each day instead of with each level: 1 at levels 1 to 5, 2 at 6 to 10, 3 at 11 to 15, 4 from 16. None carry over, and levelling up gives none."
       },
       "destinies": {
-        "name": "Optional rule: destinies",
+        "name": "Optional Rule: Destinies",
         "hint": "The Core Rulebook presents destinies as optional. On: characters may have a destiny and gain Destiny Points. Off: the Destiny tab and Destiny Points are not shown and none are gained."
       },
       "backgrounds": {
-        "name": "Optional rule: backgrounds",
+        "name": "Optional Rule: Backgrounds",
         "hint": "Each character may have one background: an event, an occupation or a planet of origin. It is offered in place of a destiny, though a world may use both."
       },
       "darkSideTemptation": {
-        "name": "Optional rule: calling on the dark side",
+        "name": "Optional Rule: The Call of the Dark Side",
         "hint": "A character whose Dark Side Score is at most half their Wisdom score may add 1d6 more to a roll they spend a Force Point on. Their Dark Side Score goes up by 1."
       },
       "lightConcealment": {
-        "name": "Lighting gives concealment",
+        "name": "Light and Concealment",
         "hint": "On scenes with token vision, a target in dim light has concealment and one in darkness has total concealment, unless the attacker's senses see through it."
       },
       "cybernetic": "Cybernetic prosthesis",
       "cyberneticHint": "Ion damage then affects this character as it does a droid.",
       "maiming": {
-        "name": "Optional rule: maiming foes",
+        "name": "Optional Rule: Maiming Foes",
         "hint": "An attacker may declare an attack meant to cripple and not kill: -5 on the attack and half damage. If it would have killed, the target is maimed and alive instead."
       },
       "proneTotalCover": {
-        "name": "A prone target with cover has total cover",
+        "name": "Optional Rule: Total Cover for Prone Targets",
         "hint": "When a target is prone behind something that gives it cover, it counts as having total cover instead."
       },
       "sacrificialAppendage": {
-        "name": "Optional rule: sacrificial appendage",
+        "name": "Optional Rule: Sacrificial Appendage",
         "hint": "A droid that would be reduced to 0 hit points may have a limb severed instead: it keeps 1 hit point, and the appendage is gone until it is refitted."
       },
       "droidQuirks": {
-        "name": "Optional rule: droid quirks",
-        "hint": "A droid reduced to 0 hit points is attacked with 1d20+10 against its Fortitude Defense. If that beats it, the droid has a quirk when it is repaired. Quirks are in the Droid Systems compendium, and can be rolled on the Droid Quirks table."
+        "name": "Optional Rule: Droid Quirks",
+        "hint": "A droid reduced to 0 hit points is attacked with 1d20+10 against its Fortitude Defense. If that beats it, the droid has a quirk when it is repaired."
       },
       "starshipManeuvers": {
-        "name": "Starship maneuvers",
+        "name": "Optional Rule: Starship Maneuvers",
         "hint": "On: the starship maneuvers system is used. Off: nobody has maneuvers at a station; what characters already hold of them stays on their sheets."
       },
       "genericManeuvers": {
-        "name": "Optional rule: maneuvers for generic crews",
+        "name": "Optional Rule: Maneuvers for Generic Crews",
         "hint": "A skilled, expert or ace generic crew has 1, 2 or 4 starship maneuvers, and as many again for its gunners. The GM picks them on the ship's Crew tab. With it off, a generic crew has no feats: no Vehicular Combat either."
       },
       "freeStarshipTactics": {
-        "name": "Optional rule: a free Starship Tactics feat",
+        "name": "Optional Rule: Free Starship Tactics",
         "hint": "This table's own rule, not the books': every heroic character has the Starship Tactics feat once without spending a feat on it."
       },
       "vehicleInitiative": {
-        "name": "One Initiative check for each vehicle",
+        "name": "Vehicle Initiative",
         "hint": "On: a vehicle takes one turn, on its pilot's Initiative check, and everyone aboard acts on it. Off: each character aboard rolls and acts on their own turn, and the vehicle moves on its pilot's."
       },
       "ammunitionTracking": {
-        "name": "Count ammunition",
+        "name": "Ammunition Tracking",
         "hint": "Weapons use up their shots as they fire and are reloaded from spare power packs and clips in the character's gear. Off: weapons never run dry and nothing is counted."
       },
       "actionTracking": {
-        "name": "Count the actions of a turn",
+        "name": "Action Tracking",
         "hint": "Shows which actions of a turn are used, and uses them up as things are done. It only informs: nothing is refused when none are left."
       },
       "tracker": {
-        "name": "Turn order on the screen",
+        "name": "Turn Order Display",
         "hint": "How a fight's turn order is shown to everyone.",
         "cards": "Cards along the top",
         "list": "A list down the left",
@@ -1621,86 +1635,85 @@
         "none": "Only in the Combat tab"
       },
       "trackerLook": {
-        "name": "Look of the turn order",
+        "name": "Turn Order Style",
         "hint": "What the turn order and the action bar are made of.",
         "plate": "Ship plating",
         "glass": "Dark glass"
       },
       "actionBar": {
-        "name": "Look of the action bar",
+        "name": "Action Bar Style",
         "hint": "How the actions of a turn are drawn.",
         "keys": "Console keys",
         "plasma": "Plasma cells",
         "blades": "Energy blades"
       },
       "trackerHp": {
-        "name": "Hit points in the turn order",
+        "name": "Hit Points in the Turn Order",
         "hint": "Whose hit points players see there. The GM always sees everyone's, and players their own.",
         "all": "Everyone's",
         "own": "The players' side only",
         "none": "Nobody's"
       },
       "apprentices": {
-        "name": "Optional rule: padawans and apprentices",
+        "name": "Optional Rule: Padawans and Apprentices",
         "hint": "A hero of 8th level or more may train an apprentice who gains levels beside them and is knighted in time. Off: nobody new can be taken on; one already in training goes on."
       },
       "heirloomItems": {
-        "name": "Optional rule: heirloom items",
+        "name": "Optional Rule: Heirloom Items",
         "hint": "A weapon, armor or other gear that was there when a destiny was fulfilled, or when its owner died pursuing one, may keep a benefit from it."
       },
       "saberLock": {
-        "name": "Optional rule: saber lock",
+        "name": "Optional Rule: Saber Lock",
         "hint": "A Block whose check exactly equals the attack roll negates it and locks the blades: both make an Initiative check, and the higher may make an unarmed attack on the other as a free action."
       },
       "droidReactivation": {
-        "name": "Optional rule: reactivating destroyed droids",
-        "hint": "A destroyed droid can be brought back on with a DC 20 Mechanics check and 5 minutes of work (DC 30 as a full-round action). It goes +1 step on the condition track, stays at 0 hit points, cannot move or attack, and can make only skill checks based on Intelligence, Wisdom or Charisma."
+        "name": "Optional Rule: Droid Reactivation",
+        "hint": "A destroyed droid can be brought back on with a DC 20 Mechanics check and 5 minutes of work (DC 30 as a full-round action). It stays at 0 hit points, +1 step on the condition track: no moving, no attacks, and only skill checks based on Intelligence, Wisdom or Charisma."
       },
       "droidSalvage": {
-        "name": "Optional rule: salvaging destroyed droids",
+        "name": "Optional Rule: Droid Salvage",
         "hint": "A destroyed droid can be rebuilt with a tool kit, spare parts worth half of what the droid cost, and a DC 20 Mechanics check. How long it takes is the GM's call."
       },
       "simpleDroids": {
-        "name": "Optional rule: simple droids",
+        "name": "Optional Rule: Simple Droids",
         "hint": "A droid can be handed to a character as equipment: it takes no turn of its own and follows orders that cost its owner swift actions. The button for it appears on a droid's sheet."
       },
       "cardGames": {
-        "name": "Optional rule: full card and dice games",
-        "hint": "Sabacc in four versions and pazaak can be played card by card. These are the system's own procedures for games the rules settle with a single gambling check, which is there either way."
+        "name": "Optional Rule: Full Card and Dice Games",
+        "hint": "Sabacc in four versions and pazaak can be played card by card, by the system's own procedures. The books' single gambling check is there either way."
       },
       "shipUpkeep": {
-        "name": "Optional rule: ship upkeep",
+        "name": "Optional Rule: Ship Upkeep",
         "hint": "Ships keep count of their jumps, fuel and supplies, and the crew settles docking, fuel, supplies, maintenance and loan payments in port. It is on the Details tab of a ship's sheet."
       },
       "shipSystemDamage": {
-        "name": "Optional rule: system damage",
+        "name": "Optional Rule: System Damage",
         "hint": "When a starship is disabled, the GM is offered a roll for what broke: it may lose its sensors, weapons, hyperdrive, engines or life support until they are replaced."
       },
       "resistDarkSide": {
-        "name": "Optional rule: resisting the dark side",
+        "name": "Optional Rule: Resisting the Dark Side",
         "hint": "When the Dark Side Score of a character goes up and was already more than half their Wisdom score, they may make a Wisdom check to stop it. The DC is 5 + the score."
       },
       "borrowDarkness": {
-        "name": "Optional rule: borrowing dark powers",
+        "name": "Optional Rule: Borrowed Darkness",
         "hint": "A Force-sensitive character may spend a Force Point to have a dark side power, or a talent from the Dark Side, Dark Side Devotee or Sith tree, until the encounter ends. A power works once. Each talent raises their Dark Side Score by 1 when the encounter ends."
       },
       "helpingHand": {
-        "name": "Optional rule: a helping hand",
+        "name": "Optional Rule: A Helping Hand",
         "hint": "Somebody close to a character touched by the dark side may try to turn them back with Persuasion, against their Will Defense plus their Dark Side Score. It can be tried once at each of that character's levels. A success lowers the score by 1."
       },
       "slowAtonement": {
-        "name": "Optional rule: slow atonement",
+        "name": "Optional Rule: Slow Atonement",
         "hint": "Spending a Force Point to lower a Dark Side Score takes a full day of meditation, and can be done once at each level."
       },
       "knowsElectrum": "Knows what electrum on a lightsaber hilt stands for"
     },
     "Progress": {
-      "title": "Level history",
-      "empty": "No levels yet. Drag a class here from the Heroic Classes compendium to take your first level.",
+      "title": "Level History",
+      "empty": "No levels yet.",
       "needsHistory": "This character has class levels but no level history.",
       "build": "Build it from the current class levels",
       "gain": "Gain a level in",
-      "gainHint": "or drag another class here to multiclass",
       "classAt": "Class taken at level",
       "hpAt": "Hit points gained at level",
       "firstLevel": "First level",
@@ -1711,7 +1724,6 @@
       "rollHp": "Roll this level's hit die",
       "hpRoll": "Level {level} hit points ({class})",
       "hpBonus": "Other hit points",
-      "hpBreakdown": "{levels} from levels, {con} from Constitution, {bonus} other",
       "hpFromHistory": "Worked out from your level history on the Classes tab",
       "abilityIncrease": "Species modifier, increases chosen when levelling up, and bonuses from gear and feats",
       "choose": "Choose…",
@@ -1748,7 +1760,18 @@
       "gainTechnique": "A Force technique: add it on the Force tab.",
       "gainSecret": "A Force secret: add it on the Force tab.",
       "takenOff": "Taken off {name}: {names}.",
-      "notListed": "not on this class's bonus feat list"
+      "notListed": "not on this class's bonus feat list",
+      "hpFrom": {
+        "levels": "{n} from levels",
+        "con": "{n} from Constitution",
+        "feats": "{n} from feats and talents",
+        "other": "{n} other",
+        "size": "{n} from feats, talents and size"
+      },
+      "rollCredits": "Roll",
+      "purse": "Starting credits ({class})",
+      "overDie": "{hp} hit points are more than a d{die} can show.",
+      "rollStands": "The d{die} was rolled for this level before: {hp} hit points stand."
     },
     "SkillsAuto": "automatic",
     "SkillGranted": "Trained automatically by a species, feat or talent",
@@ -1759,7 +1782,7 @@
       "needed": "{xp} XP needed for level {level}"
     },
     "Lock": {
-      "title": "Lock levels",
+      "title": "Lock Levels",
       "confirm": "Lock level {level} and every level before it? Only the GM can unlock them. Choices you have not made yet can still be filled in afterwards.",
       "lock": "Lock this level and all earlier ones",
       "locked": "Locked. Only the GM can unlock it",
@@ -2026,7 +2049,6 @@
       "switch": "Switch on while it applies; its bonuses count only while on",
       "newEncounter": "New encounter",
       "newDay": "New day",
-      "hint": "Encounter uses come back when initiative is rolled; what is limited per day, when the GM starts a new day.",
       "round": "Once per round"
     },
     "Target": {
@@ -2276,7 +2298,10 @@
       "sensorDc": "DC to find it with sensors",
       "fireControl": "Fire control: off what a vehicle's Intelligence adds to attacks (never below +0)",
       "sensorStep": "Squares for each −5 on using sensors (in place of 10)",
-      "disarm.safe": "A failed disarm gives the target no free attack (1)"
+      "disarm.safe": "A failed disarm gives the target no free attack (1)",
+      "use.squaresFree": "Squares of distance that take nothing off a use",
+      "use.perForcePoint": "Bonus to a use for each Force Point of its quarry",
+      "breath.times": "Holds its breath so many times longer, more"
     },
     "SkillVia": "via",
     "Mark": {
@@ -2367,7 +2392,15 @@
         "enemy": "{name} is not an enemy."
       },
       "darkMost": "{name}: count the Force Point's die as the most it can show? (Once an encounter.)",
-      "markStands": "{name} is still on a creature that stands: it cannot go on another yet."
+      "markStands": "{name} is still on a creature that stands: it cannot go on another yet.",
+      "noEyes": "{what} does nothing to {names}: no eyes to blind.",
+      "wrongKind": "{name} works on {kind} only: it does nothing for {who}.",
+      "onlyKinds": {
+        "living": "living creatures",
+        "droid": "droids",
+        "vehicle": "vehicles",
+        "mechanical": "droids and vehicles"
+      }
     },
     "Grip": {
       "one": "1 hand",
@@ -2392,8 +2425,8 @@
       "delayedEffect": "{effect}: {what} is put off for {name} until the end of its next turn.",
       "fromTemp": "{fromTemp} came off bonus hit points.",
       "threshold": "The damage met the damage threshold of {threshold}: 1 step down the condition track.",
-      "down": "Reduced to 0 hit points: unconscious or disabled, at the bottom of the condition track.",
-      "dead": "Reduced to 0 hit points by damage that met the threshold of {threshold}: killed or destroyed.",
+      "down": "Reduced to 0 hit points: unconscious, at the bottom of the condition track.",
+      "dead": "Reduced to 0 hit points by damage that met the threshold of {threshold}: killed.",
       "whenHit": "When hit",
       "undo": "Undo this damage",
       "forceToo": "With the Force Point: +{bonus}",
@@ -2427,10 +2460,13 @@
       "join": "Add it to an ally’s hit",
       "joined": "added to the hit of {name}",
       "nothingToJoin": "No earlier hit by an ally on that creature to add it to.",
-      "byMargin": "+{n} for how far the attack beat the defense"
+      "byMargin": "+{n} for how far the attack beat the defense",
+      "coup": "Killed or destroyed by the coup de grace.",
+      "deadMachine": "Reduced to 0 hit points by damage that met the threshold of {threshold}: destroyed.",
+      "downMachine": "Reduced to 0 hit points: disabled, at the bottom of the condition track."
     },
     "SecondWind": {
-      "label": "Second wind",
+      "label": "Second Wind",
       "tip": "At half hit points or less: regain a quarter of your maximum hit points, or your Constitution score if higher. Once per day, and never more than once per encounter.",
       "none": "No second wind left today.",
       "tooHealthy": "A second wind needs you to be at half hit points or less.",
@@ -2468,7 +2504,7 @@
       "bonuses": "Optional",
       "notes": "Options",
       "remember": "Rules to remember",
-      "rerollHint": "After rolling, the chat card offers the rerolls from: {sources}.",
+      "rerollHint": "Rerolls: {sources}",
       "rollButton": "Roll",
       "took10": "Took 10",
       "took20": "Took 20",
@@ -2512,7 +2548,7 @@
       "modifiers": "Modifiers",
       "addModifier": "Add a modifier",
       "modifiersHint": "Each line is one thing this gives its owner: a bonus, a note, or an option on a roll. A bonus with no condition is added to the sheet. With a condition it becomes a tick box when the check is rolled.",
-      "effects": "Effects (buttons)",
+      "effects": "Effects",
       "addEffect": "Add an effect",
       "effectsHint": "Each effect is a button on the character sheet that puts a timed buff or debuff on someone. Its use counts against the item's own limit.",
       "addEffectModifier": "Add a modifier to this effect",
@@ -2603,7 +2639,7 @@
       "tempHp": "Bonus hit points",
       "times": "Times",
       "replaces": "This is what the attack costs",
-      "more": "Reach, turns, answering damage, powers",
+      "more": "Reach, Turns and Powers",
       "triggerTags": "Only for (names, descriptors)",
       "triggerVersus": "Set against",
       "within": "Ranged: only within (squares)",
@@ -2679,7 +2715,7 @@
       "pushes": "Moves the other (squares)",
       "grantSquares": "How many squares",
       "grantSafe": "It provokes nothing",
-      "triggerWhen": "Only when the attack was",
+      "triggerWhen": "Attack Conditions",
       "asks": "Offered, not done at once",
       "triggerSize": "At most this many sizes larger",
       "triggerNear": "Within (squares)",
@@ -2802,11 +2838,11 @@
       "flatFooted": "Flat-footed against whoever put it there",
       "endsMark": "Takes off the user's mark of",
       "marksAsHint": "name of the other talent or feat",
-      "variants": "Ability modifier choices",
+      "variants": "Ability Choices",
       "addVariant": "Add a choice",
       "variantsHint": "For a species whose ability modifiers are a choice. Each line is one option; the player picks one, and it is added to the species' fixed modifiers.",
       "variantLabel": "Name of the choice",
-      "conditionalFeats": "Feats held under a condition",
+      "conditionalFeats": "Conditional Feats",
       "addConditionalFeat": "Add a feat",
       "chosenNeeds": "Or for the chosen weapon, with this feat for it",
       "conditionalFeatsHint": "A feat the species has by name while trained in a skill. Write a choice in brackets: Skill Focus (Stealth).",
@@ -2838,14 +2874,13 @@
       "yes": "Yes",
       "no": "No",
       "score": "{ability} score",
-      "tied": "Only in certain circumstances",
+      "tied": "Conditions",
       "dice": "Extra dice of the weapon's own kind",
       "whenHint": "On attacks, all of:",
       "stateHint": "At all times, all of:",
       "confirm": "Ask anyway: it also depends on something the system cannot tell, so show it as a tick box (only where the above holds)",
       "saysWhen": "only on attacks:",
       "saysState": "only while:",
-      "saysDice": "{dice} extra dice",
       "saysConfirm": "asked for",
       "saysAuto": "counted by itself",
       "extraDamage": "Extra dice of a fixed kind",
@@ -2920,7 +2955,7 @@
       "needsState": "Only while",
       "onRoughGround": "Only while standing in difficult terrain or on a low object",
       "markNeeds": "Only on a creature that is (damaged, hit, inSight, beyondPointBlank, noCover)",
-      "rarer": "Turn order, pushes, ways of using a power, and rarer things",
+      "rarer": "Rarer Rules",
       "setsInitiative": "Initiative count becomes",
       "oneRound": "for one round only",
       "notFirstRound": "Not in the first round",
@@ -2956,8 +2991,8 @@
       "perAllyNone": "(not per ally)",
       "allyWithin": "Only with an ally within (squares)",
       "allyMin": "Only with at least this many allies next to the target",
-      "effectRules": "Rules it switches on while it lasts (senses and others)",
-      "effectImmune": "Immunities it gives while it lasts",
+      "effectRules": "Rules While It Lasts",
+      "effectImmune": "Immunities While It Lasts",
       "versusKinds": "Only against:",
       "shots": "Shots the attack uses (0: no change)",
       "skillUse": "Only for this use of the skill",
@@ -3151,7 +3186,9 @@
           "attack": "Attacks"
         },
         "windShare": {
-          "none": "Not a second wind"
+          "none": "None",
+          "unset": "Not a second wind",
+          "half": "Half of them"
         },
         "noAttackOn": {
           "none": "Nobody barred",
@@ -3160,7 +3197,8 @@
           "others": "Anyone near its source but its source",
           "side": "Its source or its source's side",
           "companion": "Its source while a friend is near it",
-          "melee": "Anyone in melee while beside its source"
+          "melee": "Anyone in melee while beside its source",
+          "any": "Anybody"
         },
         "endsWhenTried": {
           "none": "Its time is up",
@@ -3188,6 +3226,11 @@
           "none": "No",
           "second": "The second result stands",
           "better": "The better result stands"
+        },
+        "packBomb": {
+          "none": "None",
+          "make": "Tapes the packs together",
+          "arm": "Sets it off"
         }
       },
       "needsItem": "Only for one who has the talent or feat",
@@ -3342,7 +3385,15 @@
       "snare": "A kind of wire to string",
       "hideBonus": "Harder to see by",
       "blastOf": "Sets off a blast like that of",
-      "turnNeeds": "The turn is for one of these talents or trees"
+      "turnNeeds": "The turn is for one of these talents or trees",
+      "packBomb": "Part in a power pack bomb",
+      "tetherMost": "Ropes it holds for the tether (0: none can be put in)",
+      "theirClock": "Counted by the turns of whoever it is on",
+      "evasionLess": "One with Evasion moves a step less down the track",
+      "onlySighted": "Nothing to one that does not see with eyes",
+      "inForce": "Called, in force ({n}: its amount)",
+      "notFor": "Never on these powers or uses",
+      "ofChoice": "One of its choices (name it)"
     },
     "OpenTo": {
       "classes": "Only classes that list its tree",
@@ -3389,8 +3440,7 @@
         "label": "Cover",
         "ordinary": "Ordinary wall (a barrier if it blocks movement)",
         "low": "Low object (cover; shot over from next to it)",
-        "improved": "Narrow opening (improved cover)",
-        "hint": "A low object gives cover to those beyond it, except against an attacker in or next to its squares. Set what it blocks above as you like: a low object usually blocks neither sight nor light."
+        "improved": "Narrow opening (improved cover)"
       },
       "saidNone": "no cover",
       "adjust": "Change what was detected",
@@ -3407,7 +3457,7 @@
       "free": "Free action"
     },
     "Area": {
-      "title": "The weapon",
+      "title": "The Weapon",
       "kind": {
         "none": "No: a single target",
         "burst": "Burst (centred on a corner)",
@@ -3419,9 +3469,9 @@
       },
       "single": "Single shot",
       "autofire": "Autofire",
-      "autofireHint": "A 2x2-square area at {penalty}. After pressing Roll, place it on the map.",
-      "burstHint": "A burst of radius {radius}. After pressing Roll, place it on the map: it snaps to the corners of squares.",
-      "splashHint": "A splash of radius {radius}. Target the creature it is aimed at first; those round it are caught too.",
+      "autofireHint": "A 2x2-square area at {penalty}.",
+      "burstHint": "A burst of radius {radius}.",
+      "splashHint": "A splash of radius {radius}.",
       "pickBurst": "Click the corner of a square to centre the burst on. Escape to call it off.",
       "pickAutofire": "Click the corner shared by the four squares to spray. Escape to call it off.",
       "needTarget": "Target the creature the splash weapon is aimed at first.",
@@ -3451,12 +3501,12 @@
         "beside": "next to the target"
       },
       "applyAll": "Apply to everyone in the area",
-      "autofireOnly": "Autofire only: a 2x2-square area at {penalty}. After pressing Roll, place it on the map.",
+      "autofireOnly": "Autofire only: a 2x2-square area at {penalty}.",
       "stun": "Set to stun",
       "stunHint": "Stun damage. Reaches {range} squares, with no range penalty.",
       "stunOnly": "Stun only. Reaches {range} squares, with no range penalty.",
       "stunSet": "Set to stun",
-      "coneHint": "A cone {radius} squares long from a corner of your space. After pressing Roll, swing it into place on the map.",
+      "coneHint": "A cone {radius} squares long.",
       "pick": {
         "line": "Point the line and click.",
         "lineFrom": "Click the square the line runs from: your own, or any the weapon reaches. Then point the line.",
@@ -3530,7 +3580,11 @@
       "reachOut": "Out of reach: the target is {away} squares away and your reach is {reach}",
       "reachUnmeasured": "Your reach is {reach} squares. Target a token to measure.",
       "stunReach": "Stun reaches {range} squares.",
-      "stunIn": "{distance} squares to the target: stun reaches {range}, with no range penalty"
+      "stunIn": "{distance} squares to the target: stun reaches {range}, with no range penalty",
+      "measuredOne": "1 square to the target",
+      "reachInOne": "The target is 1 square away. Your reach is {reach}.",
+      "stunInOne": "1 square to the target: stun reaches {range}, with no range penalty",
+      "beyondAt": "Out of range ({distance} squares)"
     },
     "Stun": {
       "setting": {
@@ -3573,8 +3627,6 @@
       "hands": "Hands in use",
       "tooMany": "More hands are in use than this character has.",
       "noHands": "{item} needs {need} hand(s) and {free} are free. In hand: {held}.",
-      "looseGrip": "a two-handed weapon in one hand: {penalty}",
-      "oneHandPenalty": "fired in one hand: {penalty}",
       "notInHand": {
         "worn": "not in hand (worn)",
         "carried": "not in hand: it has to be drawn first",
@@ -3593,7 +3645,9 @@
         "drop": "dropped",
         "handle": "moved",
         "wear": "worn"
-      }
+      },
+      "oneHandPenalty": "fired in one hand: {penalty}",
+      "suitInFight": "{item} takes too long to put on or take off in a fight."
     },
     "Availability": {
       "licensed": "Licensed",
@@ -3867,7 +3921,15 @@
       "condition": "Condition {step}",
       "added": "Added",
       "whole": "not halved",
-      "applyAgain": "Apply again"
+      "applyAgain": "Apply again",
+      "twiceTitle": "Damage Already Dealt",
+      "twice": "{names} has had this damage. Deal it again?",
+      "twiceMany": "{names} have had this damage. Deal it again?",
+      "dealAgain": "Deal It Again",
+      "missedNo": "This attack missed {names}: it deals no damage.",
+      "missedAsk": "This attack missed {names}. Deal its damage all the same?",
+      "missedTitle": "A Missed Attack",
+      "dealAnyway": "Deal the Damage"
     },
     "AttackDialog": {
       "weapon": "Weapon",
@@ -3876,7 +3938,7 @@
       "range": "Range",
       "reach": "Reach",
       "options": "Options",
-      "thisAttack": "This attack",
+      "thisAttack": "This Attack",
       "standard": "Standard",
       "fullTip": "A full-round action: every attack you are allowed, each at the penalties shown.",
       "bothEnds": "both ends",
@@ -3895,7 +3957,7 @@
       "notNow": "Not for this attack as it stands.",
       "aimCosts": "Aiming here: {cost} ({source}). Ignores cover; not total cover.",
       "otherEnd": "{weapon}, other end",
-      "inForce": "In force",
+      "inForce": "In Force",
       "firstOnly": "first attack only",
       "thisAttack1": "used up by this attack",
       "usedUp": "used up by the first",
@@ -3904,7 +3966,7 @@
       "preview": "Preview",
       "attack": "Attack",
       "damage": "Damage",
-      "second": "Second weapon: {weapon}",
+      "second": "Second Weapon: {weapon}",
       "secondPlain": "Nothing to set for it.",
       "uses": "Uses {n} {weapon}",
       "left": "{left} of {capacity} left after",
@@ -3912,7 +3974,11 @@
       "rollOne": "Roll the attack",
       "rollMany": "Roll {n} attacks",
       "quicker": "one action quicker",
-      "tradeNone": "None"
+      "tradeNone": "None",
+      "unskilled": "not proficient ({group})",
+      "oneHanded": "fired in one hand",
+      "looseGrip": "two-handed weapon in one hand",
+      "track": "condition track"
     },
     "Situation": {
       "title": "Target",
@@ -3969,7 +4035,10 @@
       "nothingSpecial": "Nothing special about the target.",
       "adjust": "Change what was detected",
       "byHand": "Set it manually",
-      "coupDeGrace": "A helpless creature: hit and a critical hit by itself; full-round action. Brought to 0 hit points, or unconscious already, it dies."
+      "coupDeGrace": "A helpless creature: hit and a critical hit by itself; full-round action. Brought to 0 hit points, or unconscious already, it dies.",
+      "hinderWorks": "{name} is hindered: −{n} on its next attack roll.",
+      "hinderHeavy": "{name} is hindered: −{n} on its attack rolls.",
+      "hinderFails": "The hindrance does not come off (Reflex Defense {defense})."
     },
     "Remind": {
       "head": "{name}'s turn",
@@ -4000,8 +4069,8 @@
       "trackPersistent": "Persistent: no recovering until its cause is dealt with.",
       "endsStart": "Until the start of {who}'s next turn.",
       "endsEnd": "Until the end of {who}'s next turn.",
-      "endsStartRounds": "Lasts {rounds} rounds, to the start of {who}'s turn.",
-      "endsEndRounds": "Lasts {rounds} rounds, to the end of {who}'s turn.",
+      "endsStartRounds": "Lasts {rounds} more rounds, to the start of {who}'s turn.",
+      "endsEndRounds": "Lasts {rounds} more rounds, to the end of {who}'s turn.",
       "endsThisTurn": "Until the end of this turn.",
       "endsFight": "Until the fight ends.",
       "endsTime": "For {time}.",
@@ -4010,7 +4079,7 @@
     "Explosive": {
       "title": "Explosives",
       "setTitle": "Set {name}",
-      "setOffBy": "Set off by",
+      "setOffBy": "Detonator",
       "by": {
         "own": "Its own trigger",
         "timer": "Timer",
@@ -4026,9 +4095,9 @@
       "rounds": "rounds",
       "minutes": "minutes",
       "together": "Charges together",
-      "hard": "Hard to disarm",
+      "hard": "Disarm DC",
       "setsAt": "set at {dc}",
-      "against": "Against a wall or door",
+      "against": "Placement",
       "placing": {
         "10": "Take 10",
         "20": "Take 20",
@@ -4065,7 +4134,7 @@
         "crossed": "{name} crosses the beam of {what}."
       },
       "program": {
-        "title": "Programmed for",
+        "title": "Programmed Targets",
         "within": "Targets within",
         "squares": "squares",
         "least": "At least",
@@ -4097,14 +4166,14 @@
         "arm": "Arm it",
         "setOff": "Set it off",
         "remove": "Remove it",
-        "link": "Link it with another",
+        "link": "Linked Charges",
         "setOwn": "Set its trigger"
       },
       "lift": "Lift the cover",
       "detonate": "Detonate",
       "outOfReach": "The trigger reaches {most} squares. It is {n} away.",
       "extra": "Extra",
-      "fixedTo": "Fastened to",
+      "fixedTo": "Fastened To",
       "noHold": "{what} does not hold on {name}.",
       "onIt": "It has to lie on {name}.",
       "onto": "on {name}",
@@ -4113,8 +4182,11 @@
       "linked": "{name} links two of them: {what}. They go off together.",
       "notLinked": "{name} does not get {what} linked.",
       "ownDc": "Mechanics DC {dc}",
-      "laidHow": "How it is laid",
-      "laidSet": "Set in place"
+      "laidHow": "Pattern",
+      "laidSet": "Set in place",
+      "takesTraining": "takes training in Mechanics",
+      "isWaiting": "Arms itself once nobody is near",
+      "armedItself": "Nobody is near {what} any more: it arms itself."
     },
     "Cargo": {
       "open": "Open to the party",
@@ -4157,7 +4229,7 @@
       }
     },
     "DoorLock": {
-      "title": "Locked door",
+      "title": "Locked Door",
       "lock": "Lock",
       "door": "the door",
       "isLocked": "Locked: {door}.",
@@ -4211,7 +4283,6 @@
       "ofSubstance": "{what}, {cm} cm",
       "stats": "DR {dr}; {hp} hit points per square; damage threshold {threshold}.",
       "breakDc": "Break DC {dc}.",
-      "hint": "Area damage hurts each square-long stretch it reaches by itself, less the damage reduction (a lightsaber ignores it). A stretch at 0 hit points, or 5 steps down its condition track, opens; the rest of the wall stands. A door breaks as one: all of it opens.",
       "isBroken": "This stretch is broken: it blocks nothing until mended.",
       "left": "Hit points left, stretch by stretch: {list} (of {hp}).",
       "mend": "Mend it",
@@ -4225,7 +4296,7 @@
       "empty": "Nothing is loaded.",
       "give": "Inject: {dose}",
       "load": "Load a dose",
-      "loadWhich": "A dose for {item}",
+      "loadWhich": "A Dose for {item}",
       "loading": "Load {dose}",
       "loaded": "{name} loads {dose} into the {item}.",
       "injects": "The {item} injects {name} with {dose}.",
@@ -4256,7 +4327,8 @@
       "repairedStill": "{item} is repaired a little: {left} of {hp} hit points. It does not work yet.",
       "pastRepair": "{item} is destroyed: there is nothing to repair.",
       "noRepair": "{name} cannot repair this.",
-      "noAim": "{item} could not be made the target. Ask the GM."
+      "noAim": "{item} could not be made the target. Ask the GM.",
+      "noneLeft": "{item} has no hit points left: repair it first."
     },
     "Object": {
       "title": "Object",
@@ -4283,8 +4355,7 @@
         "hp": "Hit points",
         "threshold": "Threshold",
         "breakDc": "Break DC",
-        "reflex": "Reflex {n}",
-        "hint": "Empty boxes follow its size and what it is made of."
+        "reflex": "Reflex {n}"
       },
       "cover": {
         "label": "Cover",
@@ -4385,7 +4456,8 @@
       "squeezing": "Squeezing",
       "immobilized": "Immobilized",
       "helpless": "Helpless",
-      "shutDown": "Shut Down"
+      "shutDown": "Shut Down",
+      "destroyed": "Destroyed"
     },
     "Concealment": {
       "level": {
@@ -4428,10 +4500,21 @@
           }
         }
       },
-      "noticeTitle": "Noticing a target",
+      "noticeTitle": "Noticing a Target",
       "notice": {
-        "concealment": "target has concealment",
-        "total": "target has total concealment"
+        "concealment": "concealment or cover",
+        "total": "total concealment or cover"
+      },
+      "hiddenBy": "In the way",
+      "hidden": {
+        "none": "Nothing",
+        "concealment": "Concealment or cover",
+        "total": "Total concealment or cover"
+      },
+      "byCover": {
+        "cover": "cover",
+        "improved": "improved cover",
+        "total": "total cover"
       }
     },
     "Immune": {
@@ -4506,7 +4589,7 @@
         "motionVision": "{penalty} Motion Vision: the target has not moved in the last round"
       },
       "vision": {
-        "name": "Senses set what tokens see",
+        "name": "Token Vision from Senses",
         "hint": "A token of a creature with Darkvision, no eyes, Force Sight or Tremorsense sees the scene that way. Turn off to set every token's vision by hand."
       },
       "does": {
@@ -4557,7 +4640,7 @@
       "title": "Used on {name}",
       "defense": "Set against its",
       "none": "(nothing)",
-      "kinds": "What kind of effect this is"
+      "kinds": "Kind of effect"
     },
     "Browse": {
       "button": "From compendium",
@@ -4630,7 +4713,7 @@
       "takeTip": "Take the readied action as a reaction. The count you take it on becomes your initiative.",
       "delays": "{name} delays.",
       "acts": "{name} stops delaying and acts after {after}. Initiative is now {count}.",
-      "readyTitle": "Ready an action",
+      "readyTitle": "Ready an Action",
       "readies": "{name} readies an action.",
       "takes": "{name} takes the readied action. Initiative is now {count}.",
       "lost": "{name}'s turn has come: the readied action is lost."
@@ -4646,9 +4729,9 @@
       "credits": "credits",
       "youOwe": "To pay: {total}",
       "youAreOwed": "Owed to you: {total}",
-      "give": "Pay someone",
+      "give": "Pay Someone",
       "giveTo": "To",
-      "entry": "Add an entry",
+      "entry": "Add an Entry",
       "kind": "What it is",
       "amount": "Amount",
       "whatFor": "What for",
@@ -4659,8 +4742,8 @@
         "expense": "Expense",
         "other": "Other"
       },
-      "toPayHead": "To pay",
-      "owedHead": "Owed to you",
+      "toPayHead": "To Pay",
+      "owedHead": "Owed to You",
       "pay": "Pay",
       "payTip": "Pay this in full from the character's credits",
       "waiting": "not paid yet",
@@ -4670,7 +4753,7 @@
       "on": "Day",
       "what": "What",
       "balance": "Balance",
-      "empty": "Nothing yet. Every change to the credits is written here.",
+      "empty": "Nothing yet.",
       "byHand": "Credits changed by hand",
       "cannotPay": "That is {total} and the character has {credits}.",
       "nobody": "There is no other character to pay.",
@@ -4846,7 +4929,7 @@
       "joined": "{name} joins {leader}.",
       "noGM": "A GM has to be connected for that.",
       "species": "Species",
-      "chooseSpecies": "Choose a species",
+      "chooseSpecies": "Choose a Species",
       "variant": "Ability modifiers",
       "role": "Role",
       "ability": "Ability",
@@ -4942,9 +5025,9 @@
       "create": "Create Opening Crawl",
       "newName": "Opening crawl",
       "sheet": "Opening crawl",
-      "sheetTitle": "Opening crawl: {name}",
+      "sheetTitle": "Opening Crawl: {name}",
       "part": {
-        "opening": "Opening line",
+        "opening": "Opening Line",
         "logo": "Logo",
         "crawl": "Crawl",
         "music": "Music",
@@ -4966,8 +5049,8 @@
       "slow": "Slow",
       "fast": "Fast",
       "fromPlaylists": "From playlists",
-      "findMusic": "Find music",
-      "findNext": "The scene to go to",
+      "findMusic": "Find Music",
+      "findNext": "The Next Scene",
       "choose": "Choose",
       "stay": "Stay",
       "stayStars": "Stay on the stars",
@@ -4980,7 +5063,7 @@
       "clickForSound": "Click to turn on the sound",
       "loaded": "Loaded: {n} of {of}",
       "nobody": "The world has no players.",
-      "over": "The crawl is over",
+      "over": "The Crawl Is Over",
       "state": {
         "ready": "Ready",
         "noSound": "Ready, but the music did not load",
@@ -5011,7 +5094,6 @@
     },
     "NpcPaste": {
       "title": "NPC from a Statistics Block",
-      "lead": "Paste a statistics block: a character, a beast or a droid, with its name and Challenge Level on top.",
       "placeholder": "Name CL 3\nMedium Human nonheroic 6/soldier 1\nInit +4; Senses Perception +9\nDefenses Ref 16 (flat-footed 15), Fort 15, Will 11\nhp 31; Threshold 15\n...",
       "read": "Read It",
       "empty": "There is nothing pasted yet.",
@@ -5045,14 +5127,14 @@
         "matched": "Matched",
         "natural": "Made from the Attack Line",
         "lost": "Not Found",
-        "notes": "Going into the Notes",
-        "numbers": "Printed Against Worked Out"
+        "notes": "Kept in the Notes",
+        "numbers": "Printed and Worked Out"
       },
       "notFound": "kept as a note",
       "natural": "a weapon with the line's damage",
       "pick": "Search for it",
       "unpick": "Back to the match found",
-      "pickFor": "In place of: {text}",
+      "pickFor": "Replacement for {text}",
       "col": {
         "printed": "Printed",
         "system": "Worked out",
@@ -5091,7 +5173,7 @@
       "facts": {
         "title": "Makers and Stock Figures",
         "open": "Compare With the Compendium",
-        "hint": "Craft and droids already in this world are given their maker, and the unused emplacement points and escape pods of their compendium entry where theirs were never set. What would change is shown first.",
+        "hint": "Gives craft and droids in this world the maker, unused emplacement points and escape pods of their compendium entry where theirs were never set. What would change is shown first.",
         "craft": "Craft or droid",
         "none": "Nothing to change: every craft and droid has what its compendium entry has.",
         "apply": "Update {n}",
@@ -5126,7 +5208,7 @@
         "lightFighter": "Light fighter"
       },
       "trade": {
-        "heading": "Give something up for more emplacement points",
+        "heading": "Trade for emplacement points",
         "crew": "Crew it needs",
         "passengers": "Passengers",
         "cargo": "Cargo",
@@ -5312,12 +5394,12 @@
       "start": "Start project",
       "completed": "Completed ({n})",
       "back": "Projects",
-      "empty": "Start a project, or drag an item here from a sheet.",
+      "empty": "No project yet.",
       "noneDone": "Nothing has been finished yet.",
       "kitOn": "Tool kit",
       "kitOff": "No tool kit",
       "kitTip": "Whether there is a tool kit to work with. The GM sets it.",
-      "startTitle": "Start a project",
+      "startTitle": "Start a Project",
       "startHow": "{name}",
       "buildIt": "Build it",
       "buyIt": "Buy it",
@@ -5357,8 +5439,8 @@
       "allDone": "done",
       "crew": "Crew",
       "crafter": "Crafter",
-      "dropCrafter": "Drag the crafter here",
-      "dropHelper": "Drag an assistant here",
+      "dropCrafter": "Choose the crafter, or drag one here",
+      "dropHelper": "Choose an assistant, or drag one here",
       "assist": "assist",
       "helped": "+{bonus}",
       "noHelp": "no help",
@@ -5444,14 +5526,21 @@
       "oneSalvage": "{item} has its piece of salvage already: one for each project.",
       "salvageOver": "It is worth more than the {left} still needed. The rest is lost.",
       "doneLine": "{who} · {day} · {cost}",
-      "noTaker": "You have no character to take it."
+      "noTaker": "You have no character to take it.",
+      "assistant": "Assistant",
+      "nobodyToSeat": "You have no character to put on the project.",
+      "nobodyToHelp": "You have no other character trained in Mechanics.",
+      "hourLine": "Hour {n}: {die} {mod}{aid}",
+      "hourMade": "made",
+      "hourFailed": "failed",
+      "hoursMade": "{made} of {n} hours made, DC {dc}"
     },
     "Project": {
       "heading": "Projects",
       "pickHint": "What to build: type any part of its name, or leave empty to see everything",
       "pickFirst": "Choose what to build from the list.",
       "choose": "Choose what to build",
-      "pickTitle": "What {name} builds",
+      "pickTitle": "The Drawing Board",
       "pickSearch": "Any part of the name: bla pis, vibro, scope...",
       "pickCount": "{n} found.",
       "pickMore": "The first {n} are shown: type more to narrow it down.",
@@ -5528,14 +5617,15 @@
       "log": "Built by {name} in {hours} hours",
       "drop": "Give this project up",
       "dropAsk": "Give up building {item}? What was bought or scavenged for it is lost.",
-      "why": "Materials for {item}"
+      "why": "Materials for {item}",
+      "sizeWorkOne": "1 hit point of work"
     },
     "Time": {
-      "title": "Time passes",
+      "title": "Rest the Party",
       "clock": "{day}, {time}",
-      "who": "Who rests",
+      "who": "Resting",
       "nobody": "No player characters in the world.",
-      "persistent": "Persistent conditions",
+      "persistent": "Persistent Conditions",
       "clears": "cleared by the rest (from injuries)",
       "morning": "Next morning",
       "day": "24 hours later",
@@ -5568,7 +5658,7 @@
       "lockedTip": "Rolled: it stays as it is",
       "spent": "time spent",
       "activity": "Add an activity",
-      "activityTitle": "An activity for {name}",
+      "activityTitle": "An Activity for {name}",
       "actWhat": "What it is",
       "actWhatHint": "Tend the garden",
       "actHours": "Hours a day",
@@ -5587,7 +5677,7 @@
       "nextTip": "Whoever has not rolled is rolled for, everything due is decided and done, and the next day begins",
       "skip": "To the next check",
       "skipTip": "End days until something was due, or the period is over",
-      "periodOpen": "Open a period",
+      "periodOpen": "Open a Period",
       "periodEnd": "End the period",
       "periodTip": "A named stretch of days, if the GM wants one: a hyperspace jump, a week in port",
       "periodLabel": "What it is",
@@ -5603,7 +5693,7 @@
       "dayShort": "Day",
       "chipDue": "its check falls due, DC {dc}",
       "nobody": "No character of yours can do this work.",
-      "addHead": "Add to the calendar",
+      "addHead": "New Plans",
       "add": "Add",
       "addHours": "Add hours",
       "builtOf": "{built} of {need} built",
@@ -5613,8 +5703,8 @@
       "sheetTip": "Open this character's Crafting tab, to plan a job or start a project",
       "dueHead": "Today",
       "dueNone": "Nothing ends today.",
-      "aheadHead": "Coming up",
-      "logHead": "{day}, as it went",
+      "aheadHead": "Coming Up",
+      "logHead": "{day} in Review",
       "jobLine": "{name} · DC {dc} · {time} · due day {day}",
       "checks": "{n} checks",
       "shared": "trained helpers share the time",
@@ -5724,7 +5814,7 @@
         "180": "West",
         "270": "North"
       },
-      "ridersTitle": "What else it does",
+      "ridersTitle": "Further Effects",
       "riderAdd": "Add a line",
       "riderWhen": "When",
       "riderMargin": "By (or hit number)",
@@ -5745,7 +5835,7 @@
       "riderMove": "Moved (squares)",
       "riderMoveWay": "Where",
       "riderSets": "Puts this hazard on them",
-      "variantsTitle": "Ways it can come",
+      "variantsTitle": "Variants",
       "variantAdd": "Add a way",
       "variantLabel": "Called",
       "variantAttack": "Attack",
@@ -5753,7 +5843,7 @@
       "variantMore": "Damage added",
       "variantTimes": "Damage times",
       "variantType": "Damage type",
-      "versusTitle": "Against creatures of a kind",
+      "versusTitle": "Kinds of Creature",
       "versusAdd": "Add a kind",
       "versusSpecies": "Species",
       "versusSize": "Smaller than (size)",
@@ -5763,7 +5853,7 @@
       "versusImmune": "Left alone",
       "versusSure": "Hit without a roll",
       "asWritten": "As written",
-      "whichWay": "How it comes",
+      "whichWay": "Variant",
       "plusAsk": "Add to the damage: {what}",
       "spared": "left alone",
       "also": "also",
@@ -5801,13 +5891,13 @@
       "bottomed": "{name} is at the end of its strength from {what}: {what} leaves it held fast, not unconscious.",
       "use": "Use",
       "useTip": "It attacks whoever is in its area, which you place on the map. With no area: the creatures targeted, or else those selected",
-      "ground": "The ground afterwards",
+      "ground": "The Ground Afterwards",
       "groundKind": {
         "none": "As it was",
         "rough": "Difficult",
         "clear": "Cleared, no damage"
       },
-      "shape": "Shape of the blast",
+      "shape": "Blast Shape",
       "shapeBurst": "Burst, radius {n}",
       "shapeLine": "Line, {n} squares",
       "shapeCone": "Cone, {n} squares",
@@ -5848,10 +5938,10 @@
       "onHit": "On a hit:",
       "onMiss": "On a miss:",
       "recurs": "Comes back:",
-      "steps": "{steps} down the condition track",
-      "stepsPersistent": "{steps} persistent down the condition track",
+      "steps": "{steps} steps down the condition track",
+      "stepsPersistent": "{steps} persistent steps down the condition track",
       "prone": "knocked prone",
-      "apply": "Apply to those it attacked",
+      "apply": "Apply to all",
       "dc": "DC {dc}",
       "requires": "Needs: {what}.",
       "whoRolls": "Select the token of whoever makes the check, or have a character assigned to you.",
@@ -5869,27 +5959,30 @@
       "noType": "None in particular",
       "howMany": "How many times {what}?",
       "attackButton": "Attack",
-      "skillsTitle": "Suggested skills",
+      "skillsTitle": "Suggested Skills",
       "skillAdd": "Add a skill",
       "skillsHint": "Checks that help against it. Each is a button on its card; one that ends it takes it off the creature seen to.",
       "skillWhich": "Skill",
       "skillAvoids": "Keeps it from happening",
       "skillCuts": {
-        "label": "Success cuts its damage",
-        "none": "No",
+        "label": "Success takes away",
+        "none": "Nothing",
         "half": "To half",
         "collision": "As a collision",
         "fall": "A shorter fall, more for every 10 points over",
         "fallOnce": "A fall 3 meters shorter",
         "defense": "By a better defense",
         "all": "To nothing",
-        "lesser": "To half on a hit, nothing on a miss"
+        "lesser": "To half on a hit, nothing on a miss",
+        "rest": "All but the damage",
+        "prone": "Being knocked prone",
+        "move": "Being moved"
       },
       "cutAlready": "{name} has already cut the damage of this one.",
       "cutTried": "{name} has already made this check.",
       "cutAllOut": "{name} is moving all-out: no check against a collision.",
       "skillStation": "Aboard a craft, made by its",
-      "skillStationNone": "Pilot (none named)",
+      "skillStationNone": "Its pilot, or whoever makes it",
       "skillEnds": "Success ends it",
       "skillText": "What success does",
       "skillRequires": "What it needs",
@@ -5963,8 +6056,8 @@
         "lasts": "For how many rounds (0: until taken off)",
         "grabs": "A hit takes hold",
         "blocksActions": "Cannot take",
-        "versusAttackRoll": "Only when the attack roll also reaches this defense",
-        "weaponDice": "Its damage: so many of the weapon's dice",
+        "versusAttackRoll": "After damage: only if that attack also reaches",
+        "weaponDice": "After damage: its dice, in dice of that weapon",
         "endsOnMissBy": "A miss by so much ends it; a lesser miss does not (0: no such rule)",
         "endsAfterMisses": "So many misses in a row end it (0: no such rule)",
         "againSure": "Coming back, it needs no attack roll",
@@ -6017,7 +6110,9 @@
         "linkDc": "Linked with another of its kind: Mechanics DC (0: it cannot be)",
         "staysOnMiss": "A miss leaves it to come back",
         "crashBy": "In a trap room: a craft beside it whose Pilot check fails by this much is struck",
-        "ownDc": "Setting its own trigger: Mechanics DC (0: no check)"
+        "ownDc": "Setting its own trigger: Mechanics DC (0: no check)",
+        "versusAny": "Any damage",
+        "endsAtBottom": "Over once its victim is at the bottom of the condition track"
       },
       "grabsKind": {
         "none": "no",
@@ -6050,11 +6145,39 @@
       "variantAction": "Put down with",
       "variantActionPlain": "As usual",
       "skillSlows": "Made at half speed",
-      "slowed": "Going slowly: {name}"
+      "slowed": "Going slowly: {name}",
+      "skillWho": {
+        "label": "Counts for",
+        "self": "Its maker",
+        "allies": "Its maker and allies",
+        "all": "Everyone attacked",
+        "one": "Its maker, or one targeted"
+      },
+      "skillStays": {
+        "label": "Holds",
+        "this": "For this attack",
+        "round": "Until its maker's next turn",
+        "next": "For its next attack instead",
+        "hour": "For an hour"
+      },
+      "skillNoSteps": "No steps down the track",
+      "skillOpposed": "DC is 1d20 +",
+      "skillDcMore": "DC rises by",
+      "skillDcMoreFor": "for each (empty: each time made)",
+      "skillHelps": "Bonus to later rolls",
+      "skillHelpsWith": "On the skills (or a modifier's target)",
+      "skillHelpsNote": "Holds when",
+      "guarded": "Ready for {name}",
+      "stepsOne": "1 step down the condition track",
+      "stepsPersistentOne": "1 persistent step down the condition track",
+      "onIt": "{poison} on it",
+      "variantArmsClear": "Arms itself once nobody is within its reach",
+      "variantNoticeDc": "Perception DC to find it (0: as any well hidden thing)",
+      "variantNoCheck": "No check to set it this way",
+      "riderAddsUp": "Adds up each time"
     },
     "Run": {
-      "heading": "Powered upgrades",
-      "hint": "Switched on, each uses a round of its energy cell at the start of your turn in combat.",
+      "heading": "Powered Upgrades",
       "unit": {
         "round": "Rounds",
         "minute": "Minutes"
@@ -6070,7 +6193,7 @@
       "noSpare": "No spare {cell} is carried for {name}. Put a new one in anyway?",
       "stored": "{left} of {of} stored",
       "running": "running",
-      "newCell": "New cell",
+      "newCell": "New Cell",
       "newCellTip": "Put in a new energy cell: it runs its full time again",
       "noPower": "{name} has nothing left in its energy cell: put in a new one.",
       "out": "{name} runs out of power and switches off."
@@ -6106,7 +6229,7 @@
       "reloadTip": "Reloading provokes attacks of opportunity and uses a spare load you carry",
       "ammunition": "ammunition",
       "empty": "{weapon} is empty: reload it.",
-      "notEnough": "{weapon} has {left} shots left and this takes {need}: reload it.",
+      "notEnough": "{weapon} holds {left} of the {need} shots this takes: reload it.",
       "full": "{weapon} is fully loaded.",
       "noSpare": "No spare {type} is carried for the {weapon}. Reload it anyway?",
       "reloading": "Reloading the {weapon}",
@@ -6138,7 +6261,7 @@
         "biotechSurgery": "Installing it takes a surgeon with Biotech Surgery, one hour of work and a DC {dc} Treat Injury check."
       },
       "surgeonSelf": "This character has that feat (-5 on the check when operating on oneself).",
-      "surgeryCost": "Paying for the surgery costs {cost}.",
+      "surgeryCost": "A hired surgeon takes {cost} for it.",
       "replaces": "Only one brain implant at a time: this replaces {name}.",
       "rejectionRisk": "The body may reject it: an attack of 1d20+{bonus} against Fortitude Defense {fortitude}. If it hits, one persistent step down the condition track.",
       "noRejection": "It runs no risk of rejection.",
@@ -6193,7 +6316,9 @@
       "triedBefore": "Rejected before: +{bonus} on its rejection attack.",
       "surgeryRoll": "Surgery to install {name} in {who}: Treat Injury, DC {dc}",
       "surgeryMade": "The surgery succeeds.",
-      "surgeryFailed": "The surgery fails: {name} is not installed. It can be tried again."
+      "surgeryFailed": "The surgery fails: {name} is not installed. It can be tried again.",
+      "cannotPay": "{name} cannot pay the surgeon: it costs {cost}, and they have {have}.",
+      "feePaid": "Surgery: {name}"
     },
     "Vehicle": {
       "elusive": "{name} is elusive",
@@ -6215,12 +6340,12 @@
         "sensor": "sensors",
         "other": "system"
       },
-      "wholeShip": "Whole ship",
+      "wholeShip": "Whole Ship",
       "onIt": "On it now",
       "systemOut": "Knocked out",
       "systemWorks": "Make it work again",
       "broadside": {
-        "title": "All batteries",
+        "title": "All Batteries",
         "noTarget": "Target the ships to fire on.",
         "far": "out of range",
         "all": "All on it",
@@ -6282,7 +6407,8 @@
         "spaceTransport": "Space transport",
         "capitalShip": "Capital ship",
         "spaceStation": "Space station",
-        "battalion": "Battalion"
+        "battalion": "Battalion",
+        "none": "None"
       },
       "scale": "Scale",
       "scales": {
@@ -6319,7 +6445,7 @@
       "armor": "Armor bonus",
       "speedCharacter": "Speed, character scale (squares)",
       "alsoKinds": "Also counts as",
-      "otherSpeeds": "Other ways of moving",
+      "otherSpeeds": "Other Speeds",
       "addSpeed": "Add a way of moving",
       "removeSpeed": "Remove it",
       "squares": "squares",
@@ -6349,7 +6475,8 @@
         "normal": "Normal crew",
         "skilled": "Skilled crew",
         "expert": "Expert crew",
-        "ace": "Ace crew"
+        "ace": "Ace crew",
+        "none": "Nobody"
       },
       "passengers": "Passengers",
       "cargo": "Cargo",
@@ -6363,7 +6490,7 @@
         "off": "This crew has no maneuvers: the optional rule is off, or its quality gives none.",
         "full": "This crew has all the maneuvers of that kind its quality gives."
       },
-      "pickBuilder": "Say who built it",
+      "pickBuilder": "Choose the Maker",
       "nobody": "Nobody",
       "traitNow": "Trait: {trait}",
       "traitSpare": "Second trait, waiting: {trait}",
@@ -6425,9 +6552,8 @@
       "severalLeft": "{left} of {n} yet to fire",
       "noFreeStation": "Every station is taken. Add one first.",
       "onlySystems": "Only vehicle systems can be fitted to a vehicle.",
-      "addStation": "Add station",
+      "addStation": "Add Station",
       "stations": "Stations",
-      "stationsHint": "Drag a character onto a station to seat them. An empty station is run by the vehicle's crew.",
       "openSheet": "Open the sheet",
       "dropHere": "Drag a character here",
       "unseat": "Leave this station",
@@ -6438,8 +6564,8 @@
       "addSystem": "Add",
       "restock": "Restock",
       "noSystems": "None fitted.",
-      "own": "The vehicle's own numbers",
-      "crewHead": "Crew and capacity",
+      "own": "Base Figures",
+      "crewHead": "Crew and Capacity",
       "oneOnly": "A vehicle has only one {role}.",
       "seated": "{name} takes the {station} station.",
       "leftSeat": "{name} leaves the {station} station.",
@@ -6569,7 +6695,7 @@
       "weakTo": "Takes double damage from",
       "immunities": "Immune to",
       "droidBrain": "Flown by a droid brain (immune as a droid is)",
-      "crewFeats": "What its own crew knows",
+      "crewFeats": "Crew Feats",
       "ramDamage": "Ramming, it deals (blank: by its size)",
       "ramTogether": "Dice more when another such craft rammed the same target this round",
       "zoneReach": "Fire zone: a square within (squares; 0: none)",
@@ -6611,7 +6737,7 @@
         "won": "{name} is snared: it needs a Pilot check (DC {dc}) to move.",
         "lost": "{name} shakes it off.",
         "text": "Snared by {by}: a Pilot check (DC {dc}) before it moves; failed, it collides for twice its collision damage.",
-        "pilot": "Move while snared ({what})",
+        "pilot": "Move While Snared ({what})",
         "falls": "{name} does not get free of the {what}: a collision, for twice its collision damage."
       },
       "unreliable": {
@@ -6658,7 +6784,7 @@
         },
         "repairKey": "Repair (Mechanics DC {dc})",
         "repairTitle": "Repair",
-        "againKey": "Roll again: a Force Point",
+        "againKey": "Reroll with a Force Point",
         "gone": "That has been put right already.",
         "repaired": "{name}: {what} repaired.",
         "noForcePoint": "Nobody here has a Force Point for it.",
@@ -6699,7 +6825,7 @@
         "avoidAllOut": "A collision cannot be avoided at all-out speed.",
         "noHyperdrive": "This vehicle has no hyperdrive fitted with a class.",
         "uselessThere": "{weapon} does nothing inside {what}.",
-        "dogfightFar": "{name} is {n} squares away: a dogfight starts within {within}.",
+        "dogfightFar": "{name} is {n} away: a dogfight starts within {within}.",
         "feintTarget": "Target whoever is to be thrown off by the feint.",
         "nobodyToAid": "Nobody else aboard could use {name}'s help."
       },
@@ -6708,8 +6834,8 @@
         "surged": "{name} holds together: {more} bonus hit points until the fight ends.",
         "repaired": "{name}: {what} is put right.",
         "stillIn": "{name} does not get away from the dogfight.",
-        "move": "{name} moves, up to {speed} squares.",
-        "allOut": "{name} goes all out: up to {speed} squares in a straight line. No Dexterity bonus to Reflex Defense and no fire from its gunners until the pilot's next turn.",
+        "move": "{name} moves, up to {speed}.",
+        "allOut": "{name} goes all out: up to {speed} in a straight line. No Dexterity bonus to Reflex Defense and no fire from its gunners until the pilot's next turn.",
         "underWay": "{name} gets under way.",
         "firingMode": "{name} is set up to fire: it stays where it is.",
         "underWayMode": "{name} is under way again: its weapons are silent.",
@@ -6725,8 +6851,8 @@
         "poweredUp": "{name} powers up.",
         "faster": "{name} is pushed past its limits: +{more} to speed until the end of the pilot's next turn.",
         "strained": "{name} is strained by the attempt: one step down the condition track.",
-        "attackRunFree": "{name} makes an attack run: up to {speed} squares along any path to the target, {attack} on the attack, {reflex} to Reflex Defense until the pilot's next turn.",
-        "attackRun": "{name} makes an attack run: up to {speed} squares straight at the target, {attack} on the attack, {reflex} to Reflex Defense until the pilot's next turn.",
+        "attackRunFree": "{name} makes an attack run: up to {speed} along any path to the target, {attack} on the attack, {reflex} to Reflex Defense until the pilot's next turn.",
+        "attackRun": "{name} makes an attack run: up to {speed} straight at the target, {attack} on the attack, {reflex} to Reflex Defense until the pilot's next turn.",
         "defensive": "{name} flies defensively: {reflex} to Reflex Defense, {gunners} on every attack from the vehicle, until the pilot's next turn.",
         "avoidedNone": "{name} avoids the collision.",
         "avoidedHalf": "{name} turns aside: everyone in the collision takes half damage.",
@@ -6771,7 +6897,7 @@
       },
       "dogfightStart": "Dogfight: start",
       "dogfightAttack": "Dogfight: attack",
-      "dogfightOpposed": "Dogfight: opposed Pilot check",
+      "dogfightOpposed": "Dogfight: Opposed Pilot Check",
       "dogfightAsk": "The Pilot check came to {total}. Did it beat the other pilot's?",
       "collision": "{name}: collision",
       "collisionFull": "Collision damage: {dealt}",
@@ -6843,10 +6969,10 @@
         "focusOff": "The fire does not find its mark",
         "focusEnds": "{name} ends its turn under Focused Fire.",
         "range": "Range",
-        "rangeTo": "{name}: {distance} squares",
+        "rangeTo": "{name}: {distance}",
         "rangeNone": "No target marked",
         "outOfRange": "The target is beyond long range.",
-        "shot": "The shot",
+        "shot": "The Shot",
         "autofire": "Autofire",
         "autofireHint": "At character scale an area of 2 by 2 squares: everyone targeted is hit, or takes half on a miss. At starship scale one target. Switching it on or off is a swift action.",
         "capital": "Target smaller than Colossal",
@@ -6904,7 +7030,6 @@
       "computerFriendly": "The ship's computer is friendly to its crew",
       "hyperdriveFrom": "From the hyperdrive fitted: the best of them",
       "computerHelps": "The ship's computer: {bonus}",
-      "against": "Against DC {dc}",
       "tractorShort": "tractor beam",
       "evadeAsk": "The attack roll to beat",
       "maneuverSpent": "{name} has been spent.",
@@ -6950,19 +7075,18 @@
         "notBeside": "{name}: the craft that missed is not next to this one.",
         "nobodyElse": "{name}: no other opponent is next to this craft.",
         "gunnersToo": "{name}: gunners who readied an attack may fire with the pilot.",
-        "pickSpot": "{name}: click where {craft} comes to rest (up to {n} squares). Right-click leaves it where it is.",
-        "outOfReach": "{name}: {target} is too far for {craft} to reach ({n} squares)."
+        "pickSpot": "{name}: click where {craft} comes to rest (up to {n}). Right-click leaves it where it is.",
+        "outOfReach": "{name}: {target} is too far for {craft} to reach ({n})."
       },
       "unskilled": "Not proficient with this weapon's group: −5",
       "group": {
-        "title": "Fighter group",
-        "hint": "Drag other craft of the same kind and size onto this sheet. They act as one, on this craft's turn, with its attacks and skills and the worst defenses among them.",
+        "title": "Fighter Group",
         "benefit": "What the group does together",
         "benefits": {
           "battery": "Fire as a battery: +2 on attacks for each other craft",
           "checks": "+2 for each other craft on dogfight Pilot checks and on sensors"
         },
-        "none": "No other craft in the group.",
+        "none": "No other craft in the group. Drag one here.",
         "remove": "Leave the group",
         "leaderIs": "This craft is in the fighter group led by",
         "refuse": "Only craft that can dogfight, of the same kind and size, form a fighter group.",
@@ -6980,7 +7104,7 @@
         "rushed": "Plotted in one round, as a full-round action (−10)",
         "button": "Plot the jump",
         "arrives": "{name} enters hyperspace. Days to arrive, with a class {drive} hyperdrive:",
-        "recheck": "Astrogation: checking the course",
+        "recheck": "Astrogation: Course Check",
         "caught": "{name}: the error is caught before the jump. The course has to be plotted again.",
         "mishap": "{name} jumps on a bad course: one persistent step down the condition track and {damage} damage, until it has maintenance. It arrives in twice the expected time.",
         "lost": "{name} jumps on a bad course and takes {damage} damage: it is disabled, and drops out of hyperspace somewhere between its origin and its destination.",
@@ -6993,13 +7117,13 @@
         "noTarget": "A tractor beam holds a vehicle: mark one as the target.",
         "check": "{name}: tractor beam on {target}, opposed grapple check",
         "theirs": "{name} rolls {total}.",
-        "held": "{name} is held: it cannot move and loses its Dexterity bonus to Reflex Defense. Each round it can be pulled up to {pull} squares closer, on another grapple check.",
-        "heldBigger": "{name} is held but is the larger: it moves freely, and this vehicle may be drawn up to {pull} squares closer to it.",
+        "held": "{name} is held: it cannot move and loses its Dexterity bonus to Reflex Defense. Each round it can be pulled up to {pull} closer, on another grapple check.",
+        "heldBigger": "{name} is held but is the larger: it moves freely, and this vehicle may be drawn up to {pull} closer to it.",
         "slips": "{name} slips free of the tractor beam.",
         "fails": "The tractor beam fails to take hold of {name}.",
         "gmApplies": "You do not control {name}: the GM marks whether it is held.",
-        "pull": "Pull {name} {pull} squares closer",
-        "pulled": "{name} is pulled {n} squares closer.",
+        "pull": "Pull {name} {pull} closer",
+        "pulled": "{name} is pulled {n} closer.",
         "alongside": "{name} is pulled alongside: it can be docked.",
         "notHeld": "{name} is not held by this tractor beam."
       },
@@ -7011,7 +7135,7 @@
         "full": "It takes the full damage of the fall: {dealt}.",
         "half": "The attack fails: half damage, {dealt}.",
         "more": "A fall deals 1d6 for every 3 meters, at most 20d6. It drops {first} squares at once and {then} more each round.",
-        "drops": "{name} falls {n} squares; {left} squares are left to the ground."
+        "drops": "{name} falls {n} and is still {left} above the ground."
       },
       "emplacement": "Spare emplacement points",
       "emplacementTip": "What the stock design leaves unused: 1 for most, more for ships known to be easy to modify.",
@@ -7042,7 +7166,12 @@
       "harderBeside": "{what}: DC +{n}",
       "feintOpposed": "Initiative against a feint",
       "feinted": "Flat-footed against {name}'s first attack.",
-      "socket": "Droid's socket"
+      "socket": "Droid's socket",
+      "collisionAvoided": "Avoided in part: half damage, {dealt}",
+      "soMany": {
+        "one": "1 square",
+        "many": "{n} squares"
+      }
     },
     "VehicleSystem": {
       "category": "Kind of system",
@@ -7244,7 +7373,7 @@
       "hours": "Takes {hours} hours without a break",
       "finish": "Finish",
       "again": "Rebuild",
-      "abandon": "Take it apart",
+      "abandon": "Take It Apart",
       "abandonCrystal": "Take the unfinished {name} apart? The {crystal} comes back. What the parts cost does not.",
       "abandonPlain": "Give up on the {name}?",
       "begun": "Work begins on the {name}: {hours} hours, ready on {day}.",
@@ -7258,7 +7387,7 @@
       "kind": "Hilt",
       "kindLine": "{name} · DC {dc} · {cost} credits",
       "crystal": "Crystal",
-      "noCrystal": "{name} has no crystal. One found, given or grown shows here once it is in their gear.",
+      "noCrystal": "{name} has no crystal.",
       "needCrystal": "Choose a crystal.",
       "accessories": "Accessories",
       "color": "Blade",
@@ -7281,10 +7410,10 @@
         "forceRegimen": "Force regimens"
       },
       "empty": {
-        "forceTradition": "No Force tradition. A member may take talents from the tradition's own tree.",
-        "forceTechnique": "No Force techniques. They come with levels in certain prestige classes.",
-        "forceSecret": "No Force secrets. They come with levels in certain prestige classes.",
-        "forceRegimen": "No Force regimens. They are learned with the Force Regimen Mastery feat."
+        "forceTradition": "No Force tradition yet.",
+        "forceTechnique": "No Force techniques yet.",
+        "forceSecret": "No Force secrets yet.",
+        "forceRegimen": "No Force regimens yet."
       },
       "add": "Add",
       "perform": "Perform",
@@ -7325,7 +7454,7 @@
       "tiersHint": "18: You gain one use of a power.",
       "darkPenalty": "−{n} for the Dark Side Score",
       "noPower": "There is no Force power named {name}.",
-      "choosePower": "{name}: which Force power",
+      "choosePower": "{name}: Choose a Force Power",
       "choosePowerHint": "Choose from your powers",
       "noPowerToChoose": "{name}: no Force power left to choose it for.",
       "overTip": "More than the character's classes and feats give."
@@ -7335,7 +7464,7 @@
       "chosenTargets": "Target those it is for, within {n} squares.",
       "leaveOut": "Leave out up to {n}:",
       "goOn": "Go on",
-      "lendWhich": "Which of {name}'s powers?",
+      "lendWhich": "One of {name}'s Powers",
       "descriptors": "Descriptors",
       "descriptor": {
         "darkSide": "Dark Side",
@@ -7365,7 +7494,7 @@
       "maintainButton": "Maintain",
       "selfOnly": "Works on its user alone",
       "noConditionPenalty": "no condition penalty",
-      "optionHead": "How it is used",
+      "optionHead": "Manner of Use",
       "optionNo": "As it is",
       "optionUsed": "Used with {name}.",
       "priceForce": "Force Point",
@@ -7374,7 +7503,7 @@
       "critDoubles": "A natural 20 doubles its damage",
       "versusAttack": "Set against an attack roll made on its user",
       "attackToBeat": "Attack roll to beat",
-      "incomingHead": "The attack on you",
+      "incomingHead": "The Incoming Attack",
       "beatsAttack": "The check equals or beats the attack roll of {roll}.",
       "failsAttack": "The check is under the attack roll of {roll}.",
       "allHit": "Every attack hit.",
@@ -7410,7 +7539,7 @@
       "noSpaceBeside": "No free place beside {user} can hold {name}: it is not moved.",
       "movedSince": "{name} has moved since using {power}: it can no longer be kept going.",
       "noWeaponToWield": "{name} has no one-handed melee weapon in hand for it.",
-      "wieldWhich": "{name}: which weapon",
+      "wieldWhich": "{name}: Choose a Weapon",
       "wieldedName": "{weapon} ({power})",
       "wieldsLine": "{name} wields {weapons}: its attack is among the weapons for as long as the power is kept going.",
       "wieldAttack": "Attack with the weapon",
@@ -7430,17 +7559,17 @@
       "noForcePointLight": "A light side power, and you have a Dark Side Score: no Force Point may be spent on this check.",
       "telekineticNote": "Telekinetic: cover helps the target's defense, and concealment is a penalty on this check unless you sensed your surroundings this turn.",
       "alsoHave": "You have {name}",
-      "reaches": "the check reaches DC {dc}.",
+      "reaches": "The check reaches DC {dc}.",
       "given": "In force: {name}.",
-      "forcePointHead": "Force Point on the power",
+      "forcePointHead": "Force Point on the Power",
       "forcePointNo": "None",
       "forcePointEither": "A Force Point spent here cannot also be added to the roll.",
       "forcePointSpent": "Force Point spent on: {name}",
-      "works": "it takes effect.",
-      "resisted": "the check does not beat {name}'s defense: nothing happens.",
-      "resistedAttack": "the check does not beat {name}'s defense: the attack is made, and nothing more comes of it.",
-      "halfOnly": "the check does not beat {name}'s defense: half damage only.",
-      "tooLow": "the check is under DC {dc}: nothing happens, and the action is spent.",
+      "works": "It takes effect.",
+      "resisted": "The check does not beat {name}'s defense: nothing happens.",
+      "resistedAttack": "The check does not beat {name}'s defense: the attack is made, and nothing more comes of it.",
+      "halfOnly": "The check does not beat {name}'s defense: half damage only.",
+      "tooLow": "The check is under DC {dc}: nothing happens, and the action is spent.",
       "darker": "{name}'s Dark Side Score rises to {score}.",
       "natural20Later": "A natural 20: every spent power comes back at the end of the turn.",
       "natural20Now": "A natural 20: every spent power comes back.",
@@ -7504,7 +7633,7 @@
       "rebukeFails": "{name} is not turned aside: {total}.",
       "turnButton": "Turn it on {name}",
       "turnedOn": "{power}, turned back by {name}",
-      "rebukedTitle": "Turned back",
+      "rebukedTitle": "Turned Back",
       "spareButton": "Force Point: {name} is spared",
       "spared": "{name} is spared.",
       "drained": "{name}'s {item} is drained.",
@@ -7516,7 +7645,17 @@
       "needsSight": "Needs line of sight",
       "needsHearing": "Needs to be heard",
       "outOfSight": "{name} is out of sight.",
-      "stoodIn": "{why}: {name}’s result of {total} stands in for {defense} Defense."
+      "stoodIn": "{why}: {name}’s result of {total} stands in for {defense} Defense.",
+      "onlyOn": "Takes hold of",
+      "onlyOnKind": {
+        "any": "Anyone",
+        "darkSide": "Those with a Dark Side Score"
+      },
+      "usualLabel": "Its plain use, in the list of ways",
+      "noHoldOn": "No effect on {name}: no Dark Side Score.",
+      "regainedTurnOne": "{name} regains 1 spent Force power, after the natural 20.",
+      "regainedSomeOne": "{name} regains 1 spent Force power.",
+      "regainedRestOne": "{name} regains 1 spent Force power with the fight over."
     },
     "Blade": {
       "light": "Ignite",
@@ -7604,7 +7743,7 @@
       "buildDcAdd": "Added to the DC of building a lightsaber with it",
       "growDc": "Use the Force DC to grow it (0: it is found)",
       "add": "Add upgrade",
-      "empty": "No upgrades. Add one, or drag one here, then choose the item it is fitted to.",
+      "empty": "No upgrades yet.",
       "kindField": "Fitted to",
       "kind": {
         "universal": "Any item",
@@ -7639,10 +7778,10 @@
       "noSlots": "{item} has {free} free upgrade slots; this takes {need}. Strip it or make it larger for more.",
       "gain": "Gain a slot",
       "gainTip": "Strip this item of something, or make it a size larger, for one more upgrade slot",
-      "gainTitle": "{item}: another upgrade slot",
+      "gainTitle": "{item}: Another Upgrade Slot",
       "gainWhat": "How",
       "gainButton": "Do it",
-      "gainHint": "Stripping takes {hours} hours, a DC {dc} Mechanics check and {cost}% of the item's cost. Making it a size larger takes no check and doubles what the item costs. Each can be done once. The price is taken from your credits.",
+      "gainHint": "Stripping takes {hours} hours, a DC {dc} Mechanics check and {cost}% of the item's cost. Making it a size larger takes no check and doubles what the item costs.",
       "alreadyDone": "It is already done: set it without a check",
       "strip": {
         "damage": "Damage: its dice a size smaller",
@@ -7705,7 +7844,7 @@
       "shelf": "Where in the shop",
       "once": "Only one of this upgrade on an item",
       "alter": {
-        "title": "What else it changes on the item",
+        "title": "Changes to the Item",
         "add": "Add a change",
         "hint": "Each line changes one thing about the item while this is fitted and switched on, and is undone when it comes off. Add: a number more (for damage, that many more dice). Times: multiplied. Per cent more: a share of the item's own figure. Becomes: a word or a number, or yes / no. A step up or down moves along the ladder of dice sizes, weapon sizes, range kinds, accuracy or armor weight.",
         "what": "What",
@@ -7904,7 +8043,8 @@
         "hasAlready": "it already has one ({what})",
         "strippedArea": "it was stripped there ({areas})",
         "alone": "it already has {other}",
-        "once": "it already has this"
+        "once": "it already has this",
+        "builtIn": "it comes with everything this gives"
       },
       "noCharge": "Do not take the credits (already paid, or a gift)",
       "youHave": "You have {credits}.",
@@ -8094,7 +8234,7 @@
         "use": "for the use"
       },
       "consumes": "Uses up one of (item names)",
-      "combatBlock": "Combat uses",
+      "combatBlock": "Combat Uses",
       "forceBlock": "Uses of the Force",
       "repeatPenalty": "Penalty for each use since your last turn began",
       "repeatGroup": "Counted together with (a shared name)",
@@ -8103,7 +8243,7 @@
       "succeeds": "Succeeds against DC {dc}{why}",
       "failsDc": "Fails against DC {dc}{why}",
       "call": {
-        "title": "Ask for a skill check",
+        "title": "Call for a Check",
         "speaker": "Gamemaster",
         "skill": "Skill",
         "use": "Use",
@@ -8131,7 +8271,6 @@
         "gm": "GM sets the DC"
       },
       "panel": {
-        "title": "Skill uses",
         "titleFor": "Skill uses: {name}",
         "search": "Find a use",
         "roll": "Roll",
@@ -8246,7 +8385,7 @@
         "switchMachine": "Brings in the signature droid's or vehicle's other trait (rolls nothing)",
         "biotech": "Fits a Biotech Specialist's trait"
       },
-      "workOnWhich": "{name}: Work on What?",
+      "workOnWhich": "{name}: Choose an Item",
       "nothingToWork": "{name} has nothing of that kind.",
       "notFirstRound": "Not in the first round of a fight",
       "tooEarly": "{name} can be used once the first round is over.",
@@ -8269,7 +8408,15 @@
       "notOnSelf": "{who} cannot use {name} on themselves.",
       "barredByRule": "Not on a creature with the rule, unless it is helpless",
       "barredByNone": "nothing",
-      "barredBy": "{name}: {rule}."
+      "barredBy": "{name}: {rule}.",
+      "seesTarget": "The target's concealment and cover count against it",
+      "versusToo": "In some cases set against a defense",
+      "roundsFree": "Rounds without a check (a formula)",
+      "fails": "What a failure means, by how much",
+      "failsHint": "No job is found: 10",
+      "quarryForce": "The quarry's Force Points",
+      "squaresFree": "No distance penalty within {n} squares",
+      "roundsNoCheck": "No check needed for the first {n} rounds"
     },
     "Load": {
       "state": {
@@ -8328,8 +8475,8 @@
         "lightsaber": "Lightsaber",
         "template": "Templates"
       },
-      "yours": "Already yours",
-      "forSale": "For sale",
+      "yours": "Already Yours",
+      "forSale": "For Sale",
       "nothing": "Nothing here goes on this item.",
       "misfitsShow": "{count} more that do not go on this item. Show them",
       "misfitsHide": "Hide the {count} that do not go on this item",
@@ -8346,7 +8493,7 @@
       "takeOut": "Take it out of the basket",
       "noRoom": "Takes {slots} slot(s); {room} left",
       "priceTip": "The price is not one number ({text}). Type what it costs.",
-      "emptyBasket": "The basket is empty. Add upgrades from the list.",
+      "emptyBasket": "The basket is empty.",
       "total": "Total",
       "leaves": "leaves {left}",
       "short": "{short} short",
@@ -8365,10 +8512,10 @@
       "planStrip": "Strip: {what}",
       "planEnlarge": "Make it a size larger",
       "planRoughTip": "Ripped out: quicker, and destroyed if the mechanic's check fails. Click to switch.",
-      "planRoom": "Room to be made",
-      "planRoomHint": "This goes on the job sheet. The mechanic does it, and its cost goes on your bill.",
+      "planRoom": "Making Room",
+      "planRoomHint": "The mechanic does it, and its cost goes on your bill.",
       "planAdd": "Put it on the job",
-      "emptyPlan": "The job sheet is empty. Click a fitted upgrade to have it taken off, press \"Make room\" to have a slot added, and add what you want fitted from the list.",
+      "emptyPlan": "The job sheet is empty.",
       "estimate": "Estimate",
       "estimateHint": "if every check is made first time",
       "onCalendar": "{n} fittings are on the calendar: roll them there on the day they fall due.",
@@ -8398,7 +8545,7 @@
       "applyTip": "Fits everything in the basket and leaves the credits alone: for upgrades found, given or already paid for",
       "cannotPay": "That costs {total} and the character has {credits}.",
       "unfitAsk": "Take {name} off {item}? It stays in your gear.",
-      "unfitTitle": "Take off {name}",
+      "unfitTitle": "Take Off {name}",
       "unfitHow": "How does {name} come off {item}?",
       "unfitCareful": "With care",
       "unfitCarefulHint": "Mechanics DC {dc}, {time}. If the check fails it stays in its slot, switched off.",
@@ -8420,7 +8567,7 @@
         "dr": "Damage reduction",
         "slots": "Slots in use",
         "worth": "Worth",
-        "gains": "What the basket adds",
+        "gains": "New in the Basket",
         "alwaysTip": "Always counts once fitted",
         "whenTip": "Counts only in that situation: it shows on the roll when it applies",
         "hint": "Add an upgrade to see what it would change."
@@ -8436,7 +8583,7 @@
     },
     "Feature": {
       "pickNone": "{name} has no talent of {trees} left to pick.",
-      "pickTitle": "{name}: pick a talent",
+      "pickTitle": "{name}: Choose a Talent",
       "pickFirst": "{name} has no talent picked for {label} yet: choose them on the Core tab.",
       "pickChoose": "Choose",
       "pickRemove": "Take this pick back",
@@ -8444,7 +8591,7 @@
       "goodsTip": "Have something worth up to what is left of {total}.",
       "goodsNone": "{name}: nothing is left.",
       "goodsNothing": "{name}: nothing of that kind costs so little.",
-      "goodsPick": "{name}: up to {left}.",
+      "goodsPick": "{name}: Up to {left}",
       "goodsCredits": "{name} costs {cost}, and there are not so many.",
       "goodsPaid": "{who} gets {what} for {cost} ({name}).",
       "goodsHad": "{who} receives {what}, worth {cost} ({name}).",
@@ -8453,8 +8600,8 @@
       "nobody": "No ally of {name} is near enough.",
       "led": "{skill} {n}, led by {by}",
       "leads": "{name} makes one {skill} check for {who}: {n} stands in place of theirs.",
-      "buildWhich": "Which weapon? Up to {worth}.",
-      "buildMod": "One modification for {name}",
+      "buildWhich": "Choose a Weapon (Up to {worth})",
+      "buildMod": "A Modification for {name}",
       "built": "{name}, built on the spot",
       "builds": "{name} puts together: {what}. It falls apart when the encounter ends.",
       "shareNone": "{name} has no talent to share.",
@@ -8630,31 +8777,31 @@
       "sceneTitle": "Title of this scene",
       "goal": "What the heroes want",
       "sceneText": "Read this aloud: what they see, and what is going wrong",
-      "ways": "Skills You Expect",
+      "ways": "Useful Skills",
       "addWay": "Add a skill",
       "wayLine": "How it helps",
       "twists": "Twists",
       "crew": "The Heroes",
       "addHero": "Add a hero",
-      "chances": "Their Chances",
+      "chances": "The Odds",
       "noHeroes": "Pick who takes part to see how they would do.",
-      "ifWon": "If They Pull It Off",
+      "ifWon": "Victory",
       "winText": "What they win",
-      "ifLost": "If It Goes Wrong",
+      "ifLost": "Defeat",
       "loseText": "What happens instead",
       "everyonePaying": "Everyone loses",
       "fightAfter": "Leads to",
       "noFight": "No fight",
       "worth": "Worth {xp} XP, {each} each, won or lost.",
       "fightXp": "No XP of its own if it is lost: that comes from the fight.",
-      "playersSee": "What the Players See",
+      "playersSee": "The Players' View",
       "openGame": "The skill challenge",
       "secret": "Nothing, it is secret",
       "start": "Start the skill challenge",
       "ownDc": "A DC of my own",
       "versus": "Against {what}",
       "versusSkill": "Against their check",
-      "pickFoe": "Choose the opponent",
+      "pickFoe": "Choose the Opponent",
       "bonusOf": "With a bonus of",
       "until": "Lost once even an easy check has become",
       "priceLine": "What a failure leaves behind",
@@ -8720,7 +8867,7 @@
       },
       "learn": "Does not count, they only want to find something out",
       "auto": "Success without a roll",
-      "loose": "Rolled Without Being Asked",
+      "loose": "Uncalled Rolls",
       "foeDue": "Everyone has acted. {name} makes a move.",
       "foeRoll": "Roll for them",
       "foeWins": "The opposition gets the better of it: a failure for the heroes.",
@@ -8855,7 +9002,6 @@
       "addPic": "Add a picture",
       "opensWith": "Open this scene with it",
       "showPic": "Show picture {n}",
-      "pickHero": "Click the portrait of whoever is telling you what they do.",
       "sitOut": "Sits this one out",
       "inFavour": "In your favour",
       "against": "Against you",
@@ -8870,19 +9016,18 @@
       "noStory": "Nothing has happened yet.",
       "addSceneTip": "Changing Objectives: after so many successes or failures the situation turns. The next scene has its own goal, text, picture, skills and twists; the score carries on.",
       "andThere": "Also show",
-      "moveOn": "Move Things Along",
+      "moveOn": "Pace of Play",
       "endRoundTip": "Everyone may act again, even if somebody has not had their turn.",
       "stopTip": "Ends it here for everyone, neither won nor lost.",
-      "whoTalks": "Who Is Acting?",
+      "whoTalks": "In the Spotlight",
       "askRoll": "They may roll",
-      "askHow": "How hard is it?",
+      "askHow": "Difficulty",
       "askBonus": "Bonus or penalty",
-      "askHelp": "Helping somebody?",
+      "askHelp": "Helping",
       "autoTip": "What they did simply works. It counts as a success.",
       "learnTip": "The roll brings no success and no failure, and they may still act this round.",
       "sitOutTip": "The others will not wait for them, and they take no part in the price or the experience.",
       "sitIn": "Bring them back in",
-      "looseSay": "To count one of these, pick how hard it was.",
       "takeOne": "Take one away",
       "addOne": "Add one",
       "onScreen": "On everyone's screen:",
@@ -8899,7 +9044,7 @@
       "nobodyNear": "{name} has no ally within {n} squares.",
       "notMoved": "{name} is not moved.",
       "noPower": "{name} has no Force power left for it.",
-      "whichUse": "Which Force power?",
+      "whichUse": "Choose a Force Power",
       "may": "{name} may now",
       "notNow": "{name} cannot be used now.",
       "betweenOver": "{name}: the last of its attacks has been made.",
@@ -8933,7 +9078,7 @@
       "tooFar": "No more than {n} squares away.",
       "noWeapon": "{name} has no weapon in hand for it.",
       "noneSpent": "{name} has no spent Force power.",
-      "whichPower": "Which power comes back?",
+      "whichPower": "The Returning Power",
       "on": {
         "none": "Nothing: it is used by hand",
         "attack": "Its owner made an attack",
@@ -9079,7 +9224,7 @@
       "strikeImmune": "{name} is immune to {what}.",
       "strikeImmuneName": "Immune to {what}",
       "nothingUsed": "No use of {name} to give back.",
-      "givesUp": "Which power is given up?",
+      "givesUp": "The Power Given Up",
       "noOne": "{name}: nobody is targeted.",
       "noCraft": "{name} is not aboard a vehicle.",
       "chargeAttack": "attack at the end of the charge",
@@ -9090,11 +9235,11 @@
       "swapWaits": "{name} and {other} change places once both have rolled Initiative.",
       "standsFirm": "{name} stands firm and is not moved ({what}).",
       "feintFor": "an ally within {n} squares to strike at the opening",
-      "noAction": " at no action"
+      "noAction": " at no action",
+      "cutHalf": "half the damage"
     },
     "Shop": {
-      "title": "Shops",
-      "bench": "Vendors",
+      "title": "Vendors",
       "credits": "{n}",
       "other": "Other",
       "toReflex": "+{n} Reflex",
@@ -9121,11 +9266,11 @@
       "boughtAt": "Bought at {name}",
       "paidLeft": "Paid {total}. {left} left.",
       "buyer": "Buying for",
-      "whereTo": "Who is open",
+      "whereTo": "Open Now",
       "off": "{n}% off",
-      "closed": "The shops are closed.",
-      "lockAll": "Close all shops",
-      "lockedAll": "All shops closed: reopen",
+      "closed": "The vendors are closed.",
+      "lockAll": "Close all vendors",
+      "lockedAll": "All vendors closed: reopen",
       "onlyOne": "Only one",
       "sold": "Sold",
       "soldTo": "Sold to {name}",
@@ -9149,8 +9294,8 @@
         "skills": "Trained in",
         "feats": "Feats and talents"
       },
-      "noVendors": "No shops are open right now.",
-      "allVendors": "All shops",
+      "noVendors": "No vendors are open right now.",
+      "allVendors": "All vendors",
       "noHaggling": "Fixed prices",
       "everything": "Everything",
       "search": "Search the shelves…",
@@ -9167,7 +9312,7 @@
       "haggle": "Haggle {bonus}",
       "take10": "Take 10 ({total})",
       "remove": "Remove",
-      "emptyBill": "Add something from the shelves.",
+      "emptyBill": "Nothing on the bill yet.",
       "total": "Total",
       "short": "{n} short",
       "leaves": "Leaves you {n}",
@@ -9178,9 +9323,9 @@
       "changedPack": "changed",
       "yours": "yours",
       "callPlayers": "Open it for the players",
-      "called": "The shops are open on the players' screens.",
-      "firstVendor": "Make a vendor, then fill the shelves from the crates.",
-      "fill": "Fill the shelves",
+      "called": "The vendors are open on the players' screens.",
+      "firstVendor": "No vendors yet.",
+      "fill": "Fill the Shelves",
       "crateIn": "On the shelves",
       "cratePart": "{n} of {of} on the shelves",
       "crateN": "{n} products",
@@ -9203,7 +9348,7 @@
       "allOff": "Make them unavailable",
       "packAll": "Put them in",
       "packNone": "Take them out",
-      "ownProduct": "Your own product",
+      "ownProduct": "Your Own Product",
       "available": "Available",
       "not": "Unavailable",
       "inPack": "In",
@@ -9213,7 +9358,7 @@
       "openSheet": "Open its sheet",
       "change": "Change",
       "takeOut": "Take it off the list",
-      "emptyShop": "Nothing here yet. Open a crate above, or look through everything.",
+      "emptyShop": "Nothing here yet.",
       "picture": "Choose a picture",
       "name": "Name",
       "keeper": "Who runs it",
@@ -9229,7 +9374,7 @@
       "theirBonus": "Persuasion bonus",
       "clearOne": "Let them haggle again",
       "clearAll": "Clear all haggling here",
-      "licences": "Licence needed",
+      "licences": "Licences",
       "preview": "See the shop",
       "asPack": "Save as a pack",
       "copy": "Duplicate",
@@ -9279,7 +9424,8 @@
       "ships": "Starships",
       "toDraw": "left to draw",
       "shipsToDraw": "left for starships",
-      "take": "Take it"
+      "take": "Take it",
+      "onlyN": "{n} left"
     },
     "Stack": {
       "tip": "How many you carry. Shift-click: five at a time.",
@@ -9297,7 +9443,7 @@
       "cellOff": "Used. Click to have it back",
       "cellBad": "Click to have it anyway",
       "undo": "Undo",
-      "undoTip": "Give back the last action used",
+      "undoTip": "Give back the last action used. A thing that was moved goes back where it was.",
       "endTurn": "End turn",
       "squares": "move {n} squares",
       "done": "Done",
@@ -9339,11 +9485,11 @@
       "showReactions": "Show reactions",
       "reactions": "Reactions: {n}",
       "group": {
-        "stop": "Stop it",
-        "less": "Take less",
-        "back": "Hit back",
-        "other": "Other answers",
-        "any": "Any time"
+        "stop": "Stop It",
+        "less": "Take Less",
+        "back": "Hit Back",
+        "other": "Other Answers",
+        "any": "Any Time"
       },
       "said": {
         "hits": "{other} hits {name}",
@@ -9478,9 +9624,9 @@
       "strike": "Unarmed attack on {name}"
     },
     "Copies": {
-      "title": "Copies Up to Date",
-      "menu": "Check the Copies",
-      "hint": "What characters own are copies made on the day they were added. This gives them the fields their compendium entries have gained since, and leaves everything of their own alone.",
+      "title": "Item Updates",
+      "menu": "Check the Items",
+      "hint": "Gives what characters own the fields its compendium entries have gained since it was added. What is their own stays as it is.",
       "none": "Every copy has what its entry has.",
       "go": "Bring {n} Up to Date",
       "leave": "Leave Them",
@@ -9488,7 +9634,7 @@
     },
     "Tether": {
       "noToken": "{name} is not on the map.",
-      "noRope": "{name} has no rope left: it has to be replaced.",
+      "noRope": "{name} has no rope left, and there is none among the gear to load.",
       "aim": "{name}: click where the dart takes hold, up to {reach} squares away.",
       "height": "Squares above you (below: a minus)",
       "fire": "Fire the Dart",
@@ -9503,7 +9649,11 @@
       "riding": "riding the line",
       "rodeAll": "{name} has ridden the line's {speed} squares this round.",
       "tooHeavy": "{name} carries {n} kg: the line lifts {lifts} kg.",
-      "tooHeavyAll": "{name} weighs {n} kg with everything carried: the line lifts {lifts} kg."
+      "tooHeavyAll": "{name} weighs {n} kg with everything carried: the line lifts {lifts} kg.",
+      "loadAsk": "The ropes are used up. Load {n} new ones ({name})? {action}.",
+      "loadAskOne": "The ropes are used up. Load a new one ({name})? {action}.",
+      "load": "Load New Rope",
+      "loaded": "{name} loads new rope into {item}. Ropes: {n}."
     },
     "Device": {
       "place": "Put {name} down: move the square into place and click.",
@@ -9523,7 +9673,7 @@
     "Minion": {
       "none": "No nonheroic character of level {level} or lower is in the compendium.",
       "level": "Level {level}",
-      "pick": "{name}: a minion of level {level} or lower",
+      "pick": "{name}: Minion of Level {level} or Lower",
       "joined": "{name} joins {master} as a minion."
     },
     "Template": {
@@ -9532,7 +9682,7 @@
       "makeSwarm": "Make a swarm",
       "apply": "Apply a template",
       "none": "No template fits {name}.",
-      "pick": "A template for {name}",
+      "pick": "A Template for {name}",
       "needThree": "Select three or more tokens of the same creature.",
       "madeNew": "{name} is made from {from}: {template}.",
       "applied": "{template} is applied to {name}.",
@@ -9570,12 +9720,67 @@
           "carried": "Drawback: 25% fewer craft carried.",
           "weapons": "Drawback: one weapon system fewer."
         },
-        "whichMore": "{name}: which weapon system does it have one more of?",
-        "whichLess": "{name}: which weapon system does it lack?"
+        "whichMore": "{name}: One More Weapon System",
+        "whichLess": "{name}: One Weapon System Fewer"
       },
       "becomeSpirit": "{name} becomes a Force spirit",
       "regrows": "{name}’s lost limb grows back in {n} minutes: take the maiming off then.",
-      "passesHologram": "{name} is a hologram: the attack passes through it."
+      "passesHologram": "{name} is a hologram: the attack passes through it.",
+      "kindOf": {
+        "none": "Not a template",
+        "unit": "Group of creatures",
+        "creature": "Creature",
+        "spirit": "Spirit",
+        "vehicle": "Vehicle",
+        "droid": "Droid maker",
+        "maim": "Maiming"
+      },
+      "fitsOn": {
+        "beast": "Beasts",
+        "character": "Characters",
+        "droid": "Droids",
+        "vehicle": "Vehicles"
+      },
+      "field": {
+        "kind": "Kind of template",
+        "gmOnly": "Run by the GM afterwards",
+        "persistentSteps": "Persistent steps down the condition track",
+        "unit": "Kind of group or spirit",
+        "fits": "Goes on",
+        "newActor": "Makes a new creature",
+        "rename": "New name ({name}: the old one)",
+        "summary": "Summary in the list",
+        "sizeStep": "Sizes larger",
+        "topStr": "Strength bonus, at most",
+        "topCon": "Constitution bonus, at most",
+        "topThreshold": "Damage threshold, at most",
+        "hpTimes": "Hit points times",
+        "hpPercent": "Hit points, per cent more",
+        "hpPerLevel": "Hit points for each level",
+        "hpRoundUp": "Hit points rounded up",
+        "clPlus": "CL bonus",
+        "clPercent": "CL, per cent of the old",
+        "clRoundUp": "CL rounded up",
+        "abilities": "Ability scores",
+        "abilityFloor": "Ability scores, at least",
+        "choosesAbility": "Bonus to an ability score of choice",
+        "bySize": "By size",
+        "availability": "Availability word added",
+        "usedOnly": "Sold only used",
+        "usedPercent": "Used price, per cent more",
+        "noUsedPercent": "Used price where none is listed, per cent of new",
+        "noConstitution": "No Constitution score",
+        "darkSideIsWisdom": "Dark Side Score equal to Wisdom",
+        "speedPlus": "Speed bonus",
+        "drPlus": "Damage reduction bonus",
+        "drAtLeast": "Damage reduction, at least",
+        "thresholdPercent": "Damage threshold, per cent more",
+        "naturalDice": "More dice for natural weapons",
+        "weaponDice": "More dice for weapons",
+        "energyToFire": "Energy damage becomes fire",
+        "rollsPrototype": "Rolls a prototype's benefit and drawback",
+        "brings": "Items it brings (pack:Name)"
+      }
     },
     "Gravity": {
       "title": "Gravity",
@@ -9609,7 +9814,7 @@
       "forward": "Forward",
       "run": "Run with real time",
       "stop": "Stop",
-      "rest": "Rest the party",
+      "rest": "Rest the Party",
       "noMoveInFight": "In a fight the clock moves with the rounds.",
       "dayOne": "1 day",
       "days": "{n} days",
@@ -9640,19 +9845,20 @@
       "arriveCountdown": "Count down to arrival",
       "arrives": "{name} arrives",
       "setting": {
-        "name": "Game clock",
-        "hint": "A small clock on screen for everyone, with the GM's controls, countdowns and time banks. Off: none of it, and time moves only by the GM's rest window and the calendar."
+        "name": "Game Clock",
+        "hint": "A small clock on screen for everyone, with the GM's controls, countdowns and time banks. Off: time moves only when the party rests and on the calendar."
       },
       "ratio": {
-        "name": "Game clock speed",
+        "name": "Game Clock Speed",
         "hint": "How many game seconds pass for each real second while the clock runs with real time. 1 is real time; 2 is twice as fast."
-      }
+      },
+      "held": "Held"
     },
     "Bomb": {
       "name": "Power Pack Bomb",
-      "make": "Make a power pack bomb",
+      "make": "Power Pack Bomb",
       "makeButton": "Make it",
-      "packs": "Packs taped together",
+      "packs": "Taped Packs",
       "die": {
         "d6": "d6 (pistol pack, power cell)",
         "d8": "d8 (rifle pack)",
@@ -9674,7 +9880,8 @@
       "setOff": "Set it off ({damage}, 2-square burst)",
       "nowGM": "{name}'s power pack bomb goes off at once.",
       "extra": "Add to its damage?",
-      "arm": "Arm it"
+      "arm": "Arm it",
+      "detonator": "Detonator"
     },
     "Bio": {
       "title": "Biography",
@@ -9693,7 +9900,7 @@
     "Danger": {
       "title": "Station",
       "trapRoom": "Trap room",
-      "trapRooms": "Trap rooms",
+      "trapRooms": "Trap Rooms",
       "zoneN": "Trap room {n}",
       "corner": "Click one corner of the room.",
       "corner2": "Click the opposite corner.",
@@ -9769,7 +9976,7 @@
       "wireCut": "{name} cuts the beam's power.",
       "forced": "{name} forces the door open.",
       "notForced": "{name} cannot move the door.",
-      "deadDoorTitle": "No power",
+      "deadDoorTitle": "No Power",
       "deadDoor": "The door has no power. It can only be forced.",
       "force": "Force the door open",
       "wireIs": "A thin beam runs across the way.",
@@ -9928,17 +10135,17 @@
       "techniciansCome": "Technicians come to look",
       "here": "Now",
       "looksFor": "{name} looks for",
-      "itSays": "What it says (or tell them yourself)",
+      "itSays": "Its answer",
       "rolling": "Waiting for their roll",
-      "voice": "Its voice",
+      "voice": "Voice",
       "shuffle": "Shuffle",
       "toward": "Toward {name}",
-      "operator": "Security operator",
+      "operator": "Security Operator",
       "fights": "Fights every order",
       "operatorBonus": "Use Computer",
-      "speakAs": "Speak as the computer",
+      "speakAs": "The Computer Speaks",
       "sayIt": "Say",
-      "happened": "What happened",
+      "happened": "Recent Events",
       "nothingYet": "Nothing yet",
       "settings": "Settings",
       "unlock": "Unlock it",
@@ -9972,7 +10179,7 @@
         "notHidden": "{name} was found in spite of the stealth software"
       },
       "close": "Close",
-      "level": "Challenge level",
+      "level": "Challenge Level",
       "lower": "Lower",
       "higher": "Higher",
       "dcs": "Medium {medium}, Moderate {moderate}, Hard {hard}",
@@ -9980,9 +10187,9 @@
       "alarm": "Alarm",
       "alarmLevel": "Level {n}",
       "callOff": "Call it off",
-      "place": "Put on the map",
+      "place": "New Device",
       "placeHint": "Click the map to put the {name} there. Escape calls it off.",
-      "onMap": "On this map",
+      "onMap": "Devices Here",
       "noPower": "{name} is dead: there is no power here.",
       "switchedOn": "{name} switches {what} on.",
       "switchedOff": "{name} switches {what} off.",
@@ -10049,7 +10256,7 @@
       "downloading": "Downloading {what}",
       "downloaded": "Downloaded: {what}",
       "brokenOff": "The download of {what} breaks off.",
-      "wipe": "System wipe",
+      "wipe": "System Wipe",
       "wipeStarts": "System wipe initiated",
       "wipeStops": "The system wipe stops.",
       "wipeDone": "System wipe complete.",
@@ -10085,13 +10292,13 @@
       "needsLight": "Needs light to see",
       "seesDark": "Sees in the dark",
       "whichOne": "Which one: {names}?",
-      "switches": "Can activate",
+      "switches": "Switches",
       "switchName": "Anything: airlock, turrets, incinerator",
       "addSwitch": "Add one",
       "activated": "{name} activates: {what}",
-      "whose": "Whose computers",
+      "whose": "Operated By",
       "owner": {
-        "other": "Anyone's",
+        "other": "Anyone",
         "alliance": "Galactic Alliance"
       }
     },
@@ -10100,14 +10307,14 @@
       "new": "New encounter",
       "unnamed": "Untitled encounter",
       "name": "Name this encounter",
-      "remove": "Delete encounter",
+      "remove": "Delete Encounter",
       "party": "The Party",
       "foot": "On foot",
       "ships": "Aboard ship",
       "rested": "Fresh",
       "now": "Current condition",
       "addHero": "Add ally",
-      "noParty": "No player characters yet. Add the heroes to see how they would fare.",
+      "noParty": "No player characters yet.",
       "figures": "Lv {level} · {bonus} to hit · {damage} dmg",
       "seen": "{name}, over {fights} recorded fights: {bonus} to hit, {damage} damage a hit, {acts} attacks a turn.",
       "unseen": "{name}: figures from the character sheet. They become real averages after the first few fights.",
@@ -10180,11 +10387,11 @@
         "costShips": "The party's ships lost {actual}% of their hull ({forecast}% expected) and dealt {pace} damage per round."
       },
       "setting": {
-        "name": "Battle reports",
+        "name": "Battle Reports",
         "hint": "When a fight ends, show the GM a short report with a button to award the XP."
       },
       "pace": "Party damage per round",
-      "sheetsOnly": "Based on character sheets alone, so it leans grim. Talents and teamwork will show up here once you've played a few battles.",
+      "sheetsOnly": "From the character sheets alone: no battles recorded yet.",
       "always": "every time",
       "ship": {
         "hp": "Hull lost",
@@ -10192,26 +10399,26 @@
         "downs": "Out of action in {n} of 100 battles",
         "wiped": "No ship of theirs is left flying in {n} of 100 battles."
       },
-      "fewFights": "Still learning your party: {n} of the first 3 battles recorded. Until then the character sheets do most of the talking, so expect to do better than this."
+      "fewFights": "Battles recorded: {n} of the first 3."
     },
     "Dice": {
       "title": "Dice Records",
       "session": "Tonight",
       "all": "All time",
       "rolls": "{n} rolled",
-      "none": "No dice rolled yet. The records begin with your first throw.",
+      "none": "No dice rolled yet.",
       "twenties": "Natural 20s",
       "ones": "Natural 1s",
       "lucky": "Fortune's favorite: {name}, averaging {n} on the d20",
       "cursed": "Cursed dice: {name}, averaging {n} on the d20",
       "face": "Rolled {face}: {n} times",
-      "clear": "Reset records",
+      "clear": "Reset Records",
       "clearAsk": "This erases every player's dice records from every session. It can't be undone.",
       "evening": "Past sessions"
     },
     "Sound": {
       "title": "Sound Effects",
-      "menu": "Choose sounds",
+      "menu": "Choose Sounds",
       "menuHint": "Pick the sounds that play for weapons, lightsabers, the Force, wounds, explosions, ships, stations and big moments.",
       "add": "Add a sound",
       "addTo": "Add a sound: {name}",
@@ -10222,10 +10429,9 @@
       "tryIt": "Play it: {name}",
       "muted": "Your own sound effects are turned off. Turn them up in the game settings, under Saga Edition.",
       "missing": "{name} would not play. The file may have been moved or deleted.",
-      "ownHint": "With several sounds, one is picked at random each time. Weapons, Force powers, hazards, creatures and ships can have sounds of their own, on their sheets. These play for everything else.",
       "own": "Sounds",
       "mine": {
-        "name": "My sound effects",
+        "name": "Sound Effects Volume",
         "hint": "How loud the game's sound effects are for you alone. 0 turns them off."
       },
       "group": {
@@ -10351,7 +10557,7 @@
     "Missile": {
       "name": "Missile",
       "entry": "Missile after {name}",
-      "warning": "Missile lock!",
+      "warning": "Missile Lock!",
       "coming": "A missile from {from} is circling and still locked on you. It strikes again on its gunner's next turn.",
       "shootIt": "Target it on the map to shoot it down: Reflex Defense {defense}, {hp} hit points.",
       "down": "The missile after {name} is shot down.",
@@ -10372,7 +10578,7 @@
         "cubes": "Chance Cubes",
         "race": "A Race"
       },
-      "against": "Playing Against",
+      "against": "The Opponent",
       "vs": {
         "house": "The house",
         "each": "Each other"
@@ -10497,7 +10703,7 @@
       "yourHand": "Your hand",
       "handOf": "{name}'s hand",
       "left": "{n} left",
-      "ifNow": "If the Cards Went Down Now",
+      "ifNow": "Showdown Odds",
       "yourTurn": "Your Turn",
       "yourBet": "Your Bet",
       "pickCard": "To swap a card, click it.",
@@ -10739,7 +10945,7 @@
       "blood": "Blood",
       "impostor": "Impostor",
       "sylopCard": "Sylop",
-      "howPlayed": "How it's played",
+      "howPlayed": "Rules of the Game",
       "lastTakes": "Last one left takes",
       "reach": "Reach",
       "tieBy": "Settles ties",
@@ -10755,7 +10961,7 @@
       "pickKeep": "Pick the cards to keep",
       "keepFirst": "Click the cards you want to keep. The others are swapped for new ones after the bets.",
       "keepThen": "Click the new cards you want to add.",
-      "keepWhich": "Keep Which One?",
+      "keepWhich": "The Card to Keep",
       "keepNew": "The new {card}",
       "keepOld": "The old {card}",
       "drawCosts": "Drawing or taking puts one counter at risk.",
@@ -10802,13 +11008,12 @@
       "throwOutMatch": "Throw {name} out of the match",
       "chip": "{n} chip",
       "chips": "{n} chips",
-      "playFor": "Playing For",
+      "playFor": "The Stakes",
       "money": {
         "credits": "Credits",
         "chips": "Casino chips"
       },
       "chipsEach": "Chips Each",
-      "chipsAbout": "Nobody's credits change. Everybody starts with the same stack, and can take another one if they lose it all.",
       "noStack": "{name} is out of chips.",
       "anotherStack": "Take another {n}",
       "sitChips": "Sit down with {n}",
@@ -10873,8 +11078,7 @@
       "new": "New organization",
       "name": "Name",
       "picture": "Change picture",
-      "firstTitle": "Who do they answer to?",
-      "firstText": "Pick a kind and it comes with ranks, rewards and rules of its own. All of it can be changed.",
+      "firstTitle": "A First Allegiance",
       "none": "None of your characters belong to an organization.",
       "tab": {
         "members": "Members",
@@ -10929,10 +11133,10 @@
       "aboutHint": "What the players know about it",
       "members": "Members",
       "noMembers": "Nobody belongs yet. Add a character, or drag one here.",
-      "addMember": "Add member",
+      "addMember": "Add Member",
       "player": "Player character",
       "removeMember": "Remove from organization",
-      "noRank": "No rank",
+      "noRank": "No Rank",
       "toNext": "{n} more to {title}",
       "record": "Record",
       "close": "Close",
@@ -10944,7 +11148,7 @@
       "takeOff": "Take this off their record",
       "payStipends": "Pay this month's stipends",
       "stipendFrom": "Stipend from {name}",
-      "deeds": "Write it on their record",
+      "deeds": "New Deeds",
       "chooseFirst": "Choose who took part, then what they did.",
       "perCl": "by enemy CL",
       "perCredits": "+1 per {n}",
@@ -10973,22 +11177,22 @@
       "rankTitle": "Title",
       "rankBonus": "Persuasion",
       "addRank": "Add rank",
-      "newRank": "New rank",
-      "addReward": "Add reward",
+      "newRank": "New Rank",
+      "addReward": "Add Reward",
       "fitFor": "Fits a score of {n}",
       "fitArmy": "Military rank",
       "owesDuties": "Each tier has one free reward. For the others, choose {n} more.",
-      "criteria": "What earns a place here",
+      "criteria": "Rising Through the Ranks",
       "owesCriteria": "More than ten ways to rise: add {n} more that lower the score to balance them.",
-      "fromSheet": "Read from the character sheet",
-      "fromDeeds": "Written down by you",
+      "fromSheet": "From the Character Sheet",
+      "fromDeeds": "From Their Deeds",
       "choose": "Choose",
       "notChosen": "not chosen",
       "worth": "Worth",
-      "addCriterion": "Add criterion",
+      "addCriterion": "Add Criterion",
       "remove": "Remove",
-      "friendly": "Friendly shops",
-      "removeOrg": "Delete organization",
+      "friendly": "Friendly Vendors",
+      "removeOrg": "Delete Organization",
       "removeAsk": "Delete {name} and everybody's record in it?",
       "leavesOther": "{name} belongs to {org}. Joining here means leaving it, record and all.",
       "promoted": "{name} is now {title} of {org}",
@@ -11001,13 +11205,13 @@
         "standard": "Give a standard action",
         "move": "Give a move action"
       },
-      "whoGoes": "Who is going?",
+      "whoGoes": "The Team",
       "level": "level {n}",
       "startMission": "Start the mission",
-      "endMission": "End the mission",
+      "endMission": "End the Mission",
       "leader": "Leader",
       "ledBy": "Led by {name}.",
-      "orders": "Special orders",
+      "orders": "Special Orders",
       "ordersLeft": "{n} of {of} left",
       "noOrders": "The leader's rank gives no special orders.",
       "tier": {
@@ -11555,7 +11759,7 @@
         "superiorFormation": "Superior formation",
         "superiorTraining": "Superior training",
         "superiorWeapons": "Superior weapons",
-        "vehicleContingent": "Vehicle contingent"
+        "vehicleContingent": "Vehicle Contingent"
       },
       "qualityTip": {
         "allTerrain": "Difficult terrain does not slow it.",
@@ -11569,7 +11773,7 @@
         "superiorWeapons": "One more die of damage with all its weapons.",
         "vehicleContingent": "Once a turn, a vehicle's weapon fires along with its attack."
       },
-      "officer": "Dedicated officer",
+      "officer": "Dedicated Officer",
       "flies": "In the air",
       "droid": "Droids",
       "reflex": "Reflex Defense",
@@ -11589,8 +11793,8 @@
       "attrition": "Attrition",
       "weapons": "Weapons",
       "moves": "On the Move",
-      "chooseMount": "Choose a mount",
-      "chooseVehicle": "Choose a vehicle",
+      "chooseMount": "Choose a Mount",
+      "chooseVehicle": "Choose a Vehicle",
       "combatTrained": "Trained for combat",
       "onFoot": "On foot",
       "shield": "Shields",
@@ -11605,7 +11809,7 @@
         "charge": "Charge",
         "aidTactics": "Coordinate",
         "tactics": "Tactical knowledge",
-        "reform": "Take in survivors",
+        "reform": "Take in Survivors",
         "disband": "Disband",
         "defend": "Fight defensively",
         "aidFire": "Covering fire",
@@ -11651,7 +11855,7 @@
       "nobodyElse": "There is no other officer in the battalion.",
       "aimFirst": "Target an enemy first.",
       "noWeapon": "It has no weapon to attack with.",
-      "whomToAid": "Who Has the Opening?",
+      "whomToAid": "The Opening",
       "choose": "Choose",
       "ownOfficer": "Its own officer",
       "ownPeople": "Its own people",
@@ -11695,8 +11899,7 @@
         "defend": "On the defensive",
         "balked": "Mounts out of hand",
         "disbanded": "Broken up"
-      },
-      "stationsHint": "Drag a hero onto a place to have them join. The Commander also gives the orders where nobody else does."
+      }
     },
     "Apprentice": {
       "menu": "Take on a Padawan",
@@ -11706,12 +11909,12 @@
       "apprentice": "Apprentice",
       "called": "Known as",
       "species": "Species",
-      "chooseSpecies": "Choose a species",
-      "scores": "Natural gifts",
-      "skills": "Trained skills",
-      "feat": "First feats",
-      "chooseFeat": "Choose a feat",
-      "powers": "Force powers",
+      "chooseSpecies": "Choose a Species",
+      "scores": "Natural Gifts",
+      "skills": "Trained Skills",
+      "feat": "First Feats",
+      "chooseFeat": "Choose a Feat",
+      "powers": "Force Powers",
       "of": "{n} of {total}",
       "noPowers": "{master} knows no Force powers to pass on.",
       "take": "Begin the training",
@@ -11723,14 +11926,14 @@
       "guarded": "Guarded: {n} to defenses",
       "train": "Gain a level",
       "teach": "Teach a power",
-      "teachTitle": "What does {name} learn?",
+      "teachTitle": "A Lesson for {name}",
       "taughtAll": "{name} already knows every power {master} does.",
       "place": "Put on the map",
-      "part": "End the training",
+      "part": "End the Training",
       "partAsk": "End the training of {name}? They are no longer guarded by {master} and gain no more experience from them.",
       "trials": "{name} must pass the trials and be knighted before reaching level 8.",
       "knight": "Grant knighthood",
-      "knightTitle": "The knighting of {name}",
+      "knightTitle": "The Knighting of {name}",
       "knightAsk": "The training under {master} ends, and {name} becomes a hero in their own right. Their talents and new feats are yours to choose on the sheet.",
       "levelsOf": "The {n} levels so far become",
       "oneOf": "And one level of",
@@ -11760,9 +11963,9 @@
       },
       "silent": "The gatekeeper of the {name} does not answer.",
       "silentShort": "The gatekeeper does not answer",
-      "study": "Unlearn and relearn",
-      "unlearn": "What to unlearn",
-      "learn": "What to learn instead of {name}",
+      "study": "Unlearn and Relearn",
+      "unlearn": "Knowledge to Unlearn",
+      "learn": "In Place of {name}",
       "taughtHere": "Taught by your holocron",
       "lacks": "needs {what}",
       "lacksWarn": "{name} needs {what}.",
@@ -11775,26 +11978,26 @@
       "lessonName": "Lessons of the {name}",
       "lessonText": "As a swift action, a Force Point adds a power of the dark side to the Force suite. It is gone when the day is.",
       "lessonDone": "{name} spends an hour under the {item}. For a day, the dark side is within reach.",
-      "callDark": "Call on the dark side",
+      "callDark": "Call on the Dark Side",
       "needsHour": "It takes an hour of study with the {name} first.",
       "noPoint": "{name} has no Force Point to spend.",
       "darkCalled": "{name} reaches for what the holocron taught: {power}.",
       "gatekeeper": "Gatekeeper",
       "willing": "Shares what it knows",
       "unwilling": "Keeps silent",
-      "addKeeper": "Add a gatekeeper",
+      "addKeeper": "Add a Gatekeeper",
       "stock": "Ready-made",
       "remove": "Remove",
-      "powers": "Force powers within",
+      "powers": "Force Powers Within",
       "noPowers": "No powers in it yet.",
-      "addPower": "Add a power",
+      "addPower": "Add a Power",
       "seal": "Taught to its owner. Press to seal it.",
       "unseal": "Sealed. Press to teach it.",
       "days": "Days to relearn",
       "inside": "What it holds",
       "call": "Summon the gatekeeper",
       "dismiss": "Send the gatekeeper away",
-      "whichKeeper": "Which gatekeeper appears?",
+      "whichKeeper": "Choose a Gatekeeper",
       "noToken": "{name} has no token on this scene.",
       "noKeeper": "The {name} has no gatekeeper.",
       "appears": "{name} flickers to life above the {item}.",
@@ -11848,11 +12051,11 @@
         }
       },
       "lost": {
-        "title": "Lost Force powers",
-        "menu": "Choose lost powers",
+        "title": "Lost Force Powers",
+        "menu": "Choose Lost Powers",
         "hint": "Powers nobody in this campaign knows any more. Players find one only through a holocron that teaches it.",
         "none": "Every Force power is known.",
-        "add": "Add a lost power",
+        "add": "Add a Lost Power",
         "found": "No longer lost",
         "refused": "{name} is lost. Only a holocron can teach it."
       }
@@ -11876,7 +12079,7 @@
       "check": "Called with {total} against {dc}",
       "offFound": "{n} squares off the mark",
       "offOpen": "{n} squares off the mark, direction still open",
-      "guns": "Distance to the guns",
+      "guns": "Distance to the Guns",
       "band": {
         "pointBlank": "Close",
         "short": "Short",
@@ -11908,7 +12111,7 @@
       "left": "{name} leaves the body of {other}."
     },
     "DarkSite": {
-      "title": "The dark side",
+      "title": "The Dark Side",
       "scene": "How strong it is here",
       "region": "How strong it is in this region",
       "none": "No stronger than elsewhere",
@@ -11948,7 +12151,7 @@
       },
       "card": "{item} becomes an heirloom: {kind}",
       "kept": "Made {item} an heirloom",
-      "leave": "Leave an heirloom",
+      "leave": "Leave an Heirloom",
       "leaveHint": "Something of {name}'s keeps a part of who they were, in place of a noble sacrifice, vengeance or a spirit.",
       "leaveButton": "Leave it behind",
       "nothing": "{name} carries nothing that could become an heirloom.",
@@ -11966,7 +12169,7 @@
       "belongs": "{name}'s droid",
       "change": "Change its orders",
       "owner": "Belongs To",
-      "others": "Also Takes Orders From",
+      "others": "Other Masters",
       "noHeroes": "There is no character to give it to yet.",
       "damage": "Damage",
       "damageBy": {
@@ -12083,7 +12286,7 @@
         "month": "A month's upkeep"
       },
       "note": {
-        "fuel": "A jump, a day of flight, or an hour of combat or flying in atmosphere burns one.",
+        "fuel": "One for each jump, day of flight, or hour of combat.",
         "supplies": "One for each day for each of the {people} aboard.",
         "maintenance": "Due every {every} jumps. It has made {n}.",
         "loan": "{left} payments left.",
@@ -12123,7 +12326,7 @@
       },
       "offer": "{name} is disabled. Something aboard may have broken for good.",
       "offerButton": "Roll for system damage",
-      "damageTitle": "{name}: system damage",
+      "damageTitle": "{name}: System Damage",
       "twice": "It is overdue for maintenance, so it is rolled twice.",
       "nothing": "Nothing broke.",
       "again": "Cannot happen to this ship: rolled twice more.",
@@ -12167,8 +12370,8 @@
         "job": "Jobs",
         "bounty": "Bounties",
         "contact": "Contacts",
-        "bay": "Docking bays",
-        "law": "The law",
+        "bay": "Docking Bays",
+        "law": "The Law",
         "world": "Planets",
         "beast": "Beasts",
         "hazard": "Hazards",
@@ -12371,7 +12574,7 @@
         "areaHint": "0: only whoever sets it off",
         "again": "Strikes again",
         "once": "No, just once",
-        "skills": "What Skills Can Do",
+        "skills": "Skills Against It",
         "helps": "What it does for them",
         "ends": "Ends it",
         "unskill": "Remove this skill",
@@ -12395,7 +12598,7 @@
         "won": "Won",
         "lost": "Lost",
         "remove": "Remove this mission",
-        "none": "No missions yet. Add one here, or from Missions.",
+        "none": "No missions yet.",
         "add": "One more mission",
         "victory": "Victory points",
         "defeat": "Defeat points",
@@ -12405,7 +12608,7 @@
           "lost": "The battle goes against them.",
           "even": "It hangs in the balance."
         },
-        "outcomes": "How It Ends",
+        "outcomes": "Endings",
         "if": {
           "won": "More won than lost",
           "lost": "More lost than won",
@@ -12417,13 +12620,13 @@
           "even": "Both sides dig in for the winter."
         },
         "tell": "Tell the players how it ends",
-        "new": "New battle",
+        "new": "New Battle",
         "sure": "This clears the battle you have now."
       }
     },
     "Temptation": {
       "title": "Borrowed Darkness",
-      "borrow": "Call on the dark side",
+      "borrow": "Call on the Dark Side",
       "end": "Let it go",
       "used": "used",
       "pull": "The dark side pulls at {name}: their Dark Side Score rises to {score}.",
@@ -12484,9 +12687,10 @@
       "noMelee": "{name} cannot make melee attacks here ({why}).",
       "acts": "{name} acts in the surprise round all the same.",
       "nothingDown": "{name} has no weapon lying where it fell.",
-      "whichBack": "Which weapon comes back?",
+      "whichBack": "The Returning Weapon",
       "halfAnyway": "{name} takes half damage from the miss ({why}).",
-      "instead": "{name}: {what} instead"
+      "instead": "{name}: {what} instead",
+      "noAttack": "{name} cannot attack: {why}."
     },
     "Turret": {
       "name": "Turret ({name})",
@@ -12636,7 +12840,7 @@
         "noLink": "It has no fire-link to switch.",
         "single": "An autoblaster is a single weapon, neither doubled nor fire-linked."
       },
-      "choose": "{name}: Which Weapon?",
+      "choose": "{name}: Choose a Weapon",
       "fit": "Fit It",
       "price": "{price} credits",
       "noWeapon": "{name}: no weapon aboard can take it.",
@@ -12666,13 +12870,12 @@
       "remove": "Remove",
       "removeAsk": "Take {name} off the page?",
       "sheet": "Open the sheet of {name}",
-      "none": "Nobody yet.",
-      "noneGM": "Nobody yet. Right-click the token of somebody the party has met to add them."
+      "none": "Nobody yet."
     },
     "Briefing": {
       "title": "Mission Briefing",
       "name": "Title",
-      "untitled": "Untitled briefing",
+      "untitled": "Untitled Briefing",
       "save": "Save",
       "list": "Briefings",
       "new": "New briefing",
@@ -12687,7 +12890,7 @@
       "goneFile": "This picture can't be found: {file}",
       "search": "Find a briefing",
       "noMatch": "No briefing by that name.",
-      "noneSaved": "Nothing saved yet. Prepare a briefing and save it, and it will be here.",
+      "noneSaved": "Nothing saved yet.",
       "open": "Open",
       "copy": "Duplicate",
       "delete": "Delete",
@@ -12723,13 +12926,13 @@
       "claims": "Credits it claims",
       "draw": "Credits to draw",
       "will": "Will Defense",
-      "whose": "Who May Cash It",
+      "whose": "Payable To",
       "anonymous": "Anonymous",
       "anonymousSays": "Whoever holds it",
       "locked": "Locked",
       "lockedSays": "One person",
       "lockedTo": "Locked: {name}",
-      "lockedFor": "Whom is it for?",
+      "lockedFor": "Lock It to a Person",
       "choose": "Choose a person",
       "noSheet": "Or a name without a sheet",
       "whom": "Say whom the chip is locked to.",
@@ -12742,10 +12945,10 @@
       "change": "Change",
       "openIt": "Open the chip",
       "hand": "Hand It Over",
-      "handTo": "Who gets the chip?",
+      "handTo": "Hand Over the Chip",
       "handed": "{name} is now with {who}.",
       "empty": "There is nothing on it.",
-      "security": "Its Security",
+      "security": "Security",
       "sliceSays": "Failing by 5 or more destroys the chip, and everything on it.",
       "forgeSays": "Three checks nobody sees. Whether the bank believes it shows only when the chip is used: if not, the chip is gone.",
       "titles": {
@@ -12791,7 +12994,7 @@
       },
       "made": "{name} is in the Items sidebar.",
       "setting": {
-        "name": "Most a new credit chip can hold",
+        "name": "Credit Chip Limit",
         "hint": "In credits. Blank: no limit. A chip's own limit is on its sheet."
       },
       "field": {
@@ -12812,7 +13015,7 @@
         "military": "Licence: Military",
         "illegal": "Licence: Illegal"
       },
-      "how": "By What Means",
+      "how": "Method",
       "way": {
         "apply": "Apply at the Bureau",
         "bribe": "Bribe an Official",
@@ -12885,7 +13088,9 @@
       "gone": "That is no longer there.",
       "history": "Taken from {name}",
       "lost": "Taken by {name}",
-      "told": "{who} took from {name}: {what}."
+      "told": "{who} took from {name}: {what}.",
+      "elsewhere": "Elsewhere",
+      "choose": "Choose who"
     },
     "Session": {
       "title": "Session Briefing",
@@ -12917,7 +13122,7 @@
         "credits": "Most credits earned",
         "xp": "Most experience"
       },
-      "first": "Nothing is on record yet. This session is being recorded: its deeds will stand here next time.",
+      "first": "Nothing is on record yet.",
       "nothing": "Nothing was on record before this session.",
       "before": "Before the first session",
       "quiet": "A quiet session: no fights, no pay, no experience.",
@@ -13067,8 +13272,8 @@
       }
     },
     "Theme": {
-      "name": "Foundry in the System's Look",
-      "hint": "The sidebar, the chat, the hotbar, the tools beside the map and every other window wear the look of the sheets. Only on this computer."
+      "name": "Saga Look for Foundry",
+      "hint": "The sidebar, the chat, the hotbar, the map's tools and every other window look like the sheets. Only on this computer."
     },
     "Nav": {
       "title": "Navigation Data",
@@ -13088,7 +13293,7 @@
       "cardName": "Datacard: {a} to {b}",
       "cardText": "Astrogation data for travelling between {a} and {b}. From: {source}.",
       "source": {
-        "title": "What This Vendor Is",
+        "title": "Line of Business",
         "port": "Spaceport control",
         "guild": "Navigators' Guild",
         "bribe": "A bribed official",
@@ -13096,7 +13301,7 @@
         "mapped": "Charted by the ship itself"
       },
       "authority": "Files ships' papers",
-      "home": "On which world",
+      "home": "Home World",
       "homeScene": "{name} (the scene's world)",
       "pickWorld": "Choose a world",
       "destinations": "Destinations",
@@ -13115,8 +13320,8 @@
       "removeAll": "Take Them All Off",
       "againstRule": "By the rules {source} has no data for this region: it is here by your own doing.",
       "whenAvailable": "By the rules only when available.",
-      "emptyStock": "Nothing is on offer here until you add it.",
-      "noSource": "Say first what this vendor is.",
+      "emptyStock": "Nothing on offer yet.",
+      "noSource": "No line of business chosen yet.",
       "from": "Data for journeys from {name}",
       "needsPapers": "captain's licence and operating licence needed",
       "needsCheck": "Gather Information DC {dc}",
@@ -13213,7 +13418,7 @@
         "pick": "Pick it, to put several on the chart at once",
         "every": "Every System",
         "all": "Show Everything to the Players",
-        "onAir": "The players see every system now. It ends when you switch it off or close the chart.",
+        "onAir": "The players see every system now.",
         "shown": "The GM is showing every system.",
         "clear": "Clear the Highlights ({n})",
         "open": "Open the chart for everyone",
@@ -13228,7 +13433,6 @@
         "shut": "Close",
         "offChart": "Not on the chart.",
         "offChartApprox": "Not on the chart. Its place inside its square is approximate.",
-        "pointHint": "The players see this one point and its name while it is pointed out. It is not put on the chart.",
         "noGrid": "Line up the grid on your picture first: the systems are placed by their grid squares."
       },
       "zone": {
@@ -13241,8 +13445,8 @@
         "wildSpace": "Wild Space",
         "unknown": "Unknown Regions"
       },
-      "holonetOpen": "The HoloNet is open to the party",
-      "holonetOpenHint": "Whether a ship plotting a jump can reach the HoloNet in your campaign's period (without it, -5 on the check). You can still change it for a single jump in the plot window.",
+      "holonetOpen": "HoloNet Access",
+      "holonetOpenHint": "Whether a ship plotting a jump can reach the HoloNet in your campaign's period (without it, -5 on the check). It can be changed for a single jump.",
       "grid": {
         "first": "Click a crossing of the grid on your picture.",
         "second": "Now a second crossing, in another column and another row.",
@@ -13268,7 +13472,7 @@
       },
       "unvisited": "The party has never been here.",
       "empty": "Nothing is charted yet.",
-      "emptyGM": "Nothing is charted yet. Choose a picture of your galaxy, then mark its worlds.",
+      "emptyGM": "Nothing is charted yet.",
       "airIs": "Its air: {hazard}",
       "journey": "Journey",
       "hyperdrive": "Hyperdrive",
@@ -13352,7 +13556,7 @@
         "navStored": "None, but current data in a droid or sent by another ship",
         "navNone": "No navicomputer",
         "map": "Chart the route",
-        "mapCheck": "Charting the route: the sensor sweeps",
+        "mapCheck": "Charting the Route: Sensor Sweeps",
         "mapHours": "+{die} hours",
         "minutes": "{n} minutes",
         "asked": "{name} is to plot the course of {ship} for {to}. Everything is chosen: the check is theirs.",
@@ -13402,7 +13606,7 @@
         "close": "Close"
       },
       "scene": {
-        "world": "On which world",
+        "world": "World",
         "pick": "Choose a world",
         "none": "On no world",
         "asWorld": "As on {name} ({gravity})",
@@ -13411,7 +13615,7 @@
       },
       "field": {
         "name": "Name",
-        "known": "Known world",
+        "known": "Known World",
         "lanes": "Lies on",
         "territory": "Territory",
         "chooseKnown": "Take it from the known worlds",
@@ -13420,7 +13624,7 @@
         "picture": "Picture",
         "choosePicture": "Choose a picture",
         "noPicture": "No picture",
-        "hazard": "Hazard of its air",
+        "hazard": "Atmospheric Hazard",
         "chooseHazard": "None",
         "noHazard": "No hazard",
         "hazardSearch": "Search the hazards (atmosphere, vacuum ...)"
@@ -13446,7 +13650,7 @@
       "hazard": {
         "title": {
           "mishap": "Lost on the Way",
-          "space": "What Is Out There"
+          "space": "Perils of Space"
         },
         "intro": {
           "mishap": "{name} dropped out of hyperspace: this is what the bad course did to it. Only you see this: keep it, change it or drop it, apply it to the ship if you wish, then tell the players what you decide.",
@@ -13471,7 +13675,7 @@
       "reseed": "Another",
       "gmOnly": "Only the GM can change a scene's backdrop.",
       "still": {
-        "name": "Space backdrops as still pictures",
+        "name": "Still Space Backdrops",
         "hint": "The scenery behind a starship scene is shown as a picture that does not move. Easier on a slow computer."
       },
       "group": {
@@ -13488,7 +13692,7 @@
         "suns": "Its Suns"
       },
       "field": {
-        "world": "Which world",
+        "world": "Choose a World",
         "sky": "Sky",
         "picture": "Picture of the world",
         "kind": "Kind of world",
@@ -13538,8 +13742,8 @@
         "spiral": "Photograph: a spiral galaxy"
       },
       "photos": {
-        "name": "Use photographs in space backdrops",
-        "hint": "Nebulae and star fields from telescope photographs lie behind the looks that have one, and rocks take their shapes from real asteroids. Off: everything is drawn by code."
+        "name": "Photographic Space Backdrops",
+        "hint": "Telescope photographs lie behind the looks that have one, and rocks take the shapes of real asteroids. Off: everything is drawn."
       },
       "credits": {
         "title": "Picture Credits",
@@ -13621,20 +13825,18 @@
       "where": "Destination",
       "leave": "Leave Hyperspace",
       "there": "Hyperspace There",
-      "plotted": "A plotted jump starts by itself.",
       "ship": "The ship in hyperspace",
       "shipLegend": "Hyperspace",
       "made": "The party is in the plain scene \"{name}\". Any scene can be the ship in hyperspace instead, the ship's deck plan for one: tick \"The ship in hyperspace\" in that scene's settings.",
       "choose": "Choose a scene",
       "search": "Search the scenes",
       "everyone": "Bring Everyone",
-      "tokens": "Tokens stay where they are: place the ship or the crew at the destination yourself.",
       "into": "Into Hyperspace",
       "inHyperspace": "In Hyperspace",
       "go": "Jump",
       "tunnel": "Hyperspace Tunnel",
       "centre": {
-        "title": "Centre the Map on a Ship",
+        "title": "Centre on a Ship",
         "undoKey": "Take Back Centring the Map",
         "undone": "The map is back where it was.",
         "search": "Search the ships on this map",
@@ -13652,7 +13854,7 @@
       "hint": "Twelve months and a seven-day week, 368 days to the year. Say what today's date is.",
       "day": "day {n}",
       "dayHead": "Day {n}",
-      "show": "The Clock Shows",
+      "show": "Clock Display",
       "showDates": "Dates",
       "showDays": "Day numbers",
       "today": "Today",
@@ -13728,8 +13930,8 @@
         "as": "Pass for which craft",
         "go": "Forge a code",
         "again": "Forge another code",
-        "find": "Find a similar craft's code",
-        "forge": "Forge the signal",
+        "find": "A Similar Craft's Code",
+        "forge": "Forge the Signal",
         "others": "{n} disguised already fitted {penalty}",
         "first": "{name} has no code to send yet: forge one first."
       },
@@ -13780,13 +13982,212 @@
         "anySkill": "... any one of those skills is enough",
         "species": "Needs: one of these species",
         "body": "Needs: to be",
-        "darkSide": "Needs: a Dark Side Score of at least"
+        "darkSide": "Needs: a Dark Side Score of at least",
+        "talentsAlso": "... and these talents count as well",
+        "secrets": "Needs: this many Force secrets",
+        "systems": "Needs: these droid systems (A | B: either; A x2: two; @appendage: any)",
+        "languages": "Needs: to speak these languages",
+        "features": "Needs: these class features",
+        "size": "Needs: this size or larger",
+        "armor": "Needs: armor",
+        "armorTypes": "... of one of these types",
+        "mounted": "Needs: a weapon mounted on the chassis",
+        "implant": "Needs: a brain implant",
+        "destiny": "Needs: a destiny to pursue",
+        "approval": "Needs: the GM's approval",
+        "sameChoice": "Needs, for the same weapon group: these feats"
       },
       "body": {
         "any": "anything",
         "droid": "a droid",
-        "living": "not a droid"
-      }
+        "living": "not a droid",
+        "cyborg": "a cyborg hybrid",
+        "droidOrCyborg": "a droid or a cyborg hybrid"
+      },
+      "cyborg": "to be a cyborg hybrid",
+      "droidOrCyborg": "to be a droid or a cyborg hybrid",
+      "system": "the droid system {name}",
+      "systems": "{need} of these droid systems: {name} (now {have})",
+      "language": "to know the language {name}",
+      "feature": "the class feature {name}",
+      "size": "to be of size {size} or larger",
+      "armor": "to be proficient with their armor",
+      "armorWorn": "to wear armor they are proficient with ({armors})",
+      "mounted": "a weapon mounted on the chassis",
+      "implant": "an implant in the brain",
+      "destiny": "a destiny to pursue",
+      "approval": "the GM's approval",
+      "secrets": "{need} Force secrets (now {have})",
+      "tradition": "to belong to {name}",
+      "sameChoice": "{name} for {group}",
+      "chosen": "{name} with its weapon group chosen",
+      "instead": "or in its place {other}",
+      "anyExotic": "an exotic melee weapon",
+      "sizeAny": "Any",
+      "trainedFull": "{name} may choose {allowed} trained skills and has them all.",
+      "groupFirst": "{name}: {feat} is not held for {group}.",
+      "armorHow": {
+        "none": "None",
+        "proficient": "They are proficient with theirs",
+        "worn": "Worn, and proficient with it"
+      },
+      "other": {
+        "names": "Or in place of all these: these feats, talents or powers (A | B: either)",
+        "skills": "Or: trained in",
+        "species": "Or: one of these species",
+        "body": "Or: to be",
+        "talents": "Or: this many talents",
+        "trees": "... from any of these talent trees",
+        "str": "Or: Strength",
+        "dex": "Or: Dexterity",
+        "con": "Or: Constitution",
+        "int": "Or: Intelligence",
+        "wis": "Or: Wisdom",
+        "cha": "Or: Charisma"
+      },
+      "gunnersOnly": "{maneuver} is not a gunner's maneuver: {name} has the others with Vehicular Combat and training in Pilot."
+    },
+    "Words": {
+      "of": {
+        "your": "your {what}",
+        "their": "their {what}",
+        "target": "the target's {what}",
+        "host": "its item's {what}"
+      },
+      "score": "{name} score",
+      "modifier": "{name} modifier",
+      "defense": "{name} Defense",
+      "levels": "{name} levels",
+      "var": {
+        "level": "level",
+        "halfLevel": "level, halved",
+        "heroicLevel": "heroic level",
+        "classLevel": "class level",
+        "forceTalents": "number of Force talents",
+        "darkSide": "Dark Side Score",
+        "bab": "base attack bonus",
+        "speed": "speed",
+        "threshold": "damage threshold",
+        "naturalArmor": "natural armor",
+        "forcePoints": "Force Points",
+        "armor_reflex": "armor's bonus to Reflex",
+        "armor_fortitude": "armor's bonus to Fortitude",
+        "fortitude": "bonus to Fortitude",
+        "reflex": "bonus to Reflex",
+        "attack_ranged": "ranged attack bonus",
+        "attack_melee": "melee attack bonus",
+        "aidMore": "extra help when aiding",
+        "conditionPenalty": "condition penalty",
+        "followersArmed": "number of armed followers who see the target",
+        "followerStr": "follower's Strength modifier",
+        "cost": "the droid's cost",
+        "force": "what the Force Point rolled",
+        "amount": "the number chosen",
+        "damage": "the damage dealt",
+        "total": "the check's result",
+        "margin": "the amount the check beat its DC by",
+        "paid": "the penalty taken",
+        "healed": "the hit points regained",
+        "otherWeapon": "other weapon's damage"
+      },
+      "owned": {
+        "terSKSiBasics": "Teräs Käsi Basics"
+      },
+      "with": "with {name}",
+      "without": "without {name}",
+      "or": "{a} or {b}",
+      "darkSide": "with a Dark Side Score of 1 or more",
+      "noDarkSide": "with a Dark Side Score of 0",
+      "fromResult": "from a result of {dc}",
+      "noHigher": "against creatures of your level or lower",
+      "minus": "minus {a}",
+      "eachTime": "{n} for each time you have {name}",
+      "twice": "twice {a}",
+      "times": "{n} times {a}",
+      "product": "{a} times {b}",
+      "half": "half {a}",
+      "share": "1 for every {n} of {a}",
+      "divided": "{a} divided by {b}",
+      "and": "{a}, plus {b}",
+      "plus": "{a} plus {b}",
+      "less": "{a} less {b}",
+      "sum": "the total of {a}",
+      "roundedUp": "{a}, rounded up",
+      "above": "as much as {a} is above {b}",
+      "atLeast": "{a} (at least {n})",
+      "atMost": "{a} (at most {n})",
+      "higher": "the higher of {a} and {b}",
+      "lower": "the lower of {a} and {b}",
+      "everyOver": "{n} for every {by} the result is above {dc}",
+      "everyMargin": "{n} for every {by} the check beats its DC by",
+      "workedOut": "an amount worked out when it is used",
+      "shown": {
+        "marked": "a weapon marked by {name} in hand",
+        "aboard": "aboard a vehicle",
+        "mounted": "riding a mount",
+        "wearing": "wearing a {name}"
+      },
+      "chosenWeapon": "The chosen weapon",
+      "weaponsOf": "{name} weapons",
+      "familiar": "{name} (as {group})",
+      "asGroup": {
+        "pistols": "a pistol",
+        "rifles": "a rifle",
+        "simpleWeapons": "a simple weapon",
+        "advancedMeleeWeapons": "an advanced melee weapon",
+        "heavyWeapons": "a heavy weapon"
+      },
+      "andWord": "and",
+      "orWord": "or",
+      "openTrees": "Any but a prestige class's",
+      "user": "the user",
+      "only": "only for {what}",
+      "unless": "not when: {what}",
+      "abilityBelow": "with {name} below {score}",
+      "against": "against {what}",
+      "withThing": "with {name}",
+      "holding": "holding {name}",
+      "marked": "against the marked target",
+      "thatTarget": "against that target",
+      "die": "{n} die",
+      "dice": "{n} dice",
+      "inGroup": "with {group}",
+      "chosenGroup": "the chosen weapon group",
+      "asAction": "as a {action}",
+      "fromDc": "DC {dc}: {line}",
+      "fromLevel": "From level {level}: {line}",
+      "kind": {
+        "reroll": "may reroll",
+        "rollTwice": "may roll twice",
+        "take10": "may take 10",
+        "take20": "may take 20",
+        "barred": "cannot be used",
+        "unbarred": "can be used after all",
+        "untrained": "used as if trained",
+        "rerollDie": "may reroll one die",
+        "rerollLowest": "may reroll the lowest die",
+        "rerollKeeps": "every reroll keeps the better result",
+        "asTen": "the die may be turned to a 10",
+        "quicker": "one action quicker",
+        "minDie": "a low die counts as higher"
+      },
+      "keep": {
+        "second": "the second result stands",
+        "better": "keeping the better result",
+        "either": "keeping either result",
+        "add": "adding to the result"
+      },
+      "skillOf": {
+        "skill": "The skill helped",
+        "picked": "The skill picked"
+      },
+      "stepsDown": "{n} steps down the condition track",
+      "stepsDownOne": "{n} step down the condition track",
+      "stepsUp": "{n} steps up the condition track",
+      "stepsUpOne": "{n} step up the condition track",
+      "notFor": "not for {what}",
+      "chosenOne": "the chosen {what}",
+      "diceFor": "{die} for each point of {a}"
     }
   }
 }

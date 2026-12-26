@@ -2,7 +2,7 @@
   "_id": "sagaW85e5d49c295",
   "name": "Concussion Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "2d10",
@@ -42,27 +42,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with this weapon: attack against the target's Fortitude Defense; a hit knocks the target prone",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Prone",
@@ -74,9 +54,11 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "Knocked prone by {source}'s concussion blast.",
+        "text": "",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "hit",
+        "prone": true
       }
     ],
     "rules": [],
@@ -102,7 +84,8 @@
     "generator": "",
     "onGenerator": false,
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "attackDefense": "fortitude"
   },
   "effects": [],
   "folder": null,

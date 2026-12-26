@@ -2,7 +2,7 @@
   "_id": "sagaEef0c1508f57",
   "name": "Energy-Binding Prosthesis",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-cybernetics.svg",
   "system": {
     "category": "Cybernetics",
     "implant": "cybernetic",

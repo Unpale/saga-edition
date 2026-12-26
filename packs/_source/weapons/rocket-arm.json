@@ -2,7 +2,7 @@
   "_id": "sagaW0bdc5035316",
   "name": "Rocket Arm",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/blaster-wrist.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "3d8",

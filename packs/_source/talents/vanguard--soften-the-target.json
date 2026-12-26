@@ -69,7 +69,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you damage a target with a ranged attack, as a swift action name an ally in sight; it ignores the target's damage reduction and shield rating until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you damage a target with a ranged attack, as a swift action name an ally in sight; it ignores the target's damage reduction and shield rating until your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

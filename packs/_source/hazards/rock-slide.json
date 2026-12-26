@@ -41,7 +41,9 @@
         "dc": 28,
         "requires": "",
         "text": "Finds places to shelter; +5 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       }
     ],
     "special": "",

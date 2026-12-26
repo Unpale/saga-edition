@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, make a Knowledge (Galactic Lore) check against DC 15 + a target's CL. On success you learn its character level, classes, ability scores, and Force and Destiny Points.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a swift action, make a Knowledge (Galactic Lore) check against DC 15 + a target's CL. On success you learn its character level, classes, ability scores, and Force and Destiny Points.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

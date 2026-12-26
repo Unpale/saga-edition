@@ -2,7 +2,7 @@
   "_id": "sagaW317218aa6b0",
   "name": "Taser",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol-holdout.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d8",

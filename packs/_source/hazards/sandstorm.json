@@ -35,7 +35,10 @@
         "dc": 21,
         "requires": "",
         "text": "Recognizes the coming storm; the whole group gets +1 circumstance bonus to Fortitude Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 1,
+        "who": "allies"
       },
       {
         "skill": "perception",

@@ -2,7 +2,7 @@
   "_id": "sagaW2ff9025d250",
   "name": "Guard Shoto",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/lightsaber-short.svg",
   "system": {
     "group": "Lightsabers",
     "damage": "2d4",

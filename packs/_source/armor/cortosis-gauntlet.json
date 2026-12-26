@@ -2,7 +2,7 @@
   "_id": "sagaA62e787641ba",
   "name": "Cortosis Gauntlet",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/gauntlet.svg",
   "system": {
     "armorType": "medium",
     "reflex": 0,

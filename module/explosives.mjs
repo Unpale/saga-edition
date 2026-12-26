@@ -13,6 +13,7 @@
  *   side     the side (a token disposition) of the craft a launcher laid it from
  *   fixed    what it is fastened to: { token, dx, dy }, with how far its centre is from that token's corner; it goes where that goes
  *   links    the regions of the mines linked with it: they go off with it, each by itself
+ *   waits    put down loose, it arms itself once nothing it reacts to is within its reach (a way of putting it down: `armsClear`)
  *   program  what a mine that is programmed was told to react to: { within, sizes, least, dc, ok }; ok once the check to program it was made
  *
  * A player's client asks and rolls; the GM's client puts things down, judges the checks and does the explosions. Which gear is a timer or a
@@ -139,19 +140,21 @@ async function detonators(actor, kind) {
 }
 
 /** How it is to be set: asked once. */
-async function askSet({ hazard, actor, most, token, extras = [], onto = [] }) {
+async function askSet({ hazard, actor, most, token, extras = [], onto = [], unable = false }) {
   const h = hazard.system, mine = h.explosive === "mine", gm = game.user.isGM, has = { timer: (await detonators(actor, "timer")).length, trigger: (await detonators(actor, "trigger")).length };
-  const ways = [...(mine ? ["own"] : []), "timer", "trigger"], open = w => (w === "own") || gm || has[w];
+  const ways = [...(mine ? ["own"] : []), "timer", "trigger"], open = w => (w === "own") || gm || (has[w] && !unable);
   const usual = ways.find(open) ?? ways[0];
+  // A trigger that takes a check only where the mine is set in place: that is said with the way, and whoever cannot make it has the other ways.
+  const loose = mine && (h.ownDc > 0) && (h.variants ?? []).some(v => v.noCheck), barred = loose && unable && !gm, first = barred ? h.variants.findIndex(v => v.noCheck) : -1;
   const chip = (name, value, on, label, off = false) => `<label class="saga-chip${off ? " off" : ""}"><input type="radio" name="${name}" value="${value}"${on ? " checked" : ""}${off ? " disabled" : ""}><span>${label}</span></label>`;
   const place = ["", "roll", ...(game.combat?.started ? [] : ["10", "20"])];
   return foundry.applications.api.DialogV2.prompt({ window: { title: X("setTitle", { name: hazard.name }), icon: "fa-solid fa-bomb" }, classes: ["saga", "saga-roll-window"], position: { width: 460 }, rejectClose: false,
     content: `<div class="saga-roll-dialog saga-attack saga-set-charge">
-      <h4>${esc(X("setOffBy"))}</h4><div class="chips set">${ways.map(w => chip("by", w, w === usual, esc(X(`by.${w}`)) + (!open(w) ? ` <small>${esc(X("none"))}</small>` : ((w === "own") && actor && (h.ownDc > 0)) ? ` <small>${esc(X("ownDc", { dc: h.ownDc }))}</small>` : ""), !open(w))).join("")}</div>
+      <h4>${esc(X("setOffBy"))}</h4><div class="chips set">${ways.map(w => chip("by", w, w === usual, esc(X(`by.${w}`)) + (!open(w) ? ` <small>${esc(X((unable && has[w]) ? "takesTraining" : "none"))}</small>` : ((w === "own") && actor && !loose && (h.ownDc > 0)) ? ` <small>${esc(X("ownDc", { dc: h.ownDc }))}</small>` : ""), !open(w))).join("")}</div>
       <div class="form-group" data-for="timer"><label>${esc(X("after"))}</label><div class="form-fields"><input type="number" name="n" min="1" step="1" value="5"><select name="unit"><option value="6">${esc(X("rounds"))}</option><option value="60">${esc(X("minutes"))}</option></select></div></div>
       ${!mine && (most > 1) ? `<div class="form-group"><label>${esc(X("together"))}</label><div class="form-fields"><input type="number" name="count" min="1" max="${most}" step="1" value="1"><span class="readout" data-dice></span></div></div>` : ""}
       <div data-for="timer trigger"><h4>${esc(X("hard"))}</h4><div class="chips set">${SAGA.charges.disarmChoices.map((dc, i) => chip("dc", dc, !i, `${dc} <small>${esc(X("setsAt", { dc: setDcFor(dc) }))}</small>`)).join("")}</div></div>
-      ${mine && (h.variants ?? []).length ? `<h4>${esc(X("laidHow"))}</h4><div class="chips set">${chip("way", "", true, esc(X("laidSet")))}${h.variants.map((v, i) => chip("way", String(i), false, esc(v.label))).join("")}</div>` : ""}
+      ${mine && (h.variants ?? []).length ? `<h4>${esc(X("laidHow"))}</h4><div class="chips set">${chip("way", "", first < 0, esc(X("laidSet")) + ((loose && actor) ? ` <small>${esc(barred ? X("takesTraining") : X("ownDc", { dc: h.ownDc }))}</small>` : ""), barred)}${h.variants.map((v, i) => chip("way", String(i), i === first, esc(v.label), barred && !v.noCheck)).join("")}</div>` : ""}
       ${onto.length ? `<h4>${esc(X("fixedTo"))}</h4><div class="chips set">${chip("fixed", "", true, esc(X("placing.no")))}${onto.map(t => chip("fixed", t.id, false, esc(t.name))).join("")}</div>` : ""}
       <h4>${esc(X("against"))}</h4><div class="chips set">${place.map(p => chip("place", p, !p, esc(X(`placing.${p || "no"}`)))).join("")}</div>
       ${extras.length ? `<h4>${esc(X("extra"))}</h4><div class="chips">${extras.map((e, i) => `<label class="saga-chip"><input type="checkbox" name="extra.${i}"><span>${esc(e.short)} <small>+${e.value}d</small></span></label>`).join("")}</div>` : ""}
@@ -186,17 +189,25 @@ export async function setExplosive(hazard, { actor = null, item = null, at = nul
   if ( !token && !gm ) return refuse(X("noToken", { name: actor?.name ?? "" }));
   const most = item?.system.stackable ? Math.max(0, item.system.quantity) : 1;
   if ( !most ) return refuse(X("noneLeft", { name: item.name }));
-  const extras = await chargeExtras(actor, hazard.system.explosive), how = await askSet({ hazard, actor, most: gm && !item ? 20 : most, token, extras, onto: fixable(hazard.system, token) });
+  // (Setting a detonator, or a trigger that takes a check, is for the trained: said before anything is chosen. A mine that sets itself is for anybody.)
+  const unable = !!actor && !actor.system.skills.mechanics?.trained, always = !mine || ((hazard.system.ownDc > 0) && !(hazard.system.variants ?? []).some(v => v.noCheck));
+  if ( unable && always && !refuse(X("untrained", { name: actor.name })) ) return;
+  const extras = await chargeExtras(actor, hazard.system.explosive), how = await askSet({ hazard, actor, most: gm && !item ? 20 : most, token, extras, onto: fixable(hazard.system, token), unable });
   if ( !how ) return;
   // What it is fastened to: a player is offered only what it holds on, the GM is told.
   const holder = how.fixed ? canvas.scene.tokens.get(how.fixed) : null;
   if ( holder && !mayFix(hazard.system, fixKind(holder)) && !refuse(X("noHold", { what: hazard.name, name: holder.name })) ) return;
-  const by = how.by ?? "own", ownDc = (by === "own") ? (hazard.system.ownDc ?? 0) : 0, checks = !!actor && ((by !== "own") || (ownDc > 0));
-  if ( checks && !gm && !actor.system.skills.mechanics?.trained ) return refuse(X("untrained", { name: actor.name }));
+  // (How it is put down is settled now, not as it goes off: dropped, its own trigger takes no check.)
+  const way = (mine && (hazard.system.variants ?? []).length) ? (hazard.system.variants[((how.way ?? "") === "") ? -1 : Number(how.way)] ?? null) : null;
+  const by = how.by ?? "own", ownDc = ((by === "own") && !way?.noCheck) ? (hazard.system.ownDc ?? 0) : 0, checks = !!actor && ((by !== "own") || (ownDc > 0));
+  if ( checks && unable && !always && !refuse(X("untrained", { name: actor.name })) ) return;
   const h = plain(hazard), s = h.system, count = Math.max(1, Math.min(gm && !item ? 20 : most, Math.floor(Number(how.count) || 1)));
-  // (How it is put down is settled now, not as it goes off.)
-  const way = (mine && (s.variants ?? []).length) ? (s.variants[how.way === "" ? -1 : Number(how.way ?? -1)] ?? null) : null;
-  if ( mine && (s.variants ?? []).length ) Object.assign(s, variantOf(s, way));
+  if ( mine && (s.variants ?? []).length ) {
+    // (What finds it goes by how it was put down: the DC of that way, and none that belongs to another.)
+    const others = s.variants.map(v => v.noticeDc).filter(n => n > 0), seen = way?.noticeDc ?? 0;
+    if ( others.length ) s.skills = [...(seen ? [{ ...(s.skills.find(k => (k.skill === "perception") && (k.dc === seen)) ?? { skill: "perception", dc: seen, text: "", ends: false }), requires: "" }] : []), ...s.skills.filter(k => (k.skill !== "perception") || (!seen && !others.includes(k.dc)))];
+    Object.assign(s, variantOf(s, way));
+  }
   const added = extras.filter((e, i) => how[`extra.${i}`]);
   s.damage = moreDice(s.damage, chargeTotal(actor, "charge.dice", s.explosive) + added.reduce((n, e) => n + e.value, 0) + togetherDice(count));
   if ( ["burst", "cord"].includes(s.area) ) s.areaRadius += chargeTotal(actor, "charge.radius", s.explosive);
@@ -221,7 +232,7 @@ export async function setExplosive(hazard, { actor = null, item = null, at = nul
   if ( by === "own" && actor && !(await takeAction(actor, way?.action ? way.action : chargeTotal(actor, "charge.quickMine", "mine") ? "standard" : (item?.system.action || "fullRound"), { what: hazard.name })) ) return;
   const det = (checks && (by !== "own")) ? (await detonators(actor, by))[0] : null, dc = Number(how.dc) || SAGA.charges.disarm;
   const id = await relay("explosiveLay", { scene: canvas.scene.id, item: item?.uuid ?? "", count, detonator: det?.uuid ?? "", by, explosive: { hazard: h, area, centre: area.centre ?? area.origin, by, seconds, count, level: canvas.level?.id ?? "",
-    state: checks ? "loose" : "armed", end: null, dc, setDc: ownDc || setDcFor(dc), setter: actor?.uuid ?? "", setterName: actor?.name ?? "", safe: chargeTotal(actor, "charge.safe", s.explosive) > 0, breach: chargeTotal(actor, "charge.breach", s.explosive) > 0,
+    state: (checks || ((by === "own") && way?.armsClear)) ? "loose" : "armed", ...(((by === "own") && way?.armsClear) ? { waits: true } : {}), end: null, dc, setDc: ownDc || setDcFor(dc), setter: actor?.uuid ?? "", setterName: actor?.name ?? "", safe: chargeTotal(actor, "charge.safe", s.explosive) > 0, breach: chargeTotal(actor, "charge.breach", s.explosive) > 0,
     ground: how.ground ?? "", place: { times: 1, ignoreDR: false }, seen: !!actor?.hasPlayerOwner, ...(beam ? { beam } : {}), ...(program ? { program } : {}),
     ...(holder ? { fixed: { token: holder.id, dx: (area.centre ?? area.origin).x - holder.x, dy: (area.centre ?? area.origin).y - holder.y } } : {}) } });
   if ( typeof id !== "string" ) return;
@@ -270,7 +281,7 @@ async function rollSet(scene, id, actor, paid) {
 }
 async function roll(actor, call, dc, hidden, paid = false) {
   const { findUse, rollUse } = await import("./skilluse.mjs"), { promptCheck } = await import("./rolls.mjs"), found = findUse(USE, actor), use = (found && paid) ? { ...found, action: "", takesUnit: "" } : found;
-  return use ? rollUse(actor, "mechanics", use, { prompt: promptCheck, call: { id: call, dc, hidden } }) : null;
+  return use ? rollUse(actor, "mechanics", use, { prompt: promptCheck, call: { id: call, dc, hidden, job: call.split(":")[3] } }) : null;
 }
 
 /* -------------------------------------------- */
@@ -298,14 +309,30 @@ async function lay({ scene: sceneId, item, detonator, count, explosive: x }, use
   x.gear = [await takeGear(item, count), await takeGear(detonator, 1)].filter(Boolean);
   if ( x.state === "armed" ) { Object.assign(x, started(x)); sfx("chargeSet", { scene, gm: !x.seen }); }
   const [region] = await scene.createEmbeddedDocuments("Region", [{ name: x.hazard.name, color: COLOR, visibility: seenAs(x.seen), levels: x.level ? [x.level] : [], shapes: rowsOf(areaSquares(x.area, scene.grid.size), scene.grid.size), flags: { [ID]: { explosive: x } } }]);
+  if ( x.waits ) await armIfClear(region);
   return region.id;
 }
 
 /** What being armed sets going: the clock of a timer, or of a mine that goes off by itself so long after. (A stopped clock starts: outside a fight nothing else would count it down.) */
 function started(x) {
   if ( (x.seconds > 0) && !game.combats.some(c => c.started) ) startClock();
-  return { state: "armed", end: (x.seconds > 0) ? shownTime() + x.seconds : null };
+  return { state: "armed", end: (x.seconds > 0) ? shownTime() + x.seconds : null, ...(x.waits ? { waits: false } : {}) };
 }
+
+/** Whether anything a mine would react to is within its reach now: those there, not dead. */
+function anyoneNear(region) {
+  const x = dataOf(region), h = x.hazard.system, scene = region.parent, grid = scene.grid.size, zone = { kind: "square", centre: x.centre, radius: Math.max(1, h.senses ?? 1) }, laidBy = laidFrom(x, scene);
+  return scene.tokens.some(t => t.actor && !t.actor.statuses?.has("dead") && (!x.level || !t.level || (t.level === x.level)) && reactsTo(h, { kind: kindOf(t), side: t.disposition, setterSide: laidBy }) && inArea({ x: (t._source ?? t).x, y: (t._source ?? t).y, w: t.width * grid, h: t.height * grid }, zone, grid));
+}
+/** One that waits for that: nobody there any more, and it is armed. */
+async function armIfClear(region) {
+  const x = dataOf(region);
+  if ( !x?.waits || (x.state === "armed") || anyoneNear(region) ) return;
+  await change(region, started(x));
+  sfx("chargeSet", { scene: region.parent, gm: !x.seen });
+  return say(X("armedItself", { what: x.hazard.name }), { gm: !x.seen });
+}
+const armTheClear = scene => { if ( game.users.activeGM?.isSelf ) for ( const r of chargesOn(scene) ) if ( dataOf(r).waits ) armIfClear(r); };
 
 /** Placed with care against a structure: the GM's own secret roll. */
 async function placeWell({ scene: sceneId, id, actor: uuid, how }) {
@@ -442,6 +469,13 @@ export function noticeChecks(skills, stations) {
 /** Whether a mine is no secret to whoever comes to it: one of the side that laid it, or one the players have been shown and a craft of theirs. */
 export const mineKnown = (x, side, setterSide, friendly) => ((setterSide !== null) && (setterSide !== undefined) && (side === setterSide)) || (!!x.seen && (side === friendly));
 
+/** The side of whoever set one: of their token on that map, or the one their tokens have. (One laid from a craft keeps the side of that craft, `side`: its gunner has no token of their own.) */
+function laidFrom(x, scene) {
+  if ( Number.isInteger(x.side) ) return x.side;
+  const setter = x.setter ? fromUuidSync(x.setter) : null;
+  return (setter ? (scene.tokens.find(t => t.actor === setter) ?? setter.prototypeToken) : null)?.disposition ?? null;
+}
+
 /** Somebody came near a mine: the GM says whether it goes off. */
 function stepped(token, movement) {
   if ( game.users.activeGM?.isSelf ) nearMines(token, movement);
@@ -458,9 +492,7 @@ export function nearMines(token, movement) {
     const x = dataOf(region), h = x.hazard.system, beam = x.beam?.squares?.length ? x.beam.squares : null, program = x.program?.ok ? x.program : null, reach = program ? program.within : h.senses;
     if ( (x.by !== "own") || (x.state !== "armed") || (!beam && !Number.isInteger(reach)) ) continue;
     // (What it does not react to passes by: a creature over a mine for vehicles, a friend of whoever set a mine that tells them apart.)
-    const setter = x.setter ? fromUuidSync(x.setter) : null, theirs = setter ? (token.parent.tokens.find(t => t.actor === setter) ?? setter.prototypeToken) : null;
-    // (One laid from a craft keeps the side of that craft, `side`: its gunner has no token of their own.)
-    const laidBy = Number.isInteger(x.side) ? x.side : (theirs?.disposition ?? null);
+    const laidBy = laidFrom(x, token.parent);
     const counts = t => reactsTo(h, { kind: kindOf(t), side: t.disposition, setterSide: laidBy }) && meetsProgram(program, { size: t.actor.system.size ?? "", count: Infinity });
     if ( !counts(token) ) continue;
     const zone = { kind: "square", centre: x.centre, radius: Math.max(1, reach ?? 1) }, inside = (p, s = size) => beam ? onBeam({ ...p, ...s }, beam, grid) : inArea({ ...p, ...s }, zone, grid);
@@ -553,7 +585,7 @@ async function menu(scene, id) {
   const region = scene.regions.get(id), x = dataOf(region), gm = game.user.isGM, { sitter } = await import("./consoles.mjs"), token = sitter(scene), actor = token?.actor ?? null;
   if ( !x ) return;
   const near = token && (squaresTo(spaceOf(token), x.centre, scene.grid.size) <= 1), armed = x.state === "armed", mine = !!x.setter && !!fromUuidSync(x.setter)?.isOwner;
-  const facts = [X(armed ? "isArmed" : "isLoose"), (gm || mine) ? `${X(`by.${x.by}`)}${x.seconds ? ` (${leftText(armed && x.end ? x.end - shownTime() : x.seconds)})` : ""}` : "", (gm || mine) && x.by !== "own" ? X("dcs", { dc: x.dc }) : "", (gm || mine) ? X("damage", { damage: x.hazard.system.damage }) : "", ((gm || mine) && x.program) ? (x.program.ok ? programText(x.program) : X("program.not")) : "",
+  const facts = [X(armed ? "isArmed" : x.waits ? "isWaiting" : "isLoose"), (gm || mine) ? `${X(`by.${x.by}`)}${x.seconds ? ` (${leftText(armed && x.end ? x.end - shownTime() : x.seconds)})` : ""}` : "", (gm || mine) && x.by !== "own" ? X("dcs", { dc: x.dc }) : "", (gm || mine) ? X("damage", { damage: x.hazard.system.damage }) : "", ((gm || mine) && x.program) ? (x.program.ok ? programText(x.program) : X("program.not")) : "",
     x.fixed ? X("onto", { name: scene.tokens.get(x.fixed.token)?.name ?? "?" }) : "", ((gm || mine) && x.links?.length) ? X("linkedTo", { n: linkedWith(id, new Map(chargesOn(scene).map(r => [r.id, dataOf(r).links ?? []]))).length - 1 }) : ""].filter(Boolean), others = (near && actor && (x.hazard.system.linkDc > 0) && (gm || mine)) ? linkable(scene, region) : [];
   const can = [near && actor && armed ? ["disarm", "fa-scissors"] : null, near && actor && !armed && ((x.by !== "own") || (x.hazard.system.ownDc > 0)) ? ["set", "fa-screwdriver-wrench"] : null, near && actor && !armed ? ["take", "fa-hand"] : null, near && actor && x.program && !x.program.ok && (gm || mine) ? ["program", "fa-microchip"] : null, others.length ? ["link", "fa-link"] : null,
 (armed && (x.by === "own") && x.hazard.system.commandAction && (gm || mine)) ? ["command", "fa-tower-broadcast"] : null,
@@ -671,7 +703,8 @@ export function registerExplosives() {
     if ( region.parent === canvas?.scene ) { if ( boom ) flash(boom); clearArea(); draw(); drawBar(); }
   });
   Hooks.on("sightRefresh", inView);
-  Hooks.on("updateToken", (token, changes) => { if ( ("x" in changes) || ("y" in changes) ) carryAlong(token); });
+  Hooks.on("updateToken", (token, changes) => { if ( ("x" in changes) || ("y" in changes) ) { carryAlong(token); armTheClear(token.parent); } });
+  Hooks.on("deleteToken", token => armTheClear(token.parent));
   Hooks.on("updateWorldTime", timersDue);
   Hooks.on("moveToken", (token, movement, options) => { if ( !options?.sagaPushed ) stepped(token, movement); });
   Hooks.once("ready", () => setInterval(() => { timersDue(); if ( bar ) drawBar(); if ( shownTime() !== lastSeen ) tickDown(chargesOn(canvas?.scene).map(dataOf).filter(x => (x.state === "armed") && Number.isFinite(x.end) && (x.seen || game.user.isGM)).map(x => x.end), lastSeen = shownTime()); }, 1000));

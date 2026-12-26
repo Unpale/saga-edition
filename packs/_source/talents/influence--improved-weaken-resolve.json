@@ -20,7 +20,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>A target fleeing from your Weaken Resolve does not stop when it is wounded.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>A target fleeing from your Weaken Resolve does not stop when it is wounded.</p>",
     "effects": [
       {
         "label": "Flees even when wounded",

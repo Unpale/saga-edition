@@ -291,7 +291,6 @@ function fieldsHTML(o, p = "") {
     <div class="form-group">
       <label>${esc(F("figures.label"))}</label>
       <div class="form-fields saga-object-figures">${FIGURES.map(own).join("")}<span class="readout" data-object-reflex>${esc(F("figures.reflex", { n: stats.reflex }))}</span></div>
-      <p class="hint">${esc(F("figures.hint"))}</p>
     </div>
     <div class="form-group">
       <label>${esc(F("cover.label"))}</label>

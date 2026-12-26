@@ -62,7 +62,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Rodese.</p><p>Conditional Bonus Feat: Skill Focus (Survival) if trained in Survival. Heightened Awareness: may reroll Perception checks, keeping the second result. Low-Light Vision: ignores concealment (not total) from darkness.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Rodese.</p><p>Conditional Bonus Feat: Skill Focus (Survival) if trained in Survival. Heightened Awareness: may reroll Perception checks, keeping the second result. Low-Light Vision: ignores concealment (not total) from darkness.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

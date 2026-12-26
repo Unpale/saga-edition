@@ -29,7 +29,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Anyone using a fear effect on you rolls skill checks and attack rolls twice and keeps the lower.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Anyone using a fear effect on you rolls skill checks and attack rolls twice and keeps the lower.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

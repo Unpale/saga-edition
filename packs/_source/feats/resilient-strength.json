@@ -41,7 +41,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>You may use your Strength modifier instead of your Constitution modifier for Fortitude Defense.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>You may use your Strength modifier instead of your Constitution modifier for Fortitude Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

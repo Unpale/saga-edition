@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>You may take 10 on Stealth checks to conceal an item even under pressure, and conceal an item as a swift action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>You may take 10 on Stealth checks to conceal an item even under pressure, and conceal an item as a swift action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -38,7 +38,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Throw a lightsaber as a standard action, treating it as a thrown weapon you are proficient with. If the target is within 6 squares, a DC 20 Use the Force check as a swift action pulls it back to your hand.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Throw a lightsaber as a standard action, treating it as a thrown weapon you are proficient with. If the target is within 6 squares, a DC 20 Use the Force check as a swift action pulls it back to your hand.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

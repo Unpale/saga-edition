@@ -61,7 +61,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Bothese.</p><p>Conditional Bonus Feat: Skill Focus (Gather Information) if trained in Gather Information. Iron Will: +2 species bonus to Will Defense.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Bothese.</p><p>Conditional Bonus Feat: Skill Focus (Gather Information) if trained in Gather Information. Iron Will: +2 species bonus to Will Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

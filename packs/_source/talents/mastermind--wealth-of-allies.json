@@ -21,7 +21,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When one of your minions is killed, a replacement of the same level arrives 24 hours later.</p><p><em>Not automated.</em></p>",
+    "description": "<p>When one of your minions is killed, a replacement of the same level arrives 24 hours later.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

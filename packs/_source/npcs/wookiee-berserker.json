@@ -319,7 +319,7 @@
             "persistent": true
           }
         ],
-        "description": "<p><strong>Ability modifiers:</strong> +4 Str, +2 Con, -2 Dex, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Shyriiwook; understands Basic but cannot speak it.</p><p>Expert Climber: may take 10 on Climb even when distracted or threatened. Extraordinary Recuperation: regains hit points from natural healing at double the normal rate. Intimidating Presence: may reroll Persuasion checks to intimidate, keeping the second result. Rage: once per day as a swift action, +2 rage bonus on melee attack and damage rolls for 5 + Con modifier rounds; cannot use patient skills such as Mechanics, Stealth or Use the Force; afterwards -1 persistent condition step until 10 minutes of rest. Weapon Familiarity: treats the bowcaster as a rifle and the ryyk blade as an advanced melee weapon.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+        "description": "<p><strong>Ability modifiers:</strong> +4 Str, +2 Con, -2 Dex, -2 Wis, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Shyriiwook; understands Basic but cannot speak it.</p><p>Expert Climber: may take 10 on Climb even when distracted or threatened. Extraordinary Recuperation: regains hit points from natural healing at double the normal rate. Intimidating Presence: may reroll Persuasion checks to intimidate, keeping the second result. Rage: once per day as a swift action, +2 rage bonus on melee attack and damage rolls for 5 + Con modifier rounds; cannot use patient skills such as Mechanics, Stealth or Use the Force; afterwards -1 persistent condition step until 10 minutes of rest. Weapon Familiarity: treats the bowcaster as a rifle and the ryyk blade as an advanced melee weapon.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -491,7 +491,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -529,7 +529,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -567,7 +567,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -585,7 +585,7 @@
       "_id": "e77f12471f2db45c",
       "name": "Bowcaster",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/bowcaster.svg",
       "system": {
         "group": "Bowcaster",
         "damage": "3d10",

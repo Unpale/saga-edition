@@ -73,7 +73,7 @@
       <button type="button" class="icon" data-action="removeSpeed" data-index="{{i}}" data-tooltip="{{localize 'SAGA.Vehicle.removeSpeed'}}"><i class="fa-solid fa-xmark" inert></i></button></label>
   {{/each}}</div>{{/if}}
   {{#if group}}
-  <div class="block-head"><h3>{{localize "SAGA.Vehicle.group.title"}}</h3><span class="hint">{{localize "SAGA.Vehicle.group.hint"}}</span></div>
+  <div class="block-head"><h3>{{localize "SAGA.Vehicle.group.title"}}</h3></div>
   {{#if group.leader}}<p class="hint">{{localize "SAGA.Vehicle.group.leaderIs"}} {{group.leader}}</p>{{/if}}
   <div class="vehicle-grid">
     <label>{{localize "SAGA.Vehicle.group.benefit"}} <select name="system.group.benefit">{{selectOptions group.benefits selected=system.group.benefit localize=true}}</select></label>

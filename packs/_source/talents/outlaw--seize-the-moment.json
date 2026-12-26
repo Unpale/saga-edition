@@ -39,7 +39,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per round, when an ally damages an opponent, you may take a swift action as a reaction.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per round, when an ally damages an opponent, you may take a swift action as a reaction.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

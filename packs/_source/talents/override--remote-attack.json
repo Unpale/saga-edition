@@ -50,7 +50,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, a droid that hears and understands you makes a melee or ranged attack, using your Intelligence modifier on the attack roll if it likes.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, a droid that hears and understands you makes a melee or ranged attack, using your Intelligence modifier on the attack roll if it likes.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

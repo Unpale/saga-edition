@@ -39,7 +39,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per day, reroll an attack roll and keep the better result. Can be taken more than once for extra uses.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per day, reroll an attack roll and keep the better result. Can be taken more than once for extra uses.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

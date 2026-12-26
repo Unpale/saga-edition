@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Choose a Force power in your suite. As a reaction, give up another power in your active suite to gain an extra use of the chosen one, moving -1 persistent step until you rest 1 minute. Can be taken more than once for different powers.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Choose a Force power in your suite. As a reaction, give up another power in your active suite to gain an extra use of the chosen one, moving -1 persistent step until you rest 1 minute. Can be taken more than once for different powers.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

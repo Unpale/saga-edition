@@ -36,14 +36,16 @@
         "dc": 23,
         "requires": "",
         "text": "Leaps clear of the plasma; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "treatInjury",
         "dc": 18,
         "requires": "Medpac",
         "text": "Treats a creature's plasma burns.",
-        "ends": false
+        "ends": true
       },
       {
         "skill": "useComputer",

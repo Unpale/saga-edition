@@ -33,14 +33,19 @@
         "dc": 26,
         "requires": "",
         "text": "Twists through the machinery; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "mechanics",
         "dc": 31,
         "requires": "",
         "text": "Sabotages the machines while passing; the hazard takes -5 on its attacks.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5,
+        "who": "all"
       },
       {
         "skill": "useComputer",

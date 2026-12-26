@@ -43,7 +43,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>In the surprise round, if you damage a flat-footed target and your attack roll also beats its Fortitude Defense, it is knocked prone. It adds a size bonus to that defense: Large +5, Huge +10, Gargantuan +20, Colossal +50.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>In the surprise round, if you damage a flat-footed target and your attack roll also beats its Fortitude Defense, it is knocked prone. It adds a size bonus to that defense: Large +5, Huge +10, Gargantuan +20, Colossal +50.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

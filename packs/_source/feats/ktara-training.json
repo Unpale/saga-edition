@@ -88,7 +88,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>One unarmed attack per turn against a flat-footed enemy deals +1 die of damage. Once per encounter, when your unarmed attack damages a target denied its Dexterity bonus, make a free unarmed attack against its Fortitude Defense; on a hit it cannot speak until the end of your next turn (stunning). K'tara Expertise: two swift actions make an adjacent enemy flat-footed against your first attack.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>One unarmed attack per turn against a flat-footed enemy deals +1 die of damage. Once per encounter, when your unarmed attack damages a target denied its Dexterity bonus, make a free unarmed attack against its Fortitude Defense; on a hit it cannot speak until the end of your next turn (stunning). K'tara Expertise: two swift actions make an adjacent enemy flat-footed against your first attack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",

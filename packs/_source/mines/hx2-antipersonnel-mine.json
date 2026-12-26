@@ -72,7 +72,10 @@
         "ignoresSR": false,
         "sure": false,
         "perMoved": 0,
-        "action": "swift"
+        "action": "swift",
+        "armsClear": true,
+        "noticeDc": 15,
+        "noCheck": true
       },
       {
         "label": "Thrown",
@@ -84,7 +87,10 @@
         "ignoresSR": false,
         "sure": false,
         "perMoved": 0,
-        "action": "standard"
+        "action": "standard",
+        "armsClear": true,
+        "noticeDc": 15,
+        "noCheck": true
       }
     ],
     "hitsFixed": true,
@@ -93,6 +99,7 @@
       "droid",
       "vehicle",
       "object"
-    ]
+    ],
+    "ownDc": 10
   }
 }

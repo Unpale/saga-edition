@@ -75,7 +75,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Wroonian.</p><p>Iron Will: +2 species bonus to Will Defense. Soothing Voice: may reroll Persuasion checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Wroonian.</p><p>Iron Will: +2 species bonus to Will Defense. Soothing Voice: may reroll Persuasion checks, keeping the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

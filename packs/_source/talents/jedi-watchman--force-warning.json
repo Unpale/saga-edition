@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Allies within 12 squares may reroll Initiative at the start of combat, keeping the reroll. If you are not surprised, up to your Wisdom modifier (minimum 1) surprised allies within 12 squares are no longer surprised.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Allies within 12 squares may reroll Initiative at the start of combat, keeping the reroll. If you are not surprised, up to your Wisdom modifier (minimum 1) surprised allies within 12 squares are no longer surprised.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

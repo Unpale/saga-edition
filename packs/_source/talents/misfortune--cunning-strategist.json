@@ -113,7 +113,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each, as a standard action: an attack that on damage gives the target -5 Reflex Defense until your next turn; an attack that gives the target -2 base speed until your next turn; or attacks at -5 against two foes within 2 squares of each other, rolling damage once.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each, as a standard action: an attack that on damage gives the target -5 Reflex Defense until your next turn; an attack that gives the target -2 base speed until your next turn; or attacks at -5 against two foes within 2 squares of each other, rolling damage once.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

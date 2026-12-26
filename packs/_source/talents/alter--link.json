@@ -59,7 +59,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, link with a willing ally trained in Use the Force within 12 squares in sight for the encounter. While within 12 squares, you can aid each other on Use the Force checks as a reaction; the aider takes -5 on Use the Force until the end of its next turn.</p><p><em>Target the ally and press Use. While linked, each of you is offered the aid when the other makes a Use the Force check.</em></p>",
+    "description": "<p>As a standard action, link with a willing ally trained in Use the Force within 12 squares in sight for the encounter. While within 12 squares, you can aid each other on Use the Force checks as a reaction; the aider takes -5 on Use the Force until the end of its next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

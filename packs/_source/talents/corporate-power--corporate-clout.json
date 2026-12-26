@@ -43,7 +43,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a standard action, make a Persuasion check against an opponent's Will Defense. Success: it cannot attack you this encounter; by 5: nor your allies; by 10: it becomes a friendly ally until attacked. +5 Will Defense if higher level. Mind-affecting fear.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a standard action, make a Persuasion check against an opponent's Will Defense. Success: it cannot attack you this encounter; by 5: nor your allies; by 10: it becomes a friendly ally until attacked. +5 Will Defense if higher level. Mind-affecting fear.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -257,6 +257,11 @@
   font-size: 16px;
 }
 
+/* (A capital ship has four digits and more: the field grows with its figure.) */
+@supports (field-sizing: content) {
+  .saga.sheet .saga-header .hp-fields input { field-sizing: content; width: auto; min-width: 3.6rem; }
+}
+
 .saga-header .hp-fields .slash {
   color: var(--saga-dim);
 }
@@ -827,6 +832,7 @@
 
 .saga.sheet .suite-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-top: 14px;
@@ -889,7 +895,7 @@
   color: var(--saga-dim);
 }
 
-.saga.sheet .bio-details input { width: 100%; }
+.saga.sheet .bio-details input { width: 100%; text-align: left; }
 
 /* Someone allowed a limited view: the picture, the name, what anyone may know and the description. */
 .saga.sheet.limited .window-content { overflow-y: auto; container-type: inline-size; }
@@ -1007,6 +1013,7 @@
 
 .saga.sheet .readout .eyebrow .of {
   color: var(--saga-text);
+  white-space: nowrap;
 }
 
 /* A small square marks a class skill */
@@ -1101,7 +1108,8 @@
 
 .saga.sheet .slot {
   display: flex;
-  flex: 0 1 190px;
+  flex: 1 1 190px;
+  max-width: 260px;
   flex-direction: column;
   gap: 3px;
   min-width: 0;
@@ -1208,8 +1216,11 @@
 
 .saga.sheet .level-row select:disabled {
   appearance: none;
-  padding-left: 0;
+  height: 26px;
+  padding: 0 8px;
+  line-height: 24px;
   background-image: none;
+  text-overflow: ellipsis;
 }
 
 .saga.sheet .readout.is-ready {
@@ -1482,7 +1493,7 @@
 /* ---- Where gear is ---- */
 .saga.sheet .item-line select.carry { flex: none; width: 118px; height: 22px; padding: 0 4px; font-size: 11px; }
 .saga.sheet .item-line select.carry.away { opacity: 0.6; font-style: italic; }
-.saga.sheet .readout.warn .value { color: #c0562b; }
+.saga.sheet .readout.warn .value { color: var(--saga-alert); }
 .saga.item .mod-line.bypass { gap: 4px 10px; }
 .saga.item .mod-line.bypass .bypass-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.7; width: 100%; }
 .saga-roll-dialog .hint.warn { color: #c0562b; opacity: 1; font-weight: bold; }
@@ -1654,7 +1665,7 @@
 .saga-uses .bar h2 { margin: 0; border: 0; font-family: var(--saga-display); font-size: 18px; color: var(--saga-text); }
 .saga-uses .bar .total { font-size: 20px; font-weight: bold; color: var(--saga-amber); }
 .saga-uses .bar .state { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--saga-dim); }
-.saga-uses .tools { display: flex; align-items: center; gap: 8px; }
+.saga-uses .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .saga-uses .tools input[type=search] { width: 150px; height: 28px; }
 .saga-uses button { width: auto; height: 28px; line-height: 26px; padding: 0 10px; white-space: nowrap; }
 .saga-uses .seg { display: flex; }
@@ -1722,8 +1733,7 @@
 .saga-uses .use-box:not(.open) header h4 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .saga-uses .use-box:not(.open) .when { min-height: 18px; }
 .saga-uses .use-box:not(.open) .when small { max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.saga-uses .use-box:not(.open) .tags { flex-wrap: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
-.saga-uses .tag { flex: none; white-space: nowrap; }
+.saga-uses .tag { flex: 0 1 auto; max-width: 100%; line-height: 1.35; }
 /* The name has first call on the line; a worded timing takes what is left and is cut short. */
 .saga-uses .use-box:not(.open) header h4 { flex: 0 1 auto; }
 .saga-uses .use-box:not(.open) .when { flex: 1 1 0; min-width: 0; justify-content: flex-end; }
@@ -1750,7 +1760,7 @@
 .saga.item .gear-names { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
 .saga.item .gear-names .nickname { flex: 0 1 220px; height: 24px; font-style: italic; }
 .saga.item .gear-names .built { font-size: 12px; color: var(--saga-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.saga.item .saga-header .wrench { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--saga-amber); background: transparent; color: var(--saga-amber); font-size: 18px; cursor: pointer; }
+.saga.item .saga-header .wrench { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--saga-amber); background: transparent; color: var(--saga-amber); font-size: 14px; cursor: pointer; }
 .saga.item .saga-header .wrench:hover { background: var(--saga-amber); color: var(--saga-well); }
 .saga.item .saga-panes { display: flex; gap: 2px; border-bottom: 1px solid var(--saga-line); margin: 2px 0 4px; }
 .saga.item .saga-panes a { padding: 6px 14px; font-size: 13px; color: var(--saga-dim); border-bottom: 2px solid transparent; cursor: pointer; }
@@ -1768,7 +1778,7 @@
 /* A yes-or-no field is a tick with its words beside it. */
 .saga.item .field-grid .form-group:has(input[type=checkbox]:only-child) { flex-direction: row-reverse; justify-content: flex-end; align-items: flex-start; gap: 8px; align-self: center; }
 .saga.item .field-grid .form-group:has(input[type=checkbox]:only-child) .form-fields { flex: none; width: auto; }
-.saga.item .field-grid .form-group:has(input[type=checkbox]:only-child) > label { color: var(--saga-text); }
+.saga.item .field-grid .form-group:has(input[type=checkbox]:only-child) > label { color: var(--saga-text); flex: 1 1 0; min-width: 0; }
 /* Lists and long text take the whole width. */
 .saga.item .field-grid .form-group:has(multi-select), .saga.item .field-grid .form-group:has(multi-checkbox), .saga.item .field-grid .form-group:has(string-tags), .saga.item .field-grid .form-group:has(textarea) { grid-column: 1 / -1; }
 
@@ -2036,7 +2046,8 @@
 .saga-workshop .bench-foot { margin-top: 0; }
 
 /* ---- The item sheet's first page: the thing itself, read at a glance. Editing is behind the cog. ---- */
-.saga.item .saga-header .cog { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--saga-line); background: transparent; color: var(--saga-dim); font-size: 14px; cursor: pointer; align-self: flex-start; }
+.saga.item .saga-header .head-tools { display: flex; align-items: center; gap: 8px; flex: none; align-self: flex-start; }
+.saga.item .saga-header .cog { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--saga-line); background: transparent; color: var(--saga-dim); font-size: 14px; cursor: pointer; }
 .saga.item .saga-header .cog:hover, .saga.item .saga-header .cog.on { border-color: var(--saga-amber); color: var(--saga-amber); }
 .saga.item .saga-header .cog.on { background: color-mix(in srgb, var(--saga-amber) 15%, transparent); }
 .saga.item .saga-item:not(.editing) .saga-header input.name, .saga.item .saga-item:not(.editing) .gear-names .nickname { background: transparent; border-color: transparent; padding-left: 0; }
@@ -2044,6 +2055,17 @@
 .saga.item .saga-panes[hidden] { display: none; }
 .saga.item .view { gap: 14px; }
 .saga.item .view .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+/* Rows of the same length, so that none stands alone in a second one. */
+.saga.item .view .tiles[data-count="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.saga.item .view .tiles:is([data-count="7"], [data-count="8"]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.saga.item:not(.limited) .window-content { container: sagaitem / inline-size; }
+@container sagaitem (max-width: 660px) {
+  .saga.item .view .tiles[data-count="5"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .saga.item .view .tiles[data-count="5"] .tile { grid-column: span 2; }
+  .saga.item .view .tiles[data-count="5"] .tile:nth-child(n + 4) { grid-column: span 3; }
+  .saga.item .view .tiles:is([data-count="4"], [data-count="8"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container sagaitem (max-width: 520px) { .saga.item .view .facts, .saga.item .field-grid { grid-template-columns: minmax(0, 1fr); } }
 .saga.item .view .tile { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px 9px; background: var(--saga-panel); border: 1px solid var(--saga-line); border-radius: 6px; min-width: 0; }
 .saga.item .view .tile .l { font-family: var(--saga-display); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--saga-dim); }
 .saga.item .view .tile .v { font-size: 20px; font-weight: bold; line-height: 1.15; color: var(--saga-text); overflow-wrap: anywhere; }
@@ -2057,7 +2079,7 @@
 .saga.item .view .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; }
 .saga.item .view .facts > div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid color-mix(in srgb, var(--saga-line) 60%, transparent); font-size: 13px; }
 .saga.item .view .facts dt { color: var(--saga-dim); font-weight: normal; }
-.saga.item .view .facts dd { margin: 0; text-align: right; color: var(--saga-text); overflow-wrap: anywhere; }
+.saga.item .view .facts dd { margin: 0; max-width: 70%; text-align: right; color: var(--saga-text); overflow-wrap: break-word; }
 .saga.item .view .does h3 { margin: 0 0 4px; padding: 0; border: 0; font-family: var(--saga-display); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--saga-dim); }
 .saga.item .view .does ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.45; color: var(--saga-dim); }
 .saga.item .gm-note { margin: 0; padding: 6px 10px; border-left: 2px solid var(--saga-amber); font-size: 12px; color: var(--saga-dim); }
@@ -2327,7 +2349,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga.sheet.actor.npc section[data-tab="gear"] .item-line { flex-wrap: wrap; row-gap: 2px; }
 .saga.sheet.actor.npc section[data-tab="gear"] .item-name { flex: 1 1 120px; min-width: 120px; }
 .saga.sheet.actor.npc section[data-tab="gear"] .tags { order: 9; flex: 1 0 100%; padding-left: 34px; }
-.saga.sheet.actor.npc section[data-tab="gear"] select.carry { flex: none; width: 104px; }
+.saga.sheet.actor.npc section[data-tab="gear"] select.carry { flex: none; width: 118px; }
 .saga.sheet.actor.npc .npc-tab { overflow-x: hidden; }
 .saga.sheet.actor.npc .npc-tab .block-head .add.browse { margin-left: 4px; }
 .saga.sheet.actor.npc .npc-tab .block-head .add:not(.browse) { margin-left: auto; }
@@ -2615,7 +2637,8 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga.sheet .saga-table input[type="number"] { min-width: 0; max-width: 100%; }
 .saga.sheet .saga-table td.label { text-align: left; }
 .saga.sheet .item-line { min-width: 0; }
-.saga.sheet .item-line > .item-name { min-width: 40px; }
+/* A name keeps room for a few words: what does not fit beside it goes on the next line. */
+.saga.sheet .item-line > .item-name { flex: 1 1 150px; min-width: min(150px, 100%); }
 .saga.sheet.sheet.sheet :is(button.roll, button.spend, button.regain, button.tool, button.add, button.build, button.suite-tool) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .saga.sheet.sheet.sheet button.roll:is(.skill, [data-action="rollAbility"]) { overflow: visible; }
 .saga.sheet .block-head { flex-wrap: wrap; row-gap: 4px; }
@@ -2626,8 +2649,12 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
   .saga-columns { grid-template-columns: minmax(0, 1fr); }
   .saga.actor .saga-header { grid-template-columns: 96px minmax(0, 1fr); grid-template-areas: "portrait identity" "vitals vitals" "readouts readouts"; row-gap: 8px; }
 }
-@container sagasheet (max-width: 620px) {
+@container sagasheet (max-width: 700px) {
   .saga-header .readouts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Wide enough for a maximum of two digits on the line of its name. */
+@container sagasheet (min-width: 960px) {
+  .saga.sheet.sheet.sheet .saga-header .readout.resource .eyebrow { letter-spacing: 0.04em; white-space: nowrap; }
 }
 .saga.sheet .item-line { flex-wrap: wrap; row-gap: 3px; }
 .saga.sheet .item-line .tags { min-width: 0; flex-wrap: wrap; }
@@ -2810,10 +2837,15 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-roll-dialog:not(.saga-attack) .form-group { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0; }
 .saga-roll-dialog:not(.saga-attack) .form-group .form-fields { flex: none; }
 .saga-roll-dialog:not(.saga-attack) .form-group input[type="number"] { width: 64px; text-align: center; }
+/* One number: on the line of its label, as in the attack dialog. */
+.saga-roll-dialog:not(.saga-attack) .form-group:has(> .form-fields > input[type="number"]:only-child) { flex-wrap: nowrap; margin-bottom: 10px; }
+.saga-roll-dialog:not(.saga-attack) .form-group:has(> .form-fields > input[type="number"]:only-child) > .form-fields { width: auto; }
+.saga-roll-dialog:not(.saga-attack) .form-group:has(> .form-fields > input[type="number"]:only-child) > label { font-size: 13px; font-weight: 400; line-height: 1.35; color: var(--saga-text); }
 /* An option you may take: a bracket chip the width of the dialog, since its text is a sentence. */
 .saga-roll-dialog:not(.saga-attack) .saga-tick { --bracket: var(--saga-edge); --face: var(--saga-panel); position: relative; display: flex; align-items: center; gap: 8px; margin: 0 0 4px; padding: 5px 10px; border: 1px solid var(--saga-line);
   background: linear-gradient(var(--bracket), var(--bracket)) top left / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) top left / 2px 7px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 2px 7px no-repeat, var(--face); background-origin: border-box; font-size: 12px; line-height: 1.35; cursor: pointer; }
-.saga-roll-dialog:not(.saga-attack) .saga-tick input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; border: 0; }
+.saga-roll-dialog [data-for][hidden] { display: none; }
+.saga-roll-dialog:not(.saga-attack) .saga-tick :is(input[type="checkbox"], input[type="radio"]) { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; border: 0; }
 .saga-roll-dialog:not(.saga-attack) .saga-tick:hover { --bracket: var(--saga-amber); background: linear-gradient(var(--bracket), var(--bracket)) top left / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) top left / 2px 7px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 2px 7px no-repeat, color-mix(in srgb, var(--saga-amber) 8%, var(--saga-panel)); background-origin: border-box; }
 .saga-roll-dialog:not(.saga-attack) .saga-tick:has(input:checked) { --bracket: var(--saga-amber); border-color: color-mix(in srgb, var(--saga-amber) 55%, var(--saga-line)); color: #ffe2b0;
   background: linear-gradient(var(--bracket), var(--bracket)) top left / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) top left / 2px 7px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 7px 2px no-repeat, linear-gradient(var(--bracket), var(--bracket)) bottom right / 2px 7px no-repeat, color-mix(in srgb, var(--saga-amber) 20%, var(--saga-panel)); background-origin: border-box; }
@@ -2828,7 +2860,13 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-roll-dialog:not(.saga-attack) .saga-known span { padding: 0; border: 0; border-radius: 0; background: none; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
 .saga-roll-dialog:not(.saga-attack) .saga-known span::before { content: ""; width: 5px; height: 5px; background: var(--saga-ok); transform: rotate(45deg); }
 .saga-roll-dialog:not(.saga-attack) .cover-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0; }
+.saga-roll-dialog:not(.saga-attack) .cover-line[hidden] { display: none; }
+.saga-roll-dialog:not(.saga-attack) .cover-line .who { flex: 1 0 auto; max-width: 60%; }
+.saga-roll-dialog:not(.saga-attack) .cover-line select { min-width: 0; }
 .saga-roll-dialog:not(.saga-attack) .cover-line .who { font-size: 12px; font-weight: 400; color: var(--saga-dim); }
+/* A list of long wordings has the whole width under its label. */
+.saga-roll-dialog .cover-line.wide { flex-wrap: wrap; row-gap: 3px; }
+.saga-roll-dialog .cover-line.wide select { flex: 1 0 100%; width: 100%; padding-inline: 6px; font-size: 12px; font-weight: 400; }
 .saga-roll-dialog:not(.saga-attack) details > summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; font-size: 11px; color: var(--saga-dim); opacity: 1; }
 .saga-roll-dialog:not(.saga-attack) details > summary::-webkit-details-marker { display: none; }
 .saga-roll-dialog:not(.saga-attack) details > summary::before { content: ""; width: 5px; height: 5px; margin: 0 2px 0 1px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); }
@@ -2907,9 +2945,10 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .chat-message.saga-card-message .message-content { padding: 0; }
 .saga-card { display: flex; flex-direction: column; font-size: 12px; }
 .saga-card .sc-result { user-select: text; }
-.saga-card .sc-head { display: flex; align-items: baseline; gap: 8px; padding: 7px 10px 6px; }
-.saga-card .sc-head b { font-family: var(--saga-display); font-size: 13px; font-weight: 400; letter-spacing: 0.04em; line-height: 1.3; }
-.saga-card .sc-head small { margin-left: auto; flex: none; font-size: 11px; color: var(--saga-dim); }
+/* A title and the note beside it; a note too long for that goes under the title. */
+.saga-card .sc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 7px 10px 6px; }
+.saga-card .sc-head b { flex: 1 0 auto; max-width: 100%; font-family: var(--saga-display); font-size: 13px; font-weight: 400; letter-spacing: 0.04em; line-height: 1.3; }
+.saga-card .sc-head small { flex: 0 1 auto; max-width: 100%; font-size: 11px; color: var(--saga-dim); }
 /* The verdict: a band across the card. Its word and a mark carry it, not the colour alone. */
 .saga-card .sc-verdict { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 5px 10px; border-top: 1px solid var(--saga-line); border-bottom: 1px solid var(--saga-line); background: var(--saga-panel); }
 .saga-card .sc-verdict b { font-family: var(--saga-display); font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; }
@@ -2929,7 +2968,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-card .sc-l { font-family: var(--saga-display); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--saga-dim); margin: 0; }
 .saga-card .sc-n { font-family: var(--saga-display); font-size: 24px; font-weight: 400; line-height: 1.1; color: var(--saga-cyan); }
 .saga-card .sc-n.dm { color: var(--saga-text); }
-.saga-card .sc-cell small { font-size: 11px; color: var(--saga-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saga-card .sc-cell small { font-size: 11px; line-height: 1.3; color: var(--saga-dim); overflow-wrap: anywhere; }
 .saga-card .sc-cell.sc-todo { gap: 5px; }
 /* What can be pressed on a card: the same parts as everywhere. */
 .saga-card button { width: auto; min-width: 0; margin: 0; font-family: var(--saga-body); line-height: 1.2; box-shadow: none; cursor: pointer; }
@@ -2977,6 +3016,8 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .chat-message.saga-card-message .saga-rerolled { margin: 0; padding: 0 10px 6px; font-size: 11px; color: var(--saga-dim); }
 .saga-card .sc-foot button, .saga-card .sc-apply :is(.sc-key, .sc-minor), .saga-card .sc-row button, .saga-card .sc-cell button { flex: none; width: auto; }
 .saga-card .sc-cell button { align-self: flex-start; }
+/* The card's one primary button, where it stands among others: a line of its own, and its words fold. */
+.saga-card .sc-foot .sc-main { flex: 1 1 100%; height: auto; min-height: 28px; padding: 5px 12px; white-space: normal; }
 
 /* What a roll came to, in words, for everyone. */
 .saga-card .sc-out { padding: 0 10px 8px; }
@@ -3059,7 +3100,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga.sheet.sheet.sheet.actor.npc .npc-known .empty { color: var(--saga-dim); font-size: 12px; }
 .saga.sheet.sheet.sheet.actor.npc .npc-known .chip input[type="number"] { width: 34px; height: 20px; padding: 0 2px; text-align: center; font-size: 12px; }
 /* A heading's tools keep their full width; the heading's rule gives way instead. */
-.saga.sheet.sheet.sheet .block-head h3 { flex: 1 1 60px; }
+.saga.sheet.sheet.sheet .block-head h3 { flex: 1 1 60px; min-width: max-content; }
 .saga.sheet.sheet.sheet .block-head :is(button, .inline, label, .saga-modes) { flex: none; max-width: none; overflow: visible; }
 .saga.sheet.sheet.sheet.actor.npc .npc-tab .block-head .add { width: auto; height: 20px; padding: 0 6px; margin-left: 0; }
 
@@ -3534,6 +3575,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-shop .seek { padding: 10px 14px 6px; } .saga-shop .seek input { width: 100%; }
 .saga-shop .wares .ware { display: grid; grid-template-columns: 28px minmax(90px, auto) minmax(0, 1fr) repeat(2, auto); grid-auto-flow: column; gap: 0 10px; align-items: center; min-height: 36px; border-bottom: 1px solid color-mix(in srgb, var(--saga-line) 60%, transparent); }
 .saga-shop .wares .ware { display: flex; flex-wrap: wrap; } .saga-shop .ware img { flex: none; width: 28px; height: 28px; } .saga-shop .ware .what { flex: 1; min-width: 30px; }
+.saga-shop .wares .ware.mine { flex-wrap: nowrap; } .saga-shop .ware.mine .name { flex: 1; min-width: 0; }
 .saga-shop .price { flex: none; min-width: 84px; text-align: right; font-variant-numeric: tabular-nums; }
 .application.saga.saga-shop.saga-shop.saga-shop .window-content button.put { flex: none; min-width: 44px; padding: 3px 8px; } .saga-shop .ware.in .put { color: var(--saga-amber); }
 /* the checkout: a terminal's screen, with the haggling stamped across it */
@@ -3757,6 +3799,8 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 /* Explosives set on the map: what sets them off, above the clock. */
 .saga-roll-dialog.saga-set-charge { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .saga-set-charge .form-group label { flex: 0 0 130px; }
+.saga-set-charge.saga-bomb .form-group label { flex: 1 1 auto; }
+.saga-set-charge.saga-bomb .form-group .form-fields { flex: 0 0 64px; }
 .saga-set-charge .form-group select { flex: 0 0 110px; }
 .saga-set-charge [hidden] { display: none; }
 #saga-charges { position: fixed; z-index: 71; min-width: 168px; max-width: 290px; padding: 6px 8px; display: grid; gap: 6px; background: var(--saga-hull); border: 1px solid var(--saga-alert); border-radius: 3px; color: var(--saga-text); font-family: var(--saga-body); font-size: 12px; pointer-events: auto; }
@@ -3888,6 +3932,13 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-builder .fxset li { margin: 0; padding: 9px 0; border-top: 1px solid var(--saga-line); display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.4; }
 .saga-builder .fxset li > b { font: 12px var(--saga-display); color: var(--saga-text); }
 .saga-builder .fxset p { margin: 0; }
+.saga-builder .library { height: 100%; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.saga-builder .library ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.saga-builder .library li { margin: 0; display: flex; }
+.saga.saga.saga.saga.saga .library li button { flex: 1; height: auto; padding: 10px 12px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; text-align: left; white-space: normal; }
+.saga-builder .library b { font: 14px/1.25 var(--saga-body); font-weight: 600; }
+.saga-builder .library span { font-size: 12px; line-height: 1.35; color: var(--saga-dim); }
+.saga-builder .library .chips { display: flex; gap: 6px; }
 .saga-builder .each li { grid-template-columns: minmax(0, 1fr) auto 40px; }
 .saga-builder .each .best { color: var(--saga-dim); }
 .saga-builder .toll .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -4377,7 +4428,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .application.saga.saga-ideas .window-content { display: flex; flex-direction: column; }
 .saga-ideas nav { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 10px 14px; background: var(--saga-well); border-bottom: 1px solid var(--saga-line); }
 .saga-ideas nav small { display: block; margin-bottom: 3px; font-size: 11px; color: var(--saga-dim); }
-.saga-ideas .idea { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+.saga-ideas .idea { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px 0; display: flex; flex-direction: column; gap: 6px; }
 .saga-ideas .idea > * { flex: none; }
 .saga-ideas .idea p { margin: 0; }
 .saga-ideas .idea > input[type="text"] { width: 100%; height: 28px; }
@@ -4401,7 +4452,8 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-ideas .chips small { color: var(--saga-dim); }
 .saga-ideas .tiles { margin-top: 6px; }
 .saga-ideas .tiles b { font-size: 15px; overflow-wrap: anywhere; }
-.saga-ideas footer { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; }
+/* Always in view: a long idea runs on behind it. */
+.saga-ideas footer { position: sticky; bottom: 0; z-index: 1; display: flex; align-items: center; gap: 8px; margin-top: auto; padding: 10px 0 14px; background: var(--saga-hull); }
 .saga-ideas footer .primary { flex: 1; }
 
 .saga-ideas .line > small { margin: 0; color: var(--saga-dim); }
@@ -4424,6 +4476,12 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 
 /* ---- GM Tools / Party Tools (module/toolbar.mjs): Foundry's column of tool buttons, dressed as a list while this menu is the open control. ---- */
 /* The colours are Foundry's own for whichever of its schemes is on, so it reads in both, with the system's look on or off. */
+/* The toolbar keeps its buttons: a long list of players scrolls instead of pushing them out of sight. */
+#ui-left #scene-controls { flex: 1 0 auto; max-height: calc(100% - 100px); }
+#ui-left #players { flex: 0 1 auto; min-height: 84px; }
+#ui-left #players-active { flex: 0 1 auto; min-height: 0; }
+#ui-left #players-active > ol { flex: 0 1 auto; min-height: 0; flex-wrap: nowrap; overflow: hidden auto; scrollbar-width: thin; }
+#ui-left #players-inactive { flex-shrink: 1; min-height: 0; }
 #ui-left:has(#scene-controls .saga-tools) #ui-left-column-1 { width: calc(var(--control-size) + 8px + 228px + var(--saga-tools-shift, 0px)); }
 #scene-controls:has(.saga-tools) { overflow: visible; min-height: 0; }
 #scene-controls .saga-tools { flex-wrap: nowrap; align-self: flex-start; align-content: flex-start; justify-content: flex-start; gap: 1px; width: 228px; height: auto; max-height: 100%; padding: 6px; overflow: hidden auto; scrollbar-width: thin;
@@ -4484,6 +4542,7 @@ body.saga-picking canvas#board { cursor: crosshair !important; }
 .saga-art-encounter { --art: url("../icons/tools/encounter.svg"); }
 .saga-art-call { --art: url("../icons/tools/call.svg"); }
 .saga-art-challenge { --art: url("../icons/tools/challenge.svg"); }
+.saga-art-challenge-now { --art: url("../icons/tools/challenge-now.svg"); }
 .saga-art-loot { --art: url("../icons/tools/loot.svg"); }
 .saga-art-npc-paste { --art: url("../icons/tools/npc-paste.svg"); }
 .saga-art-dice { --art: url("../icons/tools/dice.svg"); }

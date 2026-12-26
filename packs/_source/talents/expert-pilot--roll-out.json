@@ -49,7 +49,7 @@
     "rules": [
       "rollOut"
     ],
-    "description": "<p>Reroll your Pilot check to disengage from a dogfight and keep the better result. If you still fail, gunners on your vehicle take no attack penalty.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>Reroll your Pilot check to disengage from a dogfight and keep the better result. If you still fail, gunners on your vehicle take no attack penalty.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

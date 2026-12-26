@@ -338,7 +338,7 @@
         ]
       }
     ],
-    "description": "<p>Ability modifiers: -2 Wis. Size: Medium. Speed: 4 squares. Languages: Basic, Ugor. Amorphous Nature: as a full-round action, moves up to 5 points between Strength, Dexterity and Constitution, none more than 5 above or below where it began. Bonus Class Skill: Persuasion. Ability modifiers, size and base speed are applied when the species is dropped on a character.</p>",
+    "description": "<p>Ability modifiers: -2 Wis. Size: Medium. Speed: 4 squares. Languages: Basic, Ugor. Amorphous Nature: as a full-round action, moves up to 5 points between Strength, Dexterity and Constitution, none more than 5 above or below where it began. Bonus Class Skill: Persuasion.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

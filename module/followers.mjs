@@ -11,7 +11,7 @@
  *
  * The pure parts touch nothing of Foundry and can be tested on their own.
  */
-import { SAGA } from "./config.mjs";
+import { SAGA, creditText } from "./config.mjs";
 import { leaderOf, followersOf, levelsOf, ledOf, setLed, tokenOn } from "./leading.mjs";
 import { armedInSight } from "./cover.mjs";
 import { splitChoice } from "./registry.mjs";
@@ -377,7 +377,7 @@ async function onRecruit({ leader: uuid, data, replaces }) {
   const actor = await foundry.documents.Actor.implementation.create({ ...data, folder: leader.folder?.id ?? null, ownership: leader.toObject().ownership }, { keepEmbeddedIds: true });
   if ( !actor ) return;
   await actor.update({ "system.hp.value": actor.system.hp.max, [`flags.${ID}.grown`]: { level: actor.system.heroicLevel, max: actor.system.hp.max } });
-  await say(leader, `${F("joined", { name: actor.name, leader: leader.name })}${credits ? ` ${F("credits", { name: actor.name, credits })}` : ""}`);
+  await say(leader, `${F("joined", { name: actor.name, leader: leader.name })}${credits ? ` ${F("credits", { name: actor.name, credits: creditText(credits.toLocaleString("en-US")) })}` : ""}`);
 }
 
 /* -------------------------------------------- */

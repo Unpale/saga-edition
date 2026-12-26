@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>A target hit by your thrown lightsaber moves at half speed, rounded down, until the start of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>A target hit by your thrown lightsaber moves at half speed, rounded down, until the start of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

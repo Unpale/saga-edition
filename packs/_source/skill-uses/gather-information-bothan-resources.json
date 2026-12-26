@@ -44,7 +44,7 @@
         "applies": "self",
         "duration": "manual",
         "atMargin": 0,
-        "text": "Ended by hand when the buying is done.",
+        "text": "",
         "modifiers": [
           {
             "value": 50,

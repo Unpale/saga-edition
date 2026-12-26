@@ -191,8 +191,12 @@ function seeAgain(actor, force = false) {
   if ( changed ) canvas.perception.update({ initializeVision: true, refreshVision: true, refreshLighting: true });
 }
 
+/** What a hero's token starts as: its own sheet, a friend, with eyes. Only for one made from nothing: a copy or an import keeps what it has. */
+export const heroToken = data => ((data?.type === "character") && !data.prototypeToken) ? { actorLink: true, disposition: 1, sight: { enabled: true } } : null;
+
 /** Foundry setup. */
 export function registerSenses() {
+  Hooks.on("preCreateActor", (actor, data) => { const token = heroToken(data); if ( token ) actor.updateSource({ prototypeToken: token }); });
   game.settings.register(ID, "senseVision", { name: "SAGA.Sense.vision.name", hint: "SAGA.Sense.vision.hint", scope: "world", config: true, type: Boolean, default: true,
     onChange: () => { for ( const token of canvas.scene?.tokens ?? [] ) if ( token.actor ) seeAgain(token.actor, true); } });
   registerModes();

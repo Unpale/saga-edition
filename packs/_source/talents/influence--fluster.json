@@ -51,7 +51,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a standard action, intimidate one creature in sight with Persuasion. On a success it can take only a single swift action on its next turn. It gets +5 Will Defense if higher level. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a standard action, intimidate one creature in sight with Persuasion. On a success it can take only a single swift action on its next turn. It gets +5 Will Defense if higher level. Mind-affecting.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

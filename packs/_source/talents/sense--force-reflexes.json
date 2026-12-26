@@ -49,7 +49,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you activate a starship maneuver, spend a Force Point to reroll the Pilot check and keep the better result.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>When you activate a starship maneuver, spend a Force Point to reroll the Pilot check and keep the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

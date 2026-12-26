@@ -59,7 +59,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>No attack penalty against a target with concealment. Does not help against total concealment.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>No attack penalty against a target with concealment. Does not help against total concealment.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

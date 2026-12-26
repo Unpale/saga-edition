@@ -2,7 +2,7 @@
   "_id": "sagaW9d6a23c5c0c",
   "name": "Conductive Touch",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/gauntlet.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d6",

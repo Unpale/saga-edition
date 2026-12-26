@@ -45,7 +45,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, when you intimidate with Persuasion, gain +1 for each ally within 6 squares of you and in the target's sight, maximum +5.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, when you intimidate with Persuasion, gain +1 for each ally within 6 squares of you and in the target's sight, maximum +5.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

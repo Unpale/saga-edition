@@ -2,7 +2,7 @@
   "_id": "sagaWe4aea607347",
   "name": "Electroshock Probe",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/baton.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d8",

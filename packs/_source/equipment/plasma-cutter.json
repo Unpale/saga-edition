@@ -2,7 +2,7 @@
   "_id": "sagaEaae9409feb2",
   "name": "Plasma Cutter",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-tools.svg",
   "system": {
     "category": "Tools",
     "implant": "",

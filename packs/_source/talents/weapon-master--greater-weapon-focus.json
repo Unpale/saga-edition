@@ -8,7 +8,7 @@
     "prerequisites": [
       "Weapon Focus"
     ],
-    "requirements": "Weapon Focus with the chosen weapon",
+    "requirements": "",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -39,13 +39,16 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+1 on attack rolls with the chosen weapon or group. Stacks with Weapon Focus. Can be taken more than once for different groups.</p><p><em>Pick the chosen weapon group on this talent; the bonus is then added to rolls with weapons of that group.</em></p>",
+    "description": "<p>+1 on attack rolls with the chosen weapon or group. Stacks with Weapon Focus. Can be taken more than once for different groups.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSameChoice": [
+      "Weapon Focus"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -47,7 +47,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Spend two swift actions in a round to deal +1 die of damage on your next melee attack that round. Does not stack with Rapid Strike.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Spend two swift actions in a round to deal +1 die of damage on your next melee attack that round. Does not stack with Rapid Strike.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",

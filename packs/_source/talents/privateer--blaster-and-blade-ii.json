@@ -53,7 +53,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While wielding an advanced melee weapon and a pistol, treat the melee weapon as wielded two-handed, doubling your Strength bonus to damage.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While wielding an advanced melee weapon and a pistol, treat the melee weapon as wielded two-handed, doubling your Strength bonus to damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

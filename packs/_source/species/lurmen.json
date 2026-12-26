@@ -104,7 +104,7 @@
         "action": "swift"
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Basic, Lurmese.</p><p>Expert Climber: may take 10 on Climb even when distracted or threatened. Mender: if trained in Treat Injury, lowers the DC of every Treat Injury use by its Wisdom modifier. Primitive: no Pistol, Rifle or Heavy Weapon proficiency as starting feats. Roller: as a swift action, curls up and gains +4 squares of speed, but may then only Move, Withdraw, Catch a Second Wind, Drop an Item, Recover and Run; uncurling is another swift action.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Basic, Lurmese.</p><p>Expert Climber: may take 10 on Climb even when distracted or threatened. Mender: if trained in Treat Injury, lowers the DC of every Treat Injury use by its Wisdom modifier. Primitive: no Pistol, Rifle or Heavy Weapon proficiency as starting feats. Roller: as a swift action, curls up and gains +4 squares of speed, but may then only Move, Withdraw, Catch a Second Wind, Drop an Item, Recover and Run; uncurling is another swift action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -98,7 +98,7 @@
         "trained": true
       }
     },
-    "notes": "<p>Diminutive Croke Noble 7/Force Adept 4</p><p>Dark Side Score 10</p><p>Special actions: Illusionary Form</p><ul><li>Species not in the compendium: Croke</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Perception: +19 here, +13 printed — Force Perception rolls Use the Force in its place</li></ul>"
+    "notes": "<p>Diminutive Croke Noble 7/Force Adept 4</p><p>Dark Side Score 10</p><p>Special actions: Illusionary Form</p><ul><li>Species: Croke</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Perception: +19 here, +13 printed — Force Perception rolls Use the Force in its place</li></ul>"
   },
   "prototypeToken": {
     "name": "Sorcerer of Tund",
@@ -333,7 +333,7 @@
         "rules": [
           "forceSensitivity"
         ],
-        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p><p><em>Applied automatically: Force talent trees are offered when you level up.</em></p>",
+        "description": "<p>You can make Use the Force checks, Use the Force becomes a class skill, and whenever you gain a talent you may pick a Force talent whose prerequisites you meet.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -393,7 +393,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p><p><em>Applied automatically: the Force tab shows how many powers your suite may hold.</em></p>",
+        "description": "<p>Add Force powers to your suite equal to 1 + your Wisdom modifier (minimum 1); the same power may be added more than once. Can be taken more than once.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -582,7 +582,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -620,7 +620,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -658,7 +658,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -696,7 +696,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -734,7 +734,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -767,7 +767,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>As a swift action, spend a Force Point to remove all debilitating conditions and return to normal.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+        "description": "<p>As a swift action, spend a Force Point to remove all debilitating conditions and return to normal.</p>",
         "effects": [
           {
             "label": "",
@@ -843,7 +843,7 @@
           "perception"
         ],
         "rules": [],
-        "description": "<p>Use your Use the Force modifier in place of Perception to avoid surprise, notice enemies and sense deception or influence, and count as trained in Perception.</p><p><em>Applied automatically.</em></p>",
+        "description": "<p>Use your Use the Force modifier in place of Perception to avoid surprise, notice enemies and sense deception or influence, and count as trained in Perception.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,
@@ -901,7 +901,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose one Force power you know. When using it, you may spend a Force Point to make two Use the Force checks and keep the better. Can be taken more than once for different powers.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose one Force power you know. When using it, you may spend a Force Point to make two Use the Force checks and keep the better. Can be taken more than once for different powers.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1018,7 +1018,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you roll a natural 20 to activate a [Telekinetic] power, you may use it again at once as a free action.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+        "description": "<p>When you roll a natural 20 to activate a [Telekinetic] power, you may use it again at once as a free action.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,
@@ -1070,7 +1070,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you use Farseeing, spend a Force Point as a swift action to look into the target's past or future, up to 1 year per character level.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+        "description": "<p>When you use Farseeing, spend a Force Point as a swift action to look into the target's past or future, up to 1 year per character level.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": true,

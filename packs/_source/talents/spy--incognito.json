@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Reroll Deception checks to create a deceptive appearance and keep the better result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Reroll Deception checks to create a deceptive appearance and keep the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

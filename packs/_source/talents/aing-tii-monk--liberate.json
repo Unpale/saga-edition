@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Spend a Force Point as a swift action: one grabbed, grappled or immobilized ally within 12 squares in sight is freed and may move half its speed as a reaction without provoking.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Spend a Force Point as a swift action: one grabbed, grappled or immobilized ally within 12 squares in sight is freed and may move half its speed as a reaction without provoking.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

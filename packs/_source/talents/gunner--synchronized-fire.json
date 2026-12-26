@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, ready one weapon to fire with an ally's weapon at the same target. If both hit, add the damage together before shields or damage reduction and as one attack against the damage threshold.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, ready one weapon to fire with an ally's weapon at the same target. If both hit, add the damage together before shields or damage reduction and as one attack against the damage threshold.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per round, as a reaction, negate a ranged attack with a Use the Force check against the attack roll. Against autofire you take half damage on a hit, none on a miss. Spend a Force Point to protect an adjacent character. Needs an active shield gauntlet, awareness, not flat-footed.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Once per round, as a reaction, negate a ranged attack with a Use the Force check against the attack roll. Against autofire you take half damage on a hit, none on a miss. Spend a Force Point to protect an adjacent character. Needs an active shield gauntlet, awareness, not flat-footed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

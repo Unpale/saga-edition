@@ -52,7 +52,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a standard action, make a DC 20 Acrobatics check to hoist or toss an adjacent ally of your size or smaller who acts on your Initiative count up to 2 squares; this ends your turn and is a free action for the ally. On a failure both of you fall prone. Can provoke attacks of opportunity against either of you.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, make a DC 20 Acrobatics check to hoist or toss an adjacent ally of your size or smaller who acts on your Initiative count up to 2 squares; this ends your turn and is a free action for the ally. On a failure both of you fall prone. Can provoke attacks of opportunity against either of you.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "standard",

@@ -87,7 +87,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, if you and an ally both see and are aware of a target, you and allies who can hear you may each reroll one ranged attack against it, keeping the second result.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, if you and an ally both see and are aware of a target, you and allies who can hear you may each reroll one ranged attack against it, keeping the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

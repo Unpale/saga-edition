@@ -2,7 +2,7 @@
   "_id": "sagaW87c2108f550",
   "name": "Stun Pistol",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol.svg",
   "system": {
     "group": "Pistols",
     "damage": "",

@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, negate one attack roll or skill check made against your Will Defense.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, negate one attack roll or skill check made against your Will Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -96,7 +96,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Ryn.</p><p>Connections: may skip the credit cost of a Gather Information check to learn secret information; if it fails, a retry costs credits as normal. Musical Obfuscation: may reroll Deception checks to convey deceptive information, keeping the better result; sounds carry 10 squares; may Create a Diversion to Hide as a Swift Action. Prehensile Tail: can hold (not wield) a Small or smaller item; holding a Medium or larger item leaves it encumbered with a heavy load.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Ryn.</p><p>Connections: may skip the credit cost of a Gather Information check to learn secret information; if it fails, a retry costs credits as normal. Musical Obfuscation: may reroll Deception checks to convey deceptive information, keeping the better result; sounds carry 10 squares; may Create a Diversion to Hide as a Swift Action. Prehensile Tail: can hold (not wield) a Small or smaller item; holding a Medium or larger item leaves it encumbered with a heavy load.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

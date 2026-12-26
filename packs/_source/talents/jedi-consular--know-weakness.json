@@ -68,7 +68,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>A target of your successful Adversary Lore also takes +1d6 damage from each successful attack by you or allies who can hear you, until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>A target of your successful Adversary Lore also takes +1d6 damage from each successful attack by you or allies who can hear you, until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

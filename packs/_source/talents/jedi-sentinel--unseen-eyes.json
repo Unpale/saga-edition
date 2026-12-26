@@ -50,7 +50,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Allies hidden by your Force Haze may reroll Perception checks and keep the better result, and gain +2 on damage rolls against foes unaware of them.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Allies hidden by your Force Haze may reroll Perception checks and keep the better result, and gain +2 on damage rolls against foes unaware of them.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

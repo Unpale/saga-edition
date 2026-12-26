@@ -53,7 +53,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, raise the speed of an adjacent droid or a vehicle you occupy by 1 square until the end of your next turn. A droid or vehicle benefits only once per round.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, raise the speed of an adjacent droid or a vehicle you occupy by 1 square until the end of your next turn. A droid or vehicle benefits only once per round.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

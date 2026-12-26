@@ -48,15 +48,28 @@ function markCorner(at, among = []) {
   return canvas.interface.addChild(g);
 }
 
+/** Windows folded to their title bars while something is pointed out on the map, and unfolded after the last click of it. */
+let aside = [], unfold = null;
+function stepAside() {
+  clearTimeout(unfold);
+  for ( const app of foundry.applications.instances.values() ) if ( app.rendered && app.hasFrame && !app.minimized && (app.options.window?.minimizable !== false) && !aside.includes(app) ) { aside.push(app); app.minimize(); }
+}
+function comeBack() {
+  clearTimeout(unfold);
+  unfold = setTimeout(() => { const list = aside; aside = []; for ( const app of list ) if ( app.rendered && app.minimized ) app.maximize(); }, 400);
+}
+
 /** Follow the pointer until a click settles it (`at` of where it is), or Escape or a right-click calls it off (null). */
 function pointed({ at, show, done, hint }) {
   if ( hint ) ui.notifications.info(hint);
+  stepAside();
   const stage = canvas.stage;
   return new Promise(resolve => {
     const finish = result => {
       stage.off("pointermove", onMove);
       stage.off("pointerdowncapture", onDown);
       window.removeEventListener("keydown", onKey, true);
+      comeBack();
       done(result);
       resolve(result);
     };

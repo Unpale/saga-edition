@@ -23,7 +23,7 @@
     "rules": [
       "overcharge"
     ],
-    "description": "<p>As a swift action, overcharge a vehicle energy weapon for +1 die of damage on its next attack this turn. Afterward it deals 1 fewer die and cannot be overcharged until a full round passes without it firing.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "description": "<p>As a swift action, overcharge a vehicle energy weapon for +1 die of damage on its next attack this turn. Afterward it deals 1 fewer die and cannot be overcharged until a full round passes without it firing.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -52,7 +52,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, when you miss with a single attack, move up to half speed as a free action without provoking and attack a different target the same way. With Combat Reflexes, uses equal your Dexterity bonus (min 1), once per round.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, when you miss with a single attack, move up to half speed as a free action without provoking and attack a different target the same way. With Combat Reflexes, uses equal your Dexterity bonus (min 1), once per round.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

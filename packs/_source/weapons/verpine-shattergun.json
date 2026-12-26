@@ -2,7 +2,7 @@
   "_id": "sagaW816cd2e133e",
   "name": "Verpine Shattergun",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol.svg",
   "system": {
     "group": "Verpine Shattergun",
     "damage": "3d10",

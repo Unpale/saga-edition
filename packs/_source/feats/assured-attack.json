@@ -40,7 +40,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When an attack deals damage with several damage dice, you may reroll the lowest die, but must keep the new result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When an attack deals damage with several damage dice, you may reroll the lowest die, but must keep the new result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

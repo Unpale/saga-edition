@@ -2,7 +2,7 @@
   "_id": "sagaE69067e86802",
   "name": "Targeting Beacon",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-comlink.svg",
   "system": {
     "category": "Communications",
     "implant": "",
@@ -35,7 +35,7 @@
     "modifiers": [],
     "effects": [],
     "rules": [],
-    "description": "<p>Marker that attaches magnetically or spikes into the ground and pulses visible, infrared or ultraviolet light, tunable so only allies who know the setting notice it. Changing the frequency takes a DC 10 Mechanics check. The visible pulse can be seen up to 2 km away in clear weather with line of sight.</p><p><em>Data types N/A.</em></p>",
+    "description": "<p>Marker that attaches magnetically or spikes into the ground and pulses visible, infrared or ultraviolet light, tunable so only allies who know the setting notice it. Changing the frequency takes a DC 10 Mechanics check. The visible pulse can be seen up to 2 km away in clear weather with line of sight.</p>",
     "stackable": false,
     "size": "fine",
     "grantsUses": [

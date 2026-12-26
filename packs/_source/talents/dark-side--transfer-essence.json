@@ -6,7 +6,7 @@
   "system": {
     "tree": "Dark Side",
     "prerequisites": [],
-    "requirements": "Dark Side Score equal to Wisdom score",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -28,7 +28,8 @@
     "actionTimes": 1,
     "grantsUses": [
       "use-the-force-transfer-essence"
-    ]
+    ],
+    "needDarkSideWis": true
   },
   "effects": [],
   "folder": null,

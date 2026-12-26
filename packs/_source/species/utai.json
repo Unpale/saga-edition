@@ -99,7 +99,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Cha. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Utapese.</p><p>Animal Handler: may reroll Ride checks, keeping the second result, and may use Persuasion to change the attitude of undomesticated creatures with Intelligence 2 or lower. Cooperative: automatically succeeds at Aid Another on a skill check if the ally is adjacent and can hear and understand it. Low-Light Vision: ignores concealment (not total) from darkness.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Cha. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Utapese.</p><p>Animal Handler: may reroll Ride checks, keeping the second result, and may use Persuasion to change the attitude of undomesticated creatures with Intelligence 2 or lower. Cooperative: automatically succeeds at Aid Another on a skill check if the ally is adjacent and can hear and understand it. Low-Light Vision: ignores concealment (not total) from darkness.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

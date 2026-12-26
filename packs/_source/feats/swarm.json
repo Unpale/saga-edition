@@ -61,7 +61,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+1 circumstance bonus on melee attack rolls for each ally adjacent to your target.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+1 circumstance bonus on melee attack rolls for each ally adjacent to your target.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

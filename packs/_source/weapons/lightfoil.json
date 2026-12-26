@@ -2,7 +2,7 @@
   "_id": "sagaW8eb4b615762",
   "name": "Lightfoil",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/lightsaber.svg",
   "system": {
     "group": "Lightsabers",
     "damage": "2d8",

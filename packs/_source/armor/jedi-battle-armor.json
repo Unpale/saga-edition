@@ -2,7 +2,7 @@
   "_id": "sagaA7ea670f68b0",
   "name": "Jedi Battle Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-medium.svg",
   "system": {
     "armorType": "medium",
     "reflex": 5,

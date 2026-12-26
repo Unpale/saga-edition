@@ -87,7 +87,7 @@
       }
     ],
     "effects": [],
-    "description": "<p>Ability modifiers: +2 Con, +2 Int, -2 Dex, -2 Cha. Size: Small. Speed: 4 squares. Languages: Ugnaught. Conditional Bonus Feat: Skill Focus (Endurance) if trained in Endurance. Mechanical Savant: once per encounter, a Mechanics or Use Computer check that takes a standard action takes a swift action instead. Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show on the rolls they can affect.</p>",
+    "description": "<p>Ability modifiers: +2 Con, +2 Int, -2 Dex, -2 Cha. Size: Small. Speed: 4 squares. Languages: Ugnaught. Conditional Bonus Feat: Skill Focus (Endurance) if trained in Endurance. Mechanical Savant: once per encounter, a Mechanics or Use Computer check that takes a standard action takes a swift action instead. Other traits show on the rolls they can affect.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

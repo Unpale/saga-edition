@@ -41,7 +41,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a swift action, spend a Force Point to designate an opponent. Each round you may reroll your first attack against it and keep the better result.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a swift action, spend a Force Point to designate an opponent. Each round you may reroll your first attack against it and keep the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

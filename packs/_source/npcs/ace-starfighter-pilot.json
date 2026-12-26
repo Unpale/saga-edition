@@ -364,7 +364,7 @@
         "rules": [
           "missilesMiss"
         ],
-        "description": "<p>Piloting a Colossal or smaller vehicle, it gains +2 dodge bonus to Reflex Defense. A missile or torpedo attack on you that misses by 5 or more self-destructs.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+        "description": "<p>Piloting a Colossal or smaller vehicle, it gains +2 dodge bonus to Reflex Defense. A missile or torpedo attack on you that misses by 5 or more self-destructs.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -465,7 +465,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>On your turn designate an opponent: +1 dodge bonus to Reflex Defense against its attacks. You may switch opponents on any action. Lost whenever you lose your Dexterity bonus to Reflex Defense.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+        "description": "<p>On your turn designate an opponent: +1 dodge bonus to Reflex Defense against its attacks. You may switch opponents on any action. Lost whenever you lose your Dexterity bonus to Reflex Defense.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -551,7 +551,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, a full attack gains one extra attack, but all your attack rolls take -5 until your next turn. Can be taken again for a different weapon; Heavy Weapons also covers vehicle weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Choose an exotic weapon or weapon group you are proficient with. With it, a full attack gains one extra attack, but all your attack rolls take -5 until your next turn. Can be taken again for a different weapon; Heavy Weapons also covers vehicle weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -630,7 +630,7 @@
         "bonusTrainedSkills": 0,
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Gain +1 on ranged attack and damage rolls against targets within Point-Blank Range. Works with vehicle weapons, but a missile or torpedo's second attack roll after a miss does not benefit.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -668,7 +668,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -726,7 +726,7 @@
         "rules": [
           "starshipTactics"
         ],
-        "description": "<p>Add 1 + your Wisdom modifier (minimum 1) Starship Maneuvers to your suite; repeats allowed. Can be taken more than once. With Gunnery Specialist you can take it without the other prerequisites, but then pick only [Gunner] maneuvers.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Add 1 + your Wisdom modifier (minimum 1) Starship Maneuvers to your suite; repeats allowed. Can be taken more than once. With Gunnery Specialist you can take it without the other prerequisites, but then pick only [Gunner] maneuvers.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -785,7 +785,7 @@
         "rules": [
           "vehicularCombat"
         ],
-        "description": "<p>Once per round as a reaction while piloting a vehicle or starship, negate a weapon hit with a Pilot check against the attack roll. While piloting you are proficient with pilot-operated vehicle weapons.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+        "description": "<p>Once per round as a reaction while piloting a vehicle or starship, negate a weapon hit with a Pilot check against the attack roll. While piloting you are proficient with pilot-operated vehicle weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "reaction",
@@ -826,7 +826,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -864,7 +864,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -902,7 +902,7 @@
         "rules": [
           "weaponProficiency"
         ],
-        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p><p><em>Type the weapon group on this feat (for example Rifles). Attacks with weapons of that group then take no -5 penalty.</em></p>",
+        "description": "<p>Choose a weapon group (Simple, Pistols, Rifles, Lightsabers, Heavy including vehicle weapons, or Advanced Melee); you are proficient with all its weapons. Can be taken again for a different group; not for exotic weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -937,7 +937,7 @@
         "rules": [
           "elusiveDogfighter"
         ],
-        "description": "<p>In a dogfight, enemy pilots take -10 on attack rolls when you win the opposed Pilot check.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+        "description": "<p>In a dogfight, enemy pilots take -10 on attack rolls when you win the opposed Pilot check.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1149,7 +1149,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Once per day aboard a starship, add your class level to one attack roll, skill check or ability check, even after seeing the result.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+        "description": "<p>Once per day aboard a starship, add your class level to one attack roll, skill check or ability check, even after seeing the result.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1262,7 +1262,7 @@
         ],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>Roll twice for the opposed Pilot check to start a dogfight and keep the better result.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+        "description": "<p>Roll twice for the opposed Pilot check to start a dogfight and keep the better result.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1300,7 +1300,7 @@
           "starshipWeapons",
           "gravityAdapted"
         ],
-        "description": "<p>No attack penalty in low or zero gravity, no space sickness, and you are proficient with all starship weapons.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+        "description": "<p>No attack penalty in low or zero gravity, no space sickness, and you are proficient with all starship weapons.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1401,7 +1401,7 @@
         "modifiers": [],
         "grantedSkills": [],
         "rules": [],
-        "description": "<p>When you roll a natural 20 on an attack made aboard a starship, gain a temporary Force Point that lasts until the encounter ends.</p><p><em>Applied automatically, or shown on the chat card when it triggers.</em></p>",
+        "description": "<p>When you roll a natural 20 on an attack made aboard a starship, gain a temporary Force Point that lasts until the encounter ends.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1451,7 +1451,7 @@
         "rules": [
           "vehicularEvasion"
         ],
-        "description": "<p>A moving vehicle you pilot takes half damage from an area attack that hits and none from one that misses.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+        "description": "<p>A moving vehicle you pilot takes half damage from an area attack that hits and none from one that misses.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "forceTalent": false,
@@ -1471,7 +1471,7 @@
       "_id": "701a3d2cca69d0e2",
       "name": "Flight Suit",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-life-support.svg",
       "system": {
         "category": "Life Support",
         "implant": "",
@@ -1541,7 +1541,7 @@
       "_id": "a0decb43cacdcbbf",
       "name": "Blaster Pistol",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/saga-edition/icons/items/pistol.svg",
       "system": {
         "group": "Pistols",
         "damage": "3d6",
@@ -1624,7 +1624,7 @@
       "_id": "5d8aba9e08c7de95",
       "name": "Breath Mask",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-life-support.svg",
       "system": {
         "category": "Life Support",
         "implant": "",
@@ -1688,7 +1688,7 @@
       "_id": "f70c4b3c10d0adce",
       "name": "Comlink, Short-Range",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-comlink.svg",
       "system": {
         "category": "Communications",
         "implant": "",
@@ -1739,7 +1739,7 @@
       "_id": "ea8c16bc38bc0f3b",
       "name": "Field Kit",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-survival.svg",
       "system": {
         "category": "Survival",
         "implant": "",
@@ -1797,7 +1797,7 @@
       "_id": "e9d3db2a7ce60b39",
       "name": "Fusion Lantern",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-detection.svg",
       "system": {
         "category": "Detection and Surveillance",
         "implant": "",

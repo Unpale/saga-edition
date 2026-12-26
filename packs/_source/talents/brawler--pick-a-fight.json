@@ -77,7 +77,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>During the surprise round, you and allies within 6 squares gain +1 morale bonus on attack rolls. For the rest of the encounter you keep it against any target your side damaged in the surprise round.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>During the surprise round, you and allies within 6 squares gain +1 morale bonus on attack rolls. For the rest of the encounter you keep it against any target your side damaged in the surprise round.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When an opponent uses Aim to negate your cover, make a Stealth check opposed by its Initiative check; on a success you keep your cover.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When an opponent uses Aim to negate your cover, make a Stealth check opposed by its Initiative check; on a success you keep your cover.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

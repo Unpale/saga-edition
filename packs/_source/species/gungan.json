@@ -81,9 +81,9 @@
         "skillUse": "swim-swim"
       },
       {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Hold Breath: no checks needed for 25 x Constitution score rounds",
+        "target": "breath.times",
+        "value": 24,
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -98,7 +98,7 @@
         "used": 0,
         "when": [],
         "action": "",
-        "skillUse": "endurance-hold-breath"
+        "skillUse": ""
       },
       {
         "target": "defense.reflex",
@@ -149,7 +149,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Gunganese, Basic.</p><p>Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Hold Breath: may hold breath for 25 x Constitution score rounds before Endurance checks are needed. Lightning Reflexes: +2 species bonus to Reflex Defense. Low-Light Vision: ignores concealment (not total) from darkness. Weapon Familiarity: treats the atlatl, cesta and electropole as simple melee weapons.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Gunganese, Basic.</p><p>Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Hold Breath: may hold breath for 25 x Constitution score rounds before Endurance checks are needed. Lightning Reflexes: +2 species bonus to Reflex Defense. Low-Light Vision: ignores concealment (not total) from darkness. Weapon Familiarity: treats the atlatl, cesta and electropole as simple melee weapons.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -2,7 +2,7 @@
   "_id": "sagaEffa70efb9f2",
   "name": "Rhen-Orm Biocomputer",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-cybernetics.svg",
   "system": {
     "category": "Cybernetics",
     "implant": "cybernetic",

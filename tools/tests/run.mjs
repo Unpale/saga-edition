@@ -17,7 +17,7 @@ const sys = path.resolve(here, "../..");
 const app = process.argv[2] ?? "";
 const NEEDS_APP = { "veh.mjs": f => [sys, app], "filecheck.cjs": f => [app] };
 // Known to be out of date: what they expect was true when they were written and is not any more.
-const STALE = new Set(["drd.mjs", "p6test.mjs"]);
+const STALE = new Set(["p6test.mjs"]);
 
 let bad = 0;
 for ( const file of fs.readdirSync(here).filter(f => /\.(mjs|cjs)$/.test(f) && (f !== "run.mjs")).sort() ) {

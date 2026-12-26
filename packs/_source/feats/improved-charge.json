@@ -48,7 +48,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>You can Charge without moving in a straight line and change direction to go around obstacles. Other Charge rules still apply.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>You can Charge without moving in a straight line and change direction to go around obstacles. Other Charge rules still apply.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

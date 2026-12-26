@@ -21,7 +21,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once an encounter, when an attack or Force power damages you, one follower makes an attack at once against whoever did it. Until your next turn, each time you are damaged again another follower may attack that attacker.</p><p><em>An order on the Followers tab. Once given, it can be given again to your other followers until your next turn.</em></p>",
+    "description": "<p>Once an encounter, when an attack or Force power damages you, one follower makes an attack at once against whoever did it. Until your next turn, each time you are damaged again another follower may attack that attacker.</p><p><em>Once given, it can be given again to your other followers until your next turn.</em></p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

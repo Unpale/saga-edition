@@ -21,7 +21,7 @@
       "Armor Proficiency (Armored Space Suit)"
     ],
     "rules": [],
-    "description": "<p>You can use armored space suits as if you had Armor Proficiency (Heavy).</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>You can use armored space suits as if you had Armor Proficiency (Heavy).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

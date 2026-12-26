@@ -65,7 +65,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you damage a target with a non-area ranged attack, as a swift action name an ally in sight; the target is flat-footed against that ally's first attack before your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you damage a target with a non-area ranged attack, as a swift action name an ally in sight; the target is flat-footed against that ally's first attack before your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

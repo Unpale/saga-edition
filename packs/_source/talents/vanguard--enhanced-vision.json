@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Searching for hidden enemies with Perception takes a swift action instead of a standard action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Searching for hidden enemies with Perception takes a swift action instead of a standard action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

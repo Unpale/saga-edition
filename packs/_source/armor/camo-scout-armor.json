@@ -2,7 +2,7 @@
   "_id": "sagaAe3a00731782",
   "name": "Camo Scout Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-medium.svg",
   "system": {
     "armorType": "medium",
     "reflex": 6,

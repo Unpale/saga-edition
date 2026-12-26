@@ -2,7 +2,7 @@
   "_id": "sagaW7547aefb69d",
   "name": "Miniature Proton Torpedo Launcher",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/launcher.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "6d10",

@@ -2,7 +2,7 @@
   "_id": "sagaW42bbc0ec9d3",
   "name": "Vibrorapier",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/sword.svg",
   "system": {
     "group": "Advanced Melee Weapons",
     "damage": "2d6",

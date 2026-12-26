@@ -31,7 +31,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>A creature using a Mind-Affecting effect against your Will Defense rolls twice and takes the lower result.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>A creature using a Mind-Affecting effect against your Will Defense rolls twice and takes the lower result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

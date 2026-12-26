@@ -71,7 +71,7 @@
         "modifiers": []
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Wis. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Basic, Chadra-Fan.</p><p>Darkvision: ignores concealment and total concealment from darkness, but sees no colors in total darkness. Heightened Awareness: may reroll any Perception check, keeping the second result. Quality Repairs: droids or devices it Repairs or Jury-Rigs with Mechanics regain an extra 1d8 hit points.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Wis. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Basic, Chadra-Fan.</p><p>Darkvision: ignores concealment and total concealment from darkness, but sees no colors in total darkness. Heightened Awareness: may reroll any Perception check, keeping the second result. Quality Repairs: droids or devices it Repairs or Jury-Rigs with Mechanics regain an extra 1d8 hit points.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

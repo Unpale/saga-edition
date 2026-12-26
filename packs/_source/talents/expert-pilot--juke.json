@@ -21,7 +21,7 @@
     "rules": [
       "juke"
     ],
-    "description": "<p>When flying defensively, negate a weapon hit with Vehicular Combat one extra time per round.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>When flying defensively, negate a weapon hit with Vehicular Combat one extra time per round.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

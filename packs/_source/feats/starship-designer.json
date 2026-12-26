@@ -48,7 +48,7 @@
     "rules": [
       "starshipDesigner"
     ],
-    "description": "<p>Design a starship: at least 30 days and a DC 25 Mechanics check, +1 DC and +1 day per 100,000 credits beyond the first. Starship modifications are never nonstandard. Custom modifications cost 5,000 credits x size modifier at DC 25, +5 DC and +10,000 credits per earlier customization, at most three per system.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Design a starship: at least 30 days and a DC 25 Mechanics check, +1 DC and +1 day per 100,000 credits beyond the first. Starship modifications are never nonstandard. Custom modifications cost 5,000 credits x size modifier at DC 25, +5 DC and +10,000 credits per earlier customization, at most three per system.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

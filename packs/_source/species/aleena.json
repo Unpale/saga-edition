@@ -116,7 +116,7 @@
         "persistent": true
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Cha. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Aleena, Basic.</p><p>Energy Surge: once per encounter as a Swift Action, gains +2 on Dexterity-based skill checks and base speed 8 for rounds equal to its Constitution modifier (minimum 1); afterward moves -1 persistent step until it rests 10 minutes. Heightened Agility: may reroll Acrobatics checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Cha. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Aleena, Basic.</p><p>Energy Surge: once per encounter as a Swift Action, gains +2 on Dexterity-based skill checks and base speed 8 for rounds equal to its Constitution modifier (minimum 1); afterward moves -1 persistent step until it rests 10 minutes. Heightened Agility: may reroll Acrobatics checks, keeping the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

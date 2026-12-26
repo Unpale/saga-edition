@@ -23,7 +23,7 @@
       "surePower",
       "quickSystems"
     ],
-    "description": "<p>You automatically succeed on Mechanics checks to Reroute Power, and moving a vehicle you occupy +1 step on the condition track takes two swift actions instead of three.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>You automatically succeed on Mechanics checks to Reroute Power, and moving a vehicle you occupy +1 step on the condition track takes two swift actions instead of three.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",

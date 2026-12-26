@@ -37,7 +37,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter as a standard action, an ally within 6 squares may make one skill check this encounter using your skill modifier, except Use the Force. Can be taken more than once for extra uses.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter as a standard action, an ally within 6 squares may make one skill check this encounter using your skill modifier, except Use the Force. Can be taken more than once for extra uses.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

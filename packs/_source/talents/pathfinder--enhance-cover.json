@@ -39,7 +39,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, an ally in sight who has cover from enemies counts as having improved cover against them until your next turn, while it keeps that cover.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, an ally in sight who has cover from enemies counts as having improved cover against them until your next turn, while it keeps that cover.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

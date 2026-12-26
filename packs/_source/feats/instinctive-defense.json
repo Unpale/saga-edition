@@ -44,7 +44,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>On your turn, as a free action, spend a Force Point to gain +2 to all Defenses until the start of your next turn.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>On your turn, as a free action, spend a Force Point to gain +2 to all Defenses until the start of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

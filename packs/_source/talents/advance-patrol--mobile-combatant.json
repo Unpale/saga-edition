@@ -85,7 +85,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each: Evasive Assault (standard action attack; on damage gain +5 dodge to Reflex until your next turn ends), Expeditious Attack (standard action attack, then move half speed without provoking), Yielding Assault (when damaged, move half speed as a reaction; +2 on your next attack against that enemy).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each: Evasive Assault (standard action attack; on damage gain +5 dodge to Reflex until your next turn ends), Expeditious Attack (standard action attack, then move half speed without provoking), Yielding Assault (when damaged, move half speed as a reaction; +2 on your next attack against that enemy).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

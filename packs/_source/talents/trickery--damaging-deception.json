@@ -76,7 +76,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, make a Deception check against the Will Defense of a target in sight that understands you. On a success, an ally's next attack against it before your next turn deals 2 extra dice of damage.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, make a Deception check against the Will Defense of a target in sight that understands you. On a success, an ally's next attack against it before your next turn deals 2 extra dice of damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

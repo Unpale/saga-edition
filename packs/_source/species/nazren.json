@@ -44,7 +44,7 @@
         "steps": 1
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Dex, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Nazren.</p><p>Resilience: once per encounter, when damage equal to or above its damage threshold would move it down the condition track, moves 1 step fewer (minimum 0).</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, +2 Con, -2 Dex, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Nazren.</p><p>Resilience: once per encounter, when damage equal to or above its damage threshold would move it down the condition track, moves 1 step fewer (minimum 0).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

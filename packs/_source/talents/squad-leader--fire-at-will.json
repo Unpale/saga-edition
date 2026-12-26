@@ -21,7 +21,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a full-round action, you and one follower each make a ranged attack against a target in sight, both at -5.</p><p><em>An order on the Followers tab: it opens your attack, then the follower's.</em></p>",
+    "description": "<p>As a full-round action, you and one follower each make a ranged attack against a target in sight, both at -5.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

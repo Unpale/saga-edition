@@ -61,7 +61,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Chagri.</p><p>Breathe Underwater: cannot drown in water. Low-Light Vision: ignores concealment (not total) from darkness. Radiation Resistance: +5 species bonus to Fortitude Defense against radiation.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Chagri.</p><p>Breathe Underwater: cannot drown in water. Low-Light Vision: ignores concealment (not total) from darkness. Radiation Resistance: +5 species bonus to Fortitude Defense against radiation.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

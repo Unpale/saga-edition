@@ -2,7 +2,7 @@
   "_id": "sagaEcf29be17088",
   "name": "Mesh Tape",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-tools.svg",
   "system": {
     "category": "Tools",
     "implant": "",

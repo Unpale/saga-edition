@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+1 Force bonus on attack rolls with simple weapons.</p><p><em>Added automatically to rolls with weapons of that group.</em></p>",
+    "description": "<p>+1 Force bonus on attack rolls with simple weapons.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

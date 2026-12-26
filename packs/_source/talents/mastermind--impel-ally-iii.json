@@ -33,7 +33,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, spend three swift actions on consecutive turns to give one ally a standard action and a move action, used immediately when the last swift action is spent.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, spend three swift actions on consecutive turns to give one ally a standard action and a move action, used immediately when the last swift action is spent.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

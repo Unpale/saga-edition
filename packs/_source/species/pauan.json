@@ -65,7 +65,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, +2 Cha, -2 Str. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Utapese.</p><p>Authority: adds +1 to any insight or morale bonus it grants to itself or others. Conditional Bonus Feat: Skill Focus (Persuasion) if trained in Persuasion. Low-Light Vision: ignores concealment (not total) from darkness.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, +2 Cha, -2 Str. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Utapese.</p><p>Authority: adds +1 to any insight or morale bonus it grants to itself or others. Conditional Bonus Feat: Skill Focus (Persuasion) if trained in Persuasion. Low-Light Vision: ignores concealment (not total) from darkness.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

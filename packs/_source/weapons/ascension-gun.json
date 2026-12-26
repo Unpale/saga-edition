@@ -2,7 +2,7 @@
   "_id": "sagaW6c6f55e6a3a",
   "name": "Ascension Gun",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol.svg",
   "system": {
     "group": "Pistols",
     "damage": "3d8",
@@ -111,7 +111,8 @@
         "tetherSpeed": 12,
         "tetherRopes": 2,
         "action": "standard",
-        "tetherLifts": 720
+        "tetherLifts": 720,
+        "tetherMost": 2
       }
     ],
     "rules": [],

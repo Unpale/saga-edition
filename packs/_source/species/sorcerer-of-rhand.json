@@ -110,7 +110,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +4 Int, +2 Wis, -2 Str, -2 Dex, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, plus three bonus languages chosen at 1st level.</p><p>May hover instead of walking. Beastly Traits: two traits tied to the dark side, created with GM approval or chosen from the Creature Generator. Bonus Feat: Force Sensitivity. Dark-Infused: bonus Force Training feat; half its powers must have the [Dark Side] descriptor and none the [Light Side] descriptor. Repulsive Appearance: may reroll Persuasion checks to Intimidate, keeping the better result, and has +5 Will Defense against Persuasion.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +4 Int, +2 Wis, -2 Str, -2 Dex, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, plus three bonus languages chosen at 1st level.</p><p>May hover instead of walking. Beastly Traits: two traits tied to the dark side, created with GM approval or chosen from the Creature Generator. Bonus Feat: Force Sensitivity. Dark-Infused: bonus Force Training feat; half its powers must have the [Dark Side] descriptor and none the [Light Side] descriptor. Repulsive Appearance: may reroll Persuasion checks to Intimidate, keeping the better result, and has +5 Will Defense against Persuasion.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

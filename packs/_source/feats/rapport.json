@@ -27,7 +27,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you Aid Another, the character you assist gains an extra +2 insight bonus on that skill check or attack roll. Does not stack with the Noble's Coordinate talent.</p><p><em>Applied automatically to the help you give.</em></p>",
+    "description": "<p>When you Aid Another, the character you assist gains an extra +2 insight bonus on that skill check or attack roll. Does not stack with the Noble's Coordinate talent.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

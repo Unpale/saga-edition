@@ -99,7 +99,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Sy Bisti, Vagaari.</p><p>Bioknowledge: may reroll Knowledge (Life Sciences) and Treat Injury checks, keeping the second result. Conditional Bonus Feat: Skill Focus (Deception) if trained in Deception. Frightening Visage: may reroll Persuasion checks to Intimidate, keeping the better result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Sy Bisti, Vagaari.</p><p>Bioknowledge: may reroll Knowledge (Life Sciences) and Treat Injury checks, keeping the second result. Conditional Bonus Feat: Skill Focus (Deception) if trained in Deception. Frightening Visage: may reroll Persuasion checks to Intimidate, keeping the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -2,7 +2,7 @@
   "_id": "sagaW20b6cb077f2",
   "name": "Claws",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d6",

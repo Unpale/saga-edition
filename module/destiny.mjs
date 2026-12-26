@@ -78,7 +78,9 @@ export function destinyContext(actor) {
   const isGM = game.user.isGM;
   const s = actor.system;
   const fp = n => n ? [D("forcePoints", { points: `${n > 0 ? "+" : ""}${n}` })] : [];
-  const fulfilledLines = item => item.system.heirloom ? [game.i18n.format("SAGA.Heirloom.kept", { item: item.system.heirloom })] : [item.system.fulfilledText, ...(item.system.modifiers ?? []).map(m => describeModifier(
+  // (Before it is fulfilled no score is chosen yet: where a text says what is given, the scores it starts from are not listed.)
+  const settled = item => (item.system.modifiers ?? []).filter(m => (item.system.status === "fulfilled") || !item.system.fulfilledText || !m.target.startsWith("score."));
+  const fulfilledLines = item => item.system.heirloom ? [game.i18n.format("SAGA.Heirloom.kept", { item: item.system.heirloom })] : [item.system.fulfilledText, ...settled(item).map(m => describeModifier(
     (m.target === "skill.@chosen" && item.system.chosenSkill) ? { ...m, target: `skill.${item.system.chosenSkill}` } : m, labelFor)),
     ...fp(item.system.fulfilledForcePoints), ...(item.system.fulfilledDarkSide ? [D("darkSideRises")] : [])].filter(Boolean);
   const running = role => actor.effects.some(effect => effect.active && (effect.flags?.[ID]?.destiny === role));
@@ -356,6 +358,14 @@ async function takeInstead({ note, actor }) {
   return true;
 }
 
+/** A window where one thing of several is chosen ("use"): its button is shut until one is, and a list that belongs to one of them (data-for) shows with it. */
+export function choosesFirst(root) {
+  const button = root.querySelector('button[data-action="ok"]'), radios = [...root.querySelectorAll('input[name="use"]')];
+  const sort = () => { const at = radios.find(r => r.checked)?.value ?? ""; button.disabled = !at; for ( const row of root.querySelectorAll("[data-for]") ) row.hidden = row.dataset.for !== at; };
+  for ( const radio of radios ) radio.addEventListener("change", sort);
+  sort();
+}
+
 export async function spendDestinyPoint(actor, { rollCrit = null } = {}) {
   const { active } = destiniesOf(actor);
   const have = actor.system.destinyPoints?.value ?? 0;
@@ -368,22 +378,22 @@ export async function spendDestinyPoint(actor, { rollCrit = null } = {}) {
   // Bound to a ship and aboard it: what a Destiny Point can do for the ship, by the stations held.
   const on = active.system.shipUses ? (await import("./vehicle.mjs")).aboard(actor) : null;
   const ship = (on && (!active.system.linkedShip || (active.system.linkedShip === on.vehicle.uuid))) ? { vehicle: on.vehicle, roles: on.stations.map(st => st.role) } : null;
-  const option = (value, off = false, extra = "") => `<label class="saga-tick mode${off ? " off" : ""}"><input type="radio" name="use" value="${value}"${off ? " disabled" : ""}><span>${escape(D(`use.${value}`))}<small>${escape(D(`hint.${value}`))}</small>${extra}</span></label>`;
+  const option = (value, off = false, extra = "") => `<label class="saga-tick mode${off ? " off" : ""}" data-tooltip="${escape(D(`hint.${value}`))}"><input type="radio" name="use" value="${value}"${off ? " disabled" : ""}><span>${escape(D(`use.${value}`))}${extra}</span></label>`;
   // What has hit them, and what somebody within their reach was just dealt. (The GM may go past the reach.)
   const said = recent(fightOf(actor)), hits = hitsOn(said, actor.uuid, (actor.token ? [actor.token] : actor.getActiveTokens(false, true)).map(t => `${t.parent.id}.${t.id}`));
   const reach = reachOf(actor), farFrom = m => apart(actor, fromUuidSync(m.flags[ID].undo.actor)) ?? 0, hurt = hurtOthers(said, actor.uuid).filter(m => fromUuidSync(m.flags[ID].undo.actor) && (game.user.isGM || (farFrom(m) <= reach)));
   const hitWords = m => ({ attack: m.flags[ID].roll.card.title || m.flags[ID].roll.name, name: fromUuidSync(m.flags[ID].roll.actor)?.name ?? m.speaker?.alias ?? "" });
   const hurtWords = m => ({ name: fromUuidSync(m.flags[ID].undo.actor)?.name ?? "", amount: m.flags[ID].dealt.amount });
-  const which = (name, label, rows) => rows.length ? `<div class="form-group"><label>${escape(D(label))}</label><div class="form-fields"><select name="${name}">${rows.map(row => `<option value="${row.id}">${escape(row.text)}</option>`).join("")}</select></div></div>` : "";
+  const which = (name, label, rows, use) => rows.length ? `<div class="form-group" data-for="${use}"><label>${escape(D(label))}</label><div class="form-fields"><select name="${name}">${rows.map(row => `<option value="${row.id}">${escape(row.text)}</option>`).join("")}</select></div></div>` : "";
   const content = `<div class="saga-roll-dialog">
     <p class="hint">${escape(D("spendHint", { points: have }))}</p>
     ${option("crit")}
-    ${weapons.length ? `<div class="form-group"><label>${escape(D("critWith"))}</label><div class="form-fields"><select name="weapon"><option value="">${escape(D("critNone"))}</option>${weapons.map(w => `<option value="${w.id}">${escape(w.name)}</option>`).join("")}</select></div></div>` : ""}
+    ${weapons.length ? `<div class="form-group" data-for="crit"><label>${escape(D("critWith"))}</label><div class="form-fields"><select name="weapon"><option value="">${escape(D("critNone"))}</option>${weapons.map(w => `<option value="${w.id}">${escape(w.name)}</option>`).join("")}</select></div></div>` : ""}
     ${option("miss", !hits.length)}
-    ${which("hit", "missWhich", hits.map(m => ({ id: m.id, text: D("missRow", hitWords(m)) })))}
+    ${which("hit", "missWhich", hits.map(m => ({ id: m.id, text: D("missRow", hitWords(m)) })), "miss")}
     ${option("turn", !mine || acted, (mine && acted) ? `<small>${escape(D("turnUsed"))}</small>` : "")}
     ${option("shield", !hurt.length)}
-    ${which("hurt", "shieldWhich", hurt.map(m => ({ id: m.id, text: D("shieldRow", hurtWords(m)) })))}
+    ${which("hurt", "shieldWhich", hurt.map(m => ({ id: m.id, text: D("shieldRow", hurtWords(m)) })), "shield")}
     ${option("power")}
     ${option("force")}
     ${option("other")}
@@ -391,6 +401,7 @@ export async function spendDestinyPoint(actor, { rollCrit = null } = {}) {
   </div>`;
   const picked = await foundry.applications.api.DialogV2.prompt({
     window: { title: D("spendTitle"), icon: "fa-solid fa-star" }, classes: ["saga", "saga-roll-window"], position: { width: 440 }, content,
+    render: (event, dialog) => choosesFirst(dialog.element),
     ok: { label: D("spendButton"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object },
     rejectClose: false
   });

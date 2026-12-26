@@ -54,7 +54,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Miralukese (reads and writes through Force Sight).</p><p>Conditional Bonus Feat: Force Training if trained in Use the Force. Force Sight: blind but perceives through the Force; no blindness penalties near living things, can read and write, ignores darkness as with darkvision, and ignores Perception penalties from cover and concealment (not total). Creatures invisible to the Force, and anything in Force-dampened areas, have total concealment from it. Total cover does not raise its Sense Surroundings DC.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Miralukese (reads and writes through Force Sight).</p><p>Conditional Bonus Feat: Force Training if trained in Use the Force. Force Sight: blind but perceives through the Force; no blindness penalties near living things, can read and write, ignores darkness as with darkvision, and ignores Perception penalties from cover and concealment (not total). Creatures invisible to the Force, and anything in Force-dampened areas, have total concealment from it. Total cover does not raise its Sense Surroundings DC.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

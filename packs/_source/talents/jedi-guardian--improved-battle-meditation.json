@@ -64,7 +64,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Activate Battle Meditation as a swift action. Its range becomes 12 squares, and opponents within it take -1 on all attack rolls.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Activate Battle Meditation as a swift action. Its range becomes 12 squares, and opponents within it take -1 on all attack rolls.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

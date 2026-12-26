@@ -371,7 +371,7 @@
     "chosenDefense": "reflex",
     "modifiers": [],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> choose +2 to one ability and -2 to another. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>A Near-Human is a Human with one trait in place of either the bonus feat or the bonus trained skill, and one to three small physical differences (eyes, skin, hair, fingers and the like) that normally have no effect on play. Ability Adjustment: One ability score is 2 higher and another, also of the player's choice, 2 lower.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Which it keeps, the bonus feat or the bonus trained skill, is asked when it is dropped. Its choice of ability modifiers is asked when it is dropped, and can be changed on this sheet.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> choose +2 to one ability and -2 to another. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>A Near-Human is a Human with one trait in place of either the bonus feat or the bonus trained skill, and one to three small physical differences (eyes, skin, hair, fingers and the like) that normally have no effect on play. Ability Adjustment: One ability score is 2 higher and another, also of the player's choice, 2 lower.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

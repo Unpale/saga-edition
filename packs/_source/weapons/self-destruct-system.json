@@ -2,7 +2,7 @@
   "_id": "sagaW5429eb5e445",
   "name": "Self-Destruct System",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/grenade.svg",
   "system": {
     "group": "",
     "damage": "6d6",

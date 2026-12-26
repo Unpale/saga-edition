@@ -31,7 +31,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, return one Force power an ally within 6 squares and in sight has spent to that ally's Force power suite.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, return one Force power an ally within 6 squares and in sight has spent to that ally's Force power suite.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

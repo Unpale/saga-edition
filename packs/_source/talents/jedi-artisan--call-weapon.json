@@ -52,7 +52,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Use Move Light Object to call a lightsaber you built that is in sight to your hand and ignite it as a free action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Use Move Light Object to call a lightsaber you built that is in sight to your hand and ignite it as a free action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

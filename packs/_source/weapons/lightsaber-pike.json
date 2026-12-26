@@ -2,7 +2,7 @@
   "_id": "sagaWa26045da653",
   "name": "Lightsaber Pike",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/lightsaber-pike.svg",
   "system": {
     "group": "Lightsabers",
     "damage": "2d8",

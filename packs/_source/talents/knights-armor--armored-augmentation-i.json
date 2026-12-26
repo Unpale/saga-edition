@@ -6,7 +6,7 @@
   "system": {
     "tree": "Knight's Armor",
     "prerequisites": [],
-    "requirements": "Armor Proficiency with your armor",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -36,14 +36,15 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a swift action, spend a Force Point to add your armor's Reflex Defense bonus to your damage threshold until the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a swift action, spend a Force Point to add your armor's Reflex Defense bonus to your damage threshold until the encounter ends.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "",
     "action": "swift",
     "actionTimes": 1,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needArmor": "proficient"
   },
   "effects": [],
   "folder": null,

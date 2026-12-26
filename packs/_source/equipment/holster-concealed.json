@@ -2,7 +2,7 @@
   "_id": "sagaEb50411e1a4c",
   "name": "Holster (Concealed)",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-accessories.svg",
   "system": {
     "category": "Weapon and Armor Accessories",
     "implant": "",

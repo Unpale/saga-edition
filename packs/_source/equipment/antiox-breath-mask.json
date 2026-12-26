@@ -2,7 +2,7 @@
   "_id": "sagaEantioxMask1",
   "name": "Antiox Breath Mask",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-life-support.svg",
   "system": {
     "category": "Life Support",
     "implant": "",

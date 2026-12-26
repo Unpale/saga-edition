@@ -2,7 +2,7 @@
   "_id": "sagaE77d30fdb785",
   "name": "Subcutaneous Comlink",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-cybernetics.svg",
   "system": {
     "category": "Advanced Cybernetics",
     "implant": "cybernetic",

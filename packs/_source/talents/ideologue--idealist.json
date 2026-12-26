@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Add your Charisma modifier instead of your Wisdom modifier to Will Defense.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Add your Charisma modifier instead of your Wisdom modifier to Will Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

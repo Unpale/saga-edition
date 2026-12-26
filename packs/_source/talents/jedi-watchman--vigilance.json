@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, an adjacent ally gains +1 deflection to Reflex Defense while you stay adjacent. Change the ally as a swift action.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, an adjacent ally gains +1 deflection to Reflex Defense while you stay adjacent. Change the ally as a swift action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

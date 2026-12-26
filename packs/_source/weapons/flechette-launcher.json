@@ -2,7 +2,7 @@
   "_id": "sagaW81eb4ee4007",
   "name": "Flechette Launcher",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/scattergun.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",

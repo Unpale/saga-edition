@@ -2,7 +2,7 @@
   "_id": "sagaWb8e1cb38e29",
   "name": "Stun Baton",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/baton.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d6",

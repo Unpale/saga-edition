@@ -36,7 +36,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you begin your turn adjacent to an ally, gain bonus hit points equal to your heroic level until the encounter ends. Does not stack.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you begin your turn adjacent to an ally, gain bonus hit points equal to your heroic level until the encounter ends. Does not stack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

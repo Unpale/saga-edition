@@ -60,7 +60,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Reduce the penalty for multiple attacks with advanced melee weapons in a full attack by 2. Can be taken more than once; each time reduces it by 2 more.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Reduce the penalty for multiple attacks with advanced melee weapons in a full attack by 2. Can be taken more than once; each time reduces it by 2 more.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

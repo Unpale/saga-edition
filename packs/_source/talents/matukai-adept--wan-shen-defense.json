@@ -55,7 +55,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action with a wan-shen in hand, gain +1 deflection bonus to Reflex Defense against melee attacks until your next turn. Not while flat-footed or unaware. Can be taken up to three times.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action with a wan-shen in hand, gain +1 deflection bonus to Reflex Defense against melee attacks until your next turn. Not while flat-footed or unaware. Can be taken up to three times.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

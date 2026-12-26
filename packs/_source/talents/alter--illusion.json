@@ -50,7 +50,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, spend a Force Point to create an illusion and make a Use the Force check; viewers whose Will Defense it exceeds believe it until they interact with it. Lasts minutes equal to your heroic level. Size penalties: -1 Huge, -2 Gargantuan, -5 Colossal, -10 Colossal (Frigate) or larger. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, spend a Force Point to create an illusion and make a Use the Force check; viewers whose Will Defense it exceeds believe it until they interact with it. Lasts minutes equal to your heroic level. Size penalties: -1 Huge, -2 Gargantuan, -5 Colossal, -10 Colossal (Frigate) or larger. Mind-affecting.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

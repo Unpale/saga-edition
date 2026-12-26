@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Droid or Cyborg Hybrid",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -22,14 +22,15 @@
     "rules": [
       "shieldSurge"
     ],
-    "description": "<p>As a reaction when your vehicle takes damage above its Shield Rating, reduce that damage by up to the remaining SR, losing 1 SR per point reduced. No Recharge Shields for a full round afterwards. Needs a Scomp link or similar data link.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "description": "<p>As a reaction when your vehicle takes damage above its Shield Rating, reduce that damage by up to the remaining SR, losing 1 SR per point reduced. No Recharge Shields for a full round afterwards. Needs a Scomp link or similar data link.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "reaction",
     "actionTimes": 1,
     "needSkills": [
       "mechanics"
-    ]
+    ],
+    "needBody": "droidOrCyborg"
   },
   "effects": [],
   "folder": null,

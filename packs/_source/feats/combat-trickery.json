@@ -42,7 +42,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Spend two swift actions on the same turn to make a Deception check against a target's Will Defense. On a success the target is flat-footed against your next attack made before the end of your next turn. Spend a Force Point to extend this until the end of the encounter.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Spend two swift actions on the same turn to make a Deception check against a target's Will Defense. On a success the target is flat-footed against your next attack made before the end of your next turn. Spend a Force Point to extend this until the end of the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",

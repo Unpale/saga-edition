@@ -41,7 +41,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>You may use your Charisma modifier instead of your Wisdom modifier for Will Defense.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>You may use your Charisma modifier instead of your Wisdom modifier for Will Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -22,7 +22,7 @@
     "rules": [
       "chargeGoesOn"
     ],
-    "description": "<p>After you charge, you may still take swift actions, reactions and free actions before your turn ends.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>After you charge, you may still take swift actions, reactions and free actions before your turn ends.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",

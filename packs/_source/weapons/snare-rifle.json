@@ -2,7 +2,7 @@
   "_id": "sagaWce30e51a7da",
   "name": "Snare Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "",
@@ -75,7 +75,11 @@
         "addTo": "",
         "text": "Snared by {source}: escape with a DC 15 Acrobatics check or break free with a DC 20 Strength check.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "landed",
+        "asks": true,
+        "holds": "grab",
+        "holdDc": 15
       }
     ],
     "rules": [],

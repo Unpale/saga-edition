@@ -36,7 +36,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Gain an akk dog follower, made with any of the follower templates. It has the Power Attack feat, and a Force power of yours that targets you can target it instead. It counts toward your number of followers.</p><p><em>Followers are recruited on the Followers tab. The choice of target is a reminder on the rolls.</em></p>",
+    "description": "<p>Gain an akk dog follower, made with any of the follower templates. It has the Power Attack feat, and a Force power of yours that targets you can target it instead. It counts toward your number of followers.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

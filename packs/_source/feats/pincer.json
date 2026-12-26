@@ -9,7 +9,7 @@
       "Pin"
     ],
     "grantsFeats": [],
-    "requirements": "A Claw or Hand Appendage",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -40,7 +40,10 @@
     "action": "swift",
     "actionTimes": 1,
     "minBab": 1,
-    "needBody": "droid"
+    "needBody": "droid",
+    "needSystems": [
+      "Claw | Hand"
+    ]
   },
   "effects": [],
   "folder": null,

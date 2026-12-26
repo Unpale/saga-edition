@@ -30,7 +30,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you make an area attack with a proficient weapon on autofire, targets in the area lose all dodge and deflection bonuses to Reflex Defense against it.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When you make an area attack with a proficient weapon on autofire, targets in the area lose all dodge and deflection bonuses to Reflex Defense against it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

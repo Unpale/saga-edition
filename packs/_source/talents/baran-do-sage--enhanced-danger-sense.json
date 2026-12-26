@@ -50,7 +50,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+10 on Perception checks to avoid surprise. Spend a Force Point to act in the surprise round even if surprised.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+10 on Perception checks to avoid surprise. Spend a Force Point to act in the surprise round even if surprised.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

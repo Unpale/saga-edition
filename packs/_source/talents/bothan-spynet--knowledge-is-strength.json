@@ -63,7 +63,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, make a Knowledge (Galactic Lore) check against DC 15 + a target's CL. On success you gain +2 morale bonus on attack rolls against it for the encounter.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a swift action, make a Knowledge (Galactic Lore) check against DC 15 + a target's CL. On success you gain +2 morale bonus on attack rolls against it for the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -54,7 +54,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Aboard a vehicle, spend a Force Point as a reaction to it taking damage and make a Use the Force check; reduce the damage by the result, after DR and SR.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Aboard a vehicle, spend a Force Point as a reaction to it taking damage and make a Use the Force check; reduce the damage by the result, after DR and SR.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

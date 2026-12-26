@@ -77,7 +77,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a move action, make a disarm attack with +10 to take a held, carried or worn object from an adjacent target. On success you hold the object. The target always knows.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a move action, make a disarm attack with +10 to take a held, carried or worn object from an adjacent target. On success you hold the object. The target always knows.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -33,7 +33,8 @@
         "dc": 16,
         "requires": "",
         "text": "As a reaction, grabs something solid and is not moved further; only if something stable is within reach.",
-        "ends": false
+        "ends": false,
+        "cuts": "move"
       }
     ],
     "special": "",

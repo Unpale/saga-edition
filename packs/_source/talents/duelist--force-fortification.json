@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a reaction, spend a Force Point to turn a critical hit against you into a normal hit, even if you already spent a Force Point this round.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>As a reaction, spend a Force Point to turn a critical hit against you into a normal hit, even if you already spent a Force Point this round.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

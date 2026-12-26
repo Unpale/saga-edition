@@ -2,7 +2,7 @@
   "_id": "sagaA3f9d7c87281",
   "name": "AV-1S Scout Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-medium.svg",
   "system": {
     "armorType": "medium",
     "reflex": 7,

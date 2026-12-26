@@ -2,7 +2,7 @@
   "_id": "sagaW7ac760d1014",
   "name": "Knife",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/knife.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d4",

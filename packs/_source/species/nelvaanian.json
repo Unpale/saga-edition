@@ -36,28 +36,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "skill.survival",
-        "value": 0,
-        "condition": "Scent: no penalty from poor visibility",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "skillUse": "survival-track"
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Shadow Swiftness",
@@ -70,7 +49,7 @@
         "text": "{source} began its turn concealed from you or unnoticed by you: its movement provokes no attack of opportunity from you this turn."
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Nelvaanese.</p><p>Low-Light Vision: ignores concealment (not total) from darkness. Primitive: does not get Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats. Scent: within 10 squares ignores concealment and cover for Perception and takes no poor-visibility penalty when tracking. Shadow Swiftness: if it starts its turn with concealment from a target or unnoticed by it, moving through that target's threatened area provokes no attacks of opportunity this turn.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Int. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Nelvaanese.</p><p>Low-Light Vision: ignores concealment (not total) from darkness. Primitive: does not get Weapon Proficiency (Pistols, Rifles or Heavy Weapons) as starting feats. Scent: within 10 squares ignores concealment and cover for Perception and takes no poor-visibility penalty when tracking. Shadow Swiftness: if it starts its turn with concealment from a target or unnoticed by it, moving through that target's threatened area provokes no attacks of opportunity this turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -46,7 +46,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, instead of the Seize the Moment swift action, attack the damaged foe. If a ranged attack damages it, add your damage to your ally's as one attack for damage reduction, shields and damage threshold.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, instead of the Seize the Moment swift action, attack the damaged foe. If a ranged attack damages it, add your damage to your ally's as one attack for damage reduction, shields and damage threshold.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

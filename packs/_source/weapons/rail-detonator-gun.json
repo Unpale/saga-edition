@@ -2,7 +2,7 @@
   "_id": "sagaW1fab97a86a6",
   "name": "Rail Detonator Gun",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/launcher.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",

@@ -60,7 +60,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>With proficient rifles: you can Brace a Blaster Carbine on autofire, the Blaster Rifle counts as Accurate, Heavy Blaster Rifle damage dice become d12 instead of d10, and a Light Repeating Blaster counts as Medium instead of Large.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With proficient rifles: you can Brace a Blaster Carbine on autofire, the Blaster Rifle counts as Accurate, Heavy Blaster Rifle damage dice become d12 instead of d10, and a Light Repeating Blaster counts as Medium instead of Large.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

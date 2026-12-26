@@ -20,7 +20,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Choose a talent you qualify for from one of your classes. Once per day, after 6 hours of rest, swap one of your talents for it; the swapped-out talent cannot be a prerequisite for another talent you have. Swap back after another 6 hours of rest.</p><p><em>Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Choose a talent you qualify for from one of your classes. Once per day, after 6 hours of rest, swap one of your talents for it; the swapped-out talent cannot be a prerequisite for another talent you have. Swap back after another 6 hours of rest.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

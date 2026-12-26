@@ -2,7 +2,7 @@
   "_id": "sagaA582baa1ae19",
   "name": "Sandtrooper Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-light.svg",
   "system": {
     "armorType": "light",
     "reflex": 6,

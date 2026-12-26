@@ -66,7 +66,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Vahla.</p><p>Bonus Feat: Force Sensitivity at 1st level. Dark Side Stigma: must spend 2 Force Points, not 1, to lower its Dark Side Score by 1. Heightened Agility: may reroll Acrobatics checks, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Vahla.</p><p>Bonus Feat: Force Sensitivity at 1st level. Dark Side Stigma: must spend 2 Force Points, not 1, to lower its Dark Side Score by 1. Heightened Agility: may reroll Acrobatics checks, keeping the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

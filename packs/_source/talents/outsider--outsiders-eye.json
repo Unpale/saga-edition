@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a standard action, make a DC 20 Perception check. On success learn one defense of a character or vehicle in sight, or who in sight has the lowest or highest hit points or condition track position.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a standard action, make a DC 20 Perception check. On success learn one defense of a character or vehicle in sight, or who in sight has the lowest or highest hit points or condition track position.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

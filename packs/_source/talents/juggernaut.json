@@ -12,7 +12,7 @@
     "rules": [
       "juggernaut"
     ],
-    "description": "<p>Armor you are proficient with does not reduce your speed, or the distance you can move when running.</p><p><em>Speed is applied automatically. Running distance is not tracked.</em></p>",
+    "description": "<p>Armor you are proficient with does not reduce your speed, or the distance you can move when running.</p>",
     "modifiers": [],
     "maxUses": 1,
     "usedCount": 0,

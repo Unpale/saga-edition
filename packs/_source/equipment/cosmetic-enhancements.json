@@ -2,7 +2,7 @@
   "_id": "sagaEb5934a0fe03",
   "name": "Cosmetic Enhancements",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-bio.svg",
   "system": {
     "category": "Bio-Implants",
     "implant": "bioImplant",

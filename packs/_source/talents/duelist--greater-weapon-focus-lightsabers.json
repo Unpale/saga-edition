@@ -39,7 +39,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+1 on melee attack rolls with lightsabers. Stacks with Weapon Focus.</p><p><em>Added automatically to rolls with weapons of that group.</em></p>",
+    "description": "<p>+1 on melee attack rolls with lightsabers. Stacks with Weapon Focus.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

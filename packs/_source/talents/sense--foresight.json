@@ -41,7 +41,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Spend a Force Point to reroll an Initiative check and keep the better result. A natural 20 on the reroll returns the Force Point.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Spend a Force Point to reroll an Initiative check and keep the better result. A natural 20 on the reroll returns the Force Point.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

@@ -2,7 +2,7 @@
   "_id": "sagaW2d8b042428c",
   "name": "Fira",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/sword.svg",
   "system": {
     "group": "Fira",
     "damage": "1d8",
@@ -51,27 +51,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "damage.melee",
-        "value": 0,
-        "condition": "with the Fira: if the attack beats both Reflex and Fortitude Defense of a living target, it takes half the damage again next round",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Grievous Wound",
@@ -85,7 +65,16 @@
         "addTo": "",
         "text": "Wounded by {source}'s Fira: you take half the damage of that hit again on the following round.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "damage",
+        "triggerDefense": "fortitude",
+        "targetNeeds": [
+          "living"
+        ],
+        "turnDamage": "floor(@damage / 2)",
+        "turnDamageType": "none",
+        "turnWhen": "start",
+        "turnOnce": true
       }
     ],
     "rules": [],

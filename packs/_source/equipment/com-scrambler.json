@@ -2,7 +2,7 @@
   "_id": "sagaE9c4105e1b96",
   "name": "Com Scrambler",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-comlink.svg",
   "system": {
     "category": "Communications",
     "implant": "",
@@ -35,7 +35,7 @@
     "modifiers": [],
     "effects": [],
     "rules": [],
-    "description": "<p>Backpack-mounted jammer that blocks all comlinks, HoloNet signals and droid remote receivers (friendly ones too) in a 20 km radius. Getting a signal in or out takes a Use Computer check opposed by the scrambler's Use Computer +10, repeated every minute.</p><p><em>Data types N/A.</em></p>",
+    "description": "<p>Backpack-mounted jammer that blocks all comlinks, HoloNet signals and droid remote receivers (friendly ones too) in a 20 km radius. Getting a signal in or out takes a Use Computer check opposed by the scrambler's Use Computer +10, repeated every minute.</p>",
     "stackable": false,
     "size": "small"
   },

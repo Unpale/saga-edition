@@ -2,7 +2,7 @@
   "_id": "sagaEc6e2e01f2ca",
   "name": "Plasma Bridge",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-survival.svg",
   "system": {
     "category": "Survival",
     "implant": "",

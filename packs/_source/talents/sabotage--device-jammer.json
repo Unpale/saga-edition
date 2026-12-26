@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a full-round action, pick a type of personal electronic equipment and make a DC 20 Mechanics check to build a jammer; such devices within 12 squares stop working for the encounter. Only one jammer active at a time.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a full-round action, pick a type of personal electronic equipment and make a DC 20 Mechanics check to build a jammer; such devices within 12 squares stop working for the encounter. Only one jammer active at a time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

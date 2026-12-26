@@ -42,7 +42,7 @@
       "persuasion"
     ],
     "rules": [],
-    "description": "<p>Use your Use the Force modifier in place of Persuasion, and count as trained in Persuasion.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Use your Use the Force modifier in place of Persuasion, and count as trained in Persuasion.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

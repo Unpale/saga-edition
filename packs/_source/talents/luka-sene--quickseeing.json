@@ -82,7 +82,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a free action on your turn, spend a Farseeing use and make a Use the Force check against a living creature within 12 squares. If it meets its Will Defense, gain +2 insight on attacks against it until the end of your turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a free action on your turn, spend a Farseeing use and make a Use the Force check against a living creature within 12 squares. If it meets its Will Defense, gain +2 insight on attacks against it until the end of your turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

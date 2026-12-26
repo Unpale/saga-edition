@@ -2,7 +2,7 @@
   "_id": "sagaA7282c434201",
   "name": "Heavy Powered Battle Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-heavy.svg",
   "system": {
     "armorType": "heavy",
     "reflex": 9,

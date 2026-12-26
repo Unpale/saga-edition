@@ -2,7 +2,7 @@
   "_id": "sagaW210c72ed197",
   "name": "Firelance Blaster Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",
@@ -44,7 +44,7 @@
     "modifiers": [],
     "effects": [],
     "rules": [],
-    "description": "<p>A light blaster rifle whose only special feature is its stronger stun setting (in its table statistics). Its power pack lasts 50 shots.</p>",
+    "description": "<p>A light blaster rifle whose only special feature is its stronger stun setting. Its power pack lasts 50 shots.</p>",
     "arc": false,
     "damageTypeAlt": "",
     "damageTypeMode": "",

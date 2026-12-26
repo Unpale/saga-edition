@@ -15,7 +15,7 @@
 import { squaresOf } from "./ground.mjs";
 import { SAGA } from "./config.mjs";
 import { actionFor } from "./modifiers.mjs";
-import { leaderOf, followersOf, ledOf, setLed, orderNeed, noteOrder, unwalk, movesFor, mayOrder, commandersOf, swiftsFor } from "./leading.mjs";
+import { entryFor, leaderOf, followersOf, ledOf, setLed, orderNeed, noteOrder, unwalk, movesFor, mayOrder, commandersOf, swiftsFor } from "./leading.mjs";
 
 const ID = "saga-edition";
 export const SLOTS = ["standard", "move", "swift"];
@@ -185,13 +185,14 @@ export function carryAction(from, to, { weapon = false, quickDraw = false, costs
 
 /**
  * What was used, and what for: kept beside the pool, to be shown and to be undone. Compares two states of it: each action
- * gone is written down, each one given back strikes out the last of its kind.
+ * gone is written down, each one given back strikes out the last of its kind. `back`: how what was done is put back when it is undone
+ * ({ id, item, to, set }: the item that was moved, where it went, and what of it to set as it was).
  */
-export function noted(was, now, what = "") {
+export function noted(was, now, what = "", back = null) {
   let log = [...(was.log ?? [])];
   for ( const slot of SLOTS ) {
     const n = (was[slot] ?? 0) - (now[slot] ?? 0);
-    for ( let i = 0; i < n; i++ ) log.push({ s: slot, w: what });
+    for ( let i = 0; i < n; i++ ) log.push({ s: slot, w: what, ...(back ? { b: back } : {}) });
     for ( let i = 0; i > n; i-- ) { const at = log.findLastIndex(l => l.s === slot); if ( at >= 0 ) log.splice(at, 1); }
   }
   return { ...now, log: log.slice(-12) };
@@ -277,13 +278,22 @@ export function actionLeft(actor, kind, times = 1) {
   return (!tracking() || !entry) ? true : spendAction(poolOf(entry), kind, times).ok;
 }
 
-/** An action that has to be there to take: with none left a player is refused, the GM is warned and may go on (it is then taken as `takeAction` takes it). */
+/**
+ * What the count of a turn says stands against something: the GM is told, a player asked whether to go on. The count informs, it does not enforce:
+ * a slip of it (a move taken back, a token moved by hand) must never keep anybody from what is theirs to do.
+ */
+export async function goOnAnyway(words) {
+  if ( game.user.isGM ) { ui.notifications.warn(words); return true; }
+  return !!(await foundry.applications.api.DialogV2.confirm({ window: { title: game.i18n.localize("SAGA.Turn.goOnTitle"), icon: "fa-solid fa-stopwatch" }, rejectClose: false,
+    content: `<p>${foundry.utils.escapeHTML(words)}</p><p>${game.i18n.localize("SAGA.Turn.goOn")}</p>` }));
+}
+
+/** An action that has to be there to take: with none left the GM is told, a player asked whether to go on (it is then taken as `takeAction` takes it). */
 export async function needAction(actor, kind, { times = 1, what = "", deed = "" } = {}) {
   if ( !["standard", "move", "swift", "fullRound"].includes(kind) ) return true;
   if ( !actionLeft(actor, kind, times) ) {
     const name = game.i18n.localize(`SAGA.Action.${kind}`);
-    ui.notifications.warn(game.i18n.format("SAGA.Turn.lacks", { name: actor.name, action: (times > 1) ? `${times} × ${name}` : name, what: what || actor.name }));
-    if ( !game.user.isGM ) return false;
+    if ( !(await goOnAnyway(game.i18n.format("SAGA.Turn.lacks", { name: actor.name, action: (times > 1) ? `${times} × ${name}` : name, what: what || actor.name }))) ) return false;
   }
   return takeAction(actor, kind, { times, what, deed });
 }
@@ -295,6 +305,33 @@ export function blockedFor(actor) {
   const state = SAGA.noActions.find(id => actor?.statuses?.has(id)) ?? (actor?.system?.helpless ? "helpless" : "");
   if ( state ) { const known = CONFIG.statusEffects.find(s => s.id === state), why = game.i18n.localize(known?.name ?? state); for ( const slot of SLOTS ) out[slot] ??= why; }
   return out;
+}
+
+/** Whether a creature is in a fight under way (a follower is in its leader's). */
+export const inFight = actor => [game.combat, ...(game.combats ?? [])].some(c => c?.started && !!entryFor(c, actor));
+
+/** What a creature is in that lets it do nothing at all: dead, unconscious, shut down (its word). "" when it may act. */
+export function outCold(actor) {
+  const state = ["dead", "unconscious", "shutDown"].find(id => actor?.statuses?.has?.(id));
+  return state ? game.i18n.localize(CONFIG.statusEffects.find(s => s.id === state)?.name ?? state) : "";
+}
+/** Out cold, it neither attacks nor uses a skill: a player is refused, the GM is told and may go on. */
+export function mayAct(actor) {
+  const state = outCold(actor);
+  if ( state ) ui.notifications.warn(game.i18n.format("SAGA.Turn.outCold", { name: actor.name, state }));
+  return !state || game.user.isGM;
+}
+
+/**
+ * In a fight under way and not on its turn, with nothing that lets it act now: no action lent to it, none readied or just taken so, and no
+ * commander of its own whose turn it is. (With the actions of a turn not counted, nobody asks.)
+ */
+export function outOfTurn(actor) {
+  if ( !tracking() || turnOf(actor) || commandersOf(actor).some(a => turnOf(a)) ) return false;
+  const fights = [game.combat, ...(game.combats ?? [])].filter(c => c?.started), combat = fights.find(c => c.combatants.some(x => x.actor === actor));
+  if ( !combat ) return false;
+  const entry = combat.combatants.find(c => c.actor === actor), now = `${combat.round}.${combat.combatant?.id ?? ""}`, lent = entry.getFlag(ID, "lent");
+  return !((lent?.round === combat.round) && (lent.turn === combat.turn)) && !entry.getFlag(ID, "readied") && (entry.getFlag(ID, "tookReady") !== now);
 }
 
 /** The cells of whoever's turn it is, with the words on them. */
@@ -316,11 +353,22 @@ export async function toggleCell(actor, slot, state) {
   return entry.setFlag(ID, "actions", noted(pool, next));
 }
 
-/** The last thing that took an action gives it back. (What it did stays done.) */
+/** The log and the pool with the last thing done taken out: every action it took is there again. */
+export function withoutLast(pool) {
+  const last = pool?.log?.at(-1);
+  if ( !last ) return null;
+  const mine = l => (l === last) || (!!last.b?.id && (l.b?.id === last.b.id)), next = { ...pool, log: pool.log.filter(l => !mine(l)) };
+  for ( const l of pool.log ) if ( mine(l) ) next[l.s] = (next[l.s] ?? 0) + 1;
+  return { pool: next, back: last.b ?? null };
+}
+
+/** The last thing that took an action gives it back. A thing that was moved goes back where it was, unless it has gone somewhere else since; anything else it did stays done. */
 export async function undoLast(actor) {
-  const entry = turnOf(actor), pool = entry ? poolOf(entry) : null, last = pool?.log?.at(-1);
-  if ( !entry?.isOwner || !last ) return;
-  return entry.setFlag(ID, "actions", { ...pool, [last.s]: pool[last.s] + 1, log: pool.log.slice(0, -1) });
+  const entry = turnOf(actor), without = entry ? withoutLast(poolOf(entry)) : null;
+  if ( !entry?.isOwner || !without ) return;
+  await entry.setFlag(ID, "actions", without.pool);
+  const back = without.back, item = back?.item ? await fromUuid(back.item) : null;
+  if ( item?.isOwner && (item.system.carry === back.to) ) await item.update(back.set);
 }
 
 /** One action more: on their turn added to what is left of it; on another's, theirs to take there and then. */
@@ -389,9 +437,10 @@ export async function shareDeed(actor, deed) {
  * @param {string} [o.what]   What is being done, for the question
  * @param {boolean} [o.charge] A charge: the movement before it is part of this action
  * @param {string} [o.deed]   What sort of thing it is, where a leader and followers do it together on one action (see leading.mjs)
+ * @param {object} [o.back]   How what is done is put back if the action is undone (see noted)
  * @returns {Promise<boolean>} Always true: callers go on. (Kept as an answer so that one could ever call it off.)
  */
-export async function takeAction(actor, kind, { times = 1, what = "", charge = false, deed = "", attack = false, targets = [], named = "" } = {}) {
+export async function takeAction(actor, kind, { times = 1, what = "", charge = false, deed = "", attack = false, targets = [], named = "", back = null } = {}) {
   // Pinned, a creature takes no action until its holder's next turn begins.
   if ( actor?.statuses?.has("pinned") && ["standard", "move", "swift", "fullRound"].includes(kind) ) {
     ui.notifications.warn(game.i18n.format(game.user.isGM ? "SAGA.Grapple.pinnedGM" : "SAGA.Grapple.pinnedNo", { name: actor.name }));
@@ -421,10 +470,9 @@ export async function takeAction(actor, kind, { times = 1, what = "", charge = f
     ui.notifications.warn(game.i18n.format("SAGA.Combat.onlyThis", { name: actor.name, only: [...entry.getFlag(ID, "only")].join(", ") }));
     if ( !game.user.isGM ) return false;
   }
-  // The turn is over for it (a charge was resolved): a player is refused, the GM is told and may go on.
+  // The turn is over for it (a charge was resolved): the GM is told, a player asked whether to go on.
   if ( had.over && !(had.over.may ?? []).includes(kind) ) {
-    ui.notifications.warn(game.i18n.format(`SAGA.Turn.over.${had.over.why}`, { name: actor.name }));
-    if ( !game.user.isGM ) return false;
+    if ( !(await goOnAnyway(game.i18n.format(`SAGA.Turn.over.${had.over.why}`, { name: actor.name }))) ) return false;
   }
   let pool = had;
   if ( charge && !squad ) pool = refundMovement(pool);
@@ -461,11 +509,11 @@ export async function takeAction(actor, kind, { times = 1, what = "", charge = f
     // Done anyway: whatever it would have used is used up.
     const emptied = { ...pool, moving: false };
     for ( const slot of (kind === "fullRound" ? SLOTS : [kind]) ) emptied[slot] = 0;
-    await entry.setFlag(ID, "actions", noted(had, emptied, what));
+    await entry.setFlag(ID, "actions", noted(had, emptied, what, back));
     await note();
     return true;
   }
-  await entry.setFlag(ID, "actions", noted(had, spent.pool, what));
+  await entry.setFlag(ID, "actions", noted(had, spent.pool, what, back));
   await note();
   // Something on it makes a standard action, or an attack made with one, cost its swift action too.
   const slowed = (kind === "standard") ? actor.effects.find(e => e.active && ((e.flags?.[ID]?.costsSwift === "standard") || (attack && (e.flags?.[ID]?.costsSwift === "attack")))) : null;

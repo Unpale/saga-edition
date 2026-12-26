@@ -2,7 +2,7 @@
   "_id": "sagaE147884b23e0",
   "name": "Motion Sensing Visor",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-detection.svg",
   "system": {
     "category": "Detection and Surveillance",
     "implant": "",

@@ -2,7 +2,7 @@
   "_id": "sagaWc5217ba9231",
   "name": "Neuronic Whip",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/whip.svg",
   "system": {
     "group": "Neuronic Whip",
     "damage": "",

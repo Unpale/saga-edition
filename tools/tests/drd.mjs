@@ -27,11 +27,11 @@ const sg = g("shield-generator-sr-10"); t("shield generator", [sg.shieldRating, 
 t("hardened", [g("hardened-systems-x3").hardened, g("hardened-systems-x3").modifiers.length], [3, 0]);
 t("remote processor dex", g("remote-processor-5-km-range-processor").modifiers.filter(m => m.target === "score.dex").map(m => m.value), [-2]);
 t("darkvision", g("darkvision").rules, ["darkvision"]);
-t("walking cost in words", g("walking").costText, "10 x Cost Factor x Speed Squared");
+const wc = g("walking"); t("walking costs 10 x cost factor x speed squared", [wc.cost, wc.costFactor, wc.costBasis, D.droidCost([{ ...wc, name: "Walking" }], "medium").total], [10, true, "speed", 360]);
 const as = JSON.parse(fs.readFileSync("packs/_source/species/astromech-droid.json", "utf8")).system;
-t("astromech", [as.droidDegree, as.size, as.abilities.int, as.abilities.cha, as.grantedSkills, as.droidSystems.length], [2, "small", 2, -2, ["mechanics"], 8]);
+t("astromech", [as.droidDegree, as.size, as.abilities.int, as.abilities.cha, as.grantedSkills, as.droidSystems.length], [2, "small", 2, -2, ["mechanics"], 9]);
 const names = new Set(fs.readdirSync("packs/_source/droid-systems").map(f => JSON.parse(fs.readFileSync("packs/_source/droid-systems/" + f, "utf8")).name.toLowerCase()));
-const missing = []; for ( const f of fs.readdirSync("packs/_source/species") ) { const s = JSON.parse(fs.readFileSync("packs/_source/species/" + f, "utf8")).system; for ( const e of (s.droidSystems ?? []) ) { const n = e.replace(/\s*x\d+$/, "").toLowerCase(); if ( !names.has(n) ) missing.push(e); } }
+const missing = []; for ( const f of fs.readdirSync("packs/_source/species") ) { const s = JSON.parse(fs.readFileSync("packs/_source/species/" + f, "utf8")).system; for ( const e of (s.droidSystems ?? []) ) { for ( const one of e.split("|") ) { const n = one.trim().replace(/\s*x\d+$/, "").toLowerCase(); if ( !names.has(n) ) missing.push(one.trim()); } } }
 t("every chassis system exists", missing, []);
 // Running hours from the clock: overdue at 100, and the hour's Endurance check is 10, then 1 more each hour.
 t("running hours", [D.runningHours(null, 5000), D.runningHours(0, 3600 * 99.5), D.runningHours(0, 3600 * 100)], [null, { hours: 99, overdue: false }, { hours: 100, overdue: true }]);

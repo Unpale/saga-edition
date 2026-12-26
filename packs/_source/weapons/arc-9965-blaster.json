@@ -2,7 +2,7 @@
   "_id": "sagaW06065d7d9b6",
   "name": "ARC-9965 Blaster",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",

@@ -47,7 +47,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When your attack drops a target to 0 hit points, you may kill it even if the damage did not exceed its damage threshold. Coup de grace is a standard action for you.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When your attack drops a target to 0 hit points, you may kill it even if the damage did not exceed its damage threshold. Coup de grace is a standard action for you.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "standard",

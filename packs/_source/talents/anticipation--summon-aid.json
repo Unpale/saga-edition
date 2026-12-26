@@ -43,7 +43,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per round, as a reaction when an enemy moves adjacent to you, one ally in sight can immediately Charge it under normal Charge rules.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per round, as a reaction when an enemy moves adjacent to you, one ally in sight can immediately Charge it under normal Charge rules.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

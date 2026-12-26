@@ -2,7 +2,7 @@
   "_id": "sagaW409174487e0",
   "name": "Ion Pistol",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol.svg",
   "system": {
     "group": "Pistols",
     "damage": "3d6",

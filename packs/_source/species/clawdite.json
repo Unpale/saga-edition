@@ -90,7 +90,7 @@
         "modifiers": []
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Str. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Clawdite.</p><p>Shapeshift: can change its appearance at will; while shapeshifted gains a +10 species bonus on Deception checks to disguise its appearance, and can disguise itself as a Full-Round Action with no penalty. Cannot change size without the Metamorph feat. Startle: once per encounter, as a Reaction to being attacked, makes a Deception check against the attacker's Will Defense; on success the attacker takes -5 on that attack roll.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Str. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Clawdite.</p><p>Shapeshift: can change its appearance at will; while shapeshifted gains a +10 species bonus on Deception checks to disguise its appearance, and can disguise itself as a Full-Round Action with no penalty. Cannot change size without the Metamorph feat. Startle: once per encounter, as a Reaction to being attacked, makes a Deception check against the attacker's Will Defense; on success the attacker takes -5 on that attack roll.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

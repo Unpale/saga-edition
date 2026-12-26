@@ -53,7 +53,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Enemies within 3 squares of your manifested Guardian Spirit take -2 Will Defense and -2 on attack rolls against you.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Enemies within 3 squares of your manifested Guardian Spirit take -2 Will Defense and -2 on attack rolls against you.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

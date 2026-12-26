@@ -9,7 +9,7 @@
       "Weapon Focus"
     ],
     "grantsFeats": [],
-    "requirements": "Weapon Focus with the chosen weapon",
+    "requirements": "",
     "repeatable": true,
     "limit": "",
     "used": false,
@@ -38,7 +38,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Choose an exotic weapon or weapon group you have Weapon Focus with (not heavy or vehicle weapons). Once per encounter, as a reaction, make one ranged attack with it, in hand, against an enemy in sight that misses you with a ranged attack. With Combat Reflexes, uses per encounter equal your Dexterity bonus, once per enemy turn. Can be taken more than once.</p><p><em>Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Choose an exotic weapon or weapon group you have Weapon Focus with (not heavy or vehicle weapons). Once per encounter, as a reaction, make one ranged attack with it, in hand, against an enemy in sight that misses you with a ranged attack. With Combat Reflexes, uses per encounter equal your Dexterity bonus, once per enemy turn. Can be taken more than once.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "reaction",
@@ -50,7 +50,10 @@
       "int": 0,
       "wis": 0,
       "cha": 0
-    }
+    },
+    "needSameChoice": [
+      "Weapon Focus"
+    ]
   },
   "effects": [],
   "folder": null,

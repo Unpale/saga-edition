@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a swift action, allies in sight gain +5 Will Defense against fear effects for the rest of the encounter.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, allies in sight gain +5 Will Defense against fear effects for the rest of the encounter.</p>",
     "effects": [
       {
         "label": "",

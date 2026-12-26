@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Zeison Sha Warrior",
-    "prerequisites": [],
-    "requirements": "Proficient with discblade",
+    "prerequisites": [
+      "Weapon Proficiency (Discblade)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -50,7 +52,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>After a ranged discblade attack or Discblade Arc, make a DC 15 Use the Force check as a free action to return it to your hand.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>After a ranged discblade attack or Discblade Arc, make a DC 15 Use the Force check as a free action to return it to your hand.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

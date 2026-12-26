@@ -6,7 +6,7 @@
   "system": {
     "tree": "4th-Degree Droid",
     "prerequisites": [],
-    "requirements": "Equipped with a Weapon Tool",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -62,13 +62,14 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a free action, add 1 or 2 damage dice to a weapon mounted as a tool on your internal power, moving -1 step per die added.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a free action, add 1 or 2 damage dice to a weapon mounted as a tool on your internal power, moving -1 step per die added.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,
     "openTo": "droid4",
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needMounted": true
   },
   "effects": [],
   "folder": null,

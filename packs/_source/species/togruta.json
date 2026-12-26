@@ -84,7 +84,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Togruti.</p><p>Pack Hunter: +2 damage on melee attacks against opponents it flanks. Sneaky: may reroll Stealth checks to Sneak, keeping the second result. Spatial Awareness: ignores all cover and concealment on Perception checks to notice targets within 10 squares.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Togruti.</p><p>Pack Hunter: +2 damage on melee attacks against opponents it flanks. Sneaky: may reroll Stealth checks to Sneak, keeping the second result. Spatial Awareness: ignores all cover and concealment on Perception checks to notice targets within 10 squares.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

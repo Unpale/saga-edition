@@ -74,6 +74,16 @@
       }
     ],
     "takes": "1",
-    "takesUnit": "hour"
+    "takesUnit": "hour",
+    "fails": [
+      {
+        "by": 1,
+        "text": "Not installed; try again after another hour."
+      },
+      {
+        "by": 5,
+        "text": "Not installed, and the creature takes damage equal to its damage threshold; at 0 hit points it dies unless it can spend a Force Point to save itself."
+      }
+    ]
   }
 }

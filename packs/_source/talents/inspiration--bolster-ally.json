@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a standard action, move an ally in sight 1 step up the condition track. If it is at half hit points or less it also gains bonus hit points equal to its level. Once per ally per encounter; not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, move an ally in sight 1 step up the condition track. If it is at half hit points or less it also gains bonus hit points equal to its level. Once per ally per encounter; not yourself.</p>",
     "effects": [
       {
         "label": "",

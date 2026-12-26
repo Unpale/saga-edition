@@ -93,7 +93,7 @@ export function prestigeWho(actor) {
     level: s.level, bab: s.bab,
     trained: Object.entries(s.skills).filter(([, skill]) => skill.trained).map(([key]) => key),
     feats: s.featNames ?? [],
-    talents: (types.talent ?? []).map(t => ({ tree: t.system.tree, force: !!t.system.forceTalent || (t.system.openTo === "forceSensitive") })),
+    talents: (types.talent ?? []).map(t => ({ name: t.name, tree: t.system.tree, force: !!t.system.forceTalent || (t.system.openTo === "forceSensitive") })),
     talentNames: (types.talent ?? []).map(t => t.name), systems: (types.droidSystem ?? []).map(i => i.name), traditions: [...(types.forceTradition ?? []).map(i => i.name), ...(types.equipment ?? []).map(i => SAGA.holocron.kinds[i.system.holocron?.kind]?.tradition).filter(Boolean)],
     techniques: (types.forceTechnique ?? []).length, powers: (types.forcePower ?? []).map(p => p.name),
     darkSide: s.darkSide ?? 0, wis: s.abilities.wis.value, droid: !!s.hasDroidSystems, species: s.speciesName ?? "",

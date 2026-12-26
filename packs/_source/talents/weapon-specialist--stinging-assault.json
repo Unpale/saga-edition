@@ -51,7 +51,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you damage a foe with a slashing weapon you have Weapon Specialization for, it takes -2 on melee attacks against you until your next turn. Does not stack.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you damage a foe with a slashing weapon you have Weapon Specialization for, it takes -2 on melee attacks against you until your next turn. Does not stack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

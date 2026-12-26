@@ -2,7 +2,7 @@
   "_id": "sagaWdf4a73d9c22",
   "name": "Heavy Blaster Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d10",

@@ -32,6 +32,20 @@
     "dcFormula": "10 + @level",
     "takes": "1",
     "takesUnit": "hour",
-    "learns": "gm"
+    "learns": "gm",
+    "fails": [
+      {
+        "by": 1,
+        "text": "A job at the normal pay rate."
+      },
+      {
+        "by": 6,
+        "text": "A job paying only 90% of the normal payout."
+      },
+      {
+        "by": 10,
+        "text": "No job is found."
+      }
+    ]
   }
 }

@@ -43,7 +43,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While wielding a one-handed and a light lightsaber, treat the one-handed one as a light weapon, and you may activate Lightsaber Defense as a free action on your turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While wielding a one-handed and a light lightsaber, treat the one-handed one as a light weapon, and you may activate Lightsaber Defense as a free action on your turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

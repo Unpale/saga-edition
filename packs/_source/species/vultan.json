@@ -35,7 +35,7 @@
     "chosenDefense": "reflex",
     "modifiers": [],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Dromnyr.</p><p>Bonus Trained Skill: one extra trained skill at 1st level from the class skill list. Conditional Bonus Feat: if trained in any Knowledge skill, gains Skill Focus in one Knowledge skill it is trained in.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus trained skill is added to the trained skill count. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Dromnyr.</p><p>Bonus Trained Skill: one extra trained skill at 1st level from the class skill list. Conditional Bonus Feat: if trained in any Knowledge skill, gains Skill Focus in one Knowledge skill it is trained in.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

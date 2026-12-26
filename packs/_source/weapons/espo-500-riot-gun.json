@@ -2,7 +2,7 @@
   "_id": "sagaWc5480079609",
   "name": "ESPO 500 Riot Gun",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",

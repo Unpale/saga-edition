@@ -41,7 +41,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>In the Hyperspace Tangle, halve the calculation time and penalties of Use Computer checks to astrogate. Mapping new hyperspace routes takes half the time.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>In the Hyperspace Tangle, halve the calculation time and penalties of Use Computer checks to astrogate. Mapping new hyperspace routes takes half the time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

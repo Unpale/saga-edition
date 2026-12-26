@@ -21,10 +21,10 @@
     <button type="button" class="spend apply" data-action="chooseExample">{{example}}</button>
     {{/if}}
     {{#if hazard}}
-    <button type="button" class="spend apply" data-action="useHazard" data-tooltip="{{localize 'SAGA.Hazard.useTip'}}"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "SAGA.Hazard.use"}}</button>
+    <button type="button" class="spend apply" data-action="useHazard" data-tooltip="{{localize 'SAGA.Hazard.useTip'}}" {{#if stack.none}}disabled{{/if}}><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "SAGA.Hazard.use"}}</button>
     {{/if}}
     {{#unless power}}{{#each effects}}
-    <button type="button" class="spend apply" data-action="useEffect" data-index="{{index}}" data-tooltip="{{tooltip}}">{{label}}{{#if action}} {{{sagaAction action}}}{{/if}}</button>
+    <button type="button" class="spend apply" data-action="useEffect" data-index="{{index}}" data-tooltip="{{tooltip}}" {{#if ../stack.none}}disabled{{/if}}>{{label}}{{#if action}} {{{sagaAction action}}}{{/if}}</button>
     {{/each}}{{/unless}}
     {{#if power}}
     <button type="button" class="spend apply" data-action="usePower" data-tooltip="{{localize 'SAGA.ForcePower.useTip'}}" {{#if spent}}disabled{{/if}}>{{localize "SAGA.ForceLore.use"}}</button>

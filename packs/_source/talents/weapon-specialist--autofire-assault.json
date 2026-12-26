@@ -31,7 +31,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When making an autofire attack with a proficient weapon that is not autofire-only, you can brace it.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When making an autofire attack with a proficient weapon that is not autofire-only, you can brace it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

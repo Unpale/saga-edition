@@ -72,7 +72,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>On arriving at a new planet, spend 10 minutes and a Force Point. While there, gain +2 Force bonus to all defenses against natural hazards and +1 speed, and can sense the weather 24 hours ahead as a full-round action.</p><p><em> Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>On arriving at a new planet, spend 10 minutes and a Force Point. While there, gain +2 Force bonus to all defenses against natural hazards and +1 speed, and can sense the weather 24 hours ahead as a full-round action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

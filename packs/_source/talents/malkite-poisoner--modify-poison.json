@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Change a poison's delivery method (contact, ingested, inhaled) with a Knowledge (Life Sciences) check against the poison's Treat Injury DC.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Change a poison's delivery method (contact, ingested, inhaled) with a Knowledge (Life Sciences) check against the poison's Treat Injury DC.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

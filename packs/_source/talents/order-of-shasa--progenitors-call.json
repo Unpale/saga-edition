@@ -49,7 +49,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, make a Use the Force check against a target's Will Defense. On a success it moves -1 persistent step on the condition track and loses its standard action next turn. Once per creature per encounter; removed by DC 15 Treat Injury or 8 hours rest. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, make a Use the Force check against a target's Will Defense. On a success it moves -1 persistent step on the condition track and loses its standard action next turn. Once per creature per encounter; removed by DC 15 Treat Injury or 8 hours rest. Mind-affecting.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

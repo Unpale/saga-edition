@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, make a Knowledge (Galactic Lore) check against DC 15 + an enemy's CL. On success learn two of: its attack bonus, one defense, one skill modifier, or whether it has a named talent or feat.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a swift action, make a Knowledge (Galactic Lore) check against DC 15 + an enemy's CL. On success learn two of: its attack bonus, one defense, one skill modifier, or whether it has a named talent or feat.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

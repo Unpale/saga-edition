@@ -2,7 +2,7 @@
   "_id": "sagaW0807932410a",
   "name": "Disruptor Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",

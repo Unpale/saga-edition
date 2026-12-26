@@ -2,7 +2,7 @@
   "_id": "sagaWa132af9ff80",
   "name": "E-Web Repeating Blaster",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/cannon-mounted.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "3d12",

@@ -33,21 +33,29 @@
         "dc": 13,
         "requires": "",
         "text": "Jumps over the mud; +5 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "perception",
         "dc": 13,
         "requires": "",
         "text": "Spots the mud; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "survival",
         "dc": 18,
         "requires": "",
         "text": "Knows how to pull free; +2 circumstance bonus on the Strength check to escape.",
-        "ends": false
+        "ends": false,
+        "helps": 2,
+        "helpsWith": [
+          "strength"
+        ]
       },
       {
         "skill": "strength",

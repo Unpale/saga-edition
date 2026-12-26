@@ -60,7 +60,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Sriluurian.</p><p>Conditional bonus feat: Skill Focus (Endurance) while trained in Endurance. Expressive Pheromones: communicates silently with its tribe by pheromones up to 20 squares; creatures with Scent can smell but not understand them. Natural armor: +1 to Reflex Defense, stacking with armor.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Con, -2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Sriluurian.</p><p>Conditional bonus feat: Skill Focus (Endurance) while trained in Endurance. Expressive Pheromones: communicates silently with its tribe by pheromones up to 20 squares; creatures with Scent can smell but not understand them. Natural armor: +1 to Reflex Defense, stacking with armor.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

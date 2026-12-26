@@ -105,7 +105,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Yevethan.</p><p>Mechanical Aptitude: once per encounter, treats one Mechanics check as a natural 20. Natural Weapons: retractable claws let unarmed attacks deal 1d6 slashing; always armed. Xenophobia: +2 species bonus to Will Defense against Persuasion checks by other species to improve its attitude.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Yevethan.</p><p>Mechanical Aptitude: once per encounter, treats one Mechanics check as a natural 20. Natural Weapons: retractable claws let unarmed attacks deal 1d6 slashing; always armed. Xenophobia: +2 species bonus to Will Defense against Persuasion checks by other species to improve its attitude.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

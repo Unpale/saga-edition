@@ -33,7 +33,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Aboard a starship or space station, your character-scale ranged attacks ignore cover, but not improved cover.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Aboard a starship or space station, your character-scale ranged attacks ignore cover, but not improved cover.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

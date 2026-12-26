@@ -88,7 +88,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>In light or no armor: once per round, as a swift action, make one unarmed attack within reach dealing base unarmed damage only (no Strength or level bonus). Once per encounter, a missed unarmed attack deals half damage. K'thri Expertise: once per encounter in a full attack, reroll one unarmed attack and keep the second result.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>In light or no armor: once per round, as a swift action, make one unarmed attack within reach dealing base unarmed damage only (no Strength or level bonus). Once per encounter, a missed unarmed attack deals half damage. K'thri Expertise: once per encounter in a full attack, reroll one unarmed attack and keep the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",

@@ -156,14 +156,25 @@ export function products() {
 /** A product by key: out of the compendiums, or the vendor's (or pack's) own. */
 export const productOf = (all, holder, key) => { const own = (holder?.own ?? []).find(o => o.key === key); return own ? { av: [], what: "", text: "", shelf: T("ownShelf"), img: "icons/svg/item-bag.svg", from: "own", ...own, hay: `${own.name} ${own.shelf ?? ""}`.toLowerCase() } : (all.get(key) ?? null); };
 
-/** A thing as it stands, with what is fitted to it, kept whole so that it can be sold: its data first, then its upgrades'. */
+/** How many of a product there are to buy: no end of them, or for one that came from somebody's hands as many as did. */
+export const leftOf = p => p?.one ? Math.max(1, p.left ?? 1) : Infinity;
+
+/** Whether two things kept whole are alike in all but their ids, so that they stand on the shelf as one line. */
+export function alike(a, b) {
+  if ( (a?.length !== 1) || (b?.length !== 1) ) return false;
+  const bare = ({ _id, effects = [], ...d }) => JSON.stringify([d.name, d.type, d.img, d.system, d.flags ?? {}, effects.map(e => e.name)]);
+  return bare(a[0]) === bare(b[0]);
+}
+
+/** A thing as it stands, with what is fitted to it, kept whole so that it can be sold: its data first, then its upgrades'. Of a stack, one of it. */
 export function snapshot(item) {
-  const parts = (item.parent?.itemTypes?.upgrade ?? []).filter(u => u.system.fittedTo === item.id), ids = new Map([item, ...parts].map(d => [d.id, foundry.utils.randomID()]));
+  const parts = ((item.system.quantity ?? 1) > 1) ? [] : (item.parent?.itemTypes?.upgrade ?? []).filter(u => u.system.fittedTo === item.id), ids = new Map([item, ...parts].map(d => [d.id, foundry.utils.randomID()]));
   return [item, ...parts].map(d => {
     const o = d.toObject(); o._id = ids.get(d.id);
     delete o.folder; delete o.ownership; delete o._stats; delete o.sort;
     if ( "fittedTo" in o.system ) o.system.fittedTo = ids.get(o.system.fittedTo) ?? "";
     if ( "container" in o.system ) o.system.container = "";
+    if ( o.system.quantity > 1 ) o.system.quantity = 1;
     if ( o.flags?.[ID] ) for ( const key of ["held", "new", "lock", "order"] ) delete o.flags[ID][key];
     return o;
   });
@@ -220,6 +231,8 @@ export const dropPack = id => write("vendorPacks", list => list.filter(p => p.id
 /** What a character has haggled: [{ v: vendor, k: product, ok, total, need, name }]. */
 export const haggledBy = actor => actor?.getFlag(ID, "haggled") ?? [];
 export const bargainOf = (actor, v, key) => haggledBy(actor).find(h => (h.v === v.id) && (h.k === key)) ?? null;
+/** The one that counts now: none while the vendor's prices are fixed. (It is kept, for when they are not.) */
+export const dealOf = (actor, v, key) => (actor && v?.haggles) ? bargainOf(actor, v, key) : null;
 
 /** Clear what was haggled at a vendor: all of it, or one character's, or one product. The GM's doing. */
 export async function clearHaggling(v, { actor = null, key = null } = {}) {
@@ -300,7 +313,7 @@ export function costTo(actor, v, product, size = "") {
   // What the buyer knows whom to ask for: so much per cent off, by whether the goods are hard to come by.
   const plain = ["", "licensed"].includes(licenceOf(product.av)) && !(product.av ?? []).includes("rare");
   const cheaper = actor ? (actor.system.modifiers?.totals?.["shop.less"] ?? 0) + rollModifiers(actor.system.modifiers?.reminders ?? [], ["shop.less"], "", { when: ["atVendor", ...(plain ? ["openGoods"] : [])] }).bonus : 0;
-  const favor = favorAt(actor, v.id), out = priceFor({ list: product.price, price: s?.price ?? null, times: product.sizes?.[size || product.size] ?? 1, licence: licenceOf(product.av), law: v.law, less: marketLess(actor, licenceOf(product.av)), discount: v.discount + favor.discount + cheaper, won: !!(actor && bargainOf(actor, v, product.key)?.ok) });
+  const favor = favorAt(actor, v.id), out = priceFor({ list: product.price, price: s?.price ?? null, times: product.sizes?.[size || product.size] ?? 1, licence: licenceOf(product.av), law: v.law, less: marketLess(actor, licenceOf(product.av)), discount: v.discount + favor.discount + cheaper, won: !!dealOf(actor, v, product.key)?.ok });
   if ( favor.free.includes(licenceOf(product.av)) ) out.fee = 0;
   return out;
 }
@@ -314,16 +327,16 @@ export const sizeName = size => game.i18n.localize((SAGA.sizes[size] ?? SAGA.siz
 const loosePart = (product, source, size) => ({ name: product.sizes ? T("partFor", { name: source.name, size: sizeName(size || product.size) }) : source.name, type: "equipment", img: source.img, system: { category: "Parts", cost: Math.round(product.price * (product.sizes?.[size || product.size] ?? 1)), weight: Number(source.system.weight) || 0, description: source.system.description ?? "" }, flags: { [ID]: { part: source.uuid } } });
 
 /**
- * Take things there is only one of off the shelf, by the GM's client: all of them, or none if another was quicker.
+ * Take things there are only so many of off the shelf, by the GM's client: all of them, or none if another was quicker.
+ * @param {{k: string, n: number}[]} takes
  * @returns {Promise<boolean>}
  */
-async function takeOnly(v, keys, actor) {
+async function takeOnly(v, takes, actor) {
   const token = foundry.utils.randomID();
-  await relay("shopTake", { vendor: v.id, keys, token, name: actor.name });
+  await relay("shopTake", { vendor: v.id, takes, token, name: actor.name });
   // (Done by the time the GM's client answers. What is on this one may follow a moment later.)
   for ( let i = 0; i < 10; i++ ) {
-    const sold = vendor(v.id)?.own?.find(o => o.key === keys[0])?.sold;
-    if ( sold ) { if ( sold.token === token ) return true; break; }
+    if ( vendor(v.id)?.own?.find(o => o.key === takes[0].k)?.took?.includes(token) ) return true;
     await new Promise(r => setTimeout(r, 100));
   }
   ui.notifications.warn(T("soldAlready"));
@@ -343,6 +356,9 @@ export async function goodsOf(lines) {
     };
     // One kept whole is handed over as it stands, upgrades and all.
     if ( l.product.data ) {
+      // (So many of a thing that stacks are one stack.)
+      const [d] = l.product.data;
+      if ( (l.product.data.length === 1) && ("quantity" in d.system) && ((d.type === "equipment") || d.system.stackable) ) { const o = permit(foundry.utils.deepClone(d)); delete o._id; o.system.quantity = l.n; items.push(o); continue; }
       for ( let i = 0; i < l.n; i++ ) {
         const ids = new Map(l.product.data.map(d => [d._id, foundry.utils.randomID()]));
         whole.push(...l.product.data.map(d => { const o = foundry.utils.deepClone(d); o._id = ids.get(d._id); if ( o.system.fittedTo ) o.system.fittedTo = ids.get(o.system.fittedTo) ?? ""; return permit(o); }));
@@ -379,7 +395,7 @@ export async function checkout(actor, v, cart) {
   const goods = await goodsOf(lines.map(l => ({ ...l, licence: { fee: "held", black: "none" }[v.law] ?? "" })));
   if ( !goods ) return false;
   const { items, crafts, whole } = goods;
-  const only = lines.filter(l => l.product.one).map(l => l.product.key);
+  const only = lines.filter(l => l.product.one).map(l => ({ k: l.product.key, n: l.n }));
   if ( only.length && !(await takeOnly(v, only, actor)) ) return false;
   const say = l => `${(l.n > 1) ? (l.product.plural ? `${l.n} ${l.product.plural}` : `${l.n} × ${l.product.name}`) : l.product.name}${l.product.sizes ? ` (${sizeName(l.size || l.product.size)})` : ""}`;
   const slip = lines.flatMap(l => [{ text: say(l), amount: l.price * l.n }, ...(l.fee ? [{ text: T("feeFor", { name: l.product.name }), amount: l.fee * l.n }] : [])]);
@@ -410,16 +426,19 @@ export async function usePart(item) {
 
 /** Called once, at init. */
 export function registerShop() {
-  // A vendor buys a thing from a character: it stands on the vendor's shelf, one of a kind, at its price.
-  onRelay("shopBuy", ({ vendor: id, name, img, price, data, av }) => changeVendor(id, v => {
+  // A vendor buys a thing from a character: it stands on the vendor's shelf, as many as were sold, at its price.
+  onRelay("shopBuy", ({ vendor: id, name, img, price, data, av, n = 1 }) => changeVendor(id, v => {
+    const there = (v.own ?? []).find(o => o.one && (o.price === price) && alike(o.data, data) && v.stock.some(s => (s.k === o.key) && s.on));
+    if ( there ) { there.left = leftOf(there) + n; return; }
     const key = `own:${foundry.utils.randomID(8)}`;
-    (v.own ??= []).push({ key, name, img, price, one: true, data, what: "", shelf: T("ownShelf"), text: "", av: [...(av ?? [])].filter(a => SAGA.availabilities.includes(a)), actor: false });
+    (v.own ??= []).push({ key, name, img, price, one: true, left: n, data, what: "", shelf: T("ownShelf"), text: "", av: [...(av ?? [])].filter(a => SAGA.availabilities.includes(a)), actor: false });
     v.stock.push({ k: key, on: true });
   }));
-  onRelay("shopTake", ({ vendor: id, keys, token, name }) => changeVendor(id, v => {
-    const at = keys.map(k => ({ s: v.stock.find(x => x.k === k), o: (v.own ?? []).find(x => x.key === k) }));
-    if ( !at.every(x => x.s?.on && x.o) ) return;
-    for ( const { s, o } of at ) { s.on = false; o.sold = { token, name }; }
+  onRelay("shopTake", ({ vendor: id, takes, token, name }) => changeVendor(id, v => {
+    const at = takes.map(t => ({ n: t.n, s: v.stock.find(x => x.k === t.k), o: (v.own ?? []).find(x => x.key === t.k) }));
+    if ( !at.every(x => x.s?.on && x.o && (x.n >= 1) && (leftOf(x.o) >= x.n)) ) return;
+    // (The last few who took some: each looks for its own token.)
+    for ( const { n, s, o } of at ) { o.left = leftOf(o) - n; o.took = [...(o.took ?? []), token].slice(-8); if ( !o.left ) { s.on = false; o.sold = { name }; } }
   }));
   for ( const key of ["vendors", "vendorPacks"] ) game.settings.register(ID, key, { scope: "world", config: false, type: Object, default: { list: [] }, onChange: () => Hooks.callAll("saga.shopChanged") });
   game.settings.register(ID, "vendorsLocked", { scope: "world", config: false, type: Boolean, default: false, onChange: () => { Hooks.callAll("saga.shopChanged"); ui.controls?.render({ reset: true }); for ( const a of game.actors ) if ( a.sheet?.rendered ) a.sheet.render(); } });

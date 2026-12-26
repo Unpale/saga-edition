@@ -33,14 +33,18 @@
         "dc": 18,
         "requires": "",
         "text": "Tumbles toward firmer ground; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "jump",
         "dc": 23,
         "requires": "",
         "text": "Leaps out; +5 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "knowledgePhysicalSciences",

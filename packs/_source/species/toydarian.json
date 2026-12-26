@@ -90,7 +90,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Huttese, Toydarian.</p><p>Fly speed 6 squares; can hover; maximum altitude 2 squares; cannot fly with a heavy load. Conditional Bonus Feat: Skill Focus (Deception) if trained in Deception. Force Resistance: +5 bonus to Will Defense against any use of the Use the Force skill.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Huttese, Toydarian.</p><p>Fly speed 6 squares; can hover; maximum altitude 2 squares; cannot fly with a heavy load. Conditional Bonus Feat: Skill Focus (Deception) if trained in Deception. Force Resistance: +5 bonus to Will Defense against any use of the Use the Force skill.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -60,7 +60,6 @@ function onRenderWallConfig(app, element) {
       <div class="form-fields"><select name="flags.${ID}.cover">
         ${SAGA.wallCover.map(k => opt(k, L(k || "ordinary"), current)).join("")}
       </select></div>
-      <p class="hint">${L("hint")}</p>
     </div>
     <div class="form-group">
       <label>${esc(B("kind"))}</label>
@@ -84,7 +83,6 @@ function onRenderWallConfig(app, element) {
       </div>
     </div>
     ${stats ? `<p class="hint" data-saga-wallstats>${esc(B("stats", { dr: stats.dr || "\u2014", hp: stats.hp, threshold: stats.threshold || "\u2014" }))}${stats.breakDc ? ` ${esc(B("breakDc", { dc: stats.breakDc }))}` : ""}</p>` : ""}
-    <p class="hint">${esc(B("hint"))}</p>
     ${w.broken ? `<p class="hint">${esc(B("isBroken"))}</p>` : (hurt && stats) ? `<p class="hint">${esc(B("left", { list: parts.map((p, i) => `${Math.max(0, stats.hp - ((w.taken ?? [])[i] ?? 0))}`).join(" \u00b7 "), hp: stats.hp }))}</p>` : ""}
     ${(w.broken || hurt) ? `<button type="button" data-saga-mend><i class="fa-solid fa-trowel-bricks" inert></i> ${esc(B("mend"))}</button>` : ""}`;
   body.append(group);

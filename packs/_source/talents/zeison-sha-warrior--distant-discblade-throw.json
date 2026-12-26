@@ -5,8 +5,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "tree": "Zeison Sha Warrior",
-    "prerequisites": [],
-    "requirements": "Proficient with discblade",
+    "prerequisites": [
+      "Weapon Proficiency (Discblade)"
+    ],
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -29,7 +31,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Your discblade uses pistol ranges instead of thrown weapon ranges.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Your discblade uses pistol ranges instead of thrown weapon ranges.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

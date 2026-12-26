@@ -226,7 +226,7 @@ each time it is shown, so each viewer gets their own version.
   reasons, rules to remember): the GM and whoever owns the creature that rolled. Everyone else: the totals, the
   verdict, the tags.
 - **Parts:** the cells are readouts (sunken, no brackets, the roll in cyan). "Apply" is the card's one primary
-  button (amber, notched). Roll damage, Half and an area's Apply are bracket chips. Reroll and Force Point are round
+  button (amber, notched); once given, or on a miss, it is a bracket chip too ("Apply again" with a check mark). Roll damage, Half and an area's Apply are bracket chips. Reroll and Force Point are round
   chips. Breakdown is a folded part.
 - **A Force power** uses the same card: its check, what the result gives in words, and its damage rolled into the
   damage cell. No second card for the outcome or for an effect the roll itself put in place.
@@ -254,7 +254,7 @@ over any map. None of it is used in windows, sheets or chat cards.
 - **Slants:** both ends of a piece slant the same way in the list; the bar narrows downward.
 - **Every piece has a grip** (six dots): drag, arrow keys, Home or a double-click to put it back.
 - **Reactions that wait for no moment** sit behind one "Reactions" key on the bar and open in the same panel as the many answers,
-  under "Any time". A reaction tied to a moment is never listed there as well.
+  under "Any Time". A reaction tied to a moment is never listed there as well.
 - **No room is no reason to cut.** When the action bar cannot hold all its keys, those that are no action of the turn drop to a second,
   smaller bar under it (same plate, 28px high, 12px words); a line of answers names as many as fit (3, 2 or 1) and keeps the rest behind
   its "more" key, which opens the box with all of them.

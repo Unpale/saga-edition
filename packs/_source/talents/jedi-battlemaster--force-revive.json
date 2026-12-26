@@ -34,7 +34,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When an ally under your Battle Meditation drops to 0 hit points, spend a Force Point as a reaction to let it catch its second wind immediately.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When an ally under your Battle Meditation drops to 0 hit points, spend a Force Point as a reaction to let it catch its second wind immediately.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Spend a full-round action advising an ally to give it +5 on its next skill check, or +10 if you spend a Force Point. Not yourself.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Spend a full-round action advising an ally to give it +5 on its next skill check, or +10 if you spend a Force Point. Not yourself.</p>",
     "effects": [
       {
         "label": "+5",

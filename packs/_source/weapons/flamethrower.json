@@ -2,7 +2,7 @@
   "_id": "sagaW1014efae983",
   "name": "Flamethrower",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/flamethrower.svg",
   "system": {
     "group": "Flamethrower",
     "damage": "3d6",

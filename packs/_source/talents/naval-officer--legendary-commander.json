@@ -23,7 +23,7 @@
     "rules": [
       "legendaryCommander"
     ],
-    "description": "<p>Commanding a capital ship, its Reflex Defense uses the best of your heroic level plus half its armor bonus, the pilot's heroic level, or its armor bonus. Its gunners add half the higher of your or their heroic level to vehicle weapon damage, and generic crew is one quality higher (max Ace).</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>Commanding a capital ship, its Reflex Defense uses the best of your heroic level plus half its armor bonus, the pilot's heroic level, or its armor bonus. Its gunners add half the higher of your or their heroic level to vehicle weapon damage, and generic crew is one quality higher (max Ace).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

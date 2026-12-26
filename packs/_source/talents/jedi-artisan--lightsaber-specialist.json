@@ -49,7 +49,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While armed with a lightsaber you built, gain +2 morale bonus on Use the Force checks for Block and Deflect.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While armed with a lightsaber you built, gain +2 morale bonus on Use the Force checks for Block and Deflect.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -34,7 +34,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When an enemy within 12 squares and in sight gains an insight or morale bonus, you may gain the same bonus under the same limits.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When an enemy within 12 squares and in sight gains an insight or morale bonus, you may gain the same bonus under the same limits.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

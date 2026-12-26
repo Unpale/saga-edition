@@ -42,7 +42,7 @@
     "rules": [
       "flawlessPilot"
     ],
-    "description": "<p>Whenever you reroll a Pilot check, keep the better result, even if you have several reroll abilities.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>Whenever you reroll a Pilot check, keep the better result, even if you have several reroll abilities.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

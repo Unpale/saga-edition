@@ -90,7 +90,7 @@
         "rollTarget": "",
         "group": "",
         "addTo": "",
-        "text": "You fall from the height you have reached.",
+        "text": "",
         "modifiers": [],
         "atResult": 0,
         "endsOn": "",
@@ -104,7 +104,9 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "setsHazard": "Falling Damage",
+        "takesPlaceOf": "Climbing"
       },
       {
         "label": "Climb your speed",
@@ -168,6 +170,16 @@
         "atFailBy": null
       }
     ],
-    "gravityClimb": true
+    "gravityClimb": true,
+    "fails": [
+      {
+        "by": 1,
+        "text": "You make no progress."
+      },
+      {
+        "by": 5,
+        "text": "You fall from the height you have reached."
+      }
+    ]
   }
 }

@@ -302,7 +302,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter as a standard action, take 20 on a Knowledge check you are trained in, or take 10 on one you are untrained in, regardless of circumstances.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter as a standard action, take 20 on a Knowledge check you are trained in, or take 10 on one you are untrained in, regardless of circumstances.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

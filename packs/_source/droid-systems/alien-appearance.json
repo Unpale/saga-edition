@@ -50,6 +50,9 @@
         "useSkill": "",
         "unless": [
           "targetDroid"
+        ],
+        "notFor": [
+          "persuasion-intimidate"
         ]
       },
       {

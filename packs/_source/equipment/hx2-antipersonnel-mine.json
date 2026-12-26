@@ -49,7 +49,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Sticks to walls, vehicles and the like. Carefully emplaced (a full-round action) it can be hidden with a Stealth check at +15, and arms itself at the end of its setter's next turn. Dropped (a swift action) or thrown (a standard action) it needs no Mechanics check, but attacks at +0 and arms only once no target is within 1 square. It deals 6d6 energy damage to everyone in a 4-square burst, with no attack roll.</p>",
+    "description": "<p>Sticks to walls, vehicles and the like. Carefully emplaced (a full-round action) it can be hidden with a Stealth check at +15, and arms itself at the end of its setter's next turn. Dropped (a swift action) or thrown (a standard action) it needs no Mechanics check, but attacks at +0 and arms only once no target is within 1 square. It attacks everyone in a 4-square burst for 6d6 energy damage, at +10 against Reflex Defense, half damage on a miss, and whatever it is stuck to is hit without a roll. Set in place it takes a DC 10 Mechanics check.</p>",
     "stackable": true,
     "size": "small",
     "hazard": "HX2 Antipersonnel Mine",

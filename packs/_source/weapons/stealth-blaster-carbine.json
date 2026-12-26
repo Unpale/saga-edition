@@ -2,7 +2,7 @@
   "_id": "sagaWad55e5aa993",
   "name": "Stealth Blaster Carbine",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/carbine.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",

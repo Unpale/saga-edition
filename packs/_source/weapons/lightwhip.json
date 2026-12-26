@@ -2,7 +2,7 @@
   "_id": "sagaWb166d5ea326",
   "name": "Lightwhip",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/lightwhip.svg",
   "system": {
     "group": "Lightsabers",
     "damage": "2d4",
@@ -89,7 +89,9 @@
         "holds": "grab",
         "holdDc": 15,
         "turnDamage": "2d4",
-        "turnWhen": "end"
+        "turnWhen": "end",
+        "trigger": "landed",
+        "asks": true
       }
     ],
     "rules": [],

@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Spend two swift actions to suppress all morale and insight bonuses on enemies in sight until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Spend two swift actions to suppress all morale and insight bonuses on enemies in sight until your next turn.</p>",
     "effects": [
       {
         "label": "",

@@ -74,9 +74,9 @@
         "skillUse": "swim-swim"
       },
       {
-        "target": "skill.endurance",
-        "value": 0,
-        "condition": "Hold Breath: may hold breath for 25 x Constitution rounds before checks are needed",
+        "target": "breath.times",
+        "value": 24,
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -91,11 +91,11 @@
         "used": 0,
         "when": [],
         "action": "",
-        "skillUse": "endurance-hold-breath"
+        "skillUse": ""
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Str. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Lowickese.</p><p>Expert Swimmer: may reroll any Swim check, keeping the second result, and may take 10 on Swim even when distracted or threatened. Hold Breath: holds its breath for 25 x Constitution rounds before needing Endurance checks. Primitive: does not gain Weapon Proficiency (Heavy Weapons), (Pistols) or (Rifles) as starting feats even if its class grants them.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Str. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Lowickese.</p><p>Expert Swimmer: may reroll any Swim check, keeping the second result, and may take 10 on Swim even when distracted or threatened. Hold Breath: holds its breath for 25 x Constitution rounds before needing Endurance checks. Primitive: does not gain Weapon Proficiency (Heavy Weapons), (Pistols) or (Rifles) as starting feats even if its class grants them.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

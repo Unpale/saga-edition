@@ -2,7 +2,7 @@
   "_id": "sagaE2867c296105",
   "name": "Tool Kit",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-tools.svg",
   "system": {
     "category": "Tools",
     "implant": "",
@@ -40,13 +40,6 @@
         "group": "",
         "useSkill": "",
         "skillUse": "mechanics-repair"
-      },
-      {
-        "target": "attack.melee",
-        "value": -5,
-        "condition": "when using one of the kit's tools as a weapon (not for a droid with it on a tool mount)",
-        "group": "",
-        "useSkill": ""
       }
     ],
     "effects": [],

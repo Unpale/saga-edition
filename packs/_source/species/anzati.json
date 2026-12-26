@@ -40,9 +40,9 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "skill.survival",
-        "value": 0,
-        "condition": "Presence Sense: species bonus equal to the quarry's Force Points when Tracking a living creature",
+        "target": "use.perForcePoint",
+        "value": 1,
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -120,7 +120,7 @@
         ]
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Anzat, Basic.</p><p>Bonus Class Skills: Stealth and Survival are always class skills. Energy Drain: swift action once per round against a target it has grabbed: the target moves -1 step on the condition track (persistent until it rests 8 hours) and the Anzati gains 5 + half its level bonus hit points; repeatable each round until the target escapes or falls unconscious. Low-Light Vision. Mesmerize: standard action, attack (level + Charisma modifier) against the Will Defense of one target within 6 squares; on a hit the target loses its next standard action, on a miss it is immune for 24 hours (mind-affecting). Presence Sense: species bonus on Survival to Track a living creature equal to its Force Points.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus class skills can be trained whatever the character's classes. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Anzat, Basic.</p><p>Bonus Class Skills: Stealth and Survival are always class skills. Energy Drain: swift action once per round against a target it has grabbed: the target moves -1 step on the condition track (persistent until it rests 8 hours) and the Anzati gains 5 + half its level bonus hit points; repeatable each round until the target escapes or falls unconscious. Low-Light Vision. Mesmerize: standard action, attack (level + Charisma modifier) against the Will Defense of one target within 6 squares; on a hit the target loses its next standard action, on a miss it is immune for 24 hours (mind-affecting). Presence Sense: species bonus on Survival to Track a living creature equal to its Force Points.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -33,7 +33,9 @@
         "dc": 26,
         "requires": "",
         "text": "Dives through; +5 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       },
       {
         "skill": "mechanics",

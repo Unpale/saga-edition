@@ -20,7 +20,7 @@
 import { cardOffers, lendersFor } from "./triggers.mjs";
 import { areaReaches } from "./area.mjs";
 import { answersOn } from "./reactions.mjs";
-import { standing, verdictLine, sumText } from "./verdict.mjs";
+import { standing, verdictLine, sumText, damageOffers } from "./verdict.mjs";
 
 const ID = "saga-edition";
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
@@ -79,9 +79,9 @@ export function drawCard(message, html) {
   // The two figures.
   const dieText = sumText(r);
   const checkCell = c.damageOnly ? "" : `<div class="sc-cell"><span class="sc-l">${C(c.attack ? "attack" : "check")}</span><b class="sc-n">${r.total}</b>${full && dieText ? `<small>${esc(dieText)}</small>` : ""}</div>`;
-  const kinds = r.damageKinds ?? [];
+  const kinds = damageOffers(r);
   const labels = { normal: "rollDamage", second: "rollSecond", crit: "rollCrit" };
-  const typeText = d ? [...(d.types ?? []).filter(type => !String(type).startsWith("tag:")).map(type => game.i18n.localize(`SAGA.DamageType.${type}`)), ...(d.whole ? [C("whole")] : d.crit ? [C("doubled")] : [])].join(", ") : "";
+  const typeText = d ? [...new Set(d.types ?? [])].filter(type => !String(type).startsWith("tag:")).map(type => game.i18n.localize(`SAGA.DamageType.${type}`)).concat(d.whole ? [C("whole")] : d.crit ? [C("doubled")] : []).join(", ") : "";
   const damageCell = d
     ? `<div class="sc-cell"><span class="sc-l">${C("damage")}</span><b class="sc-n dm">${d.total}</b><small>${esc([full ? d.formula : "", typeText].filter(Boolean).join(" · "))}</small></div>`
     : (kinds.length ? `<div class="sc-cell sc-todo"><span class="sc-l">${C("damage")}</span>${mine
@@ -104,7 +104,7 @@ export function drawCard(message, html) {
 
   // The creature aimed at: what anyone at the table can see of it.
   const target = r.verdict?.target ? fromUuidSync(r.verdict.target) : null;
-  const tags = [...stateOf(target), ...((r.history ?? []).map(h => ({ text: h.tag })).filter(t => t.text))];
+  const tags = [...stateOf(target), ...(full ? (c.tags ?? []) : []).map(text => ({ text })), ...((r.history ?? []).map(h => ({ text: h.tag })).filter(t => t.text))];
   const tagLine = tags.length ? `<p class="sc-tags">${tags.map(t => `<span class="${t.bad ? "bad" : ""}">${esc(t.text)}</span>`).join("")}</p>` : "";
 
   // An area: one line for each creature in it. (Whoever has been given its share is marked, and left out of Apply to all.)
@@ -122,9 +122,11 @@ export function drawCard(message, html) {
   // (Offered only to someone who may apply it to at least one of the creatures it is for.)
   const runs = t => !!game.scenes.get(t.scene)?.tokens.get(t.token)?.actor?.isOwner;
   const mayApply = many ? area.some(runs) : ((who === "targeted") || (dmg?.targets ?? []).some(runs));
+  // (Those it was for have had it, or it missed: it is no longer the thing to do next.)
+  const given = (who === "targets") && dmg.targets.every(had), missed = (r.verdict?.kind === "attack") && (st.good === false);
   const applyRow = (!dmg || !mayApply) ? "" : many
     ? `<div class="sc-apply"><button type="button" class="sc-main" data-saga-apply-area="1"${(dmg.taken?.length && !waits) ? " disabled" : ""}>${C("applyAll")}</button></div>`
-    : `<div class="sc-apply"><button type="button" class="sc-main" data-saga-apply-damage="full" data-who="${who}" data-tooltip="${esc(C(who === "targets" ? "toTargets" : "toTargeted"))}">${C("applyN", { n: dmg.total })}</button>
+    : `<div class="sc-apply"><button type="button" class="${(given || missed) ? "sc-key" : "sc-main"}" data-saga-apply-damage="full" data-who="${who}" data-tooltip="${esc(C(who === "targets" ? "toTargets" : "toTargeted"))}">${given ? '<i class="fa-solid fa-check" inert></i> ' : ""}${given ? C("applyAgain") : C("applyN", { n: dmg.total })}</button>
         <button type="button" class="sc-key" data-saga-apply-damage="half" data-who="${who}">${C("half")}</button></div>`;
 
   // Ways to change the roll, for whoever made it.
@@ -195,7 +197,7 @@ export function drawHazard(message, html) {
   const out = [said.onHit ? [H("onHit"), said.onHit] : null, said.onMiss ? [H("onMiss"), said.onMiss] : null, said.recurs ? [H("recurs"), said.recurs] : null, said.then ? [H("thenLabel"), said.then] : null, said.thing ? [H("theThing"), said.thing] : null].filter(Boolean);
   const foot = [
     k.applied ? "" : `<button type="button" class="sc-main" data-saga-hazard-apply="1">${esc(H("apply"))}</button>`,
-    ...(k.skills ?? []).map((s, i) => `<button type="button" class="sc-key" data-saga-hazard-skill="${i}" data-tooltip="${esc(s.tip)}">${esc(s.label)}</button>`),
+    ...(k.skills ?? []).map((s, i) => `<button type="button" class="sc-key" data-saga-hazard-skill="${s.i ?? i}" data-tooltip="${esc(s.tip)}">${esc(s.label)}</button>`),
     ...((gm ? k.saidRiders : null) ?? []).map(x => `<button type="button" class="sc-minor" data-saga-hazard-said="${x.i}">${esc(x.label)}</button>`),
     k.join ? `<button type="button" class="sc-minor" data-saga-hazard-join="1" data-tooltip="${esc(H("joinTip"))}">${esc(H("join"))}</button>` : "",
     k.endAction ? `<button type="button" class="sc-key" data-saga-hazard-end="1">${esc(H("endBy", { action: game.i18n.localize(`SAGA.Action.${k.endAction}`) }))}</button>` : "",

@@ -116,7 +116,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Kerkoidese.</p><p>Predator's Heritage: +2 species bonus on damage rolls against a target that has taken damage since the start of the Kerkoiden's last turn. Social Cunning: may use its Wisdom modifier instead of its Charisma modifier on Deception and Persuasion checks.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis, -2 Con. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Kerkoidese.</p><p>Predator's Heritage: +2 species bonus on damage rolls against a target that has taken damage since the start of the Kerkoiden's last turn. Social Cunning: may use its Wisdom modifier instead of its Charisma modifier on Deception and Persuasion checks.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

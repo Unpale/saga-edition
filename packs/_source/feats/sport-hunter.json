@@ -100,7 +100,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>With proficient slugthrowers and sporting weapons: Slugthrower Pistol +1 die of damage at point-blank range; Slugthrower Rifle damage dice become d12 instead of d8; Sporting Blaster Pistol rerolls 1s on damage dice; Sporting Blaster Rifle gets +1 on attacks after you Aim.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With proficient slugthrowers and sporting weapons: Slugthrower Pistol +1 die of damage at point-blank range; Slugthrower Rifle damage dice become d12 instead of d8; Sporting Blaster Pistol rerolls 1s on damage dice; Sporting Blaster Rifle gets +1 on attacks after you Aim.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

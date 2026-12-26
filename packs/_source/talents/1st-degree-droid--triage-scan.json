@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, make a DC 20 Treat Injury check to learn which organics in sight within 6 squares are below half hit points and their condition track step.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a standard action, make a DC 20 Treat Injury check to learn which organics in sight within 6 squares are below half hit points and their condition track step.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

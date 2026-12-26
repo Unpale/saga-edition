@@ -175,7 +175,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per day, reroll a check of a Knowledge skill you are trained in and keep the better result.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per day, reroll a check of a Knowledge skill you are trained in and keep the better result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

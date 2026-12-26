@@ -2,7 +2,7 @@
   "_id": "sagaW4ef736c21b4",
   "name": "Targeting Laser",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/cutter.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "",

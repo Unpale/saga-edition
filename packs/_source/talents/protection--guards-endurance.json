@@ -38,7 +38,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you start your turn adjacent to your Ward target, gain bonus hit points equal to your character level until the start of your next turn. They do not stack with other bonus hit points.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you start your turn adjacent to your Ward target, gain bonus hit points equal to your character level until the start of your next turn. They do not stack with other bonus hit points.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

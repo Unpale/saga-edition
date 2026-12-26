@@ -89,7 +89,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Shistavanen.</p><p>Bonus Class Skill: Survival is always a class skill. Conditional Bonus Feat: Skill Focus (Perception) if trained in Perception. Low-Light Vision. Natural Weapons: claws, 1d6 slashing in place of unarmed damage; always armed. Quick Reflexes: may reroll any Initiative check, keeping the second result.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus class skills can be trained whatever the character's classes. Its feats and skills are granted automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, -2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Shistavanen.</p><p>Bonus Class Skill: Survival is always a class skill. Conditional Bonus Feat: Skill Focus (Perception) if trained in Perception. Low-Light Vision. Natural Weapons: claws, 1d6 slashing in place of unarmed damage; always armed. Quick Reflexes: may reroll any Initiative check, keeping the second result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

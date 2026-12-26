@@ -8,7 +8,7 @@
     <div class="readout{{#if hands.over}} warn{{/if}}" {{#if hands.over}}data-tooltip="{{localize 'SAGA.Carry.tooMany'}}"{{/if}}><span class="value">{{hands.used}}<small> / {{hands.max}}</small></span><span class="eyebrow">{{localize "SAGA.Carry.hands"}}</span></div>
   </div>
   {{#if powered.length}}
-  <div class="block-head"><h3>{{localize "SAGA.Run.heading"}}</h3><span class="hint">{{localize "SAGA.Run.hint"}}</span></div>
+  <div class="block-head"><h3>{{localize "SAGA.Run.heading"}}</h3></div>
   <ol class="item-list powered-list">
     {{#each powered}}
     <li class="item-row{{#if running}} is-running{{/if}}" data-item-id="{{id}}">

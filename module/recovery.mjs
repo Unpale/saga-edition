@@ -236,6 +236,9 @@ export function registerRecovery() {
     SAGA.options[key] = !!game.settings.get(ID, key);
   }
   Hooks.on("renderChatMessageHTML", (message, html) => {
+    // What a note of damage offers the creature hurt (to live, to give a limb, to hold on to a power) is its owner's to press: nobody else is shown it.
+    const hurt = fromUuidSync(message.flags?.[ID]?.undo?.actor ?? message.flags?.[ID]?.avoidDeath?.actor ?? "");
+    if ( hurt && !hurt.isOwner ) for ( const b of html.querySelectorAll("[data-saga-avoid-death], [data-saga-sacrifice], [data-saga-hold-on]") ) { const box = b.closest(".saga-card-buttons"); b.remove(); if ( box && !box.children.length ) box.remove(); }
     const offer = message.flags?.[ID]?.avoidDeath;
     if ( !offer ) return;
     for ( const button of html.querySelectorAll("[data-saga-avoid-death]") ) {

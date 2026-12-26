@@ -28,6 +28,7 @@
     "tiers": [],
     "description": "<p>A Perception check made as a fight opens decides whether you are surprised. It is set against the Stealth check of each opponent lying in wait, or against a DC by the size of one who is not hiding; distance, cover and concealment make it harder. Whoever notices at least one opponent is not surprised.</p>",
     "common": true,
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "seesTarget": true
   }
 }

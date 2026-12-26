@@ -58,6 +58,14 @@ export function hitPointsAfter({ value, was, max, levels = false, making = false
 }
 
 /**
+ * Hit dice a player rolled for levels they have since taken off or given another class: each stands for the next level with that die,
+ * so that nobody rolls until they like the number. Kept as { die, hp, of }: the die's size (0: its class is gone), what it showed, and
+ * how many levels there were. Once so many levels are locked, the choice is over and it is forgotten.
+ */
+export const keptRoll = (kept, die) => (kept ?? []).findIndex(r => (r.die === die) || (!r.die && (r.hp <= die)));
+export const rollsLeft = (kept, locked) => (kept ?? []).filter(r => r.of > locked);
+
+/**
  * What a player may not do to a level history that has locked levels. A locked level keeps its place,
  * its class and every choice already made; a choice still empty may be filled in. Gaining a level
  * needs enough experience. Returns a short reason, or null when the change is fine.
@@ -227,7 +235,7 @@ export function seedProgression(classes) {
  * @param {boolean} [options.isGM]      The GM may edit locked levels and unlock them
  */
 export function progressionView(prog, { classes, talents, feats, abilities, loc, isGM = false, catalog = [], known = [],
-  extraTrees = [], featCatalog = [], who = null, words = null }) {
+  extraTrees = [], featCatalog = [], who = null, words = null, purseRolled = false }) {
   // featCatalog: compendium feats as { id, name, prerequisites, requirements, repeatable ... } (see needsOf in needs.mjs)
   // who: what the character brings to their needs; words: an unmet need in words
   const ownedFeats = new Set(feats.map(item => item.name.toLowerCase()));
@@ -279,10 +287,11 @@ export function progressionView(prog, { classes, talents, feats, abilities, loc,
     const notes = [];
     const slots = [];
 
+    let purse = "";
     if ( cls && row.first ) {
       const startingFeats = [...list(s.startingFeats), ...(s.conditionalFeats ?? []).map(c => c.feat)];
       if ( startingFeats.length && !row.slots.startingFeatPicks ) notes.push(loc("SAGA.Progress.allStartingFeats", { feats: startingFeats.join(", ") }));
-      if ( s.startingCredits ) notes.push(loc("SAGA.Progress.credits", { credits: s.startingCredits.replace("*", "×") }));
+      if ( s.startingCredits ) purse = loc("SAGA.Progress.credits", { credits: s.startingCredits.replace("*", "×") });
     }
     for ( let i = 0; i < (row.slots.startingFeatPicks ?? 0); i++ ) {
       const mine = (choices.startingFeats ?? [])[i] ?? "";
@@ -373,11 +382,15 @@ export function progressionView(prog, { classes, talents, feats, abilities, loc,
       hpFixed: row.hpFixed,
       hpLabel: row.hpFixed ? loc(`SAGA.Progress.hpRule.${row.hpRule}`, { die: row.hitDie }) : "",
       hp: row.hp,
+      // The money of the first level, and whether it may still be rolled.
+      purse, mayRollPurse: !!purse && !purseRolled && (isGM || !entry.locked),
       notes,
       slots,
       locked: !!entry.locked,
       classDisabled: frozen,
-      hpDisabled: (frozen && !!entry.hp) || (!!entry.hpRolled && !isGM),
+      // A player's hit die is rolled, once; a number is typed by the GM alone.
+      hpDisabled: !isGM,
+      rollDisabled: !isGM && !!entry.hp,
       canUp: !frozen && (row.index > 0) && (isGM || !above?.locked),
       canDown: !frozen && (row.index < (prog.rows.length - 1)) && (isGM || !below?.locked),
       canRemove: !frozen,

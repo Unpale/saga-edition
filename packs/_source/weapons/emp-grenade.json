@@ -2,7 +2,7 @@
   "_id": "sagaW6e29f9e64ee",
   "name": "EMP Grenade",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/grenade.svg",
   "system": {
     "group": "Grenades",
     "damage": "3d6",

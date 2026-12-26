@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While wielding both a one-handed lightsaber and a short lightsaber or guard shoto, gain +2 competence bonus on attack rolls with the short one.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While wielding both a one-handed lightsaber and a short lightsaber or guard shoto, gain +2 competence bonus on attack rolls with the short one.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

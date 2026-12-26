@@ -20,6 +20,8 @@ import { clOf } from "./templates.mjs";
 
 const ID = "saga-edition";
 const esc = text => foundry.utils.escapeHTML(String(text ?? ""));
+/** What an entry of the plan counts as: an enemy in cover, or a hazard that reaches more or fewer of them, is worth more or less. */
+const worthOf = e => e.reach ? Math.max(0, e.cl + R().reach[e.reach].cl) : e.cl + (e.cover ? R().cover.cl : 0);
 const E = (key, data) => data ? game.i18n.format(`SAGA.Encounter.${key}`, data) : game.i18n.localize(`SAGA.Encounter.${key}`);
 const chip = (on, attrs, label, more = "") => `<button type="button" class="saga-chip${more}${on ? " on" : ""}" ${attrs}><span>${label}</span></button>`;
 const signed = n => (n < 0) ? `−${Math.abs(n)}` : `+${n}`;
@@ -138,7 +140,7 @@ class EncounterWindow extends foundry.applications.api.ApplicationV2 {
     // Their ships: any with one of them at a station, and any the GM added.
     const craft = st.ships ? [...new Set([...heroes.map(a => aboard(a)?.vehicle).filter(Boolean), ...ships.filter(v => !st.out.includes(v.id))])] : [], crew = new Set(craft.flatMap(heroesIn));
     const mine = st.ships ? craft.map(v => craftOf(v, { hero: true, rested })) : heroes.map(a => personOf(a, { hero: true, rested }));
-    const counted = [...foes.filter(f => f.actor).map(f => ({ name: f.name, n: f.n, cl: f.cl + (f.cover ? R().cover.cl : 0) })), ...hazards.filter(h => h.item).map(h => ({ name: h.name, n: 1, thing: true, cl: Math.max(0, h.cl + R().reach[h.reach].cl) }))];
+    const counted = [...foes.filter(f => f.actor).map(f => ({ name: f.name, n: f.n, cl: worthOf(f) })), ...hazards.filter(h => h.item).map(h => ({ name: h.name, n: 1, thing: true, cl: worthOf(h) }))];
     // (An apprentice fights at its master's side and takes no share.)
     const takers = heroes.filter(a => !masterOf(a)), level = takers.length ? Math.round(takers.reduce((s, a) => s + (a.system.heroicLevel || a.system.level || 1), 0) / takers.length) : 1;
     const theirs = [...foes.filter(f => f.actor).flatMap(f => { const x = fighterOf(f.actor, { cover: f.cover }); return Array.from({ length: f.n }, () => ({ ...x, id: f.uuid, name: f.name })); }), ...hazards.filter(h => h.item).map(h => hazardOf(h.item, h.reach))];
@@ -175,7 +177,7 @@ class EncounterWindow extends foundry.applications.api.ApplicationV2 {
       return { said: E("figures", { level: a.system.heroicLevel || a.system.level || 1, bonus: signed(bonus), damage: number(damage) }), tip: known ? E("seen", { name: a.name, bonus: signed(bonus), damage: number(damage), acts: (r.attacks / Math.max(1, r.turns)).toFixed(1), fights: r.fights }) : E("unseen", { name: a.name }) };
     };
     const hero = a => { const w = about(a); return `<button type="button" class="saga-chip${st.out.includes(a.id) ? "" : " on"}" data-hero="${a.id}" data-tooltip="${esc(w.tip)}"><span>${esc(a.name)}</span><small>${esc(w.said)}</small></button>`; };
-    const row = (e, i, kind) => `<li data-${kind}="${i}"><img src="${esc(e.img || "icons/svg/mystery-man.svg")}" alt=""><a role="button" tabindex="0" data-open="${esc(e.uuid)}">${esc(e.name)}</a><small>${esc(E("cl", { n: e.cl }))}</small>
+    const row = (e, i, kind) => `<li data-${kind}="${i}"><img src="${esc(e.img || "icons/svg/mystery-man.svg")}" alt=""><a role="button" tabindex="0" data-open="${esc(e.uuid)}">${esc(e.name)}</a><small>${esc(E("cl", { n: worthOf(e) }))}</small>
       ${(kind === "foe") ? `${chip(e.cover, "data-cover", esc(E("cover")))}<span class="count"><button type="button" data-n="-1" aria-label="${esc(E("less"))}">−</button><b>${e.n}</b><button type="button" data-n="1" aria-label="${esc(E("more"))}">+</button></span>`
         : `<span class="chips set">${Object.keys(R().reach).map(k => chip(e.reach === k, `data-reach="${k}"`, esc(E(`reach.${k}`)))).join("")}</span>`}
       <button type="button" class="fold" data-gone aria-label="${esc(E("drop"))}"><i class="fa-solid fa-xmark" inert></i></button></li>`;
@@ -257,11 +259,13 @@ class EncounterWindow extends foundry.applications.api.ApplicationV2 {
 
   /** Choose an actor by search: from the world, or from the compendiums as well (with hazards). */
   async #search(own, everything) {
-    const { pickFrom } = await import("./picker.mjs"), kind = t => game.i18n.localize(CONFIG.Actor.typeLabels[t] ?? CONFIG.Item.typeLabels[t] ?? t);
-    const list = (own ?? game.actors.filter(a => ["character", "npc", "vehicle"].includes(a.type))).map(a => ({ id: a.uuid, name: a.name, img: a.img, words: kind(a.type) }));
+    const { pickFrom } = await import("./picker.mjs"), kind = t => game.i18n.localize(CONFIG.Actor.typeLabels[t] ?? CONFIG.Item.typeLabels[t] ?? t), clWord = n => ((n ?? "") !== "") ? E("cl", { n }) : "";
+    const list = (own ?? game.actors.filter(a => ["character", "npc", "vehicle"].includes(a.type))).map(a => ({ id: a.uuid, name: a.name, img: a.img, words: [kind(a.type), clWord(clOf(a))].filter(Boolean).join(" · ") }));
     if ( everything ) for ( const pack of game.packs ) {
       if ( !(pack.documentName === "Actor") && (pack.collection !== `${ID}.hazards`) ) continue;
-      for ( const e of await pack.getIndex({ fields: ["img", "system.cl"] }) ) if ( !["workstation", "base"].includes(e.type) ) list.push({ id: e.uuid, name: e.name, img: e.img, words: [kind(e.type), e.system?.cl ? E("cl", { n: e.system.cl }) : ""].filter(Boolean).join(" · ") });
+      // A droid model carries the Challenge Level it is listed with; elsewhere it is in the entry itself.
+      const cl = e => e.system?.clManual ?? e.system?.cl ?? e.flags?.[ID]?.listed?.cl;
+      for ( const e of await pack.getIndex({ fields: ["img", "system.cl", "system.clManual", `flags.${ID}.listed.cl`] }) ) if ( !["workstation", "base"].includes(e.type) ) list.push({ id: e.uuid, name: e.name, img: e.img, words: [kind(e.type), clWord(cl(e))].filter(Boolean).join(" · ") });
     }
     return (await pickFrom(list, { title: E(everything ? "enemies" : "party") }))?.id ?? null;
   }

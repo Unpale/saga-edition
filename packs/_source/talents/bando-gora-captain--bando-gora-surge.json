@@ -35,7 +35,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Whenever you move up the condition track, gain bonus hit points equal to 5 + your heroic level until the encounter ends. Does not stack.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Whenever you move up the condition track, gain bonus hit points equal to 5 + your heroic level until the encounter ends. Does not stack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

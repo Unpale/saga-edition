@@ -2,7 +2,7 @@
   "_id": "sagaWcd46d6ee5f6",
   "name": "Projectile Appendage",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/blaster-wrist.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "2d8",

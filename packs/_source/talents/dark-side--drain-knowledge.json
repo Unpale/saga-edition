@@ -92,7 +92,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, spend a Force Point and touch a foe, making a Use the Force check against its Will Defense; failure bars retrying on it for a day. On success you become trained in one of its trained skills (or gain Skill Focus) for a day, and it moves -1 persistent step. Or use Perception vs Will to pull one fact. Dark Side Score +1.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, spend a Force Point and touch a foe, making a Use the Force check against its Will Defense; failure bars retrying on it for a day. On success you become trained in one of its trained skills (or gain Skill Focus) for a day, and it moves -1 persistent step. Or use Perception vs Will to pull one fact. Dark Side Score +1.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

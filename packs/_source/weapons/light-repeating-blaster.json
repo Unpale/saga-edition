@@ -2,7 +2,7 @@
   "_id": "sagaWa3e19fb7a02",
   "name": "Light Repeating Blaster",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/repeater.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",

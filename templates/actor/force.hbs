@@ -2,7 +2,7 @@
   <div class="suite-bar">
     <button type="button" class="readout roll" data-action="rollSkill" data-skill="{{force.skill}}"><span class="value">{{force.skillTotal}}</span><span class="eyebrow">{{localize (concat "SAGA.Skill." force.skill)}}</span></button>
     <div class="readout"><span class="value">{{force.ready}}<small> / {{force.total}}</small></span><span class="eyebrow">{{localize "SAGA.Suite.readyCount"}}</span></div>
-    {{#if force.allowed}}<div class="readout"><span class="value">{{force.total}}<small> / {{force.allowed}}</small></span><span class="eyebrow">{{localize "SAGA.Force.inSuite"}}</span></div>{{/if}}
+    {{#if force.counted}}<div class="readout{{#if force.over}} warn{{/if}}"{{#if force.over}} data-tooltip="{{localize "SAGA.ForceLore.overTip"}}"{{/if}}><span class="value">{{force.total}}<small> / {{force.allowed}}</small></span><span class="eyebrow">{{localize "SAGA.Force.inSuite"}}</span></div>{{/if}}
     <div class="readout resource"><input type="number" name="system.darkSide" value="{{system.darkSide}}"><span class="eyebrow">{{localize "SAGA.DarkSide"}}</span></div>
     <button type="button" class="regain" data-action="regainAll" data-type="forcePower" {{#unless force.anySpent}}disabled{{/unless}}><i class="fa-solid fa-rotate-left" inert></i> {{localize "SAGA.Suite.regainAll"}}</button>
   </div>

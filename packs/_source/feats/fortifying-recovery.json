@@ -36,7 +36,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you take the Recover action, gain bonus hit points equal to twice your Constitution bonus (minimum 2). They do not stack and are lost at the end of the encounter.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you take the Recover action, gain bonus hit points equal to twice your Constitution bonus (minimum 2). They do not stack and are lost at the end of the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

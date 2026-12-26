@@ -2,7 +2,7 @@
   "_id": "sagaWa7e28ed451e",
   "name": "Gaderffii",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/staff.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "2d4",

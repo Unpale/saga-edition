@@ -51,7 +51,7 @@ export async function settleWorn(actor) {
 async function breathe(actor) {
   const airless = actor.effects.filter(e => e.active && e.flags?.[ID]?.suffocates);
   if ( !airless.length || actor.statuses.has("dead") ) return;
-  const turns = Math.max(0, ...airless.map(e => e.flags[ID].airless ?? 0)) + 1, con = actor.system.abilities?.con?.value ?? 10, dc = breathDc(turns, con);
+  const turns = Math.max(0, ...airless.map(e => e.flags[ID].airless ?? 0)) + 1, con = (actor.system.abilities?.con?.value ?? 10) * (1 + (actor.system.modifiers?.totals?.["breath.times"] ?? 0)), dc = breathDc(turns, con);
   await actor.updateEmbeddedDocuments("ActiveEffect", airless.map(e => ({ _id: e.id, [`flags.${ID}.airless`]: turns })));
   const out = actor.system.condition >= CONFIG.SAGA.conditionTrack.length - 1, speaker = foundry.documents.ChatMessage.implementation.getSpeaker({ actor });
   const text = out ? W("dies", { name: actor.name }) : (dc === null) ? W("holds", { name: actor.name, n: con - turns + 1 }) : W("must", { name: actor.name });

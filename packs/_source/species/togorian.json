@@ -79,7 +79,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +4 Str, -2 Int, -2 Wis. <strong>Size:</strong> Large. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Togorian.</p><p>Feline Reflexes: +1 species bonus to Reflex Defense. Low-Light Vision. Physically Intimidating: uses its Strength modifier instead of its Charisma modifier on Persuasion checks to Intimidate.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +4 Str, -2 Int, -2 Wis. <strong>Size:</strong> Large. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Togorian.</p><p>Feline Reflexes: +1 species bonus to Reflex Defense. Low-Light Vision. Physically Intimidating: uses its Strength modifier instead of its Charisma modifier on Persuasion checks to Intimidate.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -2,7 +2,7 @@
   "_id": "sagaEdb628e972d8",
   "name": "Water Extractor",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-tools.svg",
   "system": {
     "category": "Tools",
     "implant": "",

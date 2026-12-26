@@ -54,7 +54,7 @@
     "rules": [],
     "action": "swift",
     "actionTimes": 1,
-    "description": "<p>Switched on or off as a swift action; runs 20 rounds on an energy cell. While on, the wearer gains a +2 equipment bonus to Strength. Adds 5 kg to the armor. Switch this on while it lasts.</p>",
+    "description": "<p>Switched on or off as a swift action; runs 20 rounds on an energy cell. While on, the wearer gains a +2 equipment bonus to Strength. Adds 5 kg to the armor.</p>",
     "prefix": "Powered",
     "costShare": 0,
     "onlyTypes": [],

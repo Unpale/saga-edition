@@ -17,7 +17,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Spend a swift action to let one ally move its speed immediately. Usable up to three times on your turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Spend a swift action to let one ally move its speed immediately. Usable up to three times on your turn.</p>",
     "effects": [
       {
         "label": "An ally moves its speed now",

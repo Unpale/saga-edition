@@ -2,7 +2,7 @@
   "_id": "sagaEc4063d56881",
   "name": "Droid Caller",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-comlink.svg",
   "system": {
     "category": "Communications",
     "implant": "",

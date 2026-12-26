@@ -2,7 +2,7 @@
   "_id": "sagaW2617327234d",
   "name": "Cesta",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/club.svg",
   "system": {
     "group": "Cesta",
     "damage": "2d4",

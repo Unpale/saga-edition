@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Shield Generator (Droid Accessory)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -32,7 +32,10 @@
     "usedCount": 0,
     "action": "swift",
     "actionTimes": 2,
-    "needBody": "droid"
+    "needBody": "droid",
+    "needSystems": [
+      "Shield Generator"
+    ]
   },
   "effects": [],
   "folder": null,

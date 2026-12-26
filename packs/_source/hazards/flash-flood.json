@@ -33,7 +33,8 @@
         "dc": 22,
         "requires": "",
         "text": "As a reaction to being hit, stays on its feet.",
-        "ends": false
+        "ends": false,
+        "cuts": "prone"
       },
       {
         "skill": "knowledgePhysicalSciences",

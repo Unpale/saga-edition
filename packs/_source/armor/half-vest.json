@@ -2,7 +2,7 @@
   "_id": "sagaA446a893603c",
   "name": "Half-Vest",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-light.svg",
   "system": {
     "armorType": "light",
     "reflex": 1,

@@ -46,7 +46,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When your attack deals damage over a target's threshold, it takes -5 on attacks against you until the end of your next turn. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When your attack deals damage over a target's threshold, it takes -5 on attacks against you until the end of your next turn. Mind-affecting.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

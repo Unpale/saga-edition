@@ -138,7 +138,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Anarrese, Basic.</p><p>Bonus Feat: one extra feat at 1st level. Strength Surge: once per encounter, either reroll one Strength-based ability or skill check using double its Strength modifier (minimum +1), or add +2 to one successful melee damage roll that adds Strength (not when using Weapon Finesse).</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus feat is offered at 1st level in the level history. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Anarrese, Basic.</p><p>Bonus Feat: one extra feat at 1st level. Strength Surge: once per encounter, either reroll one Strength-based ability or skill check using double its Strength modifier (minimum +1), or add +2 to one successful melee damage roll that adds Strength (not when using Weapon Finesse).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

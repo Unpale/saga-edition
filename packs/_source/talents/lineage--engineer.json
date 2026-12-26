@@ -33,7 +33,7 @@
     ],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>You are trained in Mechanics. Installing new systems in a vehicle takes you 25% less time.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>You are trained in Mechanics. Installing new systems in a vehicle takes you 25% less time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

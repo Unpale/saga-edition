@@ -43,7 +43,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>A device you make with Improvised Device can carry one Tech Specialist modification at no extra value.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>A device you make with Improvised Device can carry one Tech Specialist modification at no extra value.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

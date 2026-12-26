@@ -2,7 +2,7 @@
   "_id": "sagaA0ce1e69c66a",
   "name": "Heavy Dark Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-heavy.svg",
   "system": {
     "armorType": "heavy",
     "reflex": 8,

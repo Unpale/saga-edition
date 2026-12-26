@@ -32,7 +32,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, when you make a melee attack, ignore the armor and equipment bonuses from the target's armor.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, when you make a melee attack, ignore the armor and equipment bonuses from the target's armor.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

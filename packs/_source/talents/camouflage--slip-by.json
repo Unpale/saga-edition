@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When moving out of a threatened area would provoke an attack of opportunity, roll Stealth and use the result as your Reflex Defense if higher.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>When moving out of a threatened area would provoke an attack of opportunity, roll Stealth and use the result as your Reflex Defense if higher.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

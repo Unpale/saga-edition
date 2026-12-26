@@ -113,7 +113,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Understands Basic.</p><p>Flight: fly speed 6 squares and can hover, but cannot fly with a heavy load; swim speed 10 squares. Broadcast Telepath: may use the Telepathy application of Use the Force untrained without Force Sensitivity, and automatically succeeds with willing targets within 60 squares and in line of sight. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Special Equipment: suffocates unless inside a Celegian life-support chamber.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, -2 Dex. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Understands Basic.</p><p>Flight: fly speed 6 squares and can hover, but cannot fly with a heavy load; swim speed 10 squares. Broadcast Telepath: may use the Telepathy application of Use the Force untrained without Force Sensitivity, and automatically succeeds with willing targets within 60 squares and in line of sight. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened. Special Equipment: suffocates unless inside a Celegian life-support chamber.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

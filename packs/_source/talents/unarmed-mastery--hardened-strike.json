@@ -43,7 +43,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When your unarmed attack damages a target with damage reduction, its damage reduction drops by 1 for the encounter. Does not stack.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When your unarmed attack damages a target with damage reduction, its damage reduction drops by 1 for the encounter. Does not stack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

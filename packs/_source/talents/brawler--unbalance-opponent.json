@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>At the start of your turn, pick an opponent within one size category of you. It does not add its Strength bonus to attack rolls against you until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>At the start of your turn, pick an opponent within one size category of you. It does not add its Strength bonus to attack rolls against you until your next turn.</p>",
     "effects": [
       {
         "label": "Keep one off balance",

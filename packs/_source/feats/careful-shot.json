@@ -44,7 +44,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>If you Aim before a ranged attack, you gain +1 on that attack roll.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>If you Aim before a ranged attack, you gain +1 on that attack roll.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

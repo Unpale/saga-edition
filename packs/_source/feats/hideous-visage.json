@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Shapeshift species trait",
+    "requirements": "",
     "repeatable": false,
     "limit": "encounter",
     "used": false,
@@ -52,7 +52,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a swift action, make a Deception check against the Will Defense of one opponent that can see you. On a success it moves 1 square away from you and takes -1 on all attacks until the start of your next turn. Mind-affecting fear effect.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per encounter, as a swift action, make a Deception check against the Will Defense of one opponent that can see you. On a success it moves 1 square away from you and takes -1 on all attacks until the start of your next turn. Mind-affecting fear effect.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",
@@ -60,7 +60,10 @@
     "grantsUses": [
       "deception-hideous-visage"
     ],
-    "shortcut": "combat"
+    "shortcut": "combat",
+    "needSpecies": [
+      "Clawdite"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -2,7 +2,7 @@
   "_id": "sagaW1dd289d4f3b",
   "name": "Ion Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",

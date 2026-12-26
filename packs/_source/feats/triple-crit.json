@@ -30,7 +30,7 @@
     "rules": [
       "tripleCrit"
     ],
-    "description": "<p>Choose a weapon you are proficient with (or Unarmed Attack, or a specific vehicle weapon). Critical hits with it deal triple damage instead of double. Can be taken again for a different weapon; effects do not stack.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Choose a weapon you are proficient with (or Unarmed Attack, or a specific vehicle weapon). Critical hits with it deal triple damage instead of double. Can be taken again for a different weapon; effects do not stack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

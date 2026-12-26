@@ -2,7 +2,7 @@
   "_id": "sagaWd151a83c233",
   "name": "Snap Baton",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/baton.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "2d4",

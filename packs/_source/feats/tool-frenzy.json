@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Small or larger, 2 or more Tool Appendages",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -72,13 +72,17 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>As a standard action, make an unarmed melee attack with your non-weapon appendages at +2, using the best appendage's damage die; you take -2 Reflex Defense until the end of your next turn.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a standard action, make an unarmed melee attack with your non-weapon appendages at +2, using the best appendage's damage die; you take -2 Reflex Defense until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "standard",
     "actionTimes": 1,
     "shortcut": "combat",
-    "needBody": "droid"
+    "needBody": "droid",
+    "needSize": "small",
+    "needSystems": [
+      "Tool x2"
+    ]
   },
   "effects": [],
   "folder": null,

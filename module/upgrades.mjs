@@ -396,6 +396,16 @@ export function featCovers(feats, rule, type) {
   return mine.length ? mine.some(f => !f.system.chosenGear || (f.system.chosenGear === type)) : false;
 }
 
+/**
+ * Whether an item comes with all that an upgrade gives (a helmet package in armor made with one): every rule and every bonus of the upgrade's is among
+ * the item's own, of the same type and no smaller, so nothing would come of it. One that does anything besides, or whose bonus has no type, is never so.
+ */
+export function builtIn(u, s) {
+  const mods = [...(u.modifiers ?? [])], rules = [...(u.rules ?? [])], own = [...(s.modifiers ?? [])], has = new Set(s.rules ?? []);
+  if ( !(mods.length || rules.length) || [...(u.effects ?? [])].length || [...(u.alters ?? [])].length || (u.shieldRating > 0) || u.addMaxDex || u.addReflex || u.addFortitude || u.addSlots ) return false;
+  return rules.every(r => has.has(r)) && mods.every(m => m.type && own.some(o => (o.target === m.target) && (o.type === m.type) && ((o.condition ?? "") === (m.condition ?? "")) && ((o.value ?? 0) >= (m.value ?? 0))));
+}
+
 export function unfitFor(u, item) {
   const s = item.system ?? {}, out = [];
   const miss = (key, data = {}) => out.push({ key, data });
@@ -421,6 +431,7 @@ export function unfitFor(u, item) {
   if ( u.onlyNotLightsaber && weapon && s.lightsaber ) miss("notLightsaber");
   if ( u.onlyNotDouble && weapon && s.damage2 ) miss("notDouble");
   if ( has(u.onlyNames) && !lower(u.onlyNames).includes(String(item.name ?? "").trim().toLowerCase()) ) miss("names", { names: [...u.onlyNames].join(", ") });
+  if ( builtIn(u, s) ) miss("builtIn");
   // A setting it would give (a stock, a stun setting) that the item has already.
   for ( const a of (u.alters ?? []) ) if ( SAGA.upgrades.alter.whenEmpty.includes(a.field) && (a.how === "set") && s[a.field] ) miss("hasAlready", { field: a.field });
   const gone = [...(u.improves ?? [])].filter(key => [...(s.stripped ?? [])].includes(key) || (s.pendingStrip === key));

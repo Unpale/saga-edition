@@ -36,7 +36,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When damage that meets your damage threshold moves you down the condition track, until the end of your next turn you can move +1 step with a single swift action. Once per such attack.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When damage that meets your damage threshold moves you down the condition track, until the end of your next turn you can move +1 step with a single swift action. Once per such attack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",

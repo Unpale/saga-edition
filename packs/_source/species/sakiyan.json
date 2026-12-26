@@ -63,7 +63,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Sakiyan.</p><p>Darkvision: ignores all concealment from darkness, but sees no color in total darkness. Conditional bonus feat: Skill Focus (Perception) while trained in Perception. Lightning Reflexes: +2 species bonus to Reflex Defense.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its feats and skills are granted automatically. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Sakiyan.</p><p>Darkvision: ignores all concealment from darkness, but sees no color in total darkness. Conditional bonus feat: Skill Focus (Perception) while trained in Perception. Lightning Reflexes: +2 species bonus to Reflex Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

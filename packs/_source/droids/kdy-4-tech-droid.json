@@ -51,7 +51,12 @@
         "trained": true
       }
     },
-    "notes": "<p>CL 0 · Licensed · 4,400 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 2 Unassigned</p><ul><li>System not in the compendium: Circular Saw</li><li>System not in the compendium: Electric Arc Welder</li><li>Carries: Spotlight (As Glow Rod with 10-square range)</li></ul><p><strong>Differences from the printed block</strong></p><ul><li>Reflex: 11 here, 10 printed</li></ul>"
+    "notes": "<p>CL 0 · Licensed · 4,400 credits · May be played as a droid hero</p><p>Languages: Basic, Binary, 2 Unassigned</p><ul><li>System: Circular Saw</li><li>System: Electric Arc Welder</li><li>Carries: Spotlight (As Glow Rod with 10-square range)</li></ul>",
+    "defenses": {
+      "reflex": {
+        "misc": -1
+      }
+    }
   },
   "prototypeToken": {
     "name": "KDY-4 Tech Droid",
@@ -151,7 +156,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -189,7 +194,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -227,7 +232,7 @@
         "rules": [
           "skillFocus"
         ],
-        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p><p><em>Choose the skill on this feat. That skill's Focus box is then ticked for you.</em></p>",
+        "description": "<p>Choose a trained skill: +5 competence bonus on its checks. Can be taken again for a different trained skill.</p>",
         "maxUses": 1,
         "usedCount": 0,
         "action": "",
@@ -257,7 +262,7 @@
         "weightText": "",
         "availability": [],
         "speeds": {
-          "small": 4,
+          "small": 6,
           "medium": 6,
           "large": 8
         },
@@ -608,7 +613,7 @@
       "_id": "9eb6acc2f4bd5e20",
       "name": "Fire Extinguisher",
       "type": "equipment",
-      "img": "icons/svg/item-bag.svg",
+      "img": "systems/saga-edition/icons/items/gear-tools.svg",
       "system": {
         "category": "Tools",
         "implant": "",

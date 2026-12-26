@@ -19,7 +19,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you score a critical hit, spend a Force Point to halve the target's speed until it is back at full hit points.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you score a critical hit, spend a Force Point to halve the target's speed until it is back at full hit points.</p>",
     "effects": [
       {
         "label": "",

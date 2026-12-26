@@ -89,7 +89,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you use Basic Survival, each creature that eats the food you find gains a +2 morale bonus to Fortitude Defense until the start of the next day.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you use Basic Survival, each creature that eats the food you find gains a +2 morale bonus to Fortitude Defense until the start of the next day.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

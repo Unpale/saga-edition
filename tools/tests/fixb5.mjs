@@ -9,7 +9,7 @@ globalThis.Hooks ??= { on() {}, once() {} };
 let pass = 0, fail = 0;
 const eq = (name, got, want) => { if ( JSON.stringify(got) === JSON.stringify(want) ) pass++; else { fail++; console.log("FAIL", name, JSON.stringify(got), "wanted", JSON.stringify(want)); } };
 /** A function of a module that cannot be loaded without the game, taken out of its text. */
-const cut = (file, start, end, give, scope = {}) => { const t = read(file), a = t.indexOf(start), b = t.indexOf(end, a); if ( (a < 0) || (b < 0) ) throw new Error(`${file}: ${start}`); return new Function(...Object.keys(scope), `${t.slice(a, b).replace(/export /g, "")}\nreturn ${give};`)(...Object.values(scope)); };
+const cut = (file, start, end, give, scope = {}) => { const t = read(file), a = t.indexOf(start), b = t.indexOf(end, a); if ( (a < 0) || (b < 0) ) throw new Error(`${file}: ${start}`); return new Function(...Object.keys(scope), `${t.slice(a, b).replace(/export /g, "").replace(/await import\(/g, "await stand(")}\nreturn ${give};`)(...Object.values(scope)); };
 
 /* 6.11: one bracket, several choices */
 const N = await load("npc-paste.mjs");
@@ -40,9 +40,10 @@ eq("a creature's own body has none", U.weaponFacts({ items: [] }, it("bite", "we
 { const calls = [], S = { droidRepair: { dc: 20, self: -5 }, conditionTrack: [0, 1, 2, 3, 4, 5] };
   const who = { id: "m", isOwner: true, name: "m", system: { skills: { mechanics: { trained: true, total: 9 } } } };
   const run = async (total, simple) => { calls.length = 0; const droid = { system: { level: 2, hp: { value: 0, max: 9 }, condition: 5 }, statuses: new Set(), update: async () => {}, toggleStatusEffect: async () => {} };
-    const f = cut("droid.mjs", "export async function repairDroid", "/** Shut a willing", "repairDroid", { SAGA: S, escape: String, D: k => k, plain: () => simple, repairOutcome: o => ({ ok: o.total >= 20, hp: 2, healed: 2 }), quirksAfter: async use => calls.push(use),
-      ui: { notifications: { warn() {} } }, game: { actors: Object.assign([who], { get: () => who }) },
-      foundry: { applications: { api: { DialogV2: { prompt: async () => ({ who: "m" }) } }, ux: {} }, dice: { Roll: class { async evaluate() { return { total, toMessage: async () => {} }; } } }, documents: { ChatMessage: { implementation: { getSpeaker: () => ({}) } } } } });
+    // (What it asks of other files: whose work it is, the use's own window, the Force Point after it.)
+    const stands = { "./skilluse.mjs": { findUse: () => ({}), rollUse: async () => ({ flags: { "saga-edition": { roll: { total, natural: 1 } } } }) }, "./rolls.mjs": {}, "./vehicle.mjs": { settle: async (crew, r) => r } };
+    const f = cut("droid.mjs", "export async function repairDroid", "/** Shut a willing", "repairDroid", { SAGA: S, ID: "saga-edition", D: k => k, plain: () => simple, repairOutcome: o => ({ ok: o.total >= 20, hp: 2, healed: 2 }), quirksAfter: async use => calls.push(use),
+      say: async () => {}, pickTrained: async () => who, stand: async file => stands[file], ui: { notifications: { warn() {} } }, game: { user: { targets: new Set() } } });
     await f(droid); return calls.map(c => c.bringsQuirk); };
   eq("repaired", [await run(25, false), await run(25, true), await run(5, false)], [[true], [true], []]); }
 

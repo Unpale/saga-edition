@@ -45,7 +45,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Enemies attacking into your Safe Zone take -2 on attack rolls.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Enemies attacking into your Safe Zone take -2 on attack rolls.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

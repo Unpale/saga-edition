@@ -35,7 +35,9 @@
         "dc": 16,
         "requires": "",
         "text": "Sets the shields to double front; +5 equipment bonus to the vehicle's Fortitude Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       }
     ],
     "special": "",

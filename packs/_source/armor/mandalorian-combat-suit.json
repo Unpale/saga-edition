@@ -2,7 +2,7 @@
   "_id": "sagaA2fd3778029e",
   "name": "Mandalorian Combat Suit",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-light.svg",
   "system": {
     "armorType": "light",
     "reflex": 4,

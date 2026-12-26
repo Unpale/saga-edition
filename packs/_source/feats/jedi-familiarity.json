@@ -50,7 +50,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, when targeted or affected by an ally's Force power or Force talent, gain one temporary Force Point that is lost if unspent by the end of the encounter. Not if it damages you or moves you down the condition track.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Once per encounter, when targeted or affected by an ally's Force power or Force talent, gain one temporary Force Point that is lost if unspent by the end of the encounter. Not if it damages you or moves you down the condition track.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

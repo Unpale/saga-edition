@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a reaction when an ally takes damage that meets its damage threshold or drops it to 0 hit points, move up to your speed to end adjacent to it (provoking normally). You take all that damage instead.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a reaction when an ally takes damage that meets its damage threshold or drops it to 0 hit points, move up to your speed to end adjacent to it (provoking normally). You take all that damage instead.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

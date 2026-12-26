@@ -59,7 +59,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Altirish, Basic.</p><p>Bonus Trained Skill: one extra trained skill from its class skills at 1st level. Visually Striking: its Charisma bonus is doubled on Persuasion checks against Humans and Near-Humans.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus trained skill is added to the trained skill count. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Altirish, Basic.</p><p>Bonus Trained Skill: one extra trained skill from its class skills at 1st level. Visually Striking: its Charisma bonus is doubled on Persuasion checks against Humans and Near-Humans.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

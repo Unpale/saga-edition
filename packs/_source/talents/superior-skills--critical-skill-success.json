@@ -45,7 +45,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you roll a natural 20 on a skill check, choose another skill; once before the end of your next turn you can take +5 on a check with it as a free action.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you roll a natural 20 on a skill check, choose another skill; once before the end of your next turn you can take +5 on a check with it as a free action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

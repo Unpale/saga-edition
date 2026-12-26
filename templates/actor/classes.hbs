@@ -14,8 +14,6 @@
     <div class="readout"><span class="value">{{system.hp.max}}</span><span class="eyebrow">{{localize "SAGA.HPMax"}}</span></div>
     <div class="readout resource"><input type="number" name="system.hp.bonus" value="{{system.hp.bonus}}"><span class="eyebrow">{{localize "SAGA.Progress.hpBonus"}}</span></div>
     <p class="hint">{{hpBreakdown}}</p>
-    {{else}}
-    <p class="hint">{{localize "SAGA.Class.levelTyped"}}</p>
     {{/if}}
   </div>
 
@@ -42,7 +40,7 @@
         {{else}}
         <span class="hp-entry">
           <input type="number" data-level-field="hp" value="{{hp}}" min="0" {{#if hpDisabled}}disabled{{/if}} aria-label="{{localize 'SAGA.Progress.hpAt'}} {{characterLevel}}">
-          <button type="button" class="roll" data-action="rollLevelHp" {{#if hpDisabled}}disabled{{/if}} data-tooltip="{{localize 'SAGA.Progress.rollHp'}}">d{{hitDie}}</button>
+          <button type="button" class="roll" data-action="rollLevelHp" {{#if rollDisabled}}disabled{{/if}} data-tooltip="{{localize 'SAGA.Progress.rollHp'}}">d{{hitDie}}</button>
         </span>
         <span class="eyebrow">{{localize "SAGA.HP"}}</span>
         {{/if}}
@@ -60,6 +58,7 @@
         </label>
         {{/each}}
         {{#each notes}}<p class="level-note">{{this}}</p>{{/each}}
+        {{#if purse}}<p class="level-note">{{purse}}{{#if mayRollPurse}} <button type="button" class="add" data-action="rollPurse"><i class="fa-solid fa-dice" inert></i> {{localize "SAGA.Progress.rollCredits"}}</button>{{/if}}</p>{{/if}}
       </div>
 
       <span class="item-controls">
@@ -86,7 +85,7 @@
     {{#each levelClasses}}
     <button type="button" class="add" data-action="gainLevel" data-class-id="{{id}}" {{#unless @root.xp.canGain}}disabled{{/unless}}><i class="fa-solid fa-plus" inert></i> {{name}}</button>
     {{/each}}
-    <span class="hint">{{#if xp.canGain}}{{localize "SAGA.Progress.gainHint"}}{{else}}{{xp.needed}}{{/if}}</span>
+    {{#unless xp.canGain}}<span class="hint">{{xp.needed}}</span>{{/unless}}
   </div>
   {{/if}}
 

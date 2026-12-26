@@ -2,7 +2,7 @@
   "_id": "sagaEc60ef4708a7",
   "name": "Man Trap",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-tools.svg",
   "system": {
     "category": "Tools",
     "implant": "",

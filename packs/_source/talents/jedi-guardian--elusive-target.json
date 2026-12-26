@@ -42,7 +42,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>While you are fighting in melee, ranged attacks against you take an extra -5 penalty, on top of the usual -5 for firing into melee.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While you are fighting in melee, ranged attacks against you take an extra -5 penalty, on top of the usual -5 for firing into melee.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

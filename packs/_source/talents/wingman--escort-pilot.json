@@ -21,7 +21,7 @@
     "rules": [
       "escortPilot"
     ],
-    "description": "<p>While the vehicle you pilot is adjacent to an ally-piloted vehicle of Colossal size or smaller, both vehicles get +10 damage threshold.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>While the vehicle you pilot is adjacent to an ally-piloted vehicle of Colossal size or smaller, both vehicles get +10 damage threshold.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

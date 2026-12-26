@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Use Use Computer instead of Mechanics to disable a computerized device; it takes 1 minute against a DC of the computer's Will Defense. Droids or computers accessing it become unfriendly.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Use Use Computer instead of Mechanics to disable a computerized device; it takes 1 minute against a DC of the computer's Will Defense. Droids or computers accessing it become unfriendly.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

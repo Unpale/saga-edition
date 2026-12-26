@@ -2,7 +2,7 @@
   "_id": "sagaE31ee83b9861",
   "name": "ABC Scrambler",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-survival.svg",
   "system": {
     "category": "Survival",
     "implant": "",

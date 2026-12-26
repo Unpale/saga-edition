@@ -40,7 +40,32 @@
     "chosenSkill": "",
     "chosenDefense": "reflex",
     "modifiers": [],
-    "effects": [],
+    "effects": [
+      {
+        "label": "Slowed",
+        "applies": "self",
+        "duration": "manual",
+        "modifiers": [
+          {
+            "target": "speed",
+            "value": -2,
+            "formula": "",
+            "type": "",
+            "condition": "",
+            "group": "",
+            "useSkill": ""
+          }
+        ]
+      },
+      {
+        "label": "Off balance",
+        "applies": "self",
+        "duration": "manual",
+        "statuses": [
+          "flatFooted"
+        ]
+      }
+    ],
     "rules": [],
     "description": "<p>Its locomotion acts up from time to time. While it does, the droid loses 2 squares of speed, or its Dexterity bonus (it is flat-footed), or both.</p><p><em>A hardware quirk: it goes when the faulty part is replaced or repaired.</em></p>",
     "builtInWeapons": [],

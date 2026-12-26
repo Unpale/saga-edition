@@ -127,7 +127,7 @@
         "label": "Able Healers: aid"
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Selkath.</p><p>Swim speed 4 squares. Able Healers: whenever it restores hit points to another or aids someone doing so, the target regains 5 more; once per encounter as a Swift Action, gives an adjacent ally bonus hit points equal to 10 + its character level until the end of the encounter. Breathe Underwater: cannot drown. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect. Traits with a Use button are on the Classes tab, beside the species.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Selkath.</p><p>Swim speed 4 squares. Able Healers: whenever it restores hit points to another or aids someone doing so, the target regains 5 more; once per encounter as a Swift Action, gives an adjacent ally bonus hit points equal to 10 + its character level until the end of the encounter. Breathe Underwater: cannot drown. Expert Swimmer: may reroll Swim checks, keeping the second result, and may take 10 on Swim even when distracted or threatened.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

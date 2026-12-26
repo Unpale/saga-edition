@@ -71,7 +71,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>A successful Surveillance also gives you and allies +1 insight bonus to all defenses against the target.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>A successful Surveillance also gives you and allies +1 insight bonus to all defenses against the target.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

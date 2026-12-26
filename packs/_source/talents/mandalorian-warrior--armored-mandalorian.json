@@ -8,7 +8,7 @@
     "prerequisites": [
       "Mandalorian Glory"
     ],
-    "requirements": "proficient with the armor worn",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -44,7 +44,8 @@
       "int": 0,
       "wis": 0,
       "cha": 0
-    }
+    },
+    "needArmor": "proficient"
   },
   "effects": [],
   "folder": null,

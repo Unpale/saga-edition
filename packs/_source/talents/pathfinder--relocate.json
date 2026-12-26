@@ -45,7 +45,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, dismiss your Safe Zone. Allies inside gain +2 speed until your next turn, and you cannot make a new zone until then.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, dismiss your Safe Zone. Allies inside gain +2 speed until your next turn, and you cannot make a new zone until then.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -2,7 +2,7 @@
   "_id": "sagaWa1794223210",
   "name": "Bow",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/bow.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d6",

@@ -41,7 +41,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>The first time in an encounter you would drop to 0 hit points, make an Endurance check as a reaction, DC equal to the damage dealt. On a success you drop to 1 hit point instead.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>The first time in an encounter you would drop to 0 hit points, make an Endurance check as a reaction, DC equal to the damage dealt. On a success you drop to 1 hit point instead.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "reaction",

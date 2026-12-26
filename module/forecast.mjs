@@ -186,7 +186,8 @@ export const experience = (list, level) => list.reduce((s, e) => s + (e.n * e.cl
 
 /** What a forecast amounts to, by what it takes: a death in more than one fight of a hundred is never a light matter. */
 export function toll({ drain, death, lost }, { light = 0.1, fair = 0.35, heavy = 0.6, dies = 0.01, wiped = 0.05 } = {}) {
-  if ( (lost >= wiped) || (death >= wiped) ) return "deadly";
-  if ( (drain >= heavy) || (death >= dies) ) return "heavy";
-  return (drain >= fair) ? "costly" : (drain >= light) ? "drain" : "light";
+  if ( lost >= wiped ) return "deadly";
+  // What it costs them in health, one step worse for a risk that somebody dies, two for a grave one: a lucky shot does not make a stroll desperate.
+  const bands = ["light", "drain", "costly", "heavy", "deadly"], worn = (drain >= heavy) ? 3 : (drain >= fair) ? 2 : (drain >= light) ? 1 : 0;
+  return bands[Math.min(4, worn + ((death >= wiped) ? 2 : (death >= dies) ? 1 : 0))];
 }

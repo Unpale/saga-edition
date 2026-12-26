@@ -42,7 +42,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a free action, designate an opponent. For the rest of the encounter your successful attacks against it deal extra damage equal to your class level.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per encounter, as a free action, designate an opponent. For the rest of the encounter your successful attacks against it deal extra damage equal to your class level.</p>",
     "effects": [
       {
         "label": "",

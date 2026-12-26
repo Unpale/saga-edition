@@ -56,7 +56,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, make a Deception check against a target's Will Defense. On a success, until your next turn you may move through its threatened area without provoking, but each threatened square costs 2 squares.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a swift action, make a Deception check against a target's Will Defense. On a success, until your next turn you may move through its threatened area without provoking, but each threatened square costs 2 squares.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

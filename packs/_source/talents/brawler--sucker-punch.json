@@ -43,7 +43,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When your melee attack damages an opponent denied its Dexterity bonus to Reflex Defense, it cannot make attacks of opportunity until the end of its next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When your melee attack damages an opponent denied its Dexterity bonus to Reflex Defense, it cannot make attacks of opportunity until the end of its next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

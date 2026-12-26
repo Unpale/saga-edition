@@ -38,7 +38,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Intimidate with Persuasion as a standard action instead of a full-round action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Intimidate with Persuasion as a standard action instead of a full-round action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

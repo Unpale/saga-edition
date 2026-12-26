@@ -12,7 +12,7 @@
     "rules": [
       "secondSkin"
     ],
-    "description": "<p>While wearing armor you are proficient with, its armor bonus to Reflex Defense and its equipment bonus to Fortitude Defense each increase by 1.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>While wearing armor you are proficient with, its armor bonus to Reflex Defense and its equipment bonus to Fortitude Defense each increase by 1.</p>",
     "modifiers": [],
     "maxUses": 1,
     "usedCount": 0,

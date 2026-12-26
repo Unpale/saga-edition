@@ -34,7 +34,9 @@
         "dc": 24,
         "requires": "",
         "text": "Keeps the dust and gas out of the ship's systems for 1 hour; can be repeated each hour.",
-        "ends": false
+        "ends": false,
+        "cuts": "all",
+        "stays": "hour"
       }
     ],
     "special": "",

@@ -2,7 +2,7 @@
   "_id": "sagaA66f97a6850c",
   "name": "Microbe Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-light.svg",
   "system": {
     "armorType": "light",
     "reflex": 2,

@@ -22,7 +22,7 @@
     "opposed": "",
     "dcs": [
       {
-        "label": "Simple (mechanical device, basic mechanical lock, jam a blaster)",
+        "label": "Simple (mechanical device or lock, jamming a blaster)",
         "dc": 15
       },
       {

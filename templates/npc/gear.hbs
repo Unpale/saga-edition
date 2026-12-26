@@ -27,7 +27,7 @@
     {{#if droid.running.gm}}<button type="button" class="add" data-action="countRunning" data-tooltip="{{localize 'SAGA.Droid.countTip'}}"><i class="fa-solid fa-clock" inert></i> {{localize (ifThen droid.running.counted "SAGA.Droid.countOff" "SAGA.Droid.countOn")}}</button>{{/if}}</p>
   {{#if droid.running.overdue}}<p class="hint droid-traits warn"><i class="fa-solid fa-triangle-exclamation" inert></i> {{droid.running.overdue}}</p>{{/if}}
   {{#if droid.quirksOn}}{{#each droidSystems}}{{#if (eq category "quirk")}}{{#if rows.length}}
-  <p class="hint droid-traits"><strong>{{localize label}}</strong> {{#each rows}}<span data-quirk-id="{{item.id}}">{{item.name}}</span>{{#unless @last}}, {{/unless}}{{/each}}
+  <p class="hint droid-traits"><strong>{{localize label}}</strong> {{#each rows}}<span data-quirk-id="{{item.id}}">{{item.name}}</span>{{#if effects.length}} <span data-item-id="{{item.id}}">{{#each effects}} <button type="button" class="spend apply" data-action="useEffect" data-index="{{index}}" data-tooltip="{{tooltip}}">{{label}}</button>{{/each}}</span>{{/if}}{{#unless @last}}, {{/unless}}{{/each}}
     {{#each (lookup ../droidFit "quirk")}}<button type="button" class="add" data-action="fitDroid" data-category="quirk" data-skill="{{skill}}"><i class="fa-solid fa-dice-d20" inert></i> {{label}}</button>{{/each}}</p>
   {{/if}}{{/if}}{{/each}}{{/if}}
   {{#each droid.quirksBack}}<p class="hint droid-traits">{{text}}{{#if ../droid.gm}} <button type="button" class="add" data-action="fitDroid" data-category="quirkBack" data-skill="{{id}}"><i class="fa-solid fa-rotate-left" inert></i> {{../droid.quirkBackLabel}}</button>{{/if}}</p>{{/each}}

@@ -40,7 +40,7 @@
     "chosenDefense": "reflex",
     "modifiers": [],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>A Near-Human is a Human with one trait in place of either the bonus feat or the bonus trained skill, and one to three small physical differences (eyes, skin, hair, fingers and the like) that normally have no effect on play. Breathe Underwater: Breathes water as well as air and cannot drown in it.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Which it keeps, the bonus feat or the bonus trained skill, is asked when it is dropped.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>A Near-Human is a Human with one trait in place of either the bonus feat or the bonus trained skill, and one to three small physical differences (eyes, skin, hair, fingers and the like) that normally have no effect on play. Breathe Underwater: Breathes water as well as air and cannot drown in it.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

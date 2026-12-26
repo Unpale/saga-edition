@@ -50,7 +50,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>If you end your turn at least 3 squares from where you started it, gain +1 dodge bonus to Reflex Defense until the start of your next turn.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>If you end your turn at least 3 squares from where you started it, gain +1 dodge bonus to Reflex Defense until the start of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

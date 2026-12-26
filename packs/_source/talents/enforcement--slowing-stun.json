@@ -50,7 +50,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When your attack moves a target at least -1 step on the condition track, its speed is halved until all conditions are removed.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When your attack moves a target at least -1 step on the condition track, its speed is halved until all conditions are removed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

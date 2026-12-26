@@ -42,7 +42,7 @@
     "chosenDefense": "reflex",
     "modifiers": [],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Int, +2 Cha, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Basic, Mrlsstese.</p><p>Bonus Class Skill: Mechanics is always a class skill. Conditional Bonus Feat: Skill Focus (Persuasion) if trained in Persuasion. Scholarly Inclination: gains one Knowledge skill of its choice as a bonus trained skill at 1st level.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its bonus class skills can be trained whatever the character's classes. Its bonus trained skill is added to the trained skill count. Its feats and skills are granted automatically.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Int, +2 Cha, -2 Str. <strong>Size:</strong> Small. <strong>Speed:</strong> 4 squares. <strong>Languages:</strong> Basic, Mrlsstese.</p><p>Bonus Class Skill: Mechanics is always a class skill. Conditional Bonus Feat: Skill Focus (Persuasion) if trained in Persuasion. Scholarly Inclination: gains one Knowledge skill of its choice as a bonus trained skill at 1st level.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

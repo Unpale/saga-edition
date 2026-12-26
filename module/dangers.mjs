@@ -193,7 +193,9 @@ async function judge(message, again = false) {
   }
   if ( kind === "unwire" ) return ok ? (con.snare ? deleteConsole(scene, id) : changeConsole(scene, id, c => { c.broken = "cut"; })).then(() => toAll(D(con.snare ? "snareCut" : "wireCut", { name }), con.snare ? D("snareTitle") : "")) : toAll(D("cutFailed", { name, what: con.name }));
   if ( kind === "force" ) { if ( ok ) await scene.walls.get(id)?.update({ ds: CONST.WALL_DOOR_STATES.OPEN }, { sagaConsole: true }); return toAll(D(ok ? "forced" : "notForced", { name })); }
-  if ( ok ) return post(`<p>${esc(D((kind === "wire") && con?.snare ? "slipped.snare" : `slipped.${kind}`, { name }))}</p>`, { actor: token?.actor, by: con?.snare ? D("snareTitle") : "" });
+  // (Signed by what was slipped: the wire, the hazard itself, the sensor.)
+  const signed = (kind === "zone") ? ((zoneOf(scene, id) ? (await zoneHazards(scene, zoneOf(scene, id)))[Number(i)] : null)?.name ?? "") : (kind === "hand") ? (handOf(id)?.hazard?.name ?? "") : "";
+  if ( ok ) return post(`<p>${esc(D((kind === "wire") && con?.snare ? "slipped.snare" : `slipped.${kind}`, { name }))}</p>`, { actor: token?.actor, by: con?.snare ? D("snareTitle") : signed });
   await caught(scene, kind, id, tokenId, i, message.id);
 }
 
@@ -219,7 +221,7 @@ export async function byHand(hazard, tokens) {
   const way = (system.skills ?? []).find(s => s.avoids);
   if ( !way || !scene ) return { system, asked: false };
   for ( const t of tokens ) {
-    const id = foundry.utils.randomID(), card = await ask(t, D("zoneNear", { name: t.name, what: hazard.name }), way.skill, `danger:${scene.id}:hand:${id}:${t.id}`);
+    const id = foundry.utils.randomID(), card = await ask(t, D("zoneNear", { name: t.name, what: hazard.name }), way.skill, `danger:${scene.id}:hand:${id}:${t.id}`, hazard.name);
     await card?.setFlag(ID, "hand", { id, dc: way.dc, hazard: { ...hazard, system: { ...system, area: "" } } });
   }
   return { system, asked: true };
@@ -443,7 +445,7 @@ async function strike(scene, region, token, when, round = 0) {
   for ( const [i, h] of (await zoneHazards(scene, region)).entries() ) {
     if ( !strikesNow(h.system, when, round) ) continue;
     const way = h.system.skills.find(s => s.avoids);
-    if ( way ) await ask(token, D("zoneNear", { name: token.name, what: h.name }), way.skill, `danger:${scene.id}:zone:${region.id}:${token.id}:${i}`);
+    if ( way ) await ask(token, D("zoneNear", { name: token.name, what: h.name }), way.skill, `danger:${scene.id}:zone:${region.id}:${token.id}:${i}`, h.name);
     else await hazardAttack(h, { tokens: [token], trap: true });
   }
 }
@@ -459,7 +461,7 @@ async function strikeAll(scene, region, tokens, when, round = 0) {
   for ( const [i, h] of (await zoneHazards(scene, region)).entries() ) {
     if ( !strikesNow(h.system, when, round) ) continue;
     const way = h.system.skills.find(s => s.avoids);
-    if ( way ) for ( const t of hit ) await ask(t, D("zoneNear", { name: t.name, what: h.name }), way.skill, `danger:${scene.id}:zone:${region.id}:${t.id}:${i}`);
+    if ( way ) for ( const t of hit ) await ask(t, D("zoneNear", { name: t.name, what: h.name }), way.skill, `danger:${scene.id}:zone:${region.id}:${t.id}:${i}`, h.name);
     else await hazardAttack(h, { tokens: hit, trap: true });
   }
 }
@@ -522,7 +524,7 @@ async function searched(message, r) {
   // (The sensor nodes of a room are little more than receptors in its walls.)
   for ( const c of consolesOf(scene) ) if ( (c.kind === "node") && !c.found && !c.broken && seen({ x: c.x, y: c.y }, dcOf(scene, SAGA.consoles.node.find)) ) { await changeConsole(scene, c.id, x => { x.found = true; }); found.push(D("found.node")); }
   for ( const c of consolesOf(scene) ) if ( (c.kind === "sonic") && !c.found && !c.broken && seen({ x: c.x, y: c.y }, dcOf(scene, SAGA.sensors.sonic.find)) ) { await changeConsole(scene, c.id, x => { x.found = true; }); found.push(D("found.sonic")); }
-  for ( const { region, centre, hazard } of hiddenCharges(scene) ) if ( seen(centre, hazard.system.skills?.find(s => s.skill === "perception")?.dc ?? dcOf(scene, "hard")) ) { await revealCharge(region); found.push(region.name); }
+  for ( const { region, centre, hazard } of hiddenCharges(scene) ) if ( seen(centre, hazard.system.skills?.find(s => (s.skill === "perception") && (s.dc > 0))?.dc ?? dcOf(scene, "hard")) ) { await revealCharge(region); found.push(region.name); }
   for ( const region of zonesOf(scene) ) if ( !zoneData(region).seen && (zoneData(region).does === "hazard") ) {
     const p = middleOf(region), s = region.shapes[0], close = { x: Math.max(s.x, Math.min(from.x, s.x + (s.width ?? 0))), y: Math.max(s.y, Math.min(from.y, s.y + (s.height ?? 0))) }, dcs = (await zoneHazards(scene, region)).flatMap(h => h.system.skills.filter(x => x.skill === "perception").map(x => x.dc));
     if ( seen(s.width ? close : p, dcs.length ? Math.min(...dcs) : dcOf(scene, "moderate")) ) { await showZone(region, true); found.push(region.name); }

@@ -2,7 +2,7 @@
   "_id": "sagaWcbe646910fd",
   "name": "Black-Powder Pistol",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol-slug.svg",
   "system": {
     "group": "Pistols",
     "damage": "2d4",

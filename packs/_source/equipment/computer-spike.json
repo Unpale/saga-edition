@@ -2,7 +2,7 @@
   "_id": "sagaE4f87639d7e0",
   "name": "Computer Spike",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-computer.svg",
   "system": {
     "category": "Computers and Storage",
     "implant": "",

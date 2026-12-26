@@ -2,7 +2,7 @@
   "_id": "sagaW1a5251c75d6",
   "name": "PLX-2M Portable Missile Launcher",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/launcher.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "8d6",

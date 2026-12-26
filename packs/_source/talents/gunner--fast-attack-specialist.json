@@ -24,7 +24,7 @@
     "rules": [
       "fastAttack"
     ],
-    "description": "<p>Once per encounter, while piloting a vehicle of Gargantuan size or smaller, make a full attack as a standard action. Spend a Force Point for one more use in the encounter.</p><p><em>A full attack from the pilot's seat takes a standard action by itself, while its use lasts. For one more use, spend the Force Point on your sheet and press Ready: the button itself takes none.</em></p>",
+    "description": "<p>Once per encounter, while piloting a vehicle of Gargantuan size or smaller, make a full attack as a standard action. Spend a Force Point for one more use in the encounter.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

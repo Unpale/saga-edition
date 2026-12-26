@@ -35,7 +35,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you catch a second wind, you also move +2 steps on the condition track.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you catch a second wind, you also move +2 steps on the condition track.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

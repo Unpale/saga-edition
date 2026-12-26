@@ -214,7 +214,12 @@ export function aidOnRoll(source, helped, target, tags = []) {
 export const processorOf = actor => actor?.items?.find?.(i => (i.type === "droidSystem") && (i.system?.link === "receiver") && i.system.linkedTo)?.system.linkedTo ?? "";
 
 /** The tag of the roll a line of help is for: an attack, or the skill. */
+/** What an effect of an item is called: by the item and its own label, or once where both say the same. */
+export const effectName = (item, def) => (def?.label && (def.label.trim().toLowerCase() !== item.name.trim().toLowerCase())) ? `${item.name}: ${def.label}` : item.name;
 const aidTag = (m, skill) => String(m.target ?? "").startsWith("attack") ? "attack" : String(skill || String(m.target ?? "").replace(/^skill\./, "").replace(/^(all|@skill)$/, ""));
+
+/** What an effect is called in force: its own words for that ({n}: the amount of its first line), or its label. */
+export const inForceName = (def, numbers = {}) => { const m = def?.modifiers?.[0], n = m ? (m.value ?? 0) + (m.formula ? evalFormula(m.formula, numbers) : 0) : 0; return def?.inForce ? def.inForce.replaceAll("{n}", `${n < 0 ? "\u2212" : "+"}${Math.abs(n)}`) : (def?.label ?? ""); };
 
 export function effectData(item, def, source, { amount = 0, target = "", vars = {} } = {}) {
   // (What its user adds to the help they give, for a line that asks for it ("@aidMore"): the part with no type goes into that line.)
@@ -247,7 +252,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
   // Its user's own modifier for whichever skill its carrier rolls, where that is the better one.
   if ( def.lendsSkills ) def = { ...def, modifiers: [...def.modifiers, ...Object.keys(SAGA.skills).filter(k => k !== "useTheForce").map(k => ({ target: `skill.${k}`, value: 0, formula: `max(0, @skills.${k} - @recipient.skills.${k})`, condition: game.i18n.format("SAGA.Effect.lentSkill", { name: source.name }), type: "" }))] };
   const data = {
-    name: (def.label ? `${item.name}: ${def.label}` : item.name) + (amount ? ` (${amount})` : ""),
+    name: effectName(item, def.inForce ? { label: inForceName(def, numbers) } : def) + (amount ? ` (${amount})` : ""),
     img: item.img,
     origin: item.uuid,
     description: named(def.text),
@@ -284,7 +289,7 @@ export function effectData(item, def, source, { amount = 0, target = "", vars = 
       // Given by a check result of at least this much (a Force power's).
       atResult: def.atResult ?? 0,
       // Whose mark this is, and of which talent: lets that talent's bonuses find the marked creature.
-      fromActor: source.uuid,
+      fromActor: source.uuid, theirClock: !!def.theirClock,
       // The one power its carrier may not use on whoever put this there; one it may not look for; a defense lent for one attack; a die kept.
       barsPower: (def.barsPower && vars.power) ? { power: vars.power, on: source.uuid } : null, cannotNotice: !!def.cannotNotice, lendsOwnDefense: !!def.lendsOwnDefense, keptDie: def.keepsDie ? (vars.keptDie ?? 0) : 0,
       // It stands in for the next Force Point its carrier spends (forcepoints.mjs uses it up).
@@ -383,6 +388,8 @@ function bonusHitPoints(tempHp, recipient) {
 
 /** Put an effect on one actor, and move it on the condition track if the effect says so. */
 async function applyTo(actor, data, steps, keep, tempHp = null, { released = false } = {}) {
+  // Counted by the turns of the one it is on.
+  if ( data.flags?.[ID]?.theirClock ) { const fight = fightOf(actor), theirs = fight?.getCombatantsByActor(actor)[0]; if ( theirs ) data = { ...data, start: startFor(fight, theirs) }; }
   // Something on the creature puts off what another does to it: kept until the end of its next turn.
   const from = data.flags?.[ID]?.fromActor;
   const delay = (!released && from && (from !== actor.uuid)) ? actor.effects.find(e => e.flags?.[ID]?.delaysDamage && !e.flags[ID].held) : null;
@@ -705,7 +712,7 @@ export function tradesFor(actor, targets) {
       const numbers = sourceData(actor, item);
       const max = evalFormula(def.amountMax, numbers);
       if ( max < 1 ) continue;
-      const name = def.label ? `${item.name}: ${def.label}` : item.name;
+      const name = effectName(item, def);
       const current = Math.max(0, ...actor.effects.filter(e => e.active && (e.origin === item.uuid) && e.flags?.[ID]?.amount && (bare(e.name) === name)).map(e => e.flags[ID].amount));
       const at = amount => {
         if ( !amount ) return 0;
@@ -833,7 +840,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   if ( def?.untypes && !free ) return chooseUntyped(actor, item, def);
   // Priming a weapon: ready to fire once its wielder's next turn begins.
   if ( def?.primesWeapon && (item.type === "weapon") ) {
-    if ( def.action && !free && !(await takeAction(actor, def.action, { what: `${item.name}: ${def.label || item.name}` })) ) return false;
+    if ( def.action && !free && !(await takeAction(actor, def.action, { what: effectName(item, def) })) ) return false;
     await item.setFlag(ID, "primed", { ready: !game.combat?.started });
     await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Item.primed", { name: actor.name, weapon: item.name }))}</p>` });
     return true;
@@ -881,7 +888,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   }
   // Something that goes on one creature, with none chosen: point at it on the map. Called off, nothing is used.
   if ( !free && !tokens && (def.applies === "target") && !game.user.targets.size && canvas?.ready && canvas.tokens?.placeables.length ) {
-    if ( !(await pickTarget(actor, def.label ? `${item.name}: ${def.label}` : item.name)) ) return;
+    if ( !(await pickTarget(actor, effectName(item, def))) ) return;
   }
   // Near enough, in sight, trained as it asks. (What something set off is given whoever did that.)
   if ( !free && !trigger && (def.applies === "target") && ((def.within > 0) || def.inSight || def.onlyTrained) ) {
@@ -914,13 +921,13 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   if ( ["ally", "enemy"].includes(def.landsOn) && !trigger && !free && !tokens && !def.alongside && (def.applies === "target") ) {
     // (The one creature of that side already targeted will do.)
     const me = tokenIn(actor), fits = t => !!t.actor && (t.actor !== actor) && !!me && ((def.landsOn === "ally") === (t.document.disposition === me.disposition));
-    const had = [...game.user.targets].filter(fits), got = (had.length === 1) ? had[0] : await pickTarget(actor, def.label ? `${item.name}: ${def.label}` : item.name);
+    const had = [...game.user.targets].filter(fits), got = (had.length === 1) ? had[0] : await pickTarget(actor, effectName(item, def));
     if ( !got ) return;
     if ( me && ((def.landsOn === "ally") !== (got.document.disposition === me.disposition)) ) ui.notifications.warn(game.i18n.format((def.landsOn === "ally") ? "SAGA.Effect.notAlly" : "SAGA.Effect.notFoe", { name: got.name }));
     tokens = [got];
   }
   if ( def.landsOn && trigger ) {
-    const about = (def.landsOn === "about") ? fromUuidSync(vars.about ?? "") : null, got = (def.landsOn === "about") ? null : await pickTarget(actor, def.label ? `${item.name}: ${def.label}` : item.name);
+    const about = (def.landsOn === "about") ? fromUuidSync(vars.about ?? "") : null, got = (def.landsOn === "about") ? null : await pickTarget(actor, effectName(item, def));
     const doc = tokenIn(about), me = tokenIn(actor);
     if ( !about && !got ) return;
     if ( got && me && ((def.landsOn === "ally") !== (got.document.disposition === me.disposition)) ) ui.notifications.warn(game.i18n.format((def.landsOn === "ally") ? "SAGA.Effect.notAlly" : "SAGA.Effect.notFoe", { name: got.name }));
@@ -932,16 +939,16 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
   let amount = 0;
   if ( def.amountMax ) {
     // (How far what this item already does has moved each ability score, its own earlier choice aside: that one is replaced.)
-    const own = `${item.name}: ${def.label}`, shifted = Object.fromEntries(Object.keys(SAGA.abilities).map(k => [k, actor.effects.filter(e => e.active && (e.origin === item.uuid) && (e.name.replace(/ \(\d+\)$/, "") !== own))
+    const own = effectName(item, def), shifted = Object.fromEntries(Object.keys(SAGA.abilities).map(k => [k, actor.effects.filter(e => e.active && (e.origin === item.uuid) && (e.name.replace(/ \(\d+\)$/, "") !== own))
       .flatMap(e => e.flags?.[ID]?.modifiers ?? []).filter(m => m.target === `score.${k}`).reduce((n, m) => n + (m.value ?? 0), 0)]));
     const max = evalFormula(def.amountMax, { ...sourceData(actor, item), shifted });
     if ( max < 1 ) return ui.notifications.warn(game.i18n.format("SAGA.Effect.amountNone", { name: item.name }));
     const steps = stepsOf(def.amountSteps).filter(n => n <= max);
-    amount = preset ? Math.clamp(Math.floor(preset), 1, max) : steps.length ? Number(await foundry.applications.api.DialogV2.wait({ window: { title: def.label ? `${item.name}: ${def.label}` : item.name }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: "",
-      buttons: steps.map((n, i) => ({ action: `n${n}`, label: String(n), default: !i, callback: () => n })) })) || 0 : await chooseAmount(def.label ? `${item.name}: ${def.label}` : item.name, max);
+    amount = preset ? Math.clamp(Math.floor(preset), 1, max) : steps.length ? Number(await foundry.applications.api.DialogV2.wait({ window: { title: effectName(item, def) }, classes: ["saga", "saga-roll-window"], rejectClose: false, content: "",
+      buttons: steps.map((n, i) => ({ action: `n${n}`, label: String(n), default: !i, callback: () => n })) })) || 0 : await chooseAmount(effectName(item, def), max);
     if ( !amount ) return;
   }
-  if ( !free && def.needsEffect && !underAll(def.needsEffect, n => actor.effects.some(e => e.active && ((e.flags?.[ID]?.of === n) || e.name.toLowerCase().includes(n.toLowerCase())))) ) return ui.notifications.warn(game.i18n.format("SAGA.Effect.needsOther", { name: def.label ? `${item.name}: ${def.label}` : item.name, other: def.needsEffect }));
+  if ( !free && def.needsEffect && !underAll(def.needsEffect, n => actor.effects.some(e => e.active && ((e.flags?.[ID]?.of === n) || e.name.toLowerCase().includes(n.toLowerCase())))) ) return ui.notifications.warn(game.i18n.format("SAGA.Effect.needsOther", { name: effectName(item, def), other: def.needsEffect }));
   // Only on one its user holds: said, not refused.
   if ( def.needsHold || def.trips || def.freeTrip || def.pulls || def.shoves ) {
     const G = await import("./grapple.mjs"), aimed = (tokens ?? [...game.user.targets]).map(t => t?.document ?? t).filter(t => t?.actor);
@@ -1058,7 +1065,16 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     const droidsToo = (def.onlyKind === "living") && (((actor.system.modifiers?.totals?.["effect.alsoDroids"] ?? 0) + rollModifiers(actor.system.modifiers?.reminders ?? [], ["effect.alsoDroids"], "", { tags: [String(item?.name ?? "").toLowerCase()] }).bonus) > 0);
     const fits = a => (def.onlyKind === "mechanical") ? ["droid", "vehicle"].includes(kindOf(a)) : ((kindOf(a) === def.onlyKind) || (droidsToo && (kindOf(a) === "droid")));
     if ( def.applies === "self" ) { if ( !fits(actor) ) return false; }
-    else { aimedAt = aimedAt.filter(token => fits(token.actor)); if ( free && !aimedAt.length ) return false; }
+    else {
+      const right = aimedAt.filter(token => fits(token.actor));
+      // (Used by hand on nobody it can do anything for: a player is refused before a use is spent, the GM is told and may go on.)
+      if ( !free && !around && aimedAt.length && !right.length ) {
+        ui.notifications.warn(game.i18n.format("SAGA.Effect.wrongKind", { name: def.label || item.name, kind: game.i18n.localize(`SAGA.Effect.onlyKinds.${def.onlyKind}`), who: aimedAt.map(t => t.name).join(", ") }));
+        if ( !game.user.isGM ) return false;
+      }
+      else aimedAt = right;
+      if ( free && !aimedAt.length ) return false;
+    }
   }
   // Whoever is immune to what it is gets nothing of it (a droid and what works on minds, unless it is networked with its user).
   if ( (def.applies !== "self") && [...(def.strikeKinds ?? [])].length ) {
@@ -1067,6 +1083,13 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     for ( const [t, entry] of proof ) ui.notifications.info(immuneLine(t.name, entry));
     aimedAt = aimedAt.filter(t => !proof.has(t));
     if ( proof.size && !aimedAt.length ) return false;
+  }
+  // Nothing to one that does not see with eyes.
+  if ( def.onlySighted ) {
+    const { seesNot } = await import("./concealment.mjs"), blind = aimedAt.filter(t => seesNot(t.actor));
+    if ( blind.length ) ui.notifications.info(game.i18n.format("SAGA.Effect.noEyes", { names: blind.map(t => t.name).join(", "), what: def.label || item.name }));
+    aimedAt = aimedAt.filter(t => !blind.includes(t));
+    if ( blind.length && !aimedAt.length ) return false;
   }
   // Only on those below its user's level, or on a craft with nobody aboard.
   if ( def.onlyLower || def.notCrewed ) aimedAt = aimedAt.filter(token => goesOn(def, { level: actor.system.level ?? 1 }, { level: token.actor.system.level ?? 0, crewed: (token.actor.type === "vehicle") && crewOf(token.actor).length > 0 }));
@@ -1190,7 +1213,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     await (await import("./example.mjs")).noteUse(actor, item);
     await (await import("./craftrules.mjs")).talentUsed(actor, item);
     // What it shows is the GM's to say: the GM is asked, and the answer goes to whoever plays the character.
-    if ( def.gmTells ) await (await import("./learns.mjs")).askWhatIsLearned(actor, { name: def.label ? `${item.name}: ${def.label}` : item.name }, null, { total: null, success: null, lines: [def.text].filter(Boolean) });
+    if ( def.gmTells ) await (await import("./learns.mjs")).askWhatIsLearned(actor, { name: effectName(item, def) }, null, { total: null, success: null, lines: [def.text].filter(Boolean) });
     // (Its amount is its item's uses from now on: set after the item's own use is counted.)
     if ( def.setsItemUses && amount ) await item.update({ "system.maxUses": amount, "system.usedCount": 0, "system.used": false, [`flags.${ID}.ritual`]: true });
     if ( count ) await item.setFlag(ID, `uses.${count.key}`, { n: count.used + 1, per: def.usesPer || "encounter", at: momentOf(def.usesPer, actor) });
@@ -1225,7 +1248,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     }
     // (Or on the creature it was used against; or on one of a side, pointed at now.)
     if ( other.applies === "target" ) {
-      const name = other.label ? `${item.name}: ${other.label}` : item.name, got = other.landsOn ? await pickTarget(actor, name) : null, me = tokenIn(actor);
+      const name = effectName(item, other), got = other.landsOn ? await pickTarget(actor, name) : null, me = tokenIn(actor);
       if ( got && me && ["ally", "enemy"].includes(other.landsOn) && ((other.landsOn === "ally") !== (got.document.disposition === me.disposition)) ) ui.notifications.warn(game.i18n.format((other.landsOn === "ally") ? "SAGA.Effect.notAlly" : "SAGA.Effect.notFoe", { name: got.name }));
       if ( other.landsOn && !got ) continue;
       const onto = (got ? [got] : (aimedFirst ?? tokens ?? [...game.user.targets])).filter(t => t.actor && (t.actor !== actor) && t.document);
@@ -1266,7 +1289,7 @@ export async function useEffect(actor, item, index, { amount: preset = 0, free =
     // Damage it deals, and attitude it moves: once for one roll, whatever is worked out again.
     const harm = (def.damage && !had.harm) ? Math.max(0, evalFormula(await rolled(def.damage), { ...numbers, target: about(them) })) : 0;
     const turn = def.attitude ? attitudeSteps(def, vars.over?.[them.uuid]) - (had.attitude ?? 0) : 0;
-    const want = (def.steps ?? 0) + ((def.steps > 0) ? useMore(actor, item, "steps") : 0);
+    const want = (def.steps ?? 0) + ((def.steps > 0) ? useMore(actor, item, "steps") : 0) + ((def.evasionLess && (def.steps < 0) && them.system.rules?.has("evasion")) ? 1 : 0);
     const steps = (!had.steps || (Math.sign(want - had.steps) === Math.sign(want))) ? want - had.steps : 0;
     const healed = def.heal ? Math.max(0, Math.floor(evalFormula(await rolled(def.heal), { ...numbers, target: about(them) }))) : 0;
     const heal = Math.max(0, healed + (healed ? await healMore(actor, item, vars, them) : 0) - had.heal);
@@ -1544,13 +1567,24 @@ export function isSpent(actor, option) {
   if ( !option?.per ) return false;
   const item = actor.items.get(option.item);
   if ( !item ) return false;
-  if ( option.per === "item" ) return !!item.system.used;
+  if ( (option.per === "item") || (item.system.used && (option.per === item.system.limit)) ) return !!item.system.used;
   return (item.system.modifiers?.[option.index]?.used ?? 0) >= (option.max || 1);
 }
 
 /** Is the actor in a combat that has begun? Rounds and turns only exist there. */
 function inCombat(actor) {
   return game.combats.some(combat => combat.started && (!!entryFor(combat, actor) || !!entryFor(combat, vehicleOf(actor))));
+}
+
+/** The lines of an item that count its own limit themselves: once a day, on a talent limited to the day. */
+const ownCount = s => { const lines = [...(s?.modifiers ?? [])].filter(m => m.per); return (s?.limit && lines.length && lines.every(m => m.per === s.limit)) ? lines : []; };
+/** Whether nothing of an item's limited use is left, whichever way it is counted. */
+export const usedUp = item => { const lines = ownCount(item?.system); return !!item?.system?.used || (!!lines.length && lines.every(m => (m.used ?? 0) >= (m.max || 1))); };
+/** All of an item's uses are ready again. */
+export function giveBackUses(item) {
+  const own = ownCount(item.system).length > 0, modifiers = own ? item.system.toObject().modifiers : null;
+  if ( own ) for ( const m of modifiers ) if ( m.per ) m.used = 0;
+  return item.update({ "system.used": false, "system.usedCount": 0, ...(own ? { "system.modifiers": modifiers } : {}) });
 }
 
 /** Count one use of each of these options. Those with no limit are ignored. */

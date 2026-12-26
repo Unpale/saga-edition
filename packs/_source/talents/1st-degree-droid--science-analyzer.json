@@ -96,7 +96,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Add double your Intelligence modifier to Knowledge (Life Sciences) and Knowledge (Physical Sciences) checks.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Add double your Intelligence modifier to Knowledge (Life Sciences) and Knowledge (Physical Sciences) checks.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

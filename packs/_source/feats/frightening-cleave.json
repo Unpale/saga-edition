@@ -59,7 +59,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Right after you use Cleave, each enemy within 6 squares and in line of sight takes -1 to Reflex Defense, attack rolls and skill checks against you until the end of the encounter. Stacks with itself to a maximum of -5. Mind-affecting.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Right after you use Cleave, each enemy within 6 squares and in line of sight takes -1 to Reflex Defense, attack rolls and skill checks against you until the end of the encounter. Stacks with itself to a maximum of -5. Mind-affecting.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per turn, as a swift action, a number of allies up to your Charisma bonus (minimum 1) within 12 squares and in sight may each withdraw at once as a free action.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per turn, as a swift action, a number of allies up to your Charisma bonus (minimum 1) within 12 squares and in sight may each withdraw at once as a free action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

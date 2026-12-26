@@ -17,21 +17,23 @@ const ICONS = {
   "ideas": L("M4 6.5h10.5M4 6.5V21h12V11") + L("M6.7 13.2h6.6M6.7 16h6.6M6.7 18.6h4") + F("M18 1.5l1.2 3.3 3.3 1.2-3.3 1.2L18 10.5l-1.2-3.3-3.3-1.2 3.3-1.2z"),
   // Encounter Planner: a tactical grid, one side's marks against the other's.
   "encounter": L("M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18") + F("M12 4.6l2 3.4h-4z") + C(6, 18, 1.5, true) + C(18, 18, 1.5, true) + C(12, 18, 1.5, true),
-  // Ask for a skill check: a die held out with a call going from it.
+  // Call for a Check: a die held out with a call going from it.
   "call": L("M9 4.5l6 3.5v7l-6 3.5-6-3.5V8zM3 8l6 3.5L15 8M9 11.5v7") + L("M18 8.5a4.5 4.5 0 0 1 0 6M20.6 6a8.3 8.3 0 0 1 0 11"),
   // Skill Challenges: steps climbed toward a flag.
   "challenge": L("M2.5 21h5.5v-4.5h5.5V12H19v-1") + L("M19 11V3") + F("M19 3l-6 2.2 6 2.3z") + L("M2.5 21h19"),
+  // Current Skill Challenge: a grappling hook thrown, its line running off below.
+  "challenge-now": '<path style="stroke-width:2.200" d="M12 3v11.500M12 3.500C7.800 3.500 4.900 6 4.300 10.500M12 3.500c4.200 0 7.100 2.500 7.700 7"/>' + F("M4.200 16 1.600 9.700l5.800 1zM19.800 16l2.600-6.300-5.800 1z") + C(12, 18, 3),
   // Spoils: an opened crate, its lid thrown back.
   "loot": L("M3.5 11h17v9.5h-17zM3.5 11 6 6.5h12L20.5 11") + L("M10 11v3.2h4V11") + L("M6 6.5 4.2 3M18 6.5 19.8 3M12 2v2.5M8.6 2.8l.7 1.9M15.4 2.8l-.7 1.9"),
   // NPC from a Statistics Block: a printed page becoming a person.
   "npc-paste": L("M5 2.5h9.5L19 7v14.5H5zM14.5 2.5V7H19") + C(12, 11.3, 1.9) + L("M8.5 18.3c.5-2.2 1.8-3.4 3.5-3.4s3 1.2 3.5 3.4") + L("M7.7 6h4"),
   // Dice Records: a twenty-sided die over the tally of what it rolled.
   "dice": L("M12 2l7 4v7.6l-7 4-7-4V6zM5 6l7 3.6L19 6M12 9.6v8") + L("M5.5 21.5h2.2M10.9 21.5h2.2M16.3 21.5h2.2"),
-  // Time passes: a chronometer with the hours running on round it.
+  // Rest the Party: a chronometer with the hours running on round it.
   "time": C(12, 12.5, 6.2) + L("M12 9v3.7l2.4 1.5") + L("M4 7.3A9.8 9.8 0 0 1 20.9 9") + F("M22.4 5.6l-.6 4.6-4.3-1.7z"),
   // Calendar: the days in rows, today filled.
   "calendar": L("M3 5.5h18V21H3zM3 10h18M7.5 3v4M16.5 3v4") + L("M6.6 13.4h1.6M11.2 13.4h1.6M15.8 13.4h1.6M6.6 17.2h1.6") + F("M10.6 15.9h2.8v2.8h-2.8z") + L("M15.8 17.2h1.6"),
-  // Shops: a stall under its awning.
+  // Vendors: a stall under its awning.
   "shop": L("M3 9.5 5 4h14l2 5.5") + L("M3 9.5a2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0") + L("M4.5 12.5V21h15v-8.5M4.5 16.5h15") + L("M14 21v-4.5"),
   // Workstation: a hydrospanner laid across a bench.
   "workstation": L("M2.5 15.5h19M5 15.5V21M19 15.5V21M5 18.3h14") + L("M8.2 12.3 15 5.5") + L("M14.3 6.2a3.2 3.2 0 0 1 4-4l-2 2 .3 1.9 1.9.3 2-2a3.2 3.2 0 0 1-4 4") + L("M5.6 13.2l1.3-2.6 2.5 2.5z"),
@@ -43,9 +45,9 @@ const ICONS = {
   "galaxy": C(12, 12, 1.7, true) + L("M12 7.5c2.8 0 5 2 5 4.8 0 3.9-3.3 6.7-7.5 6.7") + L("M12 16.5c-2.8 0-5-2-5-4.8C7 7.8 10.3 5 14.500 5") + C(19.6, 5.4, 1, true) + C(4.4, 18.6, 1, true),
   // Hyperspace Jump: the stars drawn out into lines toward the point ahead.
   "jump": L("M12 12h.01") + L("M12 8.500V2M12 15.500V22M8.500 12H2M15.500 12H22") + L("M9.500 9.500 5.700 5.700M14.500 9.500l2.600-2.600M9.500 14.500l-2.600 2.600M14.500 14.500l3.800 3.800") + L("M10.100 7.400 8.900 4.200M13.900 16.600l1.200 3.200M16.600 10.100l3.200-1.200M7.400 13.900l-3.200 1.200"),
-  // What Is Out There: a rock adrift, fragments about it, picked up on a scan.
+  // Perils of Space: a rock adrift, fragments about it, picked up on a scan.
   "space-hazard": L("M8 6.500l5.500-1.500 4 3.200.8 5-3.300 4.300-5.500.5-3.700-3.500-.3-4.500z") + L("M10.500 9.500l2 1.200M13 14h1.800") + C(4.200, 4.500, 1, true) + C(20.300, 19.300, 1.100, true) + L("M2.500 14.500A9.800 9.800 0 0 0 9 21.300"),
-  // Centre the Map on a Ship: the view's corners closing on a craft.
+  // Centre on a Ship: the view's corners closing on a craft.
   "centre": L("M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5") + F("M12 6.500l4 10.500-4-2.300L8 17z"),
   // Station: a terminal, its screen over a sloped desk of keys.
   "consoles": L("M5.500 3h13v9h-13z") + L("M8 6h4.500M8 8.800h7.500") + L("M5.500 12 3 20.500h18L18.500 12") + L("M6.800 15.200h1.700M11.150 15.200h1.700M15.500 15.200h1.700M6 17.900h12"),

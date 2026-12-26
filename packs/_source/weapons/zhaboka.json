@@ -2,7 +2,7 @@
   "_id": "sagaWd95bba409a3",
   "name": "Zhaboka",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/sword-double.svg",
   "system": {
     "group": "Zhaboka",
     "damage": "2d6",

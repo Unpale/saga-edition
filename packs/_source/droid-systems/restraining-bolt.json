@@ -46,6 +46,76 @@
         "condition": "Restraining Bolt: heuristic droid, standard action, DC 20 to start removing its own bolt; on a failure no retry for 24 hours",
         "group": "",
         "useSkill": ""
+      },
+      {
+        "target": "skill.acrobatics",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "barred"
+      },
+      {
+        "target": "skill.climb",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "barred"
+      },
+      {
+        "target": "skill.jump",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "barred"
+      },
+      {
+        "target": "skill.pilot",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "barred"
+      },
+      {
+        "target": "skill.ride",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "barred"
+      },
+      {
+        "target": "skill.stealth",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "barred"
+      },
+      {
+        "target": "skill.swim",
+        "value": 0,
+        "formula": "",
+        "type": "",
+        "condition": "",
+        "group": "",
+        "useSkill": "",
+        "kind": "barred"
       }
     ],
     "effects": [],

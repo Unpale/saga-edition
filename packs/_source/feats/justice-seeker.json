@@ -60,7 +60,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>+2 on damage rolls against targets that have damaged one of your allies since the end of your last turn.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+2 on damage rolls against targets that have damaged one of your allies since the end of your last turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

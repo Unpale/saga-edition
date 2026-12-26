@@ -2,7 +2,7 @@
   "_id": "sagaW54d9ab91b1e",
   "name": "Great Lightsaber",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/lightsaber.svg",
   "system": {
     "group": "Lightsabers",
     "damage": "2d10",

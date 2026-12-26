@@ -44,7 +44,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you drop a target to 0 hit points or the bottom of the condition track, opponents who can see you both take -2 on attack rolls until your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you drop a target to 0 hit points or the bottom of the condition track, opponents who can see you both take -2 on attack rolls until your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -38,7 +38,7 @@ export class PasteWindow extends foundry.applications.api.ApplicationV2 {
 
   /** @override */
   async _renderHTML() {
-    if ( !this.block ) return `<div class="paste"><p class="lead">${escape(P("lead"))}</p><textarea name="block" spellcheck="false" placeholder="${escape(P("placeholder"))}">${escape(this.text)}</textarea>
+    if ( !this.block ) return `<div class="paste"><textarea name="block" spellcheck="false" placeholder="${escape(P("placeholder"))}">${escape(this.text)}</textarea>
       <footer><button type="button" data-do="read"><i class="fa-solid fa-book-open-reader" inert></i> ${escape(P("read"))}</button></footer></div>`;
     const b = this.block, missing = lacks(b), sign = n => (n > 0 ? `+${n}` : String(n));
     const kindWord = kind => P(`kind.${kind}`);

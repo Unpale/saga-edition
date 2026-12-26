@@ -99,7 +99,7 @@ export const RATION = "Ration Pack";
 export const ISSUE = { each: 2000, withShips: 500, ships: 10000 };
 export const STARSHIPS = ["Starfighters", "Space transports", "Capital ships"];
 /** Ready-made kits for four, by the credits they are put together for. */
-const P = "Blaster Pistol", H = "Heavy Blaster Pistol", C = "Blaster Carbine", R = "Blaster Rifle", HR = "Heavy Blaster Rifle", F = "Frag Grenade", I = "Ion Grenade", S = "Stun Grenade", TD = "Thermal Detonator", LR = "Light Repeating Blaster", B = "Utility Belt", M = "Medpac", MK = "Medical Kit", TK = "Tool Kit", SK = "Surgery Kit", FK = "Field Kit", E = "Electrobinoculars",
+const P = "Blaster Pistol", H = "Heavy Blaster Pistol", C = "Blaster Carbine", R = "Blaster Rifle", HR = "Heavy Blaster Rifle", F = "Frag Grenade", I = "Ion Grenade", S = "Stun Grenade", TD = "Thermal Detonator", LR = "Light Repeating Blaster", B = "Utility Belt (Standard)", M = "Medpac", MK = "Medical Kit", TK = "Tool Kit", SK = "Surgery Kit", FK = "Field Kit", E = "Electrobinoculars",
   near = "Comlink, Short-Range", far = "Comlink, Long-Range", V = "Blast Helmet and Vest", J = "Combat Jumpsuit", A = "Battle Armor", HP = "Personal Holoprojector", GL = "Grenade Launcher";
 export const KITS = [
   ["onFoot", 8000, { [P]: 1, [C]: 1, [R]: 2, [F]: 4, [I]: 2, [near]: 4, [E]: 1, [B]: 4, [M]: 2 }], ["mounted", 8000, { "X-34 Landspeeder": 1, [P]: 2, [C]: 1, [R]: 1, [F]: 2, [near]: 4, [B]: 4, [M]: 1 }],

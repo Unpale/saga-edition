@@ -45,7 +45,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a reaction when damaged by an attack, spend a Force Point to gain damage reduction 10 until the end of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a reaction when damaged by an attack, spend a Force Point to gain damage reduction 10 until the end of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

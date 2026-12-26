@@ -28,7 +28,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, on your turn before any other action, move up to your speed as a free action.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, on your turn before any other action, move up to your speed as a free action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

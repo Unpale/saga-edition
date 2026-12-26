@@ -48,7 +48,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you use Adapt and Survive, you also deny the triggering bonus to one enemy in sight.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you use Adapt and Survive, you also deny the triggering bonus to one enemy in sight.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

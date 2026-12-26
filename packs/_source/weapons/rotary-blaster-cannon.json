@@ -2,7 +2,7 @@
   "_id": "sagaWf2b7521f144",
   "name": "Rotary Blaster Cannon",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/repeater.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "3d10",

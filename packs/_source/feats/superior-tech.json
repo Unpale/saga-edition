@@ -45,7 +45,7 @@
     "rules": [
       "superiorTech"
     ],
-    "description": "<p>Choose armor, weapons, droids, vehicles or devices: you can install advanced traits on that type. It costs one-fifth of the item's cost or 2,000 credits, whichever is more, and 1 day per 1,000 credits, then a DC 30 Mechanics check with no taking 10 or 20; failure loses the credits. Take it again for another type.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Choose armor, weapons, droids, vehicles or devices: you can install advanced traits on that type. It costs one-fifth of the item's cost or 2,000 credits, whichever is more, and 1 day per 1,000 credits, then a DC 30 Mechanics check with no taking 10 or 20; failure loses the credits. Take it again for another type.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

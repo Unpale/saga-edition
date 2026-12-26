@@ -279,9 +279,11 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
     const tabs = (item.type === "equipment" ? ["all", "universal", "made", ...shelves] : ["all", item.type, "universal", "made", ...shelves]).map(key => `<button type="button" data-shown="${key}" class="${key === this.shown ? "on" : ""}">${escape(key === "all" ? W("all") : key === "made" ? W("made") : SHELVES.includes(key) ? W(`shelf.${key}`) : game.i18n.localize(`SAGA.Upgrade.kind.${key}`))}</button>`).join("");
 
     const lines = this.basket.map((e, i) => `<li><span class="name">${escape(e.name)}${e.scratch ? ` <small>${escape(W("scratchTag"))}</small>` : ""}</span>
-        ${e.owned ? `<span class="price owned">${escape(e.price ? `${creditText(signed(e.price))}` : W("owned"))}</span>` : `<input type="number" min="0" step="1" value="${Number(e.price) || 0}" data-price="${i}" ${e.fixed ? "" : `class="ask" data-tooltip="${escape(W("priceTip", { text: e.costText || "?" }))}"`}><span class="cr">cr</span>`}
+        ${e.owned ? `<span class="price owned">${escape(e.price ? `${creditText(signed(e.price))}` : W("owned"))}</span>` : `<span class="cr">${creditText("")}</span><input type="number" min="0" step="1" value="${Number(e.price) || 0}" data-price="${i}" ${e.fixed ? "" : `class="ask" data-tooltip="${escape(W("priceTip", { text: e.costText || "?" }))}"`}>`}
         <a data-drop="${i}" data-tooltip="${escape(W("takeOut"))}"><i class="fa-solid fa-xmark" inert></i></a></li>`).join("");
 
+    // (A weapon that is fed nothing has no gauge.)
+    const gauge = (item.type === "weapon") ? ammoGaugeHTML(ammoView(actor, item), { reload: true }) : "";
     return `<div class="saga-workshop">
       <section class="bench">
         <header class="plate">
@@ -310,7 +312,7 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
             ${g.lines.length ? `<ul>${g.lines.map(l => `<li class="${l.always ? "always" : "when"}" data-tooltip="${escape(W(l.always ? "spec.alwaysTip" : "spec.whenTip"))}">${escape(l.text)}</li>`).join("")}</ul>` : `<p>${escape(g.text)}</p>`}</div>`).join("")}</div>` : `<p class="hint">${escape(W("spec.hint"))}</p>`}
         </div>
         ${noSlot.length ? `<p class="noslot"><span>${escape(W("noSlot"))}</span>${noSlot.map(u => `<a class="${u.state}" ${u.id ? `data-unfit="${escape(u.id)}"` : `data-drop-name="${escape(u.name)}"`}>${escape(u.name)} <i class="fa-solid fa-xmark" inert></i></a>`).join("")}</p>` : ""}
-        ${(item.type === "weapon") ? `<div class="ammo-bay">${ammoGaugeHTML(ammoView(actor, item), { reload: true })}</div>` : ""}
+        ${gauge ? `<div class="ammo-bay">${gauge}</div>` : ""}
         <footer class="bench-foot">
           ${stripped.length ? `<span class="stripped" data-tooltip="${escape(W("strippedTip"))}"><i class="fa-solid fa-scissors" inert></i> ${escape(stripped.join("; "))}</span>` : ""}
           ${s.broken ? `<span class="broken"><i class="fa-solid fa-triangle-exclamation" inert></i> ${escape(W("broken"))}</span>` : ""}
@@ -321,9 +323,10 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
       <section class="shop">
         <header class="shop-bar"><input type="search" name="q" value="${escape(this.query)}" placeholder="${escape(W("search"))}" autocomplete="off">${tabs ? `<div class="seg">${tabs}</div>` : ""}<button type="button" class="scratch${this.scratch ? " on" : ""}" data-scratch data-tooltip="${escape(W("scratchTip", { times: SAGA.upgrades.scratchCost }))}"><i class="fa-solid fa-hammer" inert></i> ${escape(W("scratch"))}</button>${game.user.isGM ? `<button type="button" class="new" data-new data-tooltip="${escape(W("newTip"))}"><i class="fa-solid fa-plus" inert></i> ${escape(W("new"))}</button>` : ""}</header>
         <div class="wares">
-          ${loose.length ? `<h3>${escape(W("yours"))}</h3>${loose.map(u => card(u, true)).join("")}` : ""}
+          ${loose.length ? `<h3>${escape(W("yours"))} <small>${loose.length}</small></h3>${loose.map(u => card(u, true)).join("")}` : ""}
           <h3>${escape(W("forSale"))} <small>${wares.length}</small></h3>
           ${wares.map(e => card(e, false)).join("") || `<p class="hint">${escape(W("nothing"))}</p>`}
+          <p class="hint" data-none hidden>${escape(game.i18n.localize("SAGA.Shop.nothing"))}</p>
           ${left ? `<p class="misfits"><a data-misfits>${escape(W(this.misfits ? "misfitsHide" : "misfitsShow", { count: left }))}</a></p>` : ""}
         </div>
         <footer class="till">
@@ -354,6 +357,14 @@ class Workshop extends foundry.applications.api.ApplicationV2 {
     const filter = () => {
       const words = this.query.toLowerCase().split(/\s+/).filter(Boolean);
       for ( const el of content.querySelectorAll(".ware") ) el.hidden = !words.every(word => el.dataset.search.includes(word));
+      // A heading counts what is shown under it, and goes when a search leaves nothing there.
+      for ( const h of wares.querySelectorAll("h3") ) {
+        let n = 0, el = h.nextElementSibling;
+        for ( ; el && (el.tagName !== "H3"); el = el.nextElementSibling ) if ( el.matches(".ware:not([hidden])") ) n++;
+        h.querySelector("small").textContent = n;
+        h.hidden = !n && (words.length > 0);
+      }
+      wares.querySelector("[data-none]").hidden = !words.length || !!wares.querySelector(".ware:not([hidden])");
     };
     filter();
     const search = content.querySelector("input[name=q]");

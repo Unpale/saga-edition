@@ -21,7 +21,7 @@
     "rules": [
       "concentrateFire"
     ],
-    "description": "<p>When you aid another on an ally's vehicle weapon attack and it hits, it deals +1 die of damage. Once per attack.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>When you aid another on an ally's vehicle weapon attack and it hits, it deals +1 die of damage. Once per attack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

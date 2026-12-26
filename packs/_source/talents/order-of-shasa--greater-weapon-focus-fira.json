@@ -41,7 +41,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>+1 on melee attack rolls with a fira, stacking with Weapon Focus.</p><p><em>Added automatically to rolls with weapons of that group.</em></p>",
+    "description": "<p>+1 on melee attack rolls with a fira, stacking with Weapon Focus.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

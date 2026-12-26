@@ -2,7 +2,7 @@
   "_id": "sagaE11250c74ffc",
   "name": "All-Temperature Cloak",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-survival.svg",
   "system": {
     "category": "Survival",
     "implant": "",

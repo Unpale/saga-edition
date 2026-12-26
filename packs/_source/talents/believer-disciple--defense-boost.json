@@ -48,7 +48,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a swift action, make a DC 15 Use the Force check for a +1 Force bonus to Fortitude Defense until the encounter ends; choose DC 20 instead for +1 to all defenses.</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>As a swift action, make a DC 15 Use the Force check for a +1 Force bonus to Fortitude Defense until the encounter ends; choose DC 20 instead for +1 to all defenses.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

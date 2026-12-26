@@ -52,7 +52,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you damage your Hunter's Target, all allies gain +2 on their next attack roll against it before the start of your next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you damage your Hunter's Target, all allies gain +2 on their next attack roll against it before the start of your next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -44,7 +44,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you use the all-out movement action as a pilot, your vehicle gains +2 dodge bonus to Reflex Defense.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>When you use the all-out movement action as a pilot, your vehicle gains +2 dodge bonus to Reflex Defense.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

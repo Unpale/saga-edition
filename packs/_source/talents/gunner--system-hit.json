@@ -21,7 +21,7 @@
     "rules": [
       "systemHit"
     ],
-    "description": "<p>When your damage equals or exceeds a vehicle's damage threshold, it moves an extra step down the condition track.</p><p><em>Applied automatically aboard a vehicle.</em></p>",
+    "description": "<p>When your damage equals or exceeds a vehicle's damage threshold, it moves an extra step down the condition track.</p>",
     "effects": [],
     "maxUses": 1,
     "usedCount": 0,

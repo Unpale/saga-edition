@@ -40,7 +40,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>After a successful Persuasion check against a target's Will Defense, you have favorable circumstances on Persuasion checks against that target for 24 hours.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>After a successful Persuasion check against a target's Will Defense, you have favorable circumstances on Persuasion checks against that target for 24 hours.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -50,7 +50,7 @@
     "rules": [
       "biotechAdept"
     ],
-    "description": "<p>+10 competence bonus on Deception and Stealth checks to conceal biotech or bio-implants. Draw a concealed biotech item as a swift action; if you attack with it this turn, the target loses its Dexterity bonus against that first attack.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+10 competence bonus on Deception and Stealth checks to conceal biotech or bio-implants. Draw a concealed biotech item as a swift action; if you attack with it this turn, the target loses its Dexterity bonus against that first attack.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

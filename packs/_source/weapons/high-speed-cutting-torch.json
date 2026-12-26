@@ -2,7 +2,7 @@
   "_id": "sagaWd0fc7ba1f8b",
   "name": "High-Speed Cutting Torch",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/cutter.svg",
   "system": {
     "group": "",
     "damage": "4d10",

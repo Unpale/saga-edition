@@ -2,7 +2,7 @@
   "_id": "sagaEbuiltJet6sq",
   "name": "Built-in Jet Pack",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-survival.svg",
   "system": {
     "category": "Survival",
     "implant": "",
@@ -41,7 +41,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>A jet pack built into a suit of armor, on the sheet for as long as the armor is. Swift action to switch on: fly speed 6 squares until the end of the turn, with 10 charges; kept running, later rounds need no swift action. Landing after more than 12 squares in one turn needs a DC 20 Pilot check, or the wearer falls prone.</p>",
+    "description": "<p>A jet pack built into a suit of armor. Swift action to switch on: fly speed 6 squares until the end of the turn, with 10 charges; kept running, later rounds need no swift action. Landing after more than 12 squares in one turn needs a DC 20 Pilot check, or the wearer falls prone.</p>",
     "stackable": false,
     "size": "medium",
     "charges": 10,

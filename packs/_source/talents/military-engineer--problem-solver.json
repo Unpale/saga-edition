@@ -52,7 +52,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per turn, as a swift action, pick a vehicle in sight whose pilot can hear you. Until your next turn it ignores difficult terrain and its pilot gains +5 insight on Pilot checks to avoid hazards and collisions.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Once per turn, as a swift action, pick a vehicle in sight whose pilot can hear you. Until your next turn it ignores difficult terrain and its pilot gains +5 insight on Pilot checks to avoid hazards and collisions.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

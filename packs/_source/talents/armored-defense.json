@@ -10,7 +10,7 @@
     "rules": [
       "armoredDefense"
     ],
-    "description": "<p>While wearing armor you are proficient with, your Reflex Defense uses your heroic level or your armor bonus, whichever is higher.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>While wearing armor you are proficient with, your Reflex Defense uses your heroic level or your armor bonus, whichever is higher.</p>",
     "modifiers": [],
     "maxUses": 1,
     "usedCount": 0,

@@ -44,7 +44,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Choose a weapon, armor, vehicle or other item. While using it you gain +2 morale bonus on opposed skill checks. Can be taken more than once for new items; each extra item raises the bonus by 1.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Choose a weapon, armor, vehicle or other item. While using it you gain +2 morale bonus on opposed skill checks. Can be taken more than once for new items; each extra item raises the bonus by 1.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

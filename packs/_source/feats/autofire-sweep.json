@@ -8,7 +8,7 @@
       "Weapon Focus"
     ],
     "grantsFeats": [],
-    "requirements": "Weapon Focus with the chosen weapon",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -36,11 +36,14 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>An autofire attack with your Weapon Focus weapon can cover a 6-square cone whose origin is any square in line of sight within point-blank range. Not with Autofire Assault or Burst Fire.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>An autofire attack with your Weapon Focus weapon can cover a 6-square cone whose origin is any square in line of sight within point-blank range. Not with Autofire Assault or Burst Fire.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needSameChoice": [
+      "Weapon Focus"
+    ]
   },
   "effects": [],
   "folder": null,

@@ -85,7 +85,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Codruese.</p><p>Conditional bonus feat: gains Dual Weapon Mastery I if it meets that feat's prerequisites (Dex 13, base attack bonus +1). Extra Arms: can hold up to four items or weapons, so may wield two two-handed weapons, but gains no extra attacks. Skilled Grappler: +5 species bonus on Grab and Grapple checks.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> none. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Codruese.</p><p>Conditional bonus feat: gains Dual Weapon Mastery I if it meets that feat's prerequisites (Dex 13, base attack bonus +1). Extra Arms: can hold up to four items or weapons, so may wield two two-handed weapons, but gains no extra attacks. Skilled Grappler: +5 species bonus on Grab and Grapple checks.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

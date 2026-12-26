@@ -13,8 +13,8 @@
  *
  * The pure parts touch nothing of Foundry and can be tested on their own.
  */
-import { SAGA } from "./config.mjs";
-import { takeAction } from "./turn.mjs";
+import { SAGA, creditText } from "./config.mjs";
+import { takeAction, outCold } from "./turn.mjs";
 import { relay, onRelay } from "./relay.mjs";
 
 const ID = "saga-edition";
@@ -38,6 +38,9 @@ export function speedFor(speeds, size) {
   const at = order.indexOf(size), medium = order.indexOf("medium");
   return (at < medium ? speeds?.small : at === medium ? speeds?.medium : speeds?.large) ?? 0;
 }
+
+/** Whether a locomotion system is the only one its droid moves with. */
+export const onlyWay = (actor, item) => (item.type === "droidSystem") && (item.system.category === "locomotion") && ((actor.itemTypes.droidSystem ?? []).filter(i => (i.system.category === "locomotion") && i.system.activatable).length === 1);
 
 /**
  * The speed a droid moves at: that of the locomotion system in use, or the fastest it has when none is
@@ -181,10 +184,10 @@ export async function quirksAfter(use, droids) {
   }
 }
 
-/** The GM is asked for the quirk a droid comes back with: from the table, or one chosen. */
-async function quirkCard(droid) {
+/** The GM is asked for the quirk a droid comes back with, or that failed work has left in it: from the table, or one chosen. */
+async function quirkCard(droid, says = "quirkComes") {
   return foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: droid }), whisper: game.users.filter(u => u.isGM).map(u => u.id),
-    content: `<div class="saga-effect-card"><p><strong>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Droid.quirkComes", { name: droid.name }))}</strong></p>
+    content: `<div class="saga-effect-card"><p><strong>${foundry.utils.escapeHTML(game.i18n.format(`SAGA.Droid.${says}`, { name: droid.name }))}</strong></p>
       <button type="button" data-saga-quirk="roll">${foundry.utils.escapeHTML(game.i18n.localize("SAGA.Droid.quirkRoll"))}</button><button type="button" data-saga-quirk="pick">${foundry.utils.escapeHTML(game.i18n.localize("SAGA.Droid.quirkPick"))}</button></div>`,
     flags: { [ID]: { quirkFor: droid.uuid } } });
 }
@@ -210,29 +213,28 @@ async function giveQuirk(message, how) {
     content: `<p>${foundry.utils.escapeHTML(game.i18n.format("SAGA.Droid.quirkGiven", { name: droid.name, quirk: doc.name }))}</p>` });
 }
 
-/** Repair a droid: someone trained in Mechanics works on it for an hour. The droid itself takes -5. */
+/**
+ * Repair a droid: the Mechanics use for it, made by somebody trained (the droid itself at -5) in that use's own window. The droid is the one
+ * whose sheet it was pressed on, whoever is targeted, so what the repair gives is given here and not by the use's effects.
+ */
 export async function repairDroid(actor) {
   const s = actor.system, wrecked = actor.statuses.has("dead");
-  // A destroyed droid is past repair: a player is refused, the GM is told and may go on (it is then no longer destroyed).
-  if ( wrecked ) { ui.notifications.warn(D("destroyed", { name: actor.name })); if ( !game.user.isGM ) return; }
-  const able = game.actors.filter(other => other.isOwner && other.system.skills?.mechanics?.trained);
-  if ( !able.length ) return ui.notifications.warn("SAGA.Droid.noMechanic", { localize: true });
-  const content = `<div class="saga-roll-dialog"><p class="hint">${escape(D(plain(actor) ? "repairPlain" : "repairHint", { dc: SAGA.droidRepair.dc, level: s.level }))}</p>
-    <div class="form-group"><label>${escape(D("repairer"))}</label><div class="form-fields"><select name="who">
-      ${able.map(other => `<option value="${other.id}">${escape(other.name)} (${other.system.skills.mechanics.total + (other === actor ? SAGA.droidRepair.self : 0) >= 0 ? "+" : ""}${other.system.skills.mechanics.total + (other === actor ? SAGA.droidRepair.self : 0)})${other === actor ? ` – ${escape(D("itself"))}` : ""}</option>`).join("")}
-    </select></div></div></div>`;
-  const picked = await foundry.applications.api.DialogV2.prompt({
-    window: { title: D("repairTitle"), icon: "fa-solid fa-screwdriver-wrench" }, classes: ["saga", "saga-roll-window"], position: { width: 420 }, content,
-    ok: { label: D("repairButton"), callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object }, rejectClose: false });
-  if ( !picked ) return;
-  const who = game.actors.get(picked.who);
+  // A destroyed droid is past repair: a player is refused at once, the GM is told as the check is made and may go on (it is then no longer destroyed).
+  if ( wrecked && !game.user.isGM ) return ui.notifications.warn(D("destroyed", { name: actor.name }));
+  const { rollUse, findUse } = await import("./skilluse.mjs"), { promptCheck } = await import("./rolls.mjs"), { settle } = await import("./vehicle.mjs");
+  const who = await pickTrained("mechanics", D("repairTitle"), actor);
   if ( !who ) return;
-  const mod = who.system.skills.mechanics.total + (who === actor ? SAGA.droidRepair.self : 0);
-  const roll = await new foundry.dice.Roll("1d20 + @mod", { mod }).evaluate();
-  const out = repairOutcome({ hp: s.hp.value, hpMax: s.hp.max, level: s.level, total: roll.total });
-  await roll.toMessage({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: who }),
-    flavor: `${escape(D("repairCheck", { name: actor.name, dc: SAGA.droidRepair.dc }))}<p class="saga-banner">${escape(D(out.ok ? (plain(actor) ? "goodAsNew" : "repaired") : "notRepaired", { name: actor.name, healed: out.healed }))}</p>` });
-  if ( !out.ok ) return;
+  const aimed = [...game.user.targets];
+  for ( const t of aimed ) t.setTarget(false, { releaseOthers: false });
+  let message;
+  try { message = await rollUse(who, "mechanics", findUse("mechanics-repair", who), { prompt: promptCheck, on: actor }); }
+  finally { for ( const t of aimed ) if ( !t.destroyed ) t.setTarget(true, { releaseOthers: false }); }
+  const made = message?.flags?.[ID]?.roll;
+  if ( !Number.isFinite(made?.total) ) return message;
+  const r = await settle({ actor: who }, { message, total: made.total, natural: made.natural ?? 0, pass: null }, SAGA.droidRepair.dc);
+  const out = repairOutcome({ hp: s.hp.value, hpMax: s.hp.max, level: s.level, total: r.total });
+  await say(actor, D(out.ok ? (plain(actor) ? "goodAsNew" : "repaired") : "notRepaired", { name: actor.name, healed: out.healed }));
+  if ( !out.ok ) return message;
   if ( wrecked && actor.statuses.has("dead") ) await actor.toggleStatusEffect("dead", { active: false });
   // One with no hit points to lose is as it was before it was hit. (Leaving the bottom of the track is what wakes it: see registerRecovery.)
   if ( plain(actor) ) { await actor.update({ "system.condition": 0, "system.conditionPersistent": false, "system.persistentFrom": [] }); if ( actor.statuses.has("prone") ) await actor.toggleStatusEffect("prone", { active: false }); return quirksAfter({ bringsQuirk: true }, [actor]); }
@@ -270,7 +272,7 @@ export async function syncAppendages(actor) {
     const damage = appendageDamage(kind, size);
     const old = firsts.get(kind);
     if ( old ) { if ( old.system.damage !== damage ) updates.push({ _id: old.id, "system.damage": damage }); continue; }
-    creates.push({ name: D(`appendage.${kind}`), type: "weapon", img: "icons/svg/sword.svg",
+    creates.push({ name: D(`appendage.${kind}`), type: "weapon", img: "systems/saga-edition/icons/items/gauntlet.svg",
       system: { group: "Simple Weapons", damage, damageType: "bludgeoning", carry: "worn", single: true, natural: true,
         description: `<p>${escape(D("appendageText"))}</p>` },
       flags: { [ID]: { appendage: kind } } });
@@ -330,7 +332,8 @@ export function workersNear(able, { gm = false, scenes = [], owned = a => !!a.ha
 
 /** One of the user's characters trained in a skill: the only one, the one whose token is in hand, or the one picked by search. The GM is offered who is near, and anybody else behind one more search. */
 async function pickTrained(skill, title, on = null) {
-  const able = game.actors.filter(other => other.isOwner && other.system.skills?.[skill]?.trained);
+  // (Nobody who is out cold, the droid to be worked on among them.)
+  const able = game.actors.filter(other => other.isOwner && other.system.skills?.[skill]?.trained && !other.system.helpless && !outCold(other));
   if ( !able.length ) { ui.notifications.warn(D("noneTrained", { skill: game.i18n.localize(`SAGA.Skill.${skill}`) })); return null; }
   if ( able.length === 1 ) return able[0];
   // The token in hand, where it can do the work.
@@ -537,9 +540,9 @@ const pickOne = async (list, title) => (await import("./picker.mjs")).pickFrom(l
 const playersOf = actor => game.users.filter(u => !u.isGM && actor?.testUserPermission(u, "OWNER"));
 
 /** Feats or talents to choose from: the compendium's and the world's own. */
-async function catalog(type) {
+async function catalog(type, words = () => "") {
   const pack = game.packs.get(`${ID}.${type}s`), index = pack ? await pack.getIndex({ fields: ["img"] }) : [];
-  return [...game.items.filter(i => i.type === type).map(i => ({ id: i.uuid, name: i.name, img: i.img, words: "" })), ...[...index].map(e => ({ id: e.uuid, name: e.name, img: e.img, words: "" }))];
+  return [...game.items.filter(i => i.type === type).map(i => ({ id: i.uuid, name: i.name, img: i.img, words: words(i.name) })), ...[...index].map(e => ({ id: e.uuid, name: e.name, img: e.img, words: words(e.name) }))];
 }
 
 /** What a reprogramming is to change, asked before the check. Null: called off. */
@@ -549,6 +552,10 @@ async function planReprogram(actor, droid) {
     buttons: ["master", "skill", "feat", "talent", "copy", "erase"].map((key, i) => ({ action: key, label: W(`change.${key}`), default: !i })) });
   if ( !what ) return null;
   const plan = { kind: "reprogram", what };
+  // (A package bought for a check that failed is still there for the next one.)
+  const bought = actor.getFlag(ID, "programPackages") ?? [], priced = (price, name) => price ? W("package", { price: creditText(price.toLocaleString("en-US")) }) : bought.includes(name) ? W("packageHeld") : "";
+  const short = (price, name) => { if ( price <= (actor.system.credits ?? 0) ) return false;
+    ui.notifications.warn(W("packageShort", { name: actor.name, what: name, price: creditText(price.toLocaleString("en-US")), credits: creditText((actor.system.credits ?? 0).toLocaleString("en-US")) })); return !game.user.isGM; };
   if ( what === "master" ) {
     const got = await pickOne(game.actors.filter(a => ["character", "npc"].includes(a.type) && (a !== droid)).map(a => ({ id: a.uuid, name: a.name, img: a.img, words: "" })), W("newMaster", { name: droid.name }));
     if ( !got ) return null;
@@ -558,19 +565,20 @@ async function planReprogram(actor, droid) {
     const label = key => game.i18n.localize(`SAGA.Skill.${key}`), row = key => ({ id: key, name: label(key), img: "", words: "" });
     if ( !trained.length ) { ui.notifications.warn(W("noSkill", { name: droid.name })); return null; }
     const off = await pickOne(trained.map(row), W("skillOff", { name: droid.name }));
-    const on = off ? await pickOne(Object.keys(droid.system.skills).filter(key => !trained.includes(key) && (key in (SAGA.skills ?? droid.system.skills))).map(row), W("skillOn", { name: droid.name })) : null;
-    if ( !on ) return null;
-    // (Someone not trained in it buys the package.)
-    Object.assign(plan, { off: off.id, on: on.id, price: actor.system.skills?.[on.id]?.trained ? 0 : R.skillPackage });
+    // (Someone not trained in it buys the package. Use the Force is no skill of a droid's.)
+    const cost = key => (actor.system.skills?.[key]?.trained || bought.includes(key)) ? 0 : R.skillPackage;
+    const on = off ? await pickOne(Object.keys(droid.system.skills).filter(key => !trained.includes(key) && (key !== "useTheForce") && (key in (SAGA.skills ?? droid.system.skills))).map(key => ({ ...row(key), words: priced(cost(key), key) })), W("skillOn", { name: droid.name })) : null;
+    if ( !on || short(cost(on.id), label(on.id)) ) return null;
+    Object.assign(plan, { off: off.id, on: on.id, price: cost(on.id), package: on.id, packageName: label(on.id) });
   }
   if ( ["feat", "talent"].includes(what) ) {
     const own = (droid.itemTypes[what] ?? []).map(i => ({ id: i.id, name: i.name, img: i.img, words: "" }));
     if ( !own.length ) { ui.notifications.warn(W("noneToChange", { name: droid.name })); return null; }
     const off = await pickOne(own, W("itemOff", { name: droid.name }));
-    const on = off ? await pickOne(await catalog(what), W("itemOn", { name: droid.name })) : null;
-    if ( !on ) return null;
-    const has = (actor.itemTypes[what] ?? []).some(i => i.name === on.name) || (actor.system.namedFeats ?? []).some(f => f.name === on.name);
-    Object.assign(plan, { off: off.id, offName: off.name, on: on.id, onName: on.name, price: has ? 0 : R.package, penalty: R.featPenalty });
+    const has = name => (actor.itemTypes[what] ?? []).some(i => i.name === name) || (actor.system.namedFeats ?? []).some(f => f.name === name), cost = name => (has(name) || bought.includes(name)) ? 0 : R.package;
+    const on = off ? await pickOne(await catalog(what, name => priced(cost(name), name)), W("itemOn", { name: droid.name })) : null;
+    if ( !on || short(cost(on.name), on.name) ) return null;
+    Object.assign(plan, { off: off.id, offName: off.name, on: on.id, onName: on.name, price: cost(on.name), penalty: R.featPenalty, package: on.name, packageName: on.name });
   }
   return plan;
 }
@@ -641,8 +649,10 @@ export async function planDroidWork(actor, use, droid) {
   const harder = plan.penalty ? { ...use, takes: String(SAGA.droidWork.reprogram.featMinutes), takesUnit: "minute", adjust: [...(use.adjust ?? []), { label: W("featRow"), value: plan.penalty, to: "check", auto: "always" }] } : null;
   // (A corrupted memory is corrupted whatever comes of the loading.)
   if ( plan.intLoss ) await relay("droidWork", { droid: droid.uuid, by: actor.uuid, plan: { kind: "corrupt", intLoss: plan.intLoss } });
-  return { ...(plan.dc ? { dc: plan.dc } : {}), ...(plan.price ? { price: plan.price } : {}), ...(harder ? { use: harder } : (plan.dc ? { use: { ...use, dcs: [] } } : {})),
-    done: () => relay("droidWork", { droid: droid.uuid, by: actor.uuid, use: use.name, plan }) };
+  const held = () => actor.getFlag(ID, "programPackages") ?? [];
+  const paid = async () => { await actor.setFlag(ID, "programPackages", [...held(), plan.package]); return say(actor, W("packageBought", { name: actor.name, what: plan.packageName, price: creditText(plan.price.toLocaleString("en-US")) })); };
+  return { ...(plan.dc ? { dc: plan.dc } : {}), ...(plan.price ? { price: plan.price, paid } : {}), ...(harder ? { use: harder } : (plan.dc ? { use: { ...use, dcs: [] } } : {})),
+    done: async () => { if ( plan.package && held().includes(plan.package) ) await actor.setFlag(ID, "programPackages", held().filter(name => name !== plan.package)); return relay("droidWork", { droid: droid.uuid, by: actor.uuid, use: use.name, plan }); } };
 }
 
 /** A droid as it stands, to be put back by the GM: its own numbers, everything it has, and who may use it. */
@@ -802,7 +812,9 @@ export async function repairQuirk(actor, skill) {
   const who = await pickTrained(skill, W("quirkTitle"), actor);
   if ( !who ) return;
   const { rollUse, findUse } = await import("./skilluse.mjs"), { promptCheck } = await import("./rolls.mjs");
-  const message = await rollUse(who, skill, findUse(SAGA.droidUses[skill], who), { prompt: promptCheck, call: { id: null, dc, hidden: false }, on: actor });
+  // (Taking out a software quirk is a use of its own, with its own DC; the other goes by the faulty part's.)
+  const own = soft ? findUse(SAGA.droidUses.softQuirk, who) : null;
+  const message = await rollUse(who, skill, own ?? findUse(SAGA.droidUses[skill], who), { prompt: promptCheck, call: own ? null : { id: null, dc, hidden: false }, on: actor });
   const total = message?.flags?.[ID]?.roll?.total;
   if ( !Number.isFinite(total) ) return message;
   return relay("quirkWork", { droid: actor.uuid, quirk: quirk.id, part: part?.name ?? "", soft, out: soft ? ((total >= dc) ? "gone" : "failed") : quirkRepair(total, dc) });
@@ -813,7 +825,7 @@ async function doQuirkWork({ droid: uuid, quirk: id, part, soft, out }) {
   if ( !quirk ) return false;
   if ( out === "failed" ) {
     // A software quirk worked on and not removed leaves another.
-    if ( soft ) { await droid.setFlag(ID, "quirkDue", true); await quirkCard(droid); }
+    if ( soft ) { await droid.setFlag(ID, "quirkDue", true); await quirkCard(droid, "quirkLeft"); }
     await say(droid, W(soft ? "did.softFailed" : "did.quirkFailed", { name: droid.name, quirk: quirk.name }));
     return true;
   }
@@ -844,6 +856,52 @@ function queueSync(actor) {
   const next = (waiting.get(actor.id) ?? Promise.resolve()).then(() => syncAppendages(actor)).catch(error => console.error(error));
   waiting.set(actor.id, next);
   return next;
+}
+
+/** A restraining bolt switched on cuts the droid's motor control: held where it is, it attacks nobody. (The skills it cannot use are lines of the bolt.) */
+async function holdByBolt(actor, item, on) {
+  const held = actor.effects.filter(e => e.flags?.[ID]?.boltOf);
+  if ( on && !held.length ) return actor.createEmbeddedDocuments("ActiveEffect", [{ name: item.name, img: item.img, statuses: ["immobilized"], flags: { [ID]: { boltOf: item.id, of: item.name, bars: { on: "any" } } } }]);
+  if ( !on && held.length ) return actor.deleteEmbeddedDocuments("ActiveEffect", held.map(e => e.id));
+}
+
+/* -------------------------------------------- */
+/*  A quirk that is one of several things       */
+/* -------------------------------------------- */
+
+/** What an item's lines are a choice between (each line's `ofChoice`), each once. */
+export const choicesOf = item => [...new Set([...(item?.system?.modifiers ?? [])].map(m => m.ofChoice).filter(Boolean))];
+
+/** Which of them it is: asked as the quirk comes, and again from its button. */
+export async function chooseLine(item) {
+  const got = await pickOne(choicesOf(item).map(name => ({ id: name, name, img: item.img, words: "" })), `${item.actor.name}: ${item.name}`);
+  return got ? item.update({ "system.pickedChoice": got.id }) : null;
+}
+
+function choiceButton(item) {
+  const now = item.system.pickedChoice, button = document.createElement("button");
+  button.type = "button"; button.className = `tag${now ? "" : " fault"} saga-part-pick`; button.dataset.choiceOf = item.id;
+  button.innerHTML = `<i class="fa-solid fa-magnifying-glass" inert></i> ${escape(now || D("chooseLine"))}`;
+  button.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); return chooseLine(item); });
+  return button;
+}
+
+function choicesOnSheet(app, html) {
+  const root = (html instanceof HTMLElement) ? html : html?.[0], actor = app.document;
+  if ( !root || !(actor instanceof foundry.documents.Actor) || !actor.isOwner ) return;
+  for ( const item of (actor.itemTypes.droidSystem ?? []).filter(i => choicesOf(i).length) ) for ( const name of root.querySelectorAll(`[data-item-id="${item.id}"] .item-name, [data-quirk-id="${item.id}"]`) ) {
+    if ( !name.parentElement.querySelector(`[data-choice-of="${item.id}"]`) ) name.after(choiceButton(item));
+  }
+}
+
+/** On the item's own sheet: a list of them in place of a box to type in. */
+function choiceOnItem(app, html) {
+  const root = (html instanceof HTMLElement) ? html : html?.[0], item = app.item ?? app.document, input = root?.querySelector('input[name="system.pickedChoice"]');
+  if ( !input ) return;
+  const list = choicesOf(item), select = document.createElement("select"); select.name = input.name; select.disabled = input.disabled;
+  if ( !list.length ) { const group = input.closest(".form-group") ?? input.parentElement; if ( group ) group.hidden = true; return; }
+  select.innerHTML = ["", ...list].map(name => `<option value="${escape(name)}"${(name === item.system.pickedChoice) ? " selected" : ""}>${escape(name || "—")}</option>`).join("");
+  input.replaceWith(select);
 }
 
 /** Keep the appendage weapons in step, on the client that made the change. Called once, at init. */
@@ -990,9 +1048,16 @@ export function registerDroid() {
   Hooks.on("updateItem", async (item, changed, options, userId) => {
     if ( !mine(userId) || !about(item) || (changed.system?.active === undefined) || !item.system.rules?.has("restrainingBolt") || item.parent?.system.rules?.has("noBolt") ) return;
     const actor = item.parent, on = !!item.system.active;
-    if ( actor.statuses.has("immobilized") !== on ) await actor.toggleStatusEffect("immobilized", { active: on });
+    await holdByBolt(actor, item, on);
     say(actor, D(on ? "boltOn" : "boltOff", { name: actor.name }));
   });
+  Hooks.on("deleteItem", (item, options, userId) => { if ( mine(userId) && about(item) && item.system.active && item.system.rules?.has("restrainingBolt") ) return holdByBolt(item.parent, item, false); });
+  // Droids are not killed, they are destroyed: what marks one so has that name.
+  Hooks.on("preCreateActiveEffect", effect => { if ( effect.statuses?.has("dead") && (isDroid(effect.parent) || (effect.parent?.type === "vehicle")) ) effect.updateSource({ name: game.i18n.localize("SAGA.Status.destroyed") }); });
+  // A quirk whose lines are a choice: asked as it comes, and shown beside its name with the way to change it.
+  Hooks.on("createItem", (item, options, userId) => { if ( mine(userId) && !item.pack && about(item) && choicesOf(item).length && !item.system.pickedChoice ) chooseLine(item); });
+  Hooks.on("renderActorSheetV2", choicesOnSheet);
+  Hooks.on("renderItemSheetV2", choiceOnItem);
   // A droid brought into the world ready-made (a stock model from the compendium) gets its weapons too.
   Hooks.on("createActor", (actor, options, userId) => { if ( mine(userId) && isDroid(actor) && !actor.pack ) queueSync(actor); });
   Hooks.on("updateItem", (item, changed, options, userId) => { if ( mine(userId) && about(item) && (changed.system?.builtInWeapons !== undefined) ) queueSync(item.parent); });

@@ -34,7 +34,9 @@
         "dc": 0,
         "requires": "",
         "text": "Opposed by the turret's Perception (+5, darkvision); on a win the character goes unnoticed.",
-        "ends": false
+        "ends": false,
+        "cuts": "all",
+        "opposed": 5
       }
     ],
     "special": "",

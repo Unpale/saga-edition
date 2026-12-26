@@ -48,7 +48,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a swift action, every ally within 12 squares and in sight may make an immediate attack at -5.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a swift action, every ally within 12 squares and in sight may make an immediate attack at -5.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

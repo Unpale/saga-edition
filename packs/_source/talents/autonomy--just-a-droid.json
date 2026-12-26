@@ -70,7 +70,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each: sneak with Stealth in plain sight of enemies who take you for an ordinary droid (counting as trained); or reroll a Deception check for Deceptive Appearance and keep either result.</p><p><em>Shown as a reminder on the rolls it can affect. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each: sneak with Stealth in plain sight of enemies who take you for an ordinary droid (counting as trained); or reroll a Deception check for Deceptive Appearance and keep either result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

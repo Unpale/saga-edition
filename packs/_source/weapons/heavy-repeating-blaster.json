@@ -2,7 +2,7 @@
   "_id": "sagaWfa476413a28",
   "name": "Heavy Repeating Blaster",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/repeater.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "3d10",

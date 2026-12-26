@@ -48,7 +48,7 @@
     "rules": [
       "biotechAdept"
     ],
-    "description": "<p>+1 die of damage on attacks with razor bugs and thud bugs.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>+1 die of damage on attacks with razor bugs and thud bugs.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

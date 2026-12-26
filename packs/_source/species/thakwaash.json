@@ -67,7 +67,7 @@
         ]
       }
     ],
-    "description": "<p><strong>Ability modifiers:</strong> +4 Str, -2 Dex, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Thakwaashi.</p><p>Irrepressible Mind: once per encounter, as a free action at the start of its turn, negates or removes any mind-affecting effects. Natural armor: +1 to Reflex Defense, stacking with armor.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Its fixed bonuses are applied automatically. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +4 Str, -2 Dex, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Thakwaashi.</p><p>Irrepressible Mind: once per encounter, as a free action at the start of its turn, negates or removes any mind-affecting effects. Natural armor: +1 to Reflex Defense, stacking with armor.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

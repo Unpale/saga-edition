@@ -2,7 +2,7 @@
   "_id": "sagaW1816cc1020d",
   "name": "Contact Stunner",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/baton.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d4",

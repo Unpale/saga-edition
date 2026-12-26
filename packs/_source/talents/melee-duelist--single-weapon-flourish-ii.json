@@ -8,9 +8,10 @@
     "prerequisites": [
       "Master of Elegance",
       "Single Weapon Flourish I",
-      "Weapon Finesse"
+      "Weapon Finesse",
+      "Double Attack (Advanced Melee Weapons) | Double Attack (Lightsabers) | Double Attack (@exoticMelee)"
     ],
-    "requirements": "Double Attack (Advanced Melee Weapons, an exotic melee weapon, or Lightsabers)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -52,7 +53,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Wielding only one light melee weapon or lightsaber, once per turn make a full attack as a standard action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Wielding only one light melee weapon or lightsaber, once per turn make a full attack as a standard action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

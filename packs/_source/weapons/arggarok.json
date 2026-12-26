@@ -2,7 +2,7 @@
   "_id": "sagaW33619d9fd91",
   "name": "Arg'garok",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/axe.svg",
   "system": {
     "group": "Arg'garok",
     "damage": "2d12",

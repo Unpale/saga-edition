@@ -143,6 +143,9 @@ export function concealmentZones(scene, elevation = 0) {
  * The concealment one token has from another, from the scene they are on.
  * @returns {{level: string, why: string[], distance: number}}
  */
+/** Whether a creature does not see with eyes: blinded, or with a sense in place of sight. */
+export const seesNot = actor => !!actor?.statuses?.has("blind") || (actor?.system?.sensed ?? []).some(s => ["sightless", "forceSight"].includes(s.kind));
+
 export function concealmentForTokens(from, target, { melee = false } = {}) {
   const scene = target.parent, grid = scene.grid.size;
   const rect = t => ({ x: t.x, y: t.y, w: (t.width ?? 1) * grid, h: (t.height ?? 1) * grid });

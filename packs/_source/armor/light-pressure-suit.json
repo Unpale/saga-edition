@@ -2,7 +2,7 @@
   "_id": "sagaAc89a0662711",
   "name": "Light Pressure Suit",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-light.svg",
   "system": {
     "armorType": "light",
     "reflex": 5,

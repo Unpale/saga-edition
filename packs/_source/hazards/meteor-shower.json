@@ -34,7 +34,10 @@
         "dc": 24,
         "requires": "",
         "text": "As a reaction, gains +2 dodge bonus to Reflex Defense against the shower until the start of the pilot's next turn.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2,
+        "stays": "round"
       },
       {
         "skill": "useComputer",

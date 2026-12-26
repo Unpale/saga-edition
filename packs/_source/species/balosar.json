@@ -103,7 +103,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Cha, -2 Con, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Balosar.</p><p>Heightened Awareness: while its antennapalps are extended, may reroll Perception checks, keeping the second result; extending or retracting them is a Free Action, and retracted it passes as Human without a Deception check. Mental Fortitude: +2 species bonus to Will Defense against Deception and Persuasion. Toxic Resistance: +5 species bonus to Fortitude Defense against poisons and toxic atmospheres.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Dex, +2 Cha, -2 Con, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Balosar.</p><p>Heightened Awareness: while its antennapalps are extended, may reroll Perception checks, keeping the second result; extending or retracting them is a Free Action, and retracted it passes as Human without a Deception check. Mental Fortitude: +2 species bonus to Will Defense against Deception and Persuasion. Toxic Resistance: +5 species bonus to Fortitude Defense against poisons and toxic atmospheres.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

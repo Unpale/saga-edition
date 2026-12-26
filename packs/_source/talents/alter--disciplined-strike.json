@@ -24,7 +24,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>When you use a Force power with an area effect, exclude a number of targets equal to your Wisdom modifier, minimum 1.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>When you use a Force power with an area effect, exclude a number of targets equal to your Wisdom modifier, minimum 1.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

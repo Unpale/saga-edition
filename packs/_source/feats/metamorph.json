@@ -6,7 +6,7 @@
   "system": {
     "prerequisites": [],
     "grantsFeats": [],
-    "requirements": "Shapeshift species trait",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -55,6 +55,9 @@
     },
     "needSkills": [
       "deception"
+    ],
+    "needSpecies": [
+      "Clawdite"
     ]
   },
   "effects": [],

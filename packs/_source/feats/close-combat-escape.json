@@ -57,7 +57,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>After escaping a grapple with Acrobatics, spend a swift action to make one melee or unarmed attack against the creature that grappled you. On a hit it deals normal damage and the target is flat-footed until the start of its next turn.</p><p><em>Its Use button on the Feats tab applies it to you or to your targets.</em></p>",
+    "description": "<p>After escaping a grapple with Acrobatics, spend a swift action to make one melee or unarmed attack against the creature that grappled you. On a hit it deals normal damage and the target is flat-footed until the start of its next turn.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",

@@ -30,7 +30,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, when you drop a foe to 0 hit points or to the bottom of the condition track, take an immediate bonus standard action.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, when you drop a foe to 0 hit points or to the bottom of the condition track, take an immediate bonus standard action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

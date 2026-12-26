@@ -2,7 +2,7 @@
   "_id": "sagaWe02a79b39e4",
   "name": "SG-4 Blaster Rifle",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/rifle.svg",
   "system": {
     "group": "Rifles",
     "damage": "3d8",
@@ -64,7 +64,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Has a blaster mode and a harpoon mode. Firing blaster mode underwater or harpoon mode out of water halves its range. Blaster mode uses a 50-shot power pack; harpoon mode must be reloaded as a swift action after each shot.</p><p><em>Damage in full: 3d8 or 2d6.</em></p><p><em>Stun setting: Special.</em></p>",
+    "description": "<p>Has a blaster mode and a harpoon mode. Firing blaster mode underwater or harpoon mode out of water halves its range. Blaster mode uses a 50-shot power pack; harpoon mode must be reloaded as a swift action after each shot.</p><p><em>Damage in full: 3d8 or 2d6.</em></p>",
     "arc": false,
     "damageTypeAlt": "piercing",
     "damageTypeMode": "or",

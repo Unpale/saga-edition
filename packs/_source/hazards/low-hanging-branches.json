@@ -33,7 +33,9 @@
         "dc": 14,
         "requires": "",
         "text": "Sees the branches coming; +5 bonus to Reflex Defense against them.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5
       }
     ],
     "special": "",

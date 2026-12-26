@@ -42,7 +42,7 @@
     "rules": [
       "shuntDamage"
     ],
-    "description": "<p>Once per encounter, when your vehicle takes damage, make a Pilot check against an adjacent allied vehicle's Reflex Defense. If higher, that vehicle takes the damage instead.</p><p><em>Offered aboard a vehicle when it can be used.</em></p>",
+    "description": "<p>Once per encounter, when your vehicle takes damage, make a Pilot check against an adjacent allied vehicle's Reflex Defense. If higher, that vehicle takes the damage instead.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

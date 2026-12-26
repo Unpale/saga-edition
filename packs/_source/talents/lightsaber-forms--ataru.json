@@ -19,7 +19,7 @@
     "rules": [
       "ataru"
     ],
-    "description": "<p>Add your Dexterity bonus instead of your Strength bonus to lightsaber damage, doubled when you wield it in two hands.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Add your Dexterity bonus instead of your Strength bonus to lightsaber damage, doubled when you wield it in two hands.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

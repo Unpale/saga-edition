@@ -2,7 +2,7 @@
   "_id": "sagaAbcfef1603e7",
   "name": "Katarn-Class Commando Armor",
   "type": "armor",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/saga-edition/icons/items/armor-medium.svg",
   "system": {
     "armorType": "medium",
     "reflex": 9,

@@ -48,7 +48,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Use the Telepathy application of Use the Force as a swift action, succeeding automatically on a willing target on the same planet.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Use the Telepathy application of Use the Force as a swift action, succeeding automatically on a willing target on the same planet.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

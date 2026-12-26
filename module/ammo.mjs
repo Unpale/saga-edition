@@ -115,6 +115,32 @@ const say = (actor, text) => foundry.documents.ChatMessage.implementation.create
   speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor }), content: `<p>${foundry.utils.escapeHTML(text)}</p>`
 });
 
+/** The shots an attack with a weapon really takes: more for the form it is in, or on stun. */
+const shotsTaken = (s, shots, stun) => (shots * (s.formShots || 1)) + (((stun ?? ((s.stun === "only") || ((s.stun === "setting") && s.stunOn))) && s.stunShots) ? s.stunShots : 0);
+
+/** Not enough is loaded: said, and with a spare load in the gear reloading is offered there and then. It takes its action, so the attack is off either way. */
+async function runDry(item, shots) {
+  const s = item.system, actor = item.parent, spare = actor ? spareFor(actor.items.contents, s.ammoType) : null;
+  sfx("empty", { actor, own: ownsOf(item) });
+  const said = A(s.ammoLeft > 0 ? "notEnough" : "empty", { weapon: item.name, need: shots, left: s.ammoLeft ?? 0 });
+  if ( !spare || !actor.isOwner ) { ui.notifications.warn(said); return false; }
+  const sure = await foundry.applications.api.DialogV2.confirm({ window: { title: A("reload") },
+    content: `<p>${foundry.utils.escapeHTML(said)}</p><p>${foundry.utils.escapeHTML(A("reloadNow", { type: spare.name, left: spare.system.quantity }))}</p>`, rejectClose: false });
+  if ( sure ) await reload(actor, item);
+  return false;
+}
+
+/**
+ * Whether a weapon holds the shots an attack takes, asked before anything of the attack is chosen on the map or paid for. Takes none.
+ * @returns {Promise<boolean>} false: not enough loaded, and the attack is off
+ */
+export async function enoughShots(item, shots, { stun = null } = {}) {
+  const s = item?.system, primed = item?.getFlag?.("saga-edition", "primed");
+  if ( !s || !tracksAmmo() || !countsShots(s) ) return true;
+  const need = primed?.ready ? (s.primeShots || shots) : primed ? shots : shotsTaken(s, shots, stun);
+  return fire(s, need).ok || runDry(item, need);
+}
+
 /**
  * An attack is about to be made with a weapon: its shots are taken.
  * @returns {Promise<boolean>} false: not enough loaded, and the attack is off
@@ -125,23 +151,12 @@ export async function useShots(item, shots, { stun = null } = {}) {
   // Primed: the next attack uses the primed shot, if it was ready; made too soon, the priming is lost.
   const primed = item.getFlag?.("saga-edition", "primed");
   if ( primed && item.isOwner ) { await item.unsetFlag("saga-edition", "primed"); if ( primed.ready ) { await item.setFlag("saga-edition", "primedShot", true); shots = s.primeShots || shots; } }
-  else shots = (shots * (s.formShots || 1)) + (((stun ?? ((s.stun === "only") || ((s.stun === "setting") && s.stunOn))) && s.stunShots) ? s.stunShots : 0);
+  else shots = shotsTaken(s, shots, stun);
   // (Shots that leave it are counted for a barrel that overheats, whether or not its ammunition is.)
   const heat = () => import("./parts.mjs").then(m => m.shotsLeft(item, shots));
   if ( !tracksAmmo() || !countsShots(s) ) { await heat(); return true; }
   const fired = fire(s, shots);
-  if ( !fired.ok ) {
-    sfx("empty", { actor: item.parent, own: ownsOf(item) });
-    // Out of shots: with a spare load in the gear, reloading is offered there and then. It takes its action,
-    // so the attack is off either way.
-    const actor = item.parent, spare = actor ? spareFor(actor.items.contents, s.ammoType) : null;
-    const said = A(s.ammoLeft > 0 ? "notEnough" : "empty", { weapon: item.name, need: shots, left: s.ammoLeft ?? 0 });
-    if ( !spare || !actor.isOwner ) { ui.notifications.warn(said); return false; }
-    const sure = await foundry.applications.api.DialogV2.confirm({ window: { title: A("reload") },
-      content: `<p>${foundry.utils.escapeHTML(said)}</p><p>${foundry.utils.escapeHTML(A("reloadNow", { type: spare.name, left: spare.system.quantity }))}</p>`, rejectClose: false });
-    if ( sure ) await reload(actor, item);
-    return false;
-  }
+  if ( !fired.ok ) return runDry(item, shots);
   if ( item.isOwner && item.parent ) await item.update({ "system.ammoLeft": fired.left });
   await heat();
   return true;

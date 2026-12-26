@@ -20,7 +20,7 @@
     "modifiers": [],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Give up your standard action to give one ally in sight an extra standard or move action on its next turn.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>Give up your standard action to give one ally in sight an extra standard or move action on its next turn.</p>",
     "effects": [
       {
         "label": "An ally takes an extra action",

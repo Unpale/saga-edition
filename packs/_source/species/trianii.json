@@ -80,7 +80,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Trianii.</p><p>Heightened Agility: may reroll Acrobatics checks, keeping the second result. Natural Weapons: claws let unarmed attacks deal 1d6 slashing; always armed. Prehensile Tail: can hold, but not wield, a Small or smaller item; holding a Medium or larger item with it counts as a heavy load.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Trianii.</p><p>Heightened Agility: may reroll Acrobatics checks, keeping the second result. Natural Weapons: claws let unarmed attacks deal 1d6 slashing; always armed. Prehensile Tail: can hold, but not wield, a Small or smaller item; holding a Medium or larger item with it counts as a heavy load.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

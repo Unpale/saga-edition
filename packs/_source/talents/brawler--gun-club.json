@@ -30,7 +30,7 @@
     "rules": [
       "gunClub"
     ],
-    "description": "<p>Use a ranged weapon as a club in melee with no attack penalty. A rifle with a bayonet can be wielded as a double weapon.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Use a ranged weapon as a club in melee with no attack penalty. A rifle with a bayonet can be wielded as a double weapon.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

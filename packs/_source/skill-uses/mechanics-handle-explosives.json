@@ -21,11 +21,46 @@
     "dcs": [
       {
         "label": "Set a detonator",
-        "dc": 10
+        "dc": 10,
+        "auto": "job:set",
+        "says": "The detonator is set.",
+        "fails": [
+          {
+            "by": 1,
+            "text": "The explosive fails to go off as planned."
+          },
+          {
+            "by": 10,
+            "text": "It goes off as the detonator is being installed."
+          }
+        ]
+      },
+      {
+        "label": "Place it for maximum effect",
+        "dc": 15,
+        "auto": "",
+        "fails": [
+          {
+            "by": 1,
+            "text": "It deals its normal damage."
+          }
+        ]
       },
       {
         "label": "Disarm an explosive (Security Kit)",
-        "dc": 15
+        "dc": 15,
+        "auto": "job:disarm",
+        "says": "The explosive is disarmed.",
+        "fails": [
+          {
+            "by": 1,
+            "text": "It stays armed."
+          },
+          {
+            "by": 5,
+            "text": "It goes off while you are adjacent to it."
+          }
+        ]
       }
     ],
     "adjust": [],

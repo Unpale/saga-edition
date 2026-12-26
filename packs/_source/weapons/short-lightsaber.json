@@ -2,7 +2,7 @@
   "_id": "sagaW9a249a3b98a",
   "name": "Short Lightsaber",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/lightsaber-short.svg",
   "system": {
     "group": "Lightsabers",
     "damage": "2d6",

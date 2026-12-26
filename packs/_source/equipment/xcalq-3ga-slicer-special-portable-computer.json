@@ -2,7 +2,7 @@
   "_id": "sagaEd34670d0ae6",
   "name": "Xcalq-3GA \"Slicer Special\" Portable Computer",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-computer.svg",
   "system": {
     "category": "Computers and Storage",
     "implant": "",

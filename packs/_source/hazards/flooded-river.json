@@ -33,14 +33,19 @@
         "dc": 21,
         "requires": "",
         "text": "Finds the narrowest crossing; the character and allies get +1 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 1,
+        "who": "allies"
       },
       {
         "skill": "swim",
         "dc": 26,
         "requires": "",
         "text": "Swims at normal swim speed; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       }
     ],
     "special": "",

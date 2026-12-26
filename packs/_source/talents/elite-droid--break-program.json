@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Make a Use Computer check against the Will Defense of a droid you have a data link with. On a success its behavioral inhibitors are overridden for rounds equal to your Intelligence bonus.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Make a Use Computer check against the Will Defense of a droid you have a data link with. On a success its behavioral inhibitors are overridden for rounds equal to your Intelligence bonus.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

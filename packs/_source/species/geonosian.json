@@ -74,7 +74,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Geonosian.</p><p>Flight: fly speed 6 squares, but cannot fly while carrying a heavy load; climb speed 3 squares. Low-Light Vision: ignores concealment (not total) from darkness. Radiation Resistance: +5 species bonus to Fortitude Defense against radiation and never gains a persistent condition from radiation.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Str, -2 Int, -2 Cha. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic, Geonosian.</p><p>Flight: fly speed 6 squares, but cannot fly while carrying a heavy load; climb speed 3 squares. Low-Light Vision: ignores concealment (not total) from darkness. Radiation Resistance: +5 species bonus to Fortitude Defense against radiation and never gains a persistent condition from radiation.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

@@ -6,9 +6,10 @@
   "system": {
     "tree": "Melee Duelist",
     "prerequisites": [
-      "Weapon Finesse"
+      "Weapon Finesse",
+      "Double Attack (Advanced Melee Weapons) | Double Attack (Lightsabers) | Double Attack (@exoticMelee)"
     ],
-    "requirements": "Double Attack (Advanced Melee Weapons, an exotic melee weapon, or Lightsabers)",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,

@@ -62,6 +62,7 @@
         "flatFooted": false,
         "blocksUse": false
       }
-    ]
+    ],
+    "roundsFree": "@abilities.con.value"
   }
 }

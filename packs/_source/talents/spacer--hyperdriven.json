@@ -194,7 +194,7 @@
     ],
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Once per day aboard a starship, add your class level to one attack roll, skill check or ability check, even after seeing the result.</p><p><em>Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per day aboard a starship, add your class level to one attack roll, skill check or ability check, even after seeing the result.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

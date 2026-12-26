@@ -84,7 +84,7 @@
       }
     ],
     "effects": [],
-    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Empathy: adds its Charisma bonus, if any, to Perception checks to Sense Deception or Sense Influence. Soothing Pheromones: +5 species bonus on Persuasion checks to change attitude, except against other Zeltrons.</p><p><em>Ability modifiers, size and base speed are applied when the species is dropped on a character. Other traits show as reminders on the rolls they can affect.</em></p>",
+    "description": "<p><strong>Ability modifiers:</strong> +2 Cha, -2 Wis. <strong>Size:</strong> Medium. <strong>Speed:</strong> 6 squares. <strong>Languages:</strong> Basic.</p><p>Empathy: adds its Charisma bonus, if any, to Perception checks to Sense Deception or Sense Influence. Soothing Pheromones: +5 species bonus on Persuasion checks to change attitude, except against other Zeltrons.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

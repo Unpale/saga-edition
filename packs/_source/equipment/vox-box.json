@@ -2,7 +2,7 @@
   "_id": "sagaE83e5907bdde",
   "name": "Vox-Box",
   "type": "equipment",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/saga-edition/icons/items/gear-comlink.svg",
   "system": {
     "category": "Communications",
     "implant": "",

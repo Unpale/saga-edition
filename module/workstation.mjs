@@ -349,7 +349,7 @@ export async function startNew() {
     const how = await foundry.applications.api.DialogV2.wait({ window: { title: S("startTitle"), icon: "fa-solid fa-hammer" }, classes: ["saga", "saga-roll-window"], position: { width: 480 }, rejectClose: false,
       content: s.lightsaber ? `<div class="saga-roll-dialog"><p><strong>${escape(source.name)}</strong></p><p>${escape(game.i18n.localize("SAGA.Practice.notHere"))}</p></div>` : `<div class="saga-roll-dialog"><p><strong>${escape(source.name)}</strong></p>
         <div class="form-group"><label>${escape(S("complexity"))}</label><div class="form-fields"><select name="complexity">${Object.keys(SAGA.build.dc).map(k => `<option value="${k}" ${k === "moderate" ? "selected" : ""}>${escape(Bf(`complex.${k}`, { dc: SAGA.build.dc[k] }))}</option>`).join("")}</select></div></div>
-        <div class="form-group"><label>${escape(S("size"))}</label><div class="form-fields"><select name="size">${sizes.map(k => `<option value="${k}" ${k === size ? "selected" : ""}>${escape(game.i18n.localize(SAGA.sizes[k].label))} – ${escape(Bf("sizeWork", { hp: buildNeed(k) }))}</option>`).join("")}</select></div></div>
+        <div class="form-group"><label>${escape(S("size"))}</label><div class="form-fields"><select name="size">${sizes.map(k => `<option value="${k}" ${k === size ? "selected" : ""}>${escape(game.i18n.localize(SAGA.sizes[k].label))} – ${escape(Bf((buildNeed(k) === 1) ? "sizeWorkOne" : "sizeWork", { hp: buildNeed(k) }))}</option>`).join("")}</select></div></div>
         ${Object.keys(SAGA.build.mods).map(k => `<label class="saga-tick"><input type="checkbox" name="mod.${k}"><span>${escape(B(`mod.${k}`))} <small>${signed(SAGA.build.mods[k])}</small></span></label>`).join("")}</div>`,
       buttons: [...(s.lightsaber ? [] : [{ action: "build", label: `${S("buildIt")} · ${S("buildCost", { cost: cr(materialsCost(source.type, s.cost)) })}`, icon: "fa-solid fa-hammer", default: true, callback: (ev, button) => ({ how: "build", ...new foundry.applications.ux.FormDataExtended(button.form).object }) }]),
         { action: "buy", label: `${S("buyIt")} · ${S("buyCost", { cost: cr(s.cost) })}`, icon: "fa-solid fa-coins", callback: () => ({ how: "buy" }) }] });
@@ -441,6 +441,18 @@ export async function seat(pid, actor) {
   });
 }
 
+/** Choose who works on a project, out of the characters one may roll for: its crafter, or once it has one an assistant (trained). */
+export async function pickSeat(pid) {
+  const p = read().projects.find(x => x.id === pid);
+  if ( !p ) return null;
+  const lead = !p.crafter, taken = new Set([p.crafter, ...p.helpers]);
+  const can = game.actors.filter(a => ["character", "npc"].includes(a.type) && a.isOwner && !taken.has(a.uuid) && (lead || a.system.skills?.mechanics?.trained));
+  if ( !can.length ) return warn(S(lead ? "nobodyToSeat" : "nobodyToHelp"));
+  // (Those the players play first.)
+  const got = await pickFrom(can.map(a => ({ id: a.uuid, name: a.name, img: a.img, words: `${game.i18n.localize("SAGA.Skill.mechanics")} ${signed(a.system.skills?.mechanics?.total ?? 0)}`, first: (a.type === "character") && a.hasPlayerOwner })), { title: S(lead ? "crafter" : "assistant") });
+  return got ? seat(pid, await fromUuid(got.id)) : null;
+}
+
 export async function unseat(pid, uuid) {
   const actor = await fromUuid(uuid);
   if ( actor && !actor.isOwner ) return warn(S("notOwner", { name: actor.name }));
@@ -528,11 +540,12 @@ export async function lockLoot(item) {
   return lock ? item.unsetFlag(ID, "lock") : item.setFlag(ID, "lock", { user: game.user.id, name: game.user.name });
 }
 
-/** Turn scrap into salvage: a Perception check by a character with the feat, times what the scrap gives for each point. */
+/** Turn scrap into salvage, from the items here or straight off a sheet: a Perception check by a character with the feat, times what the scrap gives for each point. */
 export async function salvageLoot(item) {
   const each = scrapOf(item);
   if ( !item || item.getFlag(ID, "held") ) return;
   if ( !(each > 0) ) return warn(S("notScrap", { name: item.name }));
+  if ( item.parent ? !item.parent.isOwner : !game.user.isGM ) return warn(S("notYours", { name: item.name }));
   const lock = item.getFlag(ID, "lock");
   if ( lock ) return warn(S("isLocked", { name: item.name, who: lock.name }));
   const able = game.actors.filter(a => ["character", "npc"].includes(a.type) && a.isOwner && a.system.rules?.has("scavenger"));
@@ -551,8 +564,9 @@ export async function salvageLoot(item) {
   if ( !message ) return;
   const total = await settle(message, actor, { title, text: t => S("salvageCame", { total: t, worth: cr(Math.max(0, t) * each) }), enough: () => false });
   const worth = Math.max(0, total) * each, name = item.name, img = item.img;
-  if ( !station().items.get(item.id) ) return;
-  await item.delete();
+  // (It may have gone while the check stood open. One from a compendium or the world stays where it is.)
+  if ( item.parent && !item.parent.items.has(item.id) ) return;
+  if ( item.parent ) { const n = item.system.quantity ?? 1; if ( n > 1 ) await item.update({ "system.quantity": n - 1 }); else await item.delete(); }
   await change(st => { st.salvage.push({ id: foundry.utils.randomID(), name, img, value: worth, by: actor.name }); });
   // Scavenging takes an hour: it is the salvager's on the calendar.
   if ( downtimeOn() ) await schedule({ kind: "custom", actor: actor.uuid, ref: { actor: actor.uuid }, label: title, hours: SAGA.station.salvageHours, from: today(), checks: 0, dc: 0, skill: "perception", take10: false, take20: false, shared: false });
@@ -612,6 +626,13 @@ export async function assist(pid, uuid) {
   return onProject(pid, q => { const s = q.steps.find(x => x.id === step.id); if ( s && (s.state !== "done") ) s.aids = [...(s.aids ?? []), { who: uuid, name: helper.name, total, msg: message.id }]; });
 }
 
+/** The hours of a building day on a card: a check for each, against the DC. */
+export function hoursCard(title, dice, mod, dc, aid = 0) {
+  const all = dice.map(d => ({ d, total: d + mod + aid }));
+  return `<div class="saga-receipt saga-hours"><p class="head"><strong>${escape(title)}</strong></p><ul>${all.map((h, i) => `<li><span>${escape(S("hourLine", { n: i + 1, die: h.d, mod: signed(mod), aid: aid ? ` ${signed(aid)}` : "" }))}</span><span><b>${h.total}</b> ${escape(S((h.total >= dc) ? "hourMade" : "hourFailed"))}</span></li>`).join("")}</ul>
+    <p class="foot">${escape(S("hoursMade", { made: all.filter(h => h.total >= dc).length, n: all.length, dc }))}</p></div>`;
+}
+
 /** The crafter's try at the step in hand. */
 export async function work(pid, { take10 = false, take20 = false } = {}) {
   const W = station(), p = read().projects.find(x => x.id === pid), step = p?.steps.find(s => s.state !== "done");
@@ -650,23 +671,25 @@ export async function work(pid, { take10 = false, take20 = false } = {}) {
   let also = true;
   for ( const key of (need.skills ?? []).filter(k => k !== "mechanics") ) {
     const sk = crafter.system.skills[key], flavor = `${labelOf(step)} (${p.name})`;
-    const m = take10 ? await rollCheck(crafter, { mod: sk.total, flavor, targets: [`skill.${key}`, "skill.all"], choices: { mode: "take10" } })
+    const m = take10 ? await rollCheck(crafter, { mod: sk.total, flavor, targets: [`skill.${key}`, "skill.all"], choices: { mode: "take10", dc: { value: need.dc, label: S("against", { dc: need.dc }) } } })
       : await promptCheck(crafter, { mod: sk.total, flavor, targets: [`skill.${key}`, "skill.all"], untrained: !sk.trained, use: { take10: false, take20: false, notice: false, resolve: () => ({ dc: { value: need.dc, label: S("against", { dc: need.dc }) }, notes: [] }) } });
     if ( !m ) return;
     also = also && (afterCard(m, crafter) >= need.dc);
   }
-  const title = `${labelOf(step)} (${p.name})`, skill = crafter.system.skills.mechanics, tracked = downtimeOn();
+  // (A thing being built is named in its step already.)
+  const title = labelOf(step).includes(p.name) ? labelOf(step) : `${labelOf(step)} (${p.name})`, skill = crafter.system.skills.mechanics, tracked = downtimeOn();
   // Building with the calendar: the hours left of a working day are rolled at once.
   if ( (kind === "build") && tracked ) {
     // No more hours than could be needed: each that makes its check builds at least one.
     const cap = SAGA.station.perDay, from = (p.busy && (p.busy.day >= today())) ? p.busy.used : 0, n = Math.max(1, Math.min(cap - from, step.need - (step.built ?? 0)));
     const roll = take10 ? null : await new foundry.dice.Roll(`${n}d20`).evaluate();
     const totals_ = take10 ? Array(n).fill(10 + skill.total) : roll.dice[0].results.map(r => r.result + skill.total);
-    if ( roll ) await roll.toMessage({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: crafter }), flavor: `${escape(title)}: ${escape(S("workDay", { n, mod: signed(skill.total) }))}` });
+    if ( roll ) await foundry.documents.ChatMessage.implementation.create({ speaker: foundry.documents.ChatMessage.implementation.getSpeaker({ actor: crafter }), rolls: [roll], sound: CONFIG.sounds.dice,
+      content: hoursCard(title, roll.dice[0].results.map(r => r.result), skill.total, need.dc, aidOf(step, SAGA.downtime.aid)) });
     return onProject(pid, q => { const s = q.steps.find(x => x.id === step.id); if ( !s || s.roll ) return; const c = clock(q.busy, today(), n, cap, loadFor(q.crafter, q.id)); s.roll = { totals: totals_, dc: need.dc, by: crafter.uuid, who: crafter.name, ready: c.ready }; q.busy = c.busy; });
   }
-  const message = (take10 || take20) ? await rollCheck(crafter, { mod: skill.total, flavor: title, targets: ["skill.mechanics", "skill.all"], choices: { mode: take20 ? "take20" : "take10" } })
-    : await rollMechanics(crafter, title, { take10: false, take20: false, lines: [S("against", { dc: need.dc })] });
+  const message = (take10 || take20) ? await rollCheck(crafter, { mod: skill.total, flavor: title, targets: ["skill.mechanics", "skill.all"], choices: { mode: take20 ? "take20" : "take10", dc: { value: need.dc, label: S("against", { dc: need.dc }) } } })
+    : await rollMechanics(crafter, title, { take10: false, take20: false, dc: need.dc });
   if ( !message ) return;
   if ( tracked ) {
     const hours = need.shared ? Math.ceil(need.hours / (1 + helpersFor(p.helpers, need).length)) : need.hours;
@@ -820,8 +843,8 @@ class Workstation extends foundry.applications.api.ApplicationV2 {
       const tip = lead ? S("crafterTip", { name: a.name, mod: signed(a.system.skills?.mechanics?.total ?? 0) }) : aidRow ? S("helperDone", { name: a.name, total: aidRow.total }) : S("helperTip", { name: a.name, dc: SAGA.downtime.aid.dc });
       return `<a role="button" tabindex="0" class="face${lead ? " lead" : ""}" data-face="${escape(uuid)}" ${lead ? "" : "data-helper"} data-tooltip="${escape(tip)}" aria-label="${escape(tip)}"><img src="${escape(a.img)}" alt="">${badge}</a>`;
     };
-    const crew = `${crafter ? await face(p.crafter, true) : `<span class="face empty" data-tooltip="${escape(S("dropCrafter"))}"><i class="fa-solid fa-plus" inert></i><b>${escape(S("crafter"))}</b></span>`}
-      ${(await Promise.all(p.helpers.map(h => face(h, false)))).join("")}<span class="face empty" data-tooltip="${escape(S(crafter ? "dropHelper" : "dropCrafter"))}"><i class="fa-solid fa-plus" inert></i></span>`;
+    const crew = `${crafter ? await face(p.crafter, true) : `<a role="button" tabindex="0" class="face empty" data-seat data-tooltip="${escape(S("dropCrafter"))}" aria-label="${escape(S("dropCrafter"))}"><i class="fa-solid fa-plus" inert></i><b>${escape(S("crafter"))}</b></a>`}
+      ${(await Promise.all(p.helpers.map(h => face(h, false)))).join("")}${crafter ? `<a role="button" tabindex="0" class="face empty" data-seat data-tooltip="${escape(S("dropHelper"))}" aria-label="${escape(S("dropHelper"))}"><i class="fa-solid fa-plus" inert></i></a>` : ""}`;
     // Paid: salvage, then credits, against what it all comes to.
     const pct = n => t.total ? Math.min(100, Math.round(100 * n / t.total)) : 0;
     const tip = [...(p.funds ?? []).map(f => S("tipCredits", { name: f.name, amount: cr(f.amount) })), ...(p.salvage ?? []).map(s => S("tipSalvage", { name: s.name, amount: cr(s.value) }))].map(escape).join("<br>") || escape(S("tipNone"));
@@ -925,7 +948,7 @@ class Workstation extends foundry.applications.api.ApplicationV2 {
     if ( data.type !== "Item" ) return;
     const item = await fromUuid(data.uuid);
     if ( !item ) return;
-    if ( zone === "salvage" ) return (item.parent === W) ? salvageLoot(item) : null;
+    if ( zone === "salvage" ) return salvageLoot(item);
     if ( zone === "loot" ) return addLoot(item);
     if ( zone === "start" ) return startFrom(item);
     // On an open project: a thing from a sheet is a new project.
@@ -963,6 +986,7 @@ class Workstation extends foundry.applications.api.ApplicationV2 {
     if ( at("[data-cancel]") ) return cancel(this.at);
     if ( at("[data-drop-step]") ) return dropStep(this.at, at("[data-drop-step]").dataset.dropStep);
     if ( at("[data-chip]") ) return chipIn(this.at);
+    if ( at("[data-seat]") ) return pickSeat(this.at);
     if ( at("[data-work]") ) { const b = at("[data-work]"); b.disabled = true; try { await work(this.at, { take10: b.dataset.work === "10", take20: b.dataset.work === "20" }); } finally { b.disabled = false; } return; }
     if ( at("[data-helper]") ) return assist(this.at, at("[data-helper]").dataset.face);
   };

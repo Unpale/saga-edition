@@ -33,7 +33,9 @@
         "dc": 27,
         "requires": "",
         "text": "Jumps across the weak ice; +2 circumstance bonus to Reflex Defense against it.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 2
       },
       {
         "skill": "perception",

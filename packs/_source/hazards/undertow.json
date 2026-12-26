@@ -33,7 +33,8 @@
         "dc": 16,
         "requires": "",
         "text": "As a reaction, is not affected.",
-        "ends": false
+        "ends": false,
+        "cuts": "all"
       },
       {
         "skill": "endurance",

@@ -2,7 +2,7 @@
   "_id": "sagaWa7cf1500fbc",
   "name": "Vibrodagger",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/vibroblade.svg",
   "system": {
     "group": "Advanced Melee Weapons",
     "damage": "2d4",

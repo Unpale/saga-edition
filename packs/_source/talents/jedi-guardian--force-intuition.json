@@ -40,7 +40,7 @@
       "initiative"
     ],
     "rules": [],
-    "description": "<p>Use your Use the Force modifier in place of Initiative, and count as trained in Initiative.</p><p><em>Applied automatically.</em></p>",
+    "description": "<p>Use your Use the Force modifier in place of Initiative, and count as trained in Initiative.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

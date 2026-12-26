@@ -61,7 +61,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>With a ranged weapon dealing stun damage, spend two swift actions in one round: if your next attack's stun damage exceeds the target's threshold, it moves -3 steps instead of -2.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With a ranged weapon dealing stun damage, spend two swift actions in one round: if your next attack's stun damage exceeds the target's threshold, it moves -3 steps instead of -2.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -70,7 +70,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>While you are flanked, +2 on unarmed attack rolls and unarmed damage rolls.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>While you are flanked, +2 on unarmed attack rolls and unarmed damage rolls.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

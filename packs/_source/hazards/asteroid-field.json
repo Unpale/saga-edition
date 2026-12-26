@@ -41,7 +41,10 @@
         "dc": 28,
         "requires": "",
         "text": "Dodges asteroids for 1 round; +5 circumstance bonus to the ship's Reflex Defense against the hazard.",
-        "ends": false
+        "ends": false,
+        "cuts": "defense",
+        "more": 5,
+        "stays": "round"
       }
     ],
     "special": "",

@@ -27,7 +27,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Choose a talent or feat usable once per encounter; you can use it one extra time per encounter. Can be taken more than once, for a different talent or feat each time.</p><p><em>Its use is tracked on the Feats tab.</em></p>",
+    "description": "<p>Choose a talent or feat usable once per encounter; you can use it one extra time per encounter. Can be taken more than once, for a different talent or feat each time.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

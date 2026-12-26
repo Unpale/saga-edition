@@ -40,7 +40,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Adjacent to a target two or more sizes larger, make an opposed Pilot check as a swift action to move into its space and follow it, repeating the check each round. While there you get +2 on attacks against it and it takes -2 on attacks against you.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Adjacent to a target two or more sizes larger, make an opposed Pilot check as a swift action to move into its space and follow it, repeating the check each round. While there you get +2 on attacks against it and it takes -2 on attacks against you.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -6,7 +6,7 @@
   "system": {
     "tree": "Bounty Hunter",
     "prerequisites": [],
-    "requirements": "Familiar Foe class feature",
+    "requirements": "",
     "repeatable": false,
     "limit": "",
     "used": false,
@@ -40,7 +40,10 @@
     "forceTalent": false,
     "openTo": "",
     "action": "fullRound",
-    "actionTimes": 1
+    "actionTimes": 1,
+    "needFeatures": [
+      "Familiar Foe"
+    ]
   },
   "effects": [],
   "folder": null,

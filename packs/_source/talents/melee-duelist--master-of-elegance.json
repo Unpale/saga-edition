@@ -63,7 +63,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>With a light melee weapon, add your Dexterity bonus to damage instead of Strength, or double Dexterity when wielding it two-handed.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With a light melee weapon, add your Dexterity bonus to damage instead of Strength, or double Dexterity when wielding it two-handed.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

@@ -87,7 +87,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>With a light melee weapon or lightsaber using Rapid Strike, take -5 on the attack roll for +2 dice of damage on a hit (-10 if Dexterity is below 13). Does not stack with Rapid Strike or similar extra damage. Switch this on while it lasts.</p><p><em>Its bonuses apply while it is switched on, on the Feats tab. Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>With a light melee weapon or lightsaber using Rapid Strike, take -5 on the attack roll for +2 dice of damage on a hit (-10 if Dexterity is below 13). Does not stack with Rapid Strike or similar extra damage.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "",

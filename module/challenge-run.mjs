@@ -196,7 +196,7 @@ class ChallengePanel extends foundry.applications.api.ApplicationV2 {
   /** The hero who is talking: what they may roll for it, how hard it is, and what speaks for it. */
   #turn(run, st, stage) {
     const w = this.word, actor = fromUuidSync(w.who), seat = run.who.find(x => x.uuid === w.who);
-    if ( !actor || !seat ) return `<p class="none">${esc(T("pickHero"))}</p>`;
+    if ( !actor || !seat ) return "";
     if ( seat.out ) return `<div class="ask"><p><b>${esc(seat.name)}</b></p><div class="chips">${chip(false, "data-out", esc(T("sitIn")), " act")}</div></div>`;
     const foe = foeOf(stage.fx), used = k => st.own[`${w.who}|${k}`] ?? 0, help = st.aid[w.who], again = st.acted.includes(w.who) && !w.learn;
     const planned = w.keys.map(k => stage.skills.find(s => s.skill === k)).find(Boolean), s = C.suggested(stage, planned?.skill ?? ""), how = w.how || C.harder(s.how, st.shift);
@@ -219,7 +219,7 @@ class ChallengePanel extends foundry.applications.api.ApplicationV2 {
   /** Rolls made without the panel, to be counted if the GM likes. */
   #loose(run, st, stage) {
     const last = game.messages.contents.slice(-25).filter(m => { const r = m.flags?.[ID]?.roll; return r && !String(r.call ?? "").startsWith("challenge:") && (r.targets ?? []).some(t => t.startsWith("skill.")) && run.who.some(w => w.uuid === r.actor) && !run.log.some(e => e.roll === m.id) && (m.timestamp > (run.since ?? 0)); }).slice(-3).reverse();
-    return last.length ? `<h4>${esc(T("loose"))}</h4><p class="none">${esc(T("looseSay"))}</p>${last.map(m => { const r = m.flags[ID].roll, key = r.targets.find(t => t.startsWith("skill.") && (t !== "skill.all")).slice(6), s = C.suggested(stage, key), how = R().difficulties.includes(s.how) ? C.harder(s.how, st.shift) : "medium"; return `<div class="ask" data-loose="${m.id}" data-key="${key}"><p><b>${esc(run.who.find(w => w.uuid === r.actor).name)}</b> ${esc(skillName(key))} <b>${r.total}</b></p><div class="chips">${R().difficulties.map(h => chip(h === how, `data-count="${h}"`, `${esc(T(`how.${h}`))} <small>${C.challengeDc(run.ch.cl, h)}</small>`)).join("")}</div></div>`; }).join("")}` : "";
+    return last.length ? `<h4>${esc(T("loose"))}</h4>${last.map(m => { const r = m.flags[ID].roll, key = r.targets.find(t => t.startsWith("skill.") && (t !== "skill.all")).slice(6), s = C.suggested(stage, key), how = R().difficulties.includes(s.how) ? C.harder(s.how, st.shift) : "medium"; return `<div class="ask" data-loose="${m.id}" data-key="${key}"><p><b>${esc(run.who.find(w => w.uuid === r.actor).name)}</b> ${esc(skillName(key))} <b>${r.total}</b></p><div class="chips">${R().difficulties.map(h => chip(h === how, `data-count="${h}"`, `${esc(T(`how.${h}`))} <small>${C.challengeDc(run.ch.cl, h)}</small>`)).join("")}</div></div>`; }).join("")}` : "";
   }
 
   #end(run, st, gm) {
@@ -250,7 +250,7 @@ class ChallengePanel extends foundry.applications.api.ApplicationV2 {
       ${gm && !st.over ? `${this.#turn(run, st, stage)}${st.foeDue ? `<div class="ask"><p>${esc(T("foeDue", { name: fx.antagonist?.foe?.name || T("opposition") }))}</p><button type="button" class="primary" data-foe>${esc(T("foeRoll"))}</button></div>` : ""}` : ""}
       ${dues.map(d => `<div class="ask" data-due="${esc(d.id)}"><p>${esc(d.line || T("price"))}</p><div class="chips">${chip(false, "data-pay", esc((d.cost === "none") ? T("noted") : T("takes", { name: (d.whom === "all" || !d.actor) ? T("everyone") : (run.who.find(w => w.uuid === d.actor)?.name ?? ""), cost: costName(d.cost, d.dice) })), " act")}${(d.cost !== "none") ? chip(false, "data-spare", esc(T("spare")), " act") : ""}</div></div>`).join("")}
       ${gm && !st.over ? this.#loose(run, st, stage) : ""}
-      ${told ? `<h4>${esc(T("twists"))}</h4><ul class="fx">${effects.map(k => `<li><b>${esc(T(`fx.${k}.name`))}</b> ${esc(T(`fx.${k}.tip`))}${(fx[k].line || fx[k].every) && (typeof (fx[k].line || fx[k].every) === "string") && (gm || !["degreesFail", "degreesWin"].includes(k)) ? ` <em>${esc(fx[k].line || fx[k].every)}</em>` : ""}</li>`).join("")}</ul>` : ""}
+      ${told ? `<h4>${esc(T("twists"))}</h4><ul class="fx">${effects.map(k => `<li><b tabindex="0" data-tooltip="${esc(T(`fx.${k}.tip`))}">${esc(T(`fx.${k}.name`))}</b>${(fx[k].line || fx[k].every) && (typeof (fx[k].line || fx[k].every) === "string") && (gm || !["degreesFail", "degreesWin"].includes(k)) ? ` <em>${esc(fx[k].line || fx[k].every)}</em>` : ""}</li>`).join("")}</ul>` : ""}
       </section><section><h4>${esc(T("sofar"))}</h4>${(story.length && (gm || sh.count)) ? `<ul class="feed">${story.map(e => { const what = (e.t === "foe") ? "" : keyOf(fromUuidSync(e.actor), e.skill).name; return `<li class="${(e.t === "foe") ? (e.ok ? "bad" : "") : e.ok ? "good" : "bad"}"><p><b>${esc(e.name)}</b> ${esc(e.text || ((e.t === "aid") ? T("helped", { name: run.who.find(w => w.uuid === e.whom)?.name ?? "" }) : ""))}</p><small>${what ? `${esc(what)} · ` : ""}<em>${esc(T(`came.${(e.t === "act") ? e.said : (e.t === "aid") ? (e.ok ? "aided" : "noAid") : (e.ok ? "failure" : "held")}`))}</em></small></li>`; }).join("")}</ul>` : `<p class="none">${esc(T("noStory"))}</p>`}</section></div>
       ${gm ? `<footer>${st.over ? "" : `<h4>${esc(T("playersSee"))}</h4><div class="chips">${chip(!run.ch.secret, "data-open-game", esc(T("openGame")))}${chip(run.ch.secret, "data-secret", esc(T("secret")))}</div>${run.ch.secret ? "" : step("andThere", ["count", "fx", "dc"].map(k => chip(sh[k], `data-show="${k}"`, esc(T(`shows.${k}`)))).join(""))}<h4>${esc(T("moveOn"))}</h4>`}<div class="chips">${st.over ? "" : chip(false, `data-round ${tip("endRoundTip")}`, `<i class="fa-solid fa-forward-step" inert></i> ${esc(T("endRound"))}`, " act")}${chip(false, st.over ? "data-finish" : `data-finish ${tip("stopTip")}`, `<i class="fa-solid ${st.over ? "fa-check" : "fa-stop"}" inert></i> ${esc(T(st.over ? "close" : "stop"))}`, " act")}</div></footer>` : ""}</div>`;
   }
@@ -316,7 +316,7 @@ async function rollAsk(id, key) {
   const { promptCheck } = await import("./rolls.mjs"), st = C.standing(run), k = keyOf(actor, key), g = ask.aid ? { bonus: 0 } : C.giftsFor(st.acts, ask.actor, key), aid = (!ask.aid && (st.aid[ask.actor]?.skill === key)) ? st.aid[ask.actor].amount : 0;
   const fixed = [...(ask.bonus ? [{ value: ask.bonus, label: ask.why || T(ask.bonus > 0 ? "inFavour" : "against") }] : []), ...(g.bonus ? [{ value: g.bonus, label: T(g.why === "learn" ? "learnGift" : "lead") }] : []), ...(aid ? [{ value: aid, label: T("aided") }] : [])];
   return promptCheck(actor, { mod: k.mod, flavor: `${k.name}: ${run.ch.name}`, targets: k.targets, untrained: !!k.untrained,
-    use: { call: `challenge:${run.id}:${ask.id}:${key}`, tags: ["skill challenge"], html: fixed.map(x => `<p class="sc-given"><b>${signed(x.value)}</b> ${esc(x.label)}</p>`).join(""), twice: g.twice ? T("luck") : "", take20: false, ...(key.startsWith("attack:") ? { take10: false } : {}), resolve: () => ({ dc: { value: ask.dc, label: ask.label }, notes: [], fixed, outcome: null, gains: null }) } });
+    use: { call: `challenge:${run.id}:${ask.id}:${key}`, tags: ["skill challenge"], versus: false, notice: false, shown: k.mod + fixed.reduce((n, x) => n + x.value, 0), html: fixed.map(x => `<p class="sc-given"><b>${signed(x.value)}</b> ${esc(x.label)}</p>`).join(""), twice: g.twice ? T("luck") : "", take20: false, ...(key.startsWith("attack:") ? { take10: false } : {}), resolve: () => ({ dc: { value: ask.dc, label: ask.label }, notes: [], fixed, outcome: null, gains: null }) } });
 }
 
 /** The picture on everyone's screen: the one the GM put up in this scene, or the scene's own. */
@@ -353,5 +353,5 @@ export function registerRuns() {
   Hooks.on("createChatMessage", async m => { await count(m); if ( game.user.isGM && m.flags?.[ID]?.roll ) panel?.render(); });
   Hooks.on("updateChatMessage", count);
   Hooks.once("ready", async () => { numbers = (await import("./rolls.mjs")).weaponNumbers; follow(); });
-  addTool("sagaChallengeNow", { group: "encounter", title: "SAGA.Challenge.now", icon: "saga-art saga-art-challenge", when: seen, open: () => openChallenge() });
+  addTool("sagaChallengeNow", { group: "encounter", title: "SAGA.Challenge.now", icon: "saga-art saga-art-challenge-now", when: seen, open: () => openChallenge() });
 }

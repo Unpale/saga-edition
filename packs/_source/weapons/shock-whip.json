@@ -2,7 +2,7 @@
   "_id": "sagaW2ef8b3b5a66",
   "name": "Shock Whip",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/whip.svg",
   "system": {
     "group": "Advanced Melee Weapons",
     "damage": "1d6",

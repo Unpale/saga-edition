@@ -106,7 +106,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each, as a standard action attack that damages: Binding Hit (target loses its armor bonus to Reflex and is flat-footed until it spends a standard action), Blinding Fire (-2 on its attacks and others have concealment from it until your next turn ends), Slowing Shot (-2 squares speed until your next turn ends).</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each, as a standard action attack that damages: Binding Hit (target loses its armor bonus to Reflex and is flat-footed until it spends a standard action), Blinding Fire (-2 on its attacks and others have concealment from it until your next turn ends), Slowing Shot (-2 squares speed until your next turn ends).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

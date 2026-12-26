@@ -2,7 +2,7 @@
   "_id": "sagaW0458724c910",
   "name": "Bryar Pistol",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol-heavy.svg",
   "system": {
     "group": "Pistols",
     "damage": "3d4",

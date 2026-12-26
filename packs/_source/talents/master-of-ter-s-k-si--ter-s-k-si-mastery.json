@@ -50,7 +50,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>If you make only unarmed attacks in a full attack, you can make the full attack as a standard action.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>If you make only unarmed attacks in a full attack, you can make the full attack as a standard action.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

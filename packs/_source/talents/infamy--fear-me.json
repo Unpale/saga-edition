@@ -34,7 +34,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a reaction when one of your minions moves down the condition track, reduce the steps by 1 and it regains hit points equal to your heroic level. Not on a minion at 0 hit points or the bottom of the track.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a reaction when one of your minions moves down the condition track, reduce the steps by 1 and it regains hit points equal to your heroic level. Not on a minion at 0 hit points or the bottom of the track.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

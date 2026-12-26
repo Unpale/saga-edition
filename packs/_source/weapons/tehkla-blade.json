@@ -2,7 +2,7 @@
   "_id": "sagaWd705868f4ef",
   "name": "Tehk'la Blade",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/vibroblade.svg",
   "system": {
     "group": "Tehk'la Blade",
     "damage": "2d6",
@@ -51,27 +51,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "damage.melee",
-        "value": 0,
-        "condition": "with the Tehk'la Blade: if the attack beats both Reflex and Fortitude Defense, the target bleeds for 1d6 at the start of its next turn",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Bleeding",
@@ -85,7 +65,13 @@
         "addTo": "",
         "text": "Cut by {source}'s Tehk'la Blade: take 1d6 bleeding damage at the start of your next turn.",
         "modifiers": [],
-        "action": ""
+        "action": "",
+        "trigger": "hit",
+        "triggerDefense": "fortitude",
+        "turnDamage": "1d6",
+        "turnDamageType": "none",
+        "turnWhen": "start",
+        "turnOnce": true
       }
     ],
     "rules": [],

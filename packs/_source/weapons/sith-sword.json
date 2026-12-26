@@ -2,7 +2,7 @@
   "_id": "sagaWce0a2d9c139",
   "name": "Sith Sword",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/sword.svg",
   "system": {
     "group": "Simple Weapons",
     "damage": "1d8",

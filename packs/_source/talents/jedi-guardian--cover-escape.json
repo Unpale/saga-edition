@@ -38,7 +38,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>When you spend a Force Point to negate an attack on an adjacent ally with Block or Deflect, that ally can move 2 squares as a free action without provoking attacks of opportunity.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets.</em></p>",
+    "description": "<p>When you spend a Force Point to negate an attack on an adjacent ally with Block or Deflect, that ally can move 2 squares as a free action without provoking attacks of opportunity.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

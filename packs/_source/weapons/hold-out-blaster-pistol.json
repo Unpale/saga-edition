@@ -2,7 +2,7 @@
   "_id": "sagaWa385bb42251",
   "name": "Hold-Out Blaster Pistol",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol-holdout.svg",
   "system": {
     "group": "Pistols",
     "damage": "3d4",

@@ -138,7 +138,13 @@ export async function useConsole(scene, id) {
   return sitDown(scene, id, token);
 }
 
-export const sitDown = (scene, id, token) => relay("consoleSit", { scene: scene.id, id, token: token.id, user: game.user.id });
+export const sitDown = (scene, id, token) => relay("consoleSit", { scene: scene.id, id, token: token.id, user: typist(token.actor) });
+/** Who does the typing for a character sat down here: its own player where the GM sits it down and that player is there. */
+function typist(actor) {
+  if ( !game.user.isGM ) return game.user.id;
+  const those = game.users.filter(u => !u.isGM && u.active && actor?.testUserPermission(u, "OWNER"));
+  return (those.find(u => u.character === actor) ?? those[0] ?? game.user).id;
+}
 export const standUp = (scene, id) => relay("consoleLeave", { scene: scene.id, id });
 
 /** A line typed by whoever is at the keys: its roll or its action first, then to the GM's client. Says whether it went through. */

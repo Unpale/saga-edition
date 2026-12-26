@@ -42,7 +42,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter, as a standard action, allies in sight gain +4 instead of +2 on melee attacks when flanking, until line of sight breaks, you fall, or the encounter ends.</p><p><em>Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter, as a standard action, allies in sight gain +4 instead of +2 on melee attacks when flanking, until line of sight breaks, you fall, or the encounter ends.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

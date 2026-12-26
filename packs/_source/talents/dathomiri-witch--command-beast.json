@@ -21,7 +21,7 @@
     "rules": [
       "ridesCharmed"
     ],
-    "description": "<p>A beast whose attitude you shift to indifferent or friendly counts as domesticated for you, and can be ridden if it is at least one size larger than you.</p><p><em>Applied automatically, or shown as a reminder where it matters.</em></p>",
+    "description": "<p>A beast whose attitude you shift to indifferent or friendly counts as domesticated for you, and can be ridden if it is at least one size larger than you.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": true,

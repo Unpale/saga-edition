@@ -125,7 +125,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>Once per encounter each, as a standard action attack: Distracting Injury (on a hit, -2 on its attacks and damage for the encounter), Make Them Bleed (on damage, a persistent condition needing DC 25 Treat Injury surgery), Strength in Numbers (+2 damage per ally adjacent to the target).</p><p><em>Shown as a reminder on the rolls it can affect. Its Use button on the Talents tab applies it to you or to your targets. Its use is tracked on the Talents tab.</em></p>",
+    "description": "<p>Once per encounter each, as a standard action attack: Distracting Injury (on a hit, -2 on its attacks and damage for the encounter), Make Them Bleed (on damage, a persistent condition needing DC 25 Treat Injury surgery), Strength in Numbers (+2 damage per ally adjacent to the target).</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

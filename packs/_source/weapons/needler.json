@@ -2,7 +2,7 @@
   "_id": "sagaW7c0a1ccf500",
   "name": "Needler",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/pistol-slug.svg",
   "system": {
     "group": "Pistols",
     "damage": "2d4",

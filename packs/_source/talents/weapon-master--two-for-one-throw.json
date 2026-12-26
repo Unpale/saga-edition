@@ -47,7 +47,7 @@
     "grantedSkills": [],
     "grantsFeats": [],
     "rules": [],
-    "description": "<p>As a standard action, throw two similar weapons at once with one hand at the same target or square, each attack at -10. Weapons must be at least one size smaller than you; short range at most.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>As a standard action, throw two similar weapons at once with one hand at the same target or square, each attack at -10. Weapons must be at least one size smaller than you; short range at most.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "forceTalent": false,

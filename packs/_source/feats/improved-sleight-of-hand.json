@@ -63,7 +63,7 @@
     "bonusTrainedSkills": 0,
     "grantedSkills": [],
     "rules": [],
-    "description": "<p>Before a Sleight of Hand Stealth check, make a Deception check as a swift action; observers must beat both checks with Perception. As a single action, draw and palm a weapon two sizes smaller than you with a free Stealth check; re-palm it as a swift action after use.</p><p><em>Shown as a reminder on the rolls it can affect.</em></p>",
+    "description": "<p>Before a Sleight of Hand Stealth check, make a Deception check as a swift action; observers must beat both checks with Perception. As a single action, draw and palm a weapon two sizes smaller than you with a free Stealth check; re-palm it as a swift action after use.</p>",
     "maxUses": 1,
     "usedCount": 0,
     "action": "swift",

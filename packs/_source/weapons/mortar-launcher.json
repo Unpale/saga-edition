@@ -2,7 +2,7 @@
   "_id": "sagaW35f8fab1a5c",
   "name": "Mortar Launcher",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/saga-edition/icons/items/launcher.svg",
   "system": {
     "group": "Heavy Weapons",
     "damage": "",
@@ -64,7 +64,7 @@
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Arc weapon: cannot target anything within point-blank range, and its point of origin may be treated as 20 squares up for line of sight and cover. Fires mortar shells, which work like grenades, so area and damage come from the shell. Its 5-shell magazine reloads automatically after each shot.</p><p><em>Damage in full: Varies.</em></p><p><em>Stun setting: Varies.</em></p>",
+    "description": "<p>Arc weapon: cannot target anything within point-blank range, and its point of origin may be treated as 20 squares up for line of sight and cover. Fires mortar shells, which work like grenades, so area and damage come from the shell. Its 5-shell magazine reloads automatically after each shot.</p>",
     "arc": true,
     "damageTypeAlt": "",
     "damageTypeMode": "",
