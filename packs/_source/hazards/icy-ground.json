@@ -48,7 +48,9 @@
         "dc": 24,
         "requires": "",
         "text": "Moving at half speed, is not affected by the attack.",
-        "ends": false
+        "ends": false,
+        "cuts": "all",
+        "slows": true
       }
     ],
     "special": "",

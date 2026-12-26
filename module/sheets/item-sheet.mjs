@@ -547,7 +547,7 @@ export class SagaItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       context.isHazard = true;
       context.hazardRows = (system.skills ?? []).map((s, i) => ({ s, index: i, path: `skills.${i}` }));
       context.hazardActions = Object.fromEntries(SAGA.actions.map(key => [key, key ? game.i18n.localize(`SAGA.Action.${key}`) : game.i18n.localize("SAGA.Hazard.skillNoAction")]));
-      context.hazardCuts = Object.fromEntries(["", "half", "collision", "fall", "fallOnce", "defense"].map(key => [key, game.i18n.localize(`SAGA.Hazard.skillCuts.${key || "none"}`)]));
+      context.hazardCuts = Object.fromEntries(["", "half", "all", "lesser", "collision", "fall", "fallOnce", "defense"].map(key => [key, game.i18n.localize(`SAGA.Hazard.skillCuts.${key || "none"}`)]));
       context.hazardStations = { "": game.i18n.localize("SAGA.Hazard.skillStationNone"), ...Object.fromEntries(SAGA.crewRoles.map(key => [key, game.i18n.localize(`SAGA.Vehicle.roles.${key}`)])) };
       context.hazardSkills = Object.fromEntries([...Object.keys(SAGA.skills), "strength"].map(key => [key, game.i18n.localize(`SAGA.Skill.${key}`)]));
       context.canHazard = this.isEditable;

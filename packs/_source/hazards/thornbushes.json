@@ -47,7 +47,9 @@
         "dc": 19,
         "requires": "",
         "text": "Moving at half speed, takes half damage on a hit and none on a miss.",
-        "ends": false
+        "ends": false,
+        "cuts": "lesser",
+        "slows": true
       }
     ],
     "special": "",

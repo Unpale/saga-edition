@@ -57,4 +57,7 @@ eq("the sinkhole", read("hazards", "sinkhole").skills.map(s => [s.skill, s.cuts,
 { const SU = await import(pathToFileURL(S + "/module/skilluse.mjs").href), who = (system, more = {}) => ({ system: { abilities: { int: { value: 10 } }, ...system }, ...more });
   eq("no humanoid", [who({}, { itemTypes: { class: [{ system: { beast: true } }] } }), who({}, { flags: { "saga-edition": { listed: { kind: "beast" } } } }), who({ hasDroidSystems: true }), who({ noConstitution: true }), who({ abilities: { int: { value: 2 } } }), who({}), who({}, { itemTypes: { class: [{ system: {} }] } })].map(SU.notHumanoid), [true, true, true, true, true, false, false]);
   eq("feint reads it", read("skill-uses", "deception-feint").adjust.find(a => /Non-humanoid/.test(a.label)).auto, "targetNotHumanoid"); }
+// A check made by going slowly: Rocky Ground and Icy Ground spare whoever makes it, Thornbushes halve a hit and spare a miss; each slows to half speed.
+eq("slow going", ["thornbushes", "rocky-ground", "icy-ground"].map(n => { const s = read("hazards", n).skills.find(x => x.skill === "stealth"); return [s.cuts, s.slows]; }), [["lesser", true], ["all", true], ["all", true]]);
+eq("what is left of it", [H.cutShare("all"), H.cutShare("lesser", "", true), H.cutShare("lesser", "", false), H.cutShare("half"), H.cutShare("")], [0, 0.5, 0, 0.5, 1]);
 console.log(pass, "pass", fail, "fail");

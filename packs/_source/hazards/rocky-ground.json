@@ -40,7 +40,9 @@
         "dc": 19,
         "requires": "",
         "text": "Moving at half speed, takes no damage.",
-        "ends": false
+        "ends": false,
+        "cuts": "all",
+        "slows": true
       }
     ],
     "special": "",

@@ -5881,7 +5881,9 @@
         "collision": "As a collision",
         "fall": "A shorter fall, more for every 10 points over",
         "fallOnce": "A fall 3 meters shorter",
-        "defense": "By a better defense"
+        "defense": "By a better defense",
+        "all": "To nothing",
+        "lesser": "To half on a hit, nothing on a miss"
       },
       "cutAlready": "{name} has already cut the damage of this one.",
       "cutTried": "{name} has already made this check.",
@@ -6046,7 +6048,9 @@
       "fallShorter": "Next Fall {n} Meters Shorter",
       "trainedOnly": "{name} is not trained in {skill}.",
       "variantAction": "Put down with",
-      "variantActionPlain": "As usual"
+      "variantActionPlain": "As usual",
+      "skillSlows": "Made at half speed",
+      "slowed": "Going slowly: {name}"
     },
     "Run": {
       "heading": "Powered upgrades",

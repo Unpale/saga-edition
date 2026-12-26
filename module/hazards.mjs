@@ -591,7 +591,7 @@ const rowActor = r => r.actor ? fromUuidSync(r.actor) : (game.scenes.get(r.scene
 /**
  * How much of a hazard's damage is left once a check has cut it (a skill's `cuts`): half, or for a collision none at all at starship scale.
  */
-export const cutShare = (cuts, scale = "") => (cuts === "half") ? 0.5 : (cuts === "collision") ? ((scale === "starship") ? 0 : 0.5) : 1;
+export const cutShare = (cuts, scale = "", hit = true) => (cuts === "half") ? 0.5 : (cuts === "all") ? 0 : (cuts === "lesser") ? (hit ? 0.5 : 0) : (cuts === "collision") ? ((scale === "starship") ? 0 : 0.5) : 1;
 
 /** By how many lengths of 3 meters, a die each, a check makes a fall shorter: one, and one more for every 10 points over its DC. */
 export const fallSteps = (by, once = false) => (by < 0) ? 0 : once ? 1 : 1 + Math.floor(by / 10);
@@ -613,11 +613,11 @@ async function cutDamage({ message: id, line, index, pass, by = 0, roll = "" }) 
   if ( pass ) {
     const whole = r.whole ?? r.amount ?? 0, why = game.i18n.localize(`SAGA.Skill.${s.skill}`), who = rowActor(r), falls = ["fall", "fallOnce"].includes(s.cuts);
     const spared = (s.cuts === "defense") && r.hit && (card.attack?.natural !== 20) && ((r.total ?? 0) < (r.defense ?? 0) + s.more);
-    const times = falls ? 1 : (s.cuts === "defense") ? (!spared ? 1 : card.hazard.system.halfOnMiss ? 0.5 : 0) : cutShare(s.cuts, who?.system.scale);
+    const times = falls ? 1 : (s.cuts === "defense") ? (!spared ? 1 : card.hazard.system.halfOnMiss ? 0.5 : 0) : cutShare(s.cuts, who?.system.scale, !!r.hit);
     const left = falls ? fallLeft({ dice: diceOf(message.rolls[card.attack ? 1 : 0]), total: card.damage?.total ?? 0, whole, n: fallSteps(by, s.cuts === "fallOnce") }) : Math.floor(whole * times);
     const lay = !!who?.statuses?.has("prone");
     if ( r.note && (left !== r.amount) ) { const note = await reworkDamage(r.note, falls ? { why, less: whole - left } : { why, times }); if ( note ) r.note = note.id; }
-    Object.assign(r, { whole, amount: left, cut: (s.cuts !== "defense") || spared }, spared ? { hit: false } : {}, (falls && !left) ? { landed: true } : {});
+    Object.assign(r, { whole, amount: left, cut: (s.cuts !== "defense") || spared }, (spared || (s.cuts === "all")) ? { hit: false } : {}, (falls && !left) ? { landed: true } : {});
     // (Taking the damage back stood the creature up again: it still lies there, unless nothing is left of a fall, and then it landed on its feet.)
     if ( lay && (left > 0) && !who.statuses.has("prone") ) await who.toggleStatusEffect("prone", { active: true });
   }
@@ -678,6 +678,8 @@ async function rollSkill(hazard, index, card = null) {
   // (One that is a skill use of the system's own: that use, with its own DC and what follows it.)
   if ( s.use ) { const { findUse, rollUse } = await import("./skilluse.mjs"), use = findUse(s.use, actor); if ( use ) return rollUse(actor, s.skill, use, { prompt: promptCheck, ...((line >= 0) ? { cutOn: { message: card.id, line } } : {}) }); }
   if ( s.action && !(await takeAction(actor, s.action, { what: hazard.name })) ) return;
+  // Made by going slowly: at half speed for the rest of the turn, whether it comes off or not.
+  if ( s.slows && !actor.effects.some(e => e.active && (e.flags?.[ID]?.mark === H("slowed", { name: hazard.name }))) ) await (await import("./effects.mjs")).applyRuleEffect(actor, { name: H("slowed", { name: hazard.name }), modifiers: [{ target: "halfSpeed", value: 1 }], duration: "thisTurn" });
   const message = await promptCheck(actor, { mod: skill.total ?? 0, flavor: H("skillFlavor", { skill: game.i18n.localize(`SAGA.Skill.${s.skill}`), name: hazard.name }), targets: (s.skill === "strength") ? ["ability.str"] : [`skill.${s.skill}`, "skill.all"], untrained: !skill.trained,
     use: { resolve: () => ({ dc: { value: s.dc, label: H("dc", { dc: s.dc }) }, notes: [s.text, s.requires ? H("requires", { what: s.requires }) : ""].filter(Boolean) }) } });
   const total = message?.flags?.[ID]?.roll?.total ?? message?.rolls?.[0]?.total;

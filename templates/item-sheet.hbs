@@ -106,6 +106,7 @@
       <label class="check"><input type="checkbox" data-path="{{path}}.avoids" data-dtype="Boolean" {{checked s.avoids}}><span>{{localize "SAGA.Hazard.skillAvoids"}}</span></label>
       <label><span>{{localize "SAGA.Hazard.skillCuts.label"}}</span><select data-path="{{path}}.cuts">{{selectOptions @root.hazardCuts selected=s.cuts}}</select></label>
       {{#if (eq s.cuts "defense")}}<label><span>{{localize "SAGA.Hazard.skillMore"}}</span><input type="number" min="0" data-path="{{path}}.more" data-dtype="Number" value="{{s.more}}"></label>{{/if}}
+      <label class="check"><input type="checkbox" data-path="{{path}}.slows" data-dtype="Boolean" {{checked s.slows}}><span>{{localize "SAGA.Hazard.skillSlows"}}</span></label>
       <label class="check"><input type="checkbox" data-path="{{path}}.trained" data-dtype="Boolean" {{checked s.trained}}><span>{{localize "SAGA.Hazard.skillTrained"}}</span></label>
       {{#if s.avoids}}<label><span>{{localize "SAGA.Hazard.skillStation"}}</span><select data-path="{{path}}.station">{{selectOptions @root.hazardStations selected=s.station}}</select></label>{{/if}}
       <a class="mod-delete" data-action="deleteRow" data-list="skills" data-index="{{index}}" data-tooltip="{{localize 'COMMON.Delete'}}"><i class="fa-solid fa-trash" inert></i></a>

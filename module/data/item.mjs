@@ -2031,9 +2031,12 @@ export class HazardData extends BaseItemData {
         avoids: new f.BooleanField(),
         // Made in answer to it, it cuts its damage: to half ("half"); or as the reaction to a collision, to half, to none at starship scale, and not in all-out movement ("collision").
         // A fall counts as 3 meters shorter, one die less, and one more for every 10 points over the DC ("fall"), or just the one ("fallOnce"). "defense": so much
-        // more on the defense it was set against ("more"), and what no longer hits is judged a miss.
-        cuts: new f.StringField({ required: true, blank: true, initial: "", choices: Object.fromEntries(["", "half", "collision", "fall", "fallOnce", "defense"].map(key => [key, `SAGA.Hazard.skillCuts.${key || "none"}`])) }),
+        // more on the defense it was set against ("more"), and what no longer hits is judged a miss. "all": none of it, and it did not hit; "lesser": half of a hit,
+        // nothing of a miss (for one that deals half on a miss).
+        cuts: new f.StringField({ required: true, blank: true, initial: "", choices: Object.fromEntries(["", "half", "all", "lesser", "collision", "fall", "fallOnce", "defense"].map(key => [key, `SAGA.Hazard.skillCuts.${key || "none"}`])) }),
         more: int("", 0, { min: 0 }),
+        // Whoever makes it moves at half speed for the rest of the turn, made or not (picking a way over rubble, ice, thorns).
+        slows: new f.BooleanField(),
         // Only one trained in the skill can make it.
         trained: new f.BooleanField(),
         // Aboard a craft that comes to it, the check is whoever has this station's (none named: its pilot's); a craft without that station has no such check.
