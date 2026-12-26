@@ -2,7 +2,7 @@
   "id": "saga-edition",
   "title": "Star Wars Saga Edition",
   "description": "A from-scratch system for the Star Wars Roleplaying Game, Saga Edition. Game rules and game content (classes, talents, feats, items); no setting lore.",
-  "version": "0.49.0",
+  "version": "0.50.0",
   "background": "systems/saga-edition/icons/join-background.svg",
   "compatibility": {
     "minimum": "14",
@@ -371,5 +371,5 @@
   "initiative": "1d20 + @skills.initiative.total",
   "url": "https://github.com/Unpale/saga-edition",
   "manifest": "https://github.com/Unpale/saga-edition/releases/latest/download/system.json",
-  "download": "https://github.com/Unpale/saga-edition/releases/download/v0.49.0/saga-edition.zip"
+  "download": "https://github.com/Unpale/saga-edition/releases/download/v0.50.0/saga-edition.zip"
 }
