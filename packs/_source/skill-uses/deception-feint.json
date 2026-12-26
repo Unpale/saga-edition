@@ -23,7 +23,8 @@
       {
         "label": "Non-humanoid target or Intelligence lower than 3",
         "value": -5,
-        "to": "check"
+        "to": "check",
+        "auto": "targetNotHumanoid"
       },
       {
         "label": "Each target beyond the first (trained, full-round action)",

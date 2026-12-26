@@ -246,6 +246,12 @@ export const gravitySquares = (n, gravity) => (gravity === "low") ? n * 2 : (gra
 export const gravityAt = actor => { const g = tokenIn(actor)?.parent?.flags?.[ID]?.gravity; return (g && (g !== "normal")) ? g : ""; };
 
 /** Whether a row that holds by itself does: true, false, or null when only the player can say. */
+/** Whether a creature is a beast: by a class of its own, or by what its statistics block was listed as. */
+export const isBeast = actor => (actor?.itemTypes?.class ?? []).some(c => c.system?.beast) || (actor?.flags?.["saga-edition"]?.listed?.kind === "beast");
+
+/** Whether a creature is plainly no humanoid: a beast, a droid, or one with an Intelligence under 3 (given as plain data, for the test too). */
+export const notHumanoid = actor => isBeast(actor) || !!actor?.system?.hasDroidSystems || !!actor?.system?.noConstitution || ((actor?.system?.abilities?.int?.value ?? 10) < 3);
+
 function autoHolds(auto, actor, them) {
   if ( !auto ) return null;
   const [kind, ...rest] = String(auto).split(":"), what = rest.join(":").trim().toLowerCase();
@@ -259,6 +265,8 @@ function autoHolds(auto, actor, them) {
   if ( kind === "targetDroid" ) return them ? !!(them.system.hasDroidSystems || them.system.noConstitution) : null;
   // Asked only of a droid of one of these degrees: of any other droid it does not hold.
   if ( kind === "askIfDegree" ) return (them?.system.hasDroidSystems && !what.split(",").map(n => Number(n.trim())).includes(them.system.droid?.degree)) ? false : null;
+  // Not a humanoid, as far as the game can tell: a beast, a droid, or an Intelligence under 3. Of anything else its user says.
+  if ( kind === "targetNotHumanoid" ) return !them ? null : notHumanoid(them) ? true : null;
   if ( kind === "targetHigherLevel" ) return them ? (them.system.level ?? 0) > (actor.system.level ?? 0) : null;
   if ( kind === "always" ) return true;
   // How far it has moved this turn of a fight, set against its speed (counted as it moves, see turn.mjs): over its speed, or over twice

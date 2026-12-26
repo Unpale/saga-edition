@@ -53,4 +53,8 @@ eq("none both ends and stays", hazards.filter(([, d]) => d.system.staysOnMiss &&
 eq("falls are cut", ["falling-damage", "chasms-and-pits"].map(f => read("hazards", f).skills.map(s => `${s.skill} ${s.cuts} ${s.use}`).join()), Array(2).fill("acrobatics fall acrobatics-reduce-falling-damage,jump fall jump-jump-down"));
 eq("falling objects", hazards.filter(([f]) => f.startsWith("falling-object")).every(([, d]) => d.system.skills.some(s => (s.cuts === "half") && s.trained)), true);
 eq("the sinkhole", read("hazards", "sinkhole").skills.map(s => [s.skill, s.cuts, s.more ?? 0]), [["acrobatics", "defense", 5], ["climb", "half", 0], ["jump", "defense", 2]]);
+// Feint's -5 against what is no humanoid: a beast, a droid, an Intelligence under 3 are known by themselves (the owner's ruling).
+{ const SU = await import(pathToFileURL(S + "/module/skilluse.mjs").href), who = (system, more = {}) => ({ system: { abilities: { int: { value: 10 } }, ...system }, ...more });
+  eq("no humanoid", [who({}, { itemTypes: { class: [{ system: { beast: true } }] } }), who({}, { flags: { "saga-edition": { listed: { kind: "beast" } } } }), who({ hasDroidSystems: true }), who({ noConstitution: true }), who({ abilities: { int: { value: 2 } } }), who({}), who({}, { itemTypes: { class: [{ system: {} }] } })].map(SU.notHumanoid), [true, true, true, true, true, false, false]);
+  eq("feint reads it", read("skill-uses", "deception-feint").adjust.find(a => /Non-humanoid/.test(a.label)).auto, "targetNotHumanoid"); }
 console.log(pass, "pass", fail, "fail");
