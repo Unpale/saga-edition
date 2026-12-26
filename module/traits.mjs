@@ -10,7 +10,7 @@ import { SAGA } from "./config.mjs";
 import { rollModifiers } from "./modifiers.mjs";
 
 /** The weapon.… modifiers there are. */
-export const TRAITS = ["accurate", "steady", "closer", "pointBlank", "bands", "asPistol", "autofire", "brace", "opportunity", "dieStep", "light", "canAutofire", "double", "clubEnd", "throwRange", "smaller"];
+export const TRAITS = ["accurate", "steady", "closer", "pointBlank", "bands", "asPistol", "autofire", "brace", "opportunity", "dieStep", "light", "canAutofire", "double", "clubEnd", "throwRange", "smaller", "aimCloser"];
 
 /** Dice of a formula so many sizes larger: d4, d6, d8, d10, d12 and no further. */
 export function largerDice(formula, steps) {
@@ -24,6 +24,7 @@ export function traitsOn(s, of) {
   if ( of("accurate") ) out.accuracy = "accurate";
   else if ( of("steady") && (s.accuracy === "inaccurate") ) out.accuracy = "";
   if ( of("closer") ) out.bandsCloser = of("closer");
+  if ( of("aimCloser") ) out.aimCloser = of("aimCloser");
   if ( of("pointBlank") ) out.pointBlankMore = of("pointBlank");
   if ( of("bands") ) out.bandsMore = of("bands");
   if ( of("asPistol") ) out.range = "pistol";
@@ -52,7 +53,8 @@ export function applyTraits(actor, modifiers) {
     if ( had ) for ( const [key, value] of Object.entries(had) ) s[key] = value;
     if ( !any ) { if ( had ) plain.delete(s); continue; }
     const names = [item.name, s.activeForm?.label ?? "", s.group ?? "", `id:${item.id}`, ...(s.tags ?? [])].map(t => String(t).trim().toLowerCase()).filter(Boolean);
-    const when = [s.ranged ? "ranged" : "melee", ...(s.lightsaber ? ["lightsaber"] : []), ...(s.natural ? ["unarmed", "natural"] : []), ...(((s.range === "thrown") || (s.ranged && s.thrown)) ? ["thrownWeapon"] : []), ...(s.exotic ? ["exotic"] : []), ...(s.area ? ["area"] : []), ...(s.improvised ? ["improvised"] : [])];
+    const when = [s.ranged ? "ranged" : "melee", ...(s.lightsaber ? ["lightsaber"] : []), ...(s.natural ? ["unarmed", "natural"] : []), ...(((s.range === "thrown") || (s.ranged && s.thrown)) ? ["thrownWeapon"] : []), ...(s.exotic ? ["exotic"] : []), ...(s.area ? ["area"] : []), ...(s.improvised ? ["improvised"] : []),
+      (s.hands === 2) ? "twoHanded" : "oneHanded", ...[s.damageType, (s.damageTypeMode === "and") ? s.damageTypeAlt : ""].filter(t => ["energy", "bludgeoning", "piercing", "slashing"].includes(t))];
     const of = trait => (modifiers.totals[`weapon.${trait}`] ?? 0) + rollModifiers(modifiers.reminders, [`weapon.${trait}`], s.group ?? "", { when, weaponNames: names }).bonus;
     const now = traitsOn(s, of);
     if ( !Object.keys(now).length ) { if ( had ) plain.delete(s); continue; }
@@ -61,10 +63,11 @@ export function applyTraits(actor, modifiers) {
   }
 }
 
-/** The penalties of each range band for a weapon, one that counts them as closer included. */
-export function penaltiesFor(s) {
+/** The penalties of each range band for a weapon, one that counts them as closer included (`aimed`: a scope counts them so after aiming). */
+export function penaltiesFor(s, aimed = false) {
   const p = SAGA.rangePenalties, order = ["pointBlank", "short", "medium", "long"];
-  return !s?.bandsCloser ? p : Object.fromEntries(order.map((band, i) => [band, p[order[Math.max(0, i - s.bandsCloser)]]]));
+  const closer = (s?.bandsCloser ?? 0) + (aimed ? (s?.aimCloser ?? 0) : 0);
+  return !closer ? p : Object.fromEntries(order.map((band, i) => [band, p[order[Math.max(0, i - closer)]]]));
 }
 
 /** The far end of each band, in squares, for a weapon whose bands are longer in these hands. */

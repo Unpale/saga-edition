@@ -561,13 +561,15 @@
           {
             "target": "attack.all",
             "value": 0,
-            "condition": "Basic Processor: cannot use a weapon without proficiency; behavioral inhibitors may forbid harming sentient beings",
+            "condition": "Basic Processor: behavioral inhibitors may forbid harming sentient beings",
             "group": "",
             "useSkill": ""
           }
         ],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "onlyProficient"
+        ],
         "description": "<p>The standard droid brain. The droid follows instructions literally and can do only what it is programmed for: it cannot use skills untrained except Acrobatics, Climb, Jump and Perception, cannot use a weapon it is not proficient with, and its behavioral inhibitors may stop it from harming sentient beings.</p>",
         "builtInWeapons": [],
         "costBasis": ""

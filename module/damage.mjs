@@ -115,10 +115,10 @@ export function shareOf(only, types, typed = []) {
  * @param {number} rating   The shield's rating now
  * @returns {{amount: number, rating: number, absorbed: number}}
  */
-export function applyShield(amount, rating) {
+export function applyShield(amount, rating, wear = 5) {
   if ( (rating <= 0) || (amount <= 0) ) return { amount, rating: Math.max(0, rating), absorbed: 0 };
   if ( amount <= rating ) return { amount: 0, rating, absorbed: amount };
-  return { amount: amount - rating, rating: Math.max(0, rating - 5), absorbed: rating };
+  return { amount: amount - rating, rating: Math.max(0, rating - wear), absorbed: rating };
 }
 
 /** The hit points a blow really took: none beyond those that were left, and none from somebody already out of the fight (wasted). */
@@ -172,7 +172,7 @@ export function backFrom(was, after, now, { max = Infinity, bottom = 5 } = {}) {
 }
 
 /** Apply damage to an actor and say in chat what happened. */
-export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false, inArea = false, whole = false, crit = false, areaHit = false, lessShield = 0, drBeaten = false, typed = [], overwhelms = false } = {}) {
+export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShield = false, kind = "", types = [], when = [], maim = false, from = "", noThreshold = false, source = null, extraStep = 0, attackers = [], drainsShield = 0, lessDR = 0, lessThreshold = 0, message = "", again = null, afterHalf = 0, notHalved = false, halfThreshold = false, inArea = false, whole = false, crit = false, areaHit = false, lessShield = 0, shieldWear = 0, halfPastShield = false, drBeaten = false, typed = [], overwhelms = false } = {}) {
   const s = actor.system;
   if ( !s?.hp ) return;
   // A projection: there is nothing there to hurt.
@@ -182,7 +182,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
   // Not a creature but a thing (a stretch of wall): what the token stands for takes it.
   if ( actor.token?.flags?.["saga-edition"]?.thing ) return (await import("./objects.mjs")).hurtThing(actor, amount, { ignoreDR, lessDR, kind, types, source, message });
   // As it was dealt, so that something answering it can have it taken back and dealt again (see reworkDamage).
-  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold, inArea, whole, crit, areaHit, lessShield, drBeaten, typed, overwhelms }, ...(again ? { again } : {}) };
+  const dealt = { amount, opts: { ignoreDR, ignoreShield, kind, types, when, maim, from, noThreshold, source, extraStep, attackers, drainsShield, lessDR, lessThreshold, message, afterHalf, notHalved, halfThreshold, inArea, whole, crit, areaHit, lessShield, shieldWear, halfPastShield, drBeaten, typed, overwhelms }, ...(again ? { again } : {}) };
   if ( again ) {
     amount = Math.max(0, Math.floor(amount * (again.times ?? 1)) - (again.less ?? 0) + (again.more ?? 0));
     if ( again.noSteps ) noThreshold = true;
@@ -241,7 +241,7 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
     const facing = (!s.shield.angled && (actor.type !== "vehicle") && under(actor, "halfShield")) ? Math.floor(s.shield.rating / 2) : angledShield(s.shield.rating, s.shield.angled, attackers);
     // (What the attack ignores of it is not stopped by it, and not worn off it either.)
     const pierced = Math.min(facing, lessShield);
-    shielded = applyShield(amount, facing - pierced);
+    shielded = applyShield(amount, facing - pierced, shieldWear || 5);
     shielded.rating += pierced;
     // A living craft's shield is not worn down by one hit, only by autofire. An archaic one, overcome by a modern craft, may fail outright.
     if ( hasRule(actor, "livingShield") && !(when ?? []).includes("autofire") ) shielded.rating = facing;
@@ -268,6 +268,8 @@ export async function applyDamageTo(actor, amount, { ignoreDR = false, ignoreShi
       }
     }
   }
+  // (Made to break shields, it does half to whatever is behind one.)
+  if ( halfPastShield ) amount = Math.floor(amount / 2);
   // An attack that ignores damage reduction it does more damage than.
   if ( drBeaten && !ignoreDR && s.reductions && (amount > Math.max(0, applicableDR(s.reductions, types, when, typed) - lessDR)) ) ignoreDR = true;
   // An attack that ignores damage reduction still meets whatever of it holds against such attacks.

@@ -208,6 +208,7 @@ export function shownNow(actor, use) {
   const want = [...(use.shownWhen ?? [])];
   if ( !want.length ) return true;
   const states = new Set(actor.system.states ?? []);
+  if ( states.has("blockOnly") && (use.repeatGroup === "block-deflect") && [...(use.answers ?? [])].includes("ranged") ) return false;
   const craft = vehicleOf(actor);
   if ( mountOf(actor) && !craft ) states.add("mounted");
   if ( craft ) states.add("aboard");
@@ -383,6 +384,8 @@ const besideFriend = (actor, uuid) => { const mine = tokenIn(actor), t = tokenIn
   return !!(mine && t && (t.parent === mine.parent) && (t.disposition === mine.disposition) && (squaresApart(placeOf(mine), placeOf(t), mine.parent.grid.size) <= 1)); };
 /** Whether a card is that of a Force power a use answers as it does an attack: one its `answersPowers` names. */
 export const answersPower = (use, flags) => { const name = String(flags?.power?.name ?? "").trim().toLowerCase(); return !!name && [...(use?.answersPowers ?? [])].some(n => String(n).trim().toLowerCase() === name); };
+/** Whether an attack was made with a weapon no lightsaber turns aside (sound), and this is the use that would: Deflect. */
+export const pastDeflect = (use, r) => (use?.repeatGroup === "block-deflect") && [...(use.answers ?? [])].includes("ranged") && !!r?.item && !!fromUuidSync(r.actor ?? "")?.items?.get(r.item)?.system.noDeflect;
 /** Those a power's card was aimed at, by their uuid. */
 const powerAimed = m => (m.flags?.[ID]?.power?.ctx?.targets ?? []).map(t => game.scenes.get(t.scene)?.tokens.get(t.token)?.actor?.uuid).filter(Boolean);
 
@@ -392,6 +395,7 @@ export function attackOn(actor, use = null) {
   // (An attack on an area names nobody: it is on whoever has a line among those it caught.)
   const caught = r => !!mine && !!r?.card?.attack && (r.area ?? []).some(t => (t.token === mine.id) && (t.scene === mine.parent?.id));
   return game.messages.contents.slice(-25).toReversed().find(m => { const r = m.flags?.[ID]?.roll, v = r?.verdict;
+    if ( pastDeflect(use, r) ) return false;
     if ( answersPower(use, m.flags?.[ID]) ) { const on = powerAimed(m); return on.includes(actor.uuid) || (!!use.guards && on.some(u => (u !== r?.actor) && beside(u))); }
     return ((v?.kind === "attack") && ((v.target === actor.uuid) || (use?.guards && (v.target !== r.actor) && beside(v.target)))) || caught(r); }) ?? null;
 }

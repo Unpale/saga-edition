@@ -36,7 +36,7 @@ export function refitted(w, refits = []) {
   const counted = refits.filter(r => linked || (r.refit !== "link"));
   const out = { damage: w.damage ? more(w.damage, counted.reduce((sum, r) => sum + (r.addsDice ?? 0), (linked ? own : 0) - (w.linkCounted ? own : 0))) : w.damage,
     shotsEach: counted.reduce((n, r) => n * Math.max(1, r.shotsEach ?? 1), Math.max(1, w.shotsEach ?? 1) * ((own && linked) ? 2 * own : 1)), canUnlink, linked };
-  if ( refits.some(r => [...(r.autofireFor ?? [])].includes(w.weaponKind)) ) out.autofire = true;
+  if ( !w.neverAutofire && refits.some(r => [...(r.autofireFor ?? [])].includes(w.weaponKind)) ) out.autofire = true;
   // A point-defense weapon has ranges of its own.
   if ( has("pointDefense") ) Object.assign(out, { pointDefense: true, range: "pointDefense", rangesCharacter: "", rangesStarship: "" });
   return out;

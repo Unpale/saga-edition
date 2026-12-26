@@ -32,17 +32,25 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "defense.fortitude",
-        "value": 10,
-        "condition": "against poison, toxin or radiation from ingredients run through the processor",
-        "group": "",
-        "useSkill": "",
-        "type": "equipment"
+        "label": "Eat processed food",
+        "applies": "target",
+        "duration": "day",
+        "modifiers": [
+          {
+            "target": "defense.fortitude",
+            "value": 10,
+            "type": "equipment",
+            "condition": "against what was in the food",
+            "versusKinds": [
+              "ingested"
+            ]
+          }
+        ]
       }
     ],
-    "effects": [],
     "rules": [],
     "description": "<p>Turns up to three pounds of plant, meat or fungus into one day of food for a Medium character in 1 minute. Can be set for up to ten species. The eater gets a +10 equipment bonus to Fortitude Defense against poison, toxin or radiation that was in the ingredients. Needs an energy cell, replaced once a year.</p>",
     "stackable": false,

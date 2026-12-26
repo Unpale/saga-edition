@@ -94,7 +94,7 @@
       {
         "target": "attack.melee",
         "value": 0,
-        "condition": "with this weapon: unarmed attacks count as both unarmed and advanced melee weapon attacks; it cannot be disarmed or dropped",
+        "condition": "with this weapon: unarmed attacks count as both unarmed and advanced melee weapon attacks",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -109,6 +109,10 @@
         "used": 0,
         "when": [],
         "action": ""
+      },
+      {
+        "target": "disarm.keeps",
+        "value": 1
       }
     ],
     "effects": [],

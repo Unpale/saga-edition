@@ -52,7 +52,10 @@
             "condition": "against ingested poisons",
             "group": "",
             "useSkill": "",
-            "type": "equipment"
+            "type": "equipment",
+            "versusKinds": [
+              "ingested"
+            ]
           },
           {
             "target": "defense.fortitude",
@@ -60,7 +63,10 @@
             "condition": "against inhaled poisons",
             "group": "",
             "useSkill": "",
-            "type": "equipment"
+            "type": "equipment",
+            "versusKinds": [
+              "inhaled"
+            ]
           }
         ]
       }

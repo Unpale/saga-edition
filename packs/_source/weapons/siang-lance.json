@@ -42,27 +42,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with this weapon: can make attacks of opportunity, firing or using the bayonet in melee",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>A blaster rifle with a bayonet, usually wielded in one hand. It can make attacks of opportunity, either firing as a ranged weapon or striking with the bayonet as a melee weapon. Its power pack lasts 100 shots.</p>",
@@ -134,7 +114,8 @@
     "generator": "",
     "onGenerator": false,
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "opportunity": true
   },
   "effects": [],
   "folder": null,

@@ -51,19 +51,12 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 5,
-        "condition": "on grapple checks to keep the ship secured by the tractor clamp from escaping the grapple",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>A special tractor beam for boarding. Once an enemy ship has been drawn into your square (or you into its square, if it is larger), the clamp locks the two ships together and gives your ship +5 on grapple checks to stop that ship escaping the grapple. Its boarding tube puts a boarding party into a chosen area of the held ship. A Plasma Torch can be added to it.</p>"
+    "description": "<p>A special tractor beam for boarding. Once an enemy ship has been drawn into your square (or you into its square, if it is larger), the clamp locks the two ships together and gives your ship +5 on grapple checks to stop that ship escaping the grapple. Its boarding tube puts a boarding party into a chosen area of the held ship. A Plasma Torch can be added to it.</p>",
+    "grappleHold": 5
   },
   "effects": [],
   "folder": null,

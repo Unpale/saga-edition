@@ -168,10 +168,11 @@ export function chargeMovement(pool, moved, speed, credit = 0) {
  * @param {object} [o]
  * @param {boolean} [o.weapon]     The thing is a weapon: it is drawn and holstered
  * @param {boolean} [o.quickDraw]  The character draws and holsters weapons as a swift action
+ * @param {string} [o.draw]        The action drawing or holstering this very weapon takes, where a part of it says (drawOf)
  * @param {object} [o.costs]       SAGA.carryActions
  * @returns {{action: string, provokes: boolean, what: string}}  action "": nothing; "none": not something done in a fight
  */
-export function carryAction(from, to, { weapon = false, quickDraw = false, costs = SAGA.carryActions } = {}) {
+export function carryAction(from, to, { weapon = false, quickDraw = false, draw = "", costs = SAGA.carryActions } = {}) {
   if ( from === to ) return { action: "", provokes: false, what: "" };
   if ( (from === "worn") || (to === "worn") ) return { action: "none", provokes: false, what: "wear" };
   if ( to === "dropped" ) return { action: costs.drop, provokes: false, what: "drop" };
@@ -179,9 +180,13 @@ export function carryAction(from, to, { weapon = false, quickDraw = false, costs
   // Out of a closed container: one move action to open it, one to get the thing.
   if ( from === "stowed" ) return { action: costs.retrieve, times: 2, provokes: true, what: "retrieve" };
   if ( to === "stowed" ) return { action: costs.stow, provokes: false, what: "stow" };
+  if ( weapon && draw && ((from === "held") !== (to === "held")) ) return { action: draw, provokes: false, what: to === "held" ? "draw" : "holster" };
   if ( weapon ) return { action: quickDraw ? costs.quickDraw : (to === "held" ? costs.draw : costs.holster), provokes: false, what: to === "held" ? "draw" : "holster" };
   return { action: costs.handle, provokes: false, what: "handle" };
 }
+
+/** The action drawing or holstering this very weapon takes, where a part of it says so (a line `action.draw` tied to it); "": as any weapon. */
+export const drawOf = (actor, item) => (actor?.system?.modifiers?.reminders ?? []).filter(r => (r.target === "action.draw") && r.action && (r.weapons ?? []).includes(`id:${item.id}`.toLowerCase())).sort((a, b) => ["free", "swift", "move"].indexOf(a.action) - ["free", "swift", "move"].indexOf(b.action))[0]?.action ?? "";
 
 /**
  * What was used, and what for: kept beside the pool, to be shown and to be undone. Compares two states of it: each action

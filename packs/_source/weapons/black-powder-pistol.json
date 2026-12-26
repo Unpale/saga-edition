@@ -41,27 +41,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with this weapon: full-round action to reload after every shot; no multi-shot feats or talents",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "fullRound"
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Must be reloaded after each shot, taking a full-round action, so no feats or talents that allow multiple shots. Ammunition costs 5 credits per 50 shots. If trained in Mechanics you can make ammunition: DC 20 Perception to forage materials, then 1 hour and DC 15 Mechanics for 5 shots, plus 5 more per 5 points over the DC.</p>",
@@ -90,7 +70,8 @@
     "quantity": 1,
     "grantsUses": [
       "mechanics-make-black-powder-shot"
-    ]
+    ],
+    "oneShot": true
   },
   "effects": [],
   "folder": null,

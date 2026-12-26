@@ -17,7 +17,7 @@
     "multiplier": 1,
     "damageType": "",
     "ion": false,
-    "attackBonus": 0,
+    "attackBonus": -5,
     "damageBonus": 0,
     "range": "",
     "rangesCharacter": "",
@@ -54,8 +54,8 @@
     "modifiers": [
       {
         "target": "attack.ranged",
-        "value": -5,
-        "condition": "with ion bombs (atmosphere only; target a square directly beneath the vehicle)",
+        "value": 0,
+        "condition": "Ion bombs: atmosphere only; target a square directly beneath the vehicle",
         "group": "",
         "useSkill": ""
       }

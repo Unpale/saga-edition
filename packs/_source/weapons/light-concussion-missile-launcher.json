@@ -82,25 +82,6 @@
         "abilityBelow": 0,
         "abilityAtLeast": 0,
         "forItem": ""
-      },
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with this weapon: Rapid Shot cannot be used",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
@@ -127,7 +108,8 @@
     "generator": "",
     "onGenerator": false,
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "oneShot": true
   },
   "effects": [],
   "folder": null,

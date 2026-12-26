@@ -51,25 +51,6 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with the Survival Knife thrown: inaccurate, and cannot be thrown at long range",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      },
-      {
         "target": "skill.survival",
         "value": 0,
         "condition": "with a Survival Knife you always know which way is north",
@@ -146,7 +127,8 @@
     "form": "",
     "stackable": true,
     "quantity": 1,
-    "plural": "Survival Knives"
+    "plural": "Survival Knives",
+    "rangeBandsLost": 1
   },
   "effects": [],
   "folder": null,

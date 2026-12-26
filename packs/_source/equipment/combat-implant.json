@@ -34,11 +34,8 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "attack.all",
-        "value": 0,
-        "condition": "Combat implant: no attack penalty for using a weapon you are not proficient with",
-        "group": "",
-        "useSkill": ""
+        "target": "nonProficient.less",
+        "value": 5
       }
     ],
     "effects": [],

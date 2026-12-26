@@ -1,117 +1,49 @@
 # Saga Edition system: to do
 
-Things decided on but not built yet.
+What the content itself can tell is not written here: `node packs/leftovers.mjs <file.md>` lists every rule that still stands in words, with a
+verdict and the reason, and `tools/tests/leftovers.mjs` fails when a line has none. The ones marked "build" there are open work too.
 
+## To build
 
-## Station dangers
+- **A weapon that deals no damage, rerolled.** What follows a hit with it (the Prehensile Tongue's grab, the Sarlacc's tentacle) is set off by
+  the attack as first rolled: a reroll that turns a miss into a hit does not set it off, and the card still offers a damage roll for it.
+- **A class's prerequisites** (feats, talents, systems needed) are not on its sheet in a form that takes a search key, so those names are typed.
+- **Reading and writing** are not kept apart from speaking: two species entries still say "(spoken only)" in the language's name.
+- **The chat lines a project posts** are not told apart by project when cleaning up after one.
+- **Superior Tech's traits** are not shown in the yard's before-and-after table.
 
-- **A sonic sensor's range.** Galaxy at War gives a sonic sensor "its range and sensitivity" and no figure (wiki page Sonic Sensors). Each one on the
-  map has its own Reach, set by the GM, or reads a region; a new one starts at 6 squares, the reach of a camera.
-- **Droids masked from detectors.** A droid detector lets by the station's own droids when set so; a droid built to be masked from detectors
-  (Galaxy at War, droid detectors, names no item for it) is let by with the GM's hand: no field says a droid is masked.
+## Not tested
 
-## Workstation: what is still open
+- The opening crawl with several players on separate computers.
+- Assistants with the calendar off; the planning windows at a narrow width.
 
-- Not tested: assistants with the calendar off (the calendar is a world setting of the owner's world); the planning windows at a narrow width.
-- The opening crawl has been run with one player, not with several on separate computers (it needs several computers).
-- A class's prerequisites (feats, talents, systems needed) are not on its sheet in a form that takes a search
-  key, so those names are still typed.
-- The chat lines a project posts are not told apart by project when cleaning up after one.
+## Figures the books do not give
 
-## Skills
+The GM names them; nothing is invented.
 
-- **Conditional skill modifiers.** Still a choice in the roll window: Screech (the rules list no checks that need concentration).
-- **Rules of gear and talents that stay the GM's call.** Force Veil (sensed only within 10 km: no distance in kilometres is held anywhere). Burst Transfer's doubled Binary data (no rule gives an amount of data a round). Informer's half time away from the home world (whether conditions are favorable). Droid Socket's repairs (at the GM's discretion). Anti-Boarding Systems' turrets do not count the shots of their backup power, and fire whether or not the craft's switch is on.
-- **DCs the rules do not give.** Modify Poison and Refit Antiquated Vehicle or Weapon have no difficulty in their text: the GM names it (on the request for the check, or by rolling it for the character); a player is shown no box to type one in.
-- **Aid Another.** A droid of a command station's pool with no comlink or Remote Processor is said so when it is picked, not refused.
+- The reach of a sonic sensor (Galaxy at War): each has its own on the map, starting at 6 squares.
+- The DC of Modify Poison and of Refit Antiquated Vehicle or Weapon.
+- What zero gravity adds to a Bantha Rush (Core Rulebook, Gravity), and what a falling Gargantuan or Colossal object does when forced down.
+- When a harpoon's hold ends (Core Rulebook, Harpoon Gun): the effect stays until someone takes it off.
+- The amount of Binary data Burst Transfer doubles. Which item masks a droid from a droid detector.
 
-## NPCs and creatures
+## Left to the table on purpose
 
-- **A weapon that deals no damage, rerolled.** What follows a hit with it (the Prehensile Tongue's grab, the Sarlacc's
-  tentacle) is set off by the attack as first rolled: a reroll that turns a miss into a hit does not set it off, and the
-  card still offers a damage roll for it.
-- **Mnggal-Mnggal Seed, before it hits.** Its attack every 4 hours is made by using the seed again from the creature's sheet,
-  and its +10 after 12 hours is typed into the seed's attack bonus (the hours are not counted: the owner's ruling on long
-  time-tracking).
-
-## Combat
-
-- **Hazards.** What a hazard does beyond its damage is fields (`tools/authoring/gen-hazard-riders.mjs` prints the table and the list). Left in
-  words, each with its reason in that script's output: a falling Gargantuan or Colossal object forced downward (it counts as two sizes larger, and
-  the table ends at Colossal: no figure is printed). By the owner's ruling nothing counts minutes, hours or days or the air a mask holds: such a
-  hazard stays on the creature with the GM's "comes back now". Icy Ground spares whoever wears spiked footwear or the like (the rule "grip on
-  ice"), and no published gear is of that kind: an item is given the rule by hand. Of the checks against a hazard these stay words: one round
-  less in an Acidic Storm, one square out of a Black Hole or a Sarlacc Pit and swimming on in a Flash Flood (the GM moves the token), staying out of a
-  Carbonite Freezing Chamber and climbing out of a Trap Door (made before or after the hazard, not against it), Move Object at a Jagged Sinkhole (no DC
-  is printed), and what is only recognized.
-- **A Bantha Rush in zero gravity.** The rules call it easier and give no number (Core Rulebook, Gravity; wiki page "Gravity"), so nothing
-  is added. All else of `tools/authoring/worded-left.md` applies itself now.
-
-## Gear
-
-- **Escape pods.** Escape pods taken out fail the ship's inspection for its Operating License; the fines for being noticed (the rule says "might") are the GM's.
-- **Calendar.** A jump opens its period on the calendar for the party's ship only.
-- **Tech Specialist and Superior Tech modifications.** The yard's before-and-after table does not show the figures of Superior Tech's traits.
-- **An overloaded weapon.** An overloaded weapon two sizes larger than its wielder cannot be
-  thrown: that it goes off where it is at the end of the turn is a line in its description.
-- **Placed devices.** A plasma bridge's power generator is not a thing on the map: switching the bridge off is its own Use. A cage's or a trap's
-  remote (a portable computer to slice) is words.
-
-## Backgrounds and destinies
-
-- **Backgrounds.** Imprisoned's black market goods in half the usual time is a line of words: nothing counts the days black market
-  goods take, by the owner's ruling on rules that only track time. Humans are barred from no planet of origin (their species has no one
-  home world); Bakura and Corellia name species the compendium does not have (Kurtzen, Selonian, Drall).
-
-- **Languages.** Reading and writing are not kept apart from speaking: two species entries still say "(spoken only)" in the language's
-  name. A language no species in the compendium or the world knows is added to a species' own list first: the search offers nothing typed.
-
-## Destiny
-
-- **Starship-linked destiny.** "A Pilot check succeeds at its best" makes the die of the next Pilot check count as a 20, from that check's
-  card. Where even that would not reach the DC, giving the best outcome is the GM's.
-
-## Droids
-
-- **Stock droid models.** What a block names that has no rules of its own stays in the droid's notes: the loose tools of a tool kit
-  (circular saw, arc welder), one-off weapons given as "as X with Y". The LON-29's block gives base attack +7 where the Officer's rules give +8.
-
-## Vehicles
-
-- **Atmospheric thrusters** add their share at character scale, taken as "in atmosphere"; a fight at character scale in space counts them too.
-- **A craft's own crew** (the feats and talents its statistics give its crew: "Crew Feats" on the Crew tab). At a seat nobody
-  sits in they count for a shot's numbers, more attacks, a burst, the critical multiplier and what the damage ignores. What such a crew has
-  as a check of its own (the 181st's Battle Analysis) and a reroll after the dice (Dark Squadron's Assured Attack) come only with a
-  character who has them at that seat.
-- **A harpoon's hold** (Core Rulebook, wiki "Harpoon Gun") has no end in the rule: the effect on the snared walker stays until someone takes it off.
-
-## The Force
-
-- **Lightsaber-form powers.** High Ground Defense knows difficult
-  terrain and a low object only as a region of the map that costs more to cross; a low object nobody marked is the GM's to allow.
-- **Networked Mind and the like.** The network holds only while droid and commander each carry a working comlink and neither is jammed.
-  Jammed is: something on the creature says so (the rule "Its communications are jammed"), it is aboard a craft a com jammer reaches, or
-  it stands on the scene of a droid whose Communications Jammer is switched on (1 km: farther than any map; a creature with no token
-  anywhere is not counted).
-
-
-## Prestige classes
-
-- **Contraband's hour.** The hour of work that obtaining Contraband takes is a line of words, by the owner's ruling on rules that only
-  track time.
-- **A copy made earlier.** A character's own copy of a class made before a change keeps its old fields until the class is dragged on again.
-
-
-## Content not in the compendiums
-
-Nothing: every rules entry of the index of missing names is in a compendium. Left out on purpose: fan-made entries, names that were
-only another spelling, and the personal gear of named characters.
-
-## What the added content leaves in words
-
-- **A Pressure Grip** does nothing of its own here: every blade goes out as it leaves the hand unless a Blade Lock holds it.
-- **Maintenance of advanced, refitted and prototype craft** by the week and the month is a note on the template, by the ruling on long
-  time-tracking.
+- **Time.** Nothing counts the air in a mask, black market waiting times, Contraband's hour, the weeks between maintenance, or a hazard's hours.
+- **Judgement.** Force Veil's 10 km, Informer's favorable conditions, Droid Socket's repairs, fines for escape pods that are missing, a low object
+  nobody marked (High Ground Defense), whether a Pilot check at its best is enough for a destiny.
+- **Hazards.** Checks that are a move of the token or are made before or after the hazard; `tools/authoring/gen-hazard-riders.mjs` prints them.
+- **Icy Ground** spares whoever has the rule "grip on ice": no published gear is of that kind, so an item is given it by hand.
+- **An overloaded weapon** two sizes larger than its wielder cannot be thrown: its description says so.
+- **A plasma bridge's generator** and the remote of a cage or trap are not things on the map.
+- **A craft's own crew** (Crew tab) counts for shots; a check or a reroll of its own takes a character at that seat.
+- **Atmospheric thrusters** count at character scale, in space as well.
+- **Anti-Boarding turrets** do not count the shots of their backup power, and fire whether or not the craft's switch is on.
+- **Stock droid models.** Loose tools and "as X with Y" weapons stay in the droid's notes. The LON-29's block gives base attack +7 where the
+  Officer's rules give +8.
+- **Backgrounds.** Bakura and Corellia name species the compendium does not have (Kurtzen, Selonian, Drall); Humans are barred from no planet.
+- **Mnggal-Mnggal Seed.** Its attack every 4 hours is made from the creature's sheet, and its +10 after 12 hours is typed in.
+- **A copy made earlier.** A character's own copy of a class keeps its old fields until the class is dragged on again.
 
 <!-- npc-gaps:start -->
 ## Lists from the ready-made NPCs and creatures

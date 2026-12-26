@@ -32,7 +32,10 @@
         "condition": "against radiation attacks",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "versusKinds": [
+          "radiation"
+        ]
       },
       {
         "target": "damageTaken",

@@ -54,26 +54,6 @@
     "modifiers": [
       {
         "target": "skill.useTheForce",
-        "value": 0,
-        "condition": "with this weapon: successive checks take a cumulative -2 instead of -5",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": "",
-        "skillUse": "use-the-force-block"
-      },
-      {
-        "target": "skill.useTheForce",
         "value": -2,
         "condition": "",
         "group": "",
@@ -92,6 +72,17 @@
         "action": "",
         "onlyFor": [
           "Deflect"
+        ],
+        "holding": [
+          "Crossguard Lightsaber"
+        ]
+      },
+      {
+        "target": "use.repeat",
+        "value": 3,
+        "skillUse": "use-the-force-block",
+        "holding": [
+          "Crossguard Lightsaber"
         ]
       }
     ],

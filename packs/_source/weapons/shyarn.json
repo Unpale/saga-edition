@@ -54,22 +54,9 @@
     "modifiers": [
       {
         "target": "attack.melee",
-        "value": 0,
-        "condition": "with this weapon: no attack penalty when using the Rapid Strike feat",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
+        "value": 2,
+        "rider": true,
+        "goesWith": "Rapid Strike"
       }
     ],
     "effects": [],

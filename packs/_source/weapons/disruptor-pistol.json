@@ -45,7 +45,7 @@
       {
         "target": "damage.ranged",
         "value": 0,
-        "condition": "with this weapon: treat the target's damage threshold as 5 lower; a target killed or destroyed by it is disintegrated",
+        "condition": "with this weapon: a target killed or destroyed is disintegrated",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -64,7 +64,7 @@
       {
         "target": "attack.ranged",
         "value": 0,
-        "condition": "with this weapon: fires only once every other round; no Double Attack, Rapid Shot or other ability that uses more than one shot per round",
+        "condition": "with this weapon: fires only once every other round",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -79,6 +79,10 @@
         "used": 0,
         "when": [],
         "action": ""
+      },
+      {
+        "target": "ignore.threshold",
+        "value": 5
       }
     ],
     "effects": [],
@@ -106,7 +110,8 @@
     "generator": "",
     "onGenerator": false,
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "oneShot": true
   },
   "effects": [],
   "folder": null,

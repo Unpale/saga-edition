@@ -55,9 +55,15 @@
       {
         "target": "attack.ranged",
         "value": -20,
-        "condition": "energy bomblets against targets smaller than Colossal",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "whenAny": [
+          "targetSmallCraft"
+        ],
+        "weaponNames": [
+          "Energy Bomblet Generator"
+        ]
       },
       {
         "target": "attack.ranged",

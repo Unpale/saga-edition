@@ -43,10 +43,12 @@
       {
         "target": "skill.perception",
         "value": 0,
-        "condition": "Audio Enhancers: when eavesdropping or listening for distant or ambient sounds, may reroll and keep the better result",
+        "condition": "Audio Enhancers: eavesdropping, or a distant or ambient sound",
         "group": "",
         "useSkill": "",
-        "skillUse": "perception-eavesdrop"
+        "skillUse": "perception-eavesdrop",
+        "kind": "reroll",
+        "keep": "better"
       }
     ],
     "effects": [],

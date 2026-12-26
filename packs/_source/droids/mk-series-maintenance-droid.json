@@ -542,17 +542,12 @@
             "condition": "",
             "group": "",
             "useSkill": ""
-          },
-          {
-            "target": "speed",
-            "value": 0,
-            "condition": "Tracked: ignores difficult terrain penalties",
-            "group": "",
-            "useSkill": ""
           }
         ],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "surefooted"
+        ],
         "description": "<p>Treads. The droid ignores the penalties of difficult terrain but takes -5 on all Climb checks.</p>",
         "costBasis": "speed",
         "builtInWeapons": []

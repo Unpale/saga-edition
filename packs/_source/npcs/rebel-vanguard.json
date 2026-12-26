@@ -610,25 +610,6 @@
         "chosenDefense": "reflex",
         "modifiers": [
           {
-            "target": "damage.ranged",
-            "value": 0,
-            "condition": "with this weapon: penetration 10 - ignore the first 10 points of the primary target's DR or SR",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
-          },
-          {
             "target": "attack.ranged",
             "value": 0,
             "condition": "with this weapon: Aim first to acquire a target lock",
@@ -646,6 +627,14 @@
             "used": 0,
             "when": [],
             "action": ""
+          },
+          {
+            "target": "ignore.dr",
+            "value": 10
+          },
+          {
+            "target": "ignore.shield",
+            "value": 10
           }
         ],
         "effects": [],

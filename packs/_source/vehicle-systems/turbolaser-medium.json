@@ -51,22 +51,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "Medium turbolaser: cannot autofire, even in a double, quad or fire-linked mount",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
     "description": "<p>A capital ship energy cannon using the turbolaser range table. It can only be mounted on a vehicle of Colossal (Frigate) size or larger, and it cannot fire on autofire even in a double, quad or fire-linked mount.</p>",
     "weaponKind": "turbolaser",
     "builtIn": [],
-    "smallest": "colossalFrigate"
+    "smallest": "colossalFrigate",
+    "neverAutofire": true
   },
   "effects": [],
   "folder": null,

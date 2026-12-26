@@ -110,7 +110,8 @@
     "onGenerator": false,
     "stackable": false,
     "quantity": 1,
-    "grabsWith": "either"
+    "grabsWith": "either",
+    "rangeBandsLost": 2
   },
   "effects": [],
   "folder": null,

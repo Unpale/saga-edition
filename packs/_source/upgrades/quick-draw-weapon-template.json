@@ -59,11 +59,9 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "attack.all",
-        "value": 0,
-        "condition": "with the Quick Draw feat, draw or holster this weapon once per round as a free action",
-        "group": "",
-        "useSkill": ""
+        "target": "action.draw",
+        "action": "free",
+        "needsOwned": "Quick Draw"
       }
     ],
     "effects": [],

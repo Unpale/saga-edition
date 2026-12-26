@@ -189,7 +189,7 @@ export async function settleUse(actor, message, total, first = true) {
   ctx.brings = brings.hazard ?? "";
   // A result that stands in place of a defense is taken up from the card of what it answers (triggers.mjs lentButtons): the late cards
   // set against its maker are drawn again, so that it is offered there now and not only when something else redraws them.
-  if ( (item.system.effects ?? []).some(e => e.lendsResult) ) for ( const m of game.messages.contents.slice(-12) ) { const w = m.flags?.[ID]?.roll?.verdict; if ( w && [w.target, w.on].includes(actor.uuid) ) ui.chat?.updateMessage?.(m); }
+  if ( (item.system.effects ?? []).some(e => e.lendsResult) ) for ( const m of game.messages.contents.slice(-12) ) { const w = m.flags?.[ID]?.roll?.verdict; if ( w && [actor, ...tokens.map(t => t.actor)].some(a => a && [w.target, w.on].includes(a.uuid)) ) ui.chat?.updateMessage?.(m); }
   if ( ctx.attacker ) for ( const e of (shield?.actor?.isOwner ? shield.actor : actor).effects.filter(x => (x.origin === item.uuid) && x.flags?.[ID]?.nextDamage && !x.flags[ID].nextDamageFrom) ) await e.update({ [`flags.${ID}.nextDamageFrom`]: ctx.attacker, [`flags.${ID}.nextDamageOf`]: message.sagaAnswers || message.flags?.[ID]?.answers || "" });
   // Made once a turn: this turn is remembered. A check its creature makes: asked for now.
   if ( first && item.system.oncePerTurn ) { const { turnNow } = await import("./skilluse.mjs"); if ( turnNow() ) await actor.setFlag(ID, `turnUse.${item.system.key}`, turnNow()); }

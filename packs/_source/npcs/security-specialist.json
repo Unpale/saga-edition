@@ -1229,7 +1229,7 @@
           {
             "target": "defense.reflex",
             "value": 5,
-            "condition": "against ranged attacks on a turn you fight defensively while holding the Riot Shield",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "type": "cover",
@@ -1243,8 +1243,16 @@
             "per": "",
             "max": 1,
             "used": 0,
-            "when": [],
-            "action": ""
+            "when": [
+              "ranged"
+            ],
+            "action": "",
+            "state": [
+              "fightingDefensively"
+            ],
+            "holding": [
+              "Riot Shield"
+            ]
           }
         ],
         "effects": [],

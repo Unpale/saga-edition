@@ -41,16 +41,22 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "damageTaken",
-        "value": 0,
-        "condition": "Electric Defense Grid: when damaged by a melee attack, the attacker takes 5 energy damage (not if the weapon is energy-based, such as a lightsaber)",
-        "group": "",
-        "useSkill": ""
+        "label": "Shocked by the grid",
+        "applies": "target",
+        "duration": "manual",
+        "trigger": "hurt",
+        "triggerWhen": [
+          "melee"
+        ],
+        "triggerNotTags": [
+          "energy"
+        ],
+        "damage": "5"
       }
     ],
-    "effects": [],
     "rules": [],
     "description": "<p>Each time a melee attack damages the droid, the attacker automatically takes 5 energy damage. Attackers using melee weapons that deal damage through energy, such as lightsabers, are unaffected.</p>",
     "builtInWeapons": [],

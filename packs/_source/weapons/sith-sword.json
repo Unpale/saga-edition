@@ -52,27 +52,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "with the Sith Sword (proficient): counts as a lightsaber for Block, Deflect, Redirect Shot and talents that require them",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [
       {
         "label": "Sith Sword Empowered",
@@ -90,12 +70,17 @@
             "target": "damage.melee",
             "value": 0,
             "formula": "@darkSide",
-            "condition": "next attack with the Sith Sword this encounter",
+            "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "weaponNames": [
+              "Sith Sword"
+            ]
           }
         ],
-        "action": "swift"
+        "action": "swift",
+        "endsOn": "attack",
+        "cost": "forcePoint"
       }
     ],
     "rules": [],
@@ -105,7 +90,8 @@
     "forms": [],
     "form": "",
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "asLightsaber": true
   },
   "effects": [],
   "folder": null,

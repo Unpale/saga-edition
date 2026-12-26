@@ -437,6 +437,7 @@
       "asClub": "{weapon} as a club",
       "clubLine": "Swung as a club (Gun Club)",
       "natural1Plain": "Natural 1.",
+      "onlyProficient": "{name} is not proficient with {weapon}, and cannot use such a weapon.",
       "notProficient": "not proficient with {group}: {penalty}",
       "rollDamageSecond": "Roll damage (other end)",
       "ThrownAttack": "{weapon} Thrown",
@@ -558,6 +559,11 @@
       "SingleShot": "Fires Single Shots",
       "Stun": "Stun Setting",
       "StunDamage": "Stun Damage (if not its normal damage)",
+      "BlockOnly": "For Block alone, not for Deflect",
+      "NoDeflect": "Cannot be deflected",
+      "OneShot": "One shot a round, whatever its user can do",
+      "AsLightsaber": "Counts as a lightsaber for Block and Deflect, for one proficient with it",
+      "FirmsReduction": "Its wearer's damage reduction holds against lightsabers",
       "StunRange": "Stun Range (squares)",
       "Ion": "Deals Ion Damage",
       "Arc": "Arc Weapon (cannot fire at point-blank range)",
@@ -1853,6 +1859,9 @@
       "secondWindRepeat": "More than one second wind in an encounter",
       "willThreshold": "Damage threshold from Will Defense when better",
       "surefooted": "Difficult ground costs nothing more",
+      "roughDoubled": "Difficult ground costs twice as much more",
+      "onlyProficient": "Uses no weapon it is not proficient with",
+      "ionShielded": "Its cybernetics are shielded against ion damage",
       "phasing": "May move through walls, objects and creatures (the Phasing way of moving)",
       "phaseStopsInside": "Phasing, may stop in an occupied space until its turn ends",
       "surprisingQuick": "A swift action more in a surprise round",
@@ -2130,6 +2139,7 @@
       "weapon.accurate": "Weapon: accurate (1)",
       "weapon.steady": "Weapon: not inaccurate (1)",
       "weapon.closer": "Weapon: ranges count as closer",
+      "weapon.aimCloser": "Weapon: ranges count as closer after aiming",
       "weapon.pointBlank": "Weapon: point-blank range longer by",
       "weapon.bands": "Weapon: each range longer by",
       "weapon.asPistol": "Weapon: pistol ranges (1)",
@@ -2144,6 +2154,11 @@
       "force.toDamage": "A Force Point's result goes on the damage (times)",
       "taken.half": "Damage taken is halved",
       "taken.dice": "More dice of damage taken (from the types it is against)",
+      "taken.perDie": "Less damage taken for every die (from the types it is against)",
+      "taken.critDice": "More dice of damage taken from a critical hit",
+      "damage.dieStep": "Damage dice of a larger size",
+      "disarm.keeps": "Weapon: cannot be disarmed",
+      "action.draw": "Weapon: action to draw or holster it",
       "taken.forAlly": "Threshold when taking damage for another",
       "power.damage": "Damage of Force powers",
       "power.heal": "Hit points Force powers give back",
@@ -2418,6 +2433,7 @@
       "tip": "Held in one hand or two. Two hands adds your damage ability bonus a second time."
     },
     "Damage": {
+      "perDieLess": "{name}: {n} less, {each} for each die",
       "moreDiceTaken": "{name} takes {n} more damage dice from it",
       "further": "The hit moves it {steps} step(s) further down the condition track.",
       "drained": "Shield Rating down by {amount} more, to {rating}.",
@@ -3168,10 +3184,11 @@
           "forceTechnique": "A Force technique"
         },
         "lendsDefense": {
-          "none": "Any defense",
+          "none": "A roll or any defense",
           "reflex": "Reflex Defense",
           "fortitude": "Fortitude Defense",
-          "will": "Will Defense"
+          "will": "Will Defense",
+          "any": "Any defense"
         },
         "checkVersus": {
           "none": "The DC below",
@@ -3851,6 +3868,7 @@
       "softCover": "the target's only cover comes from creatures",
       "sameArea": "at the same area as last turn's autofire",
       "autofireEased": "with the autofire penalty already lowered",
+      "braced": "braced for autofire",
       "unwilling": "target is not on the same side",
       "withThis": "made with this item",
       "withChosen": "made with the chosen item",
@@ -6862,6 +6880,7 @@
         "nobodyToAid": "Nobody else aboard could use {name}'s help."
       },
       "did": {
+        "systemLost": "{name}: {system} is destroyed by that hit.",
         "scraped": "{name} takes only a glancing blow: the critical hit is an ordinary one.",
         "surged": "{name} holds together: {more} bonus hit points until the fight ends.",
         "repaired": "{name}: {what} is put right.",
@@ -7267,6 +7286,16 @@
       "stock": "Part of the stock design (uses no spare emplacement points)",
       "driveSpeed": "Speed it gives at starship scale (0: none)",
       "armorAdds": "Armor bonus it adds to the vehicle's own",
+      "shieldPierce": "Shield Rating it goes through",
+      "shieldWear": "Shield Rating a hit past it wears off (0: 5)",
+      "neverAutofire": "Never fires on autofire, however it is mounted",
+      "halfPastShield": "Half damage past the shield",
+      "grappleHalf": "Grapple bonus halved with it",
+      "grappleHold": "Grapple bonus to keep hold",
+      "slightTarget": "Counts as smaller than Colossal to capital ships",
+      "lostOverThreshold": "Destroyed by a hit over the damage threshold",
+      "rechargeMore": "Recharge Shields gives back more",
+      "speedMost": "Greatest starship speed while on (0: no limit)",
       "wearsShield": "Only wears shields down, by this much (0: ordinary damage)",
       "penetration": "Penetration: damage reduction and Shield Rating ignored",
       "pierceAttack": "Armor-piercing load: on the attack",
@@ -8698,6 +8727,7 @@
       "noThing": "There is no {what} to be found in the compendiums.",
       "disarmTake": "Take {name}'s weapon",
       "disarmTaken": "{by} takes the {weapon} from {name}.",
+      "keepsHold": "{name} cannot be disarmed of {item}.",
       "disarmFailed": "{name}: Free attack on {other}"
     },
     "Fitted": {

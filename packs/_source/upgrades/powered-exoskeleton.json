@@ -34,20 +34,6 @@
         "condition": "",
         "group": "",
         "useSkill": ""
-      },
-      {
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "Powered Exoskeleton: +2 equipment bonus to Strength score while active (not yet counted in this roll)",
-        "group": "",
-        "useSkill": ""
-      },
-      {
-        "target": "damage.melee",
-        "value": 0,
-        "condition": "Powered Exoskeleton: +2 equipment bonus to Strength score while active (not yet counted in this roll)",
-        "group": "",
-        "useSkill": ""
       }
     ],
     "effects": [],

@@ -41,27 +41,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with this weapon: sonic attacks cannot be negated by Deflect or any talent that has Deflect as a prerequisite",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Deals sonic damage, which cannot be negated by Deflect or any talent that has Deflect as a prerequisite. Power pack lasts 100 shots before recharging.</p>",
@@ -87,7 +67,8 @@
     "generator": "",
     "onGenerator": false,
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "noDeflect": true
   },
   "effects": [],
   "folder": null,

@@ -59,11 +59,8 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "damageTaken",
-        "value": 0,
-        "condition": "a critical hit against the wearer deals 1 more die of damage, added before multiplying",
-        "group": "",
-        "useSkill": ""
+        "target": "taken.critDice",
+        "value": 1
       }
     ],
     "effects": [],

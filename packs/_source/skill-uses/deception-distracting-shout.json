@@ -42,7 +42,7 @@
       {
         "label": "Defended by your shout",
         "applies": "target",
-        "duration": "manual",
+        "duration": "turnEnd",
         "steps": 0,
         "tempHp": "",
         "on": "",
@@ -63,7 +63,9 @@
         "prone": false,
         "attitude": 0,
         "flatFooted": false,
-        "blocksUse": false
+        "blocksUse": false,
+        "lendsResult": true,
+        "lendsDefense": "any"
       }
     ],
     "answers": []

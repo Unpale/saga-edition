@@ -27,13 +27,6 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "speed",
-        "value": 0,
-        "condition": "Repulsorlift Unit: while on (swift action, 10 rounds per energy cell), ignore difficult terrain",
-        "group": "",
-        "useSkill": ""
-      },
-      {
         "target": "damageTaken",
         "value": 0,
         "condition": "Repulsorlift Unit: while on, take half damage from falling",
@@ -42,7 +35,9 @@
       }
     ],
     "effects": [],
-    "rules": [],
+    "rules": [
+      "surefooted"
+    ],
     "action": "swift",
     "actionTimes": 1,
     "description": "<p>Lets the armor hover up to 1 meter above the ground; switched on or off as a swift action, 10 rounds of use per energy cell. While on, the wearer ignores difficult terrain and takes half damage from falling.</p>",

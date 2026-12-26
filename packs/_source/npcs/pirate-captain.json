@@ -1702,7 +1702,11 @@
             "condition": "against extreme heat or cold",
             "group": "",
             "useSkill": "",
-            "type": "equipment"
+            "type": "equipment",
+            "versusKinds": [
+              "heat",
+              "cold"
+            ]
           }
         ],
         "effects": [],

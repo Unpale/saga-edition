@@ -58,13 +58,6 @@
         "condition": "",
         "group": "",
         "useSkill": ""
-      },
-      {
-        "target": "threshold",
-        "value": 0,
-        "condition": "Hyperdrive ring: damage that equals or exceeds the damage threshold destroys the ring",
-        "group": "",
-        "useSkill": ""
       }
     ],
     "effects": [],
@@ -73,7 +66,8 @@
     "description": "<p>A ring a starfighter docks with to travel through hyperspace as a Class 1 drive does. It takes no emplacement points and is not a nonstandard modification. Docking or leaving is a standard action and a DC 10 Pilot check; failing by 10 or more is a collision that destroys the ring. While docked the starfighter takes -4 to its Dexterity score and can neither enter an atmosphere nor land, and damage that equals or exceeds its damage threshold destroys the ring.</p>",
     "grantsUses": [
       "pilot-dock-with-hyperdrive-ring"
-    ]
+    ],
+    "lostOverThreshold": true
   },
   "effects": [],
   "folder": null,

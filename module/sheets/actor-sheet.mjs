@@ -17,7 +17,7 @@ import { browseCompendium } from "../browse.mjs";
 import { onLevelsCompleted, useForcePoint } from "../forcepoints.mjs";
 import { takeAction, takeFreeAction, toggleSlot, turnContext } from "../turn.mjs";
 import { recover, tryToWake, restEightHours, rechargeShield, rechargeable } from "../recovery.mjs";
-import { carryAction, inFight } from "../turn.mjs";
+import { carryAction, drawOf, inFight } from "../turn.mjs";
 import { onDistracted } from "../threat.mjs";
 import { delay, actNow, ready, takeReadied, waitingContext } from "../waiting.mjs";
 import { toggleProne, toggleSqueeze, movementSkill } from "../conditions.mjs";
@@ -647,7 +647,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
       // Each other place says what it takes to put the thing there from where it is now.
       for ( const key of Object.keys(options) ) {
         if ( key === row.carryValue ) continue;
-        const cost = carryAction(at, key.split(":")[0], { weapon: row.item.type === "weapon", quickDraw: system.rules.has("quickDraw") });
+        const cost = carryAction(at, key.split(":")[0], { weapon: row.item.type === "weapon", quickDraw: system.rules.has("quickDraw"), draw: drawOf(this.actor, row.item) });
         const one = cost.action && (cost.action !== "none") ? game.i18n.localize(`SAGA.Action.${cost.action}`) : "";
         const label = cost.action === "none" ? C("notInFight") : (cost.action ? ((cost.times > 1) ? game.i18n.format("SAGA.Action.several", { times: cost.times, action: one }) : one) : C("free"));
         options[key] = `${options[key]} \u2013 ${label}`;
@@ -846,7 +846,7 @@ export class SagaActorSheet extends ScrollingSheet(HandlebarsApplicationMixin(Ac
     }
     // What moving it takes of the turn. Called off, it stays where it was. (Out of a container that is gone, it is merely carried.)
     const from = ((item.system.carry === "stowed") && !this.actor.items.has(item.system.container)) ? "carried" : item.system.carry;
-    const cost = carryAction(from, carry, { weapon: item.type === "weapon", quickDraw: this.actor.system.rules.has("quickDraw") });
+    const cost = carryAction(from, carry, { weapon: item.type === "weapon", quickDraw: this.actor.system.rules.has("quickDraw"), draw: drawOf(this.actor, item) });
     // A suit of armor goes on or comes off no faster than a fight is over: a player is refused, the GM told. (A shield, a helmet by itself and other gear are no suit.)
     if ( (item.type === "armor") && (item.system.armorType !== "shield") && !item.system.layered && ((from === "worn") || (carry === "worn")) && inFight(this.actor) ) { ui.notifications.warn(game.i18n.format("SAGA.Carry.suitInFight", { item: item.name })); if ( !game.user.isGM ) return this.render(); }
     // (Undone, the thing goes back where it was.)

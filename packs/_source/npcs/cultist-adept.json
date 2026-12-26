@@ -1028,7 +1028,7 @@
           {
             "target": "attack.ranged",
             "value": -1,
-            "condition": "with the Heavy Slugthrower Pistol, when using Double Attack, Triple Attack or Rapid Shot",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "",
@@ -1042,7 +1042,9 @@
             "max": 1,
             "used": 0,
             "when": [],
-            "action": ""
+            "action": "",
+            "rider": true,
+            "goesWith": "Double Attack,Triple Attack,Rapid Shot"
           }
         ],
         "effects": [],

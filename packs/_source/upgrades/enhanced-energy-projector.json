@@ -25,16 +25,22 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
+    "modifiers": [],
+    "effects": [
       {
-        "target": "attack.melee",
-        "value": 0,
-        "condition": "Enhanced Energy Projector: once per encounter, reroll a natural 1; the second result stands",
-        "group": "",
-        "useSkill": ""
+        "label": "Enhanced Energy Projector (natural 1)",
+        "applies": "self",
+        "duration": "turnEnd",
+        "trigger": "miss",
+        "triggerWhen": [
+          "natural1"
+        ],
+        "makesReroll": true,
+        "rerollStands": true,
+        "uses": "1",
+        "usesPer": "encounter"
       }
     ],
-    "effects": [],
     "rules": [],
     "action": "",
     "actionTimes": 1,

@@ -55,7 +55,7 @@
       {
         "target": "attack.ranged",
         "value": 0,
-        "condition": "Microtractor-pressor: grapple bonus is halved (rounded down); on a successful grapple you may push the target 10 squares away (1 at starship scale)",
+        "condition": "Microtractor-pressor: on a successful grapple you may push the target 10 squares away (1 at starship scale)",
         "group": "",
         "useSkill": ""
       }
@@ -63,7 +63,8 @@
     "effects": [],
     "action": "",
     "actionTimes": 1,
-    "description": "<p>Works as a tractor beam, but the ship's grapple bonus is halved (rounded down) when using it. On a successful grapple the ship may instead push the grappled target 10 squares away (1 square at starship scale).</p>"
+    "description": "<p>Works as a tractor beam, but the ship's grapple bonus is halved (rounded down) when using it. On a successful grapple the ship may instead push the grappled target 10 squares away (1 square at starship scale).</p>",
+    "grappleHalf": true
   },
   "effects": [],
   "folder": null,

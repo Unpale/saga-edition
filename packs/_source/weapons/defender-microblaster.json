@@ -17,7 +17,7 @@
       "illegal"
     ],
     "range": "pistol",
-    "ranges": "",
+    "ranges": "3/3/3/3",
     "accuracy": "inaccurate",
     "single": true,
     "autofire": false,
@@ -61,25 +61,6 @@
         "when": [],
         "action": "",
         "skillUse": "stealth-conceal-item"
-      },
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with this weapon: maximum range 3 squares",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],

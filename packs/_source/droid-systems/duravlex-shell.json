@@ -48,7 +48,10 @@
         "condition": "to resist fire and extreme heat",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "versusKinds": [
+          "heat"
+        ]
       }
     ],
     "effects": [],

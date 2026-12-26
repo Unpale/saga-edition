@@ -62,30 +62,12 @@
         "when": [],
         "action": "",
         "skillUse": "persuasion-intimidate"
-      },
-      {
-        "target": "damageTaken",
-        "value": 0,
-        "condition": "Beskar'gam: your damage reduction also applies against lightsaber attacks",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
     "rules": [],
-    "description": "<p>Grants favorable circumstances (+2) on Persuasion checks to Intimidate. If the wearer has damage reduction, it also applies against lightsaber attacks. Has two free upgrade slots although not powered.</p>"
+    "description": "<p>Grants favorable circumstances (+2) on Persuasion checks to Intimidate. If the wearer has damage reduction, it also applies against lightsaber attacks. Has two free upgrade slots although not powered.</p>",
+    "firmsReduction": true
   },
   "effects": [],
   "folder": null,

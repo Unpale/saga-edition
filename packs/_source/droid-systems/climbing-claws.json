@@ -41,13 +41,6 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "speed",
-        "value": 0,
-        "condition": "Climbing Claws: climb speed equal to half base speed; a claw in use for climbing cannot do anything else",
-        "group": "",
-        "useSkill": ""
-      },
-      {
         "target": "skill.climb",
         "value": 0,
         "condition": "after a failed check",
@@ -71,6 +64,10 @@
         "action": "",
         "type": "",
         "per": ""
+      },
+      {
+        "target": "moves.climb",
+        "formula": "floor(@speed / 2)"
       }
     ],
     "effects": [],

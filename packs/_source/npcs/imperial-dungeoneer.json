@@ -1178,28 +1178,16 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
+        "modifiers": [],
+        "effects": [
           {
-            "target": "damage.melee",
-            "value": 0,
-            "condition": "with the Neuronic Whip: a hit also deals 1d4 slashing damage besides the stun damage",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
+            "label": "Cut by the whip",
+            "applies": "target",
+            "duration": "manual",
+            "trigger": "hit",
+            "damage": "1d4"
           }
         ],
-        "effects": [],
         "rules": [],
         "description": "<p>Deals stun damage only, plus 1d4 slashing damage on a hit. Increases your reach by 1 square. Runs on an energy cell.</p>",
         "lightsaber": false,

@@ -44,6 +44,8 @@ export function configureGround() {
       const base = super.getMovementCostFunction(token, options);
       // (Ground that cannot be crossed at all is no easier for the sure-footed.)
       let usual = (token?.actor?.system?.rules?.has?.("surefooted") || token?.actor?.effects?.some(e => e.active && [...(e.flags?.[ID]?.rules ?? [])].includes("surefooted"))) ? (from, to, distance, segment) => Number.isFinite(segment?.terrain?.difficulty ?? 1) ? distance * Math.min(1, segment?.terrain?.difficulty ?? 1) : Infinity : base;
+      // Wheels: every square of difficult ground costs what it takes beyond a plain one twice over.
+      if ( token?.actor?.system?.rules?.has?.("roughDoubled") ) { const was = usual; usual = (from, to, distance, segment) => { const cost = was(from, to, distance, segment); return (Number.isFinite(cost) && (cost > distance)) ? distance + ((cost - distance) * 2) : cost; }; }
       const scene = token?.parent, grid = globalThis.canvas?.grid, at = to => { try { const p = grid.getCenterPoint(to); return { x: p.x, y: p.y, elevation: to.k ?? token.elevation ?? 0 }; } catch { return null; } };
       // Difficult ground of its own making: as plain ground to it.
       const own = token?.actor ? (scene?.regions ?? []).filter(r => r.flags?.[ID]?.maker === token.actor.uuid) : [];

@@ -41,27 +41,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with this weapon: no Rapid Shot or other feat or talent that uses more than one shot",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>An area attack weapon with a 1-square splash. It cannot be used with Rapid Shot or any other feat or talent that uses more than one shot. Ammunition comes in canisters of four shots costing 50 credits.</p>",
@@ -86,7 +66,8 @@
     "generator": "",
     "onGenerator": false,
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "oneShot": true
   },
   "effects": [],
   "folder": null,

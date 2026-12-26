@@ -1241,8 +1241,8 @@ function lentButtons(message, html) {
   if ( !r?.actor || !game.messages.contents.slice(-12).includes(message) || r.lentUsed ) return;
   const mine = fromUuidSync(r.actor), them = (r.verdict?.target || r.verdict?.on) ? fromUuidSync(r.verdict.target || r.verdict.on) : null, out = [];
   // (Lent in place of one defense alone, it is of no use for another, nor for a roll.)
-  const lent = (a, defense = "") => [...(a?.effects ?? [])].find(e => e.active && (e.flags?.[ID]?.lentResult > 0) && (!e.flags[ID].lentFor || (e.flags[ID].lentFor === defense)));
-  const own = lent(mine), cover = ["attack", "versus"].includes(r.verdict?.kind) && Number.isFinite(r.verdict.defense) && lent(them, r.verdict.versus || r.versus || "");
+  const lent = (a, defense = "") => [...(a?.effects ?? [])].find(e => e.active && (e.flags?.[ID]?.lentResult > 0) && (!e.flags[ID].lentFor || (e.flags[ID].lentFor === defense) || ((e.flags[ID].lentFor === "any") && (defense !== null))));
+  const own = lent(mine, null), cover = ["attack", "versus"].includes(r.verdict?.kind) && Number.isFinite(r.verdict.defense) && lent(them, r.verdict.versus || r.versus || "");
   if ( own && mine.isOwner && (own.flags[ID].lentResult > (r.total ?? 0)) ) out.push({ e: own, amount: own.flags[ID].lentResult - (r.total ?? 0), text: T("useLent", { n: own.flags[ID].lentResult, why: own.name }) });
   if ( cover && them.isOwner && (cover.flags[ID].lentResult > (r.verdict.defense ?? 0)) ) out.push({ e: cover, amount: (r.verdict.defense ?? 0) - cover.flags[ID].lentResult, text: T("useLentDefense", { n: cover.flags[ID].lentResult, why: cover.name }) });
   if ( !out.length ) return;

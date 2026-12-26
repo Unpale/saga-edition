@@ -476,7 +476,7 @@ export function upgradeSources(actor, inUse) {
     if ( u._source?.system?.inForm && !workingParts(host).includes(u) ) continue;
     const tag = new Set([`id:${host.id}`.toLowerCase()]);
     out.push({ id: u.id, name: u.name, type: u.type, system: Object.create(u.system, { modifiers: { value: lines.map(m =>
-      /^(attack|damage)\.|^critRange$|^answer\.dc$/.test(m.target ?? "") ? { ...m, weaponNames: tag } : m) } }) });
+      /^(attack|damage|ignore|weapon)\.|^critRange$|^answer\.dc$|^action\.draw$|^disarm\.keeps$/.test(m.target ?? "") ? { ...m, weaponNames: tag } : m) } }) });
   }
   return out;
 }

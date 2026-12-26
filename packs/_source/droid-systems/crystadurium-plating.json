@@ -44,11 +44,11 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "damageTaken",
-        "value": 0,
-        "condition": "Crystadurium Plating: reduce damage from a blaster attack by 1 per die of damage",
-        "group": "",
-        "useSkill": ""
+        "target": "taken.perDie",
+        "value": 1,
+        "againstTags": [
+          "blaster"
+        ]
       }
     ],
     "effects": [],

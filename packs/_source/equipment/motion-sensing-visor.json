@@ -45,11 +45,8 @@
         ]
       },
       {
-        "target": "damageTaken",
-        "value": 0,
-        "condition": "Motion Sensing Visor: the Recover action costs two additional swift actions while worn",
-        "group": "",
-        "useSkill": ""
+        "target": "recover.swift",
+        "value": -2
       }
     ],
     "effects": [],

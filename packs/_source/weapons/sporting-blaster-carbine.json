@@ -43,23 +43,11 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with this weapon: not inaccurate when wielded in two hands; can always be used for attacks of opportunity",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
+        "target": "weapon.steady",
+        "value": 1,
+        "when": [
+          "twoHanded"
+        ]
       }
     ],
     "effects": [],
@@ -90,7 +78,8 @@
     "quantity": 1,
     "tags": [
       "blaster"
-    ]
+    ],
+    "opportunity": true
   },
   "effects": [],
   "folder": null,

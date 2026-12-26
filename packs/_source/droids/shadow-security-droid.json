@@ -1808,17 +1808,11 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "speed",
-            "value": 0,
-            "condition": "Flying: this is a fly speed; not hampered by any terrain",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "surefooted"
+        ],
         "description": "<p>Engines that let the droid fly freely. No kind of terrain hampers its movement.</p>",
         "costBasis": "speed",
         "builtInWeapons": []

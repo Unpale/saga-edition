@@ -252,6 +252,22 @@ export class VehicleSystemData extends BaseItemData {
       penetration: int("SAGA.VehicleSystem.penetration", 0, { min: 0 }),
       pierce: new f.SchemaField({ attack: int("SAGA.VehicleSystem.pierceAttack"), penetration: int("SAGA.VehicleSystem.piercePenetration", 0, { min: 0 }) }),
       ignoresShield: new f.BooleanField({ label: "SAGA.VehicleSystem.ignoresShield" }),
+      // So much of a Shield Rating it goes through; a hit that gets past one wears it down by this much (0: as any hit), and what gets past does half.
+      shieldPierce: int("SAGA.VehicleSystem.shieldPierce", 0, { min: 0 }),
+      shieldWear: int("SAGA.VehicleSystem.shieldWear", 0, { min: 0 }),
+      halfPastShield: new f.BooleanField({ label: "SAGA.VehicleSystem.halfPastShield" }),
+      // A tractor beam: its craft's grapple bonus halved with it; so much more to keep hold of what it has.
+      grappleHalf: new f.BooleanField({ label: "SAGA.VehicleSystem.grappleHalf" }),
+      grappleHold: int("SAGA.VehicleSystem.grappleHold", 0, { min: 0 }),
+      // No mount gives it an autofire setting.
+      neverAutofire: new f.BooleanField({ label: "SAGA.VehicleSystem.neverAutofire" }),
+      // The craft counts as smaller than Colossal to a capital ship's guns; and a system lost to one hit over the damage threshold.
+      slightTarget: new f.BooleanField({ label: "SAGA.VehicleSystem.slightTarget" }),
+      lostOverThreshold: new f.BooleanField({ label: "SAGA.VehicleSystem.lostOverThreshold" }),
+      // Recharge Shields gives back so much more.
+      rechargeMore: int("SAGA.VehicleSystem.rechargeMore", 0, { min: 0 }),
+      // While it is on, the craft goes no faster than this among the stars.
+      speedMost: int("SAGA.VehicleSystem.speedMost", 0, { min: 0 }),
       scaleOnly: choice("SAGA.VehicleSystem.scaleOnly", ["", "character", "starship"], "SAGA.VehicleSystem.scales"),
       // A burst of its own, for whoever fires it: out to so many range bands (0: none; 2: point-blank and short), this on the attack, so many dice more;
       // and what the attack takes instead for one who has a burst of their own.

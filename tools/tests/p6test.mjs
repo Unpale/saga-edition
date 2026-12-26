@@ -27,5 +27,5 @@ const sd = get("Shift Defense I").system.effects;
 eq("Shift Defense I: six choices", sd.map(e => e.label), ["Reflex +1, Fortitude -2", "Reflex +1, Will -2", "Fortitude +1, Reflex -2", "Fortitude +1, Will -2", "Will +1, Reflex -2", "Will +1, Fortitude -2"]);
 eq("Shift Defense I applied", M.collectModifiers([{ name: "x", system: { modifiers: sd[0].modifiers } }]).totals, { "defense.reflex": 1, "defense.fortitude": -2 });
 eq("Shift Defense III: +5 to one, -5 to the other two", M.collectModifiers([{ name: "x", system: { modifiers: get("Shift Defense III").system.effects[2].modifiers } }]).totals, { "defense.will": 5, "defense.reflex": -5, "defense.fortitude": -5 });
-// (Which talents of the Core Rulebook still do nothing was asked here by a `source` field the items no longer have: packs/report.mjs lists them now.)
+// (Which talents of the Core Rulebook still do nothing was asked here by a `source` field the items no longer have: packs/leftovers.mjs lists them now.)
 console.log(fails ? fails + " FAILED" : "all passed");

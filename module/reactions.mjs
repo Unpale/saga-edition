@@ -9,7 +9,7 @@
 import { cardOffers, takeCardOffer, takeTrigger } from "./triggers.mjs";
 import { answersDamage, usesOf, spendItemUse } from "./effects.mjs";
 import { metBy, standIn } from "./powerdeeds.mjs";
-import { findUse, grantedKeys, rollUse, allUses, shownNow, answersPower } from "./skilluse.mjs";
+import { findUse, grantedKeys, rollUse, allUses, shownNow, answersPower, pastDeflect } from "./skilluse.mjs";
 import { placeOf, besideMaster } from "./near.mjs";
 import { squaresApart } from "./threat.mjs";
 import { crewOf, masterOf } from "./leading.mjs";
@@ -208,7 +208,7 @@ function itemAnswers(message, actor) {
   const given = grantedKeys(actor), seen = new Set();
   for ( const list of allUses(actor) ) for ( const use of list ) {
     // (What it takes to make it must hold now: a lightsaber in hand for Block.)
-    if ( seen.has(use.key) || ![...(use.answers ?? [])].length || !shownNow(actor, use) ) continue;
+    if ( seen.has(use.key) || ![...(use.answers ?? [])].length || !shownNow(actor, use) || pastDeflect(use, message.flags?.[ID]?.roll) ) continue;
     const skill = [...(use.skills ?? [])].find(k => actor.system.skills?.[k]);
     if ( !skill || (!given.has(use.key) && (use.granted || (use.trained && !actor.system.skills[skill].trained))) ) continue;
     // (One whose result stands in for a defense answers a power only where that defense is the one it meets.)

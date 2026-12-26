@@ -62,7 +62,10 @@
             "condition": "against radiation",
             "group": "",
             "useSkill": "",
-            "type": "equipment"
+            "type": "equipment",
+            "versusKinds": [
+              "radiation"
+            ]
           }
         ]
       }

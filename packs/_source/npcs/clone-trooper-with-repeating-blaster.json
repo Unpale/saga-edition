@@ -1085,7 +1085,7 @@
           {
             "target": "attack.ranged",
             "value": -5,
-            "condition": "with this weapon, if not braced",
+            "condition": "",
             "group": "",
             "useSkill": "",
             "kind": "",
@@ -1098,8 +1098,13 @@
             "per": "",
             "max": 1,
             "used": 0,
-            "when": [],
-            "action": ""
+            "when": [
+              "autofire"
+            ],
+            "action": "",
+            "unless": [
+              "braced"
+            ]
           },
           {
             "target": "attack.ranged",

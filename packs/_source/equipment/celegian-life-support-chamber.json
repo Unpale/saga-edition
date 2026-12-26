@@ -49,11 +49,8 @@
         "useSkill": ""
       },
       {
-        "target": "speed",
-        "value": 0,
-        "condition": "Celegian Life-Support Chamber: fly speed +2 squares",
-        "group": "",
-        "useSkill": ""
+        "target": "moves.flyMore",
+        "value": 2
       }
     ],
     "effects": [],

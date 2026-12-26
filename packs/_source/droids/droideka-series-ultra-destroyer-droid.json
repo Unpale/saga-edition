@@ -818,17 +818,12 @@
             "action": "",
             "type": "",
             "per": ""
-          },
-          {
-            "target": "speed",
-            "value": 0,
-            "condition": "Wheeled: difficult terrain penalties are doubled",
-            "group": "",
-            "useSkill": ""
           }
         ],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "roughDoubled"
+        ],
         "description": "<p>Powered wheels, fast on smooth ground. The droid cannot use the Climb skill, and the penalties for moving through difficult terrain are doubled.</p>",
         "costBasis": "speed",
         "builtInWeapons": []

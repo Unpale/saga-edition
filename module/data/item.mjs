@@ -697,7 +697,7 @@ export const automation = () => ({
     sparesDarkSide: new f.BooleanField(),
     rangeMore: new f.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0 }),
     // A result lent to somebody (lendsResult) may only stand in for this defense.
-    lendsDefense: new f.StringField({ required: true, blank: true, initial: "", choices: ["","reflex","fortitude","will"] }),
+    lendsDefense: new f.StringField({ required: true, blank: true, initial: "", choices: ["","reflex","fortitude","will","any"] }),
     // Its bonuses are for one melee weapon of its user's, chosen when it is used.
     marksWeapon: new f.BooleanField(),
     // ... of which kind: any weapon, one that runs on power, a melee weapon that does not. Empty: a melee weapon.
@@ -2856,6 +2856,12 @@ export class WeaponData extends BaseItemData {
         choices: Object.fromEntries(SAGA.stunSettings.map(key => [key, `SAGA.Stun.setting.${key || "none"}`])) }),
       stunDamage: text("SAGA.Item.StunDamage"),
       stunRange: int("SAGA.Item.StunRange", SAGA.stunRange, { min: 0 }),
+      // For Block, Deflect and what asks for them, in the hands of one proficient with it.
+      asLightsaber: new f.BooleanField({ label: "SAGA.Item.AsLightsaber" }),
+      blockOnly: new f.BooleanField({ label: "SAGA.Item.BlockOnly" }),
+      // Its shots cannot be turned aside with Deflect; and no more than one of them a round, whatever its user can do.
+      noDeflect: new f.BooleanField({ label: "SAGA.Item.NoDeflect" }),
+      oneShot: new f.BooleanField({ label: "SAGA.Item.OneShot" }),
       // Ion damage: half comes off hit points, with further effects on droids, vehicles and electronics.
       ion: new f.BooleanField({ label: "SAGA.Item.Ion" }),
       // An area weapon attacks everyone in its area with one roll. A burst is centred on the corner of a
@@ -2915,6 +2921,8 @@ export class ArmorData extends BaseItemData {
 
   static defineSchema() {
     return {
+      // Whatever damage reduction its wearer has holds against lightsabers.
+      firmsReduction: new f.BooleanField({ label: "SAGA.Item.FirmsReduction" }),
       armorType: new f.StringField({ required: true, initial: "light", label: "SAGA.Item.ArmorType",
         choices: Object.fromEntries(SAGA.armorTypes.map(key => [key, `SAGA.ArmorType.${key}`])) }),
       ...physical(),

@@ -66,11 +66,13 @@
           {
             "target": "attack.ranged",
             "value": 2,
-            "condition": "next attack only, with a ranged weapon linked to {source}",
+            "condition": "",
             "group": "",
             "useSkill": ""
           }
-        ]
+        ],
+        "endsOn": "attack",
+        "action": "standard"
       }
     ],
     "rules": [],

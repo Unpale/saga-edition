@@ -592,11 +592,8 @@
             "useSkill": ""
           },
           {
-            "target": "ability.str",
-            "value": 0,
-            "condition": "Extra Legs: carrying capacity is 50% higher",
-            "group": "",
-            "useSkill": ""
+            "target": "carry.times",
+            "value": 1.5
           }
         ],
         "effects": [],

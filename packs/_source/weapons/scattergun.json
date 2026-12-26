@@ -60,25 +60,6 @@
         "used": 0,
         "when": [],
         "action": ""
-      },
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with this weapon: cannot fire at medium or long range",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
       }
     ],
     "effects": [],
@@ -152,7 +133,8 @@
     "generator": "",
     "onGenerator": false,
     "stackable": false,
-    "quantity": 1
+    "quantity": 1,
+    "rangeBandsLost": 2
   },
   "effects": [],
   "folder": null,

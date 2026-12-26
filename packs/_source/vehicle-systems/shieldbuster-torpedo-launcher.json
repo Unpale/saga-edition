@@ -51,21 +51,15 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "damage.ranged",
-        "value": 0,
-        "condition": "Shieldbuster torpedoes: half damage against anything but a Shield Rating; an attack that exceeds the target's Shield Rating lowers it by 10 instead of 5",
-        "group": "",
-        "useSkill": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "action": "",
     "actionTimes": 1,
     "description": "<p>Fires shieldbuster torpedoes at torpedo ranges. Holds 4 torpedoes; each extra torpedo of capacity adds 25% to the cost, up to 8. The torpedoes deal half damage to anything but a Shield Rating, and an attack that exceeds the target's Shield Rating lowers it by 10 instead of 5. Shields lowered this way recharge normally.</p>",
     "weaponKind": "missile",
-    "builtIn": []
+    "builtIn": [],
+    "halfPastShield": true,
+    "shieldWear": 10
   },
   "effects": [],
   "folder": null,

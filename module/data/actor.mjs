@@ -15,7 +15,7 @@ import { SAGA, hpMode } from "../config.mjs";
 
 /** A character's backgrounds, where the world uses that rule. */
 const backgroundsOf = itemTypes => (SAGA.options?.backgrounds ? (itemTypes.background ?? []) : []);
-import { armorEffects, ARMOR_CHECK_SKILLS } from "../armor.mjs";
+import { armorEffects, SLOWING_ARMOR, ARMOR_CHECK_SKILLS } from "../armor.mjs";
 import { namedFeat, namedFeatSources, splitChoice } from "../registry.mjs";
 import { weaponHandling } from "../range.mjs";
 import { collectModifiers } from "../modifiers.mjs";
@@ -357,7 +357,10 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     const inHands = [...(itemTypes.weapon ?? []), ...(itemTypes.equipment ?? [])].filter(item => (item.system.carry === "held") && !item.system.implant);
     const weaponsInHand = inHands.filter(item => item.type === "weapon");
     // (Or a weapon a part of it makes count as one for Block and Deflect, in the hands of one proficient with it: parts.mjs.)
-    if ( weaponsInHand.some(item => item.system.lightsaber || bladeForBlock(item, itemTypes.upgrade ?? [], new Set(choicesOf("weaponProficiency").flatMap(g => [g, ...(SAGA.proficiencyIncludes?.[g] ?? [])])))) ) states.add("holdingLightsaber");
+    const asSabers = weaponsInHand.filter(item => item.system.lightsaber || bladeForBlock(item, itemTypes.upgrade ?? [], new Set(choicesOf("weaponProficiency").flatMap(g => [g, ...(SAGA.proficiencyIncludes?.[g] ?? [])]))));
+    if ( asSabers.length ) states.add("holdingLightsaber");
+    // (Some count as one for Block alone.)
+    if ( asSabers.length && asSabers.every(item => item.system.blockOnly) ) states.add("blockOnly");
     const sabers = weaponsInHand.filter(item => item.system.lightsaber);
     if ( sabers.length >= 2 ) states.add("holdingTwoLightsabers");
     // One of them is a light weapon for this wielder: by its size against theirs, or its own Light box.
@@ -410,7 +413,7 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     const ownLines = item => !(item.system.modifiers ?? []).length ? item : {
       id: item.id, name: item.name, type: item.type,
       system: Object.create(item.system, { modifiers: { value: item.system.modifiers.map(m =>
-        (/^(attack|damage)\.|^critRange$/.test(m.target ?? "") && ![...(m.weaponNames ?? [])].length && !m.group && !m.heirloom) ? { ...m, weaponNames: new Set([`id:${item.id}`.toLowerCase()]) } : m) } })
+        (/^(attack|damage|ignore|weapon)\.|^critRange$|^disarm\.keeps$/.test(m.target ?? "") && ![...(m.weaponNames ?? [])].length && !m.group && !m.heirloom) ? { ...m, weaponNames: new Set([`id:${item.id}`.toLowerCase()]) } : m) } })
     };
     // What the armor worn gives, for formulas that read it.
     const suitNow = (itemTypes.armor ?? []).find(item => item.system.equipped && !item.system.broken && proficientIn(item) && (item.system.armorType !== "shield"));
@@ -467,7 +470,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
 
     // Rule flags switched on by owned talents and feats.
     this.rules = new Set([...[...(itemTypes.species ?? []), ...(itemTypes.trait ?? []), ...backgroundsOf(itemTypes), ...(itemTypes.talent ?? []), ...standing, ...gear]
-      .flatMap(item => [...(item.system.rules ?? [])]), ...held.flatMap(h => [...h.rules]), ...effectRules(this.parent), ...(this.senses ?? []).map(sense => sense.kind)]);
+      // (A part that is switched on and off gives its rules only while it is on.)
+      .filter(item => !((item.type === "upgrade") && item.system.activatable && !item.system.active)).flatMap(item => [...(item.system.rules ?? [])]), ...held.flatMap(h => [...h.rules]), ...effectRules(this.parent), ...(this.senses ?? []).map(sense => sense.kind)]);
     // (Round 9, U) A mount that carries its rider's bond (an effect with the rule "sharesSenses", given by this creature): its special senses are the rider's while ridden.
     try { const m = this.parent?.flags?.["saga-edition"]?.mount, mount = m ? fromUuidSync(m) : null;
       if ( mount?.effects?.some(e => e.active && (e.flags?.["saga-edition"]?.rules ?? []).includes("sharesSenses") && (e.flags["saga-edition"].from === this.parent.name)) )
@@ -478,7 +482,9 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     // damage affects the creature as it does a droid, and what a brain implant costs someone untrained in it.
     const parts = countParts((itemTypes.equipment ?? []).filter(item => item.system.carry !== "dropped").map(item => item.system));
     this.implants = { ...parts, forcePenalty: forcePenalty(parts), untrained: (parts.brain > 0) && !this.rules.has("implantTraining") };
-    this.ionVulnerable = !!this.cybernetic || (parts.cybernetic > 0) || this.rules.has("ionAsCybernetic");
+    // (Shielded against it, where every one of its parts is: the rule "ionShielded" of a part's own upgrade.)
+    const shielded = this.rules.has("ionShielded") && (itemTypes.equipment ?? []).filter(i => (i.system.carry !== "dropped") && ["cybernetic", "implant"].includes(i.system.implant)).every(i => (itemTypes.upgrade ?? []).some(u => (u.system.fittedTo === i.id) && !u.system.off && u.system.rules?.has?.("ionShielded")));
+    this.ionVulnerable = !!this.cybernetic || ((parts.cybernetic > 0) && !shielded) || this.rules.has("ionAsCybernetic");
     // Whatever moves this creature down the condition track moves it one step more.
     this.implantStep = this.implants.untrained;
 
@@ -494,10 +500,12 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     }
     // Bonuses from talents and feats. Those with a condition or a weapon group are kept as reminders.
     // Amounts that scale are worked out per talent, since class level depends on the talent's tree.
+    // (The speed a formula reads is worked out below, from what the first gathering adds to it.)
+    let pace = null;
     const resolve = (item, formula, modifier = null) => evalFormula(formula, { amount: modifier?.amountOf ? amountOf(this.parent, modifier.amountOf) : 0, ...formulaData({
       system: this, classes: allClasses, talents: itemTypes.talent ?? [], feats: itemTypes.feat ?? [],
       tree: item.system?.tree, ownLevel: (item.type === "class") ? (item.system.levels ?? 0) : null
-    }) });
+    }), ...((pace === null) ? {} : { speed: pace }) });
     // How many Force techniques and Force secrets the character's classes have given by now.
     this.forceTechniquesAllowed = classes.reduce((sum, c) => sum + gainedBy(c.system.techniqueLevels, c.system.levels), 0);
     this.forceSecretsAllowed = classes.reduce((sum, c) => sum + gainedBy(c.system.secretLevels, c.system.levels), 0);
@@ -525,6 +533,14 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
       // (And those lost on everything.)
       lost: this.parent.effects.filter(e => e.active).flatMap(e => e.flags?.["saga-edition"]?.losesEverywhere ?? []) });
     let mods = gather();
+    // A speed of another kind that is a share of its speed (claws, a drive): of the speed it has with its locomotion system, its bonuses and its armor.
+    if ( adding.some(s => [...(s.system?.modifiers ?? [])].some(m => String(m.formula ?? "").includes("@speed"))) ) {
+      const parts = (this.hasDroidSystems || partsOf(this.parent).size) ? (itemTypes.droidSystem ?? []) : [], builtIn = parts.some(i => i.system.armorType);
+      const suits = (itemTypes.armor ?? []).filter(i => i.system.equipped && !i.system.broken && (i.system.armorType !== "shield")), slowing = !builtIn && !this.rules.has("juggernaut") && suits.some(i => SLOWING_ARMOR.includes(i.system.armorType) && !i.system.noSpeedPenalty);
+      const own = (droidSpeed(parts.filter(i => i.system.category === "locomotion").map(i => ({ speeds: i.system.speeds, active: i.system.active })), this.size) ?? this.speed) + (mods.totals.speed ?? 0);
+      pace = Math.max(0, slowing ? Math.floor(own * 0.75) : own);
+      mods = gather();
+    }
     // The most hit points it can have, with so many from feats and talents. Down to half of them, or below: what only holds then is gathered again.
     const hardened = this.hasDroidSystems ? Math.max(1, ...(itemTypes.droidSystem ?? []).map(item => item.system.hardened ?? 0)) : 1;
     const hpFrom = more => this.isFollower ? Math.max(1, 10 + this.heroicLevel + this.hp.bonus + more) : this.hasProgression ? Math.max(0, prog.hpWith(this.noConstitution ? 0 : mod("con")) + this.hp.bonus + more) : this.hp.max;
@@ -585,7 +601,8 @@ export class CreatureData extends foundry.abstract.TypeDataModel {
     }
 
     // (Armor of a make no lightsaber cuts, by a part of it: whatever damage reduction its wearer has holds against one.)
-    if ( (itemTypes.upgrade ?? []).some(u => u.system.firmsReduction && !u.system.off && (itemTypes.armor ?? []).some(a => (a.id === u.system.fittedTo) && a.system.equipped && !a.system.broken)) )
+    if ( (itemTypes.armor ?? []).some(a => a.system.firmsReduction && a.system.equipped && !a.system.broken)
+      || (itemTypes.upgrade ?? []).some(u => u.system.firmsReduction && !u.system.off && (itemTypes.armor ?? []).some(a => (a.id === u.system.fittedTo) && a.system.equipped && !a.system.broken)) )
       this.reductions = this.reductions.map(r => (r.value > 0) ? { ...r, firm: true } : r);
 
     // Hands: how many the creature has, and how many are full. A weapon one size larger than its

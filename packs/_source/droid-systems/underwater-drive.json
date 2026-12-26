@@ -43,11 +43,8 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "speed",
-        "value": 0,
-        "condition": "Underwater Drive: swim speed equal to base land speed",
-        "group": "",
-        "useSkill": ""
+        "target": "moves.swim",
+        "formula": "@speed"
       }
     ],
     "effects": [],

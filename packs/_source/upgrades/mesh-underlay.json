@@ -32,7 +32,10 @@
         "condition": "against stun damage",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "versusKinds": [
+          "stun"
+        ]
       }
     ],
     "effects": [],

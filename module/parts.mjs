@@ -168,7 +168,7 @@ export const poisonMore = weapon => weapon?.system?.ranged ? 0 : partsOn(weapon)
 export const tetheredBy = weapon => partsOn(weapon).find(u => u.system.tethered) ?? null;
 
 /** Whether a weapon in hand counts as a lightsaber for Block and Deflect: a part says so, for one proficient with it. `known`: the wielder's proficiencies, lower case. */
-export const bladeForBlock = (weapon, parts, known) => countingParts(parts, weapon.id).some(u => u.system.asLightsaber) && !!known && [weapon.system.group, weapon.name].some(t => known.has(String(t ?? "").trim().toLowerCase()));
+export const bladeForBlock = (weapon, parts, known) => (!!weapon.system.asLightsaber || countingParts(parts, weapon.id).some(u => u.system.asLightsaber)) && !!known && [weapon.system.group, weapon.name].some(t => known.has(String(t ?? "").trim().toLowerCase()));
 
 /** Whether what a part's effect answers was done with its own weapon (or, for armor, while it is worn). */
 export function partAnswers(actor, part, ev) {

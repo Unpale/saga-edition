@@ -29,9 +29,12 @@
       {
         "target": "dr",
         "value": 2,
-        "condition": "against piercing damage",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "against": [
+          "piercing"
+        ]
       }
     ],
     "effects": [],

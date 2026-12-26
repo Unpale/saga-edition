@@ -55,7 +55,7 @@
       {
         "target": "attack.melee",
         "value": -1,
-        "condition": "with this weapon, wielded by a Medium creature that is not mounted",
+        "condition": "",
         "group": "",
         "useSkill": "",
         "kind": "",
@@ -68,8 +68,13 @@
         "per": "",
         "max": 1,
         "used": 0,
-        "when": [],
-        "action": ""
+        "when": [
+          "twoHanded"
+        ],
+        "action": "",
+        "unless": [
+          "mounted"
+        ]
       },
       {
         "target": "attack.melee",

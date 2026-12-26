@@ -21,13 +21,19 @@
         "target": "defense.reflex",
         "value": 2,
         "type": "circumstance",
-        "condition": "against Yuuzhan Vong"
+        "condition": "against Yuuzhan Vong",
+        "targetIs": [
+          "species:yuuzhan vong"
+        ]
       },
       {
         "target": "defense.will",
         "value": 2,
         "type": "circumstance",
-        "condition": "against Yuuzhan Vong"
+        "condition": "against Yuuzhan Vong",
+        "targetIs": [
+          "species:yuuzhan vong"
+        ]
       }
     ],
     "rules": [],

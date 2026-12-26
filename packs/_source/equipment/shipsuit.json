@@ -39,7 +39,11 @@
         "condition": "when resisting extreme temperatures",
         "group": "",
         "useSkill": "",
-        "type": "equipment"
+        "type": "equipment",
+        "versusKinds": [
+          "heat",
+          "cold"
+        ]
       }
     ],
     "effects": [],

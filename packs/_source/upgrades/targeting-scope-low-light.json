@@ -29,9 +29,14 @@
       {
         "target": "attack.ranged",
         "value": 0,
-        "condition": "Low-light targeting scope: after aiming, range to that target is one category closer and concealment (not total) from darkness is ignored; lost if you change targets or lose line of sight",
+        "condition": "Low-light targeting scope: after aiming, concealment (not total) from darkness is ignored against that target",
         "group": "",
         "useSkill": ""
+      },
+      {
+        "target": "weapon.aimCloser",
+        "value": 1,
+        "type": "equipment"
       }
     ],
     "effects": [],

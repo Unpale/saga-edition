@@ -70,6 +70,9 @@ async function tempted(vehicle, mine, target) {
 }
 const drawnFire = new Map();
 
+/** Whether a capital ship's guns find a target hard to hit: smaller than Colossal, or built to count so. */
+const slight = them => isUnit(them) || !(SAGA.vehicleSizes[them?.system.size]?.threshold >= SAGA.vehicleSizes.colossal.threshold) || (isVehicle(them) && systemsOf(them).some(i => i.system.slightTarget && !i.flags?.[ID]?.out));
+
 /** Someone else's craft draws the fire meant for this one. */
 function redirected(mine, target) {
   const e = under(target.actor, "drawsFire"), by = e ? lookup(e.flags[ID].fromActor) : null, token = by ? craftToken(by) : null;
@@ -292,11 +295,11 @@ export async function fireWeapon(vehicle, weapon, view, { again = null, from = n
   const dead = groundOf(vehicle, w, target).out;
   if ( dead ) { ui.notifications.warn(V("refuse.uselessThere", { weapon: weapon.name, what: dead })); if ( !game.user.isGM ) return null; }
   // A tractor beam that already holds its target does not attack again: it is a grapple check to keep hold.
-  if ( w.tractor && isVehicle(target?.actor) && (target.actor.system.state.heldBy === vehicle.uuid) ) return tractorGrapple(vehicle, target.actor, true);
+  if ( w.tractor && isVehicle(target?.actor) && (target.actor.system.state.heldBy === vehicle.uuid) ) return tractorGrapple(vehicle, target.actor, true, weapon);
   const band = rangeBand(distance, wv.ranges), starship = s.scale === "starship";
   // Farther than its long range the weapon does not reach: a player is refused, the GM told (and may fire on, at long range).
   if ( (band === -1) && !again ) { ui.notifications.warn(`${V("fire.outOfRange")} (${distance} > ${wv.ranges.at(-1)})`); if ( !game.user.isGM ) return null; }
-  const small = !!target && (isUnit(target.actor) || !(SAGA.vehicleSizes[target.actor.system.size]?.threshold >= SAGA.vehicleSizes.colossal.threshold));
+  const small = !!target && slight(target.actor);
   const capital = !!view.size.capital && !w.pointDefense;
   const mayStrafe = !strike && !!w.autofire && !!kind.dogfight && s.state.attackRun && !starship && !!canvas?.ready && !!mine;
   const shooter = aiderOf(vehicle, g, wv.station, true), aid = again ? null : aidFor(vehicle.flags?.[ID]?.aid, shooter);
@@ -499,7 +502,7 @@ async function roll(vehicle, weapon, wv, target, struck, how, { said, offered, a
     [`flags.${ID}.vehicleShot`]: { vehicle: vehicle.uuid, weapon: weapon.id, gunner: g.actor?.uuid ?? "", extra, guns: how.guns, every: everyFor(single), crit: v.crit, critTimes: critTimes(g, weapon, single), shares, kinds, tractor: !!w.tractor, flight,
       lessDR: shot.lessDR ?? 0, lessThreshold: shot.lessThreshold ?? 0,
       dice: shot.dice, bonus: shot.damage + (((trade > 0) && (focus === single?.actor.uuid)) ? trade * 2 : 0), notes: shot.notes, bigger: !!under(vehicle, "biggerDice"), heavy: g.has("heavyHitter"),
-      extraStep: g.has("systemHit") ? 1 : 0, ignoresShield: !!strike?.ignoresShield || !!w.ignoresShield, penetration: Math.max(w.penetration ?? 0, how.pierce ? (w.pierce?.penetration ?? 0) : 0), ignoreDR: throughArmor(vehicle, single?.actor), strike: strike?.tiers?.length ? { name: strike.name, tiers: strike.tiers } : null, push,
+      extraStep: g.has("systemHit") ? 1 : 0, ignoresShield: !!strike?.ignoresShield || !!w.ignoresShield, shieldPierce: w.shieldPierce ?? 0, shieldWear: w.shieldWear ?? 0, halfPastShield: !!w.halfPastShield, penetration: Math.max(w.penetration ?? 0, how.pierce ? (w.pierce?.penetration ?? 0) : 0), ignoreDR: throughArmor(vehicle, single?.actor), strike: strike?.tiers?.length ? { name: strike.name, tiers: strike.tiers } : null, push,
       autofire: how.autofire || !!how.line, joins: shot.joins && !!single, wearsShield: w.wearsShield ?? 0, collides: strike?.collides ? { target: single?.actor.uuid ?? "" } : null,
       targets: (single ? [single] : struck).map(at) }
   });
@@ -547,7 +550,7 @@ export async function rollShotDamage(shot, how, message) {
   const area = shareRows(await groupDice(r?.area ?? shot.shares, d.dice, d.times), d.total);
   const damageRoll = { total: d.total, formula: d.die.formula, crit: how === "crit", whole: (how === "crit") && (shot.critTimes === 1), types: d.types, kind: d.kind, notes: d.notes };
   // (Penetration: so much of the damage reduction and of the Shield Rating it goes through as if they were not there.)
-  const damage = { total: d.total, ignoreDR: !!shot.ignoreDR, ...(((shot.penetration ?? 0) + (shot.lessDR ?? 0)) ? { lessDR: (shot.penetration ?? 0) + (shot.lessDR ?? 0) } : {}), ...(shot.penetration ? { lessShield: shot.penetration } : {}), ...(shot.lessThreshold ? { lessThreshold: shot.lessThreshold } : {}), kind: d.kind, types: d.types, area, actor: vehicle.uuid, when: shot.autofire ? ["autofire"] : [], targets: area.length ? [] : (shot.targets ?? []), ...(shot.joins ? { joins: true } : {}) };
+  const damage = { total: d.total, ignoreDR: !!shot.ignoreDR, ...(((shot.penetration ?? 0) + (shot.lessDR ?? 0)) ? { lessDR: (shot.penetration ?? 0) + (shot.lessDR ?? 0) } : {}), ...((shot.penetration || shot.shieldPierce) ? { lessShield: Math.max(shot.penetration ?? 0, shot.shieldPierce ?? 0) } : {}), ...(shot.shieldWear ? { shieldWear: shot.shieldWear } : {}), ...(shot.halfPastShield ? { halfPastShield: true } : {}), ...(shot.lessThreshold ? { lessThreshold: shot.lessThreshold } : {}), kind: d.kind, types: d.types, area, actor: vehicle.uuid, when: shot.autofire ? ["autofire"] : [], targets: area.length ? [] : (shot.targets ?? []), ...(shot.joins ? { joins: true } : {}) };
   const changes = { [`flags.${ID}.roll.damageRoll`]: damageRoll, [`flags.${ID}.damage`]: damage, ...(d.drains ? { [`flags.${ID}.vehicleShot.drains`]: d.drains } : {}) };
   // Into the shot's own card.
   if ( message?.canUserModify(game.user, "update") ) {
@@ -586,9 +589,10 @@ export async function layMine(vehicle, weapon, view = vehicleView(vehicle), from
 }
 
 /** A tractor beam that has hit, or that holds its target: opposed grapple checks. */
-export async function tractorGrapple(vehicle, target, holding = false) {
+export async function tractorGrapple(vehicle, target, holding = false, weapon = null) {
   if ( !isVehicle(target) ) return ui.notifications.warn(V("tractor.noTarget"));
-  const mine = vehicleView(vehicle).grapple, theirs = vehicleView(target).grapple;
+  const w = weapon?.system ?? {}, whole = vehicleView(vehicle).grapple;
+  const mine = (w.grappleHalf ? Math.floor(whole / 2) : whole) + (holding ? (w.grappleHold ?? 0) : 0), theirs = vehicleView(target).grapple;
   const a = await new foundry.dice.Roll("1d20 + @bonus", { bonus: mine }).evaluate();
   const b = await new foundry.dice.Roll("1d20 + @bonus", { bonus: theirs }).evaluate();
   const won = a.total > b.total, sizes = Object.keys(SAGA.vehicleSizes);
@@ -833,7 +837,7 @@ export function focusAgainst(vehicle, weapon, token, counted = 0) {
   const w = armed(weapon), them = token.actor, size = SAGA.vehicleSizes, less = [], add = (label, value) => { if ( value ) less.push({ label, value }); };
   const ground = groundOf(vehicle, w, token), when = [...craftWhen(vehicle, { role: "gunner", target: them, weapon }), "ranged", ...(w.damageType ? [w.damageType] : [])];
   if ( hasRule(vehicle, "archaic") && !hasRule(them, "archaic") ) add(V("tpl.archaic"), -2);
-  if ( size[vehicle.system.size]?.capital && !w.pointDefense && (isUnit(them) || !(size[them.system.size]?.threshold >= size.colossal.threshold)) ) add(V("part.capital"), R().capitalPenalty);
+  if ( size[vehicle.system.size]?.capital && !w.pointDefense && slight(them) ) add(V("part.capital"), R().capitalPenalty);
   add(ground.name, Math.min(0, ground.less - counted));
   for ( const n of againstMe(them, vehicle, when).notes ) add(n.label, n.value);
   return { less, shelter: COVER_BONUS[coverOn(vehicle, token)] ?? 0 };
@@ -932,6 +936,8 @@ export const knockOut = (item, until) => relay("systemOut", { vehicle: item.pare
 /** Damage has been done to a craft: whatever the crews may do about it is offered on one note. Run by whoever applied it. */
 async function onHurt(vehicle, r) {
   const pilot = occupantOf(vehicle, "pilot"), gunner = lookup(r.source?.gunner), shot = game.messages.get(r.source?.message)?.flags?.[ID]?.vehicleShot;
+  // What does not survive such a hit (a hyperdrive ring).
+  if ( r.overThreshold ) for ( const i of systemsOf(vehicle).filter(x => x.system.lostOverThreshold && !x.flags?.[ID]?.out) ) { await knockOut(i, "destroyed"); await say(vehicle, V("did.systemLost", { name: vehicle.name, system: i.name })); }
   const view = vehicleView(vehicle), has = rule => crewNumbers(vehicle, pilot).has(rule), dead = r.outcome === "dead";
   const hits = rule => !!gunner?.system.rules?.has(rule);
   // "I Have You Now" and its like: the hit that hurt it pushes it a step down.

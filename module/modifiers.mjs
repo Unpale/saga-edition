@@ -117,7 +117,7 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
   const substitutions = [];
   const pending = [];
   const reductions = [];
-  const softened = [], moreDice = [];
+  const softened = [], moreDice = [], perDie = [];
   // A type of bonus this creature receives higher (Inspired): type to how much.
   const boosts = {};
   for ( const item of items ) {
@@ -244,6 +244,8 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
         if ( key === "taken.half" ) { softened.push({ only, when: whens, except: [...(modifier.bypass ?? [])], source: item.name }); continue; }
         // So many more dice of damage from attacks of these types (a vulnerability): read by the attacker's damage roll.
         if ( key === "taken.dice" ) { moreDice.push({ only, value: amount, source: item.name }); continue; }
+        // So much less for every die of damage of these types: read by the attacker's damage roll too.
+        if ( key === "taken.perDie" ) { perDie.push({ only, value: amount, source: item.name }); continue; }
         if ( key.startsWith("action.") ) { reminders.push({ target: key, value: amount, condition: modifier.condition ?? "", group, type, source: item.name, versus: "", special: "", ...link }); continue; }
         if ( modifier.on || (key === "critRange") ) {
           reminders.push({ target: key, value: amount, condition: modifier.condition ?? "", group, type,
@@ -271,7 +273,7 @@ export function collectModifiers(items, resolve = () => 0, { states = null, trai
   // Dice another item makes larger.
   for ( const r of reminders ) if ( r.extraDamage && larger.has(r.source) ) r.extraDamage = bigger(r.extraDamage, larger.get(r.source));
   return {
-    totals: stack(flat, boosts), reminders, substitutions, softened, moreDice, byType: bestByType(flat),
+    totals: stack(flat, boosts), reminders, substitutions, softened, moreDice, perDie, byType: bestByType(flat),
     // Each deflection bonus to Reflex Defense, with whose it is: for what ignores that of one thing alone.
     deflections: flat.filter(m => (m.target === "defense.reflex") && (m.type === "deflection") && (m.value > 0)).map(m => ({ source: m.source, value: m.value })),
     // Dodge and deflection bonuses to Reflex Defense, for what ignores them.
@@ -439,7 +441,7 @@ export function rollModifiers(reminders, targets, weaponGroup = "", { against = 
     if ( r.foes?.length && !r.foes.some(key => when.includes(key)) ) continue;
     // It goes with an option of the same item: it counts when that option was ticked, and only then.
     if ( r.rider ) {
-      if ( !riders?.has(r.goesWith || r.source) || !(r.when ?? []).every(key => when.includes(key)) ) continue;
+      if ( !(r.goesWith ? r.goesWith.split(",").some(n => riders?.has(n.trim())) : riders?.has(r.source)) || !(r.when ?? []).every(key => when.includes(key)) ) continue;
       add(r);
       say(r);
       continue;

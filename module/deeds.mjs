@@ -211,7 +211,10 @@ export function strikesBack(r, by, them) {
 
 /** A disarm that hit: the weapon falls, or whoever did it unarmed has it. */
 async function disarmed(message, by, them, how) {
-  let got = await weaponFrom(heldOf(them).filter(w => (how !== "take") || !partOf(w)), D((how === "take") ? "disarmTake" : "disarm", { name: them.name }));
+  // (One held fast by a line, a strap or a grip that says so cannot be disarmed: a word, and it stays.)
+  const kept = w => (them.system.modifiers?.reminders ?? []).some(r => (r.target === "disarm.keeps") && (r.weapons ?? []).includes(`id:${w.id}`.toLowerCase())), loose = heldOf(them).filter(w => !kept(w));
+  if ( !loose.length && heldOf(them).length ) { ui.notifications.warn(D("keepsHold", { name: them.name, item: heldOf(them)[0].name })); return false; }
+  let got = await weaponFrom(loose.filter(w => (how !== "take") || !partOf(w)), D((how === "take") ? "disarmTake" : "disarm", { name: them.name }));
   if ( !got ) return false;
   // (One that hangs by a cord cannot be taken: it drops, and stays with its wielder.)
   const cord = (how === "take") ? (await import("./parts.mjs")).tetheredBy(got) : null;

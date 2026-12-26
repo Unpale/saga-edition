@@ -34,11 +34,25 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "Triangulation Visor: with weapons firing solid rounds (not energy weapons), reduce the range by one category",
-        "group": "",
-        "useSkill": ""
+        "target": "weapon.closer",
+        "value": 1,
+        "when": [
+          "ranged"
+        ],
+        "whenAny": [
+          "piercing",
+          "slashing",
+          "bludgeoning"
+        ],
+        "unless": [
+          "energy",
+          "thrownWeapon"
+        ],
+        "weaponNames": [
+          "Pistols",
+          "Rifles",
+          "Heavy Weapons"
+        ]
       }
     ],
     "effects": [],

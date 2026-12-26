@@ -344,7 +344,8 @@ export function vehicleView(vehicle, { solo = false } = {}) {
   // (Two squares on the ground's scale is as slow as a craft among the stars can go.)
   // (Four steps down the condition track it moves at half speed, as anything does: never under 1 where it moves at all.)
   const halfPace = n => (SAGA.conditionTrack[s.condition]?.halfSpeed && (n > 0)) ? Math.max(1, Math.floor(n / 2)) : n;
-  const speed = halfPace(isDisabled(vehicle, "speed") ? Math.min(fast, starship ? 1 : SLOWED) : fast), noShield = isDisabled(vehicle, "shields");
+  const most = starship ? Math.min(Infinity, ...systems.filter(i => (i.system.speedMost > 0) && i.system.active && !isOut(i)).map(i => i.system.speedMost)) : Infinity;
+  const speed = halfPace(Math.min(most, isDisabled(vehicle, "speed") ? Math.min(fast, starship ? 1 : SLOWED) : fast)), noShield = isDisabled(vehicle, "shields");
   const dr = Math.max(0, Math.max(s.damageReduction, numbers.dr) + numbers.drMore);
   return {
     ...d, str, dex, int, armor, pilot, legend, mods, held, holder: isVehicle(holder) ? holder : null, group,
@@ -1050,7 +1051,7 @@ export async function crewAct(vehicle, stationId, act, { weapon = null, item = n
       const rule = R().recharge, gen = vehicle.items.get(view.shieldInfo.item);
       const r = await crewCheck(vehicle, crew, { skill: "mechanics", role, dc: rushed ? R().quickRecharge : rule.dc, title: label });
       if ( !r?.pass ) return;
-      const now = Math.min(view.shieldInfo.max, gen.system.shieldCurrent + rule.amount);
+      const now = Math.min(view.shieldInfo.max, gen.system.shieldCurrent + rule.amount + Math.max(0, ...systemsOf(vehicle).filter(i => !isOut(i)).map(i => i.system.rechargeMore ?? 0)));
       await gen.update({ "system.shieldCurrent": now });
       return say(vehicle, V("did.recharged", { name: vehicle.name, rating: now }));
     }
@@ -1397,7 +1398,7 @@ export function registerVehicle({ applyDamageTo }) {
       wire("[data-saga-vehicle-tractor]", () => {
         const vehicle = owned(flags.vehicleShot.vehicle), t = flags.vehicleShot.targets?.[0];
         const target = t ? game.scenes.get(t.scene)?.tokens.get(t.token)?.actor : null;
-        return vehicle ? tractorGrapple(vehicle, target) : null;
+        return vehicle ? tractorGrapple(vehicle, target, false, vehicle.items.get(flags.vehicleShot.weapon)) : null;
       });
     }
     if ( flags.vehicleSelf ) wire("[data-saga-vehicle-self]", button => { const v = owned(flags.vehicleSelf); return v ? applyDamageTo(v, Number(button.dataset.sagaVehicleSelf) || 0, { types: flags.selfTypes ?? ["bludgeoning"] }) : null; });

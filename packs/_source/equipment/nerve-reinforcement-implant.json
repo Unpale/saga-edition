@@ -38,7 +38,10 @@
         "value": 5,
         "condition": "against stun damage",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "versusKinds": [
+          "stun"
+        ]
       }
     ],
     "effects": [],

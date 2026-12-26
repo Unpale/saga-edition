@@ -50,9 +50,29 @@
         "group": "",
         "addTo": "",
         "text": "May reroll a failed Intelligence- or Wisdom-based skill check other than Perception.",
-        "modifiers": [],
+        "modifiers": [
+          {
+            "target": "skill.all",
+            "kind": "reroll",
+            "keep": "second",
+            "condition": "a failed check with an Intelligence or Wisdom skill other than Perception",
+            "onlyFor": [
+              "knowledgebureaucracy",
+              "knowledgegalacticlore",
+              "knowledgelifesciences",
+              "knowledgephysicalsciences",
+              "knowledgesocialsciences",
+              "knowledgetactics",
+              "knowledgetechnology",
+              "mechanics",
+              "survival",
+              "treatinjury",
+              "usecomputer"
+            ]
+          }
+        ],
         "atResult": 0,
-        "endsOn": "",
+        "endsOn": "check",
         "atMargin": 0,
         "atFailBy": null,
         "cost": "",

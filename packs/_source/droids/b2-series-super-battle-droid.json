@@ -973,27 +973,7 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "attack.ranged",
-            "value": 0,
-            "condition": "with this weapon: cannot fire at medium or long range",
-            "group": "",
-            "useSkill": "",
-            "kind": "",
-            "keep": "second",
-            "rerollBonus": 0,
-            "dropCompetence": false,
-            "dieFrom": 0,
-            "dieTo": 0,
-            "dieAs": 0,
-            "per": "",
-            "max": 1,
-            "used": 0,
-            "when": [],
-            "action": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
         "rules": [],
         "description": "<p>Holds a single shot and cannot fire at medium or long range. Shielded from weapon sensors: detecting it with a sensor scan needs a DC 25 Use Computer check.</p>",
@@ -1020,7 +1000,8 @@
         "onGenerator": false,
         "tags": [
           "blaster"
-        ]
+        ],
+        "rangeBandsLost": 2
       },
       "effects": [],
       "folder": null,

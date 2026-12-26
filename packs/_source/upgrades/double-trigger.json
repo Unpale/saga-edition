@@ -29,9 +29,13 @@
       {
         "target": "attack.ranged",
         "value": 1,
-        "condition": "when aiming, if you have Careful Shot (raises that feat's +1 to +2)",
+        "condition": "",
         "group": "",
-        "useSkill": ""
+        "useSkill": "",
+        "when": [
+          "aim"
+        ],
+        "needsOwned": "Careful Shot"
       }
     ],
     "effects": [],

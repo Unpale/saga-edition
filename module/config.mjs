@@ -89,7 +89,7 @@ SAGA.armorTypes = ["light", "medium", "heavy"];
  * Rule flags. A talent or feat that carries one switches on a piece of automation in the system.
  * The flag is the hook; what it does lives in the code that checks for it.
  */
-SAGA.rules = ["cannotBeAided", "arctic", "iceGrip", "trackDoublesWill", "natural1AtAlly", "severed", "poorProcessors", "detectorMasked", "unreliable", "halvesTemperature", "comlink", "commsJammed", "oneMove", "reductionLikeArmor", "leadsByExample", "squadronTactics", "disablingFire", "coveringFire", "clearsPath", "evenDiagonals", "droidsShareSight", "noOpportunities", "noConcealment", "watchesBacks", "betterSoftCover", "cannotRecover", "onlySelfPowers", "threatensNothing", "ignoresConcealment", "hidesInPoorLight", "firstRoundSurprise", "secondWindUnconscious", "foundsOrganization", "makesHolocrons", "hologram", "officerTraining", "cyborgHybrid", "gravityAdapted", "steadyInGravity", "steadyInZeroGravity", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "tumbling", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "livingCraft", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
+SAGA.rules = ["roughDoubled", "onlyProficient", "ionShielded", "cannotBeAided", "arctic", "iceGrip", "trackDoublesWill", "natural1AtAlly", "severed", "poorProcessors", "detectorMasked", "unreliable", "halvesTemperature", "comlink", "commsJammed", "oneMove", "reductionLikeArmor", "leadsByExample", "squadronTactics", "disablingFire", "coveringFire", "clearsPath", "evenDiagonals", "droidsShareSight", "noOpportunities", "noConcealment", "watchesBacks", "betterSoftCover", "cannotRecover", "onlySelfPowers", "threatensNothing", "ignoresConcealment", "hidesInPoorLight", "firstRoundSurprise", "secondWindUnconscious", "foundsOrganization", "makesHolocrons", "hologram", "officerTraining", "cyborgHybrid", "gravityAdapted", "steadyInGravity", "steadyInZeroGravity", "lowGravityNative", "highGravityNative", "zeroGravityNative", "concealedThreatens", "noOpportunity", "tumbling", "repairedOnly", "ionAsCybernetic", "forceRepair", "weaponSpecialization", "regrowsLimbs", "secondReaction", "unitMelee", "unitMeleeChooses", "unitSplash", "areaHurtsMore", "noGrapple", "incorporeal", "livingShield", "livingCraft", "archaic", "antiquated", "junker", "holdOnWithForce", "unleashed", "techSpecialist", "superiorTech", "starshipDesigner", "scavenger", "armoredDefense", "improvedArmoredDefense", "armorMastery", "juggernaut", "secondSkin", "longStride",
   "ataru", "gunClub", "skillFocus", "weaponProficiency", "weaponFinesse", "exoticMastery",
   "armorProficiency", "forceSensitivity", "evasion",
   // Senses, and having one's concealment count as total.
@@ -475,7 +475,7 @@ SAGA.modifierWhen = ["overThreshold", "movedTwo", "awayTwo", "awayThree", "hitBe
   "targetNotAttackedMe", "targetNotAttackedLately", "targetDamagedLately", "targetDamagedByAlly", "targetDamagedAlly", "missedTargetLately", "provokedByMove",
   "moved", "notMoved", "targetNotMoved", "movedOverSpeed", "movedOverDouble", "targetMoved", "mounted", "inPoorLight", "zeroGravity", "sameProcessor", "targetConcealed", "targetTotalConcealment", "concealedFromTarget", "targetGrappled", "targetConditionDown", "targetHurt", "targetHalfHp", "targetLarger", "targetSmaller", "targetHuge", "targetDarkSide",
   // The target is a thing (a door, a wall, a console); the attacker is at half its hit points or fewer, below half, flanked.
-  "sameArea", "autofireEased", "darkSidePower", "targetObject", "meHalfHp", "meBelowHalf", "meFlanked", "targetFlanksMe",
+  "sameArea", "autofireEased", "braced", "darkSidePower", "targetObject", "meHalfHp", "meBelowHalf", "meFlanked", "targetFlanksMe",
   // The target holds a weapon in more than one hand.
   "targetTwoHanded",
   // The attacker stands outside every zone its own side has placed (see zone.mjs).
@@ -505,7 +505,7 @@ SAGA.transponder = { find: 25, each: -5, encrypted: 10, starts: 1, attitude: { 0
 /** A checkpoint of an anti-boarding system: its door (SAGA.wallKinds) and its gun. */
 SAGA.checkpoint = { door: "lightBlastDoor", gun: { reflex: 10, dr: 10, hp: 20 }, attack: 5, damage: "3d8" };
 /** Those of them the player settles in the attack dialog, so they are not known when it opens. */
-SAGA.whenUndecided = ["intoMelee", "aim", "autofire", "stun", "area", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm", "aidAlly", "hinder", "flanking", "targetFlatFooted", "targetProne", "targetUnaware", "noAllyCloser", "targetConcealed", "targetTotalConcealment", "targetNotMoved"];
+SAGA.whenUndecided = ["intoMelee", "aim", "autofire", "braced", "stun", "area", "twoWeapons", "charge", "fullAttack", "opportunity", "grapple", "disarm", "aidAlly", "hinder", "flanking", "targetFlatFooted", "targetProne", "targetUnaware", "noAllyCloser", "targetConcealed", "targetTotalConcealment", "targetNotMoved"];
 /**
  * Circumstances that describe the attack itself. A defender's modifiers tied to these count against
  * such an attack ("+2 Reflex Defense against attacks of opportunity").
@@ -899,7 +899,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // On one attacked, for each attack roll made on it by an enemy near enough; the most an autofire attack's own penalty can be.
   "foe.attack", "autofire.most",
   // What a weapon is in these hands: see traits.mjs.
-  "weapon.accurate", "weapon.steady", "weapon.closer", "weapon.pointBlank", "weapon.bands", "weapon.asPistol", "weapon.autofire", "weapon.brace", "weapon.opportunity", "weapon.dieStep", "weapon.light", "weapon.canAutofire", "weapon.double", "weapon.clubEnd", "weapon.throwRange", "weapon.smaller",
+  "weapon.accurate", "weapon.steady", "weapon.closer", "weapon.pointBlank", "weapon.bands", "weapon.asPistol", "weapon.autofire", "weapon.brace", "weapon.opportunity", "weapon.dieStep", "weapon.light", "weapon.canAutofire", "weapon.double", "weapon.clubEnd", "weapon.throwRange", "weapon.smaller", "weapon.aimCloser",
   // A critical hit: so many more times the damage, and a wider threat range (added to whatever it is).
   "crit.times", "crit.wider", "crit.dieStep",
   // Its speed is no more than so many squares. The defense of the friend its owner sends an attack to is so much higher for that attack.
@@ -907,7 +907,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // The damage is stun damage; what a Force Point added to the attack goes on the damage too (so many times over).
   "damage.stun", "force.toDamage",
   // Damage taken: halved (by type or by what it is), and the threshold when it is taken in another's place.
-  "taken.half", "taken.dice", "taken.forAlly",
+  "taken.half", "taken.dice", "taken.perDie", "taken.critDice", "damage.dieStep", "taken.forAlly",
   // Force powers: added to their damage, to the hit points they give back; how many may be left out of their area.
   "power.damage", "power.heal", "power.spares",
   // The radius of the areas one's weapons and charges make.
@@ -944,7 +944,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   // The reach one threatens with a ranged weapon; aiming provokes nothing; a weapon not in hand drawn as part of the attack.
   "threat.ranged", "aim.safe", "attack.draws",
   // A failed attempt to disarm gives its target no free attack.
-  "disarm.safe",
+  "disarm.safe", "disarm.keeps",
   // A damage roll at its most; a die more after stun damage is halved; bonuses of a type left out of the defense a check is set against.
   "damage.max", "damage.afterStun", "ignore.insight", "ignore.morale",
   // A grapple won: the other's Strength modifier as damage; steps for a pin that crushes.
@@ -983,7 +983,7 @@ SAGA.modifierTargets = ["defense.all", "defense.@chosen", "attack.all", "attack.
   "use.dcHalf", "use.dcHalfFor", "use.several", "use.noTake20", "use.halfAdjust", "use.coverTier",
   "use.minutes", "use.halfTime", "use.halfCost", "use.sure", "use.noAdjust", "use.noSelf", "use.again", "use.steps", "use.stepsAfter", "use.stepsPersistent", "use.temp", "use.deadWithin",
   // What something costs of the turn (the modifier's action, so many times).
-  "action.secondWind", "action.withdraw", "action.coupDeGrace", "action.aim", "action.brace", "action.reload", "action.effect", "action.grapple", "action.switch",
+  "action.secondWind", "action.withdraw", "action.coupDeGrace", "action.aim", "action.brace", "action.reload", "action.effect", "action.grapple", "action.switch", "action.draw",
   // The reach of a sense, in squares: the widest counts.
   "sense.scent", "sense.heatSense", "sense.tremorsense", "sense.limitedVision"];
 

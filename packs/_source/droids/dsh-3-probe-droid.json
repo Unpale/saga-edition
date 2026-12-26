@@ -318,17 +318,11 @@
         "weaponGroup": "",
         "chosenSkill": "",
         "chosenDefense": "reflex",
-        "modifiers": [
-          {
-            "target": "speed",
-            "value": 0,
-            "condition": "Hovering: floats within 3 meters of the ground and ignores difficult terrain penalties",
-            "group": "",
-            "useSkill": ""
-          }
-        ],
+        "modifiers": [],
         "effects": [],
-        "rules": [],
+        "rules": [
+          "surefooted"
+        ],
         "description": "<p>Repulsorlift that floats the droid up to 3 meters above the ground. It ignores the penalties of difficult terrain.</p>",
         "costBasis": "speed",
         "builtInWeapons": []

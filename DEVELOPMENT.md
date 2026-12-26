@@ -120,7 +120,7 @@ Foundry re-saves whole packs on load, so the refusal lists every document: that 
 `--force`. If it lists a few documents, someone edited them by hand in Foundry; look before overwriting.
 
     node packs/remove.mjs <pack> <id> ...   delete documents from a built pack, on purpose
-    node packs/report.mjs talents <file>    regenerate a "not fully automated" review list
+    node packs/leftovers.mjs <file.md>      every rule still in words, with its verdict (--open: lines with none)
 
 ### Scripting on this machine
 
@@ -193,9 +193,9 @@ A test stubs `globalThis.foundry`, `Hooks`, `game.i18n` and imports the module.
     TODO.md              open work
     part-1..5.txt        old working dumps of talent data; safe to ignore
 
-Three review lists and some previews live outside, in `%USERPROFILE%\AI Foundry\`:
-`saga-talents-review.md`, `saga-feats-review.md`, `saga-species-review.md` (regenerate with
-`packs/report.mjs`), and `saga-equipment-conversion.md`.
+What still stands in words is generated, never kept by hand: `packs/leftovers.mjs` finds the lines, `packs/leftovers.json` holds a
+verdict for each, and `tools/tests/leftovers.mjs` fails when the two differ. A preview, `saga-equipment-conversion.md`, lives outside, in
+`%USERPROFILE%\AI Foundry\`.
 
 ---
 

@@ -41,27 +41,7 @@
     "weaponGroup": "",
     "chosenSkill": "",
     "chosenDefense": "reflex",
-    "modifiers": [
-      {
-        "target": "attack.ranged",
-        "value": 0,
-        "condition": "with this weapon: can always be used for attacks of opportunity, even with the stock unfolded",
-        "group": "",
-        "useSkill": "",
-        "kind": "",
-        "keep": "second",
-        "rerollBonus": 0,
-        "dropCompetence": false,
-        "dieFrom": 0,
-        "dieTo": 0,
-        "dieAs": 0,
-        "per": "",
-        "max": 1,
-        "used": 0,
-        "when": [],
-        "action": ""
-      }
-    ],
+    "modifiers": [],
     "effects": [],
     "rules": [],
     "description": "<p>Compact enough to make attacks of opportunity at any time, even with its stock unfolded. Versions without a retractable stock cost 850 credits. Its power pack lasts 50 shots.</p>",
@@ -90,7 +70,8 @@
     "quantity": 1,
     "tags": [
       "blaster"
-    ]
+    ],
+    "opportunity": true
   },
   "effects": [],
   "folder": null,

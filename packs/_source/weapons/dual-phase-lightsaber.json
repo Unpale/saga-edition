@@ -68,9 +68,12 @@
           {
             "target": "defense.reflex",
             "value": -2,
-            "condition": "against attacks by adjacent enemies",
+            "condition": "",
             "group": "",
-            "useSkill": ""
+            "useSkill": "",
+            "when": [
+              "adjacent"
+            ]
           }
         ],
         "action": ""

@@ -27,11 +27,13 @@
     "chosenDefense": "reflex",
     "modifiers": [
       {
-        "target": "attack.all",
-        "value": 0,
-        "condition": "Spring-loaded: swift action to ready; with Quick Draw, draw it as a free action once per turn",
-        "group": "",
-        "useSkill": ""
+        "target": "action.draw",
+        "action": "swift"
+      },
+      {
+        "target": "action.draw",
+        "action": "free",
+        "needsOwned": "Quick Draw"
       }
     ],
     "effects": [],
